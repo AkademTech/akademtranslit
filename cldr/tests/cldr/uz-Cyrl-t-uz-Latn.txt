@@ -1,0 +1,634 @@
+a	а
+A	А
+baxt	бахт
+BAXT	БАХТ
+b	б
+B	Б
+tabiat	табиат
+TABIAT	ТАБИАТ
+d	д
+D	Д
+odam	одам
+ODAM	ОДАМ
+e	э
+E	Э
+kecha	кеча
+KECHA	КЕЧА
+f	ф
+F	Ф
+safar	сафар
+SAFAR	САФАР
+g	г
+G	Г
+bugun	бугун
+BUGUN	БУГУН
+h	ҳ
+H	Ҳ
+bahor	баҳор
+BAHOR	БАҲОР
+i	и
+I	И
+kitob	китоб
+KITOB	КИТОБ
+j	ж
+J	Ж
+ajoyib	ажойиб
+AJOYIB	АЖОЙИБ
+k	к
+K	К
+bekat	бекат
+BEKAT	БЕКАТ
+l	л
+L	Л
+olma	олма
+OLMA	ОЛМА
+m	м
+M	М
+omad	омад
+OMAD	ОМАД
+n	н
+N	Н
+dunyo	дунё
+DUNYO	ДУНЁ
+o	о
+O	О
+bola	бола
+BOLA	БОЛА
+p	п
+P	П
+kapalak	капалак
+KAPALAK	КАПАЛАК
+q	қ
+Q	Қ
+aql	ақл
+AQL	АҚЛ
+r	р
+R	Р
+ariq	ариқ
+ARIQ	АРИҚ
+s	с
+S	С
+asal	асал
+ASAL	АСАЛ
+t	т
+T	Т
+ota	ота
+OTA	ОТА
+u	у
+U	У
+bulut	булут
+BULUT	БУЛУТ
+v	в
+V	В
+darvoza	дарвоза
+DARVOZA	ДАРВОЗА
+x	х
+X	Х
+axloq	ахлоқ
+AXLOQ	АХЛОҚ
+y	й
+Y	Й
+maydon	майдон
+MAYDON	МАЙДОН
+z	з
+Z	З
+ozod	озод
+OZOD	ОЗОД
+oʻ	ў
+Oʻ	Ў
+koʻz	кўз
+KOʻZ	КЎЗ
+gʻ	ғ
+Gʻ	Ғ
+bogʻbon	боғбон
+BOGʻBON	БОҒБОН
+sh	ш
+Sh	Ш
+SH	Ш
+boshqa	бошқа
+BOSHQA	БОШҚА
+ch	ч
+Ch	Ч
+CH	Ч
+ochiq	очиқ
+OCHIQ	ОЧИҚ
+ʼ	Ъ
+Shoshimova	Шошимова
+SHOSHIMOVA	ШОШИМОВА
+Chorshanbiyev	Чоршанбиев
+Gʻafurov	Ғафуров
+G'afurov	Ғафуров
+Gafurov	Гафуров
+Oʻzbekiston	Ўзбекистон
+O'zbekiston	Ўзбекистон
+O’zbekiston	Ўзбекистон
+Toshkent davlat universiteti	Тошкент давлат университети
+ilmiy tadqiqot	илмий тадқиқот
+Ilmiy Tadqiqot	Илмий Тадқиқот
+Qashqadaryo	Қашқадарё
+Ulugʻbek	Улуғбек
+ozbekiston 2026	озбекистон 2026
+toshkent	тошкент
+ilmiy jurnal 2026 yil 12 son	илмий журнал 2026 йил 12 сон
+ab	аб
+ozbekiston	озбекистон
+Oʻzbekiston Respublikasi	Ўзбекистон Республикаси
+ozbekiston respublikasi	озбекистон республикаси
+toshkent tibbiyot akademiyasi	тошкент тиббиёт академияси
+Toshkent tibbiyot akademiyasi	Тошкент тиббиёт академияси
+...Toshkent,   davlat!!!	...Тошкент,   давлат!!!
+Toshkent davlat	Тошкент давлат
+«Oʻzbekiston» — 2026	«Ўзбекистон» — 2026
+TOSHKENT	ТОШКЕНТ
+Ilmiy jurnal, 2026-yil, 12-son	Илмий журнал, 2026-йил, 12-сон
+Tashkent	Ташкент
+Xomidov	Хомидов
+Khomidov	Кҳомидов
+Jasur	Жасур
+Zhasur	Зҳасур
+Toshkent	Тошкент
+ʻ	ʻ
+yoʻq	йўқ
+yoʻl	йўл
+Yoʻl	Йўл
+Yoʻldosh	Йўлдош
+yoʻtal	йўтал
+ketsa	кеца
+aytsa	айца
+tutsa	туца
+yetsa	еца
+oʻtsa	ўца
+kutsangiz	куцангиз
+aytsangizchi	айцангизчи
+ketsin	кецин
+bitsin	бицин
+oʻqitsin	ўқицин
+eshitsin	эшицин
+ketsinmi	кецинми
+hayotsiz	ҳаёциз
+mehnatsiz	меҳнациз
+otsiz	оциз
+hayotsizlik	ҳаёцизлик
+hayotsizman	ҳаёцизман
+mehnatsevar	меҳнацевар
+militsiya	милиция
+reanimatsiya	реанимация
+natsional	национал
+intubatsiyasiz	интубациясиз
+sotsiologiya	социология
+leykotsit	лейкоцит
+eritrotsit	эритроцит
+trombotsit	тромбоцит
+limfotsit	лимфоцит
+protsent	процент
+platsenta	плацента
+litsey	лицей
+atseton	ацетон
+farmatsevt	фармацевт
+detsibel	децибел
+spetsifik	специфик
+meditsina	медицина
+vaktsina	вакцина
+natsizm	нацизм
+azitromitsin	азитромицин
+glitsin	глицин
+OʻZBEKISTON	ЎЗБЕКИСТОН
+GʻOYA	ҒОЯ
+GʻALLA	ҒАЛЛА
+SOʻM	СЎМ
+YOʻL	ЙЎЛ
+YOʻQ	ЙЎҚ
+boʻyoq	бўёқ
+qoʻyosh	қўёш
+yoz	ёз
+KETSA	КЕЦА
+Hayotsiz	Ҳаёциз
+adabiyotshunos	адабиёцҳунос
+adabiyotshunoslik	адабиёцҳунослик
+sanʼatshunos	санъацҳунос
+tsement	цемент
+tsar	цар
+tsitokin	цитокин
+tsinga	цинга
+operatsiya	операция
+informatsiya	информация
+ratsion	рацион
+patsiyent	пациент
+sotsial	социал
+streptomitsin	стрептомицин
+gentamitsin	гентамицин
+azitromitsinni	азитромицинни
+glitsinning	глициннинг
+mehnatsizligi	меҳнацизлиги
+hayotsizlikni	ҳаёцизликни
+ketsangizlar	кецангизлар
+mehnatsizroq	меҳнацизроқ
+hayotsizsan	ҳаёцизсан
+patsiyentsiz	пациенциз
+levofloksatsin	левофлоксацин
+ofloksatsin	офлоксацин
+moksifloksatsin	моксифлоксацин
+siprofloksatsin	сипрофлоксацин
+levofloksatsinni	левофлоксацинни
+amikatsin	амикацин
+leytsin	лейцин
+izoleytsin	изолейцин
+aktsiz	акциз
+aktsizlar	акцизлар
+aktsizni	акцизни
+kontaktsiz	контакциз
+kontaktsizlik	контакцизлик
+effektsiz	эффекциз
+effektsizligi	эффекцизлиги
+faktsiz	факциз
+proyektsiz	проекциз
+intellektsiz	интеллекциз
+tablitsa	таблица
+tablitsada	таблицада
+teplitsa	теплица
+teplitsalar	теплицалар
+stolitsa	столица
+ulitsa	улица
+bolnitsa	болница
+granitsa	граница
+gostinitsa	гостиница
+bitsa	бица
+oʻqitsa	ўқица
+eshitsa	эшица
+quritsa	қурица
+ilitsa	илица
+tanitsa	таница
+koʻrsatsin	кўрсацин
+yaratsin	ярацин
+oʻrgatsin	ўргацин
+uzatsin	узацин
+qaytsa	қайца
+tortsa	торца
+yurtsiz	юрциз
+MAʼNO	МАЪНО
+SHEʼR	ШЕЪР
+SHAHAR	ШАҲАР
+Shahar	Шаҳар
+Choy	Чой
+CHOY	ЧОЙ
+Gʻalla	Ғалла
+Yer	Ер
+poyezd	поезд
+pyesa	песа
+tezda	тезда
+sirk	сирк
+konsert	консерт
+kompyuter	компютер
+iyun	июн
+Mirzo Ulugʻbek	Мирзо Улуғбек
+Alisher Navoiy	Алишер Навоий
+togʻ	тоғ
+yogʻ	ёғ
+maʼno	маъно
+Isʼhoq	Исҳоқ
+choʻqqi	чўққи
+gʻishtli	ғиштли
+Oʻzbek tili va adabiyoti	Ўзбек тили ва адабиёти
+Ishoq	Ишоқ
+albom	албом
+funksiya	функсия
+revolyutsiya	революция
+borsh	борш
+sʼh	сҳ
+Abu Rayhon Beruniy	Абу Райҳон Беруний
+Samarqand	Самарқанд
+aʼzo	аъзо
+sheʼr	шеър
+O‘zbekiston	Ўзбекистон
+O`zbekiston	Ўзбекистон
+oʻzbek	ўзбек
+yer	ер
+teatr	театр
+Erkin	Эркин
+eshik	эшик
+muallif	муаллиф
+ishoq	ишоқ
+o'zbek	ўзбек
+ma'no	ма'но
+g'alaba	ғалаба
+'salom'	'салом'
+asr	аср
+vaqt	вақт
+gul	гул
+dala	дала
+yozma	ёзма
+jasur	жасур
+zamin	замин
+ilm	илм
+lagan	лаган
+makon	макон
+nur	нур
+paxta	пахта
+raqam	рақам
+sano	сано
+til	тил
+usta	уста
+fan	фан
+xona	хона
+chora	чора
+shamol	шамол
+yulduz	юлдуз
+yashil	яшил
+oʻrik	ўрик
+qalam	қалам
+gʻalaba	ғалаба
+hayot	ҳаёт
+Zahiriddin Muhammad Bobur	Заҳириддин Муҳаммад Бобур
+Surxondaryo	Сурхондарё
+Toʻqqiz	Тўққиз
+Mirzo Ulugʻbek nomidagi Oʻzbekiston Milliy universiteti	Мирзо Улуғбек номидаги Ўзбекистон Миллий университети
+Shoshimova N.	Шошимова Н.
+yo'q	йўқ
+yo‘q	йўқ
+yo’q	йўқ
+yoʼq	йўқ
+yo'l	йўл
+yo‘l	йўл
+yo’l	йўл
+yoʼl	йўл
+Yo'l	Йўл
+Yo‘l	Йўл
+Yo’l	Йўл
+Yoʼl	Йўл
+Yo'ldosh	Йўлдош
+Yo‘ldosh	Йўлдош
+Yo’ldosh	Йўлдош
+Yoʼldosh	Йўлдош
+yo'tal	йўтал
+yo‘tal	йўтал
+yo’tal	йўтал
+yoʼtal	йўтал
+O'ZBEKISTON	ЎЗБЕКИСТОН
+O‘ZBEKISTON	ЎЗБЕКИСТОН
+O’ZBEKISTON	ЎЗБЕКИСТОН
+OʼZBEKISTON	ЎЗБЕКИСТОН
+G'OYA	ҒОЯ
+G‘OYA	ҒОЯ
+G’OYA	ҒОЯ
+GʼOYA	ҒОЯ
+G'ALLA	ҒАЛЛА
+G‘ALLA	ҒАЛЛА
+G’ALLA	ҒАЛЛА
+GʼALLA	ҒАЛЛА
+SO'M	СЎМ
+SO‘M	СЎМ
+SO’M	СЎМ
+SOʼM	СЎМ
+YO'L	ЙЎЛ
+YO‘L	ЙЎЛ
+YO’L	ЙЎЛ
+YOʼL	ЙЎЛ
+YO'Q	ЙЎҚ
+YO‘Q	ЙЎҚ
+YO’Q	ЙЎҚ
+YOʼQ	ЙЎҚ
+tsirk	цирк
+aksiya	аксия
+stansiya	стансия
+kontsert	концерт
+TSEMENT	ЦЕМЕНТ
+Tsement	Цемент
+ISʼHOQ	ИСҲОҚ
+asʼhob	асҳоб
+Isʼhoqov	Исҳоқов
+Yoqut	Ёқут
+Yusuf	Юсуф
+daryo	дарё
+gʻoya	ғоя
+OʻzBEKISTON	ЎзБЕКИСТОН
+McDonald	МcДоналд
+ToshKent	ТошКент
+tOSHKENT	тОШКЕНТ
+AB	АБ
+Ab	Аб
+oʼzbek	ўзбек
+o’zbek	ўзбек
+o‘zbek	ўзбек
+o´zbek	ўзбек
+oʹzbek	ўзбек
+o`zbek	ўзбек
+gʼalaba	ғалаба
+g’alaba	ғалаба
+g‘alaba	ғалаба
+g´alaba	ғалаба
+gʹalaba	ғалаба
+g`alaba	ғалаба
+maʻno	маʻно
+ma’no	ма’но
+ma‘no	ма‘но
+ma´no	ма´но
+maʹno	маʹно
+ma`no	ма`но
+jurʻat	журʻат
+jurʼat	журъат
+jur’at	жур’ат
+jur‘at	жур‘ат
+jur´at	жур´ат
+jurʹat	журʹат
+jur'at	жур'ат
+jur`at	жур`ат
+bogʻ	боғ
+bogʼ	боғ
+bog’	боғ
+bog‘	боғ
+bog´	боғ
+bogʹ	боғ
+bog'	боғ
+bog`	боғ
+O´ZBEKISTON	ЎЗБЕКИСТОН
+OʹZBEKISTON	ЎЗБЕКИСТОН
+O`ZBEKISTON	ЎЗБЕКИСТОН
+‘salom’	‘салом’
+"salom"	"салом"
+Mayer	Маер
+Aliyev	Алиев
+Aliev	Алиев
+Valiyev	Валиев
+Valiev	Валиев
+boʼg	бўг
+Oʼzbekiston	Ўзбекистон
+á	а́
+ó	о́
+ú	у́
+ń	н́
+ı	ı
+Nókis	Но́кис
+áke	а́ке
+úy	у́й
+qońır	қон́ıр
+puls	пулс
+pulsi	пулси
+kalsiy	калсий
+mmol	ммол
+reaksiya	реаксия
+sistit	систит
+sikl	сикл
+asfiksiya	асфиксия
+sitologiya	ситология
+albumin	албумин
+sitologiyasi	ситологияси
+sening	сенинг
+kelgan	келган
+bilan	билан
+subyektiv	субектив
+podyezd	подезд
+premyer	премер
+SpO2	СпО2
+pH	пҲ
+EEG	ЭЭГ
+UTT	УТТ
+B12	Б12
+PaCO2	ПаCО2
+aytsangizgina	айцангизгина
+aytsakkina	айцаккина
+ketsayu	кецаю
+ketsaku	кецаку
+ketsayoq	кецаёқ
+tutsinmikan	туцинмикан
+ketsinu	кецину
+obyekt	обект
+inyeksiya	инексия
+syomka	сёмка
+adyutant	адютант
+moʻjiza	мўжиза
+moʻtabar	мўтабар
+maʼyus	маъюс
+sanʼat	санъат
+taʼsir	таъсир
+moʻtadil	мўтадил
+rahatsizlantiradi	раҳацизлантиради
+10.1234/abcd.5678	10.1234/абcд.5678
+DOI: 10.1234/abcd.5678	ДОИ: 10.1234/абcд.5678
+https://doi.org/10.1234/abcd.5678	ҳттпс://дои.орг/10.1234/абcд.5678
+https://example.org/uz/kitob?id=12&til=uz	ҳттпс://эхампле.орг/уз/китоб?ид=12&тил=уз
+info@example.org	инфо@эхампле.орг
+Yozing: info@example.org	Ёзинг: инфо@эхампле.орг
+Salom, dunyo!	Салом, дунё!
+«Oʻzbekiston»	«Ўзбекистон»
+„Toshkent“	„Тошкент“
+(Toshkent)	(Тошкент)
+Toshkent—Samarqand	Тошкент—Самарқанд
+ Toshkent 	 Тошкент 
+3-sinf	3-синф
+XXI asr	ХХИ аср
+12-son, 3-jild	12-сон, 3-жилд
+ISBN 978-0-00-000000-0	ИСБН 978-0-00-000000-0
+Ali, Vali va Gʻani	Али, Вали ва Ғани
+ISHOQ	ИШОҚ
+oksitotsin	окситоцин
+doksorubitsin	доксорубицин
+rifampitsin	рифампицин
+oksitotsinni	окситоцинни
+rifampitsinga	рифампицинга
+doksorubitsinning	доксорубициннинг
+oʻtsin	ўцин
+yetsin	ецин
+aytsin	айцин
+sabr	сабр
+zarar	зарар
+gʻoz	ғоз
+choy	чой
+Ishonch	Ишонч
+o'rik	ўрик
+Ali Valiyev	Али Валиев
+Alijon	Алижон
+2-son	2-сон
+aeroport	аэропорт
+poeziya	поэзия
+duel	дуэл
+koeffitsiyent	коэффициент
+reemigratsiya	реэмиграция
+siluet	силуэт
+Rafael	Рафаэл
+Alievning	Алиевнинг
+Alieva	Алиева
+Kiev	Киев
+POEZIYA	ПОЭЗИЯ
+Batafsil: https://gazeta.uz/oz/2026/11/05/shahar-chiroqlari/ manzilida.	Батафсил: ҳттпс://газета.уз/оз/2026/11/05/шаҳар-чироқлари/ манзилида.
+www.shahar.uz saytida	www.шаҳар.уз сайтида
+gazeta.uz va kun.uz	газета.уз ва кун.уз
+info@shahar.uz ga yozing	инфо@шаҳар.уз га ёзинг
+doi:10.1234/chashma.2026.01 maqolasi	дои:10.1234/чашма.2026.01 мақоласи
+https://doi.org/10.5555/shox-2026	ҳттпс://дои.орг/10.5555/шох-2026
+10.1007/s00415-026-12345-6 raqamli maqola	10.1007/с00415-026-12345-6 рақамли мақола
+{count} ta kitob	{cоунт} та китоб
+{count, plural, one {# ta shahar} other {# ta shahar}}	{cоунт, плурал, оне {# та шаҳар} отҳер {# та шаҳар}}
+Salom, {name}! Sizda {n, number} ta xabar bor	Салом, {наме}! Сизда {н, нумбер} та хабар бор
+%s ta fayl, %(soni)d ta shahar	%с та файл, %(сони)д та шаҳар
+<b>Shahar</b> <a href="https://shahar.uz">havola</a>	<б>Шаҳар</б> <а ҳреф="ҳттпс://шаҳар.уз">ҳавола</а>
+&nbsp;choy &amp; shakar	&нбсп;чой &амп; шакар
+SpO2 92%, pH 7,35, PaCO2 45 mmHg	СпО2 92%, пҲ 7,35, ПаCО2 45 ммҲг
+McDonald's va iPhone, YouTube	МcДоналд'с ва иПҳоне, ЁуТубе
+AkademTech va AslMatn	АкадемТеч ва АслМатн
+«AKADEMTECH» MChJ	«АКАДЕМТЕЧ» МЧЖ
+AQSh va BMT	АҚШ ва БМТ
+B12 vitamini va eGFR	Б12 витамини ва эГФР
+/home/user/shahar.txt fayli	/ҳоме/усер/шаҳар.тхт файли
+hisobot_shahar.docx faylini oching	ҳисобот_шаҳар.доcх файлини очинг
+kirill/lotin yozuvi	кирилл/лотин ёзуви
+To'raqo'rg'on tumani	Тўрақўрғон тумани
+Tosh­kent	Тош­кент
+shahar​ choy	шаҳар​ чой
+a < b va c > d	а < б ва c > д
+{shahar_soni	{шаҳар_сони
+10ta kitob, 2026yil, 100mg	10та китоб, 2026йил, 100мг
+ToshDU va SamDU	ТошДУ ва СамДУ
+OʻzMU talabasi	ЎзМУ талабаси
+ChatGPT, PhD, AkademID	ЧатГПТ, ПҳД, АкадемИД
+ShAHAR	ШАҲАР
+AQShda va MChJning	АҚШда ва МЧЖнинг
+ToshDUga, SamDUda	ТошДУга, СамДУда
+TerSh	ТерШ
+XIX asr	ХИХ аср
+IV bob, Pyotr I	ИВ боб, Пётр И
+I. Boʻriyev va M. Asadullayev	И. Бўриев ва М. Асадуллаев
+Pyotr I.	Пётр И.
+MIX	МИХ
+CD va DVD, IIII, Xix, XIXda	CД ва ДВД, ИИИИ, Хих, ХИХда
+yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr	январ феврал март апрел май июн июл август сентабр октабр ноябр декабр
+yanvarda fevralda aprelda iyunda iyulda sentabrda sentyabrda oktabrdagi noyabrda dekabrda	январда февралда апрелда июнда июлда сентабрда сентябрда октабрдаги ноябрда декабрда
+SENTABR, Sentyabr, SENTABRda, sentabri	СЕНТАБР, Сентябр, СЕНТАБРда, сентабри
+Martaba, mayda, iyuncha	Мартаба, майда, июнча
+1991-yilning 1-sentabri	1991-йилнинг 1-сентабри
+1956 yil 22 sentabr	1956 йил 22 сентабр
+5 yil ishladi	5 йил ишлади
+1991‑yil 1‑sentabr	1991‑йил 1‑сентабр
+60-yillar, 5-sinf, 39-son	60-йиллар, 5-синф, 39-сон
+1941–1945-yillar, 1990-1991-yillarda, 21–22-noyabr	1941–1945-йиллар, 1990-1991-йилларда, 21–22-ноябр
+8-martda, 9-mayi, 31-dekabrgacha, 15-iyundagi	8-мартда, 9-майи, 31-декабргача, 15-июндаги
+1-YANVAR, 2026-YIL	1-ЯНВАР, 2026-ЙИЛ
+https://x.uz/1991-yil va 1991-yil	ҳттпс://х.уз/1991-йил ва 1991-йил
+01-sentabr, 0991-yil, 12345-yil, 1991  yil, №1991-yil	01-сентабр, 0991-йил, 12345-йил, 1991  йил, №1991-йил
+marganes, neneslar, shpris	марганес, ненеслар, шприс
+V harfi	В ҳарфи
+V asr	В аср
+I jahon urushi	И жаҳон уруши
+Nikolay I	Николай И
+2026 yil	2026 йил
+V–VI asrlar	В–ВИ асрлар
+X–XII asrlarda	Х–ХИИ асрларда
+I-II kurs talabalari	И-ИИ курс талабалари
+I, II va III boblar	И, ИИ ва ИИИ боблар
+I va II jahon urushlari	И ва ИИ жаҳон урушлари
+V va X harflari	В ва Х ҳарфлари
+Lotin V harfi	Лотин В ҳарфи
+D guruhida, M harfi	Д гуруҳида, М ҳарфи
+V-asr, I-jahon urushi	В-аср, И-жаҳон уруши
+I kvartal, I semestr, I smenada	И квартал, И семестр, И сменада
+I oʻrinni egalladi	И ўринни эгаллади
+XX asrning I yarmi	ХХ асрнинг И ярми
+I Xalqaro ilmiy-amaliy konferensiya	И Халқаро илмий-амалий конференсия
+I. Karimov va V. Ivanov	И. Каримов ва В. Иванов
+A, B, C va D toifalar	А, Б, C ва Д тоифалар
+V va X	В ва Х
+Ushbu V va X harflari	Ушбу В ва Х ҳарфлари
+Lotin V, X harflari	Лотин В, Х ҳарфлари
+V – VI asrlar, V - VI asrlar	В – ВИ асрлар, В - ВИ асрлар
+I VA II JAHON URUSHLARI	И ВА ИИ ЖАҲОН УРУШЛАРИ
+X – nomaʼlum, V – tezlik	Х – номаълум, В – тезлик
+Nikolay I, V harfi	Николай И, В ҳарфи

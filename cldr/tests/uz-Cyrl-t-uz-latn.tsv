@@ -1,0 +1,640 @@
+# id	source	expected  (backslash escapes: \\ \t \n \r)
+c0141	a	а
+c0142	A	А
+c0143	baxt	бахт
+c0144	BAXT	БАХТ
+c0145	b	б
+c0146	B	Б
+c0147	tabiat	табиат
+c0148	TABIAT	ТАБИАТ
+c0149	d	д
+c0150	D	Д
+c0151	odam	одам
+c0152	ODAM	ОДАМ
+c0153	e	э
+c0154	E	Э
+c0155	kecha	кеча
+c0156	KECHA	КЕЧА
+c0157	f	ф
+c0158	F	Ф
+c0159	safar	сафар
+c0160	SAFAR	САФАР
+c0161	g	г
+c0162	G	Г
+c0163	bugun	бугун
+c0164	BUGUN	БУГУН
+c0165	h	ҳ
+c0166	H	Ҳ
+c0167	bahor	баҳор
+c0168	BAHOR	БАҲОР
+c0169	i	и
+c0170	I	И
+c0171	kitob	китоб
+c0172	KITOB	КИТОБ
+c0173	j	ж
+c0174	J	Ж
+c0175	ajoyib	ажойиб
+c0176	AJOYIB	АЖОЙИБ
+c0177	k	к
+c0178	K	К
+c0179	bekat	бекат
+c0180	BEKAT	БЕКАТ
+c0181	l	л
+c0182	L	Л
+c0183	olma	олма
+c0184	OLMA	ОЛМА
+c0185	m	м
+c0186	M	М
+c0187	omad	омад
+c0188	OMAD	ОМАД
+c0189	n	н
+c0190	N	Н
+c0191	dunyo	дунё
+c0192	DUNYO	ДУНЁ
+c0193	o	о
+c0194	O	О
+c0195	bola	бола
+c0196	BOLA	БОЛА
+c0197	p	п
+c0198	P	П
+c0199	kapalak	капалак
+c0200	KAPALAK	КАПАЛАК
+c0201	q	қ
+c0202	Q	Қ
+c0203	aql	ақл
+c0204	AQL	АҚЛ
+c0205	r	р
+c0206	R	Р
+c0207	ariq	ариқ
+c0208	ARIQ	АРИҚ
+c0209	s	с
+c0210	S	С
+c0211	asal	асал
+c0212	ASAL	АСАЛ
+c0213	t	т
+c0214	T	Т
+c0215	ota	ота
+c0216	OTA	ОТА
+c0217	u	у
+c0218	U	У
+c0219	bulut	булут
+c0220	BULUT	БУЛУТ
+c0221	v	в
+c0222	V	В
+c0223	darvoza	дарвоза
+c0224	DARVOZA	ДАРВОЗА
+c0225	x	х
+c0226	X	Х
+c0227	axloq	ахлоқ
+c0228	AXLOQ	АХЛОҚ
+c0229	y	й
+c0230	Y	Й
+c0231	maydon	майдон
+c0232	MAYDON	МАЙДОН
+c0233	z	з
+c0234	Z	З
+c0235	ozod	озод
+c0236	OZOD	ОЗОД
+c0237	oʻ	ў
+c0238	Oʻ	Ў
+c0239	koʻz	кўз
+c0240	KOʻZ	КЎЗ
+c0241	gʻ	ғ
+c0242	Gʻ	Ғ
+c0243	bogʻbon	боғбон
+c0244	BOGʻBON	БОҒБОН
+c0245	sh	ш
+c0246	Sh	Ш
+c0247	SH	Ш
+c0248	boshqa	бошқа
+c0249	BOSHQA	БОШҚА
+c0250	ch	ч
+c0251	Ch	Ч
+c0252	CH	Ч
+c0253	ochiq	очиқ
+c0254	OCHIQ	ОЧИҚ
+c0271	ʼ	Ъ
+c0276	Shoshimova	Шошимова
+c0278	SHOSHIMOVA	ШОШИМОВА
+c0281	Chorshanbiyev	Чоршанбиев
+c0284	Gʻafurov	Ғафуров
+c0285	G'afurov	Ғафуров
+c0287	Gafurov	Гафуров
+c0288	Oʻzbekiston	Ўзбекистон
+c0289	O'zbekiston	Ўзбекистон
+c0290	O’zbekiston	Ўзбекистон
+c0293	Toshkent davlat universiteti	Тошкент давлат университети
+c0295	ilmiy tadqiqot	илмий тадқиқот
+c0296	Ilmiy Tadqiqot	Илмий Тадқиқот
+c0300	Qashqadaryo	Қашқадарё
+c0303	Ulugʻbek	Улуғбек
+c0305	ozbekiston 2026	озбекистон 2026
+c0306	toshkent	тошкент
+c0307	ilmiy jurnal 2026 yil 12 son	илмий журнал 2026 йил 12 сон
+c0308	ab	аб
+c0309	ozbekiston	озбекистон
+c0310	Oʻzbekiston Respublikasi	Ўзбекистон Республикаси
+c0311	ozbekiston respublikasi	озбекистон республикаси
+c0315	toshkent tibbiyot akademiyasi	тошкент тиббиёт академияси
+c0316	Toshkent tibbiyot akademiyasi	Тошкент тиббиёт академияси
+c0320	...Toshkent,   davlat!!!	...Тошкент,   давлат!!!
+c0321	Toshkent davlat	Тошкент давлат
+c0322	«Oʻzbekiston» — 2026	«Ўзбекистон» — 2026
+c0323	TOSHKENT	ТОШКЕНТ
+c0325	Ilmiy jurnal, 2026-yil, 12-son	Илмий журнал, 2026-йил, 12-сон
+c0326	Tashkent	Ташкент
+c0329	Xomidov	Хомидов
+c0330	Khomidov	Кҳомидов
+c0331	Jasur	Жасур
+c0332	Zhasur	Зҳасур
+c0335	Toshkent	Тошкент
+c0339	ʻ	ʻ
+c0343	yoʻq	йўқ
+c0345	yoʻl	йўл
+c0347	Yoʻl	Йўл
+c0349	Yoʻldosh	Йўлдош
+c0351	yoʻtal	йўтал
+c0353	ketsa	кеца
+c0355	aytsa	айца
+c0357	tutsa	туца
+c0359	yetsa	еца
+c0361	oʻtsa	ўца
+c0363	kutsangiz	куцангиз
+c0365	aytsangizchi	айцангизчи
+c0367	ketsin	кецин
+c0369	bitsin	бицин
+c0371	oʻqitsin	ўқицин
+c0373	eshitsin	эшицин
+c0375	ketsinmi	кецинми
+c0377	hayotsiz	ҳаёциз
+c0379	mehnatsiz	меҳнациз
+c0381	otsiz	оциз
+c0383	hayotsizlik	ҳаёцизлик
+c0385	hayotsizman	ҳаёцизман
+c0387	mehnatsevar	меҳнацевар
+c0389	militsiya	милиция
+c0390	reanimatsiya	реанимация
+c0392	natsional	национал
+c0394	intubatsiyasiz	интубациясиз
+c0396	sotsiologiya	социология
+c0398	leykotsit	лейкоцит
+c0400	eritrotsit	эритроцит
+c0402	trombotsit	тромбоцит
+c0404	limfotsit	лимфоцит
+c0406	protsent	процент
+c0408	platsenta	плацента
+c0410	litsey	лицей
+c0412	atseton	ацетон
+c0414	farmatsevt	фармацевт
+c0416	detsibel	децибел
+c0418	spetsifik	специфик
+c0420	meditsina	медицина
+c0422	vaktsina	вакцина
+c0424	natsizm	нацизм
+c0426	azitromitsin	азитромицин
+c0428	glitsin	глицин
+c0440	OʻZBEKISTON	ЎЗБЕКИСТОН
+c0442	GʻOYA	ҒОЯ
+c0444	GʻALLA	ҒАЛЛА
+c0446	SOʻM	СЎМ
+c0448	YOʻL	ЙЎЛ
+c0450	YOʻQ	ЙЎҚ
+c0454	boʻyoq	бўёқ
+c0456	qoʻyosh	қўёш
+c0458	yoz	ёз
+c0460	KETSA	КЕЦА
+c0461	Hayotsiz	Ҳаёциз
+c0462	adabiyotshunos	адабиёцҳунос
+c0463	adabiyotshunoslik	адабиёцҳунослик
+c0465	sanʼatshunos	санъацҳунос
+c0467	tsement	цемент
+c0469	tsar	цар
+c0471	tsitokin	цитокин
+c0473	tsinga	цинга
+c0475	operatsiya	операция
+c0477	informatsiya	информация
+c0479	ratsion	рацион
+c0481	patsiyent	пациент
+c0483	sotsial	социал
+c0485	streptomitsin	стрептомицин
+c0487	gentamitsin	гентамицин
+c0489	azitromitsinni	азитромицинни
+c0491	glitsinning	глициннинг
+c0493	mehnatsizligi	меҳнацизлиги
+c0495	hayotsizlikni	ҳаёцизликни
+c0497	ketsangizlar	кецангизлар
+c0499	mehnatsizroq	меҳнацизроқ
+c0501	hayotsizsan	ҳаёцизсан
+c0503	patsiyentsiz	пациенциз
+c0505	levofloksatsin	левофлоксацин
+c0506	ofloksatsin	офлоксацин
+c0508	moksifloksatsin	моксифлоксацин
+c0510	siprofloksatsin	сипрофлоксацин
+c0512	levofloksatsinni	левофлоксацинни
+c0514	amikatsin	амикацин
+c0515	leytsin	лейцин
+c0517	izoleytsin	изолейцин
+c0519	aktsiz	акциз
+c0521	aktsizlar	акцизлар
+c0523	aktsizni	акцизни
+c0525	kontaktsiz	контакциз
+c0527	kontaktsizlik	контакцизлик
+c0529	effektsiz	эффекциз
+c0531	effektsizligi	эффекцизлиги
+c0533	faktsiz	факциз
+c0535	proyektsiz	проекциз
+c0537	intellektsiz	интеллекциз
+c0539	tablitsa	таблица
+c0540	tablitsada	таблицада
+c0542	teplitsa	теплица
+c0543	teplitsalar	теплицалар
+c0545	stolitsa	столица
+c0547	ulitsa	улица
+c0548	bolnitsa	болница
+c0550	granitsa	граница
+c0552	gostinitsa	гостиница
+c0554	bitsa	бица
+c0556	oʻqitsa	ўқица
+c0558	eshitsa	эшица
+c0560	quritsa	қурица
+c0562	ilitsa	илица
+c0564	tanitsa	таница
+c0566	koʻrsatsin	кўрсацин
+c0568	yaratsin	ярацин
+c0570	oʻrgatsin	ўргацин
+c0572	uzatsin	узацин
+c0574	qaytsa	қайца
+c0576	tortsa	торца
+c0578	yurtsiz	юрциз
+c0582	MAʼNO	МАЪНО
+c0583	SHEʼR	ШЕЪР
+c0584	SHAHAR	ШАҲАР
+c0585	Shahar	Шаҳар
+c0587	Choy	Чой
+c0589	CHOY	ЧОЙ
+c0591	Gʻalla	Ғалла
+c0594	Yer	Ер
+c0596	poyezd	поезд
+c0598	pyesa	песа
+c0600	tezda	тезда
+c0602	sirk	сирк
+c0604	konsert	консерт
+c0606	kompyuter	компютер
+c0608	iyun	июн
+c0609	Mirzo Ulugʻbek	Мирзо Улуғбек
+c0610	Alisher Navoiy	Алишер Навоий
+c0611	togʻ	тоғ
+c0612	yogʻ	ёғ
+c0613	maʼno	маъно
+c0614	Isʼhoq	Исҳоқ
+c0615	choʻqqi	чўққи
+c0616	gʻishtli	ғиштли
+c0617	Oʻzbek tili va adabiyoti	Ўзбек тили ва адабиёти
+c0635	Ishoq	Ишоқ
+c0638	albom	албом
+c0640	funksiya	функсия
+c0641	revolyutsiya	революция
+c0645	borsh	борш
+c0649	sʼh	сҳ
+c0650	Abu Rayhon Beruniy	Абу Райҳон Беруний
+c0651	Samarqand	Самарқанд
+c0654	aʼzo	аъзо
+c0655	sheʼr	шеър
+c0658	O‘zbekiston	Ўзбекистон
+c0659	O`zbekiston	Ўзбекистон
+c0662	oʻzbek	ўзбек
+c0666	yer	ер
+c0668	teatr	театр
+c0669	Erkin	Эркин
+c0670	eshik	эшик
+c0672	muallif	муаллиф
+c0674	ishoq	ишоқ
+c0675	o'zbek	ўзбек
+c0676	ma'no	ма'но
+c0677	g'alaba	ғалаба
+c0678	'salom'	'салом'
+c0682	asr	аср
+c0684	vaqt	вақт
+c0686	gul	гул
+c0688	dala	дала
+c0690	yozma	ёзма
+c0692	jasur	жасур
+c0694	zamin	замин
+c0696	ilm	илм
+c0698	lagan	лаган
+c0700	makon	макон
+c0702	nur	нур
+c0704	paxta	пахта
+c0706	raqam	рақам
+c0708	sano	сано
+c0710	til	тил
+c0712	usta	уста
+c0714	fan	фан
+c0716	xona	хона
+c0718	chora	чора
+c0721	shamol	шамол
+c0724	yulduz	юлдуз
+c0725	yashil	яшил
+c0728	oʻrik	ўрик
+c0731	qalam	қалам
+c0732	gʻalaba	ғалаба
+c0734	hayot	ҳаёт
+c0735	Zahiriddin Muhammad Bobur	Заҳириддин Муҳаммад Бобур
+c0736	Surxondaryo	Сурхондарё
+c0738	Toʻqqiz	Тўққиз
+c0741	Mirzo Ulugʻbek nomidagi Oʻzbekiston Milliy universiteti	Мирзо Улуғбек номидаги Ўзбекистон Миллий университети
+c0744	Shoshimova N.	Шошимова Н.
+c0746	yo'q	йўқ
+c0747	yo‘q	йўқ
+c0748	yo’q	йўқ
+c0749	yoʼq	йўқ
+c0750	yo'l	йўл
+c0751	yo‘l	йўл
+c0752	yo’l	йўл
+c0753	yoʼl	йўл
+c0754	Yo'l	Йўл
+c0755	Yo‘l	Йўл
+c0756	Yo’l	Йўл
+c0757	Yoʼl	Йўл
+c0758	Yo'ldosh	Йўлдош
+c0759	Yo‘ldosh	Йўлдош
+c0760	Yo’ldosh	Йўлдош
+c0761	Yoʼldosh	Йўлдош
+c0762	yo'tal	йўтал
+c0763	yo‘tal	йўтал
+c0764	yo’tal	йўтал
+c0765	yoʼtal	йўтал
+c0766	O'ZBEKISTON	ЎЗБЕКИСТОН
+c0767	O‘ZBEKISTON	ЎЗБЕКИСТОН
+c0768	O’ZBEKISTON	ЎЗБЕКИСТОН
+c0769	OʼZBEKISTON	ЎЗБЕКИСТОН
+c0770	G'OYA	ҒОЯ
+c0771	G‘OYA	ҒОЯ
+c0772	G’OYA	ҒОЯ
+c0773	GʼOYA	ҒОЯ
+c0774	G'ALLA	ҒАЛЛА
+c0775	G‘ALLA	ҒАЛЛА
+c0776	G’ALLA	ҒАЛЛА
+c0777	GʼALLA	ҒАЛЛА
+c0778	SO'M	СЎМ
+c0779	SO‘M	СЎМ
+c0780	SO’M	СЎМ
+c0781	SOʼM	СЎМ
+c0782	YO'L	ЙЎЛ
+c0783	YO‘L	ЙЎЛ
+c0784	YO’L	ЙЎЛ
+c0785	YOʼL	ЙЎЛ
+c0786	YO'Q	ЙЎҚ
+c0787	YO‘Q	ЙЎҚ
+c0788	YO’Q	ЙЎҚ
+c0789	YOʼQ	ЙЎҚ
+c0839	tsirk	цирк
+c0840	aksiya	аксия
+c0841	stansiya	стансия
+c0842	kontsert	концерт
+c0843	TSEMENT	ЦЕМЕНТ
+c0844	Tsement	Цемент
+c0847	ISʼHOQ	ИСҲОҚ
+c0848	asʼhob	асҳоб
+c0849	Isʼhoqov	Исҳоқов
+c0866	Yoqut	Ёқут
+c0867	Yusuf	Юсуф
+c0868	daryo	дарё
+c0869	gʻoya	ғоя
+c0870	OʻzBEKISTON	ЎзБЕКИСТОН
+c0872	McDonald	МcДоналд
+c0873	ToshKent	ТошКент
+c0874	tOSHKENT	тОШКЕНТ
+c0875	AB	АБ
+c0876	Ab	Аб
+c0877	oʼzbek	ўзбек
+c0878	o’zbek	ўзбек
+c0879	o‘zbek	ўзбек
+c0880	o´zbek	ўзбек
+c0881	oʹzbek	ўзбек
+c0882	o`zbek	ўзбек
+c0883	gʼalaba	ғалаба
+c0884	g’alaba	ғалаба
+c0885	g‘alaba	ғалаба
+c0886	g´alaba	ғалаба
+c0887	gʹalaba	ғалаба
+c0888	g`alaba	ғалаба
+c0889	maʻno	маʻно
+c0890	ma’no	ма’но
+c0891	ma‘no	ма‘но
+c0892	ma´no	ма´но
+c0893	maʹno	маʹно
+c0894	ma`no	ма`но
+c0895	jurʻat	журʻат
+c0896	jurʼat	журъат
+c0897	jur’at	жур’ат
+c0898	jur‘at	жур‘ат
+c0899	jur´at	жур´ат
+c0900	jurʹat	журʹат
+c0901	jur'at	жур'ат
+c0902	jur`at	жур`ат
+c0903	bogʻ	боғ
+c0904	bogʼ	боғ
+c0905	bog’	боғ
+c0906	bog‘	боғ
+c0907	bog´	боғ
+c0908	bogʹ	боғ
+c0909	bog'	боғ
+c0910	bog`	боғ
+c0911	O´ZBEKISTON	ЎЗБЕКИСТОН
+c0912	OʹZBEKISTON	ЎЗБЕКИСТОН
+c0913	O`ZBEKISTON	ЎЗБЕКИСТОН
+c0914	‘salom’	‘салом’
+c0915	"salom"	"салом"
+c0916	Mayer	Маер
+c0917	Aliyev	Алиев
+c0918	Aliev	Алиев
+c0921	Valiyev	Валиев
+c0922	Valiev	Валиев
+c0923	boʼg	бўг
+c0924	Oʼzbekiston	Ўзбекистон
+c0944	á	а́
+c0945	ó	о́
+c0946	ú	у́
+c0947	ń	н́
+c0948	ı	ı
+c0949	Nókis	Но́кис
+c0950	áke	а́ке
+c0951	úy	у́й
+c0952	qońır	қон́ıр
+c0953	puls	пулс
+c0954	pulsi	пулси
+c0955	kalsiy	калсий
+c0956	mmol	ммол
+c0961	reaksiya	реаксия
+c0962	sistit	систит
+c0963	sikl	сикл
+c0964	asfiksiya	асфиксия
+c0969	sitologiya	ситология
+c0970	albumin	албумин
+c0971	sitologiyasi	ситологияси
+c0972	sening	сенинг
+c0973	kelgan	келган
+c0974	bilan	билан
+c0978	subyektiv	субектив
+c0979	podyezd	подезд
+c0980	premyer	премер
+c0984	SpO2	СпО2
+c0985	pH	пҲ
+c0986	EEG	ЭЭГ
+c0987	UTT	УТТ
+c0990	B12	Б12
+c0991	PaCO2	ПаCО2
+c0992	aytsangizgina	айцангизгина
+c0993	aytsakkina	айцаккина
+c0994	ketsayu	кецаю
+c0995	ketsaku	кецаку
+c0996	ketsayoq	кецаёқ
+c0997	tutsinmikan	туцинмикан
+c0998	ketsinu	кецину
+c1012	obyekt	обект
+c1013	inyeksiya	инексия
+c1014	syomka	сёмка
+c1015	adyutant	адютант
+c1016	moʻjiza	мўжиза
+c1017	moʻtabar	мўтабар
+c1018	maʼyus	маъюс
+c1019	sanʼat	санъат
+c1020	taʼsir	таъсир
+c1021	moʻtadil	мўтадил
+c1023	rahatsizlantiradi	раҳацизлантиради
+c1031	10.1234/abcd.5678	10.1234/абcд.5678
+c1032	DOI: 10.1234/abcd.5678	ДОИ: 10.1234/абcд.5678
+c1033	https://doi.org/10.1234/abcd.5678	ҳттпс://дои.орг/10.1234/абcд.5678
+c1034	https://example.org/uz/kitob?id=12&til=uz	ҳттпс://эхампле.орг/уз/китоб?ид=12&тил=уз
+c1035	info@example.org	инфо@эхампле.орг
+c1036	Yozing: info@example.org	Ёзинг: инфо@эхампле.орг
+c1038	Salom, dunyo!	Салом, дунё!
+c1040	«Oʻzbekiston»	«Ўзбекистон»
+c1042	„Toshkent“	„Тошкент“
+c1043	(Toshkent)	(Тошкент)
+c1044	Toshkent—Samarqand	Тошкент—Самарқанд
+c1051	Toshkent\nSamarqand	Тошкент\nСамарқанд
+c1053	Birinchi qator\r\nIkkinchi qator	Биринчи қатор\r\nИккинчи қатор
+c1054	Bir\n\nIkki	Бир\n\nИкки
+c1055	Toshkent\tSamarqand	Тошкент\tСамарқанд
+c1061	 Toshkent 	 Тошкент 
+c1062	3-sinf	3-синф
+c1063	XXI asr	ХХИ аср
+c1065	12-son, 3-jild	12-сон, 3-жилд
+c1066	ISBN 978-0-00-000000-0	ИСБН 978-0-00-000000-0
+c1067	Ali, Vali va Gʻani	Али, Вали ва Ғани
+c1085	ISHOQ	ИШОҚ
+c1093	oksitotsin	окситоцин
+c1094	doksorubitsin	доксорубицин
+c1095	rifampitsin	рифампицин
+c1096	oksitotsinni	окситоцинни
+c1097	rifampitsinga	рифампицинга
+c1098	doksorubitsinning	доксорубициннинг
+c1099	oʻtsin	ўцин
+c1100	yetsin	ецин
+c1101	aytsin	айцин
+c1102	sabr	сабр
+c1104	zarar	зарар
+c1105	gʻoz	ғоз
+c1106	choy	чой
+c1107	Ishonch	Ишонч
+c1108	o'rik	ўрик
+c1115	Ali Valiyev	Али Валиев
+c1116	Alijon	Алижон
+c1117	2-son	2-сон
+c1122	aeroport	аэропорт
+c1123	poeziya	поэзия
+c1124	duel	дуэл
+c1125	koeffitsiyent	коэффициент
+c1126	reemigratsiya	реэмиграция
+c1127	siluet	силуэт
+c1128	Rafael	Рафаэл
+c1129	Alievning	Алиевнинг
+c1130	Alieva	Алиева
+c1131	Kiev	Киев
+c1132	POEZIYA	ПОЭЗИЯ
+c1140	Batafsil: https://gazeta.uz/oz/2026/11/05/shahar-chiroqlari/ manzilida.	Батафсил: ҳттпс://газета.уз/оз/2026/11/05/шаҳар-чироқлари/ манзилида.
+c1141	www.shahar.uz saytida	www.шаҳар.уз сайтида
+c1142	gazeta.uz va kun.uz	газета.уз ва кун.уз
+c1143	info@shahar.uz ga yozing	инфо@шаҳар.уз га ёзинг
+c1144	doi:10.1234/chashma.2026.01 maqolasi	дои:10.1234/чашма.2026.01 мақоласи
+c1145	https://doi.org/10.5555/shox-2026	ҳттпс://дои.орг/10.5555/шох-2026
+c1146	10.1007/s00415-026-12345-6 raqamli maqola	10.1007/с00415-026-12345-6 рақамли мақола
+c1147	{count} ta kitob	{cоунт} та китоб
+c1148	{count, plural, one {# ta shahar} other {# ta shahar}}	{cоунт, плурал, оне {# та шаҳар} отҳер {# та шаҳар}}
+c1149	Salom, {name}! Sizda {n, number} ta xabar bor	Салом, {наме}! Сизда {н, нумбер} та хабар бор
+c1150	%s ta fayl, %(soni)d ta shahar	%с та файл, %(сони)д та шаҳар
+c1151	<b>Shahar</b> <a href="https://shahar.uz">havola</a>	<б>Шаҳар</б> <а ҳреф="ҳттпс://шаҳар.уз">ҳавола</а>
+c1152	&nbsp;choy &amp; shakar	&нбсп;чой &амп; шакар
+c1153	SpO2 92%, pH 7,35, PaCO2 45 mmHg	СпО2 92%, пҲ 7,35, ПаCО2 45 ммҲг
+c1154	McDonald's va iPhone, YouTube	МcДоналд'с ва иПҳоне, ЁуТубе
+c1155	AkademTech va AslMatn	АкадемТеч ва АслМатн
+c1156	«AKADEMTECH» MChJ	«АКАДЕМТЕЧ» МЧЖ
+c1157	AQSh va BMT	АҚШ ва БМТ
+c1158	B12 vitamini va eGFR	Б12 витамини ва эГФР
+c1159	/home/user/shahar.txt fayli	/ҳоме/усер/шаҳар.тхт файли
+c1160	hisobot_shahar.docx faylini oching	ҳисобот_шаҳар.доcх файлини очинг
+c1161	kirill/lotin yozuvi	кирилл/лотин ёзуви
+c1163	To'raqo'rg'on tumani	Тўрақўрғон тумани
+c1164	Tosh­kent	Тош­кент
+c1165	shahar​ choy	шаҳар​ чой
+c1166	a < b va c > d	а < б ва c > д
+c1167	{shahar_soni	{шаҳар_сони
+c1168	10ta kitob, 2026yil, 100mg	10та китоб, 2026йил, 100мг
+c1169	ToshDU va SamDU	ТошДУ ва СамДУ
+c1171	OʻzMU talabasi	ЎзМУ талабаси
+c1172	ChatGPT, PhD, AkademID	ЧатГПТ, ПҳД, АкадемИД
+c1175	ShAHAR	ШАҲАР
+c1176	AQShda va MChJning	АҚШда ва МЧЖнинг
+c1178	ToshDUga, SamDUda	ТошДУга, СамДУда
+c1179	TerSh	ТерШ
+c1189	XIX asr	ХИХ аср
+c1190	IV bob, Pyotr I	ИВ боб, Пётр И
+c1191	I. Boʻriyev va M. Asadullayev	И. Бўриев ва М. Асадуллаев
+c1192	Pyotr I.	Пётр И.
+c1193	MIX	МИХ
+c1195	CD va DVD, IIII, Xix, XIXda	CД ва ДВД, ИИИИ, Хих, ХИХда
+c1199	yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr	январ феврал март апрел май июн июл август сентабр октабр ноябр декабр
+c1200	yanvarda fevralda aprelda iyunda iyulda sentabrda sentyabrda oktabrdagi noyabrda dekabrda	январда февралда апрелда июнда июлда сентабрда сентябрда октабрдаги ноябрда декабрда
+c1201	SENTABR, Sentyabr, SENTABRda, sentabri	СЕНТАБР, Сентябр, СЕНТАБРда, сентабри
+c1202	Martaba, mayda, iyuncha	Мартаба, майда, июнча
+c1203	1991-yilning 1-sentabri	1991-йилнинг 1-сентабри
+c1206	1956 yil 22 sentabr	1956 йил 22 сентабр
+c1207	5 yil ishladi	5 йил ишлади
+c1210	1991‑yil 1‑sentabr	1991‑йил 1‑сентабр
+c1212	60-yillar, 5-sinf, 39-son	60-йиллар, 5-синф, 39-сон
+c1216	1941–1945-yillar, 1990-1991-yillarda, 21–22-noyabr	1941–1945-йиллар, 1990-1991-йилларда, 21–22-ноябр
+c1217	8-martda, 9-mayi, 31-dekabrgacha, 15-iyundagi	8-мартда, 9-майи, 31-декабргача, 15-июндаги
+c1218	1-YANVAR, 2026-YIL	1-ЯНВАР, 2026-ЙИЛ
+c1219	https://x.uz/1991-yil va 1991-yil	ҳттпс://х.уз/1991-йил ва 1991-йил
+c1220	01-sentabr, 0991-yil, 12345-yil, 1991  yil, №1991-yil	01-сентабр, 0991-йил, 12345-йил, 1991  йил, №1991-йил
+c1226	marganes, neneslar, shpris	марганес, ненеслар, шприс
+c1227	V harfi	В ҳарфи
+c1228	V asr	В аср
+c1229	I jahon urushi	И жаҳон уруши
+c1230	Nikolay I	Николай И
+c1231	X	Х
+c1232	2026 yil	2026 йил
+c1234	V–VI asrlar	В–ВИ асрлар
+c1235	X–XII asrlarda	Х–ХИИ асрларда
+c1236	I-II kurs talabalari	И-ИИ курс талабалари
+c1237	I, II va III boblar	И, ИИ ва ИИИ боблар
+c1238	I va II jahon urushlari	И ва ИИ жаҳон урушлари
+c1239	V va X harflari	В ва Х ҳарфлари
+c1240	Lotin V harfi	Лотин В ҳарфи
+c1241	D guruhida, M harfi	Д гуруҳида, М ҳарфи
+c1242	V-asr, I-jahon urushi	В-аср, И-жаҳон уруши
+c1243	I kvartal, I semestr, I smenada	И квартал, И семестр, И сменада
+c1244	I oʻrinni egalladi	И ўринни эгаллади
+c1245	XX asrning I yarmi	ХХ асрнинг И ярми
+c1246	I Xalqaro ilmiy-amaliy konferensiya	И Халқаро илмий-амалий конференсия
+c1247	I. Karimov va V. Ivanov	И. Каримов ва В. Иванов
+c1248	A, B, C va D toifalar	А, Б, C ва Д тоифалар
+c1249	V va X	В ва Х
+c1251	Ushbu V va X harflari	Ушбу В ва Х ҳарфлари
+c1252	Lotin V, X harflari	Лотин В, Х ҳарфлари
+c1253	V – VI asrlar, V - VI asrlar	В – ВИ асрлар, В - ВИ асрлар
+c1254	I VA II JAHON URUSHLARI	И ВА ИИ ЖАҲОН УРУШЛАРИ
+c1255	X – nomaʼlum, V – tezlik	Х – номаълум, В – тезлик
+c1256	Nikolay I, V harfi	Николай И, В ҳарфи

@@ -24,6 +24,11 @@ What it checks:
 4. Round trips: Cyrillic -> 2026 -> Cyrillic, and 2026 -> 1995 -> 2026.
 5. The proposed collations order the alphabet words the same way as the
    library's ``sort_key``.
+6. ``proposed/uz_Cyrl-uz_Latn.xml``, the existing 1995 transform with its six
+   defects fixed (CLDR ticket 1): it differs from the existing one only where
+   a defect is, in both directions; the round trip Cyrillic -> 1995 ->
+   Cyrillic and the count of э where the library writes е, both for the
+   existing rules and the proposed ones, on the same inputs in one run.
 
 With ``--write-tests`` it writes the test files in ``tests/``.
 """
@@ -32,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import difflib
 import inspect
 import json
 import re
@@ -330,6 +336,78 @@ def main() -> int:
     failures += lc["unexplained"]
     report.append("")
 
+    # 6. Ticket 1: the existing 1995 transform with its six defects fixed.
+    section("Ticket 1: proposed/uz_Cyrl-uz_Latn.xml (1995) against the existing transform")
+    new_c_l = transliterator(HERE / "proposed" / "uz_Cyrl-uz_Latn.xml", FWD)
+    new_l_c = transliterator(HERE / "proposed" / "uz_Cyrl-uz_Latn.xml", REV)
+    tests_c_95, tests_95_c = [], []
+    fwd_kinds: collections.Counter[str] = collections.Counter()
+    rt_old = rt_new = n_cyr = 0
+    for cid, text, r in cases:
+        if r["detect_script"] != "cyrillic" or r["script_class"] == "mixed":
+            continue
+        n_cyr += 1
+        old, new = old_c_l.transliterate(text), new_c_l.transliterate(text)
+        tests_c_95.append((cid, text, new))
+        rt_old += old_l_c.transliterate(old) == text
+        rt_new += new_l_c.transliterate(new) == text
+        if old == new:
+            continue
+        low = text.lower()
+        if "сҳ" in low:
+            kind = "3: с + ҳ"
+        elif "ьо" in low:
+            kind = "6: ь before о"
+        elif old.lower() == new.lower():
+            kind = "4: a capital written with two letters"
+        else:
+            kind = "unexplained"
+        fwd_kinds[kind] += 1
+        report.append(f"- Cyrillic -> 1995 {cid} [{kind}]: {text!r} -> existing {old!r}, proposed {new!r}")
+    report.append(f"Cyrillic -> 1995: {n_cyr} inputs, {sum(fwd_kinds.values())} differ from the existing transform — " +
+                  (", ".join(f"{k}: {v}" for k, v in sorted(fwd_kinds.items())) or "none"))
+    report.append(f"Cyrillic -> 1995 -> Cyrillic: existing {rt_old} of {n_cyr} come back unchanged, proposed {rt_new} of {n_cyr}")
+    failures += fwd_kinds["unexplained"]
+
+    def e_for_ye(got: str, lib: str) -> bool:
+        """An э (Э) where the library writes е (Е): defect 1."""
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, got, lib, autojunk=False).get_opcodes():
+            if tag == "replace" and set(got[i1:i2]) & set("эЭ") and set(lib[j1:j2]) & set("еЕ"):
+                return True
+        return False
+
+    rev_kinds: collections.Counter[str] = collections.Counter()
+    n_lat = e_old = e_new = 0
+    for cid, text, r in cases:
+        if r["detect_script"] != "latin_1995" or r["script_class"] == "mixed" \
+                or not any(ch.isalpha() for ch in text):
+            continue
+        n_lat += 1
+        old, new = old_l_c.transliterate(text), new_l_c.transliterate(text)
+        tests_95_c.append((cid, text, new))
+        lib = r["to_cyrillic"]
+        e_old += e_for_ye(old, lib)
+        e_new += e_for_ye(new, lib)
+        if old == new:
+            continue
+        if re.search("[oOgG][ʼ‘’'`´ʹ]", text):
+            kind = "5: an apostrophe after o or g"
+        elif re.search("[yY][oO]ʻ", text):
+            kind = "2: y before oʻ"
+        elif "sʼh" in text.lower():
+            kind = "3: s + ʼ + h"
+        elif old.replace("э", "е").replace("Э", "Е") == new.replace("э", "е").replace("Э", "Е"):
+            kind = "1: e after a consonant"
+        else:
+            kind = "unexplained"
+        rev_kinds[kind] += 1
+        report.append(f"- 1995 -> Cyrillic {cid} [{kind}]: {text!r} -> existing {old!r}, proposed {new!r}")
+    report.append(f"1995 -> Cyrillic: {n_lat} inputs with letters, {sum(rev_kinds.values())} differ from the existing transform — " +
+                  (", ".join(f"{k}: {v}" for k, v in sorted(rev_kinds.items())) or "none"))
+    report.append(f"э where the library writes е (defect 1): existing {e_old} of {n_lat}, proposed {e_new} of {n_lat}")
+    failures += rev_kinds["unexplained"]
+    report.append("")
+
     # 5. Collation.
     section("Collation against the library's sort_key")
     col = HERE / "collation"
@@ -394,6 +472,8 @@ def main() -> int:
     files["uz-Latn-1995-t-uz-latn-2026.tsv"] = tsv(tests_26_95)
     files["uz-Latn-2026-t-uz-cyrl.tsv"] = tsv(tests_c_26)
     files["uz-Cyrl-t-uz-latn-2026.tsv"] = tsv(tests_26_c)
+    files["uz-Latn-t-uz-cyrl.tsv"] = tsv(tests_c_95)
+    files["uz-Cyrl-t-uz-latn.tsv"] = tsv(tests_95_c)
 
     # The same cases in CLDR's common/testData/transforms format: source TAB
     # expected, no header; cases with a tab or a line break are left out.
@@ -410,6 +490,8 @@ def main() -> int:
     files["cldr/uz-Latn-1995-t-uz-Latn-2026.txt"] = cldr(tests_26_95)
     files["cldr/uz-Latn-2026-t-uz-Cyrl.txt"] = cldr(tests_c_26)
     files["cldr/uz-Cyrl-t-uz-Latn-2026.txt"] = cldr(tests_26_c)
+    files["cldr/uz-Latn-t-uz-Cyrl.txt"] = cldr(tests_c_95)
+    files["cldr/uz-Cyrl-t-uz-Latn.txt"] = cldr(tests_95_c)
     for key, label, name in (("latin_2026", "A", "collation-uz-latn-2026-option-a.txt"),
                              ("latin_2026", "B", "collation-uz-latn-2026-option-b.txt"),
                              ("latin_1995", "A", "collation-uz-latn-1995.txt"),
