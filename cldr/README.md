@@ -209,8 +209,8 @@ choice is CLDR's; the library's behaviour is documented in its README.
 ## Defects in the existing `uz` transforms
 
 Outside the 2026 proposal, but found by the same check. All are in the current
-`uz_Cyrl-uz_Latn` (CLDR `main`, 8 November 2026; identical to the one in ICU
-74.2 on all 1188 inputs, both directions):
+`uz_Cyrl-uz_Latn` (CLDR `main`, unchanged from 8 November to 4 December 2026;
+identical to the one in ICU 74.2 on all 1256 golden inputs, both directions):
 
 1. Latin → Cyrillic writes e as э after a consonant too: tezda → тэзда,
    Oʻzbekiston → Ўзбэкистон, kelajak → кэлажак. Of 639 golden 1995 inputs
