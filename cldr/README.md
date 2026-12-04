@@ -4,7 +4,9 @@ Prepared by AkademTranslit (AkademTech) on 8 November 2026 as the data for a
 CLDR ticket. The ticket and the proposal text are AkademTech's; this folder
 holds the rules, the tests and the measurements behind them. The results,
 the test files and the check were brought up to `akademtranslit` 0.3.2 on
-26 November 2026; the transforms and collations are unchanged.
+26 November 2026; the transforms and collations are unchanged. On 4 December
+2026 `proposed/` was added: the existing 1995 transform with its six defects
+fixed and nothing else changed, for a ticket of its own (see "Ticket 1").
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -28,6 +30,7 @@ CLDR today has the 1995 orthography only.
 | `tests/check-report.txt` | the output of the check below |
 | `tools/check_cldr.py` | the check |
 | `reference/` | the current CLDR files these build on, unchanged |
+| `proposed/uz_Cyrl-uz_Latn.xml` | ticket 1: the existing `uz_Cyrl-uz_Latn` (1995) with its six defects fixed; tests `tests/cldr/uz-Latn-t-uz-Cyrl.txt`, `tests/cldr/uz-Cyrl-t-uz-Latn.txt` and the `.tsv` files of the same names |
 
 `reference/` was taken from `unicode-org/cldr`, branch `main`, on 8 November
 2026:
@@ -152,6 +155,10 @@ the library that are new in 0.3.2 (below).
 | Collation, option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
 | Collation, option B | 2026 words: 625, same order as the library |
 | Collation, `uz_Cyrl` | 600 words, same order as the library |
+| Ticket 1, Cyrillic → 1995, proposed against existing | 456 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
+| Ticket 1, 1995 → Cyrillic, proposed against existing | 639 inputs with letters; 210 differ, all one of the defects: e after a consonant (121), an apostrophe after o or g (77), y before oʻ (7), s + ʼ + h (5) |
+| Ticket 1, э where the library writes е | existing 140 of 639, proposed 0 of 639 |
+| Ticket 1, Cyrillic → 1995 → Cyrillic | existing 296 of 456 come back unchanged, proposed 368 of 456 |
 
 The test files in `tests/` are the output of the proposed rules under ICU. The
 check regenerates them and fails if they change.
@@ -206,8 +213,9 @@ Outside the 2026 proposal, but found by the same check. All are in the current
 74.2 on all 1188 inputs, both directions):
 
 1. Latin → Cyrillic writes e as э after a consonant too: tezda → тэзда,
-   Oʻzbekiston → Ўзбэкистон, kelajak → кэлажак. Of 583 golden 1995 inputs
-   that contain letters, 92 have э where the library writes е.
+   Oʻzbekiston → Ўзбэкистон, kelajak → кэлажак. Of 639 golden 1995 inputs
+   that contain letters, 140 have э where the library writes е (check,
+   section "Ticket 1").
 2. yoʻl → ёʻл (should be йўл): yo is taken before oʻ.
 3. Исҳоқ → Ishoq, which reads back as Ишоқ. The 1995 orthography writes
    Isʼhoq; Isʼhoq → Исъҳоқ.
@@ -216,8 +224,23 @@ Outside the 2026 proposal, but found by the same check. All are in the current
 6. ь before о is dropped: бульон → bulon (should be bulyon).
 
 The new transforms do not have 1–4 and 6, and the 1995 → 2026 transform reads o'
-and g' as oʻ and gʻ. The same fixes could be proposed for `uz_Cyrl-uz_Latn` in
-a separate ticket.
+and g' as oʻ and gʻ.
+
+## Ticket 1: the existing 1995 transform, fixed
+
+`proposed/uz_Cyrl-uz_Latn.xml` is `reference/uz_Cyrl-uz_Latn.xml` with the six
+defects above fixed, by the same rules as the 2026 transform, and nothing else
+changed: the 1995 orthography, ц, ъ and Latin ts stay as they are (see "Left
+as in the existing transform"). A comment at the head of its rules lists the
+changes; `diff reference/uz_Cyrl-uz_Latn.xml proposed/uz_Cyrl-uz_Latn.xml`
+shows them.
+
+The check (section "Ticket 1") runs the existing and the proposed rules on
+the same golden inputs in one run and sorts every difference between them by
+defect; a difference of any other kind fails the check. The numbers are in
+the table under "Results". The test files `tests/cldr/uz-Latn-t-uz-Cyrl.txt`
+(Cyrillic → 1995) and `tests/cldr/uz-Cyrl-t-uz-Latn.txt` (1995 → Cyrillic)
+are the output of the proposed rules under ICU.
 
 ## Running the check
 
@@ -234,9 +257,9 @@ files match.
 
 ## Licence
 
-The files in `transforms/`, `collation/` and `reference/` are CLDR data or
-derived from it, under the Unicode License v3, and keep its notice. The Unicode
-License v3 is in [LICENSE](LICENSE), copied from the `unicode-org/cldr`
-repository (`LICENSE`, branch `main`, 11 November 2026). The check and the test
+The files in `transforms/`, `collation/`, `proposed/` and `reference/` are
+CLDR data or derived from it, under the Unicode License v3, and keep its
+notice. The Unicode License v3 is in [LICENSE](LICENSE), copied from the
+`unicode-org/cldr` repository (`LICENSE`, branch `main`, 11 November 2026). The check and the test
 cases are AkademTranslit's (MIT). A pull request to `unicode-org/cldr` needs a
 Unicode Contributor License Agreement (individual or corporate) on file first.

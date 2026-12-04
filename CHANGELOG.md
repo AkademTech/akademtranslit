@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Data
+
+- `cldr/proposed/uz_Cyrl-uz_Latn.xml`: the existing CLDR `uz_Cyrl-uz_Latn`
+  transform (1995 orthography) with six defects fixed and nothing else
+  changed, with test data and a check, for a CLDR ticket. The library is
+  unchanged.
+
 ## 0.3.2 — 2026-11-26
 
 ### Changed

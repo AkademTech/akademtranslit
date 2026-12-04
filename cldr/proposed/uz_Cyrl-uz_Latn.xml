@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE supplementalData SYSTEM "../../common/dtd/ldmlSupplemental.dtd">
+<!-- Copyright © 1991-2013 Unicode, Inc. CLDR data files are interpreted
+according to the LDML specification (http://unicode.org/reports/tr35/) For
+terms of use, see http://www.unicode.org/copyright.html -->
+<supplementalData>
+	<version number="$Revision$" />
+	<transforms>
+		<transform source="uz_Cyrl" target="uz_Latn" direction="both" alias="uz-Latn-t-uz-cyrl" backwardAlias="uz-Cyrl-t-uz-latn">
+			<tRule><![CDATA[
+# Changes from the existing transform (the 1995 orthography itself is unchanged):
+#   1. Latin -> Cyrillic: e is э at the start of a word and after a vowel,
+#      е elsewhere (tezda -> тезда, not тэзда), and е after a vowel before v
+#      (Aliev -> Алиев);
+#   2. y before oʻ is й, not the y of yo (yoʻl -> йўл);
+#   3. с + ҳ is sʼh, with the tutuq belgisi between, so that it is not the
+#      digraph sh (Исҳоқ -> Isʼhoq -> Исҳоқ);
+#   4. Ш Ч Ё Ю Я Ц and a word-initial Е: both Latin letters capital (SH, CH,
+#      YO, YU, YA, TS, YE) only next to another capital, so that an initial
+#      is Sh. Ch. Yo. Yu. Ya. Ts. Ye.;
+#   5. Latin -> Cyrillic: an apostrophe or quotation mark after o or g is the
+#      turned comma of oʻ and gʻ (o'zbek -> ўзбек);
+#   6. ь before о is y (бульон -> bulyon); elsewhere ь is dropped, as before.
+# A word boundary is "not a letter and not a combining mark".
+#
+# Rules are predicated on running NFD first, and NFC afterwards
+:: NFD (NFC) ;
+$letters = [[:sc=Latn:][:sc=Cyrl:] & [:L:]] ;
+$latinVowel = [AEIOUaeiouĬĭʼËë{oʻ}{Oʻ}] ;
+$upperVowel = [AEIOUĬË{Oʻ}] ;
+$lower = [$letters & [:Ll:]] ;
+$nonletter = [^[:L:][:M:]] ;
+$upper = [:Lu:] [:Mn:]* ;
+$cyrVowel = [аэиоуеюяАЭИОУЕЮЯ] ;
+$apos = [ʻʼ‘’'`´ʹ] ;
+
+у \u0306 ↔ oʻ ;
+У \u0306 ↔ Oʻ ;
+ғ ↔ gʻ ;
+Ғ ↔ Gʻ ;
+# с + ҳ: the 1995 orthography separates them with the tutuq belgisi
+сҳ ↔ sʼh ;
+Сҳ ↔ Sʼh ;
+СҲ ↔ SʼH ;
+# For many cases, use a following character to determine the difference between XY and Xy
+# Capitals written with two Latin letters: both capital next to another
+# capital (ШАҲАР -> SHAHAR), otherwise only the first (Шаҳар -> Shahar,
+# Ш. -> Sh.).
+ш ↔ sh ;
+$upper { Ш → SH ;
+Ш } [:Lu:] → SH ;
+Ш ↔ Sh ;
+Ш ← SH ;
+ч ↔ ch ;
+$upper { Ч → CH ;
+Ч } [:Lu:] → CH ;
+Ч ↔ Ch ;
+Ч ← CH ;
+# нг ↔ ng ; as separate letters works
+# Нг ↔ Ng ; as separate letters works
+# If we have a lowercase letter on either side, use the lowercase hard sign
+ъ ↔ { ʼ } $lower ;
+ъ ← $lower { ʼ } ;
+Ъ ↔ ʼ ;
+
+# y before oʻ is й, not the y of yo (yoʻl -> йўл)
+и\u0306 ← y } oʻ ;
+И\u0306 ← Y } [Oo]ʻ ;
+
+е\u0308 ↔ yo ;
+$upper { Е\u0308 → YO ;
+Е\u0308 } [:Lu:] → YO ;
+Е\u0308 ↔ Yo ;
+Е\u0308 ← YO ;
+
+# е → 'ye' at the beginning of a syllable, after a vowel, ъ or ь, otherwise 'e'
+$nonletter { е ↔ ye ;
+$nonletter { Е } [:Lu:] → YE ;
+$nonletter { Е ↔ Ye ;
+Е ← YE ;
+
+$latinVowel { е → ye ;
+$upperVowel { Е → YE ;
+$latinVowel { Е } [:Lu:] → YE ;
+$latinVowel { Е → Ye ;
+
+# handle these specially, since ьЬ otherwise disappear.
+ье → ye ;
+{ ьЕ } $lower → Ye ;
+ьЕ → YE ;
+
+Ье → ye ;
+{ ЬЕ } $lower → Ye ;
+ЬЕ → YE ;
+
+е → e ;
+Е → E ;
+
+ю ↔ yu ;
+$upper { Ю → YU ;
+Ю } [:Lu:] → YU ;
+Ю ↔ Yu ;
+Ю ← YU ;
+я ↔ ya ;
+$upper { Я → YA ;
+Я } [:Lu:] → YA ;
+Я ↔ Ya ;
+Я ← YA ;
+ц ↔ ts ;
+$upper { Ц → TS ;
+Ц } [:Lu:] → TS ;
+Ц ↔ Ts ;
+Ц ← TS ;
+а ↔ a ;
+А ↔ A ;
+б ↔ b ;
+Б ↔ B ;
+д ↔ d ;
+Д ↔ D ;
+# Latin e is э at the start of a word and after a vowel, е elsewhere. After a
+# vowel and before v it stays е, so surnames romanized the Russian way keep
+# their Cyrillic form (Aliev -> Алиев). The context before the cursor is
+# already Cyrillic.
+э → e ;
+Э → E ;
+э ← $nonletter { e ;
+Э ← $nonletter { E ;
+е ← $cyrVowel { e } [vV] ;
+Е ← $cyrVowel { E } [vV] ;
+э ← $cyrVowel { e ;
+Э ← $cyrVowel { E ;
+е ← e ;
+Е ← E ;
+ф ↔ f ;
+Ф ↔ F ;
+г ↔ g ;
+Г ↔ G ;
+ҳ ↔ h ;
+Ҳ ↔ H ;
+и\u0306 ↔ y ;
+И\u0306 ↔ Y ;
+и ↔ i ;
+И ↔ I ;
+ж ↔ j ;
+Ж ↔ J ;
+к ↔ k ;
+К ↔ K ;
+л ↔ l ;
+Л ↔ L ;
+м ↔ m ;
+М ↔ M ;
+н ↔ n ;
+Н ↔ N ;
+о ↔ o ;
+О ↔ O ;
+п ↔ p ;
+П ↔ P ;
+қ ↔ q ;
+Қ ↔ Q ;
+р ↔ r ;
+Р ↔ R ;
+с ↔ s ;
+С ↔ S ;
+т ↔ t ;
+Т ↔ T ;
+у ↔ u ;
+У ↔ U ;
+в ↔ v ;
+В ↔ V ;
+х ↔ x ;
+Х ↔ X ;
+з ↔ z ;
+З ↔ Z ;
+# ь before о is y (бульон -> bulyon); elsewhere it is dropped.
+ь } [оО] → y ;
+Ь } [оО] → Y ;
+ь → ;
+Ь → ;
+
+:: Null ;
+
+# Latin -> Cyrillic only (runs first in that direction): an apostrophe or a
+# quotation mark after o or g is the turned comma of oʻ and gʻ, as text is
+# often typed (o'zbek -> ўзбек).
+ʻ ← [oOgG] { $apos ;
+
+::NFC (NFD) ;
+			]]></tRule>
+		</transform>
+	</transforms>
+</supplementalData>
