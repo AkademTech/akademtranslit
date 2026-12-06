@@ -10,7 +10,8 @@ release assets).
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
 a dependency of the library itself. From 0.3.0 the library's output is taken
-with ``protect=False``: the transforms protect nothing.
+with ``protect=False``: the transforms protect nothing. From 0.4.0 its
+Cyrillic is taken with ``lexicon=False`` too: a transform has no word list.
 
 What it checks:
 

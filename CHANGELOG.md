@@ -79,7 +79,8 @@ input. Every other field, `normalize` among them, is unchanged.
   transform (1995 orthography) with six defects fixed and nothing else
   changed, with test data and a check, for a CLDR ticket.
 - `cldr/tools/check_cldr.py` compares with the rules alone
-  (`lexicon=False`), as a transform has no word list.
+  (`lexicon=False`), as a transform has no word list; its docstring and
+  `cldr/README.md` say so, and the README's check installs 0.4.0.
 
 ### JavaScript
 
