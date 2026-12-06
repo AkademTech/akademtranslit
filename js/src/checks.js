@@ -13,6 +13,7 @@ import {
   LATIN_2026_WORD,
   O_FORM_WORD,
   canonicalizeMarks,
+  resolveLexicon,
   wordClass,
   wordRegExp,
 } from "./rules.js";
@@ -105,8 +106,8 @@ const CANONICAL_MARKS = new Set([TURNED_COMMA, TUTUQ]);
 // s, the tutuq belgisi and h: s and h that latin_1995 keeps apart from sh.
 const S_TUTUQ_H = "s" + TUTUQ + "h";
 
-function convertWord(text, source, target) {
-  return convert(text, source, target, { protect: false });
+function convertWord(text, source, target, lexicon = null) {
+  return convert(text, source, target, { protect: false, lexicon });
 }
 
 function resolve(orthography) {
@@ -118,8 +119,8 @@ function byFinding(x, y) {
   return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0);
 }
 
-/** Findings with UTF-16 offsets, sorted. */
-function findings(text, orthography, settings) {
+/** Findings with UTF-16 offsets, sorted; ``lexicon`` (a Lexicon or null) is for a suggestion in Cyrillic. */
+function findings(text, orthography, settings, lexicon) {
   if (!text) return [];
   const found = [];
   const wordRe = wordRegExp();
@@ -131,7 +132,7 @@ function findings(text, orthography, settings) {
     }
     for (const [i, j, composed] of decomposed(piece)) found.push([a + i, a + j, DECOMPOSED, composed]);
     for (const match of piece.matchAll(wordRe)) {
-      const finding = checkWord(match[0], orthography);
+      const finding = checkWord(match[0], orthography, lexicon);
       if (finding !== null) found.push([a + match.index, a + match.index + match[0].length, ...finding]);
     }
   }
@@ -151,15 +152,17 @@ function inCodePoints(text, found) {
  * What in ``text`` does not belong to ``orthography`` (one of SCRIPTS or a tag
  * for one): a list of [start, end, code, suggestion], in order of
  * [start, end, code]; start and end count code points. options.protect is as
- * for convert(): protected spans are not checked.
+ * for convert(): protected spans are not checked. options.lexicon too: the
+ * suggestion for a Latin word in cyrillic text uses it when it is given.
  */
 export function validate(text, orthography, options = undefined) {
   requireString(text, "text", "validate");
   requireArgument(orthography, "orthography", "validate");
-  const { protect = true } = readOptions(options, ["protect"], "validate");
+  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "validate");
   orthography = resolve(orthography);
   const settings = settingsFor(protect);
-  return inCodePoints(text, findings(text, orthography, settings));
+  const table = resolveLexicon(lexicon, "validate");
+  return inCodePoints(text, findings(text, orthography, settings, table));
 }
 
 /**
@@ -228,8 +231,8 @@ function onlyMarks(word) {
   return true;
 }
 
-/** [code, suggestion] for one word, or null. */
-function checkWord(word, orthography) {
+/** [code, suggestion] for one word, or null; ``lexicon`` is for the suggestion in Cyrillic. */
+function checkWord(word, orthography, lexicon = null) {
   if (onlyMarks(word)) return null;
   const kind = wordClass(word);
   if (kind === CYRILLIC_WORD && hasLatinLetter(word)) {
@@ -239,7 +242,7 @@ function checkWord(word, orthography) {
   if (orthography === CYRILLIC) {
     if (kind !== LATIN_1995_WORD && kind !== LATIN_2026_WORD && kind !== O_FORM_WORD) return null;
     const code = kind === LATIN_1995_WORD ? LATIN_1995_WORD_FOUND : LATIN_2026_WORD_FOUND;
-    return [code, convertWord(convertWord(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC)];
+    return [code, convertWord(convertWord(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, lexicon)];
   }
   if (kind === CYRILLIC_WORD) return [CYRILLIC_WORD_FOUND, convertWord(word, CYRILLIC, orthography)];
 

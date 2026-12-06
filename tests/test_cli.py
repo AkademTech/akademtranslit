@@ -74,6 +74,13 @@ def test_convert_no_protect(run):
     assert run(["convert", "--to", "cyrillic", "--no-protect"], text)[1] == "ҳттпс://шаҳар.уз"
 
 
+def test_convert_no_lexicon(run):
+    text = "obyekt".encode("utf-8")
+    assert run(["convert", "--to", "cyrillic"], text)[1] == "объект"
+    assert run(["convert", "--to", "cyrillic", "--no-lexicon"], text)[1] == "обект"
+    assert run(["convert", "--to", "latin_2026", "--no-lexicon"], "объект".encode("utf-8"))[1] == "obyekt"
+
+
 def test_a_library_warning_goes_to_standard_error(run):
     code, out, err = run(["convert", "--to", "uz"], "Тошкент".encode("utf-8"))
     assert (code, out) == (0, "Toshkent")
@@ -134,6 +141,16 @@ def test_validate_no_protect(run):
     assert run(["validate", "--orthography", "latin_2026"], text)[0] == 0
     assert run(["validate", "--orthography", "latin_2026", "--no-protect"], text)[1] == (
         "<stdin>:1:9: digraph: shahar -> şahar\n"
+    )
+
+
+def test_validate_no_lexicon(run):
+    text = "Тошкент obyektgoʻshti".encode("utf-8")
+    assert run(["validate", "--orthography", "cyrillic"], text)[1] == (
+        "<stdin>:1:9: latin-1995-word: obyektgoʻshti -> объектгўшти\n"
+    )
+    assert run(["validate", "--orthography", "cyrillic", "--no-lexicon"], text)[1] == (
+        "<stdin>:1:9: latin-1995-word: obyektgoʻshti -> обектгўшти\n"
     )
 
 

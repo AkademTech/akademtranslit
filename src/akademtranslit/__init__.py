@@ -30,8 +30,7 @@ from .apostrophes import normalize_apostrophes
 from .checks import migration_report, validate
 from .collation import sort_key
 from .detection import cyrillic_language, script_class
-from .lexicon import Lexicon
-from .lexicon import builtin as builtin_lexicon
+from .lexicon import resolve as _lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
 from .rules import (
@@ -229,20 +228,6 @@ def _auto_sources(pieces: list, target: str) -> dict:
     return {word: by_class[kind] for word, kind in classes.items()}
 
 
-def _lexicon(lexicon):
-    """The :class:`~akademtranslit.lexicon.Lexicon` that ``lexicon``, the
-    argument of :func:`convert`, names, or ``None``: ``True`` is the
-    built-in table, ``False`` none. ``tools/build_lexicon.py`` passes a
-    table of its own."""
-    if lexicon is True:
-        return builtin_lexicon()
-    if lexicon is False:
-        return None
-    if isinstance(lexicon, Lexicon):
-        return lexicon
-    raise TypeError(f"lexicon must be True or False, not {lexicon!r}")
-
-
 def _steps(source: str, target: str, lexicon=None):
     """The function that converts one lowercase word from ``source`` to
     ``target``: the steps of ``_PIPELINES``, in order. With ``lexicon``, a
@@ -360,7 +345,7 @@ def _roman_numerals(piece: str, matches: list) -> set:
     return kept
 
 
-def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=False) -> str:
+def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=True) -> str:
     """Convert ``text`` from one orthography to another.
 
     ``source`` may be ``"auto"`` (the default) to read each word in the
@@ -401,6 +386,18 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
     'Манба: https://shahar.uz, doi:10.1234/shahar.2026'
     >>> convert("https://shahar.uz", target="cyrillic", protect=False)
     'ҳттпс://шаҳар.уз'
+
+    Latin has no letter for ``ц`` after a consonant, ``ъ``, ``ь``, or ``э``
+    inside a word, so the rules cannot tell which words have them. To
+    Cyrillic, ``lexicon=True`` (the default) also uses a table of the stems
+    that lex.uz writes with them, in both scripts the same way (see
+    :mod:`akademtranslit.lexicon`); ``lexicon=False`` gives the rules alone.
+    No other target uses it:
+
+    >>> convert("Avtomobil va obyektlar rekonstruksiyasi", target="cyrillic")
+    'Автомобиль ва объектлар реконструкцияси'
+    >>> convert("Avtomobil va obyektlar rekonstruksiyasi", target="cyrillic", lexicon=False)
+    'Автомобил ва обектлар реконструксияси'
 
     With ``source="auto"``, a word with a Cyrillic letter is read as
     Cyrillic, one with ``ş ç ğ ö`` as ``latin_2026`` and one with ``oʻ`` or
@@ -537,15 +534,20 @@ def to_latin(text: str, variant: str = LATIN_2026, *, protect=True) -> str:
     return convert(text, source="auto", target=variant, protect=protect)
 
 
-def to_cyrillic(text: str, *, protect=True) -> str:
+def to_cyrillic(text: str, *, protect=True, lexicon=True) -> str:
     """Convert ``text`` to Cyrillic from either Latin orthography.
+
+    ``lexicon`` is as for :func:`convert`: ``True`` (the default) uses the
+    table of stems the letters cannot tell, ``False`` the rules alone.
 
     >>> to_cyrillic("Abu Rayhon Beruniy")
     'Абу Райҳон Беруний'
     >>> to_cyrillic("Qaşqadaryo")
     'Қашқадарё'
+    >>> to_cyrillic("kompyuterlar"), to_cyrillic("kompyuterlar", lexicon=False)
+    ('компьютерлар', 'компютерлар')
     """
-    return convert(text, source="auto", target=CYRILLIC, protect=protect)
+    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon)
 
 
 _NO_MARKS = str.maketrans("", "", "".join(APOSTROPHE_VARIANTS))

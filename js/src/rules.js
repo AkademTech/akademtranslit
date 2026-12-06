@@ -18,7 +18,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper } from "./unicode.js";
+import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper, typeName } from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -503,6 +503,21 @@ export class Lexicon {
     }
     return null;
   }
+}
+
+/**
+ * The Lexicon that the option ``lexicon`` of convert(), toCyrillic() and
+ * validate() names, or null: undefined (the default), null and false are
+ * none. Python's lexicon=True is the table of ./lexicon.js, which the caller
+ * imports and passes: index.js does not load it.
+ */
+export function resolveLexicon(lexicon, where) {
+  if (lexicon === undefined || lexicon === null || lexicon === false) return null;
+  if (lexicon instanceof Lexicon) return lexicon;
+  if (lexicon === true) {
+    throw new TypeError(`${where}(): lexicon must be the table itself: import { lexicon } from "akademtranslit/lexicon"`);
+  }
+  throw new TypeError(`${where}(): lexicon must be a Lexicon, not ${typeName(lexicon)}`);
 }
 
 /** Python's order of two strings: by code point, not by UTF-16 unit. */

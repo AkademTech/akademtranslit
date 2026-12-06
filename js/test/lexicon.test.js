@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { CYRILLIC, LATIN_1995, LATIN_2026, convert, toCyrillic, toLatin, validate } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
 import { Lexicon, lexiconWordToCyrillic } from "../src/rules.js";
 
@@ -60,4 +61,29 @@ test("the table on words of lex.uz", () => {
     ["yulduz", "юлдуз"],
   ];
   for (const [latin, cyrillic] of cases) assert.equal(lexiconWordToCyrillic(latin, lexicon), cyrillic, latin);
+});
+
+test("the lexicon option: convert, toCyrillic; none by default", () => {
+  assert.equal(toCyrillic("Avtomobil va obyektlar", { lexicon }), "Автомобиль ва объектлар");
+  assert.equal(toCyrillic("Avtomobil va obyektlar"), "Автомобил ва обектлар");
+  for (const none of [undefined, null, false]) assert.equal(toCyrillic("obyekt", { lexicon: none }), "обект");
+  assert.equal(convert("obyekt", LATIN_1995, CYRILLIC, { lexicon }), "объект");
+  assert.equal(convert("obyektşunos", LATIN_2026, CYRILLIC, { lexicon }), "объектшунос");
+  assert.equal(convert("AVTOMOBILLAR", "auto", CYRILLIC, { lexicon }), "АВТОМОБИЛЛАР");
+  assert.equal(convert("Kompyuter", "auto", CYRILLIC, { lexicon }), "Компьютер");
+  for (const target of [LATIN_1995, LATIN_2026]) {
+    assert.equal(convert("объект obyekt", "auto", target, { lexicon }), "obyekt obyekt");
+  }
+});
+
+test("the lexicon option: validate suggests with it", () => {
+  assert.deepEqual(validate("Тошкент obyektgoʻshti", "cyrillic", { lexicon }), [[8, 21, "latin-1995-word", "объектгўшти"]]);
+  assert.deepEqual(validate("Тошкент obyektgoʻshti", "cyrillic"), [[8, 21, "latin-1995-word", "обектгўшти"]]);
+});
+
+test("the lexicon option: only a Lexicon", () => {
+  assert.throws(() => convert("obyekt", "auto", CYRILLIC, { lexicon: true }), /import \{ lexicon \} from "akademtranslit\/lexicon"/u);
+  assert.throws(() => toCyrillic("obyekt", { lexicon: "yes" }), TypeError);
+  assert.throws(() => validate("", "cyrillic", { lexicon: {} }), TypeError);
+  assert.throws(() => toLatin("объект", LATIN_1995, { lexicon }), TypeError); // to_latin has no lexicon
 });

@@ -22,9 +22,11 @@ import {
   latin1995WordToCyrillic,
   latin2026CanonicalWord,
   latin2026WordTo1995,
+  lexiconWordToCyrillic,
   mapWord,
   monthSoftSign,
   namesALetter,
+  resolveLexicon,
   romanSeriesMember,
   wordClass,
   wordRegExp,
@@ -111,9 +113,17 @@ function autoSources(pieces, target) {
   return sources;
 }
 
-/** The function that converts one lowercase word from ``source`` to ``target``. */
-function steps(source, target) {
-  const chain = PIPELINES.get(`${source}>${target}`) ?? [];
+/**
+ * The function that converts one lowercase word from ``source`` to
+ * ``target``; with ``lexicon``, a Lexicon, a latin_1995 word is written in
+ * Cyrillic with it.
+ */
+function steps(source, target, lexicon = null) {
+  let chain = PIPELINES.get(`${source}>${target}`) ?? [];
+  if (lexicon !== null) {
+    const withLexicon = (word) => lexiconWordToCyrillic(word, lexicon);
+    chain = chain.map((step) => (step === latin1995WordToCyrillic ? withLexicon : step));
+  }
   return (word) => {
     for (const step of chain) word = step(word);
     return word;
@@ -198,11 +208,14 @@ function romanNumerals(piece, matches) {
  * Convert ``text`` from one orthography to another. ``source`` is "auto" (the
  * default: each word is read in the orthography it shows) or one of SCRIPTS or
  * a language tag; so is ``target`` (default latin_2026). options.protect is
- * true (the default), false or a Protect.
+ * true (the default), false or a Protect. options.lexicon is the table of
+ * stems for Latin -> Cyrillic, ``lexicon`` from "akademtranslit/lexicon"
+ * (Python's default, lexicon=True), or undefined, null or false for the
+ * rules alone (the default here, Python's lexicon=False).
  */
 export function convert(text, source = "auto", target = LATIN_2026, options = undefined) {
   requireString(text, "text", "convert");
-  const { protect = true } = readOptions(options, ["protect"], "convert");
+  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "convert");
   if (!SCRIPTS.includes(source) && source !== "auto") {
     source = orthography(source, `unknown source script: ${repr(source)}; expected one of ${SCRIPTS_REPR} or 'auto'`);
   }
@@ -210,6 +223,7 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
     target = orthography(target, `unknown target script: ${repr(target)}; expected one of ${SCRIPTS_REPR}`);
   }
   const settings = settingsFor(protect);
+  const table = resolveLexicon(lexicon, "convert");
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
@@ -228,7 +242,7 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
     sourceOf = () => source;
   }
   const transforms = {};
-  for (const script of SCRIPTS) transforms[script] = steps(script, target);
+  for (const script of SCRIPTS) transforms[script] = steps(script, target, table);
   const toCyrillic = target === CYRILLIC;
   const wordRe = wordRegExp();
   const convertWord = (piece, match, numeral) => {
@@ -290,11 +304,11 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
   return convert(text, "auto", variant, { protect });
 }
 
-/** Convert ``text`` to Cyrillic from either Latin orthography. */
+/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon as for convert()). */
 export function toCyrillic(text, options = undefined) {
   requireString(text, "text", "toCyrillic");
-  const { protect = true } = readOptions(options, ["protect"], "toCyrillic");
-  return convert(text, "auto", CYRILLIC, { protect });
+  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "toCyrillic");
+  return convert(text, "auto", CYRILLIC, { protect, lexicon: resolveLexicon(lexicon, "toCyrillic") });
 }
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");

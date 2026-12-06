@@ -101,3 +101,18 @@ def builtin() -> Lexicon:
 
         _BUILTIN = Lexicon(ENTRIES, SOURCE)
     return _BUILTIN
+
+
+def resolve(lexicon):
+    """The :class:`Lexicon` that ``lexicon``, the argument of
+    :func:`~akademtranslit.convert`, :func:`~akademtranslit.to_cyrillic` and
+    :func:`~akademtranslit.validate`, names, or ``None``: ``True`` is the
+    table made from lex.uz, ``False`` none. ``tools/build_lexicon.py`` passes
+    a :class:`Lexicon` of its own."""
+    if lexicon is True:
+        return builtin()
+    if lexicon is False:
+        return None
+    if isinstance(lexicon, Lexicon):
+        return lexicon
+    raise TypeError(f"lexicon must be True or False, not {lexicon!r}")

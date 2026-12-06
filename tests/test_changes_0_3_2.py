@@ -503,7 +503,7 @@ COUNTED_0_3_2C = [
     ("I o'rin", "I ўрин"),
     ("XX asrning I yarmi", "XX асрнинг I ярми"),
     ("I yarim yillik", "I ярим йиллик"),
-    ("I Xalqaro ilmiy-amaliy konferensiya", "I Халқаро илмий-амалий конференсия"),
+    ("I Xalqaro ilmiy-amaliy konferensiya", "I Халқаро илмий-амалий конференция"),  # the table of 0.4.0
     ("I Respublika anjumani", "I Республика анжумани"),
     ("I kongress", "I конгресс"),
     ("I simpozium", "I симпозиум"),
@@ -1002,7 +1002,7 @@ NEW_INPUTS = {
     "c1244": ("I oʻrinni egalladi", "roman", "latin_1995", ("I ўринни эгаллади", None, "I örinni egalladi")),
     "c1245": ("XX asrning I yarmi", "roman", "latin_1995", ("XX асрнинг I ярми", None, None)),
     "c1246": ("I Xalqaro ilmiy-amaliy konferensiya", "roman", "latin_1995",
-              ("I Халқаро илмий-амалий конференсия", None, None)),
+              ("I Халқаро илмий-амалий конференция", None, None)),  # the table of 0.4.0
     "c1247": ("I. Karimov va V. Ivanov", "roman", "latin_1995", ("И. Каримов ва В. Иванов", None, None)),
     "c1248": ("A, B, C va D toifalar", "roman", "latin_1995", ("А, Б, C ва Д тоифалар", None, None)),
     "c1249": ("V va X", "roman", "latin_1995", ("В ва Х", None, None)),

@@ -63,10 +63,12 @@ def test_hard_sign_case():
 
 
 def test_hard_sign_the_reverse_direction_is_unchanged():
-    """Latin has nothing to restore ъ from: these come back without it."""
-    assert convert("obyekt", source=LATIN_1995, target=CYRILLIC) == "обект"
-    assert convert("moʻjiza", source=LATIN_1995, target=CYRILLIC) == "мўжиза"
-    assert convert("maʼno", source=LATIN_1995, target=CYRILLIC) == "маъно"
+    """Latin has nothing to restore ъ from: the rules give these back without
+    it. The table of 0.4.0 has the common ones (tests/test_lexicon.py)."""
+    assert convert("obyekt", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "обект"
+    assert convert("moʻjiza", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "мўжиза"
+    assert convert("maʼno", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "маъно"
+    assert convert("obyekt", source=LATIN_1995, target=CYRILLIC) == "объект"
 
 
 def test_hard_sign_normalize_is_unchanged():

@@ -7,8 +7,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CYRILLIC, LATIN_1995, LATIN_2026, convert, normalize, toCyrillic, toLatin } from "../src/index.js";
+import * as lib from "../src/index.js";
+import { CYRILLIC, LATIN_1995, LATIN_2026, normalize, toLatin } from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
 import { convertCyrillicWord, cyrillicWordToLatin1995, ePrefix } from "../src/rules.js";
+
+// Python writes Cyrillic with the table of stems by default; so does the port, given it.
+const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
+const toCyrillic = (text, options) => lib.toCyrillic(text, { lexicon, ...options });
 
 const LATIN = [LATIN_1995, LATIN_2026];
 

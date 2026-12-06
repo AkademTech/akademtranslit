@@ -26,6 +26,10 @@
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
     },
+    "./lexicon": {
+      "types": "./src/lexicon.d.ts",
+      "default": "./src/lexicon.js"
+    },
     "./package.json": "./package.json"
   },
   "types": "./src/index.d.ts",

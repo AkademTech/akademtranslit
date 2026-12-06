@@ -203,6 +203,31 @@ def test_the_longest_stem_wins():
     assert convert("sexlar", source=LATIN_1995, target=CYRILLIC, lexicon=table) == "цехлар"
 
 
+def test_on_by_default_to_cyrillic():
+    assert akademtranslit.to_cyrillic("Avtomobil va obyektlar") == "Автомобиль ва объектлар"
+    assert akademtranslit.to_cyrillic("Avtomobil va obyektlar", lexicon=False) == "Автомобил ва обектлар"
+    assert convert("obyekt", target=CYRILLIC) == "объект"
+    assert convert("obyekt", source=LATIN_2026, target=CYRILLIC) == "объект"
+
+
+def test_no_other_target_uses_it():
+    for target in (LATIN_1995, LATIN_2026):
+        for lexicon in (True, False):
+            assert convert("объект obyekt", target=target, lexicon=lexicon) == "obyekt obyekt"
+    assert convert("объект", source=CYRILLIC, target=CYRILLIC, lexicon=True) == "объект"
+
+
+def test_validate_suggests_with_the_table():
+    # In Cyrillic text, a Latin word that shows its orthography is a finding;
+    # its suggestion is written with the table, or without it.
+    found = akademtranslit.validate("Тошкент obyektgoʻshti", "cyrillic")
+    assert found == [(8, 21, "latin-1995-word", "объектгўшти")]
+    found = akademtranslit.validate("Тошкент obyektgoʻshti", "cyrillic", lexicon=False)
+    assert found == [(8, 21, "latin-1995-word", "обектгўшти")]
+    with pytest.raises(TypeError):
+        akademtranslit.validate("", "cyrillic", lexicon="yes")
+
+
 def test_lexicon_argument():
     assert convert("obyekt", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "обект"
     assert convert("obyekt", source=LATIN_1995, target=CYRILLIC, lexicon=True) == "объект"
