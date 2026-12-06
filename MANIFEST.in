@@ -4,5 +4,6 @@ graft tests
 graft golden
 graft tools
 graft docs
+graft evaluation/official
 prune js
 global-exclude __pycache__ *.py[cod]
