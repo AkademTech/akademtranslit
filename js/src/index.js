@@ -11,8 +11,12 @@
 //
 // Only relative imports and no Node built-ins: the same files run in Node and
 // in a browser (a module Worker).
+//
+// The table of stems for Latin -> Cyrillic, which Python uses by default, is
+// not imported here: it is the module "akademtranslit/lexicon" (./lexicon.js),
+// passed to convert(), toCyrillic() and validate() as options.lexicon.
 
-export const VERSION = "0.3.2";
+export const VERSION = "0.4.0";
 
 export {
   CYRILLIC,

@@ -1,13 +1,96 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — Unreleased
+
+### Changed
+
+Latin is written in Cyrillic with a table of stems, and two spellings follow
+the official spelling dictionary. The output of `convert` and `to_cyrillic`
+changes, and so does `validate`'s suggestion for a Latin word in Cyrillic
+text. `RULES_VERSION` is `uz-2026-alphabet+project-2026.12`.
+
+- **The table of stems.** The 1995 Latin alphabet has no letter for `ц`
+  after a consonant, for `ъ` and `ь`, or for `э` inside a word, so the
+  rules cannot tell `rekonstruksiya`, `obyekt`, `avtomobil` from words
+  without them. To Cyrillic, `convert` and `to_cyrillic` now also use a
+  table of 1,070 stems made from the words lex.uz writes in both scripts:
+  `rekonstruksiya` → `реконструкция`, `obyektlari` → `объектлари`,
+  `avtomobil` → `автомобиль`, `kompyuterlar` → `компьютерлар` (were
+  `реконструксия`, `обектлари`, `автомобил`, `компютерлар`), while
+  `avtomobillar` stays `автомобиллар`, as lex.uz writes it. The longest stem a word
+  begins with is written as the table has it, alone or before a suffix,
+  and the rest by the rules; the case is the word's. A stem goes in when at
+  least 90 % of its occurrences in lex.uz agree on it, in at least 3
+  documents, and when it changes no word of another stem that the rules get
+  right; twelve stems take suffixes only for that reason (`sex` → `цех`,
+  `sexlar` → `цехлар`, `sexrli` → `сехрли`). Stems lex.uz is not sure of
+  stay as the rules write them: `neft` → `нефт` (нефть 3,014, нефт 476).
+- New keyword argument `lexicon` of `convert`, `to_cyrillic` and
+  `validate`: `True` (the default) uses the table, `False` gives the rules
+  alone. The command-line tool has `--no-lexicon` for `convert` and
+  `validate`. The table does not touch Cyrillic → Latin or Latin → Latin.
+- **`е-` (electronic).** A lone `е` before a hyphen and a letter is the `e`
+  of `e-ilova`, in both directions: `е-илова` → `e-ilova` (was
+  `ye-ilova`), `e-imzo` → `е-имзо` (was `э-имзо`), as the «Oʻzbek tilining
+  katta imlo lugʻati» writes `e-imzo`, `e-meyl`, `e-xat`. An `e` with no
+  hyphen after it and `ye-` are unchanged.
+- **The possessive of `mavqe`.** The dictionary adds the third-person
+  possessive to `parvo`, `avzo`, `obroʻ` and `mavqe` as `-yi`; Cyrillic
+  writes it with `й` except in мавқеи. A word that begins with мавқеи is
+  now `mavqeyi` (мавқеини → `mavqeyini`, was `mavqeini`), and `mavqeyi` is
+  мавқеи (was мавқейи). мавқе and мавқени are unchanged; парвойи, авзойи
+  and обрўйи needed no change.
+- `normalize` and `rules.cyrillic_word_to_latin_1995` keep their output.
+
+Measured on the lex.uz word pairs (`tools/evaluate.py`), Latin → Cyrillic is
+right for 98.48 % of 105,832 word forms and 99.673 % of their occurrences
+(0.3.2: 95.75 %, 98.665 %), and Cyrillic → Latin for 99.65 % and 99.744 %
+(99.64 %, 99.741 %). On 20 % of the stems held out of a table made without
+them, Latin → Cyrillic goes from 95.75 % to 96.03 % of forms, and no form
+that the rules got right comes out wrong. See the README.
+
+### Output changes
+
+Golden diff 0.3.2 → 0.4.0, on the same 1256 inputs: `to_cyrillic` 23,
+`convert` from `latin_1995` and from `latin_2026` to Cyrillic 23 each, and
+`validate_cyrillic` 2. All of them are the table's, on 23 inputs: `pyesa`,
+`sirk`, `konsert`, `kompyuter`, `albom`, `funksiya`, `aksiya`, `stansiya`,
+`kalsiy`, `mmol`, `reaksiya`, `sistit`, `sikl`, `sitologiya`, `albumin`,
+`sitologiyasi`, `subyektiv`, `podyezd`, `obyekt`, `inyeksiya`, `moʻtabar`,
+`moʻtadil` and `I Xalqaro ilmiy-amaliy konferensiya` (`пьеса`, `цирк`,
+`концерт` ... `конференция`). The `е-` and `mavqe` rules change no golden
+input. Every other field, `normalize` among them, is unchanged.
 
 ### Data
 
+- `evaluation/lexuz-2026-12/`: 105,832 Cyrillic and 1995 Latin word forms
+  from lex.uz, with occurrences and documents, from which the table is made
+  and on which the library is measured. `evaluation/official/`: 36 words and
+  whether the official spelling dictionaries have them as headwords.
 - `cldr/proposed/uz_Cyrl-uz_Latn.xml`: the existing CLDR `uz_Cyrl-uz_Latn`
   transform (1995 orthography) with six defects fixed and nothing else
-  changed, with test data and a check, for a CLDR ticket. The library is
-  unchanged.
+  changed, with test data and a check, for a CLDR ticket.
+
+### JavaScript
+
+- The port has the two rules and the table. The table is a module of its
+  own, `akademtranslit/lexicon` (`js/src/lexicon.js`), which `index.js`
+  does not import; `convert`, `toCyrillic` and `validate` take it as
+  `options.lexicon`. With it, the output is the Python library's default
+  byte for byte (the golden test runs with it); without it, Python's
+  `lexicon=False` (the `options` fixture has those fields).
+
+### Development
+
+- `tools/build_lexicon.py` makes the table, `src/akademtranslit/lexicon_data.py`
+  and `js/src/lexicon.js`, from the lex.uz data; `--check` runs in CI.
+  `tools/evaluate.py` measures both directions, on the whole data and on
+  held-out stems.
+- `tests/test_changes_0_4_0.py`, `js/test/changes-0.4.0.test.js`,
+  `tests/test_lexicon.py`, `js/test/lexicon.test.js` and
+  `tests/test_official_spellings.py` pin the changes. Tests that state what
+  the rules alone cannot restore say `lexicon=False`. The JS fixtures are
+  named for 0.4.0; `.gitleaks.toml` names the renamed trap fixture.
 
 ## 0.3.2 — 2026-11-26
 

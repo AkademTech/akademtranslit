@@ -42,8 +42,14 @@ no library module imports it. `tests/test_privacy.py` pins both.
   one word shows), the four per-word conversion functions with the context
   rules and `convert_cyrillic_word`, the Cyrillic step of `convert`; and,
   from 0.3.2, the rules that look at a whole word or at the text around it:
-  `is_roman_numeral`, `month_soft_sign` and `dates`. It uses `tables` and
+  `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
+  `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`. It uses `tables` and
   `re`.
+- `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
+  `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
+  and `validate`. `lexicon_data.py` is the table made from lex.uz, written
+  by `tools/build_lexicon.py`; `lexicon.builtin()` reads it on first use. It
+  uses `rules` (`STEM_SUFFIXES`).
 - `normalize.py` has `normalize`, `fold_cyrillic`, `fold_latin_2026` and
   `is_cyrillic`. It uses `rules`, `tables`, `re` and `unicodedata`.
 - `collation.py` has `sort_key` (uses `rules.map_words`, `tables`, `tags`,
@@ -267,6 +273,30 @@ From 0.3.2 more rules look at a whole word or at the text around it:
   `_LATIN_MONTH_RE`). The word is lowercased rather than matched with
   `re.IGNORECASE`, so the JavaScript port reads it the same way. The JS
   port's offsets count UTF-16 units, as its `replace` callbacks do.
+
+From 0.4.0, two rules of the official spelling dictionary, and the table of
+stems:
+
+- `е-`: `convert` reads a word that is the one letter `е` (Cyrillic) or `e`
+  (Latin), read in the script it is written in, and that `e_prefix` finds
+  followed by a hyphen (`-`, U+2010, U+2011) and a letter, as the other
+  script's `e`/`е` (`E_PREFIX_TO_LATIN`, `E_PREFIX_TO_CYRILLIC`), before
+  any other rule for the word.
+- The possessive of `мавқе`: `convert_cyrillic_word` writes the `и` of a
+  word that begins with `мавқеи` as `yi` (`_CYRILLIC_MAVQE_YI`), and
+  `latin_1995_word_to_cyrillic` the `yi` of `mavqeyi` as `и`
+  (`_LATIN_MAVQE_YI`). `cyrillic_word_to_latin_1995`, and so `normalize`,
+  does not.
+- The table: with a `Lexicon`, `_steps` puts `lexicon_word_to_cyrillic` in
+  place of `latin_1995_word_to_cyrillic`. It reads the word letter by letter
+  with the rules (`_latin_1995_letters_to_cyrillic`, which also records
+  where each letter starts), asks `Lexicon.find` for the longest stem that
+  ends where a letter ends -- a stem marked to take suffixes only counts
+  when `STEM_SUFFIXES` matches the rest -- and writes the stem's Cyrillic,
+  alone or before a suffix, then the rules' letters for the rest. Case is
+  restored by `map_word`, as for any other step. `convert` and
+  `to_cyrillic` use the table by default, `validate` for its Cyrillic
+  suggestions; nothing else does.
 
 ## Normalization
 
@@ -493,4 +523,9 @@ fixtures that `js/tools/make-fixtures.py` makes from the library; see
 [js/README.md](../js/README.md). `js/test/changes-0.3.2.test.js` has the
 tables of `tests/test_changes_0_3_2.py`, and `js/test/readme.test.js` runs
 the JavaScript examples of the README, as `test_readme.py` runs the Python
-ones.
+ones. The table of stems is `js/src/lexicon.js`, written by
+`tools/build_lexicon.py` with `lexicon_data.py`; `index.js` does not import
+it, and `convert`, `toCyrillic` and `validate` take it as `options.lexicon`.
+The JS tests that compare with Python's output pass it, since Python uses it
+by default; `options-<version>.json` holds Python's `lexicon=False` output,
+which the port gives without it.

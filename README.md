@@ -547,8 +547,8 @@ runs the same tool.
 
 ```text
 akademtranslit [--version] COMMAND ...
-akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect]
-akademtranslit validate  [FILE] --orthography SCRIPT [--ignore CODES] [--no-protect] [--json]
+akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon]
+akademtranslit validate  [FILE] --orthography SCRIPT [--ignore CODES] [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
 ```
@@ -571,6 +571,8 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 
 `--json` writes the findings, or the report, as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.
+`--no-lexicon` writes Cyrillic, and suggests it, by the rules alone, without
+the table of stems (`lexicon=False`).
 The library's warnings, such as the one for the tag `uz`, go to standard
 error as `akademtranslit: warning: ...`.
 
@@ -592,7 +594,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.11.2
+rules: uz-2026-alphabet+project-2026.12
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -606,6 +608,13 @@ with no dependencies, the same files in Node and in a browser. It reproduces
 the golden vectors of the same release byte for byte
 (`js/test/golden.test.js`, run in CI). It is not on npm; its README says how
 to use it from a clone of this repository.
+
+The table of stems (see "Words the letters cannot tell") is a module of its
+own in the port, `akademtranslit/lexicon`, which the main module does not
+load: pages that never write Cyrillic do not carry its 12 KB (gzipped).
+Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
+library's default output byte for byte; without it, the port gives what
+Python gives with `lexicon=False`.
 
 ## Supported orthographies
 
@@ -720,6 +729,112 @@ The known misses:
 - pitsa and nitsa are wrong either way: питса and нитса now, пица and ница
   before 0.1.1, пицца and Ницца in fact.
 
+### Two spellings from the official dictionary (0.4.0)
+
+The «Oʻzbek tilining katta imlo lugʻati» (Kafolat print, 2023) settles two
+spellings that the letters alone get wrong, in both directions:
+
+- A lone `е` before a hyphen and a letter is the `e` of *elektron*:
+  `е-илова` ↔ `e-ilova`, `Е-имзо` ↔ `E-imzo`, as the dictionary writes
+  `e-imzo`, `e-meyl` and `e-xat` (before 0.4.0, `ye-ilova` and `Э-имзо`).
+  The hyphen is `-`, U+2010 or U+2011. An `e` with no hyphen after it
+  (`ega`, `eʼlon`) and `ye-` keep the letter rules.
+- The dictionary adds the third-person possessive to `parvo`, `avzo`, `obroʻ`
+  and `mavqe` as `-yi`. Cyrillic writes парвойи, авзойи and обрўйи with
+  `й`, which the letters read as `y`, but мавқеи without it: a word that
+  begins with мавқеи is `mavqeyi` (мавқеини → `mavqeyini`), and back.
+  мавқе and the accusative мавқени stay `mavqe` and `mavqeni`.
+
+```python
+>>> to_latin("е-илова, Е-ИМЗО, мавқеини", variant="latin_1995")
+'e-ilova, E-IMZO, mavqeyini'
+>>> to_cyrillic("e-imzo, mavqeyidan, eʼlon")
+'е-имзо, мавқеидан, эълон'
+
+```
+
+`normalize` keeps its keys for both (`ye ilova`, `mavqei`): a search key
+changes only in a major release.
+
+The 36 words of `evaluation/official/rasmiy-yozuvlar.tsv` are headwords in
+the official spelling dictionaries, «Oʻzbek tilining katta imlo lugʻati» and
+«Oʻzbek tilining oʻquv imlo lugʻati» (Kafolat print, 2023);
+`tests/test_official_spellings.py` checks that each comes back from Cyrillic
+unchanged and, where lex.uz writes it in both scripts, as lex.uz does
+(`byudjet` ↔ бюджет, `obyekt` ↔ объект, `pavilyon` ↔ павильон). The month
+names `sentyabr` and `oktyabr` come back as `sentabr` and `oktabr` (see
+"Dates and month names").
+
+### Words the letters cannot tell: the table of stems (0.4.0)
+
+The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
+`ь`, or for `э` inside a word, so the rules above cannot tell
+`rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
+from one without `ъ`. Those are facts about words, not rules, and the
+library keeps them as data: a table of 1,070 stems, made from the words that
+lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
+`lexicon=False` gives the rules alone:
+
+```python
+>>> to_cyrillic("Avtomobil va kompyuterlar, obyektlarning rekonstruksiyasi")
+'Автомобиль ва компьютерлар, объектларнинг реконструкцияси'
+>>> to_cyrillic("Avtomobil va kompyuterlar, obyektlarning rekonstruksiyasi", lexicon=False)
+'Автомобил ва компютерлар, обектларнинг реконструксияси'
+
+```
+
+The table has one entry per stem, not per word form. The longest stem of the
+table that a word begins with, ending where a letter ends, is written as the
+table has it, and the rest of the word by the rules; the case is the word's
+(`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
+suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
+`avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
+(`kompyuterlar` → `компьютерлар`). Twelve stems take suffixes only, because
+as the start of any word they would change another one: `sex` → `цех` and
+`sexlar` → `цехлар`, but `sexrli` → `сехрли`.
+
+`tools/build_lexicon.py` makes the table from `evaluation/lexuz-2026-12/`
+(see the README there): 105,832 word forms that lex.uz writes in Cyrillic
+and in Latin, with how often each occurs and in how many documents. It takes
+a stem only from forms whose Cyrillic the library converts to their Latin;
+it takes one when at least 90 % of the occurrences of its forms agree on its
+Cyrillic, alone and before a suffix, and a form that agrees is in at least 3
+documents; it leaves out abbreviations; and it leaves out a stem that would
+change a word of another stem that the rules get right. So `neft` stays
+`нефт`: lex.uz writes нефть 3,014 times and нефт 476 times. `tools/build_lexicon.py
+--check`, run in CI, makes the table again and compares; `--report` lists what
+was left out.
+
+Measured by `tools/evaluate.py`: a form is right when converting one side
+gives exactly the other, counted once per form and once per occurrence. On
+the whole data, from which the table was made:
+
+| | Cyrillic → `latin_1995`, forms | occurrences | `latin_1995` → Cyrillic, forms | occurrences |
+| --- | ---: | ---: | ---: | ---: |
+| 0.3.2 | 105,450 / 105,832 (99.64 %) | 99.741 % | 101,333 / 105,832 (95.75 %) | 98.665 % |
+| 0.4.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,344 / 105,832 (95.76 %) | 98.667 % |
+| 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,220 / 105,832 (98.48 %) | 99.673 % |
+
+And on the 20 % of the stems that `tools/evaluate.py` holds out (8,471 of
+42,845, with all their forms), with a table made without them, to see what
+the table does to words it has not seen:
+
+| | Cyrillic → `latin_1995`, forms | occurrences | `latin_1995` → Cyrillic, forms | occurrences |
+| --- | ---: | ---: | ---: | ---: |
+| 0.3.2 | 21,449 / 21,518 (99.68 %) | 99.956 % | 20,602 / 21,518 (95.74 %) | 99.032 % |
+| 0.4.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,604 / 21,518 (95.75 %) | 99.032 % |
+| 0.4.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,663 / 21,518 (96.03 %) | 99.045 % |
+
+The table made without them writes none of those forms wrong that the rules
+write right. It gains little on them: most words are stems of their own, and
+a stem the table has not seen is written by the rules. What is still wrong
+on the whole data is mostly not the table's to fix: forms in fewer than 3
+documents (about 600), a Latin form that lex.uz writes in Cyrillic two ways
+(about 460: the less common one), a Latin spelling that is not the library's
+(260, such as `budjet` for бюджет), abbreviations (110) and hyphenated words
+(about 100). The Cyrillic → Latin direction does not use the table; it
+changes there only by the two rules above.
+
 ### Dates and month names
 
 Cyrillic writes no hyphen after the number of a year or of a day of the
@@ -827,7 +942,7 @@ A Roman numeral stays Latin when Latin text is converted to Cyrillic (0.3.2):
 >>> to_cyrillic("V – VI asrlar, I VA II JAHON URUSHLARI")
 'V – VI асрлар, I ВА II ЖАҲОН УРУШЛАРИ'
 >>> to_cyrillic("I Xalqaro ilmiy-amaliy konferensiya")
-'I Халқаро илмий-амалий конференсия'
+'I Халқаро илмий-амалий конференция'
 
 ```
 
@@ -972,9 +1087,13 @@ spelling drops it:
 | --- | --- | --- |
 | щ | merges with ш → `sh` | no distinct sound in Uzbek |
 | ы | merges with и → `i` | no distinct sound in Uzbek |
-| ь | dropped, except `y` before `о` (`бульон` → `bulyon`); not reversible, except in a month name standing alone (`iyun` → `июнь`) | not represented in either Latin alphabet |
-| ц | `s` at the end of a word and before Uzbek suffixes only, `ts` after a vowel elsewhere, `s` otherwise; not reversible (`марганец` → `marganes` → `марганес`) | a heuristic; loanword spelling is genuinely inconsistent |
-| ъ | dropped after a consonant before `е ё ю я` and after `ў` (`объект` → `obyekt`, `мўъжиза` → `moʻjiza`), `ʼ` elsewhere; not reversible | the 1995 spelling writes no mark there, so the Latin side has nothing to restore it from |
+| ь | dropped, except `y` before `о` (`бульон` → `bulyon`); not reversible by the rules, except in a month name standing alone (`iyun` → `июнь`); the table of stems has the common words (`avtomobil` → `автомобиль`) | not represented in either Latin alphabet |
+| ц | `s` at the end of a word and before Uzbek suffixes only, `ts` after a vowel elsewhere, `s` otherwise; not reversible by the rules (`марганец` → `marganes` → `марганес`); the table of stems has the common words (`rekonstruksiya` → `реконструкция`) | a heuristic; loanword spelling is genuinely inconsistent |
+| ъ | dropped after a consonant before `е ё ю я` and after `ў` (`объект` → `obyekt`, `мўъжиза` → `moʻjiza`), `ʼ` elsewhere; not reversible by the rules; the table of stems has the common words (`obyekt` → `объект`) | the 1995 spelling writes no mark there, so the Latin side has nothing to restore it from |
+
+The table of stems (see "Words the letters cannot tell") restores these
+letters in the words that lex.uz writes them in; other words come back by
+the rules.
 
 **Script detection is a heuristic.** A `latin_2026` word containing none of
 the four reformed letters is indistinguishable from a `latin_1995` one. That is
@@ -1022,7 +1141,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.11.2'
+'uz-2026-alphabet+project-2026.12'
 
 ```
 
@@ -1031,8 +1150,10 @@ alphabet of Law No. O'RQ-1184, without official spelling rules. The part after
 it is this project's rule set, named by the year and month of the release that
 last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
-number in the month follows: 0.3.0 was `2026.11`, 0.3.2 is `2026.11.2`. A
-release that changes none of their output keeps the value. Store it next to
+number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, and
+0.4.0, with the table of stems, is `2026.12`. A release that changes none of
+their output keeps the value. The table is part of the rules: a new table is
+a new value. Store it next to
 converted text to know which rules produced it.
 
 ## Golden vectors
@@ -1124,8 +1245,10 @@ must give `ŞOŞIMOVA` and not `Şoşimova`, and `OʻZBEKISTON` must give
 cross-script normalization contract, sorting, and the golden vectors. The
 examples in this README and in the docstrings run as tests.
 `tests/test_regressions.py`, `tests/test_changes_0_2_0.py`,
-`tests/test_changes_0_3_0.py`, `tests/test_changes_0_3_2.py` and, for
-protected spans, for words and
+`tests/test_changes_0_3_0.py`, `tests/test_changes_0_3_2.py`,
+`tests/test_changes_0_4_0.py` and, for the table of stems and the official
+spellings, `tests/test_lexicon.py` and `tests/test_official_spellings.py`;
+for protected spans, for words and
 homoglyphs, for `validate` and `migration_report` and for the command line,
 `tests/test_protect.py`, `tests/test_scripts.py`, `tests/test_checks.py` and
 `tests/test_cli.py` pin every behaviour change since 0.1.0; see
