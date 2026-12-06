@@ -27,8 +27,10 @@ How the table is made:
 3. A stem is a candidate when one of its forms -- a word, not an
    abbreviation (``kind = abbr``), consistent, of letters only -- has a
    Latin that the rules write in Cyrillic otherwise.
-4. Each form of a candidate says what the stem is in Cyrillic: its Cyrillic
-   without what the rules write for the rest of the form. A final ``ь`` is
+4. Each consistent form of a candidate, an abbreviation too, says what the
+   stem is in Cyrillic: its Cyrillic without what the rules write for the
+   rest of the form (so ``mat`` stays мат, 235 times an abbreviation,
+   against мать 5 times). A final ``ь`` is
    set aside, then decided apart, for the stem alone and before a suffix.
    The stem goes in when one Cyrillic stem has at least :data:`THRESHOLD`
    of the occurrences of its forms, the final ``ь`` the same, and a form
@@ -201,7 +203,8 @@ def _share(votes: Counter):
 
 def decide(stem: str, forms: list, threshold: float = THRESHOLD, min_docs: int = MIN_DOCS):
     """``((stem, alone, before, False), None)`` for the entry of ``stem``, or
-    ``(None, why)``. ``forms`` are the consistent word forms of the stem."""
+    ``(None, why)``. ``forms`` are the consistent forms of the stem,
+    abbreviations among them."""
     if letters(stem) < MIN_LETTERS:
         return None, "short stem"
     stems = [(form, cyrillic_stem(form, stem)) for form in forms]
@@ -330,9 +333,11 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     words = defaultdict(list)
     candidates = set()
     for pair in seen:
-        if pair.consistent and pair.kind == "word" and WORD_KEY.fullmatch(pair.latn):
+        if pair.consistent and WORD_KEY.fullmatch(pair.latn):
+            # Every consistent form votes, an abbreviation too (мат 235 against
+            # мать 5); only a word makes its stem a candidate.
             words[pair.stem].append(pair)
-            if not pair.rules_ok:
+            if pair.kind == "word" and not pair.rules_ok:
                 candidates.add(pair.stem)
     entries, uncertain, rules = [], {}, []
     for stem in sorted(candidates):

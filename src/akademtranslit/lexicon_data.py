@@ -45,7 +45,6 @@ alkogolnogo алкогольного
 almanax альманах
 alpinistlar альпинистлар
 alpinizm альпинизм
-alt+ альт
 alternativ альтернатив
 amalgamalar амальгамалар
 andezibazalt андезибазальт
@@ -317,7 +316,6 @@ ispolzovat использовать использоват
 ispolzovatsya использоваться
 ispolzuyemogo используемого
 issledovatelskiy исследовательский
-italyan итальян
 izgotovitel изготовитель изготовител
 jilya жилья
 jitelstva жительства
@@ -466,13 +464,11 @@ mangold мангольд
 manifold манифольд
 mantilyalar мантильялар
 mastektomiya мастэктомия
-mat мать мат
 materialnogo материального
 matritsa матрица
 mayolika майолика
 mayonez майонез
 mayor майор
-maz мазь маз
 mebel мебель мебел
 mejregionalnaya межрегиональная
 meningoensefalit менингоэнцефалит

@@ -799,7 +799,7 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
       simpozium``, or with their ``latin_2026`` forms (``bölim``, ``çorak``,
       ``bosqiç``, ``çaqiriq``, ``örin``): ``V asr`` -> ``V аср``,
       ``V-asr`` -> ``V-аср``, ``I jahon urushi`` -> ``I жаҳон уруши``,
-      ``I Xalqaro konferensiya`` -> ``I Халқаро конференсия``; or
+      ``I Xalqaro konferensiya`` -> ``I Халқаро конференция``; or
     * (b) after a word of two letters or more that begins with a capital,
       and not before a full stop: ``Pyotr I`` -> ``Пётр I``, ``Nikolay I``
       -> ``Николай I``.

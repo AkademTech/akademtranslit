@@ -753,8 +753,8 @@ spellings that the letters alone get wrong, in both directions:
 
 ```
 
-`normalize` keeps its keys for both (`ye ilova`, `mavqei`): a search key
-changes only in a major release.
+`normalize` keeps its keys for both (`ye ilova`, `mavqei`), as it did for the
+rules of 0.3.2.
 
 The 36 words of `evaluation/official/rasmiy-yozuvlar.tsv` are headwords in
 the official spelling dictionaries, «Oʻzbek tilining katta imlo lugʻati» and
@@ -771,7 +771,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,070 stems, made from the words that
+library keeps them as data: a table of 1,066 stems, made from the words that
 lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
@@ -789,7 +789,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). Twelve stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). Eleven stems take suffixes only, because
 as the start of any word they would change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`.
 
@@ -799,9 +799,10 @@ and in Latin, with how often each occurs and in how many documents. It takes
 a stem only from forms whose Cyrillic the library converts to their Latin;
 it takes one when at least 90 % of the occurrences of its forms agree on its
 Cyrillic, alone and before a suffix, and a form that agrees is in at least 3
-documents; it leaves out abbreviations; and it leaves out a stem that would
-change a word of another stem that the rules get right. So `neft` stays
-`нефт`: lex.uz writes нефть 3,014 times and нефт 476 times. `tools/build_lexicon.py
+documents; an abbreviation makes no entry but counts in the vote; and it
+leaves out a stem that would change a word of another stem that the rules
+get right. So `neft` stays `нефт`: lex.uz writes нефть 3,014 times and нефт
+476 times; and `mat` stays `мат` (235 times, against мать 5). `tools/build_lexicon.py
 --check`, run in CI, makes the table again and compares; `--report` lists what
 was left out.
 
@@ -813,7 +814,7 @@ the whole data, from which the table was made:
 | --- | ---: | ---: | ---: | ---: |
 | 0.3.2 | 105,450 / 105,832 (99.64 %) | 99.741 % | 101,333 / 105,832 (95.75 %) | 98.665 % |
 | 0.4.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,344 / 105,832 (95.76 %) | 98.667 % |
-| 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,220 / 105,832 (98.48 %) | 99.673 % |
+| 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,219 / 105,832 (98.48 %) | 99.673 % |
 
 And on the 20 % of the stems that `tools/evaluate.py` holds out (8,471 of
 42,845, with all their forms), with a table made without them, to see what
@@ -827,13 +828,15 @@ the table does to words it has not seen:
 
 The table made without them writes none of those forms wrong that the rules
 write right. It gains little on them: most words are stems of their own, and
-a stem the table has not seen is written by the rules. What is still wrong
-on the whole data is mostly not the table's to fix: forms in fewer than 3
-documents (about 600), a Latin form that lex.uz writes in Cyrillic two ways
-(about 460: the less common one), a Latin spelling that is not the library's
-(260, such as `budjet` for бюджет), abbreviations (110) and hyphenated words
-(about 100). The Cyrillic → Latin direction does not use the table; it
-changes there only by the two rules above.
+a stem the table has not seen is written by the rules. On the whole data,
+the table writes 98 forms (1,391 occurrences) wrong that the rules write
+right: the less common spelling of a stem the table has, such as автомобил
+(371 times, against автомобиль 16,367). What is still wrong is mostly not the
+table's to fix: forms in fewer than 3 documents (611), the less common of two
+Cyrillic forms of one Latin form (457), a Latin spelling that is not the
+library's (260, such as `budjet` for бюджет), abbreviations (113) and
+hyphenated words (102). The Cyrillic → Latin direction does not use the
+table; it changes there only by the two rules above.
 
 ### Dates and month names
 
@@ -1033,7 +1036,10 @@ Cyrillic → Latin → Cyrillic round-trips exactly over the native Uzbek letter
 inventory, with two gaps: `т` followed by `с` comes back as `ц` unless the `s`
 starts a suffix the `ts` rule knows (`ўтсўндиргич`, `соатсоз`; see
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
-`moʻjiza` → `мўжиза`). Both are enforced by the test suite. A date written
+`moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
+`lexicon=False`. With the table of stems, the default, a word whose stem is
+in the table comes back as lex.uz writes it most often, which may not be how
+it was written: `мебел` → `mebel` → `мебель`. A date written
 with a hyphen in Cyrillic comes back as the 1956 rules write it, without one
 (`2026-йил` → `2026-yil` → `2026 йил`; see "Dates and month names").
 

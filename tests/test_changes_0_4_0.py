@@ -125,7 +125,7 @@ def test_e_prefix_protected_span():
 
 
 def test_e_prefix_leaves_normalize():
-    # normalize keeps its key: a search key changes only with a major release.
+    # normalize keeps its key, as it did for the rules of 0.3.2.
     assert normalize("е-илова") == "ye ilova"
     assert normalize("e-ilova") == "e ilova"
 

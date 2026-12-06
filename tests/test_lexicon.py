@@ -123,6 +123,14 @@ def test_abbreviations_and_inconsistent_pairs_make_no_entry(bl):
     assert result["entries"] == [] and result["candidates"] == 0
 
 
+def test_an_abbreviation_makes_no_entry_but_votes(bl):
+    # lex.uz writes mat 235 times as мат (an abbreviation) and 5 times as мать.
+    rows = [("мать", "mat", "word", 5, 3), ("мат", "mat", "abbr", 235, 50)]
+    result = build(bl, rows)
+    assert result["entries"] == [] and result["candidates"] == 1
+    assert result["rules"] == ["mat"]  # most of its occurrences are what the rules write
+
+
 def test_a_stem_shorter_than_three_letters_makes_no_entry(bl):
     result = build(bl, [("иь", "i", "word", 100, 10)])
     assert result["entries"] == [] and result["uncertain"] == {"i": "short stem"}
@@ -324,6 +332,8 @@ def test_table_words_in_latin_2026():
     ("model", "модел"),  # модель 572, модел 83
     ("dvigatel", "двигател"),  # двигатель 614, двигател 110
     ("mobil", "мобил"),  # мобил 4861, мобиль 1196: the rules have it
+    ("mat", "мат"),  # мат 235 (an abbreviation), мать 5
+    ("maz", "маз"),  # маз 19 (an abbreviation), мазь
 ])
 def test_uncertain_stems_are_not_in_the_table(latin, cyrillic):
     assert to_cyrillic(latin) == cyrillic
@@ -370,7 +380,7 @@ def test_every_entry_is_consistent_and_long_enough():
         assert sum(ch not in "ʻʼ" for ch in stem) >= 3
         assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
     assert [stem for stem, *_, only in table.items() if only] == [
-        "albumin", "alt", "mev", "multi", "seld", "sentr", "sex", "sirk", "uns", "volt", "yodid", "yul",
+        "albumin", "mev", "multi", "seld", "sentr", "sex", "sirk", "uns", "volt", "yodid", "yul",
     ]
 
 

@@ -11,7 +11,7 @@
 
 import { Lexicon } from "./rules.js";
 
-/** The table made from lex.uz (1070 stems). */
+/** The table made from lex.uz (1066 stems). */
 export const lexicon = new Lexicon(
   `\
 absess абцесс
@@ -48,7 +48,6 @@ alkogolnogo алкогольного
 almanax альманах
 alpinistlar альпинистлар
 alpinizm альпинизм
-alt+ альт
 alternativ альтернатив
 amalgamalar амальгамалар
 andezibazalt андезибазальт
@@ -320,7 +319,6 @@ ispolzovat использовать использоват
 ispolzovatsya использоваться
 ispolzuyemogo используемого
 issledovatelskiy исследовательский
-italyan итальян
 izgotovitel изготовитель изготовител
 jilya жилья
 jitelstva жительства
@@ -469,13 +467,11 @@ mangold мангольд
 manifold манифольд
 mantilyalar мантильялар
 mastektomiya мастэктомия
-mat мать мат
 materialnogo материального
 matritsa матрица
 mayolika майолика
 mayonez майонез
 mayor майор
-maz мазь маз
 mebel мебель мебел
 mejregionalnaya межрегиональная
 meningoensefalit менингоэнцефалит

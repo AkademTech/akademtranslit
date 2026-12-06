@@ -5,15 +5,17 @@
 ### Changed
 
 Latin is written in Cyrillic with a table of stems, and two spellings follow
-the official spelling dictionary. The output of `convert` and `to_cyrillic`
-changes, and so does `validate`'s suggestion for a Latin word in Cyrillic
-text. `RULES_VERSION` is `uz-2026-alphabet+project-2026.12`.
+the official spelling dictionary. The table changes the output of `convert`
+and `to_cyrillic` to Cyrillic, and `validate`'s suggestion for a Latin word
+in Cyrillic text; the two spellings change `convert` in both directions, and
+so `to_latin`, `to_cyrillic` and `to_ascii`. `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12`.
 
 - **The table of stems.** The 1995 Latin alphabet has no letter for `ц`
   after a consonant, for `ъ` and `ь`, or for `э` inside a word, so the
   rules cannot tell `rekonstruksiya`, `obyekt`, `avtomobil` from words
   without them. To Cyrillic, `convert` and `to_cyrillic` now also use a
-  table of 1,070 stems made from the words lex.uz writes in both scripts:
+  table of 1,066 stems made from the words lex.uz writes in both scripts:
   `rekonstruksiya` → `реконструкция`, `obyektlari` → `объектлари`,
   `avtomobil` → `автомобиль`, `kompyuterlar` → `компьютерлар` (were
   `реконструксия`, `обектлари`, `автомобил`, `компютерлар`), while
@@ -22,9 +24,11 @@ text. `RULES_VERSION` is `uz-2026-alphabet+project-2026.12`.
   and the rest by the rules; the case is the word's. A stem goes in when at
   least 90 % of its occurrences in lex.uz agree on it, in at least 3
   documents, and when it changes no word of another stem that the rules get
-  right; twelve stems take suffixes only for that reason (`sex` → `цех`,
-  `sexlar` → `цехлар`, `sexrli` → `сехрли`). Stems lex.uz is not sure of
-  stay as the rules write them: `neft` → `нефт` (нефть 3,014, нефт 476).
+  right; eleven stems take suffixes only for that reason (`sex` → `цех`,
+  `sexlar` → `цехлар`, `sexrli` → `сехрли`). Abbreviations make no entry
+  but count in the vote. Stems lex.uz is not sure of stay as the rules
+  write them: `neft` → `нефт` (нефть 3,014, нефт 476), `mat` → `мат`
+  (235, against мать 5).
 - New keyword argument `lexicon` of `convert`, `to_cyrillic` and
   `validate`: `True` (the default) uses the table, `False` gives the rules
   alone. The command-line tool has `--no-lexicon` for `convert` and
@@ -47,7 +51,11 @@ right for 98.48 % of 105,832 word forms and 99.673 % of their occurrences
 (0.3.2: 95.75 %, 98.665 %), and Cyrillic → Latin for 99.65 % and 99.744 %
 (99.64 %, 99.741 %). On 20 % of the stems held out of a table made without
 them, Latin → Cyrillic goes from 95.75 % to 96.03 % of forms, and no form
-that the rules got right comes out wrong. See the README.
+that the rules got right comes out wrong. On the whole data 98 forms (1,391
+occurrences) that the rules got right do: the less common spelling of a
+stem in the table, such as автомобил (371 times, against автомобиль 16,367).
+With the table, a Cyrillic word whose stem is in it comes back from Latin as
+lex.uz writes it most often (`мебел` → `mebel` → `мебель`). See the README.
 
 ### Output changes
 
