@@ -40,11 +40,14 @@ from .rules import (
     O_FORM_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
+    E_PREFIX_TO_CYRILLIC,
+    E_PREFIX_TO_LATIN,
     _names_a_letter,
     _roman_series_member,
     convert_cyrillic_word,
     cyrillic_word_to_latin_1995,
     dates,
+    e_prefix,
     is_roman_numeral,
     latin_1995_word_to_2026,
     latin_1995_word_to_cyrillic,
@@ -441,6 +444,11 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
     def _word(match, numeral: bool) -> str:
         word = match.group()
         script = source_of(word)
+        if (script == CYRILLIC) != to_cyrillic:
+            # The e of е-илова, e-ilova, read in the other script (0.4.0).
+            lone_e = (E_PREFIX_TO_LATIN if script == CYRILLIC else E_PREFIX_TO_CYRILLIC).get(word)
+            if lone_e is not None and e_prefix(match.string, match.end()):
+                return lone_e
         if to_cyrillic and script != CYRILLIC:
             # The rules that need the whole word as it stands, and the text
             # around it: a Roman numeral (numeral, from _roman_numerals,

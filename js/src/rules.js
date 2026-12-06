@@ -18,7 +18,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isUpper } from "./unicode.js";
+import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper } from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -213,6 +213,9 @@ const CYRILLIC_IOTATED = new Set("еёюя");
 // The month names whose я latin_1995 writes as a, and where the я is.
 const CYRILLIC_MONTHS_WITH_A = [["сентябр", 4], ["октябр", 3]];
 
+// мавқе with the third-person possessive (мавқеи -> mavqeyi), and where the и is.
+const CYRILLIC_MAVQE_YI = ["мавқеи", 5];
+
 // What may follow a ц that is still read as at the end of a word: nothing,
 // or Uzbek suffixes only. Sticky and anchored at the end: Python's
 // fullmatch(word, pos), without copying the rest of the word.
@@ -249,8 +252,10 @@ export function convertCyrillicWord(word) {
  */
 function cyrillicWord(word, whole) {
   let a = -1;
+  let yi = -1;
   if (whole) {
     for (const [stem, at] of CYRILLIC_MONTHS_WITH_A) if (word.startsWith(stem)) a = at;
+    if (word.startsWith(CYRILLIC_MAVQE_YI[0])) yi = CYRILLIC_MAVQE_YI[1];
   }
   let out = "";
   const n = word.length;
@@ -261,6 +266,9 @@ function cyrillicWord(word, whole) {
     if (i === a) {
       // The я of сентябр, октябр: sentabr, oktabr.
       out += "a";
+    } else if (i === yi) {
+      // The possessive of мавқе: mavqeyi.
+      out += "yi";
     } else if (ch === "е") {
       const initialOrAfterVowel = i === 0 || CYRILLIC_VOWELS.has(prev) || prev === "ъ" || prev === "ь";
       out += initialOrAfterVowel ? "ye" : "e";
@@ -343,9 +351,12 @@ const LATIN_1995_TABLE = new Map(LATIN_1995_TO_CYRILLIC);
 // The month names whose a Cyrillic writes as я, and where the a is.
 const LATIN_MONTHS_WITH_YA = [["sentabr", 4], ["oktabr", 3]];
 
+// mavqe with the third-person possessive, -yi (mavqeyi -> мавқеи), and where the yi is.
+const LATIN_MAVQE_YI = ["mavqeyi", 5];
+
 /**
  * Convert one lowercase latin_1995 word to Cyrillic (sentabr, oktabr with any
- * suffix: сентябр, октябр; see rules.py).
+ * suffix: сентябр, октябр; mavqeyi with any suffix: мавқеи; see rules.py).
  *
  * Iterates UTF-16 units; as in cyrillicWordToLatin1995(), every comparison is
  * with ASCII letters or the two marks, so the result is Python's.
@@ -356,11 +367,18 @@ export function latin1995WordToCyrillic(word) {
   const n = word.length;
   let ya = -1;
   for (const [stem, at] of LATIN_MONTHS_WITH_YA) if (word.startsWith(stem)) ya = at;
+  const yi = word.startsWith(LATIN_MAVQE_YI[0]) ? LATIN_MAVQE_YI[1] : -1;
   while (i < n) {
     if (i === ya) {
       // The a of sentabr, oktabr: сентябр, октябр.
       out += "я";
       i += 1;
+      continue;
+    }
+    if (i === yi) {
+      // The possessive of mavqe: мавқеи.
+      out += "и";
+      i += 2;
       continue;
     }
     if (word.startsWith("ye", i)) {
@@ -483,6 +501,25 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   const chars = Array.from(previous);
   const letters = chars.filter((ch) => !MARKS.has(ch)).length;
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
+}
+
+// The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.
+const E_PREFIX_HYPHENS = new Set(["-", "\u{2010}", "\u{2011}"]);
+
+/** The lone Cyrillic е of е-илова, in both cases, as Latin writes it (U+0435, U+0415). */
+export const E_PREFIX_TO_LATIN = new Map([["\u{435}", "e"], ["\u{415}", "E"]]);
+/** The lone Latin e of e-ilova, in both cases, as Cyrillic writes it. */
+export const E_PREFIX_TO_CYRILLIC = new Map([["e", "\u{435}"], ["E", "\u{415}"]]);
+
+/**
+ * True if a hyphen (-, U+2010 or U+2011) and a letter follow text.slice(0,
+ * end): a lone е or e there is the e of e-ilova (see rules.py, e_prefix).
+ * ``end`` is a UTF-16 index; the letter is read as one code point.
+ */
+export function ePrefix(text, end) {
+  if (!E_PREFIX_HYPHENS.has(text.slice(end, end + 1))) return false;
+  const next = text.codePointAt(end + 1);
+  return next !== undefined && isAlpha(String.fromCodePoint(next));
 }
 
 // The month names that Cyrillic writes with ь when they stand alone.

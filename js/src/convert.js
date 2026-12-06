@@ -7,6 +7,8 @@ import { settingsFor, spans } from "./protect.js";
 import {
   CYRILLIC_CLASS,
   CYRILLIC_WORD,
+  E_PREFIX_TO_CYRILLIC,
+  E_PREFIX_TO_LATIN,
   LATIN_1995_WORD,
   LATIN_2026_WORD,
   O_FORM_WORD,
@@ -14,6 +16,7 @@ import {
   SH_CH_WORD,
   convertCyrillicWord,
   dates,
+  ePrefix,
   isRomanNumeral,
   latin1995WordTo2026,
   latin1995WordToCyrillic,
@@ -228,9 +231,14 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
   for (const script of SCRIPTS) transforms[script] = steps(script, target);
   const toCyrillic = target === CYRILLIC;
   const wordRe = wordRegExp();
-  const convertWord = (match, numeral) => {
+  const convertWord = (piece, match, numeral) => {
     const word = match[0];
     const script = sourceOf(word);
+    if ((script === CYRILLIC) !== toCyrillic) {
+      // The e of е-илова, e-ilova, read in the other script (0.4.0).
+      const loneE = (script === CYRILLIC ? E_PREFIX_TO_LATIN : E_PREFIX_TO_CYRILLIC).get(word);
+      if (loneE !== undefined && ePrefix(piece, match.index + word.length)) return loneE;
+    }
     if (toCyrillic && script !== CYRILLIC) {
       // The rules that need the whole word as it stands, and the text around
       // it: a Roman numeral (numeral, from romanNumerals) stays as it is.
@@ -252,7 +260,7 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
     for (const [index, match] of matches.entries()) {
       const between = piece.slice(last, match.index);
       if ((sourceOf(match[0]) === CYRILLIC) !== toCyrillic) crossed.add(converted.length + between.length);
-      converted += between + convertWord(match, numerals.has(index));
+      converted += between + convertWord(piece, match, numerals.has(index));
       last = match.index + match[0].length;
     }
     converted += piece.slice(last);
