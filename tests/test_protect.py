@@ -761,13 +761,13 @@ CHANGED_BY_NFC = ["c0273", "c1090"]
 CHANGED_BY_0_3_2_RULES = ["c0307", "c0325", "c0608", "c0634", "c1063", "c1064"]
 
 # The golden inputs among c0001-c1139 whose conversion to Cyrillic the table
-# of 0.4.0 changes (tests/test_lexicon.py): pyesa, konsert, kompyuter, albom,
-# funksiya, aksiya, stansiya, kalsiy, mmol, reaksiya, sistit, sikl,
-# sitologiya, sitologiyasi, subyektiv, podyezd, obyekt, inyeksiya, moʻtabar
-# and moʻtadil -- пьеса, концерт, компьютер ... мўътадил.
+# of 0.4.0 changes (tests/test_lexicon.py): pyesa, sirk, konsert, kompyuter,
+# albom, funksiya, aksiya, stansiya, kalsiy, mmol, reaksiya, sistit, sikl,
+# sitologiya, albumin, sitologiyasi, subyektiv, podyezd, obyekt, inyeksiya,
+# moʻtabar and moʻtadil -- пьеса, цирк, концерт ... мўътадил.
 CHANGED_BY_0_4_0_LEXICON = [
-    "c0598", "c0604", "c0606", "c0638", "c0640", "c0840", "c0841", "c0955", "c0956", "c0961",
-    "c0962", "c0963", "c0969", "c0971", "c0978", "c0979", "c1012", "c1013", "c1017", "c1021",
+    "c0598", "c0602", "c0604", "c0606", "c0638", "c0640", "c0840", "c0841", "c0955", "c0956", "c0961",
+    "c0962", "c0963", "c0969", "c0970", "c0971", "c0978", "c0979", "c1012", "c1013", "c1017", "c1021",
 ]
 
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
@@ -779,7 +779,7 @@ CHANGED_BY_0_4_0_LEXICON = [
 # value was taken when CHANGED_BY_0_3_2_RULES was added, again when it lost
 # the six letters alone, and again, from the 0.3.2 wheel, when
 # CHANGED_BY_0_4_0_LEXICON was added.)
-BEFORE_PROTECTION_SHA256 = "43f4124336d45691c307bb6edc26f79eef1a328d2c7e93427f07e836ed9a6ede"
+BEFORE_PROTECTION_SHA256 = "1fa16af557e5ee58e0a197c31f4432a2ab6d1cf92fc083ec605b5de3d9d29e22"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units.
 CASE_UNITS_SHA256 = "f8a91be6d8cb4556e2312a4794d3c2091fafb57f8218069b0589f127476970b3"
@@ -794,7 +794,7 @@ NFC_SHA256 = "dc141f9ede1bf9346033c6f3cdde36e07d017f62e89ee2ac6872ad2c45acc09b"
 RULES_0_3_2_SHA256 = "31be906dc1f93bb2077945e249cd6433988b99c375bf648517e0a86067361d79"
 
 # The same on CHANGED_BY_0_4_0_LEXICON, with the table of 0.4.0.
-LEXICON_0_4_0_SHA256 = "30fdc99024792ad912336a7fbc068799233d4de4b4441e1534ead5ed8740935a"
+LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f29227866d"
 
 
 def _golden_cases_before_protection():

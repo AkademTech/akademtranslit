@@ -576,6 +576,22 @@ def _ts_splits(word: str, i: int) -> bool:
 # -> сентябр, oktabr -> октябр. sentyabr and oktyabr have it already.
 _LATIN_MONTHS_WITH_YA = (("sentabr", 4), ("oktabr", 3))
 
+#: Uzbek suffixes as they follow a stem in ``latin_1995``, in their order: a
+#: derivation, the plural, a possessive, a case, a particle -- each if it is
+#: there (``obyekt`` + ``lari`` + ``ning``, ``aksiya`` + ``dor`` + ``ligi``).
+#: The exceptions table (:mod:`akademtranslit.lexicon`) uses it twice:
+#: ``tools/build_lexicon.py`` finds the stem of a word form with it, and a
+#: stem marked to take suffixes only is found in a word only when the rest of
+#: the word matches it (``sex`` in ``sexlar``, not in ``sexrli``). Not a
+#: grammar of Uzbek: the suffixes of the nouns that the table holds.
+STEM_SUFFIXES = re.compile(
+    "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+    "(?:lar)?"
+    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?"
+    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
+    "(?:mi|dir|gina)?"
+)
+
 # mavqe with the third-person possessive, -yi, which Cyrillic writes и
 # (mavqeyi -> мавқеи), and where the yi is.
 _LATIN_MAVQE_YI = ("mavqeyi", 5)

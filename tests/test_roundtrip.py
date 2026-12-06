@@ -174,9 +174,11 @@ def test_tier3_tse_is_positional_and_not_reversible():
     assert convert("концерт", source=CYRILLIC, target=LATIN_1995) == "konsert"
     assert convert("милиция", source=CYRILLIC, target=LATIN_1995) == "militsiya"
     assert convert("революция", source=CYRILLIC, target=LATIN_1995) == "revolyutsiya"
-    # The s reading does not survive the return trip -- it is indistinguishable
-    # from a genuine с once written.
-    assert convert("sirk", source=LATIN_1995, target=CYRILLIC) == "сирк"
+    # The s reading does not survive the return trip by the rules -- it is
+    # indistinguishable from a genuine с once written. The table of 0.4.0 has
+    # цирк (tests/test_lexicon.py).
+    assert convert("sirk", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "сирк"
+    assert convert("sirk", source=LATIN_1995, target=CYRILLIC) == "цирк"
 
 
 # --- idempotence -------------------------------------------------------------

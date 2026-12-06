@@ -20,9 +20,10 @@ How the table is made:
    (``budjet`` for бюджет). The data's own ``lib_same`` and ``to_cyrl_ok``
    columns, made with 0.3.2, are not read.
 2. Each form gets a *stem*: the shortest word of the data (three letters or
-   more) that it begins with, followed only by suffixes (:data:`SUFFIXES`):
-   ``obyektlarining`` -> ``obyekt``, ``avtomobillar`` -> ``avtomobil``. A
-   form with none is its own stem.
+   more) that it begins with, followed only by suffixes
+   (:data:`akademtranslit.rules.STEM_SUFFIXES`): ``obyektlarining`` ->
+   ``obyekt``, ``avtomobillar`` -> ``avtomobil``. A form with none is its
+   own stem.
 3. A stem is a candidate when one of its forms -- a word, not an
    abbreviation (``kind = abbr``), consistent, of letters only -- has a
    Latin that the rules write in Cyrillic otherwise.
@@ -37,7 +38,10 @@ How the table is made:
    автомобиллар.
 5. An entry that changes a consistent pair of another stem, which the rules
    write correctly, is left out (:func:`break_check`), and the check is
-   repeated until no entry does.
+   repeated until no entry does. An entry left out is tried again as a stem
+   that takes suffixes only, marked ``+`` in the table: ``sex`` (цех) would
+   make ``sexrli`` цехрли, while ``sex+`` is found in ``sexlar`` and not in
+   ``sexrli``. It stays out if it still changes such a pair.
 
 ``--report`` lists the stems left out at 4 and 5 and the size of the files.
 :func:`build` takes a predicate for the pairs it may see, so that
@@ -68,17 +72,6 @@ THRESHOLD = 0.9
 MIN_DOCS = 3
 #: The letters a stem must have (the marks ʻ and ʼ are not letters here).
 MIN_LETTERS = 3
-
-#: Uzbek suffixes, as they follow a stem in latin_1995, in their order: a
-#: derivation, the plural, a possessive, a case, a particle -- each if it is
-#: there. Used only to find the stem of a form (step 2), not to convert.
-SUFFIXES = re.compile(
-    "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
-    "(?:lar)?"
-    "(?:i|si|im|ing|imiz|ingiz|m|ng|miz|ngiz)?"
-    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
-    "(?:mi|dir|gina)?"
-)
 
 #: A Latin key that is one word of letters: a form that can seed a stem.
 WORD_KEY = re.compile("[a-zʻʼ]+")
@@ -143,10 +136,12 @@ def letters(text: str) -> int:
 def stem_of(latn: str, attested) -> str:
     """The stem of the Latin form ``latn`` (step 2): the shortest word of
     ``attested``, of :data:`MIN_LETTERS` letters or more, that ``latn``
-    begins with and that only :data:`SUFFIXES` follow; ``latn`` if none."""
+    begins with and that only suffixes follow
+    (:data:`akademtranslit.rules.STEM_SUFFIXES`); ``latn`` if none."""
+    suffixes = lib.rules.STEM_SUFFIXES
     for cut in range(1, len(latn)):
         head = latn[:cut]
-        if head in attested and letters(head) >= MIN_LETTERS and SUFFIXES.fullmatch(latn, cut):
+        if head in attested and letters(head) >= MIN_LETTERS and suffixes.fullmatch(latn, cut):
             return head
     return latn
 
@@ -205,7 +200,7 @@ def _share(votes: Counter):
 
 
 def decide(stem: str, forms: list, threshold: float = THRESHOLD, min_docs: int = MIN_DOCS):
-    """``((stem, alone, before), None)`` for the entry of ``stem``, or
+    """``((stem, alone, before, False), None)`` for the entry of ``stem``, or
     ``(None, why)``. ``forms`` are the consistent word forms of the stem."""
     if letters(stem) < MIN_LETTERS:
         return None, "short stem"
@@ -231,9 +226,13 @@ def decide(stem: str, forms: list, threshold: float = THRESHOLD, min_docs: int =
     if before is not None and before_share < threshold:
         return None, f"before a suffix: {_votes(before_votes)}"
     alone = alone or base
-    # Only a final ь that lex.uz writes before a suffix stays there.
+    # Only a final ь that lex.uz writes before a suffix stays there, and only
+    # if the stem alone has it too: фильм parsed as fil + m would make fil
+    # фил alone and филь before a suffix.
     before = before or base
-    entry = (stem, alone, before)
+    if before != alone and before != alone[:-1]:
+        return None, f"a final ь before a suffix only: {alone}, {before}-"
+    entry = (stem, alone, before, False)
     agree = [form for form, cyrillic in stems if cyrillic == (alone if form.latn == stem else before)]
     if max((form.docs for form in agree), default=0) < min_docs:
         return None, f"documents: {max((form.docs for form in agree), default=0)}"
@@ -261,7 +260,10 @@ def table_of(entries: list):
 
 
 def entry_line(entry) -> str:
-    stem, alone, before = entry
+    """One line of the table: ``stem alone`` or ``stem alone before``, with
+    ``+`` after a stem that takes suffixes only."""
+    stem, alone, before, suffixes_only = entry
+    stem += lib.lexicon.SUFFIXES_ONLY if suffixes_only else ""
     return f"{stem} {alone}\n" if before == alone else f"{stem} {alone} {before}\n"
 
 
@@ -317,11 +319,12 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     """The table from ``pairs``, :func:`prepare` d, seeing only those that
     ``keep`` accepts (all, if it is ``None``).
 
-    Returns a dict: ``entries``, a sorted list of ``(stem, alone, before)``;
-    ``uncertain``, stem -> why it was left out at step 4; ``rules``, the
-    stems left out there because the rules already write most of their
-    forms right; ``broken``, stem -> a pair it changed (step 5);
-    ``candidates``, the number of candidate stems.
+    Returns a dict: ``entries``, a sorted list of ``(stem, alone, before,
+    suffixes_only)``; ``uncertain``, stem -> why it was left out at step 4;
+    ``rules``, the stems left out there because the rules already write
+    most of their forms right; ``broken``, stem -> a pair it changed even
+    taking suffixes only (step 5); ``suffixes_only``, the stems that take
+    suffixes only; ``candidates``, the number of candidate stems.
     """
     seen = [pair for pair in pairs if keep is None or keep(pair)]
     words = defaultdict(list)
@@ -340,9 +343,15 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
             rules.append(stem)
         else:
             uncertain[stem] = why
+    decided = {entry[0]: entry for entry in entries}
     entries, broken = break_check(entries, seen, check)
+    # A stem left out is tried again taking suffixes only (sex in sexlar, not
+    # in sexrli), and stays out if it breaks a pair even so.
+    retry = [decided[stem][:3] + (True,) for stem in sorted(broken)]
+    if retry:
+        entries, broken = break_check(sorted(entries + retry), seen, check)
     return {"entries": entries, "uncertain": uncertain, "rules": rules, "broken": broken,
-            "candidates": len(candidates)}
+            "suffixes_only": sorted(entry[0] for entry in entries if entry[3]), "candidates": len(candidates)}
 
 
 # --- the files ----------------------------------------------------------------------------
@@ -354,7 +363,8 @@ Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/{data}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
-alone and, if it differs, before a suffix.
+alone and, if it differs, before a suffix; ``+`` after a stem that takes
+suffixes only.
 """
 
 SOURCE = "{source}"
@@ -368,7 +378,7 @@ _JS_HEAD = """\
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
-// and, if it differs, before a suffix.
+// and, if it differs, before a suffix; + after a stem that takes suffixes only.
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
@@ -405,6 +415,7 @@ def report(result: dict, pairs: list) -> None:
     print(f"candidate stems {result['candidates']}; entries {len(entries)} "
           f"(alone with a final ь: {len(soft)}, of them without it before a suffix: {len(dropped)}); "
           f"uncertain {len(result['uncertain'])}; the rules agree with most forms {len(result['rules'])}; "
+          f"taking suffixes only {len(result['suffixes_only'])}; "
           f"left out by the break check {len(result['broken'])}")
     for path, text in ((PYTHON_FILE, python_text(entries)), (JS_FILE, js_text(entries))):
         data = text.encode("utf-8")
@@ -414,7 +425,9 @@ def report(result: dict, pairs: list) -> None:
         print(f"  {stem} [{_occurrences(stem, pairs)}]: {why}")
     print("\nthe rules write them as most of their forms have it (step 4):")
     print("  " + ", ".join(result["rules"]))
-    print("\nleft out by the break check (step 5):")
+    print("\ntaking suffixes only (step 5):")
+    print("  " + ", ".join(result["suffixes_only"]))
+    print("\nleft out by the break check, even taking suffixes only (step 5):")
     for stem, pair in sorted(result["broken"].items()):
         print(f"  {stem} [{_occurrences(stem, pairs)}]: {pair.latn} -> {pair.cyrl}")
 

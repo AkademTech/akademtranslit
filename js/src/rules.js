@@ -354,6 +354,26 @@ const LATIN_MONTHS_WITH_YA = [["sentabr", 4], ["oktabr", 3]];
 // mavqe with the third-person possessive, -yi (mavqeyi -> мавқеи), and where the yi is.
 const LATIN_MAVQE_YI = ["mavqeyi", 5];
 
+// Uzbek suffixes as they follow a stem in latin_1995 (see rules.py,
+// STEM_SUFFIXES). Sticky and anchored at the end: Python's fullmatch(word, pos).
+const STEM_SUFFIXES_RE = new RegExp(
+  "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*" +
+    "(?:lar)?" +
+    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?" +
+    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?" +
+    "(?:mi|dir|gina)?$",
+  "uy",
+);
+
+/** True if only suffixes (STEM_SUFFIXES), or nothing, follow word.slice(0, at). */
+export function stemSuffixes(word, at) {
+  STEM_SUFFIXES_RE.lastIndex = at;
+  return STEM_SUFFIXES_RE.test(word);
+}
+
+// After a stem in the table: the stem takes suffixes only.
+const SUFFIXES_ONLY = "+";
+
 /**
  * Convert one lowercase latin_1995 word to Cyrillic (sentabr, oktabr with any
  * suffix: сентябр, октябр; mavqeyi with any suffix: мавқеи; see rules.py).
@@ -444,25 +464,33 @@ function latin1995Letters(word, starts = null) {
  * A table of latin_1995 stems and their Cyrillic: the exceptions table for
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
  * stem a line: the stem, its Cyrillic alone and, if it differs, its Cyrillic
- * before a suffix, separated by one space. ``source`` names the data it was
- * made from. The one made from lex.uz is ``lexicon`` in ./lexicon.js, which
- * index.js does not import.
+ * before a suffix, separated by one space; a + after the stem marks one that
+ * takes suffixes only. ``source`` names the data it was made from. The one
+ * made from lex.uz is ``lexicon`` in ./lexicon.js, which index.js does not
+ * import.
  */
 export class Lexicon {
   #stems;
+  #suffixesOnly;
   #shortest;
   #longest;
 
   constructor(entries, source = "") {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
     const stems = new Map();
+    const suffixesOnly = new Set();
     for (const line of entries.split("\n")) {
       if (!line) continue;
-      const [stem, alone, before] = line.split(" ");
+      let [stem, alone, before] = line.split(" ");
+      if (stem.endsWith(SUFFIXES_ONLY)) {
+        stem = stem.slice(0, -1);
+        suffixesOnly.add(stem);
+      }
       stems.set(stem, [alone, before ?? alone]);
     }
     const lengths = [...stems.keys()].map((stem) => stem.length);
     this.#stems = stems;
+    this.#suffixesOnly = suffixesOnly;
     this.#shortest = lengths.length ? Math.min(...lengths) : 0;
     this.#longest = lengths.length ? Math.max(...lengths) : 0;
     this.source = String(source);
@@ -480,16 +508,17 @@ export class Lexicon {
     return entry === undefined ? null : [...entry];
   }
 
-  /** Every entry as [stem, alone, beforeSuffix], in the order of the stems (code points). */
+  /** Every entry as [stem, alone, beforeSuffix, suffixesOnly], in the order of the stems (code points). */
   items() {
     return [...this.#stems.keys()]
       .sort(comparePython)
-      .map((stem) => [stem, ...this.#stems.get(stem)]);
+      .map((stem) => [stem, ...this.#stems.get(stem), this.#suffixesOnly.has(stem)]);
   }
 
   /**
    * The longest stem of the table that ``word`` begins with and that ends
-   * where a letter of ``word`` ends, as [letters, cyrillic], or null.
+   * where a letter of ``word`` ends, as [letters, cyrillic], or null; a stem
+   * that takes suffixes only counts when only suffixes, or nothing, follow it.
    * ``starts`` holds the index where each letter begins (see lexicon.py, find).
    */
   find(word, starts) {
@@ -498,8 +527,11 @@ export class Lexicon {
       const end = letters < starts.length ? starts[letters] : length;
       if (end < this.#shortest) break;
       if (end > this.#longest) continue;
-      const entry = this.#stems.get(word.slice(0, end));
-      if (entry !== undefined) return [letters, end === length ? entry[0] : entry[1]];
+      const stem = word.slice(0, end);
+      const entry = this.#stems.get(stem);
+      if (entry === undefined) continue;
+      if (end !== length && this.#suffixesOnly.has(stem) && !stemSuffixes(word, end)) continue;
+      return [letters, end === length ? entry[0] : entry[1]];
     }
     return null;
   }

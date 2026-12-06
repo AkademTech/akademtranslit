@@ -15,7 +15,10 @@ const PYTHON_TABLE = new URL("../../src/akademtranslit/lexicon_data.py", import.
 test("the table has the entries of lexicon_data.py, in its order", () => {
   const python = readFileSync(PYTHON_TABLE, "utf8");
   const body = python.slice(python.indexOf('ENTRIES = """\\\n') + 15, python.lastIndexOf('"""'));
-  const lines = lexicon.items().map(([stem, alone, before]) => (before === alone ? `${stem} ${alone}\n` : `${stem} ${alone} ${before}\n`));
+  const lines = lexicon.items().map(([stem, alone, before, only]) => {
+    const key = only ? `${stem}+` : stem;
+    return before === alone ? `${key} ${alone}\n` : `${key} ${alone} ${before}\n`;
+  });
   assert.equal(lines.join(""), body);
   assert.ok(lexicon.size > 1000);
   assert.equal(lexicon.source, "lexuz-core-2026-12-06");
@@ -29,7 +32,7 @@ test("Lexicon", () => {
   assert.deepEqual(table.get("avtomobil"), ["автомобиль", "автомобил"]);
   assert.deepEqual(table.get("obyekt"), ["объект", "объект"]);
   assert.equal(table.get("avto"), null);
-  assert.deepEqual(table.items(), [["avtomobil", "автомобиль", "автомобил"], ["obyekt", "объект", "объект"]]);
+  assert.deepEqual(table.items(), [["avtomobil", "автомобиль", "автомобил", false], ["obyekt", "объект", "объект", false]]);
   assert.throws(() => new Lexicon(["avtomobil автомобиль"]), TypeError);
   assert.ok(Object.isFrozen(table));
 });
@@ -48,6 +51,24 @@ test("lexiconWordToCyrillic: the stem alone, before a suffix, at a letter's end,
   for (const [latin, cyrillic] of cases) assert.equal(lexiconWordToCyrillic(latin, table), cyrillic, latin);
 });
 
+test("Lexicon: a stem that takes suffixes only", () => {
+  const table = new Lexicon("sex+ цех\nsentr+ центр\n");
+  assert.deepEqual(table.items(), [["sentr", "центр", "центр", true], ["sex", "цех", "цех", true]]);
+  const cases = [
+    ["sex", "цех"],
+    ["sexlar", "цехлар"],
+    ["sexlarining", "цехларининг"],
+    ["sexrli", "сехрли"], // r is no suffix
+    ["sentrlashtirish", "центрлаштириш"],
+    ["sentrilobulyar", "сентрилобуляр"],
+  ];
+  for (const [latin, cyrillic] of cases) assert.equal(lexiconWordToCyrillic(latin, table), cyrillic, latin);
+  assert.equal(convert("Sexi", LATIN_1995, CYRILLIC, { lexicon: table }), "Цехи");
+  const shorter = new Lexicon("obyekt объект\nobyektiv+ объективъ\n");
+  assert.equal(lexiconWordToCyrillic("obyektivlar", shorter), "объективълар");
+  assert.equal(lexiconWordToCyrillic("obyektivizm", shorter), "объективизм");
+});
+
 test("the table on words of lex.uz", () => {
   const cases = [
     ["avtomobil", "автомобиль"],
@@ -59,6 +80,10 @@ test("the table on words of lex.uz", () => {
     ["neft", "нефт"],
     ["sexrli", "сехрли"],
     ["yulduz", "юлдуз"],
+    ["sex", "цех"],
+    ["sexlar", "цехлар"],
+    ["sirk", "цирк"],
+    ["sirka", "сирка"],
   ];
   for (const [latin, cyrillic] of cases) assert.equal(lexiconWordToCyrillic(latin, lexicon), cyrillic, latin);
 });

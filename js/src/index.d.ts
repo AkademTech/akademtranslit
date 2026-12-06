@@ -110,8 +110,8 @@ export interface Lexicon {
   readonly source: string;
   /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
   get(stem: string): [alone: string, beforeSuffix: string] | null;
-  /** Every entry, in the order of the stems. */
-  items(): [stem: string, alone: string, beforeSuffix: string][];
+  /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */
+  items(): [stem: string, alone: string, beforeSuffix: string, suffixesOnly: boolean][];
 }
 
 /** The options of the functions that write Cyrillic: protect, and the table of stems (none by default). */

@@ -4,7 +4,8 @@ Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
-alone and, if it differs, before a suffix.
+alone and, if it differs, before a suffix; ``+`` after a stem that takes
+suffixes only.
 """
 
 SOURCE = "lexuz-core-2026-12-06"
@@ -19,6 +20,7 @@ adyuvant адъювант
 agentstva агентства
 agentstve агентстве
 agentstvo агентство
+agentstvom агентством
 agentstvu агентству
 aksenti акценти
 aksept акцепт
@@ -35,6 +37,7 @@ aksizosti акцизости
 akvakultura аквакультура
 albinizm альбинизм
 albom альбом
+albumin+ альбумин
 albuminatlar альбуминатлар
 aldegid альдегид
 alkogol алкоголь алкогол
@@ -42,6 +45,7 @@ alkogolnogo алкогольного
 almanax альманах
 alpinistlar альпинистлар
 alpinizm альпинизм
+alt+ альт
 alternativ альтернатив
 amalgamalar амальгамалар
 andezibazalt андезибазальт
@@ -59,7 +63,7 @@ asfaltobeton асфальтобетон
 assit асцит
 atsga атсга
 atslar атслар
-atsni атсни
+atsning атснинг
 attraksion аттракцион
 attraksionlar аттракционлар
 auksion аукцион
@@ -244,6 +248,7 @@ gesdan гэсдан
 gesi гэси
 geslar гэслар
 gesni гэсни
+gesning гэснинг
 gidroelektrostansiya гидроэлектростанция
 gidroelektrstansiyalar гидроэлектрстанциялар
 gidrogel гидрогель гидрогел
@@ -264,7 +269,7 @@ hetkdan ҳэткдан
 hetkga ҳэткга
 hetkka ҳэткка
 hetklar ҳэтклар
-hetkni ҳэткни
+hetkning ҳэткнинг
 idensifikatsiya иденцификация
 imet иметь имет
 impotensiya импотенция
@@ -306,6 +311,7 @@ ispolnitelnoy исполнительной
 ispolzovanii использовании
 ispolzovaniya использования
 ispolzovaniye использование
+ispolzovaniyem использованием
 ispolzovaniyu использованию
 ispolzovat использовать использоват
 ispolzovatsya использоваться
@@ -449,6 +455,7 @@ lichnost личность личност
 limfadenektomiya лимфаденэктомия
 limfangioleyomiomatozi лимфангиолейомиоматози
 litsa лица
+litsam лицам
 lyuminessent люминесцент
 makroprudensial макропруденциал
 maksimalnaya максимальная
@@ -474,6 +481,7 @@ menyer меньер
 mesyatsa месяца
 metallokonstruksiya металлоконструкция
 meteostansiya метеостанция
+mev+ мэв
 meyotik мейотик
 mgs мгц
 mhtekmning мҳтэкмнинг
@@ -495,6 +503,7 @@ moʻtadil мўътадил
 mukovissedoz муковисцедоз
 mukovissidoz муковисцидоз
 multfilm мультфильм
+multi+ мульти
 multibiometrik мультибиометрик
 multidissiplinar мультидисциплинар
 multiindikator мультииндикатор
@@ -541,13 +550,13 @@ obyazatelnomu обязательному
 obyazatelstv обязательств
 obyazatelstva обязательства
 obyazatelstvo обязательство
-obye объе
 obyedineniya объединения
 obyekt объект
 obyekta объекта
 obyektiv объектив
 obyektivka объективка
 obyektov объектов
+obyem объем
 obyema объема
 obyeme объеме
 obyemom объемом
@@ -560,6 +569,7 @@ oftalmoskop офтальмоскоп
 oftalmoskopiya офтальмоскопия
 oitsga оитсга
 oitsni оитсни
+oitsning оитснинг
 okonchatelnaya окончательная
 oktabrom октабром
 oktabromdifenil октабромдифенил
@@ -664,7 +674,7 @@ professionalnogo профессионального
 professionalnoy профессиональной
 proporsional пропорционал
 proporsiyalari пропорциялари
-proporsiyalarni пропорцияларни
+proporsiyalarning пропорцияларнинг
 provinsiya провинция
 provoditsya проводится
 proyeksion проекцион
@@ -766,6 +776,7 @@ sefozalin цефозалин
 seftriakson цефтриаксон
 sekretar секретарь секретар
 seksiya секция
+seld+ сельд
 seleksion селекцион
 seleksioner селекционер
 seleksiya селекция
@@ -787,6 +798,7 @@ sementobeton цементобетон
 sennostey ценностей
 senti центи
 sentner центнер
+sentr+ центр
 sentra центра
 sentralnogo центрального
 sentrax центрах
@@ -799,6 +811,7 @@ sentru центру
 senzura цензура
 seolit цеолит
 sesarka цесарка
+sex+ цех
 sexlari цехлари
 seziy цезий
 sherst шерсть шерст
@@ -836,6 +849,7 @@ silindrsimon цилиндрсимон
 sink цинк
 sinka цинка
 sinklangan цинкланган
+sirk+ цирк
 sirkoniy цирконий
 sirkulyar циркуляр
 sirkulyatsion циркуляцион
@@ -881,8 +895,8 @@ sotsialnogo социального
 sotsialnoy социальной
 soxranyayetsya сохраняется
 spektakl спектакль спектакл
-spetsialno специально
 spetsialnogo специального
+spetsialnom специальном
 spetsialnoy специальной
 spetsialnuyu специальную
 spitsa спица
@@ -946,6 +960,7 @@ tayerlash тайерлаш
 tedda тэдда
 teddagi тэддаги
 tedni тэдни
+tedning тэднинг
 telefilm телефильм
 telekonferensiyalar телеконференциялар
 tendensiya тенденция
@@ -989,6 +1004,7 @@ umivalnik умивальник
 umumekologik умумэкологик
 umumeʼtirof умумэътироф
 umumyurisdiksiya умумюрисдикция
+uns+ унц
 unsiyasi унцияси
 uplachivayutsya уплачиваются
 ustanavlivat устанавливать устанавливат
@@ -1018,6 +1034,7 @@ vnosit вносить вносит
 vnov вновь внов
 voditel водитель водител
 volfram вольфрам
+volt+ вольт
 volyer вольер
 vozlojit возложить возложит
 vozmojnost возможность возможност
@@ -1042,9 +1059,11 @@ yildekabr йилдекабрь йилдекабр
 yiliyun йилиюнь йилиюн
 yilnoyabr йилноябрь йилноябр
 yodat йодат
+yodid+ йодид
 yodlangan йодланган
 yoga йога
 yogurt йогурт
+yul+ йул
 yuqotgan йуқотган
 yurisdiksiya юрисдикция
 yuriskonsult юрисконсульт

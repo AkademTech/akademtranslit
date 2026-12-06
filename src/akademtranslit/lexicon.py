@@ -17,10 +17,18 @@ One entry per stem, not per word form: the stem alone and before a suffix,
 which differ when lex.uz drops a final ``ь`` before a suffix (``avtomobil`` ->
 ``автомобиль``, ``avtomobillar`` -> ``автомобиллар``; a ``ь`` inside the stem
 stays: ``kompyuterlar`` -> ``компьютерлар``). The rest of the word is written
-by the rules.
+by the rules. A few stems take suffixes only, where the stem alone would
+change another word: ``sex`` is цех in ``sexlar`` (цехлар), not in
+``sexrli``.
 """
 
 from __future__ import annotations
+
+from .rules import STEM_SUFFIXES
+
+#: After a stem in the table: the stem is found only alone or before
+#: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
+SUFFIXES_ONLY = "+"
 
 
 class Lexicon:
@@ -28,8 +36,11 @@ class Lexicon:
 
     ``entries`` has one stem a line: the stem in lowercase ``latin_1995``,
     with the marks ``ʻ`` and ``ʼ``; its Cyrillic alone; and, if it differs,
-    its Cyrillic before a suffix, separated by one space. ``source`` names
-    the data it was made from.
+    its Cyrillic before a suffix, separated by one space. A ``+`` after the
+    stem (``sex+ цех``) marks a stem that takes suffixes only: it is found in
+    a word only alone or followed by
+    :data:`~akademtranslit.rules.STEM_SUFFIXES` (``sexlar``, not ``sexrli``).
+    ``source`` names the data it was made from.
 
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
@@ -37,16 +48,21 @@ class Lexicon:
     found in a word with ``sh`` there.
     """
 
-    __slots__ = ("_stems", "_shortest", "_longest", "source")
+    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source")
 
     def __init__(self, entries: str, source: str = "") -> None:
         stems = {}
+        suffixes_only = set()
         for line in entries.split("\n"):
             if not line:
                 continue
             stem, alone, *before = line.split(" ")
+            if stem.endswith(SUFFIXES_ONLY):
+                stem = stem[:-1]
+                suffixes_only.add(stem)
             stems[stem] = (alone, before[0] if before else alone)
         self._stems = stems
+        self._suffixes_only = frozenset(suffixes_only)
         self._shortest = min(map(len, stems), default=0)
         self._longest = max(map(len, stems), default=0)
         self.source = source
@@ -62,14 +78,18 @@ class Lexicon:
         return self._stems.get(stem)
 
     def items(self) -> list:
-        """Every entry as ``(stem, alone, before_suffix)``, in the order of
-        the stems."""
-        return [(stem, alone, before) for stem, (alone, before) in sorted(self._stems.items())]
+        """Every entry as ``(stem, alone, before_suffix, suffixes_only)``, in
+        the order of the stems."""
+        return [
+            (stem, alone, before, stem in self._suffixes_only)
+            for stem, (alone, before) in sorted(self._stems.items())
+        ]
 
     def find(self, word: str, starts: list):
         """The longest stem of the table that ``word`` begins with and that
         ends where a letter of ``word`` ends, as ``(letters, cyrillic)``, or
-        ``None``.
+        ``None``. A stem that takes suffixes only counts when the rest of
+        ``word`` is suffixes, or nothing.
 
         ``starts`` holds the index in ``word`` where each letter begins.
         ``letters`` is how many letters of ``word`` the stem has;
@@ -83,9 +103,13 @@ class Lexicon:
                 break
             if end > self._longest:
                 continue
-            entry = self._stems.get(word[:end])
-            if entry is not None:
-                return letters, entry[0] if end == length else entry[1]
+            stem = word[:end]
+            entry = self._stems.get(stem)
+            if entry is None:
+                continue
+            if end != length and stem in self._suffixes_only and STEM_SUFFIXES.fullmatch(word, end) is None:
+                continue
+            return letters, entry[0] if end == length else entry[1]
         return None
 
 
