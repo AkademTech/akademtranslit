@@ -10,7 +10,8 @@ release assets).
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
 a dependency of the library itself. From 0.3.0 the library's output is taken
-with ``protect=False``: the transforms protect nothing.
+with ``protect=False``: the transforms protect nothing. From 0.4.0 its
+Cyrillic is taken with ``lexicon=False`` too: a transform has no word list.
 
 What it checks:
 
@@ -149,6 +150,10 @@ def main() -> int:
     # compared with the library's output without protected spans:
     # protect=False, from akademtranslit 0.3.0.
     unprotected = {"protect": False} if "protect" in inspect.signature(at.convert).parameters else {}
+    # A transform is rules over characters and has no word list, so it is
+    # compared with the library's rules alone: lexicon=False, from
+    # akademtranslit 0.4.0 (its Latin -> Cyrillic table of stems).
+    rules_only = {"lexicon": False} if "lexicon" in inspect.signature(at.convert).parameters else {}
 
     def lib_row(text: str, r: dict) -> dict:
         if not unprotected:
@@ -156,7 +161,7 @@ def main() -> int:
         r = dict(r)
         r["to_latin_2026"] = at.to_latin(text, variant="latin_2026", **unprotected)
         r["to_latin_1995"] = at.to_latin(text, variant="latin_1995", **unprotected)
-        r["to_cyrillic"] = at.to_cyrillic(text, **unprotected)
+        r["to_cyrillic"] = at.to_cyrillic(text, **unprotected, **rules_only)
         return r
 
     cases = [(c["id"], c["text"], lib_row(c["text"], results[c["id"]])) for c in inputs["cases"]]
@@ -196,7 +201,7 @@ def main() -> int:
                 continue
             seen26.add(y)
             cases26.append(("d" + cid, y, at.convert(y, source="latin_2026", target="latin_1995", **unprotected),
-                            at.convert(y, source="latin_2026", target="cyrillic", **unprotected)))
+                            at.convert(y, source="latin_2026", target="cyrillic", **unprotected, **rules_only)))
 
     report: list[str] = [f"ICU {icu.ICU_VERSION}, Unicode {icu.UNICODE_VERSION}, "
                          f"akademtranslit {at.__version__}, {len(cases)} golden inputs, "

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 
 import * as lib from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
 
 export const GOLDEN_DIR = new URL("../../golden/", import.meta.url);
 export const FIXTURES_DIR = new URL("./fixtures/", import.meta.url);
@@ -22,11 +23,16 @@ export function readFixture(pattern) {
 
 export const ORTHOGRAPHIES = ["cyrillic", "latin_1995", "latin_2026"];
 
-/** The golden fields: name -> function of the input text, as tools/golden.py has them. */
+/**
+ * The golden fields: name -> function of the input text, as tools/golden.py
+ * has them. Python writes Cyrillic with the table of stems by default
+ * (0.4.0); the port, when it is given, so every call that can write Cyrillic
+ * gets it here.
+ */
 export const FIELDS = {
   detect_script: (text) => lib.detectScript(text),
   normalize: (text) => lib.normalize(text),
-  to_cyrillic: (text) => lib.toCyrillic(text),
+  to_cyrillic: (text) => lib.toCyrillic(text, { lexicon }),
   to_latin_1995: (text) => lib.toLatin(text, "latin_1995"),
   to_latin_2026: (text) => lib.toLatin(text, "latin_2026"),
   ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`sort_key_${o}`, (text) => lib.sortKey(text, o)[0]])),
@@ -37,7 +43,7 @@ export const FIELDS = {
   cyrillic_language: (text) => lib.cyrillicLanguage(text),
   ...Object.fromEntries(
     ORTHOGRAPHIES.flatMap((s) =>
-      ORTHOGRAPHIES.map((t) => [`convert_from_${s}_to_${t}`, (text) => lib.convert(text, s, t)]),
+      ORTHOGRAPHIES.map((t) => [`convert_from_${s}_to_${t}`, (text) => lib.convert(text, s, t, { lexicon })]),
     ),
   ),
   fold_cyrillic: (text) => lib.foldCyrillic(text),
@@ -46,7 +52,7 @@ export const FIELDS = {
   to_ascii: (text) => lib.toAscii(text),
   script_spans: (text) => lib.scriptSpans(text),
   fold_homoglyphs: (text) => lib.foldHomoglyphs(text),
-  ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`validate_${o}`, (text) => lib.validate(text, o)])),
+  ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`validate_${o}`, (text) => lib.validate(text, o, { lexicon })])),
 };
 
 /**
@@ -57,12 +63,15 @@ export function extraFields(terms) {
   const withTerms = new lib.Protect({ terms });
   return {
     ...Object.fromEntries(
-      ORTHOGRAPHIES.map((t) => [`convert_auto_to_${t}_protect_false`, (text) => lib.convert(text, "auto", t, { protect: false })]),
+      ORTHOGRAPHIES.map((t) => [
+        `convert_auto_to_${t}_protect_false`,
+        (text) => lib.convert(text, "auto", t, { protect: false, lexicon }),
+      ]),
     ),
-    convert_terms_to_cyrillic: (text) => lib.convert(text, "auto", "cyrillic", { protect: withTerms }),
-    convert_tags_latin_1995_to_cyrillic: (text) => lib.convert(text, "uz-Latn-1995", "uz-Cyrl"),
+    convert_terms_to_cyrillic: (text) => lib.convert(text, "auto", "cyrillic", { protect: withTerms, lexicon }),
+    convert_tags_latin_1995_to_cyrillic: (text) => lib.convert(text, "uz-Latn-1995", "uz-Cyrl", { lexicon }),
     to_latin_tag_latin_1995: (text) => lib.toLatin(text, "uz-Latn-1995"),
-    to_cyrillic_protect_false: (text) => lib.toCyrillic(text, { protect: false }),
+    to_cyrillic_protect_false: (text) => lib.toCyrillic(text, { protect: false, lexicon }),
     segments_protect_false: (text) => lib.segments(text, false),
     segments_terms: (text) => lib.segments(text, withTerms),
     segments_no_tokens_no_paths: (text) => lib.segments(text, new lib.Protect({ tokens: false, paths: false })),
@@ -72,9 +81,12 @@ export function extraFields(terms) {
         new lib.Protect({ urls: false, emails: false, dois: false, markup: false, paths: false, tokens: false }),
       ),
     ...Object.fromEntries(
-      ORTHOGRAPHIES.map((o) => [`validate_${o}_protect_false`, (text) => lib.validate(text, o, { protect: false })]),
+      ORTHOGRAPHIES.map((o) => [
+        `validate_${o}_protect_false`,
+        (text) => lib.validate(text, o, { protect: false, lexicon }),
+      ]),
     ),
-    validate_tag_cyrillic: (text) => lib.validate(text, "UZ_cyrl"),
+    validate_tag_cyrillic: (text) => lib.validate(text, "UZ_cyrl", { lexicon }),
     sort_key_tag_latin_2026: (text) => lib.sortKey(text, "uz-2026")[0],
     sort_key_text_latin_1995: (text) => lib.sortKey(text, "latin_1995")[1],
     normalize_apostrophes_unicode_strip_both: (text) =>
@@ -83,6 +95,11 @@ export function extraFields(terms) {
       lib.normalizeApostrophes(text, "ascii", { stripInvisible: true }),
     normalize_apostrophes_unicode_strip_stress: (text) => lib.normalizeApostrophes(text, "unicode", { stripStress: true }),
     homoglyph_spans: (text) => lib.homoglyphSpans(text),
+    // Python's lexicon=False: the port's default.
+    to_cyrillic_lexicon_false: (text) => lib.toCyrillic(text),
+    convert_auto_to_cyrillic_lexicon_false: (text) => lib.convert(text, "auto", "cyrillic"),
+    convert_latin_2026_to_cyrillic_lexicon_false: (text) => lib.convert(text, "latin_2026", "cyrillic"),
+    validate_cyrillic_lexicon_false: (text) => lib.validate(text, "cyrillic"),
     migration_report: (text) => lib.migrationReport(text),
     migration_report_protect_false: (text) => lib.migrationReport(text, { protect: false }),
     // Python's str.lower()/str.upper() on the whole text.

@@ -94,6 +94,9 @@ def _parser() -> argparse.ArgumentParser:
         help="the orthography to write (default: latin_2026)",
     )
     sub.add_argument("--no-protect", action="store_true", help="convert URLs, e-mail addresses and the like too")
+    sub.add_argument(
+        "--no-lexicon", action="store_true", help="write Cyrillic by the rules alone, without the table of stems"
+    )
 
     sub = command("validate", _validate, "check a text against one orthography")
     sub.add_argument(
@@ -103,6 +106,9 @@ def _parser() -> argparse.ArgumentParser:
         "--ignore", type=_codes, default=(), metavar="CODES", help="codes to leave out, separated by commas"
     )
     sub.add_argument("--no-protect", action="store_true", help="check URLs, e-mail addresses and the like too")
+    sub.add_argument(
+        "--no-lexicon", action="store_true", help="suggest Cyrillic by the rules alone, without the table of stems"
+    )
     sub.add_argument("--json", action="store_true", help="write JSON")
 
     sub = command("report", _report, "report on converting a latin_1995 text to latin_2026")
@@ -132,7 +138,7 @@ def _convert(parser, args, caught) -> int:
         target = _script(args.target, "--to")
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
-        result = convert(text, source, target, protect=not args.no_protect)
+        result = convert(text, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon)
     _write(result)
     return 0
 
@@ -142,7 +148,7 @@ def _validate(parser, args, caught) -> int:
         orthography = _script(args.orthography, "--orthography")
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
-        found = validate(text, orthography, protect=not args.no_protect)
+        found = validate(text, orthography, protect=not args.no_protect, lexicon=not args.no_lexicon)
     found = [finding for finding in found if finding[2] not in args.ignore]
     if args.json:
         _write_json(_objects(text, found))

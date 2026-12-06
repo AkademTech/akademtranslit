@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.3.2, the same as the Python library. Not on npm: `"private": true`
+Version 0.4.0, the same as the Python library. Not on npm: `"private": true`
 until a decision to publish.
 
 ## What is measured
@@ -15,14 +15,16 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.3.2.json`, every input and field (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
+| `golden/golden-0.4.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,512 / 2,512 |
-| calls the golden file does not make (`protect: false`, terms, the strip options, `homoglyphSpans`) on every golden input | 15,072 / 15,072 |
+| calls the golden file does not make (`protect: false`, terms, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 20,096 / 20,096 |
+| the table of stems (`src/lexicon.js`): the entries of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
 | 52 inputs made for the places where JavaScript differs from Python, through all of the above, and 42 calls that raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `re`'s `\w`, `\d`, `\s`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
+| the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -58,6 +60,30 @@ validate("Toshkent shahri", "latin_2026");
 In a browser, serve `js/src/` with the page and import the same file from a
 module script or a module Worker (see "Browsers" below).
 
+### The table of stems
+
+The Python library writes Cyrillic with a table of 1,066 stems that the
+letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; see "Words
+the letters cannot tell" in its [README](../README.md)). Here the table is a
+module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
+`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
+loaded only by the pages that write Cyrillic. Pass it to `convert`,
+`toCyrillic` and `validate`:
+
+```js
+import { lexicon } from "./akademtranslit/js/src/lexicon.js";
+// or, when a page needs it: const { lexicon } = await import("./akademtranslit/js/src/lexicon.js");
+
+toCyrillic("obyektlar va kompyuterlar", { lexicon }); // "объектлар ва компьютерлар"
+toCyrillic("obyektlar va kompyuterlar");              // "обектлар ва компютерлар"
+convert("Avtomobil", "latin_2026", "cyrillic", { lexicon }); // "Автомобиль"
+```
+
+With the table, the port gives the Python library's default output byte for
+byte; without it, what Python gives with `lexicon=False`. `lexicon: true` is a
+`TypeError` that says where the table is: the port cannot load it on the
+spot.
+
 What each function does is documented once, in the Python library's
 docstrings and its [README](../README.md); the port does the same.
 
@@ -75,14 +101,16 @@ The exports are Python's `__all__`, and nothing else (`test/api.test.js`):
   `REFORM_PAIRS`, and `Protect`; `__version__` is `VERSION`.
 
 Positional arguments come in Python's order, with Python's defaults.
-Python's keyword-only arguments go in a last options object, in camelCase:
+Python's keyword-only arguments go in a last options object, in camelCase.
+One default differs: Python's `lexicon=True` is the table itself here, and
+leaving it out is Python's `lexicon=False` (see "The table of stems"):
 
 ```js
-convert(text, source = "auto", target = "latin_2026", { protect = true } = {})
+convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon } = {})
 toLatin(text, variant = "latin_2026", { protect })
-toCyrillic(text, { protect })
+toCyrillic(text, { protect, lexicon })
 normalizeApostrophes(text, style = "unicode", { stripInvisible = false, stripStress = false })
-validate(text, orthography, { protect })
+validate(text, orthography, { protect, lexicon })
 migrationReport(text, { protect })
 segments(text, protect = true)          // positional, as in Python
 sortKey(text, orthography)              // orthography is required

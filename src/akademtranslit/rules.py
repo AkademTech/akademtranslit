@@ -80,6 +80,23 @@ Dates
     (1956-yil 22-sentabr): :func:`dates` writes the separator as the target
     does, after the words are converted, when the word after the number
     comes from the other script. Within one script it stays as written.
+
+Two more come from the official spelling dictionary (0.4.0):
+
+``е-`` (electronic)
+    A lone ``е`` before a hyphen and a letter is the ``e`` of ``e-ilova``,
+    ``e-imzo``, in both directions (е-илова <-> e-ilova; not ye-ilova,
+    э-илова): :func:`e_prefix`, which :func:`~akademtranslit.convert`
+    applies, since it needs the text after the word.
+
+``мавқе`` with the third-person possessive
+    The spelling rules add it to ``parvo``, ``avzo``, ``obroʻ`` and ``mavqe``
+    as ``-yi``. Cyrillic writes парвойи, авзойи, обрўйи with й, which the
+    letters above read as y, but мавқеи without it: a word that begins with
+    мавқеи is ``mavqeyi`` (мавқеини -> mavqeyini) in
+    :func:`convert_cyrillic_word`, and one that begins with ``mavqeyi`` is
+    мавқеи in :func:`latin_1995_word_to_cyrillic`. мавқе and мавқени (the
+    accusative) have no possessive and stay mavqe, mavqeni.
 """
 
 from __future__ import annotations
@@ -378,6 +395,10 @@ _CYRILLIC_IOTATED = frozenset("еёюя")
 # сентябр -> sentabr, октябр -> oktabr, as the Katta lugʻat writes them.
 _CYRILLIC_MONTHS_WITH_A = (("сентябр", 4), ("октябр", 3))
 
+# мавқе with the third-person possessive, which Cyrillic writes without й and
+# latin_1995 with y (мавқеи -> mavqeyi), and where the и is.
+_CYRILLIC_MAVQE_YI = ("мавқеи", 5)
+
 # What may follow a ц that is still read as at the end of a word: nothing, or
 # Uzbek suffixes only -- the plural with a possessive, then a case ending, each
 # if it is there. Each begins with a consonant. The Katta lugʻat writes
@@ -410,18 +431,24 @@ def convert_cyrillic_word(word: str) -> str:
     * a ``ц`` at the end of the word, or followed by Uzbek suffixes only
       (``лар`` with a possessive, then a case ending), is ``s`` (марганец ->
       marganes, ненецлар -> neneslar, шприцни -> shprisni; not
-      боцман, плацдарм, лицей: botsman, platsdarm, litsey).
+      боцман, плацдарм, лицей: botsman, platsdarm, litsey);
+    * the ``и`` of a word that begins with ``мавқеи`` is ``yi``, the
+      third-person possessive (мавқеи -> mavqeyi, мавқеидан -> mavqeyidan;
+      0.4.0).
     """
     return _cyrillic_word_to_latin_1995(word, True)
 
 
 def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
     """The two above: ``whole`` adds the rules for whole words."""
-    a = -1
+    a = yi = -1
     if whole:
         for stem, at in _CYRILLIC_MONTHS_WITH_A:
             if word.startswith(stem):
                 a = at
+        stem, at = _CYRILLIC_MAVQE_YI
+        if word.startswith(stem):
+            yi = at
     out: list[str] = []
     for i, ch in enumerate(word):
         prev = word[i - 1] if i else ""
@@ -430,6 +457,9 @@ def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
         if i == a:
             # The я of сентябр, октябр: sentabr, oktabr.
             out.append("a")
+        elif i == yi:
+            # The possessive of мавқе: mavqeyi.
+            out.append("yi")
         elif ch == "е":
             initial_or_after_vowel = i == 0 or prev in CYRILLIC_VOWELS or prev in "ъь"
             out.append("ye" if initial_or_after_vowel else "e")
@@ -546,14 +576,65 @@ def _ts_splits(word: str, i: int) -> bool:
 # -> сентябр, oktabr -> октябр. sentyabr and oktyabr have it already.
 _LATIN_MONTHS_WITH_YA = (("sentabr", 4), ("oktabr", 3))
 
+#: Uzbek suffixes as they follow a stem in ``latin_1995``, in their order: a
+#: derivation, the plural, a possessive, a case, a particle -- each if it is
+#: there (``obyekt`` + ``lari`` + ``ning``, ``aksiya`` + ``dor`` + ``ligi``).
+#: The exceptions table (:mod:`akademtranslit.lexicon`) uses it twice:
+#: ``tools/build_lexicon.py`` finds the stem of a word form with it, and a
+#: stem marked to take suffixes only is found in a word only when the rest of
+#: the word matches it (``sex`` in ``sexlar``, not in ``sexrli``). Not a
+#: grammar of Uzbek: the suffixes of the nouns that the table holds.
+STEM_SUFFIXES = re.compile(
+    "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+    "(?:lar)?"
+    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?"
+    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
+    "(?:mi|dir|gina)?"
+)
+
+# mavqe with the third-person possessive, -yi, which Cyrillic writes и
+# (mavqeyi -> мавқеи), and where the yi is.
+_LATIN_MAVQE_YI = ("mavqeyi", 5)
+
 
 def latin_1995_word_to_cyrillic(word: str) -> str:
     """Convert one lowercase ``latin_1995`` word to Cyrillic.
 
     The month names ``sentabr`` and ``oktabr``, with any suffix, are
     ``сентябр`` and ``октябр``. The ``ь`` of a month name standing alone is
-    added to the whole word by :func:`month_soft_sign`.
+    added to the whole word by :func:`month_soft_sign`. The ``yi`` of a word
+    that begins with ``mavqeyi``, the possessive of ``mavqe``, is ``и``
+    (mavqeyini -> мавқеини; 0.4.0).
     """
+    return "".join(_latin_1995_letters_to_cyrillic(word))
+
+
+def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
+    """Convert one lowercase ``latin_1995`` word to Cyrillic with
+    ``lexicon``, a :class:`~akademtranslit.lexicon.Lexicon`: the longest stem
+    of the table that the word begins with, and that ends where a letter
+    ends, is written as the table has it, and the rest of the word as
+    :func:`latin_1995_word_to_cyrillic` writes it in the whole word (0.4.0).
+
+    The stem has two forms in the table, for the word alone and before a
+    suffix: avtomobil -> автомобиль, avtomobillar -> автомобиллар. A word that
+    begins with no stem of the table is written as
+    :func:`latin_1995_word_to_cyrillic` writes it.
+    """
+    starts: list[int] = []
+    out = _latin_1995_letters_to_cyrillic(word, starts)
+    found = lexicon.find(word, starts)
+    if found is None:
+        return "".join(out)
+    letters, stem = found
+    return stem + "".join(out[letters:])
+
+
+def _latin_1995_letters_to_cyrillic(word: str, starts=None) -> list:
+    """The Cyrillic of each letter of ``word``, a lowercase ``latin_1995``
+    word, in order: ``sh`` is one letter, and so is ``ts`` when it is ц.
+    ``starts``, a list or ``None``, gets the index in ``word`` where each
+    letter begins."""
     out: list[str] = []
     i = 0
     length = len(word)
@@ -561,11 +642,21 @@ def latin_1995_word_to_cyrillic(word: str) -> str:
     for stem, at in _LATIN_MONTHS_WITH_YA:
         if word.startswith(stem):
             ya = at
+    stem, at = _LATIN_MAVQE_YI
+    yi = at if word.startswith(stem) else -1
     while i < length:
+        # Each pass appends one item to out: the letter that begins at i.
+        if starts is not None:
+            starts.append(i)
         if i == ya:
             # The a of sentabr, oktabr: сентябр, октябр.
             out.append("я")
             i += 1
+            continue
+        if i == yi:
+            # The possessive of mavqe: мавқеи.
+            out.append("и")
+            i += 2
             continue
         # The e/ye rule outranks the table: ``ye`` is always е. A bare ``e`` is
         # э word-initially and after a vowel, except before v (Aliev ->
@@ -597,7 +688,7 @@ def latin_1995_word_to_cyrillic(word: str) -> str:
             # Not Uzbek-Latin (a digit, a borrowed w/c, a stray glyph) -- keep it.
             out.append(word[i])
             i += 1
-    return "".join(out)
+    return out
 
 
 # --- latin_1995 <-> latin_2026 -----------------------------------------------
@@ -708,7 +799,7 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
       simpozium``, or with their ``latin_2026`` forms (``bölim``, ``çorak``,
       ``bosqiç``, ``çaqiriq``, ``örin``): ``V asr`` -> ``V аср``,
       ``V-asr`` -> ``V-аср``, ``I jahon urushi`` -> ``I жаҳон уруши``,
-      ``I Xalqaro konferensiya`` -> ``I Халқаро конференсия``; or
+      ``I Xalqaro konferensiya`` -> ``I Халқаро конференция``; or
     * (b) after a word of two letters or more that begins with a capital,
       and not before a full stop: ``Pyotr I`` -> ``Пётр I``, ``Nikolay I``
       -> ``Николай I``.
@@ -768,6 +859,36 @@ _SOFT_SIGN_MONTHS = frozenset((
     "yanvar", "fevral", "aprel", "iyun", "iyul",
     "sentabr", "sentyabr", "oktabr", "oktyabr", "noyabr", "dekabr",
 ))
+
+
+# The hyphens after which a lone е or e is the e of e-ilova: U+002D
+# HYPHEN-MINUS, U+2010 HYPHEN and U+2011 NON-BREAKING HYPHEN.
+_E_PREFIX_HYPHENS = frozenset("-\N{HYPHEN}\N{NON-BREAKING HYPHEN}")
+
+#: The lone letter of ``е-илова`` in Cyrillic, in both cases, and how Latin
+#: writes it: ``e``, not ``ye``. Written by code point: Cyrillic ``е``
+#: (U+0435) and Latin ``e`` look alike.
+E_PREFIX_TO_LATIN = {"е": "e", "Е": "E"}
+
+#: The lone letter of ``e-ilova`` in Latin, in both cases, and how Cyrillic
+#: writes it: ``е`` (U+0435), not ``э``.
+E_PREFIX_TO_CYRILLIC = {"e": "е", "E": "Е"}
+
+
+def e_prefix(text: str, end: int) -> bool:
+    """True if a hyphen (``-``, U+2010 or U+2011) and a letter follow
+    ``text[:end]``.
+
+    :func:`~akademtranslit.convert` reads a word that is the one letter ``е``
+    or ``e``, and that a hyphen and a letter follow, as the ``e`` of
+    ``e-ilova``, ``e-imzo``, ``e-xat`` -- the ``е-`` that the official
+    spelling dictionary writes ``e-`` -- when it converts it to the other
+    script, by :data:`E_PREFIX_TO_LATIN` and :data:`E_PREFIX_TO_CYRILLIC`:
+    ``е-илова`` -> ``e-ilova`` (not ``ye-ilova``), ``E-imzo`` -> ``Е-имзо``
+    (not ``Э-имзо``). An ``e`` with no hyphen after it (``e``, ``eʼlon``)
+    and ``ye-`` keep the letter rules.
+    """
+    return text[end:end + 1] in _E_PREFIX_HYPHENS and text[end + 1:end + 2].isalpha()
 
 
 def month_soft_sign(word: str, cyrillic: str) -> str:

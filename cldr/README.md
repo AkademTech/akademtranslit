@@ -7,6 +7,8 @@ the test files and the check were brought up to `akademtranslit` 0.3.2 on
 26 November 2026; the transforms and collations are unchanged. On 4 December
 2026 `proposed/` was added: the existing 1995 transform with its six defects
 fixed and nothing else changed, for a ticket of its own (see "Ticket 1").
+On 7 December 2026 the check was brought up to `akademtranslit` 0.4.0; the
+numbers did not change.
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -137,13 +139,15 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.3.2 and its golden vectors
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.4.0 and its golden vectors
 (1256 inputs; plus 666 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
-tokens such as pH). Full output: `tests/check-report.txt`. With 0.3.1
-(1188 inputs) the kinds of difference were the same, apart from the rules of
-the library that are new in 0.3.2 (below).
+tokens such as pH), and its Cyrillic with `lexicon=False`, since a transform
+has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
+the numbers were the same. With 0.3.1 (1188 inputs) the kinds of difference
+were the same, apart from the rules of the library that are new in 0.3.2
+(below).
 
 | Check | Result |
 | --- | --- |
@@ -185,6 +189,12 @@ converted to Cyrillic.
 
 The transforms convert these words letter by letter, as the existing
 `uz_Cyrl-uz_Latn` does.
+
+From 0.4.0 the library also writes some words from Latin in Cyrillic by a
+table of stems made from the Cyrillic and Latin texts of lex.uz (`albom` →
+`альбом`, `sirk` → `цирк`): their Cyrillic spelling cannot be read from the
+Latin letters. A transform has no word list, so the check takes the library's
+Cyrillic with `lexicon=False`, and the table does not count.
 
 ## Left as in the existing transform
 
@@ -245,7 +255,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.3.2     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.4.0     # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```

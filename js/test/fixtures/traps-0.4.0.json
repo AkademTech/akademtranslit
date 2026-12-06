@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.3.2",
- "rules_version": "uz-2026-alphabet+project-2026.11.2",
+ "library_version": "0.4.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12",
  "inputs_sha256": "7df22eaf2a12df111fcd10365485e4362b77bf8bcbcc649ea115f5001b5d42ff",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
@@ -41,9 +41,11 @@
   "validate_cyrillic",
   "validate_latin_1995",
   "validate_latin_2026",
+  "convert_auto_to_cyrillic_lexicon_false",
   "convert_auto_to_cyrillic_protect_false",
   "convert_auto_to_latin_1995_protect_false",
   "convert_auto_to_latin_2026_protect_false",
+  "convert_latin_2026_to_cyrillic_lexicon_false",
   "convert_tags_latin_1995_to_cyrillic",
   "convert_terms_to_cyrillic",
   "homoglyph_spans",
@@ -56,8 +58,10 @@
   "segments_terms",
   "sort_key_tag_latin_2026",
   "sort_key_text_latin_1995",
+  "to_cyrillic_lexicon_false",
   "to_cyrillic_protect_false",
   "to_latin_tag_latin_1995",
+  "validate_cyrillic_lexicon_false",
   "validate_cyrillic_protect_false",
   "validate_latin_1995_protect_false",
   "validate_latin_2026_protect_false",
@@ -266,12 +270,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "𝐀𝐁 Toshkent shahri",
     "normalize_apostrophes_unicode_strip_stress": "𝐀𝐁 Toshkent shahri",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "𝐀𝐁 Тошкент шаҳри",
+    "convert_auto_to_cyrillic_lexicon_false": "𝐀𝐁 Тошкент шаҳри",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "𝐀𝐁 Тосҳкент сҳаҳри",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -280,7 +288,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -473,12 +481,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "𐐀𐐨 o'zbek 𐐨𐐀",
     "normalize_apostrophes_unicode_strip_stress": "𐐀𐐨 oʻzbek 𐐨𐐀",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "convert_auto_to_cyrillic_lexicon_false": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "validate_cyrillic_lexicon_false": [
+     [
+      3,
+      9,
+      "latin-1995-word",
+      "ўзбек"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -487,7 +506,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -789,12 +808,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀 Toshkent, 😀 O'zbekiston, 😀 Тошкент",
     "normalize_apostrophes_unicode_strip_stress": "😀 Toshkent, 😀 Oʻzbekiston, 😀 Тошкент",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Тосҳкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "validate_cyrillic_lexicon_false": [
+     [
+      14,
+      25,
+      "latin-1995-word",
+      "Ўзбекистон"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        29,
@@ -810,7 +840,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        29,
@@ -1048,12 +1078,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "𝐚'b o'zbek 𝐚'",
     "normalize_apostrophes_unicode_strip_stress": "𝐚ʼb oʻzbek 𝐚'",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "𝐚ъб ўзбек 𝐚'",
+    "convert_auto_to_cyrillic_lexicon_false": "𝐚ъб ўзбек 𝐚'",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "𝐚ъб ўзбек 𝐚'",
+    "validate_cyrillic_lexicon_false": [
+     [
+      4,
+      10,
+      "latin-1995-word",
+      "ўзбек"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -1075,7 +1116,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -1475,12 +1516,47 @@
     "normalize_apostrophes_ascii_strip_invisible": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "normalize_apostrophes_unicode_strip_stress": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ШАҲАР𝐀 Ш𝐀 𝐀ш Шавкат Ч𝐀",
+    "convert_auto_to_cyrillic_lexicon_false": "ШАҲАР𝐀 Ш𝐀 𝐀ш Шавкат Ч𝐀",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ШАҲАР𝐀 Ш𝐀 𝐀ш Шавкат Ч𝐀",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      6,
+      "latin-2026-word",
+      "ШАҲАР𝐀"
+     ],
+     [
+      7,
+      9,
+      "latin-2026-word",
+      "Ш𝐀"
+     ],
+     [
+      10,
+      12,
+      "latin-2026-word",
+      "𝐀ш"
+     ],
+     [
+      13,
+      19,
+      "latin-2026-word",
+      "Шавкат"
+     ],
+     [
+      20,
+      22,
+      "latin-2026-word",
+      "Ч𝐀"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -1520,7 +1596,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -1722,12 +1798,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Ta𝐀sh𝐁kent 𝐚𝐛",
     "normalize_apostrophes_unicode_strip_stress": "Ta𝐀sh𝐁kent 𝐚𝐛",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Та𝐀ш𝐁кент 𝐚𝐛",
+    "convert_auto_to_cyrillic_lexicon_false": "Та𝐀ш𝐁кент 𝐚𝐛",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Та𝐀сҳ𝐁кент 𝐚𝐛",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -1736,7 +1816,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -1966,12 +2046,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Т𝐀шкент 😀 Ўзбекистон",
     "normalize_apostrophes_unicode_strip_stress": "Т𝐀шкент 😀 Ўзбекистон",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Т𝐀шкент 😀 Ўзбекистон",
+    "convert_auto_to_cyrillic_lexicon_false": "Т𝐀шкент 😀 Ўзбекистон",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Т𝐀шкент 😀 Ўзбекистон",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -1993,7 +2077,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -2308,12 +2392,29 @@
       "Toshkent"
      ]
     ],
+    "to_cyrillic_lexicon_false": "😀 Toshkеnt va Tоshkent",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 Toshkеnt va Tоshkent",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Тосҳкент ва Тосҳкент",
+    "validate_cyrillic_lexicon_false": [
+     [
+      2,
+      10,
+      "mixed-script",
+      "Toshkent"
+     ],
+     [
+      14,
+      22,
+      "mixed-script",
+      "Toshkent"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -2335,7 +2436,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -2701,12 +2802,35 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀 Toshkent x shahar",
     "normalize_apostrophes_unicode_strip_stress": "😀 Tosh­kent 󠀁x ​shahar",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "😀 Тош­кент 󠀁х ​шаҳар",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 Тош­кент 󠀁х ​шаҳар",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Тосҳ­кент 󠀁х ​сҳаҳар",
+    "validate_cyrillic_lexicon_false": [
+     [
+      6,
+      7,
+      "invisible",
+      ""
+     ],
+     [
+      12,
+      13,
+      "invisible",
+      ""
+     ],
+     [
+      15,
+      16,
+      "invisible",
+      ""
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        6,
@@ -2734,7 +2858,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        6,
@@ -2976,12 +3100,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "normalize_apostrophes_unicode_strip_stress": "😀 Özbek 𝐀 𝅥𝅭 ̈abc",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "validate_cyrillic_lexicon_false": [
+     [
+      2,
+      4,
+      "decomposed",
+      "Ö"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -2997,7 +3132,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -3604,12 +3739,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "normalize_apostrophes_unicode_strip_stress": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_auto_to_cyrillic_lexicon_false": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
     },
@@ -3618,7 +3757,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        18,
@@ -4251,12 +4390,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "normalize_apostrophes_unicode_strip_stress": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_auto_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        27,
@@ -4272,7 +4415,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        5,
@@ -4607,12 +4750,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "Toshkent\u001cshaharuz \u001fqishloq",
     "normalize_apostrophes_unicode_strip_stress": "Toshkent\u001cshahar﻿uz \u001fqishloq",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
+    "convert_auto_to_cyrillic_lexicon_false": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Тосҳкент\u001cсҳаҳар﻿уз \u001fқисҳлоқ",
+    "validate_cyrillic_lexicon_false": [
+     [
+      16,
+      17,
+      "invisible",
+      ""
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        16,
@@ -4628,7 +4782,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        16,
@@ -4786,12 +4940,16 @@
     "normalize_apostrophes_ascii_strip_invisible": " Toshkent \u001f",
     "normalize_apostrophes_unicode_strip_stress": " Toshkent \u001f",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": " Тошкент \u001f",
+    "convert_auto_to_cyrillic_lexicon_false": " Тошкент \u001f",
+    "convert_latin_2026_to_cyrillic_lexicon_false": " Тосҳкент \u001f",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 1,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -4800,7 +4958,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -5130,12 +5288,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "{n,plural, one {# kitob} other {# kitob}}",
     "normalize_apostrophes_unicode_strip_stress": "{n,plural, one {# kitob} other {# kitob}}",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "{n,plural, one {# китоб} other {# китоб}}",
+    "convert_auto_to_cyrillic_lexicon_false": "{n,plural, one {# китоб} other {# китоб}}",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "{n,plural, one {# китоб} other {# китоб}}",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -5144,7 +5306,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -5447,12 +5609,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "https://x.uzmatn https://y.uzmatn",
     "normalize_apostrophes_unicode_strip_stress": "https://x.uzmatn https://y.uz﻿matn",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "https://x.uzматн https://y.uz﻿matn",
+    "convert_auto_to_cyrillic_lexicon_false": "https://x.uzматн https://y.uz﻿matn",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "https://x.uzматн https://y.uz﻿matn",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
      "protected": 2,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "https://x.uzmatn https://y.uz﻿matn"
     },
@@ -5461,7 +5627,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        30,
@@ -5755,12 +5921,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
     "normalize_apostrophes_unicode_strip_stress": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
+    "convert_auto_to_cyrillic_lexicon_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²сҳаҳар ⅧⅧ",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 10,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -5769,7 +5939,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -6122,12 +6292,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "normalize_apostrophes_unicode_strip_stress": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
+    "convert_auto_to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇СҲ",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 6,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        15,
@@ -6155,7 +6329,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        15,
@@ -6368,12 +6542,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "normalize_apostrophes_unicode_strip_stress": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_auto_to_cyrillic_lexicon_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -6382,7 +6560,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -6592,12 +6770,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "ǅamol ǄAMOL ǆamol",
     "normalize_apostrophes_unicode_strip_stress": "ǅamol ǄAMOL ǆamol",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
+    "convert_auto_to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -6613,7 +6795,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -6862,12 +7044,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Kelvin KASR K",
     "normalize_apostrophes_unicode_strip_stress": "Kelvin KASR K",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Келвин КАСР К",
+    "convert_auto_to_cyrillic_lexicon_false": "Келвин КАСР К",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Келвин КАСР К",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -6895,7 +7081,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -7390,12 +7576,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "normalize_apostrophes_unicode_strip_stress": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
+    "convert_auto_to_cyrillic_lexicon_false": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}"
     },
@@ -7404,7 +7594,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}"
     },
@@ -8074,12 +8264,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
     "normalize_apostrophes_unicode_strip_stress": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
+    "convert_auto_to_cyrillic_lexicon_false": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 2,
      "protected": 7,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -8088,7 +8282,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -8698,12 +8892,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "normalize_apostrophes_unicode_strip_stress": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
+    "convert_auto_to_cyrillic_lexicon_false": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -8712,7 +8910,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -9322,12 +9520,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "normalize_apostrophes_unicode_strip_stress": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
+    "convert_auto_to_cyrillic_lexicon_false": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
      "protected": 8,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -9336,7 +9538,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -9774,12 +9976,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "normalize_apostrophes_unicode_strip_stress": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
+    "convert_auto_to_cyrillic_lexicon_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -9788,7 +9994,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -10658,12 +10864,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "normalize_apostrophes_unicode_strip_stress": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTda",
+    "convert_auto_to_cyrillic_lexicon_false": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTda",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚСҳ ТосҳДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТосҳДУга ChatGPTda",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 7,
      "changed": 4,
      "protected": 10,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        35,
@@ -10685,7 +10895,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        35,
@@ -11051,12 +11261,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
     "normalize_apostrophes_unicode_strip_stress": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
+    "convert_auto_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТосҳДУга",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
      "changed": 1,
      "protected": 1,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        11,
@@ -11078,7 +11292,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        11,
@@ -11566,12 +11780,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "ShAHAR ToshDU O'zMU AQShda TerSh MChJ McDonald 𐐀SH",
     "normalize_apostrophes_unicode_strip_stress": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
+    "convert_auto_to_cyrillic_lexicon_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "СҳАҲАР ТосҳДУ ЎзМУ АҚСҳда ТерСҳ МЧЖ McDonald 𐐀СҲ",
+    "validate_cyrillic_lexicon_false": [
+     [
+      14,
+      19,
+      "latin-1995-word",
+      "ЎзМУ"
+     ]
+    ],
     "migration_report": {
      "words": 7,
      "changed": 7,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -11599,7 +11824,7 @@
      "changed": 7,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -11933,12 +12158,35 @@
     "normalize_apostrophes_ascii_strip_invisible": "ÖZBEK özbek G'O'ZA",
     "normalize_apostrophes_unicode_strip_stress": "ÖZBEK özbek GʻOʻZA",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ЎЗБЕК ўзбек ҒЎЗА",
+    "convert_auto_to_cyrillic_lexicon_false": "ЎЗБЕК ўзбек ҒЎЗА",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ЎЗБЕК ўзбек ҒЎЗА",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      2,
+      "decomposed",
+      "Ö"
+     ],
+     [
+      7,
+      9,
+      "decomposed",
+      "ö"
+     ],
+     [
+      14,
+      20,
+      "latin-1995-word",
+      "ҒЎЗА"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -11960,7 +12208,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -12139,12 +12387,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "ﬁle ﬀ Ⅳ ª º",
     "normalize_apostrophes_unicode_strip_stress": "ﬁle ﬀ Ⅳ ª º",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
+    "convert_auto_to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -12153,7 +12405,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -12366,12 +12618,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "ＡＢＣ Toshkent Ａб",
     "normalize_apostrophes_unicode_strip_stress": "ＡＢＣ Toshkent Ａб",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ＡＢＣ Тошкент Ａб",
+    "convert_auto_to_cyrillic_lexicon_false": "ＡＢＣ Тошкент Ａб",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ＡＢＣ Тосҳкент Ａб",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        13,
@@ -12387,7 +12643,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        13,
@@ -12608,12 +12864,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "1ª 2º Тошкент ʰ",
     "normalize_apostrophes_unicode_strip_stress": "1ª 2º Тошкент ʰ",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "1ª 2º Тошкент ʰ",
+    "convert_auto_to_cyrillic_lexicon_false": "1ª 2º Тошкент ʰ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "1ª 2º Тошкент ʰ",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        6,
@@ -12629,7 +12889,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        6,
@@ -12787,12 +13047,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "   Toshkent 　",
     "normalize_apostrophes_unicode_strip_stress": "   Toshkent 　",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "   Тошкент 　",
+    "convert_auto_to_cyrillic_lexicon_false": "   Тошкент 　",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "   Тосҳкент 　",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 1,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -12801,7 +13065,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -13070,12 +13334,29 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀'salom' 😀bog' 😀o'zbek",
     "normalize_apostrophes_unicode_strip_stress": "😀'salom' 😀bogʻ 😀oʻzbek",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "😀'салом' 😀боғ 😀ўзбек",
+    "convert_auto_to_cyrillic_lexicon_false": "😀'салом' 😀боғ 😀ўзбек",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀'салом' 😀боғ 😀ўзбек",
+    "validate_cyrillic_lexicon_false": [
+     [
+      10,
+      14,
+      "latin-1995-word",
+      "боғ"
+     ],
+     [
+      16,
+      22,
+      "latin-1995-word",
+      "ўзбек"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        10,
@@ -13097,7 +13378,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        10,
@@ -13416,12 +13697,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "Is'hoq va as'hob, ish, Ishoq 😀 s'h",
     "normalize_apostrophes_unicode_strip_stress": "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
+    "convert_auto_to_cyrillic_lexicon_false": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Исҳоқ ва асҳоб, исҳ, Исҳоқ 😀 сҳ",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 6,
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -13449,7 +13734,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -13873,12 +14158,29 @@
     "normalize_apostrophes_ascii_strip_invisible": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "normalize_apostrophes_unicode_strip_stress": "ozbek OZBEK g̃ul ŏzbek ḡayrat",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_auto_to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      2,
+      "decomposed",
+      "ó"
+     ],
+     [
+      7,
+      9,
+      "decomposed",
+      "Ó"
+     ]
+    ],
     "migration_report": {
      "words": 8,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -13912,7 +14214,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -14160,12 +14462,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "İstanbulı ışık",
     "normalize_apostrophes_unicode_strip_stress": "İstanbulı ışık",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
+    "convert_auto_to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
+    "validate_cyrillic_lexicon_false": [
+     [
+      10,
+      14,
+      "latin-2026-word",
+      "ıшıк"
+     ]
+    ],
     "migration_report": {
      "words": 2,
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -14187,7 +14500,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -14334,12 +14647,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "𝐀 𝐚 𝟎 𐐀",
     "normalize_apostrophes_unicode_strip_stress": "𝐀 𝐚 𝟎 𐐀",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "𝐀 𝐚 𝟎 𐐀",
+    "convert_auto_to_cyrillic_lexicon_false": "𝐀 𝐚 𝟎 𐐀",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "𝐀 𝐚 𝟎 𐐀",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -14348,7 +14665,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -14412,12 +14729,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "",
     "normalize_apostrophes_unicode_strip_stress": "",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "",
+    "convert_auto_to_cyrillic_lexicon_false": "",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": ""
     },
@@ -14426,7 +14747,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": ""
     },
@@ -14801,12 +15122,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "normalize_apostrophes_unicode_strip_stress": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
+    "convert_auto_to_cyrillic_lexicon_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz"
     },
@@ -14815,7 +15140,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        8,
@@ -15272,12 +15597,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "normalize_apostrophes_unicode_strip_stress": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "convert_auto_to_cyrillic_lexicon_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -15286,7 +15615,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -15526,12 +15855,29 @@
     "normalize_apostrophes_ascii_strip_invisible": "Toshkent",
     "normalize_apostrophes_unicode_strip_stress": "﻿Toshkent﻿",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "﻿Тошкент﻿",
+    "convert_auto_to_cyrillic_lexicon_false": "﻿Тошкент﻿",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "﻿Тосҳкент﻿",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      1,
+      "invisible",
+      ""
+     ],
+     [
+      9,
+      10,
+      "invisible",
+      ""
+     ]
+    ],
     "migration_report": {
      "words": 1,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -15553,7 +15899,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -15898,12 +16244,29 @@
     "normalize_apostrophes_ascii_strip_invisible": "й va ё Toshkent",
     "normalize_apostrophes_unicode_strip_stress": "й va ё Toshkent",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "й va ё Toshkent",
+    "convert_auto_to_cyrillic_lexicon_false": "й va ё Toshkent",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "й ва ё Тосҳкент",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      2,
+      "decomposed",
+      "й"
+     ],
+     [
+      6,
+      8,
+      "decomposed",
+      "ё"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -15937,7 +16300,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -16229,12 +16592,35 @@
     "normalize_apostrophes_ascii_strip_invisible": "Şóh ğó o'",
     "normalize_apostrophes_unicode_strip_stress": "Şóh ğó oʻ",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "Шóҳ ғó ў",
+    "convert_auto_to_cyrillic_lexicon_false": "Шóҳ ғó ў",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Шóҳ ғó ў",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      3,
+      "latin-2026-word",
+      "Шóҳ"
+     ],
+     [
+      4,
+      6,
+      "latin-2026-word",
+      "ғó"
+     ],
+     [
+      7,
+      9,
+      "latin-1995-word",
+      "ў"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -16256,7 +16642,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -16591,12 +16977,35 @@
     "normalize_apostrophes_ascii_strip_invisible": "şahar ğalaba o'rik Ishoq",
     "normalize_apostrophes_unicode_strip_stress": "şahar ğalaba oʻrik Ishoq",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "шаҳар ғалаба ўрик Ишоқ",
+    "convert_auto_to_cyrillic_lexicon_false": "шаҳар ғалаба ўрик Ишоқ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "шаҳар ғалаба ўрик Исҳоқ",
+    "validate_cyrillic_lexicon_false": [
+     [
+      0,
+      5,
+      "latin-2026-word",
+      "шаҳар"
+     ],
+     [
+      6,
+      12,
+      "latin-2026-word",
+      "ғалаба"
+     ],
+     [
+      13,
+      18,
+      "latin-1995-word",
+      "ўрик"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -16618,7 +17027,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -16953,12 +17362,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "normalize_apostrophes_unicode_strip_stress": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "convert_auto_to_cyrillic_lexicon_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 8,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -16967,7 +17380,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -17366,12 +17779,23 @@
     "normalize_apostrophes_ascii_strip_invisible": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "normalize_apostrophes_unicode_strip_stress": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "convert_auto_to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "validate_cyrillic_lexicon_false": [
+     [
+      31,
+      33,
+      "decomposed",
+      "ṅ"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -17411,7 +17835,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        2,
@@ -17680,12 +18104,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "normalize_apostrophes_unicode_strip_stress": "XIX asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "convert_auto_to_cyrillic_lexicon_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 7,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -17694,7 +18122,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -18056,12 +18484,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "normalize_apostrophes_unicode_strip_stress": "марганец шприц𝐀 ненец̆лар ц😀",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "convert_auto_to_cyrillic_lexicon_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -18101,7 +18533,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        0,
@@ -18414,12 +18846,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑йил",
     "normalize_apostrophes_unicode_strip_stress": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑йил",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "convert_auto_to_cyrillic_lexicon_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        36,
@@ -18435,7 +18871,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [
       [
        36,
@@ -19016,12 +19452,16 @@
     "normalize_apostrophes_ascii_strip_invisible": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "normalize_apostrophes_unicode_strip_stress": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
+    "convert_auto_to_cyrillic_lexicon_false": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
+    "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -19030,7 +19470,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.11.2",
+     "rules_version": "uz-2026-alphabet+project-2026.12",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -19358,7 +19798,7 @@
     "changed": 0,
     "protected": 0,
     "round_trip": true,
-    "rules_version": "uz-2026-alphabet+project-2026.11.2",
+    "rules_version": "uz-2026-alphabet+project-2026.12",
     "check": [],
     "result": ""
    }

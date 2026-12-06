@@ -9,8 +9,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CYRILLIC, LATIN_1995, LATIN_2026, convert, normalize, toAscii, toCyrillic, toLatin } from "../src/index.js";
+import * as lib from "../src/index.js";
+import { CYRILLIC, LATIN_1995, LATIN_2026, normalize, toAscii, toLatin } from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
 import { cyrillicWordToLatin1995, dates, isRomanNumeral } from "../src/rules.js";
+
+// Python writes Cyrillic with the table of stems by default (0.4.0); with the
+// table given, the port does the same, and the tables here are Python's.
+const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
+const toCyrillic = (text, options) => lib.toCyrillic(text, { lexicon, ...options });
 
 const LATIN = [LATIN_1995, LATIN_2026];
 
@@ -495,7 +502,7 @@ const COUNTED_0_3_2C = [
   ["I o'rin", "I ўрин"],
   ["XX asrning I yarmi", "XX асрнинг I ярми"],
   ["I yarim yillik", "I ярим йиллик"],
-  ["I Xalqaro ilmiy-amaliy konferensiya", "I Халқаро илмий-амалий конференсия"],
+  ["I Xalqaro ilmiy-amaliy konferensiya", "I Халқаро илмий-амалий конференция"], // the table of 0.4.0
   ["I Respublika anjumani", "I Республика анжумани"],
   ["I kongress", "I конгресс"],
   ["I simpozium", "I симпозиум"],

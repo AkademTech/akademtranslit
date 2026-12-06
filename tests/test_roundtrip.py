@@ -146,8 +146,10 @@ def test_tier3_yeru_merges_with_i():
 
 
 def test_tier3_soft_sign_is_not_recoverable():
+    """By the rules: the table of 0.4.0 has альбом (tests/test_lexicon.py)."""
     assert convert("альбом", source=CYRILLIC, target=LATIN_1995) == "albom"
-    assert convert("albom", source=LATIN_1995, target=CYRILLIC) == "албом"
+    assert convert("albom", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "албом"
+    assert convert("albom", source=LATIN_1995, target=CYRILLIC) == "альбом"
 
 
 @pytest.mark.parametrize(
@@ -159,9 +161,10 @@ def test_tier3_soft_sign_is_not_recoverable():
     ],
 )
 def test_tier3_dropped_hard_sign_is_not_recoverable(cyrillic, latin, back):
-    """ъ after ў, or between a consonant and е ё ю я, is not written in latin_1995."""
+    """ъ after ў, or between a consonant and е ё ю я, is not written in
+    latin_1995: the rules cannot restore it (the table of 0.4.0 has объект)."""
     assert convert(cyrillic, source=CYRILLIC, target=LATIN_1995) == latin
-    assert convert(latin, source=LATIN_1995, target=CYRILLIC) == back
+    assert convert(latin, source=LATIN_1995, target=CYRILLIC, lexicon=False) == back
 
 
 def test_tier3_tse_is_positional_and_not_reversible():
@@ -171,9 +174,11 @@ def test_tier3_tse_is_positional_and_not_reversible():
     assert convert("концерт", source=CYRILLIC, target=LATIN_1995) == "konsert"
     assert convert("милиция", source=CYRILLIC, target=LATIN_1995) == "militsiya"
     assert convert("революция", source=CYRILLIC, target=LATIN_1995) == "revolyutsiya"
-    # The s reading does not survive the return trip -- it is indistinguishable
-    # from a genuine с once written.
-    assert convert("sirk", source=LATIN_1995, target=CYRILLIC) == "сирк"
+    # The s reading does not survive the return trip by the rules -- it is
+    # indistinguishable from a genuine с once written. The table of 0.4.0 has
+    # цирк (tests/test_lexicon.py).
+    assert convert("sirk", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "сирк"
+    assert convert("sirk", source=LATIN_1995, target=CYRILLIC) == "цирк"
 
 
 # --- idempotence -------------------------------------------------------------

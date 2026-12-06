@@ -98,6 +98,27 @@ export interface ProtectOption {
   protect?: ProtectArgument;
 }
 
+/**
+ * The table of stems for Latin -> Cyrillic: `lexicon` from
+ * "akademtranslit/lexicon", which index.js does not load. Python uses it by
+ * default (lexicon=True); the port, when it is passed.
+ */
+export interface Lexicon {
+  /** The number of stems. */
+  readonly size: number;
+  /** The data it was made from. */
+  readonly source: string;
+  /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
+  get(stem: string): [alone: string, beforeSuffix: string] | null;
+  /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */
+  items(): [stem: string, alone: string, beforeSuffix: string, suffixesOnly: boolean][];
+}
+
+/** The options of the functions that write Cyrillic: protect, and the table of stems (none by default). */
+export interface LexiconOption extends ProtectOption {
+  lexicon?: Lexicon | null | false;
+}
+
 /** The result of migrationReport(): Python's dict, with its keys in its order. */
 export interface MigrationReport {
   words: number;
@@ -134,14 +155,16 @@ export declare const LATIN_1995_ALPHABET: readonly string[];
 export declare const LATIN_2026_ALPHABET: readonly string[];
 
 /**
- * Convert text from one orthography to another.
+ * Convert text from one orthography to another; to Cyrillic with the table
+ * of stems when options.lexicon is given.
  * @throws {RangeError} an unknown source or target, or a bad protect.
+ * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table).
  */
 export declare function convert(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: ProtectOption,
+  options?: LexiconOption,
 ): string;
 
 /**
@@ -150,8 +173,8 @@ export declare function convert(
  */
 export declare function toLatin(text: string, variant?: Orthography, options?: ProtectOption): string;
 
-/** Convert text to Cyrillic from either Latin orthography. */
-export declare function toCyrillic(text: string, options?: ProtectOption): string;
+/** Convert text to Cyrillic from either Latin orthography (options.lexicon as for convert()). */
+export declare function toCyrillic(text: string, options?: LexiconOption): string;
 
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;
@@ -212,7 +235,7 @@ export declare function sortKey(text: string, orthography: Orthography): [weight
  * @throws {RangeError} an unknown orthography, "auto" included.
  * @throws {TypeError} orthography is missing.
  */
-export declare function validate(text: string, orthography: Orthography, options?: ProtectOption): Finding[];
+export declare function validate(text: string, orthography: Orthography, options?: LexiconOption): Finding[];
 
 /** What converting a latin_1995 text to latin_2026 does to it. */
 export declare function migrationReport(text: string, options?: ProtectOption): MigrationReport;

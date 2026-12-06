@@ -22,6 +22,7 @@ import unicodedata
 
 from .apostrophes import _INVISIBLE_RE
 from .detection import _is_latin_letter
+from .lexicon import resolve as _lexicon
 from .protect import _settings, _spans
 from .rules import (
     _WORD_RE,
@@ -113,20 +114,23 @@ _CANONICAL_MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _S_TUTUQ_H = "s" + TUTUQ + "h"
 
 
-def _convert(text: str, source: str, target: str) -> str:
+def _convert(text: str, source: str, target: str, lexicon=False) -> str:
     # The package imports this module, so convert is looked up when called.
     from . import convert
 
-    return convert(text, source, target, protect=False)
+    return convert(text, source, target, protect=False, lexicon=lexicon)
 
 
-def validate(text: str, orthography: str, *, protect=True) -> list:
+def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list:
     """What in ``text`` does not belong to ``orthography``.
 
     ``orthography`` is one of :data:`~akademtranslit.tables.SCRIPTS` or a
     language tag for one of them; ``"auto"`` and anything else raise
     :class:`ValueError`. ``protect`` is as for
     :func:`~akademtranslit.convert`: protected spans are not checked.
+    ``lexicon`` too: the suggestion for a Latin word in ``cyrillic`` text
+    uses the table of stems by default, and the rules alone with
+    ``lexicon=False``.
 
     Returns a list of ``(start, end, code, suggestion)``, in order of
     ``(start, end, code)``: ``text[start:end]`` is what was found, ``code``
@@ -190,6 +194,7 @@ def validate(text: str, orthography: str, *, protect=True) -> list:
             orthography, f"unknown orthography: {orthography!r}; expected one of {SCRIPTS}", stacklevel=2
         )
     settings = _settings(protect)
+    _lexicon(lexicon)  # a TypeError here, not at the first Latin word
     if not text:
         return []
     found = []
@@ -201,7 +206,7 @@ def validate(text: str, orthography: str, *, protect=True) -> list:
             found.append((a + match.start(), a + match.end(), INVISIBLE, ""))
         found.extend((a + i, a + j, DECOMPOSED, composed) for i, j, composed in _decomposed(piece))
         for match in _WORD_RE.finditer(piece):
-            finding = _check_word(match.group(), orthography)
+            finding = _check_word(match.group(), orthography, lexicon)
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)
     found.sort(key=lambda finding: finding[:3])
@@ -304,8 +309,9 @@ def _only_marks(word: str) -> bool:
     return all(ch in _MARKS for ch in word)
 
 
-def _check_word(word: str, orthography: str):
-    """``(code, suggestion)`` for one word, or ``None``."""
+def _check_word(word: str, orthography: str, lexicon=False):
+    """``(code, suggestion)`` for one word, or ``None``. ``lexicon`` is the
+    argument of :func:`validate`, for the suggestion in Cyrillic."""
     if _only_marks(word):
         return None
     kind = word_class(word)
@@ -316,7 +322,7 @@ def _check_word(word: str, orthography: str):
         if kind not in (LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD):
             return None
         code = LATIN_1995_WORD_FOUND if kind == LATIN_1995_WORD else LATIN_2026_WORD_FOUND
-        return code, _convert(_convert(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC)
+        return code, _convert(_convert(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, lexicon)
     if kind == CYRILLIC_WORD:
         return CYRILLIC_WORD_FOUND, _convert(word, CYRILLIC, orthography)
 

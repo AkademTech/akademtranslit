@@ -18,7 +18,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isUpper } from "./unicode.js";
+import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper, typeName } from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -213,6 +213,9 @@ const CYRILLIC_IOTATED = new Set("еёюя");
 // The month names whose я latin_1995 writes as a, and where the я is.
 const CYRILLIC_MONTHS_WITH_A = [["сентябр", 4], ["октябр", 3]];
 
+// мавқе with the third-person possessive (мавқеи -> mavqeyi), and where the и is.
+const CYRILLIC_MAVQE_YI = ["мавқеи", 5];
+
 // What may follow a ц that is still read as at the end of a word: nothing,
 // or Uzbek suffixes only. Sticky and anchored at the end: Python's
 // fullmatch(word, pos), without copying the rest of the word.
@@ -249,8 +252,10 @@ export function convertCyrillicWord(word) {
  */
 function cyrillicWord(word, whole) {
   let a = -1;
+  let yi = -1;
   if (whole) {
     for (const [stem, at] of CYRILLIC_MONTHS_WITH_A) if (word.startsWith(stem)) a = at;
+    if (word.startsWith(CYRILLIC_MAVQE_YI[0])) yi = CYRILLIC_MAVQE_YI[1];
   }
   let out = "";
   const n = word.length;
@@ -261,6 +266,9 @@ function cyrillicWord(word, whole) {
     if (i === a) {
       // The я of сентябр, октябр: sentabr, oktabr.
       out += "a";
+    } else if (i === yi) {
+      // The possessive of мавқе: mavqeyi.
+      out += "yi";
     } else if (ch === "е") {
       const initialOrAfterVowel = i === 0 || CYRILLIC_VOWELS.has(prev) || prev === "ъ" || prev === "ь";
       out += initialOrAfterVowel ? "ye" : "e";
@@ -343,54 +351,216 @@ const LATIN_1995_TABLE = new Map(LATIN_1995_TO_CYRILLIC);
 // The month names whose a Cyrillic writes as я, and where the a is.
 const LATIN_MONTHS_WITH_YA = [["sentabr", 4], ["oktabr", 3]];
 
+// mavqe with the third-person possessive, -yi (mavqeyi -> мавқеи), and where the yi is.
+const LATIN_MAVQE_YI = ["mavqeyi", 5];
+
+// Uzbek suffixes as they follow a stem in latin_1995 (see rules.py,
+// STEM_SUFFIXES). Sticky and anchored at the end: Python's fullmatch(word, pos).
+const STEM_SUFFIXES_RE = new RegExp(
+  "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*" +
+    "(?:lar)?" +
+    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?" +
+    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?" +
+    "(?:mi|dir|gina)?$",
+  "uy",
+);
+
+/** True if only suffixes (STEM_SUFFIXES), or nothing, follow word.slice(0, at). */
+export function stemSuffixes(word, at) {
+  STEM_SUFFIXES_RE.lastIndex = at;
+  return STEM_SUFFIXES_RE.test(word);
+}
+
+// After a stem in the table: the stem takes suffixes only.
+const SUFFIXES_ONLY = "+";
+
 /**
  * Convert one lowercase latin_1995 word to Cyrillic (sentabr, oktabr with any
- * suffix: сентябр, октябр; see rules.py).
+ * suffix: сентябр, октябр; mavqeyi with any suffix: мавқеи; see rules.py).
  *
  * Iterates UTF-16 units; as in cyrillicWordToLatin1995(), every comparison is
  * with ASCII letters or the two marks, so the result is Python's.
  */
 export function latin1995WordToCyrillic(word) {
-  let out = "";
+  return latin1995Letters(word).join("");
+}
+
+/**
+ * Convert one lowercase latin_1995 word to Cyrillic with ``lexicon``, a
+ * Lexicon: the longest stem of the table that the word begins with, and that
+ * ends where a letter ends, as the table has it (alone, or before a suffix);
+ * the rest of the word as latin1995WordToCyrillic() writes it in the whole
+ * word (see rules.py, lexicon_word_to_cyrillic).
+ */
+export function lexiconWordToCyrillic(word, lexicon) {
+  const starts = [];
+  const out = latin1995Letters(word, starts);
+  const found = lexicon.find(word, starts);
+  if (found === null) return out.join("");
+  const [letters, stem] = found;
+  return stem + out.slice(letters).join("");
+}
+
+/**
+ * The Cyrillic of each letter of ``word``, a lowercase latin_1995 word, in
+ * order; ``starts``, an array or null, gets the index in ``word`` where each
+ * letter begins. Iterates UTF-16 units; as in cyrillicWordToLatin1995(),
+ * every comparison is with ASCII letters or the two marks, so the result is
+ * Python's.
+ */
+function latin1995Letters(word, starts = null) {
+  const out = [];
   let i = 0;
   const n = word.length;
   let ya = -1;
   for (const [stem, at] of LATIN_MONTHS_WITH_YA) if (word.startsWith(stem)) ya = at;
+  const yi = word.startsWith(LATIN_MAVQE_YI[0]) ? LATIN_MAVQE_YI[1] : -1;
   while (i < n) {
+    // Each pass adds one item to out: the letter that begins at i.
+    if (starts !== null) starts.push(i);
     if (i === ya) {
       // The a of sentabr, oktabr: сентябр, октябр.
-      out += "я";
+      out.push("я");
       i += 1;
       continue;
     }
+    if (i === yi) {
+      // The possessive of mavqe: мавқеи.
+      out.push("и");
+      i += 2;
+      continue;
+    }
     if (word.startsWith("ye", i)) {
-      out += "е";
+      out.push("е");
       i += 2;
       continue;
     }
     if (word[i] === "e") {
       const afterAVowel = i > 0 && VOWELS_BEFORE_E.has(word[i - 1]) && !word.startsWith("v", i + 1);
-      out += i === 0 || afterAVowel ? "э" : "е";
+      out.push(i === 0 || afterAVowel ? "э" : "е");
       i += 1;
       continue;
     }
     if (word.startsWith("ts", i) && tsSplits(word, i)) {
-      out += "т";
+      out.push("т");
       i += 1;
       continue;
     }
     LATIN_1995_TABLE_RE.lastIndex = i;
     const m = LATIN_1995_TABLE_RE.exec(word);
     if (m !== null) {
-      out += LATIN_1995_TABLE.get(m[0]);
+      out.push(LATIN_1995_TABLE.get(m[0]));
       i += m[0].length;
     } else {
       // Not Uzbek-Latin (a digit, a borrowed w/c, a stray glyph) -- keep it.
-      out += word[i];
+      out.push(word[i]);
       i += 1;
     }
   }
   return out;
+}
+
+/**
+ * A table of latin_1995 stems and their Cyrillic: the exceptions table for
+ * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
+ * stem a line: the stem, its Cyrillic alone and, if it differs, its Cyrillic
+ * before a suffix, separated by one space; a + after the stem marks one that
+ * takes suffixes only. ``source`` names the data it was made from. The one
+ * made from lex.uz is ``lexicon`` in ./lexicon.js, which index.js does not
+ * import.
+ */
+export class Lexicon {
+  #stems;
+  #suffixesOnly;
+  #shortest;
+  #longest;
+
+  constructor(entries, source = "") {
+    if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
+    const stems = new Map();
+    const suffixesOnly = new Set();
+    for (const line of entries.split("\n")) {
+      if (!line) continue;
+      let [stem, alone, before] = line.split(" ");
+      if (stem.endsWith(SUFFIXES_ONLY)) {
+        stem = stem.slice(0, -1);
+        suffixesOnly.add(stem);
+      }
+      stems.set(stem, [alone, before ?? alone]);
+    }
+    const lengths = [...stems.keys()].map((stem) => stem.length);
+    this.#stems = stems;
+    this.#suffixesOnly = suffixesOnly;
+    this.#shortest = lengths.length ? Math.min(...lengths) : 0;
+    this.#longest = lengths.length ? Math.max(...lengths) : 0;
+    this.source = String(source);
+    Object.freeze(this);
+  }
+
+  /** The number of stems. */
+  get size() {
+    return this.#stems.size;
+  }
+
+  /** [alone, beforeSuffix], the Cyrillic of ``stem``, or null. */
+  get(stem) {
+    const entry = this.#stems.get(stem);
+    return entry === undefined ? null : [...entry];
+  }
+
+  /** Every entry as [stem, alone, beforeSuffix, suffixesOnly], in the order of the stems (code points). */
+  items() {
+    return [...this.#stems.keys()]
+      .sort(comparePython)
+      .map((stem) => [stem, ...this.#stems.get(stem), this.#suffixesOnly.has(stem)]);
+  }
+
+  /**
+   * The longest stem of the table that ``word`` begins with and that ends
+   * where a letter of ``word`` ends, as [letters, cyrillic], or null; a stem
+   * that takes suffixes only counts when only suffixes, or nothing, follow it.
+   * ``starts`` holds the index where each letter begins (see lexicon.py, find).
+   */
+  find(word, starts) {
+    const length = word.length;
+    for (let letters = starts.length; letters > 0; letters--) {
+      const end = letters < starts.length ? starts[letters] : length;
+      if (end < this.#shortest) break;
+      if (end > this.#longest) continue;
+      const stem = word.slice(0, end);
+      const entry = this.#stems.get(stem);
+      if (entry === undefined) continue;
+      if (end !== length && this.#suffixesOnly.has(stem) && !stemSuffixes(word, end)) continue;
+      return [letters, end === length ? entry[0] : entry[1]];
+    }
+    return null;
+  }
+}
+
+/**
+ * The Lexicon that the option ``lexicon`` of convert(), toCyrillic() and
+ * validate() names, or null: undefined (the default), null and false are
+ * none. Python's lexicon=True is the table of ./lexicon.js, which the caller
+ * imports and passes: index.js does not load it.
+ */
+export function resolveLexicon(lexicon, where) {
+  if (lexicon === undefined || lexicon === null || lexicon === false) return null;
+  if (lexicon instanceof Lexicon) return lexicon;
+  if (lexicon === true) {
+    throw new TypeError(`${where}(): lexicon must be the table itself: import { lexicon } from "akademtranslit/lexicon"`);
+  }
+  throw new TypeError(`${where}(): lexicon must be a Lexicon, not ${typeName(lexicon)}`);
+}
+
+/** Python's order of two strings: by code point, not by UTF-16 unit. */
+function comparePython(a, b) {
+  const x = Array.from(a);
+  const y = Array.from(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+    if (d) return d;
+  }
+  return x.length - y.length;
 }
 
 // --- latin_1995 <-> latin_2026 -----------------------------------------------
@@ -483,6 +653,25 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   const chars = Array.from(previous);
   const letters = chars.filter((ch) => !MARKS.has(ch)).length;
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
+}
+
+// The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.
+const E_PREFIX_HYPHENS = new Set(["-", "\u{2010}", "\u{2011}"]);
+
+/** The lone Cyrillic е of е-илова, in both cases, as Latin writes it (U+0435, U+0415). */
+export const E_PREFIX_TO_LATIN = new Map([["\u{435}", "e"], ["\u{415}", "E"]]);
+/** The lone Latin e of e-ilova, in both cases, as Cyrillic writes it. */
+export const E_PREFIX_TO_CYRILLIC = new Map([["e", "\u{435}"], ["E", "\u{415}"]]);
+
+/**
+ * True if a hyphen (-, U+2010 or U+2011) and a letter follow text.slice(0,
+ * end): a lone е or e there is the e of e-ilova (see rules.py, e_prefix).
+ * ``end`` is a UTF-16 index; the letter is read as one code point.
+ */
+export function ePrefix(text, end) {
+  if (!E_PREFIX_HYPHENS.has(text.slice(end, end + 1))) return false;
+  const next = text.codePointAt(end + 1);
+  return next !== undefined && isAlpha(String.fromCodePoint(next));
 }
 
 // The month names that Cyrillic writes with ь when they stand alone.

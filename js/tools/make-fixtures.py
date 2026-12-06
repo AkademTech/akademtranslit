@@ -13,8 +13,9 @@ The library is imported from ``src/`` of this repository, as
     for every input of ``golden/inputs.json``.
 ``options-<version>.json``
     The calls the golden file does not make -- ``protect=False``, a
-    ``Protect`` with terms, the ``strip_*`` options, ``homoglyph_spans`` --
-    on every input of ``golden/inputs.json``.
+    ``Protect`` with terms, the ``strip_*`` options, ``homoglyph_spans``,
+    ``lexicon=False`` (what the port gives without the table) -- on every
+    input of ``golden/inputs.json``.
 ``traps-<version>.json``
     Inputs that the golden inputs lack and on which a JavaScript port is
     likely to differ (characters outside the BMP, the characters Python's
@@ -89,6 +90,10 @@ OPTION_FIELDS = (
     "normalize_apostrophes_ascii_strip_invisible",
     "normalize_apostrophes_unicode_strip_stress",
     "homoglyph_spans",
+    "to_cyrillic_lexicon_false",
+    "convert_auto_to_cyrillic_lexicon_false",
+    "convert_latin_2026_to_cyrillic_lexicon_false",
+    "validate_cyrillic_lexicon_false",
 )
 
 
@@ -167,6 +172,13 @@ def extra_fields() -> dict:
         text, strip_stress=True
     )
     out["homoglyph_spans"] = lib.homoglyph_spans
+    # Without the table of stems (0.4.0): what the port gives by default.
+    out["to_cyrillic_lexicon_false"] = lambda text: lib.to_cyrillic(text, lexicon=False)
+    out["convert_auto_to_cyrillic_lexicon_false"] = lambda text: lib.convert(text, target="cyrillic", lexicon=False)
+    out["convert_latin_2026_to_cyrillic_lexicon_false"] = lambda text: lib.convert(
+        text, "latin_2026", "cyrillic", lexicon=False
+    )
+    out["validate_cyrillic_lexicon_false"] = lambda text: lib.validate(text, "cyrillic", lexicon=False)
     return out
 
 
