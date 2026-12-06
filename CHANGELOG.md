@@ -78,6 +78,8 @@ input. Every other field, `normalize` among them, is unchanged.
 - `cldr/proposed/uz_Cyrl-uz_Latn.xml`: the existing CLDR `uz_Cyrl-uz_Latn`
   transform (1995 orthography) with six defects fixed and nothing else
   changed, with test data and a check, for a CLDR ticket.
+- `cldr/tools/check_cldr.py` compares with the rules alone
+  (`lexicon=False`), as a transform has no word list.
 
 ### JavaScript
 
