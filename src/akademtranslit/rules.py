@@ -590,6 +590,35 @@ def latin_1995_word_to_cyrillic(word: str) -> str:
     that begins with ``mavqeyi``, the possessive of ``mavqe``, is ``и``
     (mavqeyini -> мавқеини; 0.4.0).
     """
+    return "".join(_latin_1995_letters_to_cyrillic(word))
+
+
+def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
+    """Convert one lowercase ``latin_1995`` word to Cyrillic with
+    ``lexicon``, a :class:`~akademtranslit.lexicon.Lexicon`: the longest stem
+    of the table that the word begins with, and that ends where a letter
+    ends, is written as the table has it, and the rest of the word as
+    :func:`latin_1995_word_to_cyrillic` writes it in the whole word (0.4.0).
+
+    The stem has two forms in the table, for the word alone and before a
+    suffix: avtomobil -> автомобиль, avtomobillar -> автомобиллар. A word that
+    begins with no stem of the table is written as
+    :func:`latin_1995_word_to_cyrillic` writes it.
+    """
+    starts: list[int] = []
+    out = _latin_1995_letters_to_cyrillic(word, starts)
+    found = lexicon.find(word, starts)
+    if found is None:
+        return "".join(out)
+    letters, stem = found
+    return stem + "".join(out[letters:])
+
+
+def _latin_1995_letters_to_cyrillic(word: str, starts=None) -> list:
+    """The Cyrillic of each letter of ``word``, a lowercase ``latin_1995``
+    word, in order: ``sh`` is one letter, and so is ``ts`` when it is ц.
+    ``starts``, a list or ``None``, gets the index in ``word`` where each
+    letter begins."""
     out: list[str] = []
     i = 0
     length = len(word)
@@ -600,6 +629,9 @@ def latin_1995_word_to_cyrillic(word: str) -> str:
     stem, at = _LATIN_MAVQE_YI
     yi = at if word.startswith(stem) else -1
     while i < length:
+        # Each pass appends one item to out: the letter that begins at i.
+        if starts is not None:
+            starts.append(i)
         if i == ya:
             # The a of sentabr, oktabr: сентябр, октябр.
             out.append("я")
@@ -640,7 +672,7 @@ def latin_1995_word_to_cyrillic(word: str) -> str:
             # Not Uzbek-Latin (a digit, a borrowed w/c, a stray glyph) -- keep it.
             out.append(word[i])
             i += 1
-    return "".join(out)
+    return out
 
 
 # --- latin_1995 <-> latin_2026 -----------------------------------------------

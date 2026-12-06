@@ -1,0 +1,455 @@
+#!/usr/bin/env python3
+"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+
+    python tools/build_lexicon.py --write    # write the table, in Python and in JavaScript
+    python tools/build_lexicon.py --check    # exit 1 if the files differ from a fresh build
+    python tools/build_lexicon.py --report   # what went into the table and what was left out
+
+The data is ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz`` (see the
+README there): Cyrillic and 1995 Latin word forms that lex.uz pairs, with how
+often they occur and in how many documents. One list of entries is written
+twice, as ``src/akademtranslit/lexicon_data.py`` and ``js/src/lexicon.js``;
+:mod:`akademtranslit.lexicon` says how the library uses it.
+
+How the table is made:
+
+1. Each pair is converted with the library in ``src/``, without a table: the
+   Cyrillic to ``latin_1995`` and the Latin to Cyrillic. A pair is
+   *consistent* when its Cyrillic gives its Latin. Only consistent pairs are
+   used: the others have a Latin spelling that is not the library's
+   (``budjet`` for бюджет). The data's own ``lib_same`` and ``to_cyrl_ok``
+   columns, made with 0.3.2, are not read.
+2. Each form gets a *stem*: the shortest word of the data (three letters or
+   more) that it begins with, followed only by suffixes (:data:`SUFFIXES`):
+   ``obyektlarining`` -> ``obyekt``, ``avtomobillar`` -> ``avtomobil``. A
+   form with none is its own stem.
+3. A stem is a candidate when one of its forms -- a word, not an
+   abbreviation (``kind = abbr``), consistent, of letters only -- has a
+   Latin that the rules write in Cyrillic otherwise.
+4. Each form of a candidate says what the stem is in Cyrillic: its Cyrillic
+   without what the rules write for the rest of the form. A final ``ь`` is
+   set aside, then decided apart, for the stem alone and before a suffix.
+   The stem goes in when one Cyrillic stem has at least :data:`THRESHOLD`
+   of the occurrences of its forms, the final ``ь`` the same, and a form
+   that agrees is in at least :data:`MIN_DOCS` documents. So ``neft``
+   (нефть 3014, нефт 476) is left out, and ``avtomobil`` is
+   ``автомобиль``, ``автомобил-`` before a suffix, because lex.uz writes
+   автомобиллар.
+5. An entry that changes a consistent pair of another stem, which the rules
+   write correctly, is left out (:func:`break_check`), and the check is
+   repeated until no entry does.
+
+``--report`` lists the stems left out at 4 and 5 and the size of the files.
+:func:`build` takes a predicate for the pairs it may see, so that
+``tools/evaluate.py`` can build a table without the held-out stems.
+
+Not part of the installed package. The library is imported from ``src/``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
+SOURCE = "lexuz-core-2026-12-06"
+PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
+JS_FILE = REPO / "js" / "src" / "lexicon.js"
+
+#: The share of a stem's occurrences that must agree on its Cyrillic.
+THRESHOLD = 0.9
+#: The documents that a form agreeing with the entry must be in.
+MIN_DOCS = 3
+#: The letters a stem must have (the marks ʻ and ʼ are not letters here).
+MIN_LETTERS = 3
+
+#: Uzbek suffixes, as they follow a stem in latin_1995, in their order: a
+#: derivation, the plural, a possessive, a case, a particle -- each if it is
+#: there. Used only to find the stem of a form (step 2), not to convert.
+SUFFIXES = re.compile(
+    "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+    "(?:lar)?"
+    "(?:i|si|im|ing|imiz|ingiz|m|ng|miz|ngiz)?"
+    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
+    "(?:mi|dir|gina)?"
+)
+
+#: A Latin key that is one word of letters: a form that can seed a stem.
+WORD_KEY = re.compile("[a-zʻʼ]+")
+
+_MARKS = frozenset("ʻʼ")
+SOFT_SIGN = "ь"
+
+#: The library, once :func:`load_library` has imported it.
+lib = None
+
+
+def load_library(src: Path = REPO / "src") -> None:
+    """Import ``akademtranslit`` from ``src`` as :data:`lib`."""
+    global lib
+    sys.path.insert(0, str(src))
+    import akademtranslit
+
+    lib = akademtranslit
+
+
+# --- the data ---------------------------------------------------------------------
+
+
+class Pair:
+    """One row of the data, and what the library makes of it."""
+
+    __slots__ = ("cyrl", "latn", "kind", "count", "docs", "row", "stem", "words", "consistent", "rules",
+                 "rules_ok")
+
+    def __init__(self, cyrl: str, latn: str, kind: str = "word", count: int = 1, docs: int = 1, row=None) -> None:
+        self.cyrl, self.latn, self.kind, self.count, self.docs = cyrl, latn, kind, count, docs
+        self.row = row or {}  # the data's row, all its columns
+        self.stem = latn
+        self.words = ()  # (word, its stem) for each word of latn: e-ilova, avtomobil-furgonlar
+        self.consistent = self.rules = self.rules_ok = None
+
+    def __repr__(self) -> str:
+        return f"Pair({self.cyrl!r}, {self.latn!r}, {self.kind!r}, {self.count}, {self.docs})"
+
+
+def read_pairs(path: Path = DATA) -> list:
+    """The rows of the gzip TSV at ``path``, after its ``#`` lines and header."""
+    pairs = []
+    with gzip.open(path, "rt", encoding="utf-8", newline="\n") as f:
+        header = None
+        for line in f:
+            if line.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if header is None:
+                header = fields
+                continue
+            row = dict(zip(header, fields))
+            pairs.append(Pair(row["cyrl"], row["latn"], row["kind"], int(row["count"]), int(row["docs"]), row))
+    return pairs
+
+
+def letters(text: str) -> int:
+    return sum(ch not in _MARKS for ch in text)
+
+
+def stem_of(latn: str, attested) -> str:
+    """The stem of the Latin form ``latn`` (step 2): the shortest word of
+    ``attested``, of :data:`MIN_LETTERS` letters or more, that ``latn``
+    begins with and that only :data:`SUFFIXES` follow; ``latn`` if none."""
+    for cut in range(1, len(latn)):
+        head = latn[:cut]
+        if head in attested and letters(head) >= MIN_LETTERS and SUFFIXES.fullmatch(latn, cut):
+            return head
+    return latn
+
+
+def prepare(pairs: list) -> list:
+    """Fill in each pair's stem and what the library, without a table, makes
+    of it (step 1, 2)."""
+    attested = {pair.latn for pair in pairs if pair.kind == "word"}
+    for pair in pairs:
+        pair.stem = stem_of(pair.latn, attested)
+        words = [lib.rules.canonicalize_marks(word.lower()) for word in lib.rules._WORD_RE.findall(pair.latn)]
+        pair.words = tuple((word, pair.stem if word == pair.latn else stem_of(word, attested)) for word in words)
+        pair.consistent = lib.convert(pair.cyrl, source="cyrillic", target="latin_1995") == pair.latn
+        pair.rules = lib.convert(pair.latn, source="latin_1995", target="cyrillic", lexicon=False)
+        pair.rules_ok = pair.rules == pair.cyrl
+    return pairs
+
+
+def holdout(stem: str, percent: int = 20) -> bool:
+    """True for the ``percent`` per cent of stems held out of a table built
+    for evaluation: by the SHA-256 of the stem, the same on every machine."""
+    return int.from_bytes(hashlib.sha256(stem.encode("utf-8")).digest()[:4], "big") % 100 < percent
+
+
+# --- step 4: what each stem is in Cyrillic ------------------------------------------------
+
+
+def _letters(latn: str):
+    """The Cyrillic of each letter of ``latn`` by the rules, and where each
+    letter ends."""
+    starts: list = []
+    out = lib.rules._latin_1995_letters_to_cyrillic(latn, starts)
+    return out, starts[1:] + [len(latn)]
+
+
+def cyrillic_stem(pair: Pair, stem: str):
+    """What ``pair`` says ``stem`` is in Cyrillic: its Cyrillic without what
+    the rules write for the rest of its Latin. ``None`` if the stem does not
+    end where a letter ends, or the Cyrillic does not end that way."""
+    out, ends = _letters(pair.latn)
+    if len(stem) not in ends:
+        return None
+    rest = "".join(out[ends.index(len(stem)) + 1:])
+    if not pair.cyrl.endswith(rest):
+        return None
+    return pair.cyrl[:len(pair.cyrl) - len(rest)]
+
+
+def _share(votes: Counter):
+    """The winner of ``votes`` and its share, or ``(None, 0.0)``."""
+    total = sum(votes.values())
+    if not total:
+        return None, 0.0
+    winner, n = votes.most_common(1)[0]
+    return winner, n / total
+
+
+def decide(stem: str, forms: list, threshold: float = THRESHOLD, min_docs: int = MIN_DOCS):
+    """``((stem, alone, before), None)`` for the entry of ``stem``, or
+    ``(None, why)``. ``forms`` are the consistent word forms of the stem."""
+    if letters(stem) < MIN_LETTERS:
+        return None, "short stem"
+    stems = [(form, cyrillic_stem(form, stem)) for form in forms]
+    bases: Counter = Counter()
+    for form, cyrillic in stems:
+        base = None if cyrillic is None else cyrillic[:-1] if cyrillic.endswith(SOFT_SIGN) else cyrillic
+        bases[base] += form.count
+    base, share = _share(bases)
+    if base is None or share < threshold:
+        return None, f"stem: {_votes(bases)}"
+    # The final ь: alone (avtomobil -> автомобиль) and before a suffix
+    # (avtomobillar -> автомобиллар), each as the forms of this base have it.
+    alone_votes: Counter = Counter()
+    before_votes: Counter = Counter()
+    for form, cyrillic in stems:
+        if cyrillic is not None and cyrillic.rstrip(SOFT_SIGN) == base:
+            (alone_votes if form.latn == stem else before_votes)[cyrillic] += form.count
+    alone, alone_share = _share(alone_votes)
+    before, before_share = _share(before_votes)
+    if alone is not None and alone_share < threshold:
+        return None, f"alone: {_votes(alone_votes)}"
+    if before is not None and before_share < threshold:
+        return None, f"before a suffix: {_votes(before_votes)}"
+    alone = alone or base
+    # Only a final ь that lex.uz writes before a suffix stays there.
+    before = before or base
+    entry = (stem, alone, before)
+    agree = [form for form, cyrillic in stems if cyrillic == (alone if form.latn == stem else before)]
+    if max((form.docs for form in agree), default=0) < min_docs:
+        return None, f"documents: {max((form.docs for form in agree), default=0)}"
+    if lib.convert(alone, source="cyrillic", target="latin_1995") != stem:
+        return None, f"not consistent: {alone} -> {lib.convert(alone, source='cyrillic', target='latin_1995')}"
+    if not any(not form.rules_ok for form in agree):
+        return None, RULES_AGREE
+    return entry, None
+
+
+#: Why :func:`decide` leaves a stem out when the rules already write it as most
+#: of its forms do: what they miss is a spelling of a few (декабр for dekabr).
+RULES_AGREE = "the rules write it as most forms have it"
+
+
+def _votes(votes: Counter) -> str:
+    return ", ".join(f"{key or '—'} {n}" for key, n in votes.most_common(4))
+
+
+# --- step 5: an entry may not break another stem's pair ------------------------------------
+
+
+def table_of(entries: list):
+    return lib.lexicon.Lexicon("".join(entry_line(entry) for entry in entries), SOURCE)
+
+
+def entry_line(entry) -> str:
+    stem, alone, before = entry
+    return f"{stem} {alone}\n" if before == alone else f"{stem} {alone} {before}\n"
+
+
+def stem_used(word: str, table):
+    """The stem of ``table`` that converting the lowercase ``latin_1995``
+    ``word`` uses, or ``None``."""
+    starts: list = []
+    lib.rules._latin_1995_letters_to_cyrillic(word, starts)
+    found = table.find(word, starts)
+    if found is None:
+        return None
+    n = found[0]
+    return word[:starts[n]] if n < len(starts) else word
+
+
+def break_check(entries: list, pairs: list, check: bool = True):
+    """``entries`` without the ones that change a consistent pair of another
+    stem that the rules write correctly, and those left out, with a pair
+    each changed. Repeated until none does: leaving out a longer stem can
+    let a shorter one in.
+
+    The stem is that of the word the entry is used for: in
+    ``avtomobil-furgonlar`` (автомобил-фургонлар), ``avtomobil`` is a word of
+    its own stem, which its votes answer for (step 4), while ``sex`` in
+    ``sexrli`` is not (сехрли: ``sex`` is left out)."""
+    left_out = {}
+    if not check:
+        return entries, left_out
+    while True:
+        table = table_of(entries)
+        broken = {}
+        for pair in pairs:
+            if not (pair.consistent and pair.rules_ok):
+                continue
+            used = [(stem_used(word, table), own) for word, own in pair.words]
+            if not any(stem for stem, _ in used):
+                continue
+            if lib.convert(pair.latn, source="latin_1995", target="cyrillic", lexicon=table) == pair.cyrl:
+                continue
+            for stem, own in used:
+                if stem is not None and stem != own:
+                    broken.setdefault(stem, pair)
+        if not broken:
+            return entries, left_out
+        left_out.update(broken)
+        entries = [entry for entry in entries if entry[0] not in broken]
+
+
+# --- the table ----------------------------------------------------------------------------
+
+
+def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = True) -> dict:
+    """The table from ``pairs``, :func:`prepare` d, seeing only those that
+    ``keep`` accepts (all, if it is ``None``).
+
+    Returns a dict: ``entries``, a sorted list of ``(stem, alone, before)``;
+    ``uncertain``, stem -> why it was left out at step 4; ``rules``, the
+    stems left out there because the rules already write most of their
+    forms right; ``broken``, stem -> a pair it changed (step 5);
+    ``candidates``, the number of candidate stems.
+    """
+    seen = [pair for pair in pairs if keep is None or keep(pair)]
+    words = defaultdict(list)
+    candidates = set()
+    for pair in seen:
+        if pair.consistent and pair.kind == "word" and WORD_KEY.fullmatch(pair.latn):
+            words[pair.stem].append(pair)
+            if not pair.rules_ok:
+                candidates.add(pair.stem)
+    entries, uncertain, rules = [], {}, []
+    for stem in sorted(candidates):
+        entry, why = decide(stem, words[stem], threshold)
+        if entry is not None:
+            entries.append(entry)
+        elif why == RULES_AGREE:
+            rules.append(stem)
+        else:
+            uncertain[stem] = why
+    entries, broken = break_check(entries, seen, check)
+    return {"entries": entries, "uncertain": uncertain, "rules": rules, "broken": broken,
+            "candidates": len(candidates)}
+
+
+# --- the files ----------------------------------------------------------------------------
+
+_PYTHON_HEAD = '''\
+"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+
+Made by ``tools/build_lexicon.py`` from
+``evaluation/lexuz-2026-12/{data}``: do not edit, run
+``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
+entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
+alone and, if it differs, before a suffix.
+"""
+
+SOURCE = "{source}"
+
+ENTRIES = """\\
+'''
+
+_JS_HEAD = """\
+// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+//
+// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data}:
+// do not edit, run `python tools/build_lexicon.py --write`. The same entries
+// as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
+// and, if it differs, before a suffix.
+//
+// index.js does not import this module. Pass it to the functions that convert
+// to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
+// toCyrillic(text, {{ lexicon }}), validate(text, "cyrillic", {{ lexicon }}).
+
+import {{ Lexicon }} from "./rules.js";
+
+/** The table made from lex.uz ({count} stems). */
+export const lexicon = new Lexicon(
+  `\\
+"""
+
+
+def python_text(entries: list) -> str:
+    body = "".join(entry_line(entry) for entry in entries)
+    return _PYTHON_HEAD.format(data=DATA.name, source=SOURCE) + body + '"""\n'
+
+
+def js_text(entries: list) -> str:
+    body = "".join(entry_line(entry) for entry in entries)
+    return _JS_HEAD.format(data=DATA.name, count=len(entries)) + body + f'`,\n  "{SOURCE}",\n);\n'
+
+
+def report(result: dict, pairs: list) -> None:
+    entries = result["entries"]
+    words = [p for p in pairs if p.kind == "word"]
+    print(f"pairs {len(pairs)}, consistent {sum(p.consistent for p in pairs)}, "
+          f"right by the rules {sum(p.rules_ok for p in pairs)}")
+    seeds = [p for p in pairs if p.consistent and not p.rules_ok and p.kind == "word" and WORD_KEY.fullmatch(p.latn)]
+    print(f"forms to fix (consistent words): {len(seeds)}, {sum(p.count for p in seeds)} occurrences; "
+          f"word forms {len(words)}")
+    soft = [e for e in entries if e[1].endswith(SOFT_SIGN)]
+    dropped = [e for e in soft if e[2] != e[1]]
+    print(f"candidate stems {result['candidates']}; entries {len(entries)} "
+          f"(alone with a final ь: {len(soft)}, of them without it before a suffix: {len(dropped)}); "
+          f"uncertain {len(result['uncertain'])}; the rules agree with most forms {len(result['rules'])}; "
+          f"left out by the break check {len(result['broken'])}")
+    for path, text in ((PYTHON_FILE, python_text(entries)), (JS_FILE, js_text(entries))):
+        data = text.encode("utf-8")
+        print(f"{path.relative_to(REPO)}: {len(data)} bytes, gzip {len(gzip.compress(data, mtime=0))} bytes")
+    print("\nuncertain (step 4):")
+    for stem, why in sorted(result["uncertain"].items(), key=lambda item: -_occurrences(item[0], pairs)):
+        print(f"  {stem} [{_occurrences(stem, pairs)}]: {why}")
+    print("\nthe rules write them as most of their forms have it (step 4):")
+    print("  " + ", ".join(result["rules"]))
+    print("\nleft out by the break check (step 5):")
+    for stem, pair in sorted(result["broken"].items()):
+        print(f"  {stem} [{_occurrences(stem, pairs)}]: {pair.latn} -> {pair.cyrl}")
+
+
+def _occurrences(stem: str, pairs: list) -> int:
+    return sum(p.count for p in pairs if p.stem == stem)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the two table files")
+    mode.add_argument("--check", action="store_true", help="exit 1 if the files differ from a fresh build")
+    mode.add_argument("--report", action="store_true", help="print what went in and what was left out")
+    args = parser.parse_args(argv)
+    load_library()
+    pairs = prepare(read_pairs())
+    result = build(pairs)
+    texts = {PYTHON_FILE: python_text(result["entries"]), JS_FILE: js_text(result["entries"])}
+    if args.write:
+        for path, text in texts.items():
+            path.write_bytes(text.encode("utf-8"))
+        print(f"wrote {len(result['entries'])} stems to {', '.join(str(p.relative_to(REPO)) for p in texts)}")
+        return 0
+    if args.check:
+        stale = [p for p, text in texts.items() if not p.is_file() or p.read_bytes() != text.encode("utf-8")]
+        if stale:
+            print("stale: " + ", ".join(str(p.relative_to(REPO)) for p in stale)
+                  + "; run python tools/build_lexicon.py --write")
+            return 1
+        print(f"ok: {len(result['entries'])} stems, both files match")
+        return 0
+    report(result, pairs)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,1065 @@
+"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+
+Made by ``tools/build_lexicon.py`` from
+``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz``: do not edit, run
+``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
+entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
+alone and, if it differs, before a suffix.
+"""
+
+SOURCE = "lexuz-core-2026-12-06"
+
+ENTRIES = """\
+absess абцесс
+abssess абсцесс
+abssessiz абсцессиз
+adrenalektomiya адреналэктомия
+adsorbsion адсорбцион
+adyuvant адъювант
+agentstva агентства
+agentstve агентстве
+agentstvo агентство
+agentstvu агентству
+aksenti акценти
+aksept акцепт
+akseptlangan акцептланган
+akseptlangunga акцептлангунга
+akseptlanmasa акцептланмаса
+akseptlaydi акцептлайди
+aksionerlik акционерлик
+aksionernogo акционерного
+aksiy акций
+aksiya акция
+aksiz акциз
+aksizosti акцизости
+akvakultura аквакультура
+albinizm альбинизм
+albom альбом
+albuminatlar альбуминатлар
+aldegid альдегид
+alkogol алкоголь алкогол
+alkogolnogo алкогольного
+almanax альманах
+alpinistlar альпинистлар
+alpinizm альпинизм
+alternativ альтернатив
+amalgamalar амальгамалар
+andezibazalt андезибазальт
+anensefaliya анэнцефалия
+anoftalm анофтальм
+ansambl ансамбль ансамбл
+antimonopolnogo антимонопольного
+apelsin апельсин
+apostil апостиль апостил
+asfalt асфальт
+asfaltbeton асфальтбетон
+asfaltitlar асфальтитлар
+asfaltlangan асфальтланган
+asfaltobeton асфальтобетон
+assit асцит
+atsga атсга
+atslar атслар
+atsni атсни
+attraksion аттракцион
+attraksionlar аттракционлар
+auksion аукцион
+auskultatsiya аускультация
+autsorser аутсорсер
+autsorsing аутсорсинг
+autstaffing аутстаффинг
+avtombil автомбиль автомбил
+avtomobil автомобиль автомобил
+avtomobilnogo автомобильного
+avtopatrul автопатруль автопатрул
+avtossepka автосцепка
+avtostansiya автостанция
+balzam бальзам
+barelyef барельеф
+barofunksiyaning барофункциянинг
+barofunksiyasi барофункцияси
+baryer барьер
+batalyon батальон
+bazalt базальт
+belorus белорусь белорус
+belyolari бельёлари
+benzolsulfonat бензолсульфонат
+bezopasnostyu безопасностью
+bilyard бильярд
+binokl бинокль бинокл
+bolshe больше
+bolshoy большой
+borbe борьбе
+bove бовэ
+brakonyerlik браконьерлик
+brakonyerlikka браконьерликка
+bryussel брюссель брюссел
+bsetda бсэтда
+btstda бтстда
+buldozer бульдозер
+bulvar бульвар
+bulyonlar бульонлар
+butsimon бутсимон
+byulleten бюллетень бюллетен
+chast часть част
+chastyu частью
+cherepitsa черепица
+chislennost численность численност
+dalneyshemu дальнейшему
+dalnomer дальномер
+daraxtsimon дарахтсимон
+dekalkomaniya декалькомания
+delfin дельфин
+delta дельта
+deltametrin дельтаметрин
+deltaplan дельтаплан
+demensiya деменция
+destruksiya деструкция
+detsil дециль децил
+detskogo детского
+devalvatsiya девальвация
+deyatelnost деятельность деятельност
+deystvitelno действительно
+dezinfeksion дезинфекцион
+dezinfeksiya дезинфекция
+dezinfeksiyalanadi дезинфекцияланади
+dezinfeksiyalangan дезинфекцияланган
+dezinfeksiyalovchi дезинфекцияловчи
+dezinseksiya дезинсекция
+dibrometil дибромэтил
+dibromtetraftoretanlar дибромтетрафторэтанлар
+dietiletilfosfonat диэтилэтилфосфонат
+differensial дифференциал
+differensiatsiya дифференциация
+differensiyalashgan дифференциялашган
+diffraksiya диффракция
+diftoretan дифторэтан
+dikalsiy дикальций
+dikalsiya дикальция
+direksiya дирекция
+disfunksional дисфункционал
+disfunksiya дисфункция
+disol дисоль дисол
+disproporsional диспропорционал
+disseksiyasi диссекцияси
+dissirkulyator дисциркулятор
+distansion дистанцион
+distansiyadan дистанциядан
+distansiyasi дистанцияси
+distribyuter дистрибьютер
+dixloretan дихлорэтан
+dixlorftoretanlar дихлорфторэтанлар
+dixlortetraftoretanlar дихлортетрафторэтанлар
+dixlortriftoretanlar дихлортрифторэтанлар
+dizenfeksiya дизенфекция
+doljnost должность должност
+dopolnitelno дополнительно
+dopolnitelnogo дополнительного
+dopuskayetsya допускается
+doshkolnogo дошкольного
+dosye досье
+drel дрель дрел
+drob дробь дроб
+dsenmga дсэнмга
+dyuar дьюар
+dyubel дюбель дюбел
+efiroaldegidli эфироальдегидли
+ekoaksiyalarni экоакцияларни
+ekokultura экокультура
+ekssentrik эксцентрик
+eksteryer экстерьер
+ekstraksion экстракцион
+ekstraksiya экстракция
+ekstraksiyalangan экстракцияланган
+ekzoftalm экзофтальм
+elektrenergiya электрэнергия
+elektrodrel электродрель электродрел
+elektrodvigatel электродвигатель электродвигател
+elektroensefalograf электроэнцефалограф
+elektroensefalografiya электроэнцефалография
+elektromobil электромобиль электромобил
+elektrostansiya электростанция
+elektrstansiyalari электрстанциялари
+emulgator эмульгатор
+emulgatsiyalanmagan эмульгацияланмаган
+emulsion эмульсион
+emulsiya эмульсия
+ensefalit энцефалит
+ensefalomiyelit энцефаломиелит
+ensefalopatiya энцефалопатия
+ensiklopedik энциклопедик
+ensiklopediya энциклопедия
+esparset эспарцет
+essensial эссенциал
+essensiya эссенция
+etinilestradiol этинилэстрадиол
+fakultativ факультатив
+fakultet факультет
+falshbort фальшборт
+falsovka фальцовка
+fassiya фасция
+feldegerlik фельдегерлик
+feldsher фельдшер
+feldyeger фельдъегер
+festival фестиваль фестивал
+film фильм
+filtr фильтр
+filtratsiya фильтрация
+filtrlangan фильтрланган
+filtrlovchi фильтрловчи
+filyerlar фильерлар
+flansli фланцли
+fluoressensiya флуоресценция
+folgoizollar фольгоизоллар
+folklor фольклор
+folklorshunos фольклоршунос
+forel форель форел
+foreskiz форэскиз
+fotoalbom фотоальбом
+fotogalvanik фотогальваник
+foye фойе
+fraksion фракцион
+fraksiya фракция
+fransuz француз
+friksion фрикцион
+frityurnitsalar фритюрницалар
+fruits фруитс
+fruts фрутс
+funksii функции
+funksional функционал
+funksiy функций
+funksiya функция
+funksiyaviy функциявий
+fyuchers фьючерс
+gastrol гастроль гастрол
+gayana гайана
+gazgolderlar газгольдерлар
+gejning гэжнинг
+geksaxlorsiklogeksan гексахлорциклогексан
+gelmintologiya гельминтология
+gelmintoz гельминтоз
+gemikolektomiya гемиколэктомия
+generalnogo генерального
+geraldika геральдика
+gesdan гэсдан
+gesi гэси
+geslar гэслар
+gesni гэсни
+gidroelektrostansiya гидроэлектростанция
+gidroelektrstansiyalar гидроэлектрстанциялар
+gidrogel гидрогель гидрогел
+gigagersdan гигагерцдан
+gilza гильза
+giperaldosteronizm гиперальдостеронизм
+giperfunksiya гиперфункция
+gisterektomiya гистерэктомия
+glushitel глушитель глушител
+grifel грифель грифел
+gruzopodyemnostyu грузоподъемностью
+gtsda гтсда
+gtsdan гтсдан
+gtsga гтсга
+gusenitsa гусеница
+harakatsizlantirish ҳаракатсизлантириш
+hetkdan ҳэткдан
+hetkga ҳэткга
+hetkka ҳэткка
+hetklar ҳэтклар
+hetkni ҳэткни
+idensifikatsiya иденцификация
+imet иметь имет
+impotensiya импотенция
+impuls импульс
+individualnogo индивидуального
+individualnoye индивидуальное
+induksion индукцион
+induksiya индукция
+inersion инерцион
+inersiya инерция
+infeksion инфекцион
+infeksionist инфекционист
+infeksiya инфекция
+infeksiyalangan инфекцияланган
+infiltrat инфильтрат
+infiltratsiya инфильтрация
+insident инцидент
+inspeksii инспекции
+inspeksion инспекцион
+inspeksiya инспекция
+inspeksiyu инспекцию
+inssenirovka инсценировка
+instansiya инстанция
+instruksiyalar инструкциялар
+insult инсульт
+intellektualnoy интеллектуальной
+intervensiya интервенция
+intervyu интервью
+intervyuyer интервьюер
+interyer интерьер
+introduksiya интродукция
+introdyuserlar интродьюсерлар
+inyeksion инъекцион
+inyeksiya инъекция
+iobyekt иобъект
+isklyuchitelno исключительно
+ispolnitelnogo исполнительного
+ispolnitelnoy исполнительной
+ispolzovanii использовании
+ispolzovaniya использования
+ispolzovaniye использование
+ispolzovaniyu использованию
+ispolzovat использовать использоват
+ispolzovatsya использоваться
+ispolzuyemogo используемого
+issledovatelskiy исследовательский
+italyan итальян
+izgotovitel изготовитель изготовител
+jilya жилья
+jitelstva жительства
+jitelstvo жительство
+jomye жомъе
+kabel кабель кабел
+kalendar календарь календар
+kalka калька
+kalkulyator калькулятор
+kalkulyatsiya калькуляция
+kalsiy кальций
+kalsiya кальция
+kalsiylangan кальцийланган
+kalsiylanmagan кальцийланмаган
+kalvados кальвадос
+kanselyariya канцелярия
+kanserogen канцероген
+kapitalnogo капитального
+karakatitsa каракатица
+karate каратэ
+karboksimetilsellyuloza карбоксиметилцеллюлоза
+karsinoma карцинома
+karusel карусель карусел
+karyer карьер
+karyera карьера
+karyeraviy карьеравий
+kegl кегль кегл
+keratokonyuktivit кератоконъюктивит
+keratokonyunktivit кератоконъюнктивит
+keshyu кешью
+kgesini кгэсини
+kgeslar кгэслар
+kilka килька
+kilovolt киловольт
+kinofestival кинофестиваль кинофестивал
+kinofilm кинофильм
+kinokonserni киноконцерни
+kinokonsert киноконцерт
+knyaz князь княз
+koksidoidoz кокцидоидоз
+kolektomiya колэктомия
+kolleksion коллекцион
+kolleksiya коллекция
+kolposkopiya кольпоскопия
+kolproktektomiya колпроктэктомия
+kommunalnoy коммунальной
+kompetensii компетенции
+kompetensiya компетенция
+kompetensiyaviy компетенциявий
+kompetentnost компетентность компетентност
+kompyuter компьютер
+konferansye конферансье
+konferens конференц
+konferensaloqa конференцалоқа
+konferensiya конференция
+konfidensial конфиденциал
+konki коньки
+konkurensii конкуренции
+konselyariya концелярия
+konsentrat концентрат
+konsentrator концентратор
+konsentratsii концентрации
+konsentratsiya концентрация
+konsentratsiyalangan концентрацияланган
+konsentratsiyalanmagan концентрацияланмаган
+konsentrik концентрик
+konsentrlangan концентрланган
+konsepsiya концепция
+konseptual концептуал
+konsern концерн
+konsert концерт
+konsertmeyster концертмейстер
+konsession концессион
+konsessioner концессионер
+konsessiya концессия
+konsistensiyasi консистенцияси
+konslagerlarining концлагерларининг
+konsorsium консорциум
+konstruksii конструкции
+konstruksion конструкцион
+konstruksiya конструкция
+konstruksiyalangan конструкцияланган
+konstruksiyaviy конструкциявий
+konsultant консультант
+konsultativ консультатив
+konsultatsion консультацион
+konsultatsiya консультация
+kontratsepsiya контрацепция
+kontretiketka контрэтикетка
+konveksion конвекцион
+konvension конвенцион
+konvensiya конвенция
+konvergensiya конвергенция
+konveyer конвейер
+konyak коньяк
+konyuktival конъюктивал
+konyuktivitlar конъюктивитлар
+konyukturasi конъюктураси
+konyunktiva конъюнктива
+konyunktival конъюнктивал
+konyunktivit конъюнктивит
+konyunktura конъюнктура
+konyuntival конъюнтивал
+korreksion коррекцион
+korreksiya коррекция
+korreksiyalangan коррекцияланган
+korreksiyalovchi коррекцияловчи
+korrespondensiyalanuvchi корреспонденцияланувчи
+korrupsiogen коррупциоген
+korrupsion коррупцион
+korrupsiya коррупция
+korrupsiyaviy коррупциявий
+krapivnitsa крапивница
+kronsirkuli кронциркули
+kronsirkullar кронциркуллар
+kultivator культиватор
+kultivatsiya культивация
+kulturalari культуралари
+kulturasi культураси
+kulturnogo культурного
+kuryer курьер
+kvasslar квасцлар
+kvintil квинтиль квинтил
+kvitansiya квитанция
+lager лагерь лагер
+lagoftalm лагофтальм
+laminektomiya ламинэктомия
+lazanya лазанья
+leksiya лекция
+leykoplastr лейкопластрь лейкопластр
+leyomiomasi лейомиомаси
+leysit лейцит
+lgot льгот
+lichnost личность личност
+limfadenektomiya лимфаденэктомия
+limfangioleyomiomatozi лимфангиолейомиоматози
+litsa лица
+lyuminessent люминесцент
+makroprudensial макропруденциал
+maksimalnaya максимальная
+malabsorbsiya мальабсорбция
+maltodekstrin мальтодекстрин
+mamuriy маьмурий
+mangold мангольд
+manifold манифольд
+mantilyalar мантильялар
+mastektomiya мастэктомия
+mat мать мат
+materialnogo материального
+matritsa матрица
+mayolika майолика
+mayonez майонез
+mayor майор
+maz мазь маз
+mebel мебель мебел
+mejregionalnaya межрегиональная
+meningoensefalit менингоэнцефалит
+meniskektomiya менискэктомия
+menyer меньер
+mesyatsa месяца
+metallokonstruksiya металлоконструкция
+meteostansiya метеостанция
+meyotik мейотик
+mgs мгц
+mhtekmning мҳтэкмнинг
+mikroalbuminuriya микроальбуминурия
+mikroges микрогэс
+mikrokalkulyator микрокалькулятор
+mikroproyeksiyalash микропроекциялаш
+mikrorayon микрорайон
+mmol ммоль ммол
+mnojitel множитель множител
+modelyer модельер
+mojjevelnik можжевельник
+molbert мольберт
+molvalarning мольваларнинг
+motokultivator мотокультиватор
+mozaitsizm мозаицизм
+moʻtabar мўътабар
+moʻtadil мўътадил
+mukovissedoz муковисцедоз
+mukovissidoz муковисцидоз
+multfilm мультфильм
+multibiometrik мультибиометрик
+multidissiplinar мультидисциплинар
+multiindikator мультииндикатор
+multilift мультилифт
+multilisting мультилистинг
+multimedia мультимедиа
+multimediya мультимедия
+multimodal мультимодал
+multiplikativ мультипликатив
+multiplikator мультипликатор
+multiplikatsion мультипликацион
+multiplikatsiya мультипликация
+multisessiya мультисессия
+multispektral мультиспектрал
+multispiral мультиспирал
+nachalnik начальник
+nachalnika начальника
+nachalnikom начальником
+nachalnikov начальников
+nanositsya наносится
+napravlyayetsya направляется
+napravlyayutsya направляются
+natsionalnaya национальная
+natsionalnogo национального
+natsionalnoy национальной
+naxoditsya находиться
+nefrektomiya нефрэктомия
+nefrossintigrafiya нефросцинтиграфия
+nimstansiya нимстанция
+noinfeksion ноинфекцион
+noinyeksion ноинъекцион
+nol ноль нол
+norefedrin норэфедрин
+norepinefrin норэпинефрин
+nspeksiyasi нспекцияси
+nyukasl ньюкасл
+obespechit обеспечить обеспечит
+oblast область област
+obrazsa образца
+obrazsov образцов
+obstruksiya обструкция
+obuv обувь обув
+obyazatelnomu обязательному
+obyazatelstv обязательств
+obyazatelstva обязательства
+obyazatelstvo обязательство
+obye объе
+obyedineniya объединения
+obyekt объект
+obyekta объекта
+obyektiv объектив
+obyektivka объективка
+obyektov объектов
+obyema объема
+obyeme объеме
+obyemom объемом
+obyemov объемов
+obyusson обьюссон
+ofitsialnogo официального
+ofitsialnom официальном
+oftalmologiya офтальмология
+oftalmoskop офтальмоскоп
+oftalmoskopiya офтальмоскопия
+oitsga оитсга
+oitsni оитсни
+okonchatelnaya окончательная
+oktabrom октабром
+oktabromdifenil октабромдифенил
+oktabromobifenil октабромобифенил
+opredelit определить определит
+opredelyayetsya определяется
+opsion опцион
+opsiya опция
+ossillograf осциллограф
+ossillografiya осциллография
+ossilogramma осцилограмма
+osvobodit освободить освободит
+otel отель отел
+otseklarga отсекларга
+otsimonlar отсимонлар
+otsutstvii отсутствии
+otsutstviya отсутствия
+otsutstviye отсутствие
+otvetstvennogo ответственного
+otvetstvennost ответственность ответственност
+oʻtsimon ўтсимон
+oʻzdeuavto ўздэуавто
+oʻznaslelita ўзнаслэлита
+palpator пальпатор
+palto пальто
+panensefalit панэнцефалит
+paraformaldegid параформальдегид
+paralel паралель паралел
+paskal паскаль паскал
+pastel пастель пастел
+patrul патруль патрул
+pavilyon павильон
+pechat печать печат
+pechenye печенье
+pelyad пелядь пеляд
+penitensiar пенитенциар
+pentabrometilbenzol пентабромэтилбензол
+pentaftoretan пентафторэтан
+pentaftoroktansulfon пентафтороктансульфон
+peredayetsya передается
+perftoroktansulfon перфтороктансульфон
+perftoroktansulfonamidlar перфтороктансульфонамидлар
+perftoroktansulfonilftorid перфтороктансульфонилфторид
+peroksosulfatlar пероксосульфатлар
+persulfatlar персульфатлар
+peryodatlar перйодатлар
+pinset пинцет
+plener пленэр
+pnevmonektomiya пневмонэктомия
+podpis подпись подпис
+podstansiya подстанция
+podyezd подъезд
+pokazatel показатель показател
+polipektomiya полипэктомия
+polnostyu полностью
+poluchatel получатель получател
+polzovaniya пользования
+polzovaniye пользование
+polzovatel пользователь пользовател
+porsiyalar порциялар
+portlandsement портландцемент
+portsigarlar портсигарлар
+postrezeksion пострезекцион
+potensial потенциал
+potensiala потенциала
+potensiometrlar потенциометрлар
+potrebitelskix потребительских
+potrebnost потребность потребност
+poyabzal пойабзал
+poyafzal пойафзал
+pravitelstva правительства
+predelnaya предельная
+predelnoy предельной
+predostavlyayetsya предоставляется
+predprinimatelskoy предпринимательской
+predprinimatelstva предпринимательства
+predsedatel председатель председател
+predstavitel представитель представител
+predstavlyat представлять представлят
+predstavlyayutsya представляются
+predvaritelnogo предварительного
+preferensiya преференция
+premyera премьера
+prepodavatel преподаватель преподавател
+prezumpsiyasi презумпцияси
+prilagayutsya прилагаются
+primenyayetsya применяется
+primenyayutsya применяются
+prinimayetsya принимается
+prinsip принцип
+prinsipal принципал
+prinsipial принципиал
+prinsipu принципу
+prinuditelnogo принудительного
+prodoljitelnost продолжительность продолжительност
+prodovolstvennogo продовольственного
+prodovolstvennoy продовольственной
+produksii продукции
+produksiya продукция
+produksiyu продукцию
+professionalnogo профессионального
+professionalnoy профессиональной
+proporsional пропорционал
+proporsiyalari пропорциялари
+proporsiyalarni пропорцияларни
+provinsiya провинция
+provoditsya проводится
+proyeksion проекцион
+proyeksiya проекция
+proyeksiyaviy проекциявий
+prudensial пруденциал
+psixokorreksion психокоррекцион
+psixokorreksiya психокоррекция
+psixopatsimon психопатсимон
+pulmonektomiya пульмонэктомия
+pulmonolog пульмонолог
+pulmonologik пульмонологик
+pulmonologiya пульмонология
+pulpit пульпит
+pulsar пульсар
+pulsatsiya пульсация
+pulsoksimetriya пульсоксиметрия
+pult пульт
+punksion пункцион
+punksiya пункция
+putsolansement пуцоланцемент
+pyesa пьеса
+pyezoelektrik пьезоэлектрик
+pyezometr пьезометр
+qanotsimon қанотсимон
+qatiy қатьий
+qozoqkentsoy қозоқкентсой
+rabitsa рабица
+radiostansiya радиостанция
+raketamodel ракетамодель ракетамодел
+raketnitsalar ракетницалар
+rasprostranyayetsya распространяется
+rastitelnogo растительного
+rastitelnoye растительное
+rastvoritel растворитель растворител
+rayon район
+rayona района
+rayone районе
+rayonnogo районного
+rayonov районов
+razreshayetsya разрешается
+razyezd разъезд
+reaksion реакцион
+reaksiya реакция
+reanimobil реанимобиль реанимобил
+reduksion редукцион
+reduksiya редукция
+refraksion рефракцион
+refraksiya рефракция
+reintroduksiya реинтродукция
+rekognossirovka рекогносцировка
+rekonstruksii реконструкции
+rekonstruksiya реконструкция
+rekonstruksiyaqilish реконструкцияқилиш
+rekonstuksiya реконстукция
+rekonsturksiya реконстуркция
+rekostruksiya рекострукция
+rektopeksiya ректопекция
+rekultivatsiya рекультивация
+rels рельс
+relyef рельеф
+remen ремень ремен
+rentgenendovaskulyar рентгенэндоваскуляр
+reoensefalografiya реоэнцефалография
+reproduksion репродукцион
+reproduksiya репродукция
+retraksiyasi ретракцияси
+revaksinatsiya ревакцинация
+revalvatsiya ревальвация
+revni рэвни
+revolver револьвер
+rezeksiya резекция
+rezidensiya резиденция
+rezultat результат
+rezultatam результатам
+rezultate результате
+rezultatov результатов
+rikketsiozlar риккетсиозлар
+rogulkalar рогулькалар
+rubilnik рубильник
+rubl рубль рубл
+rukavitsa рукавица
+rukovitsa руковица
+rukovoditel руководитель руководител
+sake сакэ
+saldo сальдо
+salto сальто
+samolyotsozlik самолётсозлик
+samostoyatelno самостоятельно
+samostoyatelnogo самостоятельного
+sanksiya санкция
+sanksiyalanmagan санкцияланмаган
+sanksiyalari санкциялари
+sanksiyaviy санкциявий
+savatsimon саватсимон
+sefazolin цефазолин
+sefepim цефепим
+sefozalin цефозалин
+seftriakson цефтриаксон
+sekretar секретарь секретар
+seksiya секция
+seleksion селекцион
+seleksioner селекционер
+seleksiya селекция
+selevoy целевой
+selevoye целевое
+seley целей
+sellofan целлофан
+selluloid целлулоид
+sellyuloza целлюлоза
+selofan целофан
+selsiy цельсий
+selskogo сельского
+selskom сельском
+selskoxozyaystvennoy сельскохозяйственной
+selyax целях
+sement цемент
+sementbeton цементбетон
+sementobeton цементобетон
+sennostey ценностей
+senti центи
+sentner центнер
+sentra центра
+sentralnogo центрального
+sentrax центрах
+sentre центре
+sentrifuga центрифуга
+sentrom центром
+sentrov центров
+sentrovkasi центровкаси
+sentru центру
+senzura цензура
+seolit цеолит
+sesarka цесарка
+sexlari цехлари
+seziy цезий
+sherst шерсть шерст
+shlakoportlandsement шлакопортландцемент
+shoʻba шўъба
+shpindel шпиндель шпиндел
+shtapel штапель штапел
+shtempel штемпель штемпел
+sian циан
+sianid цианид
+siano циано
+sianokobalamin цианокобаламин
+sianoz цианоз
+sidenya сиденья
+siflutrin цифлутрин
+sifrovoy цифровой
+sikl цикл
+siklik циклик
+siklogeksan циклогексан
+siklogeksen циклогексен
+siklogeksilaminospiro циклогексиламиноспиро
+siklon циклон
+siklopentolat циклопентолат
+sikloplegiya циклоплегия
+siklosporin циклоспорин
+siklotimiya циклотимия
+siklotron циклотрон
+sikoriy цикорий
+silastatin циластатин
+silikagel силикагель силикагел
+silindr цилиндр
+silindrik цилиндрик
+silindrov цилиндров
+silindrsimon цилиндрсимон
+sink цинк
+sinka цинка
+sinklangan цинкланган
+sirkoniy цирконий
+sirkulyar циркуляр
+sirkulyatsion циркуляцион
+sirkulyatsiya циркуляция
+sirrotik цирротик
+sirroz цирроз
+sista циста
+sistanxe цистанхе
+sisterna цистерна
+sistit цистит
+sistografiya цистография
+sistoskop цистоскоп
+sistoskopiya цистоскопия
+sistostoma цистостома
+sistouretroskopiya цистоуретроскопия
+sitoembriologiya цитоэмбриология
+sitogenetik цитогенетик
+sitologik цитологик
+sitologiya цитология
+sitomegalovirus цитомегаловирус
+sitopenik цитопеник
+sitoreduktiv циторедуктив
+sitostatik цитостатик
+sitrat цитрат
+sitrus цитрус
+sivetta циветта
+sivilizatsiya цивилизация
+skalpel скальпель скальпел
+skorost скорость скорост
+skulpturalarning скульптураларнинг
+sledovatel следователь следовател
+smesitel смеситель смесител
+sootvetstvenno соответственно
+sootvetstvii соответствии
+sootvetstviya соответствия
+sootvetstviye соответствие
+sootvetstvovat соответствовать соответствоват
+sootvetstvuyet соответствует
+sorbsion сорбцион
+sorbsiya сорбция
+sostavlyat составлять составлят
+sotsialnogo социального
+sotsialnoy социальной
+soxranyayetsya сохраняется
+spektakl спектакль спектакл
+spetsialno специально
+spetsialnogo специального
+spetsialnoy специальной
+spetsialnuyu специальную
+spitsa спица
+splenektomiya спленэктомия
+ssenarist сценарист
+ssenariy сценарий
+ssepleniyalar сцеплениялар
+ssepleniye сцепление
+ssintigrafik сцинтиграфик
+stansii станции
+stansion станцион
+stansionar станционар
+stansiy станций
+stansiya станция
+statya статья
+stepen степень степен
+stoimost стоимость стоимост
+stroitelnoy строительной
+stroitelnuyu строительную
+stroitelstva строительства
+stroitelstvo строительство
+stroitelstvu строительству
+stronsiy стронций
+stronsiya стронция
+substansiya субстанция
+subvensiya субвенция
+subyekt субъект
+subyektiv субъектив
+subyektlari субъектлари
+subyektov субъектов
+sudya судья
+sudyalikka судьяликка
+sulbaktam сульбактам
+sulfat сульфат
+sulfata сульфата
+sulfatlangan сульфатланган
+sulfid сульфид
+sulfinlangan сульфинланган
+sulfirlangan сульфирланган
+sulfoazotli сульфоазотли
+sulfoksilatlar сульфоксилатлар
+sulfonilkarbamid сульфонилкарбамид
+sulfurinlangan сульфуринланган
+sultamitsillin сультамициллин
+suniy суньий
+superelita суперэлита
+superkompyuter суперкомпьютер
+supersulfatli суперсульфатли
+sutemizuvchilar сутэмизувчилар
+svetilniklar светильниклар
+svidetelstva свидетельства
+svidetelstvo свидетельство
+syezdlar съездлар
+syurveyer сюрвейер
+taminot таьминот
+tamirlash таьмирлаш
+tangensial тангенциал
+tashgres ташгрэс
+tasiri таьсири
+tayerlash тайерлаш
+tedda тэдда
+teddagi тэддаги
+tedni тэдни
+telefilm телефильм
+telekonferensiyalar телеконференциялар
+tendensiya тенденция
+tetrabromsiklooktanlar тетрабромциклооктанлар
+tetraftoretan тетрафторэтан
+tetraxloretilen тетрахлорэтилен
+tigel тигель тигел
+timektomiya тимэктомия
+tiosulfat тиосульфат
+tireoidektomiya тиреоидэктомия
+tkan ткань ткан
+tmekda тмэкда
+tmekga тмэкга
+tmekning тмэкнинг
+tokar токарь токар
+tolko только
+traksion тракцион
+transaksiyalar трансакциялар
+tranzaksion транзакцион
+tranzaksiya транзакция
+triftoretan трифторэтан
+trisulfidi трисульфиди
+trixloretilen трихлорэтилен
+trixlortriftoretanlar трихлортрифторэтанлар
+trombektomiya тромбэктомия
+tryufel трюфель трюфел
+tsoyaeatda тсояэатда
+tsoyaeatga тсояэатга
+tstbdan тстбдан
+turistskoy туристской
+tyul тюль тюл
+tyutor тьютор
+udostoveryayetsya удостоверяется
+ugol уголь угол
+ugor угорь угор
+ukazat указать указат
+ulnar ульнар
+ultrabinafsha ультрабинафша
+ultratovush ультратовуш
+umivalnik умивальник
+umumekologik умумэкологик
+umumeʼtirof умумэътироф
+umumyurisdiksiya умумюрисдикция
+unsiyasi унцияси
+uplachivayutsya уплачиваются
+ustanavlivat устанавливать устанавливат
+ustanavlivayetsya устанавливается
+ustanavlivayutsya устанавливаются
+ustanovit установить установит
+utochnyatsya уточняться
+utverjdayetsya утверждается
+utverjdayutsya утверждаются
+uzrtsb узртсб
+vaksina вакцина
+vaksinatsiya вакцинация
+videofilm видеофильм
+videokolposkop видеокольпоскоп
+videokonferens видеоконференц
+videokonferensaloqa видеоконференцалоқа
+videokonferensiya видеоконференция
+videozapis видеозапись видеозапис
+viklyuchatel виключатель виключател
+violonchel виолончель виолончел
+visseral висцерал
+vklyuchayutsya включаются
+vklyuchitelno включительно
+vladelsa владельца
+vladelsev владельцев
+vnosit вносить вносит
+vnov вновь внов
+voditel водитель водител
+volfram вольфрам
+volyer вольер
+vozlojit возложить возложит
+vozmojnost возможность возможност
+vulvit вульвит
+vyezda въезда
+vzimayetsya взимается
+xlopya хлопья
+xlordiftoretanlar хлордифторэтанлар
+xloretilfosfon хлорэтилфосфон
+xloretoksi хлорэтокси
+xlorpentaftoretan хлорпентафторэтан
+xlorsulfon хлорсульфон
+xmel хмель хмел
+xoletsistektomiya холецистэктомия
+xolodilnik холодильник
+xorionepitelioma хорионэпителиома
+yachmen ячмень ячмен
+yavlyayetsya является
+yavlyayutsya являются
+yena йена
+yildekabr йилдекабрь йилдекабр
+yiliyun йилиюнь йилиюн
+yilnoyabr йилноябрь йилноябр
+yodat йодат
+yodlangan йодланган
+yoga йога
+yogurt йогурт
+yuqotgan йуқотган
+yurisdiksiya юрисдикция
+yuriskonsult юрисконсульт
+yurisprudensiya юриспруденция
+yuristkonsult юристконсульт
+zadoljennost задолженность задолженност
+zakonodatelstva законодательства
+zakonodatelstvom законодательством
+zamestitel заместитель заместител
+zapolnyayetsya заполняется
+zayavitel заявитель заявител
+zdorovya здоровья
+zdorovye здоровье
+zdorovyu здоровью
+zemelnogo земельного
+zmeevik змеэвик
+zvenya звенья
+"""

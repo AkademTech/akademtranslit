@@ -362,53 +362,158 @@ const LATIN_MAVQE_YI = ["mavqeyi", 5];
  * with ASCII letters or the two marks, so the result is Python's.
  */
 export function latin1995WordToCyrillic(word) {
-  let out = "";
+  return latin1995Letters(word).join("");
+}
+
+/**
+ * Convert one lowercase latin_1995 word to Cyrillic with ``lexicon``, a
+ * Lexicon: the longest stem of the table that the word begins with, and that
+ * ends where a letter ends, as the table has it (alone, or before a suffix);
+ * the rest of the word as latin1995WordToCyrillic() writes it in the whole
+ * word (see rules.py, lexicon_word_to_cyrillic).
+ */
+export function lexiconWordToCyrillic(word, lexicon) {
+  const starts = [];
+  const out = latin1995Letters(word, starts);
+  const found = lexicon.find(word, starts);
+  if (found === null) return out.join("");
+  const [letters, stem] = found;
+  return stem + out.slice(letters).join("");
+}
+
+/**
+ * The Cyrillic of each letter of ``word``, a lowercase latin_1995 word, in
+ * order; ``starts``, an array or null, gets the index in ``word`` where each
+ * letter begins. Iterates UTF-16 units; as in cyrillicWordToLatin1995(),
+ * every comparison is with ASCII letters or the two marks, so the result is
+ * Python's.
+ */
+function latin1995Letters(word, starts = null) {
+  const out = [];
   let i = 0;
   const n = word.length;
   let ya = -1;
   for (const [stem, at] of LATIN_MONTHS_WITH_YA) if (word.startsWith(stem)) ya = at;
   const yi = word.startsWith(LATIN_MAVQE_YI[0]) ? LATIN_MAVQE_YI[1] : -1;
   while (i < n) {
+    // Each pass adds one item to out: the letter that begins at i.
+    if (starts !== null) starts.push(i);
     if (i === ya) {
       // The a of sentabr, oktabr: сентябр, октябр.
-      out += "я";
+      out.push("я");
       i += 1;
       continue;
     }
     if (i === yi) {
       // The possessive of mavqe: мавқеи.
-      out += "и";
+      out.push("и");
       i += 2;
       continue;
     }
     if (word.startsWith("ye", i)) {
-      out += "е";
+      out.push("е");
       i += 2;
       continue;
     }
     if (word[i] === "e") {
       const afterAVowel = i > 0 && VOWELS_BEFORE_E.has(word[i - 1]) && !word.startsWith("v", i + 1);
-      out += i === 0 || afterAVowel ? "э" : "е";
+      out.push(i === 0 || afterAVowel ? "э" : "е");
       i += 1;
       continue;
     }
     if (word.startsWith("ts", i) && tsSplits(word, i)) {
-      out += "т";
+      out.push("т");
       i += 1;
       continue;
     }
     LATIN_1995_TABLE_RE.lastIndex = i;
     const m = LATIN_1995_TABLE_RE.exec(word);
     if (m !== null) {
-      out += LATIN_1995_TABLE.get(m[0]);
+      out.push(LATIN_1995_TABLE.get(m[0]));
       i += m[0].length;
     } else {
       // Not Uzbek-Latin (a digit, a borrowed w/c, a stray glyph) -- keep it.
-      out += word[i];
+      out.push(word[i]);
       i += 1;
     }
   }
   return out;
+}
+
+/**
+ * A table of latin_1995 stems and their Cyrillic: the exceptions table for
+ * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
+ * stem a line: the stem, its Cyrillic alone and, if it differs, its Cyrillic
+ * before a suffix, separated by one space. ``source`` names the data it was
+ * made from. The one made from lex.uz is ``lexicon`` in ./lexicon.js, which
+ * index.js does not import.
+ */
+export class Lexicon {
+  #stems;
+  #shortest;
+  #longest;
+
+  constructor(entries, source = "") {
+    if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
+    const stems = new Map();
+    for (const line of entries.split("\n")) {
+      if (!line) continue;
+      const [stem, alone, before] = line.split(" ");
+      stems.set(stem, [alone, before ?? alone]);
+    }
+    const lengths = [...stems.keys()].map((stem) => stem.length);
+    this.#stems = stems;
+    this.#shortest = lengths.length ? Math.min(...lengths) : 0;
+    this.#longest = lengths.length ? Math.max(...lengths) : 0;
+    this.source = String(source);
+    Object.freeze(this);
+  }
+
+  /** The number of stems. */
+  get size() {
+    return this.#stems.size;
+  }
+
+  /** [alone, beforeSuffix], the Cyrillic of ``stem``, or null. */
+  get(stem) {
+    const entry = this.#stems.get(stem);
+    return entry === undefined ? null : [...entry];
+  }
+
+  /** Every entry as [stem, alone, beforeSuffix], in the order of the stems (code points). */
+  items() {
+    return [...this.#stems.keys()]
+      .sort(comparePython)
+      .map((stem) => [stem, ...this.#stems.get(stem)]);
+  }
+
+  /**
+   * The longest stem of the table that ``word`` begins with and that ends
+   * where a letter of ``word`` ends, as [letters, cyrillic], or null.
+   * ``starts`` holds the index where each letter begins (see lexicon.py, find).
+   */
+  find(word, starts) {
+    const length = word.length;
+    for (let letters = starts.length; letters > 0; letters--) {
+      const end = letters < starts.length ? starts[letters] : length;
+      if (end < this.#shortest) break;
+      if (end > this.#longest) continue;
+      const entry = this.#stems.get(word.slice(0, end));
+      if (entry !== undefined) return [letters, end === length ? entry[0] : entry[1]];
+    }
+    return null;
+  }
+}
+
+/** Python's order of two strings: by code point, not by UTF-16 unit. */
+function comparePython(a, b) {
+  const x = Array.from(a);
+  const y = Array.from(b);
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+    if (d) return d;
+  }
+  return x.length - y.length;
 }
 
 // --- latin_1995 <-> latin_2026 -----------------------------------------------

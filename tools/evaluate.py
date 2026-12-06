@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""How well the library converts the lex.uz word pairs, in both directions.
+
+    python tools/evaluate.py                    # the 0.3.2 columns of the data, and src/
+    python tools/evaluate.py --baseline PATH    # the release in PATH, a wheel or a src/ directory, and src/
+
+The data is ``evaluation/lexuz-2026-12/`` (see the README there): 105,832
+Cyrillic and 1995 Latin word forms that lex.uz pairs. A form counts as right
+when converting one side gives exactly the other: Cyrillic -> ``latin_1995``
+and ``latin_1995`` -> Cyrillic, each word form once ("forms") and weighted by
+how often it occurs ("occurrences"). Prints three Markdown tables:
+
+1. The whole data: the baseline, ``src/`` without the table
+   (``lexicon=False``) and ``src/``. The table was made from this data.
+2. The held-out stems: the stems that :func:`build_lexicon.holdout` sets
+   aside (20 % of them, by the SHA-256 of the stem, with all their forms),
+   with a table built by ``tools/build_lexicon.py`` without them -- the
+   accuracy on words the table has not seen -- and the forms that the rules
+   alone write right and that table writes wrong.
+3. Latin -> Cyrillic by the kind of difference that the baseline makes
+   (the data's ``diff`` column, made with 0.3.2): how many of those forms
+   ``src/`` writes right.
+
+Without ``--baseline`` the baseline is what the data records of 0.3.2: its
+``lib_same`` and ``to_cyrl_ok`` columns. ``lib_same`` compares with the marks
+made canonical, so two forms (жоъме, ноъмалум) count as right there that
+0.3.2 converts to joʼme, noʼmalum.
+
+Not part of the installed package. The library is imported from ``src/``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def _generator():
+    spec = importlib.util.spec_from_file_location("build_lexicon", REPO / "tools" / "build_lexicon.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+bl = _generator()
+
+
+def outputs(library) -> dict:
+    """Both conversions of every row of the data, by ``library``."""
+    pairs = bl.read_pairs()
+    return {
+        "version": library.__version__,
+        "to_latin": [library.convert(p.cyrl, source="cyrillic", target="latin_1995") for p in pairs],
+        "to_cyrillic": [library.convert(p.latn, source="latin_1995", target="cyrillic") for p in pairs],
+    }
+
+
+def baseline_outputs(path: str) -> dict:
+    """:func:`outputs` of the release at ``path``, in a process of its own."""
+    done = subprocess.run([sys.executable, "-B", __file__, "--outputs", path], capture_output=True, check=True)
+    return json.loads(done.stdout.decode("utf-8"))
+
+
+def score(pairs: list, right) -> tuple:
+    """(forms right, forms, occurrences right, occurrences) of ``pairs``;
+    ``right(i, pair)`` says whether the i-th pair is right."""
+    forms = occurrences = forms_right = occurrences_right = 0
+    for i, pair in pairs:
+        forms += 1
+        occurrences += pair.count
+        if right(i, pair):
+            forms_right += 1
+            occurrences_right += pair.count
+    return forms_right, forms, occurrences_right, occurrences
+
+
+def cells(result: tuple) -> str:
+    forms_right, forms, occurrences_right, occurrences = result
+    if not forms:
+        return "— | —"
+    return (f"{forms_right:,} / {forms:,} ({forms_right / forms:.2%}) | "
+            f"{occurrences_right / occurrences:.3%}")
+
+
+def table(title: str, rows: list) -> None:
+    print(f"\n**{title}**\n")
+    print("| | Cyrillic -> latin_1995, forms | occurrences | latin_1995 -> Cyrillic, forms | occurrences |")
+    print("| --- | ---: | ---: | ---: | ---: |")
+    for label, to_latin, to_cyrillic in rows:
+        print(f"| {label} | {cells(to_latin)} | {cells(to_cyrillic)} |")
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--baseline", metavar="PATH", help="a release to compare with: a wheel or a src/ directory")
+    parser.add_argument("--outputs", metavar="PATH", help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    if args.outputs:
+        sys.path.insert(0, args.outputs)
+        import akademtranslit
+
+        sys.stdout.write(json.dumps(outputs(akademtranslit), ensure_ascii=False))
+        return 0
+
+    bl.load_library()
+    lib = bl.lib
+    pairs = bl.prepare(bl.read_pairs())
+    indexed = list(enumerate(pairs))
+    if args.baseline:
+        base = baseline_outputs(args.baseline)
+        base_label = f"{base['version']} ({Path(args.baseline).name})"
+
+        def base_latin(i, p):
+            return base["to_latin"][i] == p.latn
+
+        def base_cyrillic(i, p):
+            return base["to_cyrillic"][i] == p.cyrl
+    else:
+        base_label = "0.3.2 (the data's columns)"
+
+        def base_latin(i, p):
+            return p.row.get("lib_same") == "yes"
+
+        def base_cyrillic(i, p):
+            return p.row.get("to_cyrl_ok") == "yes"
+
+    def now_latin(i, p):
+        return p.consistent
+
+    def rules_cyrillic(i, p):
+        return p.rules_ok
+
+    def with_table(lexicon):
+        cache = {}
+
+        def right(i, p):
+            if i not in cache:
+                cache[i] = lib.convert(p.latn, source="latin_1995", target="cyrillic", lexicon=lexicon) == p.cyrl
+            return cache[i]
+
+        return right
+
+    shipped = bl.build(pairs)
+    shipped_table = bl.table_of(shipped["entries"])
+    shipped_right = with_table(shipped_table)
+    version = lib.__version__
+    print(f"akademtranslit {version} (src/) on {bl.DATA.name}: {len(pairs):,} forms, "
+          f"{sum(p.count for p in pairs):,} occurrences; the table: {len(shipped['entries']):,} stems")
+    table("The whole data (the table was made from it)", [
+        (base_label, score(indexed, base_latin), score(indexed, base_cyrillic)),
+        (f"{version}, lexicon=False", score(indexed, now_latin), score(indexed, rules_cyrillic)),
+        (f"{version}", score(indexed, now_latin), score(indexed, shipped_right)),
+    ])
+
+    held = [(i, p) for i, p in indexed if bl.holdout(p.stem)]
+    train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem))
+    train_right = with_table(bl.table_of(train["entries"]))
+    stems = {p.stem for p in pairs}
+    held_stems = {p.stem for _, p in held}
+    table(f"The held-out stems: {len(held_stems):,} of {len(stems):,}, "
+          f"with a table of {len(train['entries']):,} stems made without them", [
+        (base_label, score(held, base_latin), score(held, base_cyrillic)),
+        (f"{version}, lexicon=False", score(held, now_latin), score(held, rules_cyrillic)),
+        (f"{version}, the table made without them", score(held, now_latin), score(held, train_right)),
+        (f"{version}, the table made with them", score(held, now_latin), score(held, shipped_right)),
+    ])
+    for label, right in (("the table made without them", train_right), ("the table made with them", shipped_right)):
+        worse = [p for i, p in held if p.rules_ok and not right(i, p)]
+        print(f"\nHeld out, right by the rules and wrong with {label}: {len(worse)} forms, "
+              f"{sum(p.count for p in worse):,} occurrences"
+              + (": " + ", ".join(f"{p.latn} -> {p.cyrl}" for p in worse[:12]) if worse else ""))
+
+    kinds = Counter()
+    fixed = Counter()
+    for i, p in indexed:
+        if p.row.get("to_cyrl_ok") != "no":
+            continue
+        for kind in set(p.row.get("diff", "").split()):
+            kinds[kind] += p.count
+            fixed[kind, "forms"] += 1
+            if shipped_right(i, p):
+                fixed[kind, "right"] += 1
+                fixed[kind, "right occurrences"] += p.count
+    print("\n**Latin -> Cyrillic by the difference 0.3.2 makes** (the data's `diff`, 0.3.2 -> lex.uz)\n")
+    print(f"| difference | forms 0.3.2 has wrong | right in {version} | occurrences right |")
+    print("| --- | ---: | ---: | ---: |")
+    for kind, occurrences in kinds.most_common(14):
+        n, right = fixed[kind, "forms"], fixed[kind, "right"]
+        print(f"| `{kind}` | {n:,} | {right:,} ({right / n:.0%}) | "
+              f"{fixed[kind, 'right occurrences'] / occurrences:.1%} of {occurrences:,} |")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

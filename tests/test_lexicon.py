@@ -1,0 +1,304 @@
+"""The Latin -> Cyrillic exceptions table (0.4.0): how tools/build_lexicon.py
+makes it, and the table it made.
+
+The generator's steps are tested on a few rows made up for each one; the table
+on words of lex.uz. ``tools/build_lexicon.py --check`` (in CI) checks that the
+two table files are what the data and the rules give.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+import akademtranslit
+from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert
+from akademtranslit.lexicon import Lexicon, builtin
+
+REPO = Path(__file__).resolve().parent.parent
+GENERATOR = REPO / "tools" / "build_lexicon.py"
+JS_TABLE = REPO / "js" / "src" / "lexicon.js"
+
+
+def _generator():
+    """tools/build_lexicon.py, loaded by path, with the library under test."""
+    if not GENERATOR.is_file():
+        pytest.skip("tools/ is not here")
+    spec = importlib.util.spec_from_file_location("build_lexicon", GENERATOR)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.lib = akademtranslit
+    return module
+
+
+@pytest.fixture(scope="module")
+def bl():
+    return _generator()
+
+
+def to_cyrillic(text: str) -> str:
+    return convert(text, source=LATIN_1995, target=CYRILLIC, lexicon=True)
+
+
+# --- the generator, on rows made up for each step ----------------------------------------
+
+
+def build(bl, rows, **options):
+    pairs = bl.prepare([bl.Pair(*row) for row in rows])
+    return bl.build(pairs, **options)
+
+
+def entries(bl, rows, **options) -> dict:
+    return {stem: (alone, before) for stem, alone, before in build(bl, rows, **options)["entries"]}
+
+
+def test_stem_of(bl):
+    attested = {"obyekt", "obyektlar", "avtomobil", "neft", "aksiya", "kim", "sexrli", "sex"}
+    assert bl.stem_of("obyektlarining", attested) == "obyekt"
+    assert bl.stem_of("avtomobillar", attested) == "avtomobil"
+    assert bl.stem_of("neftchilik", attested) == "neft"
+    assert bl.stem_of("aksiyadorligi", attested) == "aksiya"
+    assert bl.stem_of("sexrli", attested) == "sexrli"  # r is no suffix
+    assert bl.stem_of("kimdan", attested) == "kim"
+    assert bl.stem_of("yangi", attested) == "yangi"  # no word it begins with
+
+
+def test_a_stem_and_its_forms_make_one_entry(bl):
+    rows = [
+        ("объект", "obyekt", "word", 100, 10),
+        ("объектлари", "obyektlari", "word", 50, 10),
+        ("объектларининг", "obyektlarining", "word", 20, 5),
+    ]
+    assert entries(bl, rows) == {"obyekt": ("объект", "объект")}
+
+
+@pytest.mark.parametrize("right, wrong, expected", [
+    (90, 10, {"neft": ("нефть", "нефт")}),  # 90 % agree: in
+    (89, 11, {}),  # below 90 %: left out
+])
+def test_the_threshold(bl, right, wrong, expected):
+    rows = [
+        ("нефть", "neft", "word", right, 5),
+        ("нефт", "neft", "word", wrong, 5),
+        ("нефтни", "neftni", "word", 50, 5),
+    ]
+    result = build(bl, rows)
+    assert {e[0]: e[1:] for e in result["entries"]} == expected
+    assert ("neft" in result["uncertain"]) == (not expected)
+
+
+def test_the_threshold_can_be_lowered(bl):
+    rows = [("нефть", "neft", "word", 60, 5), ("нефт", "neft", "word", 40, 5)]
+    assert entries(bl, rows) == {}
+    assert entries(bl, rows, threshold=0.5) == {"neft": ("нефть", "нефт")}
+
+
+@pytest.mark.parametrize("suffixed, before", [
+    ("автомобиллар", "автомобил"),  # lex.uz drops the final ь before a suffix
+    ("автомобильлар", "автомобиль"),  # or keeps it
+])
+def test_a_final_soft_sign_before_a_suffix_is_what_the_data_has(bl, suffixed, before):
+    rows = [("автомобиль", "avtomobil", "word", 100, 10), (suffixed, "avtomobillar", "word", 50, 10)]
+    assert entries(bl, rows) == {"avtomobil": ("автомобиль", before)}
+
+
+def test_a_soft_sign_inside_the_stem_stays(bl):
+    rows = [("компьютер", "kompyuter", "word", 100, 10), ("компьютерлар", "kompyuterlar", "word", 50, 10)]
+    assert entries(bl, rows) == {"kompyuter": ("компьютер", "компьютер")}
+
+
+@pytest.mark.parametrize("docs, expected", [(3, {"obyekt": ("объект", "объект")}), (2, {})])
+def test_documents(bl, docs, expected):
+    assert entries(bl, [("объект", "obyekt", "word", 100, docs)]) == expected
+
+
+def test_abbreviations_and_inconsistent_pairs_make_no_entry(bl):
+    rows = [
+        ("гэс", "ges", "abbr", 700, 60),  # an abbreviation
+        ("бюджет", "budjet", "word", 20000, 2000),  # the library writes byudjet
+    ]
+    result = build(bl, rows)
+    assert result["entries"] == [] and result["candidates"] == 0
+
+
+def test_a_stem_shorter_than_three_letters_makes_no_entry(bl):
+    result = build(bl, [("иь", "i", "word", 100, 10)])
+    assert result["entries"] == [] and result["uncertain"] == {"i": "short stem"}
+
+
+def test_a_stem_the_rules_write_as_most_forms_do_makes_no_entry(bl):
+    rows = [("декабрь", "dekabr", "word", 100, 10), ("декабр", "dekabr", "word", 5, 3)]
+    result = build(bl, rows)
+    assert result["entries"] == [] and result["rules"] == ["dekabr"]
+
+
+SEX_ROWS = [
+    ("цех", "sex", "word", 500, 50),
+    ("цехлар", "sexlar", "word", 100, 20),
+    ("сехрли", "sexrli", "word", 30, 10),  # another stem, which the rules write right
+]
+
+
+def test_an_entry_that_breaks_another_stem_is_left_out(bl):
+    result = build(bl, SEX_ROWS)
+    assert result["entries"] == []
+    assert result["broken"]["sex"].latn == "sexrli"
+
+
+def test_without_the_break_check_it_would_be_in(bl):
+    assert entries(bl, SEX_ROWS, check=False) == {"sex": ("цех", "цех")}
+
+
+def test_a_word_of_the_stem_in_a_compound_is_not_another_stem(bl):
+    rows = [
+        ("автомобиль", "avtomobil", "word", 100, 10),
+        ("автомобил-фургон", "avtomobil-furgon", "word", 3, 3),
+    ]
+    assert entries(bl, rows) == {"avtomobil": ("автомобиль", "автомобил")}
+
+
+def test_the_files_are_written_from_one_list(bl):
+    rows = [("автомобиль", "avtomobil", "word", 100, 10), ("объект", "obyekt", "word", 100, 10)]
+    found = build(bl, rows)["entries"]
+    python, js = bl.python_text(found), bl.js_text(found)
+    body = "avtomobil автомобиль автомобил\nobyekt объект\n"
+    assert 'ENTRIES = """\\\n' + body + '"""\n' in python
+    assert "`\\\n" + body + "`," in js
+
+
+def test_holdout_is_the_same_everywhere(bl):
+    # By SHA-256, not hash(), which differs from one process to the next.
+    stems = ("avtomobil", "obyekt", "neft", "kompyuter", "sex", "inspeksiya")
+    assert [bl.holdout(stem) for stem in stems] == [True, False, True, False, False, False]
+    assert sum(bl.holdout(f"stem{i}") for i in range(10000)) == 1960
+
+
+# --- the Lexicon class ----------------------------------------------------------------------
+
+
+def test_lexicon_class():
+    table = Lexicon("avtomobil автомобиль автомобил\nobyekt объект\n", "test")
+    assert len(table) == 2 and table.source == "test"
+    assert table.get("avtomobil") == ("автомобиль", "автомобил")
+    assert table.get("obyekt") == ("объект", "объект")
+    assert table.get("avto") is None
+    assert table.items() == [("avtomobil", "автомобиль", "автомобил"), ("obyekt", "объект", "объект")]
+    assert convert("avtomobillar obyekti", source=LATIN_1995, target=CYRILLIC, lexicon=table) == (
+        "автомобиллар объекти"
+    )
+
+
+def test_a_stem_ends_where_a_letter_ends():
+    # sh is one letter: a stem ending in s is not found in a word with sh there.
+    table = Lexicon("kompleks комплекс\n")
+    assert convert("komplekslar", source=LATIN_1995, target=CYRILLIC, lexicon=table) == "комплекслар"
+    assert convert("kompleksh", source=LATIN_1995, target=CYRILLIC, lexicon=table) == "комплекш"
+
+
+def test_the_longest_stem_wins():
+    table = Lexicon("sex цех\nsexr сеҳр\n")
+    assert convert("sexrli", source=LATIN_1995, target=CYRILLIC, lexicon=table) == "сеҳрли"
+    assert convert("sexlar", source=LATIN_1995, target=CYRILLIC, lexicon=table) == "цехлар"
+
+
+def test_lexicon_argument():
+    assert convert("obyekt", source=LATIN_1995, target=CYRILLIC, lexicon=False) == "обект"
+    assert convert("obyekt", source=LATIN_1995, target=CYRILLIC, lexicon=True) == "объект"
+    with pytest.raises(TypeError):
+        convert("obyekt", target=CYRILLIC, lexicon="yes")
+    with pytest.raises(TypeError):
+        convert("obyekt", target=CYRILLIC, lexicon=None)
+
+
+# --- the table made from lex.uz ---------------------------------------------------------------
+
+TABLE_WORDS = [
+    ("avtomobil", "автомобиль"),
+    ("avtomobillar", "автомобиллар"),
+    ("avtomobillarning", "автомобилларнинг"),
+    ("kompyuter", "компьютер"),
+    ("kompyuterlar", "компьютерлар"),  # a ь inside the stem stays
+    ("obyekt", "объект"),
+    ("obyektlarining", "объектларининг"),
+    ("subyektlari", "субъектлари"),
+    ("rekonstruksiya", "реконструкция"),
+    ("inspeksiyasi", "инспекцияси"),
+    ("funksional", "функционал"),
+    ("poyabzal", "пойабзал"),
+    ("kalendar", "календарь"),
+    ("alkogol", "алкоголь"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", TABLE_WORDS)
+def test_table_words(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+@pytest.mark.parametrize("latin, cyrillic", [
+    ("Avtomobil", "Автомобиль"),
+    ("AVTOMOBIL", "АВТОМОБИЛЬ"),
+    ("Avtomobillar", "Автомобиллар"),
+    ("AVTOMOBILLAR", "АВТОМОБИЛЛАР"),
+    ("Obyektlari", "Объектлари"),
+    ("OBYEKTLARI", "ОБЪЕКТЛАРИ"),
+    ("Kompyuter", "Компьютер"),
+])
+def test_table_words_keep_their_case(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+def test_table_words_in_latin_2026():
+    assert convert("Avtomobillarni", source=LATIN_2026, target=CYRILLIC, lexicon=True) == "Автомобилларни"
+    assert convert("obyektşunos", source=LATIN_2026, target=CYRILLIC, lexicon=True) == "объектшунос"
+
+
+# Stems that most of lex.uz writes one way but not 90 % of it: the rules decide.
+@pytest.mark.parametrize("latin, cyrillic", [
+    ("neft", "нефт"),  # нефть 3014, нефт 476
+    ("model", "модел"),  # модель 572, модел 83
+    ("dvigatel", "двигател"),  # двигатель 614, двигател 110
+    ("mobil", "мобил"),  # мобил 4861, мобиль 1196: the rules have it
+])
+def test_uncertain_stems_are_not_in_the_table(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+# Words that an entry left out by the break check would have changed: with
+# sex (цех), yul (юл), fil (филь) ... in the table, they would be wrong.
+@pytest.mark.parametrize("latin, cyrillic", [
+    ("sexrli", "сехрли"),
+    ("yulduz", "юлдуз"),
+    ("filiali", "филиали"),
+    ("sirka", "сирка"),
+    ("aksincha", "аксинча"),
+    ("unsimon", "унсимон"),
+    ("seldan", "селдан"),
+    ("yodidan", "ёдидан"),
+    ("qatʼiy", "қатъий"),
+    ("sentrilobulyar", "сентрилобуляр"),
+])
+def test_words_the_break_check_keeps(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+def test_every_entry_is_consistent_and_long_enough():
+    table = builtin()
+    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06"
+    for stem, alone, before in table.items():
+        assert convert(alone, source=CYRILLIC, target=LATIN_1995) == stem
+        assert sum(ch not in "ʻʼ" for ch in stem) >= 3
+        assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
+
+
+def test_the_javascript_table_has_the_same_entries():
+    if not JS_TABLE.is_file():
+        pytest.skip("js/ is not here")
+    js = JS_TABLE.read_text(encoding="utf-8")
+    body = js[js.index("`\\\n") + 3:js.index("`,\n")]
+    assert body == "".join(
+        f"{stem} {alone}\n" if before == alone else f"{stem} {alone} {before}\n"
+        for stem, alone, before in builtin().items()
+    )

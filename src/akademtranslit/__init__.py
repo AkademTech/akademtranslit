@@ -30,6 +30,8 @@ from .apostrophes import normalize_apostrophes
 from .checks import migration_report, validate
 from .collation import sort_key
 from .detection import cyrillic_language, script_class
+from .lexicon import Lexicon
+from .lexicon import builtin as builtin_lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
 from .rules import (
@@ -53,6 +55,7 @@ from .rules import (
     latin_1995_word_to_cyrillic,
     latin_2026_canonical_word,
     latin_2026_word_to_1995,
+    lexicon_word_to_cyrillic,
     map_word,
     map_words,
     map_words_by,
@@ -226,10 +229,32 @@ def _auto_sources(pieces: list, target: str) -> dict:
     return {word: by_class[kind] for word, kind in classes.items()}
 
 
-def _steps(source: str, target: str):
+def _lexicon(lexicon):
+    """The :class:`~akademtranslit.lexicon.Lexicon` that ``lexicon``, the
+    argument of :func:`convert`, names, or ``None``: ``True`` is the
+    built-in table, ``False`` none. ``tools/build_lexicon.py`` passes a
+    table of its own."""
+    if lexicon is True:
+        return builtin_lexicon()
+    if lexicon is False:
+        return None
+    if isinstance(lexicon, Lexicon):
+        return lexicon
+    raise TypeError(f"lexicon must be True or False, not {lexicon!r}")
+
+
+def _steps(source: str, target: str, lexicon=None):
     """The function that converts one lowercase word from ``source`` to
-    ``target``: the steps of ``_PIPELINES``, in order."""
+    ``target``: the steps of ``_PIPELINES``, in order. With ``lexicon``, a
+    :class:`~akademtranslit.lexicon.Lexicon`, a ``latin_1995`` word is
+    written in Cyrillic with it."""
     steps = _PIPELINES.get((source, target), ())
+    if lexicon is not None:
+
+        def _with_lexicon(word: str) -> str:
+            return lexicon_word_to_cyrillic(word, lexicon)
+
+        steps = tuple(_with_lexicon if step is latin_1995_word_to_cyrillic else step for step in steps)
 
     def _word(word: str) -> str:
         for step in steps:
@@ -335,7 +360,7 @@ def _roman_numerals(piece: str, matches: list) -> set:
     return kept
 
 
-def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True) -> str:
+def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=False) -> str:
     """Convert ``text`` from one orthography to another.
 
     ``source`` may be ``"auto"`` (the default) to read each word in the
@@ -419,6 +444,7 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
             target, f"unknown target script: {target!r}; expected one of {SCRIPTS}", stacklevel=2
         )
     settings = _settings(protect)
+    table = _lexicon(lexicon)
     if not text:
         return text
 
@@ -438,7 +464,7 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         def source_of(word: str) -> str:
             return source
 
-    transforms = {script: _steps(script, target) for script in SCRIPTS}
+    transforms = {script: _steps(script, target, table) for script in SCRIPTS}
     to_cyrillic = target == CYRILLIC
 
     def _word(match, numeral: bool) -> str:

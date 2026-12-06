@@ -54,6 +54,12 @@ jobs:
       # records 3.12 only, so any 3.12.x makes the same files.
       - name: Fixtures match the Python library
         run: uv run --no-project --python 3.12 -- python js/tools/make-fixtures.py --check
+      # The exceptions table, src/akademtranslit/lexicon_data.py and
+      # js/src/lexicon.js, is made from evaluation/lexuz-2026-12/ with the
+      # library's rules; this fails when the data or the rules change and
+      # the table is not made again.
+      - name: The table matches its data
+        run: uv run --no-project --python 3.12 -- python tools/build_lexicon.py --check
       # The port has no dependencies: nothing is installed for it.
       - name: Test suite
         working-directory: js
