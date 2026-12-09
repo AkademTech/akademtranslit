@@ -1071,8 +1071,9 @@ starts a suffix the `ts` rule knows (`ўтсўндиргич`, `соатсоз`;
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is
-in the table comes back as lex.uz writes it most often, which may not be how
-it was written: `мебел` → `mebel` → `мебель`. A date written
+in the table comes back as the table has it -- as lex.uz writes it most
+often, or as the medical list does -- which may not be how it was written:
+`мебел` → `mebel` → `мебель`, while `мўъжиза` now comes back. A date written
 with a hyphen in Cyrillic comes back as the 1956 rules write it, without one
 (`2026-йил` → `2026-yil` → `2026 йил`; see "Dates and month names").
 

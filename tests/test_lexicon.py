@@ -206,6 +206,16 @@ def test_a_shorter_stem_that_changes_a_word_the_table_wrote_right_is_not_taken(b
     assert result["shortened"] == {} and result["kept"]["atslar"].startswith("ats: ")
 
 
+def test_the_guard_keeps_a_word_of_the_shorter_stem_itself(bl):
+    # ted (тэд, from tedda) would write ted, which the data have as тед (an
+    # abbreviation, so tedda is its own stem). The break check does not see
+    # it: ted is the stem of its own pair. The guard of step 6 does.
+    rows = [("тэдда", "tedda", "word", 100, 5), ("тед", "ted", "abbr", 5, 3)]
+    result = build(bl, rows)
+    assert result["entries"] == [("tedda", "тэдда", "тэдда", False)]
+    assert result["kept"]["tedda"] == "ted: would write ted otherwise (тед)"
+
+
 def test_a_shorter_stem_needs_the_votes_of_its_forms(bl):
     # introdyuser: интродюсер 6, интродьюсер 4 -- below 90 %.
     rows = [("интродьюсерлар", "introdyuserlar", "word", 4, 3), ("интродюсери", "introdyuseri", "word", 6, 3)]
