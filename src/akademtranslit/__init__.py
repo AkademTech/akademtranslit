@@ -59,6 +59,7 @@ from .rules import (
     map_words,
     map_words_by,
     month_soft_sign,
+    roman_numeral_suffix,
     word_class,
 )
 from .scripts import fold_homoglyphs, homoglyph_spans, script_spans
@@ -475,9 +476,13 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         if to_cyrillic and script != CYRILLIC:
             # The rules that need the whole word as it stands, and the text
             # around it: a Roman numeral (numeral, from _roman_numerals,
-            # which sees the words beside it) stays as it is.
+            # which sees the words beside it) stays as it is; so does one of
+            # two letters or more before a suffix, which is converted (0.5.0).
             if numeral:
                 return word
+            suffixed = roman_numeral_suffix(word)
+            if suffixed is not None:
+                return suffixed[0] + map_word(suffixed[1], transforms[script])
             return month_soft_sign(word, map_word(word, transforms[script]))
         return map_word(word, transforms[script])
 

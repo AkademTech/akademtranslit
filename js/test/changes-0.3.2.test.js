@@ -59,7 +59,9 @@ const NOT_ROMAN_NUMERALS = [
   ["Pyotr I.", "Пётр И."], // known limit: read as an initial at the end of a sentence
   ["IIII", "ИИИИ"],
   ["Xix", "Хих"],
-  ["XIXda", "ХИХда"], // a numeral with a suffix in one word is not a numeral word
+  // A numeral and a word in one word is not a numeral word. (XIXda, a numeral
+  // and a suffix, was not one either until 0.5.0: changes-0.5.0.test.js.)
+  ["XIXasrda", "ХИХасрда"],
   // One letter out of context is a letter.
   ["I", "И"],
   ["V", "В"],

@@ -27,6 +27,7 @@ import {
   monthSoftSign,
   namesALetter,
   resolveLexicon,
+  romanNumeralSuffix,
   romanSeriesMember,
   wordClass,
   wordRegExp,
@@ -255,8 +256,11 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
     }
     if (toCyrillic && script !== CYRILLIC) {
       // The rules that need the whole word as it stands, and the text around
-      // it: a Roman numeral (numeral, from romanNumerals) stays as it is.
+      // it: a Roman numeral (numeral, from romanNumerals) stays as it is; so
+      // does one of two letters or more before a suffix, which is converted (0.5.0).
       if (numeral) return word;
+      const suffixed = romanNumeralSuffix(word);
+      if (suffixed !== null) return suffixed[0] + mapWord(suffixed[1], transforms[script]);
       return monthSoftSign(word, mapWord(word, transforms[script]));
     }
     return mapWord(word, transforms[script]);

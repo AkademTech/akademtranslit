@@ -348,3 +348,40 @@ def test_a_suffix_after_a_term_is_a_piece_of_its_own():
     # A shorter term, where the longest is followed by no suffix: Matl + ar, Mat + lar.
     assert segments("Matlar", Protect(tokens=False, terms=("Mat", "Matl"))) == [("Mat", "term"), ("lar", None)]
     assert segments("Matlar", Protect(tokens=False, terms=("Matl",))) == [("Matlar", None)]
+
+
+# --- B2: a Roman numeral and a suffix --------------------------------------------------------
+
+ROMAN_SUFFIXES = [
+    ("IIIda", "IIIда"),
+    ("IVga", "IVга"),
+    ("XXIda", "XXIда"),
+    ("XIXda", "XIXда"),
+    ("MMXXVIdagi", "MMXXVIдаги"),
+    ("IIi", "IIи"),  # a suffix of one letter after a numeral
+    ("XXI asrning IIIda", "XXI асрнинг IIIда"),
+    # As 0.4.1: no suffix (asrda, a), a capital in the suffix, a numeral that
+    # is not well formed, one letter (a name, Ida; I-da as before).
+    ("XIXasrda", "ХИХасрда"),
+    ("IIa", "ИИа"),
+    ("XXIDA", "ХХИДА"),
+    ("IIIIda", "ИИИИда"),
+    ("Ida", "Ида"),
+    ("I-da", "И-да"),
+    ("Vga", "Вга"),
+]
+
+
+@pytest.mark.parametrize("text, cyrillic", ROMAN_SUFFIXES)
+@pytest.mark.parametrize("source", LATIN + ("auto",))
+def test_a_roman_numeral_with_a_suffix(text, cyrillic, source):
+    if source == LATIN_2026:
+        text = latin_2026(text)
+    assert convert(text, source=source, target=CYRILLIC) == cyrillic
+
+
+def test_a_roman_numeral_with_a_suffix_in_latin():
+    # Latin targets keep the numeral, as they keep every capital word.
+    assert to_latin("IIIda va XXIdagi") == to_latin("IIIda va XXIdagi", variant=LATIN_1995) == "IIIda va XXIdagi"
+    # With a numeral of one letter after a capitalised word (Pyotr I), as before.
+    assert to_cyrillic("Pyotr I-da") == "Пётр I-да"

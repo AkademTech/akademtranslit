@@ -732,6 +732,21 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
 }
 
+// A run of capitals that may be a Roman numeral, and the lowercase letters after it.
+const ROMAN_SUFFIX_RE = /^([IVXLCDM]{2,})([a-z]+)$/u;
+
+/**
+ * [numeral, suffix] when ``word`` is a Roman numeral of two letters or more
+ * followed directly by a suffix (lowercase letters that STEM_SUFFIXES matches
+ * whole), null otherwise (0.5.0): IIIda -> IIIда. See rules.py,
+ * roman_numeral_suffix.
+ */
+export function romanNumeralSuffix(word) {
+  const m = ROMAN_SUFFIX_RE.exec(word);
+  if (m === null || !isRomanNumeral(m[1]) || !stemSuffixes(m[2], 0)) return null;
+  return [m[1], m[2]];
+}
+
 // The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.
 const E_PREFIX_HYPHENS = new Set(["-", "\u{2010}", "\u{2011}"]);
 

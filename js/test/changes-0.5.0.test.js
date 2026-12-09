@@ -230,3 +230,34 @@ test("B1: a suffix after a term", () => {
   ]);
   assert.deepEqual(segments("Matlar", new Protect({ tokens: false, terms: ["Matl"] })), [["Matlar", null]]);
 });
+
+// --- B2: a Roman numeral and a suffix --------------------------------------------------------
+
+const ROMAN_SUFFIXES = [
+  ["IIIda", "IIIда"],
+  ["IVga", "IVга"],
+  ["XXIda", "XXIда"],
+  ["XIXda", "XIXда"],
+  ["MMXXVIdagi", "MMXXVIдаги"],
+  ["IIi", "IIи"],
+  ["XXI asrning IIIda", "XXI асрнинг IIIда"],
+  ["XIXasrda", "ХИХасрда"],
+  ["IIa", "ИИа"],
+  ["XXIDA", "ХХИДА"],
+  ["IIIIda", "ИИИИда"],
+  ["Ida", "Ида"],
+  ["I-da", "И-да"],
+  ["Vga", "Вга"],
+];
+
+test("B2: a Roman numeral with a suffix", () => {
+  for (const [latin, cyrillic] of ROMAN_SUFFIXES) {
+    for (const source of [...LATIN, "auto"]) {
+      const text = source === LATIN_2026 ? latin2026(latin) : latin;
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, `${source} ${latin}`);
+    }
+  }
+  assert.equal(toLatin("IIIda va XXIdagi"), "IIIda va XXIdagi");
+  assert.equal(toLatin("IIIda va XXIdagi", LATIN_1995), "IIIda va XXIdagi");
+  assert.equal(toCyrillic("Pyotr I-da"), "Пётр I-да");
+});

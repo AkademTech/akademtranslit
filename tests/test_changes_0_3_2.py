@@ -60,7 +60,9 @@ NOT_ROMAN_NUMERALS = [
     ("Pyotr I.", "Пётр И."),  # known limit: read as an initial at the end of a sentence
     ("IIII", "ИИИИ"),
     ("Xix", "Хих"),
-    ("XIXda", "ХИХда"),  # a numeral with a suffix in one word is not a numeral word
+    # A numeral and a word in one word is not a numeral word. (XIXda, a numeral
+    # and a suffix, was not one either until 0.5.0: tests/test_changes_0_5_0.py.)
+    ("XIXasrda", "ХИХасрда"),
     # One letter out of context is a letter.
     ("I", "И"),
     ("V", "В"),
@@ -927,7 +929,8 @@ NEW_INPUTS = {
     "c1192": ("Pyotr I.", "roman", "latin_1995", ("Пётр И.", None, None)),
     "c1193": ("MIX", "roman", "latin_1995", (None, None, None)),
     "c1194": ("XIX аср ва Пётр I", "roman", "cyrillic", (None, "XIX asr va Pyotr I", "XIX asr va Pyotr I")),
-    "c1195": ("CD va DVD, IIII, Xix, XIXda", "roman", "latin_1995", ("CD ва ДВД, ИИИИ, Хих, ХИХда", None, None)),
+    # XIXda: ХИХда until 0.5.0, which keeps a numeral before a suffix.
+    "c1195": ("CD va DVD, IIII, Xix, XIXda", "roman", "latin_1995", ("CD ва ДВД, ИИИИ, Хих, XIXда", None, None)),
     "c1196": ("XXI asr Toşkentda", "roman", "latin_2026", ("XXI аср Тошкентда", "XXI asr Toshkentda", None)),
     "c1197": ("Сентябрь, сентябрда, октябрнинг, ноябрь", "month", "cyrillic",
               (None, "Sentabr, sentabrda, oktabrning, noyabr", "Sentabr, sentabrda, oktabrning, noyabr")),

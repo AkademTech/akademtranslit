@@ -930,6 +930,26 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
     return after != "." and previous[:1].isupper() and letters >= 2
 
 
+# A run of capitals that may be a Roman numeral, and the lowercase letters after it.
+_ROMAN_SUFFIX_RE = re.compile("([IVXLCDM]{2,})([a-z]+)")
+
+
+def roman_numeral_suffix(word: str):
+    """``(numeral, suffix)`` when ``word`` is a Roman numeral of two letters
+    or more followed directly by a suffix, lowercase letters that
+    :data:`STEM_SUFFIXES` matches whole; ``None`` otherwise (0.5.0).
+
+    Conversion to Cyrillic keeps the numeral and converts the suffix:
+    ``IIIda`` -> ``IIIда``, ``IVga`` -> ``IVга``, ``XXIda`` -> ``XXIда``.
+    ``XIXasrda`` (``asrda`` is no suffix) and ``IIa`` are words as before,
+    and so is a numeral of one letter: ``Ida`` -> ``Ида``, a name.
+    """
+    m = _ROMAN_SUFFIX_RE.fullmatch(word)
+    if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:
+        return None
+    return m.group(1), m.group(2)
+
+
 # The month names that Cyrillic writes with ь when they stand alone (январь,
 # сентябрь); with a suffix they have none (январда, сентябрда). mart, may and
 # avgust have none.
