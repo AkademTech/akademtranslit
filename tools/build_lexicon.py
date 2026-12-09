@@ -380,7 +380,7 @@ def _right(pair: Pair, table) -> bool:
     return lib.convert(pair.latn, source="latin_1995", target="cyrillic", lexicon=table) == pair.cyrl
 
 
-def shorten(entries: list, pairs: list):
+def shorten(entries: list, pairs: list, threshold: float = THRESHOLD):
     """Step 6 on ``entries``, the table after step 5, with ``pairs``, the
     pairs it was made from. Returns ``(entries, shortened, kept)``:
     ``shortened`` maps each shorter stem to its entry (``None`` when it was
@@ -406,7 +406,7 @@ def shorten(entries: list, pairs: list):
         new = None
         if head not in stems:
             mine = [form for form in forms if form.latn.startswith(head) and suffixes.fullmatch(form.latn, len(head))]
-            new, why = decide(head, mine)
+            new, why = decide(head, mine, threshold)
             if new is None:
                 kept.update((entry[0], f"{head}: {why}") for entry in longer)
                 continue
@@ -518,7 +518,7 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     # Step 6: a shorter stem takes the place of its longer ones, and gives it
     # back if it changes a pair even so (step 5), rather than take suffixes
     # only.
-    entries, shortened, kept = shorten(entries, seen)
+    entries, shortened, kept = shorten(entries, seen, threshold)
     while True:
         entries, more = break_check(entries, seen, check)
         back = sorted(stem for stem in more if stem in shortened)

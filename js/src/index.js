@@ -16,7 +16,7 @@
 // not imported here: it is the module "akademtranslit/lexicon" (./lexicon.js),
 // passed to convert(), toCyrillic() and validate() as options.lexicon.
 
-export const VERSION = "0.4.0";
+export const VERSION = "0.4.1";
 
 export {
   CYRILLIC,

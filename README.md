@@ -839,6 +839,8 @@ the whole data, from which the table was made:
 | 0.3.2 | 105,450 / 105,832 (99.64 %) | 99.741 % | 101,333 / 105,832 (95.75 %) | 98.665 % |
 | 0.4.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,344 / 105,832 (95.76 %) | 98.667 % |
 | 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,219 / 105,832 (98.48 %) | 99.673 % |
+| 0.4.1, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.4.1 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,268 / 105,832 (98.52 %) | 99.677 % |
 
 And on the 20 % of the stems that `tools/evaluate.py` holds out (8,471 of
 42,845, with all their forms), with a table made without them, to see what
@@ -849,13 +851,19 @@ the table does to words it has not seen:
 | 0.3.2 | 21,449 / 21,518 (99.68 %) | 99.956 % | 20,602 / 21,518 (95.74 %) | 99.032 % |
 | 0.4.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,604 / 21,518 (95.75 %) | 99.032 % |
 | 0.4.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,663 / 21,518 (96.03 %) | 99.045 % |
+| 0.4.1, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.4.1, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,733 / 21,518 (96.35 %) | 99.148 % |
 
-The table made without them writes none of those forms wrong that the rules
-write right. It gains little on them: most words are stems of their own, and
-a stem the table has not seen is written by the rules. On the whole data,
-the table writes 98 forms (1,391 occurrences) wrong that the rules write
-right: the less common spelling of a stem the table has, such as автомобил
-(371 times, against автомобиль 16,367). What is still wrong is mostly not the
+The table made without them gains little on those forms: most words are
+stems of their own, and a stem the table has not seen is written by the
+rules. It has the medical stems all the same, which are not held out; the
+forms it writes wrong that the rules write right are lex.uz's less common
+spellings of three of them, 3 forms in 8 occurrences: мўжизаси, ултра and
+консултант (0.4.0: none). On the whole data, the table writes 105 forms
+(1,497 occurrences) wrong that the rules write right: the less common
+spelling of a stem the table has, such as автомобил (371 times, against
+автомобиль 16,367) and, of the medical stems, серебрал (49, against церебрал
+249). What is still wrong in 0.4.0 is mostly not the
 table's to fix: forms in fewer than 3 documents (611), the less common of two
 Cyrillic forms of one Latin form (457), a Latin spelling that is not the
 library's (260, such as `budjet` for бюджет), abbreviations (113) and
@@ -1172,7 +1180,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12'
+'uz-2026-alphabet+project-2026.12.2'
 
 ```
 
@@ -1181,8 +1189,9 @@ alphabet of Law No. O'RQ-1184, without official spelling rules. The part after
 it is this project's rule set, named by the year and month of the release that
 last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
-number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, and
-0.4.0, with the table of stems, is `2026.12`. A release that changes none of
+number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
+with the table of stems, `2026.12`, and 0.4.1 is `2026.12.2`. A release that
+changes none of
 their output keeps the value. The table is part of the rules: a new table is
 a new value. Store it next to
 converted text to know which rules produced it.
