@@ -148,7 +148,7 @@ the text around them:
 
 | Kind | What is protected | Example |
 | --- | --- | --- |
-| `url` | `http://`, `https://`, `ftp://` or `www.` up to the next space; a bare domain only with `.uz .com .org .net .ru .info .edu .gov .io` | `https://gazeta.uz/oz/`, `kun.uz` |
+| `url` | `http://`, `https://`, `ftp://` or `www.` up to the next space; a bare domain only with `.uz .com .org .net .ru .info .edu .gov .io .int` | `https://gazeta.uz/oz/`, `kun.uz`, `who.int` |
 | `email` | `local@domain.tld`, with `mailto:` if it is there | `info@shahar.uz` |
 | `doi` | `10.`, 4–9 digits, `/` and the rest up to a space, with `doi:` if it is there | `doi:10.1234/chashma.2026.01` |
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
@@ -973,7 +973,8 @@ a numeral only in context:
   `bosqich`, `daraja`, `toifa`, `qurultoy`, `syezd`, `sessiya`, `chaqiriq`,
   `jahon`, `kvartal`, `semestr`, `smena`, `kitob`, `kategoriya`, `oʻrin`,
   `yarim`, `yarmi`, `xalqaro`, `respublika`, `konferensiya`, `kongress`,
-  `anjuman` or `simpozium`, or with the 2026 form of one (`bölim`,
+  `anjuman`, `simpozium`, `tip`, `trimestr`, `davr`, `faza` or `juft`
+  (the last five since 0.4.1), or with the 2026 form of one (`bölim`,
   `çorak`, `bosqiç`, `çaqiriq`, `örin`), after one space, U+00A0
   NO-BREAK SPACE, `-` or U+2011 NON-BREAKING HYPHEN: `V asr` → `V аср`,
   `V-asr` → `V-аср`, `I kvartal` → `I квартал`;

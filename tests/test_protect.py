@@ -127,7 +127,7 @@ def test_url(text, url):
 
 def test_bare_domains_from_the_list():
     assert protected(NEW_INPUTS["c1142"]) == [("gazeta.uz", "url"), ("kun.uz", "url")]
-    for tld in ("uz", "com", "org", "net", "ru", "info", "edu", "gov", "io"):
+    for tld in ("uz", "com", "org", "net", "ru", "info", "edu", "gov", "io", "int"):
         assert protected(f"sayt.{tld} manzili") == [(f"sayt.{tld}", "url")], tld
 
 

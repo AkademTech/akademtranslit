@@ -770,6 +770,8 @@ _ROMAN_COUNTED += (
     "kvartal", "semestr", "smena", "kitob", "kategoriya", "oʻrin", "yarim", "yarmi", "xalqaro",
     "respublika", "konferensiya", "kongress", "anjuman", "simpozium",
 )
+# Medical texts (0.4.1): I tip, I trimestr, V davr, II faza, V juft.
+_ROMAN_COUNTED += ("tip", "trimestr", "davr", "faza", "juft")
 _ROMAN_COUNTED = tuple(dict.fromkeys(_ROMAN_COUNTED + tuple(map(latin_1995_word_to_2026, _ROMAN_COUNTED))))
 
 # The words that make one letter before them a letter, whatever else would
@@ -819,10 +821,12 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
       jild tom sinf kurs boʻlim guruh chorak bosqich daraja toifa qurultoy
       syezd sessiya chaqiriq jahon kvartal semestr smena kitob kategoriya
       oʻrin yarim yarmi xalqaro respublika konferensiya kongress anjuman
-      simpozium``, or with their ``latin_2026`` forms (``bölim``, ``çorak``,
-      ``bosqiç``, ``çaqiriq``, ``örin``): ``V asr`` -> ``V аср``,
-      ``V-asr`` -> ``V-аср``, ``I jahon urushi`` -> ``I жаҳон уруши``,
-      ``I Xalqaro konferensiya`` -> ``I Халқаро конференция``; or
+      simpozium tip trimestr davr faza juft``, or with their ``latin_2026``
+      forms (``bölim``, ``çorak``, ``bosqiç``, ``çaqiriq``, ``örin``):
+      ``V asr`` -> ``V аср``, ``V-asr`` -> ``V-аср``, ``I jahon urushi`` ->
+      ``I жаҳон уруши``, ``I Xalqaro konferensiya`` -> ``I Халқаро
+      конференция``, ``I tipdagi`` -> ``I типдаги`` (the last five since
+      0.4.1); or
     * (b) after a word of two letters or more that begins with a capital,
       and not before a full stop: ``Pyotr I`` -> ``Пётр I``, ``Nikolay I``
       -> ``Николай I``.

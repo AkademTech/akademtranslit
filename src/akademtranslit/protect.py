@@ -19,7 +19,8 @@ The kinds:
     Starts with ``http://``, ``https://``, ``ftp://`` or ``www.`` (in any
     case) and runs to the next whitespace. A bare domain (``gazeta.uz``,
     ``kun.uz/oz/...``) counts only with one of the endings ``uz com org net
-    ru info edu gov io`` and not right after a letter, a digit or ``@``.
+    ru info edu gov io int`` (``int`` since 0.4.1: ``who.int``) and not
+    right after a letter, a digit or ``@``.
     Trailing ``. , ; : ! ? ) » " '`` are left out, except a ``)`` that closes
     a ``(`` inside the URL.
 ``email``
@@ -501,7 +502,7 @@ _DOMAIN_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
 
 _SCHEME_URL = _Pattern(r"(?<!\w)(?:(?:https?|ftp)://|www\.)(?P<tail>\S+)", URL, re.IGNORECASE)
 
-_TLDS = r"(?:uz|com|org|net|ru|info|edu|gov|io)"
+_TLDS = r"(?:uz|com|org|net|ru|info|edu|gov|io|int)"
 
 # The end of a bare domain, a dot and an ending, and the characters a bare
 # domain is made of up to there.

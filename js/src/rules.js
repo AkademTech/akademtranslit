@@ -615,6 +615,7 @@ const ROMAN_COUNTED_1995 = [
   "bosqich", "daraja", "toifa", "qurultoy", "syezd", "sessiya", "chaqiriq", "jahon",
   "kvartal", "semestr", "smena", "kitob", "kategoriya", "oʻrin", "yarim", "yarmi", "xalqaro",
   "respublika", "konferensiya", "kongress", "anjuman", "simpozium",
+  "tip", "trimestr", "davr", "faza", "juft", // 0.4.1
 ];
 export const ROMAN_COUNTED = [...new Set([...ROMAN_COUNTED_1995, ...ROMAN_COUNTED_1995.map(latin1995WordTo2026)])];
 

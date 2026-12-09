@@ -3,14 +3,17 @@
 //
 // A: t before the suffixes -simon and -siz is т + с, with more suffixes after
 // them; ц stays ц elsewhere. B: an entry of the table that is a shorter stem
-// and suffixes gives way to the shorter stem (aksenti -> aksent).
+// and suffixes gives way to the shorter stem (aksenti -> aksent). C: one I, V
+// or X before tip, trimestr, davr, faza or juft is a numeral. D: a bare domain
+// may end in .int.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import * as lib from "../src/index.js";
-import { LATIN_1995, LATIN_2026, CYRILLIC, toLatin } from "../src/index.js";
+import { LATIN_1995, LATIN_2026, CYRILLIC, segments, toLatin } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
+import { isRomanNumeral } from "../src/rules.js";
 
 // Python writes Cyrillic with the table of stems by default; so does the port, given it.
 const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
@@ -131,6 +134,88 @@ test("B: the shorter stem is the entry", () => {
   assert.equal(lexicon.get("kulturasi"), null);
   assert.equal(lexicon.get("ats"), null);
   assert.deepEqual(lexicon.get("atslar"), ["атслар", "атслар"]);
+});
+
+// --- C: one Roman numeral before five more words -----------------------------------------
+
+const ROMAN_0_4_1 = [
+  ["I tip", "I тип"],
+  ["V juft", "V жуфт"],
+  ["I trimestr", "I триместр"],
+  ["V davr", "V давр"],
+  ["X faza", "X фаза"],
+  ["I tipdagi", "I типдаги"],
+  ["II trimestrda", "II триместрда"],
+  ["V JUFT", "V ЖУФТ"],
+  ["I-tip", "I-тип"],
+  ["I\u{A0}trimestr", "I\u{A0}триместр"],
+  ["II tip qandli diabet", "II тип қандли диабет"],
+  ["I va II tip", "I ва II тип"],
+  ["V juft kranial nervlar", "V жуфт краниал нервлар"],
+];
+
+const ROMAN_STILL_LETTERS = [
+  ["V tez", "В тез"],
+  ["I tovushi", "И товуши"],
+  ["V harfi", "В ҳарфи"],
+];
+
+test("C: one Roman numeral before five more words", () => {
+  for (const [latin, cyrillic] of [...ROMAN_0_4_1, ...ROMAN_STILL_LETTERS]) {
+    for (const source of [...LATIN, "auto"]) {
+      const text = source === LATIN_2026 ? latin2026(latin) : latin;
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, `${source}: ${text}`);
+      assert.equal(convert(text, source, CYRILLIC, { lexicon: null }), cyrillic, `${source}: ${text}`);
+    }
+  }
+});
+
+test("C: the five words in the rule", () => {
+  for (const word of ["tip", "trimestr", "davr", "faza", "juft"]) {
+    assert.ok(isRomanNumeral("I", "", "", word), word);
+    assert.ok(isRomanNumeral("V", "", "", word[0].toUpperCase() + word.slice(1) + "lar"), word);
+    assert.ok(!isRomanNumeral("L", "", "", word), word);
+  }
+});
+
+// --- D: the ending .int ---------------------------------------------------------------
+
+const INT_DOMAINS = [
+  ["Manba: who.int", ["who.int"]],
+  ["Batafsil: www.who.int/news/item/2026", ["www.who.int/news/item/2026"]],
+  ["Batafsil: who.int/news/item/2026.", ["who.int/news/item/2026"]],
+  ["JSST (WHO.INT) maʼlumoti", ["WHO.INT"]],
+  ["iris.who.int va kun.uz", ["iris.who.int", "kun.uz"]],
+  ["Nuqta.int", ["Nuqta.int"]],
+];
+
+const INT_WORDS = [
+  ["integral", "интеграл"],
+  ["internet", "интернет"],
+  ["intensiv", "интенсив"],
+  ["Internet tarmogʻi", "Интернет тармоғи"],
+  ["print", "принт"],
+  ["int", "инт"],
+  ["sayt.internet", "сайт.интернет"],
+  ["sayt.intensiv", "сайт.интенсив"],
+  ["sayt.int-", "сайт.инт-"],
+];
+
+test("D: a bare domain ending in .int is protected", () => {
+  for (const [text, urls] of INT_DOMAINS) {
+    const found = segments(text)
+      .filter(([, kind]) => kind === "url")
+      .map(([piece]) => piece);
+    assert.deepEqual(found, urls, text);
+    for (const url of urls) {
+      assert.ok(toCyrillic(text).includes(url), text);
+      assert.ok(lib.convert(text, LATIN_1995, LATIN_2026).includes(url), text);
+    }
+  }
+});
+
+test("D: words with int are converted", () => {
+  for (const [latin, cyrillic] of INT_WORDS) assert.equal(toCyrillic(latin), cyrillic, latin);
 });
 
 test("A: ts is still ц in loans", () => {

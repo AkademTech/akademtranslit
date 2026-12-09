@@ -44,7 +44,9 @@ const PRINTF_030 = new RegExp(
 );
 
 const LABEL_CI_030 = `[${ASCII_ALNUM_CI_BODY}](?:[${ASCII_ALNUM_CI_BODY}\\-]{0,61}[${ASCII_ALNUM_CI_BODY}])?`;
-const TLDS_030 = ["uz", "com", "org", "net", "ru", "info", "edu", "gov", "io"];
+// With the ending int, which 0.4.1 adds to the list: the differential test
+// compares the two searches on one expression.
+const TLDS_030 = ["uz", "com", "org", "net", "ru", "info", "edu", "gov", "io", "int"];
 const BARE_DOMAIN_030 = new RegExp(
   `(?<![${W_BODY}@])(?<tail>${LABEL_CI_030}(?:\\.${LABEL_CI_030})*\\.(?:${TLDS_030.map(ci).join("|")})` +
     `(?![${W_BODY}\\-])(?:\\/${NOT_S}*)?)`,
@@ -171,7 +173,7 @@ test("0.3.1: PRINTF_RE matches 0.3.0", () => {
 
 const DOMAIN_PIECES = [
   ..."a b1 x-y - . . uz com io UZ Org @ / _ 1 K ſ İ ı é ш".split(" "),
-  ..."a. a.a. -. .uz .uz .com .uz- .uzb .Io/x a.uz x-y.com/p".split(" "),
+  ..."a. a.a. -. .uz .uz .com .uz- .uzb .Io/x a.uz x-y.com/p .int int .Int/x".split(" "),
   " ",
   ".uz ",
   "x".repeat(40) + "-" + "y".repeat(30),

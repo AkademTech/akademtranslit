@@ -406,7 +406,7 @@ const SCHEME_URL_RE = new RegExp(
   "gu",
 );
 
-const TLDS = ["uz", "com", "org", "net", "ru", "info", "edu", "gov", "io"];
+const TLDS = ["uz", "com", "org", "net", "ru", "info", "edu", "gov", "io", "int"];
 export const BARE_DOMAIN_RE = new RegExp(
   `(?<![${W_BODY}@])(?<tail>${DOMAIN_LABEL_CI}(?:\\.${DOMAIN_LABEL_CI})*\\.(?:${TLDS.map(ci).join("|")})` +
     `(?![${W_BODY}\\-])(?:\\/${NOT_S}*)?)`,

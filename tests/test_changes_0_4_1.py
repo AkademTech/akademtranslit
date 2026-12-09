@@ -6,6 +6,9 @@
 * B: an entry of the table that is a shorter stem and suffixes gives way to
   the shorter stem (aksenti -> aksent, so aksent is акцент too), unless that
   would change a word the table wrote right.
+* C: one I, V or X before ``tip``, ``trimestr``, ``davr``, ``faza`` or
+  ``juft`` is a numeral (I tip -> I тип).
+* D: a bare domain may end in ``.int`` (who.int).
 
 ``js/test/changes-0.4.1.test.js`` has the same tables for the JavaScript port.
 """
@@ -14,7 +17,7 @@ from __future__ import annotations
 
 import pytest
 
-from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert, to_cyrillic, to_latin
+from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert, segments, to_cyrillic, to_latin
 
 LATIN = (LATIN_1995, LATIN_2026)
 
@@ -151,6 +154,93 @@ def test_a_shorter_stem_of_the_table(latin, cyrillic, source):
     text = latin if source == LATIN_1995 else latin_2026(latin)
     assert convert(text, source=source, target=CYRILLIC) == cyrillic
     assert to_cyrillic(text) == cyrillic
+
+
+# --- C: one Roman numeral before five more words -----------------------------------------
+
+# tip, trimestr, davr, faza and juft make one I, V or X before them a numeral,
+# as the other words of the list do: in any case, with any suffix, after a
+# space, U+00A0, - or U+2011. Before 0.4.1 it was a letter: I tip -> И тип.
+ROMAN_0_4_1 = [
+    ("I tip", "I тип"),
+    ("V juft", "V жуфт"),
+    ("I trimestr", "I триместр"),
+    ("V davr", "V давр"),
+    ("X faza", "X фаза"),
+    ("I tipdagi", "I типдаги"),
+    ("II trimestrda", "II триместрда"),
+    ("V JUFT", "V ЖУФТ"),
+    ("I-tip", "I-тип"),
+    ("I\N{NO-BREAK SPACE}trimestr", "I\N{NO-BREAK SPACE}триместр"),
+    ("II tip qandli diabet", "II тип қандли диабет"),
+    ("I va II tip", "I ва II тип"),
+    ("V juft kranial nervlar", "V жуфт краниал нервлар"),
+]
+
+# Still letters: before a word that is not on the list, and before harf.
+ROMAN_STILL_LETTERS = [
+    ("V tez", "В тез"),
+    ("I tovushi", "И товуши"),
+    ("V harfi", "В ҳарфи"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", ROMAN_0_4_1 + ROMAN_STILL_LETTERS)
+@pytest.mark.parametrize("source", LATIN + ("auto",))
+def test_one_roman_numeral_before_five_more_words(latin, cyrillic, source):
+    text = latin_2026(latin) if source == LATIN_2026 else latin
+    assert convert(text, source=source, target=CYRILLIC) == cyrillic
+    assert convert(text, source=source, target=CYRILLIC, lexicon=False) == cyrillic
+
+
+def test_the_five_words_in_the_rule():
+    from akademtranslit.rules import is_roman_numeral
+
+    for word in ("tip", "trimestr", "davr", "faza", "juft"):
+        assert is_roman_numeral("I", following=word)
+        assert is_roman_numeral("V", following=word.capitalize() + "lar")
+        assert not is_roman_numeral("L", following=word)  # one L, C, D or M is a letter
+
+
+# --- D: the ending .int ---------------------------------------------------------------
+
+INT_DOMAINS = [
+    ("Manba: who.int", ["who.int"]),
+    ("Batafsil: www.who.int/news/item/2026", ["www.who.int/news/item/2026"]),
+    ("Batafsil: who.int/news/item/2026.", ["who.int/news/item/2026"]),
+    ("JSST (WHO.INT) maʼlumoti", ["WHO.INT"]),
+    ("iris.who.int va kun.uz", ["iris.who.int", "kun.uz"]),
+    # Any label before the ending makes a domain, as nuqta.uz does.
+    ("Nuqta.int", ["Nuqta.int"]),
+]
+
+
+@pytest.mark.parametrize("text, urls", INT_DOMAINS)
+def test_a_bare_domain_ending_in_int_is_protected(text, urls):
+    assert [piece for piece, kind in segments(text) if kind == "url"] == urls
+    for url in urls:
+        assert url in to_cyrillic(text)
+        assert url in convert(text, source=LATIN_1995, target=LATIN_2026)
+
+
+# Words that begin or end with int are words; int after a dot is an ending
+# only as a whole label, with no letter, digit or - after it.
+INT_WORDS = [
+    ("integral", "интеграл"),
+    ("internet", "интернет"),
+    ("intensiv", "интенсив"),
+    ("Internet tarmogʻi", "Интернет тармоғи"),
+    ("print", "принт"),
+    ("int", "инт"),
+    ("sayt.internet", "сайт.интернет"),
+    ("sayt.intensiv", "сайт.интенсив"),
+    ("sayt.int-", "сайт.инт-"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", INT_WORDS)
+def test_words_with_int_are_converted(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
 
 
 def test_the_shorter_stem_is_the_entry():
