@@ -3,10 +3,13 @@
 //
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz,
 // evaluation/medical-2026-12/stems.tsv and
-// evaluation/lexicon-review-2026-12/review.tsv:
+// evaluation/lexicon-review-2026-12/review.tsv, with the prefixes of
+// evaluation/lexicon-review-2026-12/prefixes.tsv:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
+// Then the source, and the first parts of compound words, after which a stem
+// of the table is found.
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", { lexicon }),
@@ -1101,4 +1104,12 @@ zmeevik змеэвик
 zvenya звенья
 `,
   "lexuz-core-2026-12-06+medical-2026-12+review-2026-12",
+  [
+    "aero", "agro", "angio", "anti", "audio", "avia", "avto", "bio", "ekstra",
+    "elektro", "fizio", "foto", "gastro", "gemo", "geo", "gidro", "giper", "gipo",
+    "immuno", "infra", "inter", "kardio", "kino", "kontr", "makro", "mega", "mezo",
+    "mikro", "mini", "mono", "multi", "nano", "neo", "neyro", "onko", "pato",
+    "poli", "post", "psevdo", "psixo", "radio", "stereo", "super", "tele", "termo",
+    "topo", "trans", "ultra", "video",
+  ],
 );

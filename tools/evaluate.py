@@ -18,7 +18,8 @@ how often it occurs ("occurrences"). Prints three Markdown tables:
    accuracy on words the table has not seen -- and the forms that the rules
    alone write right and that table writes wrong. Both tables have the
    medical stems (``evaluation/medical-2026-12/``, 0.4.1) and the review
-   (``evaluation/lexicon-review-2026-12/``, 0.5.0), which are not held out.
+   (``evaluation/lexicon-review-2026-12/``, 0.5.0), which are not held out,
+   and the prefixes of compound words, as the library's table has them.
 3. Latin -> Cyrillic by the kind of difference that the baseline makes
    (the data's ``diff`` column, made with 0.3.2): how many of those forms
    ``src/`` writes right.
@@ -151,8 +152,9 @@ def main(argv=None) -> int:
 
     medical = bl.read_medical()
     review = bl.read_review()
+    prefixes = bl.read_prefixes()
     shipped = bl.build(pairs, medical=medical, review=review)
-    shipped_table = bl.table_of(shipped["entries"])
+    shipped_table = bl.table_of(shipped["entries"], prefixes)
     shipped_right = with_table(shipped_table)
     version = lib.__version__
     print(f"akademtranslit {version} (src/) on {bl.DATA.name}: {len(pairs):,} forms, "
@@ -165,7 +167,7 @@ def main(argv=None) -> int:
 
     held = [(i, p) for i, p in indexed if bl.holdout(p.stem)]
     train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem), medical=medical, review=review)
-    train_right = with_table(bl.table_of(train["entries"]))
+    train_right = with_table(bl.table_of(train["entries"], prefixes))
     stems = {p.stem for p in pairs}
     held_stems = {p.stem for _, p in held}
     table(f"The held-out stems: {len(held_stems):,} of {len(stems):,}, "

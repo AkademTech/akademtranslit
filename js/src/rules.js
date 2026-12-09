@@ -408,9 +408,48 @@ export function lexiconWordToCyrillic(word, lexicon) {
   const starts = [];
   const out = latin1995Letters(word, starts);
   const found = lexicon.find(word, starts);
+  if (lexicon.prefixes.length) {
+    const compound = compoundToCyrillic(word, starts, found, lexicon);
+    if (compound !== null) return compound;
+  }
   if (found === null) return out.join("");
   const [letters, stem] = found;
   return stem + out.slice(letters).join("");
+}
+
+// The letters that the rest of a compound must have after its prefix (0.5.0).
+const COMPOUND_REST_LETTERS = 4;
+
+// The two marks, which the letters of a compound's rest do not count.
+const MARKS_NOT_LETTERS = new Set([TURNED_COMMA, TUTUQ]);
+
+/**
+ * ``word`` as a prefix of ``lexicon`` and a rest that begins with one of its
+ * stems, in Cyrillic, or null (0.5.0; see rules.py, _compound_to_cyrillic):
+ * the longest prefix that the word begins with, ending where a letter ends,
+ * when no longer stem of the table begins the word and the rest, of four
+ * letters or more, begins with a stem of the table. The prefix is the
+ * table's (alone) if it is a stem of the table, the rules' otherwise.
+ */
+function compoundToCyrillic(word, starts, found, lexicon) {
+  const longest = found === null ? 0 : found[0] < starts.length ? starts[found[0]] : word.length;
+  for (const prefix of lexicon.prefixesOf(word)) {
+    const end = prefix.length;
+    if (longest > end) return null;
+    if (end >= word.length || !starts.includes(end)) continue;
+    const rest = word.slice(end);
+    let letters = 0;
+    for (const ch of rest) if (!MARKS_NOT_LETTERS.has(ch)) letters += 1;
+    if (letters < COMPOUND_REST_LETTERS) continue;
+    const restStarts = [];
+    const restOut = latin1995Letters(rest, restStarts);
+    const restFound = lexicon.find(rest, restStarts);
+    if (restFound === null) continue;
+    const entry = lexicon.get(prefix);
+    const head = entry !== null ? entry[0] : latin1995WordToCyrillic(prefix);
+    return head + restFound[1] + restOut.slice(restFound[0]).join("");
+  }
+  return null;
 }
 
 /**
@@ -477,18 +516,30 @@ function latin1995Letters(word, starts = null) {
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
  * stem a line: the stem, its Cyrillic alone and, if it differs, its Cyrillic
  * before a suffix, separated by one space; a + after the stem marks one that
- * takes suffixes only. ``source`` names the data it was made from. The one
- * made from lex.uz is ``lexicon`` in ./lexicon.js, which index.js does not
- * import.
+ * takes suffixes only. ``source`` names the data it was made from.
+ * ``prefixes`` (0.5.0), an array of lowercase latin_1995 strings, are the
+ * first parts of compound words, after which a stem of the table is found
+ * too (fotoobyektiv -> фото + объектив; see lexiconWordToCyrillic()); none
+ * by default. The one made from lex.uz is ``lexicon`` in ./lexicon.js, with
+ * 49 prefixes, which index.js does not import.
  */
 export class Lexicon {
   #stems;
   #suffixesOnly;
   #shortest;
   #longest;
+  #prefixes;
+  #byLength;
 
-  constructor(entries, source = "") {
+  constructor(entries, source = "", prefixes = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
+    if (typeof prefixes === "string" || prefixes === null || typeof prefixes[Symbol.iterator] !== "function") {
+      throw new TypeError("Lexicon prefixes must be an array of strings");
+    }
+    const given = [...prefixes];
+    for (const prefix of given) {
+      if (typeof prefix !== "string" || !prefix) throw new TypeError("a Lexicon prefix must be a non-empty string");
+    }
     const stems = new Map();
     const suffixesOnly = new Set();
     for (const line of entries.split("\n")) {
@@ -506,12 +557,25 @@ export class Lexicon {
     this.#shortest = lengths.length ? Math.min(...lengths) : 0;
     this.#longest = lengths.length ? Math.max(...lengths) : 0;
     this.source = String(source);
+    this.#prefixes = Object.freeze(given);
+    // The longest first, then by code point, as Python sorts them.
+    this.#byLength = [...new Set(given)].sort((a, b) => b.length - a.length || comparePython(a, b));
     Object.freeze(this);
   }
 
   /** The number of stems. */
   get size() {
     return this.#stems.size;
+  }
+
+  /** The first parts of compound words, as given (0.5.0); frozen. */
+  get prefixes() {
+    return this.#prefixes;
+  }
+
+  /** The prefixes that ``word`` begins with, the longest first (0.5.0). */
+  prefixesOf(word) {
+    return this.#byLength.filter((prefix) => word.startsWith(prefix));
   }
 
   /** [alone, beforeSuffix], the Cyrillic of ``stem``, or null. */

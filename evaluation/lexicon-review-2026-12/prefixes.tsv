@@ -1,0 +1,55 @@
+# Prefixes of compound loanwords, for the Latin -> Cyrillic table (AkademTranslit, December 2026).
+# A word that begins with one of these, where no longer stem of the table begins the word, and
+# whose rest (four letters or more) begins with a stem of the table, is written as the prefix
+# (the table's Cyrillic if the prefix is a stem of the table, else the rules') and then the rest
+# as the table writes it: fotoobyektiv -> фото + объектив, kinopremyera -> кино + премьера.
+prefix
+aero
+agro
+angio
+anti
+audio
+avia
+avto
+bio
+ekstra
+elektro
+fizio
+foto
+gastro
+gemo
+geo
+gidro
+giper
+gipo
+immuno
+infra
+inter
+kardio
+kino
+kontr
+makro
+mega
+mezo
+mikro
+mini
+mono
+multi
+nano
+neo
+neyro
+onko
+pato
+poli
+post
+psevdo
+psixo
+radio
+stereo
+super
+tele
+termo
+topo
+trans
+ultra
+video

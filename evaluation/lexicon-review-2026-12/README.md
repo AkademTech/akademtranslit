@@ -1,5 +1,8 @@
 # A review of the table, December 2026
 
+Two files: `review.tsv`, a review of the table's entries, and `prefixes.tsv`,
+the first parts of compound words (below).
+
 `review.tsv` is the third source of the Latin → Cyrillic table, after lex.uz
 (`evaluation/lexuz-2026-12/`) and the medical stems
 (`evaluation/medical-2026-12/`). `tools/build_lexicon.py` reads it last, as its
@@ -52,6 +55,24 @@ UTF-8 TSV: comment lines starting with `#`, a header, then one row per stem.
   (`sinklinal`, `sinkretik`, `konkistadorlar`).
 
 `python tools/build_lexicon.py --report` lists what each row became.
+
+## The prefixes of compound words
+
+`prefixes.tsv` lists 49 first parts of compound loanwords (`aero`, `avto`,
+`foto`, `kino`, `tele`, `ultra`, …): comment lines starting with `#`, the
+header `prefix`, then one prefix a line, in lowercase, sorted.
+`tools/build_lexicon.py` writes them into the table as `PREFIXES` (Python)
+and the third argument of `Lexicon` (JavaScript); they are not entries.
+
+A word that begins with one of them, ending where a letter ends, is written
+as the prefix and then the rest as the table writes it, when no longer stem
+of the table begins the word, and the rest has four letters or more and
+begins with a stem of the table: `fotoobyektiv` → фото + объектив,
+`kinopremyera` → кино + премьера, `avtoinspeksiya` → автоинспекция,
+`aerostansiya` → аэростанция. The prefix is written as the table has it
+(`ultra` → ультра) or, if it is not a stem of the table, by the rules.
+`telefon`, `avtobus`, `geolog` (a rest of three letters or fewer) and
+`avtomobil` (a longer stem) are written as before.
 
 ## License
 

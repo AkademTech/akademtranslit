@@ -643,14 +643,65 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     suffix: avtomobil -> автомобиль, avtomobillar -> автомобиллар. A word that
     begins with no stem of the table is written as
     :func:`latin_1995_word_to_cyrillic` writes it.
+
+    A compound (0.5.0): when the word begins with one of the table's
+    prefixes, ending where a letter ends, no stem of the table longer than
+    the prefix begins the word, and the rest -- four letters or more, the
+    marks ``ʻ`` and ``ʼ`` not counted -- begins with a stem of the table
+    (one that takes suffixes only, as always, before suffixes only), the
+    word is the prefix and then the rest as the table writes it on its own:
+    fotoobyektiv -> фото + объектив, kinopremyera -> кино + премьера. The
+    prefix is written as the table has it alone if it is a stem of the table
+    (ultra -> ультра), as the rules write it on its own otherwise. The
+    longest such prefix is taken. ``telefon``, ``geolog`` (a rest of three
+    letters) and ``avtomobil`` (a longer stem of the table) are written as
+    before.
     """
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
     found = lexicon.find(word, starts)
+    if lexicon.prefixes:
+        compound = _compound_to_cyrillic(word, starts, found, lexicon)
+        if compound is not None:
+            return compound
     if found is None:
         return "".join(out)
     letters, stem = found
     return stem + "".join(out[letters:])
+
+
+#: The letters that the rest of a compound must have after its prefix (0.5.0).
+COMPOUND_REST_LETTERS = 4
+
+
+def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
+    """``word`` as a prefix of ``lexicon`` and a rest that begins with one of
+    its stems, in Cyrillic, or ``None`` (see :func:`lexicon_word_to_cyrillic`).
+    ``starts`` and ``found`` are what the word gave without the prefix."""
+    longest = 0 if found is None else (starts[found[0]] if found[0] < len(starts) else len(word))
+    for prefix in lexicon.prefixes_of(word):
+        end = len(prefix)
+        if longest > end:
+            return None  # a longer stem of the table begins the word, and every prefix is shorter still
+        if end >= len(word) or end not in starts:
+            continue
+        rest = word[end:]
+        if sum(ch not in _MARKS_NOT_LETTERS for ch in rest) < COMPOUND_REST_LETTERS:
+            continue
+        rest_starts: list[int] = []
+        rest_out = _latin_1995_letters_to_cyrillic(rest, rest_starts)
+        rest_found = lexicon.find(rest, rest_starts)
+        if rest_found is None:
+            continue
+        entry = lexicon.get(prefix)
+        head = entry[0] if entry is not None else latin_1995_word_to_cyrillic(prefix)
+        letters, stem = rest_found
+        return head + stem + "".join(rest_out[letters:])
+    return None
+
+
+# The two marks, which the letters of a compound's rest do not count.
+_MARKS_NOT_LETTERS = frozenset((TURNED_COMMA, TUTUQ))
 
 
 def _latin_1995_letters_to_cyrillic(word: str, starts=None) -> list:
