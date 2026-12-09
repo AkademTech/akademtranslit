@@ -1,4 +1,4 @@
-ICU 74.2, Unicode 15.1, akademtranslit 0.4.0, 1256 golden inputs, 666 inputs in the 2026 orthography (golden and derived)
+ICU 74.2, Unicode 15.1, akademtranslit 0.4.1, 1256 golden inputs, 666 inputs in the 2026 orthography (golden and derived)
 
 ## 1995 -> 2026 and 2026 -> 1995 against the library
 - 1995->2026 c0339 [a lone mark outside a word]: 'ʻ' -> CLDR 'ʻ', library 'ʼ'
@@ -242,6 +242,7 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - dc0996 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'ketsayoq' -> CLDR 'кецаёқ', library 'кетсаёқ'
 - dc0997 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'tutsinmikan' -> CLDR 'туцинмикан', library 'тутсинмикан'
 - dc0998 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'ketsinu' -> CLDR 'кецину', library 'кетсину'
+- dc1023 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'rahatsizlantiradi' -> CLDR 'раҳацизлантиради', library 'раҳатсизлантиради'
 - dc1063 [dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have]: 'XXI asr' -> CLDR 'ХХИ аср', library 'XXI аср'
 - dc1099 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'ötsin' -> CLDR 'ўцин', library 'ўтсин'
 - dc1100 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'yetsin' -> CLDR 'ецин', library 'етсин'
@@ -283,7 +284,7 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - dc1246 [dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have]: 'I Xalqaro ilmiy-amaliy konferensiya' -> CLDR 'И Халқаро илмий-амалий конференсия', library 'I Халқаро илмий-амалий конференсия'
 - dc1253 [dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have]: 'V – VI asrlar, V - VI asrlar' -> CLDR 'В – ВИ асрлар, В - ВИ асрлар', library 'V – VI асрлар, V - VI асрлар'
 - dc1254 [dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have]: 'I VA II JAHON URUŞLARI' -> CLDR 'И ВА ИИ ЖАҲОН УРУШЛАРИ', library 'I ВА II ЖАҲОН УРУШЛАРИ'
-2026 -> Cyrillic: 666 inputs, 111 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 57, dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have: 44, letters outside the Uzbek alphabet: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1
+2026 -> Cyrillic: 666 inputs, 112 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 58, dates, month names and Roman numerals: rules of the library (0.3.2) that a character transform does not have: 44, letters outside the Uzbek alphabet: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1
 
 ## Ticket 1: proposed/uz_Cyrl-uz_Latn.xml (1995) against the existing transform
 - Cyrillic -> 1995 c0022 [4: a capital written with two letters]: 'Е' -> existing 'YE', proposed 'Ye'
@@ -528,7 +529,7 @@ latin_2026 (option A): 625 words, 4 order differences
   (option A: a real s + h in 2026 text, as in Ishoq or ashob, meets the 1995 contraction sh)
 latin_2026 (option B): 625 words, 0 order differences
 latin_1995 (option A): 625 words, 0 order differences
-cyrillic: 600 words, 0 order differences
+cyrillic: 599 words, 0 order differences
 
 test files in tests/: 16 of 16 match
 

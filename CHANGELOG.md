@@ -71,6 +71,8 @@ golden input. Every other field is unchanged.
 - `evaluation/medical-2026-12/stems.tsv`: the medical stems, with their
   Cyrillic and whether AkademTech reviewed them (`confirmed`) or they come
   from the list (`listed`). It is in the sdist.
+- `cldr/`: the check and its test files brought up to 0.4.1 (one more 2026
+  input read with т + с; the Cyrillic collation list has 599 words).
 
 ### JavaScript
 

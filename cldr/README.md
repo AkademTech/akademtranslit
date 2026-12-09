@@ -8,7 +8,9 @@ the test files and the check were brought up to `akademtranslit` 0.3.2 on
 2026 `proposed/` was added: the existing 1995 transform with its six defects
 fixed and nothing else changed, for a ticket of its own (see "Ticket 1").
 On 7 December 2026 the check was brought up to `akademtranslit` 0.4.0; the
-numbers did not change.
+numbers did not change. On 9 December 2026 it was brought up to 0.4.1, which
+reads one more 2026 input (`rahatsizlantiradi`) with т + с before an Uzbek
+suffix; the other numbers did not change.
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -139,13 +141,13 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.4.0 and its golden vectors
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.4.1 and its golden vectors
 (1256 inputs; plus 666 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
 tokens such as pH), and its Cyrillic with `lexicon=False`, since a transform
 has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
-the numbers were the same. With 0.3.1 (1188 inputs) the kinds of difference
+and 0.4.0 the numbers were the same, apart from the one input of 0.4.1 above. With 0.3.1 (1188 inputs) the kinds of difference
 were the same, apart from the rules of the library that are new in 0.3.2
 (below).
 
@@ -158,7 +160,7 @@ were the same, apart from the rules of the library that are new in 0.3.2
 | 2026 → 1995 → 2026 | 655 of 666 unchanged; the other 11 are ō ǒ ș, which come back as ö ş |
 | Collation, option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
 | Collation, option B | 2026 words: 625, same order as the library |
-| Collation, `uz_Cyrl` | 600 words, same order as the library |
+| Collation, `uz_Cyrl` | 599 words, same order as the library |
 | Ticket 1, Cyrillic → 1995, proposed against existing | 456 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
 | Ticket 1, 1995 → Cyrillic, proposed against existing | 639 inputs with letters; 210 differ, all one of the defects: e after a consonant (121), an apostrophe after o or g (77), y before oʻ (7), s + ʼ + h (5) |
 | Ticket 1, э where the library writes е | existing 140 of 639, proposed 0 of 639 |
@@ -210,7 +212,7 @@ the resolution.
 | --- | --- | --- | --- |
 | ц | always ts: tsirk, funktsiya | s at the start of a word and after a consonant: sirk, funksiya; ts after a vowel (litsey), but s at the end of a word, also before a suffix (marganes, şpris, şprisni) | 33 of 456 Cyrillic inputs |
 | ъ | always ʼ: obʼyekt, möʼjiza | dropped before е ё ю я after a consonant, and after ў: obyekt, möjiza | 9 of 456 |
-| Latin ts | always ц: ketsa → кеца | т + с before an Uzbek suffix: ketsa → кетса | 57 of 666 2026 inputs |
+| Latin ts | always ц: ketsa → кеца | т + с before an Uzbek suffix: ketsa → кетса | 58 of 666 2026 inputs |
 
 Following the library would make Cyrillic → Latin closer to published
 spelling, but those words would no longer come back to the same Cyrillic. The
@@ -255,7 +257,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.4.0     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.4.1     # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```
