@@ -90,7 +90,9 @@ docstrings and its [README](../README.md); the port does the same.
 
 ## The API, from Python
 
-The exports are Python's `__all__`, and nothing else (`test/api.test.js`):
+The exports are Python's `__all__`, but the spelling suggestions of 0.5.0
+(`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling`),
+which are Python only, and nothing else (`test/api.test.js`):
 
 - functions in camelCase: `convert`, `toCyrillic`, `toLatin`, `toAscii`,
   `normalize`, `normalizeApostrophes`, `detectScript`, `scriptClass`,

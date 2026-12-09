@@ -26,9 +26,11 @@ Sorting (`sort_key`), detection (`detect_script`, `script_class`,
 ## Layout
 
 Everything is in `src/akademtranslit/`. The library's only imports from
-outside the package are `re`, `unicodedata` and `warnings`. The command-line
-tool (`cli.py`, `__main__.py`) also imports `argparse`, `json` and `sys`, and
-no library module imports it. `tests/test_privacy.py` pins both.
+outside the package are `re`, `unicodedata`, `warnings` and, since 0.5.0,
+`dataclasses`; it opens one file, the word list its caller names to
+`WordList.from_file`. The command-line tool (`cli.py`, `__main__.py`) also
+imports `argparse`, `json` and `sys`, and no library module imports it.
+`tests/test_privacy.py` pins both.
 
 - `tables.py` is data only: orthography names, `RULES_VERSION`, the two
   marks and the eight `APOSTROPHE_VARIANTS`, `DEFAULT_IGNORABLE` (Unicode
@@ -81,6 +83,12 @@ no library module imports it. `tests/test_privacy.py` pins both.
   `_auto_sources`, which decides how `source="auto"` reads each word. It
   uses `unicodedata` for NFC in `convert` and `detect_script` and for
   `to_ascii`.
+- `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
+  `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
+  tutuq that a list of words knows. It uses `protect` (`_spans`,
+  `_settings`), `rules` (`_WORD_RE`, `word_class`, `canonicalize_marks`,
+  `foreign_word`, `STEM_SUFFIXES`), `tables`, `dataclasses` and
+  `unicodedata`; `WordList.from_file` opens the file it is given, to read.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `checks.CODES`, `tags._orthography`, `argparse`, `json`, `sys`

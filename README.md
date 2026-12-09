@@ -540,6 +540,59 @@ fix:
 - A `look-alike` letter may have been typed for `oʻ`/`gʻ` or `ö`/`ğ`, but it
   may also be the real letter of a foreign word (`Nókis`).
 
+### Suggest spellings (Python only)
+
+Three slips are common in Uzbek Latin text, and the letters cannot tell
+them: `e` for `ye` after a vowel (`patsient` for `patsiyent`), `s` for `ts`
+after a vowel (`nitrogliserin` for `nitroglitserin`), and the tutuq belgisi
+left out between a vowel and a consonant (`taqib` for `taʼqib`). A list of
+correctly spelt words can tell them (0.5.0). The library ships no list: give
+it yours as a `WordList`.
+
+```python
+>>> from akademtranslit import WordList, apply_spelling, suggest_spelling
+>>> words = WordList(["patsiyent", "taʼqib", "aʼzo", "statut", "kitob"])
+>>> suggest_spelling("Patsientga taqib, azolar va statusi", words)  # doctest: +NORMALIZE_WHITESPACE
+[Suggestion(start=0, end=10, word='Patsientga', suggestions=('Patsiyentga',), rules=('ye',)),
+ Suggestion(start=11, end=16, word='taqib', suggestions=('taʼqib',), rules=('tutuq',)),
+ Suggestion(start=18, end=24, word='azolar', suggestions=('aʼzolar',), rules=('tutuq',))]
+>>> apply_spelling("Patsientga taqib", words)  # doctest: +NORMALIZE_WHITESPACE
+('Patsiyentga taʼqib',
+ [Change(start=0, end=10, old='Patsientga', new='Patsiyentga', rule='ye'),
+  Change(start=11, end=16, old='taqib', new='taʼqib', rule='tutuq')])
+
+```
+
+- **`WordList(words)`**, **`WordList.from_file(path)`**: the list, from strings
+  or from a UTF-8 file of one word a line (`#` lines and empty lines left
+  out). Words are kept in lowercase and NFC, with the marks as the library
+  writes them (`a'zo` is `aʼzo`); a word with a space is left out and
+  counted in `skipped`. `a | b` and `WordList.union(a, b, …)` join lists;
+  `len()` and `in` work. `known(word)` is true for a word of the list, and
+  for one that begins with a word of the list of three letters or more
+  followed only by Uzbek suffixes (`kitoblar`).
+- **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5)`**
+  checks each word of the text outside the protected spans (`protect` as for
+  `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
+  not one with a Cyrillic or a 2026 letter, a digit beside it, `c` or `w`,
+  and not one the list knows. It tries one or two fixes -- `ye` (`e` after
+  `a e i o u`), `ts` (`s` after a vowel, not the `s` of `sh`), `tutuq` (`ʼ`
+  between a vowel and a consonant, not `y`, not beside `oʻ`, `gʻ` or another
+  mark, only in a word of `tutuq_min_length` letters or more) -- and
+  suggests the spellings the list knows, where each fix is inside the word of
+  the list, not in its suffixes: `statusi` is not `statutsi` (`statut` +
+  `si`). Each `Suggestion` has the place of the word, the word, the
+  suggestions (sorted, in the case of the word: `PATSIENT` -> `PATSIYENT`)
+  and the names of the fixes.
+- **`apply_spelling(...)`** makes the suggestion where a word has only one,
+  and returns the text and a list of `Change(start, end, old, new, rule)`,
+  in the order of the text; a word with two suggestions or more is left as
+  it is.
+
+`WordList.from_file` is the one function of the library that reads a file:
+the one its caller names (see [PRIVACY.md](PRIVACY.md)). The JavaScript port
+has no spelling functions.
+
 ## Command line
 
 The package installs a command, `akademtranslit`; `python -m akademtranslit`
