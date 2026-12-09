@@ -1,5 +1,95 @@
 # Changelog
 
+## 0.4.1 — Unreleased
+
+### Fixed
+
+Three rules, two small additions and a second source for the table of
+stems. They change the output of `convert` and `to_cyrillic` to Cyrillic,
+`validate`'s suggestion for a Latin word in Cyrillic text, and `segments`
+on a domain ending in `.int`; Cyrillic → Latin and Latin → Latin are
+unchanged. `RULES_VERSION` is `uz-2026-alphabet+project-2026.12.2`.
+
+- **`t` before `-simon` and `-siz`.** `ts` is `т` + `с` where a stem ending
+  in `t` meets `-simon` (-like), which 0.4.0 did not know, or `-siz` (-less)
+  with more suffixes after it: the suffixes of a noun, each in its place
+  (`-lik` or the plural, a possessive, a case, a particle), or a verb made
+  with `-lan` or `-lash` and its suffixes. `otsimon` → `отсимон`,
+  `qurtsimon` → `қуртсимон`, `toʻqimatsimon` → `тўқиматсимон`,
+  `rahatsizlantiradi` → `раҳатсизлантиради`, `harakatsizliklari` →
+  `ҳаракатсизликлари` (were `оцимон` … `ҳаракацизликлари`). `ц` stays:
+  `ratsion`, `operatsiya`, `meditsina`, `natsizm`, `pretsizion`; and
+  `funksiya`, `aksiya`, `stansiya` from the table.
+- **A stem of the table and its form without suffixes.** The table had
+  `aksenti` (`акценти`), which lex.uz has, but not `aksent`, so `aksent`
+  was `аксент`. An entry that is a shorter stem and suffixes now gives way
+  to the shorter stem, when that stem passes the same checks and changes
+  no word the table wrote right: `aksent` → `акцент`, `kultura` →
+  `культура`, `distansiya` → `дистанция`. 121 shorter stems take the place
+  of 135 entries; 19 entries stay, because their shorter stem would change
+  a word (`ats` would make `atseton` `атсетон`).
+- **One Roman numeral before five more words.** `tip`, `trimestr`, `davr`,
+  `faza` and `juft` make one `I`, `V` or `X` before them a numeral, as the
+  other words of the list do: `I tip` → `I тип`, `V juft` → `V жуфт`,
+  `I trimestr` → `I триместр`, `I tipdagi` → `I типдаги` (were `И тип` …).
+- **`.int`.** A bare domain may end in `.int`: `who.int`,
+  `who.int/news/...` are protected. Words with `int` (`integral`,
+  `internet`) are converted as before.
+- **Medical stems.** The table has a second source,
+  `evaluation/medical-2026-12/`: 80 medical stems from the AkademTech
+  medical terms list, December 2026. A row makes an entry when its Latin is
+  the 1995 spelling of its Cyrillic, the rules and the table from lex.uz
+  write it otherwise, and it changes no word of lex.uz of another stem that
+  the rules get right, taking suffixes only if it must: 14 entries,
+  `konsult` → `консульт`, `ultra` → `ультра`, `sirkul` → `циркул`,
+  `moʻjiza` → `мўъжиза`, `alsgeymer` → `альцгеймер`, `puls` → `пульс`
+  (`pulsiz` stays `пулсиз`) and others. Three rows are not the 1995
+  spelling and make no entry (`patsient`: `patsiyent`). The table has
+  1,055 stems; `Lexicon.source` of the built-in table is
+  `lexuz-core-2026-12-06+medical-2026-12`.
+
+Measured on the lex.uz word pairs (`tools/evaluate.py`, against 0.4.0),
+Latin → Cyrillic is right for 98.52 % of 105,832 word forms and 99.677 % of
+their occurrences (0.4.0: 98.48 %, 99.673 %): 56 forms (1,470 occurrences)
+are now right and 7 (106 occurrences) now wrong -- lex.uz's less common
+spellings of medical stems, such as `серебрал` (49, against `церебрал`
+249). On 20 % of the stems held out of a table made without them, it goes
+from 96.03 % to 96.35 % of forms. Cyrillic → Latin is unchanged (99.65 %,
+99.744 %).
+
+### Output changes
+
+Golden diff 0.4.0 → 0.4.1, on the same 1256 inputs: `to_cyrillic` 4,
+`convert` from `latin_1995` and from `latin_2026` to Cyrillic 4 each, and
+`validate_cyrillic` 1, on 4 inputs: `rahatsizlantiradi` (`-siz`) and the
+medical stems `puls`, `pulsi` and `moʻjiza` (`пульс`, `пульси`,
+`мўъжиза`). The shorter stems, the Roman numerals and `.int` change no
+golden input. Every other field is unchanged.
+
+### Data
+
+- `evaluation/medical-2026-12/stems.tsv`: the medical stems, with their
+  Cyrillic and whether AkademTech reviewed them (`confirmed`) or they come
+  from the list (`listed`). It is in the sdist.
+- `cldr/`: the check and its test files brought up to 0.4.1 (one more 2026
+  input read with т + с; the Cyrillic collation list has 599 words).
+
+### JavaScript
+
+- The port has the same rules and the same table, byte for byte on the
+  golden vectors.
+
+### Development
+
+- `tools/build_lexicon.py` has two more steps: a shorter stem in place of
+  the entries that are it and suffixes (6), and the medical stems (7);
+  `--report` lists what each made. `tools/evaluate.py` builds its tables
+  with the medical stems.
+- `tests/test_changes_0_4_1.py`, `js/test/changes-0.4.1.test.js`,
+  `tests/test_medical_stems.py` (every medical stem that is the 1995
+  spelling). The kept 0.3.0 expression of a bare domain in the
+  differential tests of 0.3.1 has the ending `int` too.
+
 ## 0.4.0 — Unreleased
 
 ### Changed

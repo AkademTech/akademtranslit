@@ -39,12 +39,14 @@ _PRINTF_030 = re.compile(
 )
 
 _LABEL_030 = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+# With the ending int, which 0.4.1 adds to the list: the differential test
+# compares the two searches on one expression.
 _BARE_DOMAIN_030 = re.compile(
     r"(?<![\w@])(?P<tail>"
     + _LABEL_030
     + r"(?:\."
     + _LABEL_030
-    + r")*\.(?:uz|com|org|net|ru|info|edu|gov|io)(?![\w-])(?:/\S*)?)",
+    + r")*\.(?:uz|com|org|net|ru|info|edu|gov|io|int)(?![\w-])(?:/\S*)?)",
     re.IGNORECASE,
 )
 
@@ -148,7 +150,8 @@ def _span(m):
 
 
 def test_the_kept_code_is_0_3_0():
-    """Only _BARE_DOMAIN's search changed; its regular expression is 0.3.0's."""
+    """Only _BARE_DOMAIN's search changed; its regular expression is 0.3.0's,
+    with the ending int (0.4.1)."""
     assert protect._BARE_DOMAIN.regex.pattern == _BARE_DOMAIN_030.pattern
     assert protect._BARE_DOMAIN.regex.flags == _BARE_DOMAIN_030.flags
 
@@ -197,7 +200,7 @@ def test_printf_matches_0_3_0():
 _DOMAIN_PIECES = (
     ["a", "b1", "x-y", "-", ".", ".", "uz", "com", "io", "UZ", "Org", "@", " ", "/", "_", "1"]
     + ["K", "ſ", "İ", "ı", "é", "ш", "a.", "a.a.", "-.", ".uz", ".uz", ".com", ".uz-", ".uzb", ".Io/x"]
-    + [".uz ", "a.uz", "x-y.com/p"]
+    + [".uz ", "a.uz", "x-y.com/p", ".int", "int", ".Int/x"]
     + ["x" * 40 + "-" + "y" * 30, "x" * 62 + "-", "z" * 63, "z" * 64, "q-" * 20]
 )
 

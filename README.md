@@ -148,7 +148,7 @@ the text around them:
 
 | Kind | What is protected | Example |
 | --- | --- | --- |
-| `url` | `http://`, `https://`, `ftp://` or `www.` up to the next space; a bare domain only with `.uz .com .org .net .ru .info .edu .gov .io` | `https://gazeta.uz/oz/`, `kun.uz` |
+| `url` | `http://`, `https://`, `ftp://` or `www.` up to the next space; a bare domain only with `.uz .com .org .net .ru .info .edu .gov .io .int` | `https://gazeta.uz/oz/`, `kun.uz`, `who.int` |
 | `email` | `local@domain.tld`, with `mailto:` if it is there | `info@shahar.uz` |
 | `doi` | `10.`, 4–9 digits, `/` and the rest up to a space, with `doi:` if it is there | `doi:10.1234/chashma.2026.01` |
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
@@ -712,8 +712,13 @@ run in order and the first that applies wins:
   `-siz`, `-sizlik` or `-sevar`, and anything after it must be further suffixes
   or particles (`-lik`, `-lar`, `-ga`, `-da`, `-ni`, `-man`, `-mi`, `-gina`,
   `-yu`, `-ku`, `-yoq`, `-mikan`, …): ketsinmi → кетсинми, hayotsizlik →
-  ҳаётсизлик, aytsangizgina → айтсангизгина. Starting with the right letters is
-  not enough, so meditsina (`sin` + `a`) and natsizm (`siz` + `m`) keep `ц`;
+  ҳаётсизлик, aytsangizgina → айтсангизгина. Since 0.4.1 the `s` may also open
+  `-simon`, and after `-siz` and `-simon` come the suffixes of a noun, each in
+  its place (`-lik` or `-lar`, a possessive, a case, a particle), or a verb
+  made with `-lan` or `-lash` and its suffixes: otsimonlar → отсимонлар,
+  harakatsizliklari → ҳаракатсизликлари, rahatsizlantiradi →
+  раҳатсизлантиради. Starting with the right letters is not enough, so
+  meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
 
 The known misses:
@@ -725,7 +730,8 @@ The known misses:
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  soatsoz → соацоз (соатсоз), and suffixes such as `-simon` (otsimon → оцимон).
+  soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
+  оцимон).
 - pitsa and nitsa are wrong either way: питса and нитса now, пица and ница
   before 0.1.1, пицца and Ницца in fact.
 
@@ -771,8 +777,9 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,066 stems, made from the words that
-lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
+library keeps them as data: a table of 1,055 stems, made from the words that
+lex.uz writes in both scripts and, since 0.4.1, from a list of medical stems.
+Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -789,7 +796,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). Eleven stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). Thirteen stems take suffixes only, because
 as the start of any word they would change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`.
 
@@ -802,9 +809,26 @@ Cyrillic, alone and before a suffix, and a form that agrees is in at least 3
 documents; an abbreviation makes no entry but counts in the vote; and it
 leaves out a stem that would change a word of another stem that the rules
 get right. So `neft` stays `нефт`: lex.uz writes нефть 3,014 times and нефт
-476 times; and `mat` stays `мат` (235 times, against мать 5). `tools/build_lexicon.py
+476 times; and `mat` stays `мат` (235 times, against мать 5). Since 0.4.1 an
+entry that is a shorter stem and suffixes gives way to the shorter stem
+when it passes the same checks and changes no word the table wrote right:
+the data have `aksenti` (акценти) but not `aksent`, and the table has
+`aksent` → `акцент`. `tools/build_lexicon.py
 --check`, run in CI, makes the table again and compares; `--report` lists what
 was left out.
+
+The second source (0.4.1) is `evaluation/medical-2026-12/stems.tsv` (see the
+README there): 80 medical stems with their Cyrillic, from the AkademTech
+medical terms list, December 2026. A row makes an entry when (1) its Latin is
+the 1995 spelling of its Cyrillic, which three rows are not (`patsient`, the
+1995 spelling being `patsiyent`); (2) the rules and the table from lex.uz
+write it otherwise, which 63 rows they do not; and (3) it changes no word of
+another stem that the rules get right, the same check as for lex.uz, taking
+suffixes only if it must. Where lex.uz has an entry for the same stem with
+other Cyrillic, lex.uz's stays. So 14 stems come from the list: `konsult` →
+`консульт`, `ultra` → `ультра`, `alsgeymer` → `альцгеймер`, `moʻjiza` →
+`мўъжиза` and others; `puls` → `пульс` takes suffixes only, as `pulsiz` is
+`pul` + `siz`.
 
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
@@ -815,6 +839,8 @@ the whole data, from which the table was made:
 | 0.3.2 | 105,450 / 105,832 (99.64 %) | 99.741 % | 101,333 / 105,832 (95.75 %) | 98.665 % |
 | 0.4.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,344 / 105,832 (95.76 %) | 98.667 % |
 | 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,219 / 105,832 (98.48 %) | 99.673 % |
+| 0.4.1, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.4.1 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,268 / 105,832 (98.52 %) | 99.677 % |
 
 And on the 20 % of the stems that `tools/evaluate.py` holds out (8,471 of
 42,845, with all their forms), with a table made without them, to see what
@@ -825,13 +851,19 @@ the table does to words it has not seen:
 | 0.3.2 | 21,449 / 21,518 (99.68 %) | 99.956 % | 20,602 / 21,518 (95.74 %) | 99.032 % |
 | 0.4.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,604 / 21,518 (95.75 %) | 99.032 % |
 | 0.4.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,663 / 21,518 (96.03 %) | 99.045 % |
+| 0.4.1, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.4.1, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,733 / 21,518 (96.35 %) | 99.148 % |
 
-The table made without them writes none of those forms wrong that the rules
-write right. It gains little on them: most words are stems of their own, and
-a stem the table has not seen is written by the rules. On the whole data,
-the table writes 98 forms (1,391 occurrences) wrong that the rules write
-right: the less common spelling of a stem the table has, such as автомобил
-(371 times, against автомобиль 16,367). What is still wrong is mostly not the
+The table made without them gains little on those forms: most words are
+stems of their own, and a stem the table has not seen is written by the
+rules. It has the medical stems all the same, which are not held out; the
+forms it writes wrong that the rules write right are lex.uz's less common
+spellings of three of them, 3 forms in 8 occurrences: мўжизаси, ултра and
+консултант (0.4.0: none). On the whole data, the table writes 105 forms
+(1,497 occurrences) wrong that the rules write right: the less common
+spelling of a stem the table has, such as автомобил (371 times, against
+автомобиль 16,367) and, of the medical stems, серебрал (49, against церебрал
+249). What is still wrong in 0.4.0 is mostly not the
 table's to fix: forms in fewer than 3 documents (611), the less common of two
 Cyrillic forms of one Latin form (457), a Latin spelling that is not the
 library's (260, such as `budjet` for бюджет), abbreviations (113) and
@@ -963,7 +995,8 @@ a numeral only in context:
   `bosqich`, `daraja`, `toifa`, `qurultoy`, `syezd`, `sessiya`, `chaqiriq`,
   `jahon`, `kvartal`, `semestr`, `smena`, `kitob`, `kategoriya`, `oʻrin`,
   `yarim`, `yarmi`, `xalqaro`, `respublika`, `konferensiya`, `kongress`,
-  `anjuman` or `simpozium`, or with the 2026 form of one (`bölim`,
+  `anjuman`, `simpozium`, `tip`, `trimestr`, `davr`, `faza` or `juft`
+  (the last five since 0.4.1), or with the 2026 form of one (`bölim`,
   `çorak`, `bosqiç`, `çaqiriq`, `örin`), after one space, U+00A0
   NO-BREAK SPACE, `-` or U+2011 NON-BREAKING HYPHEN: `V asr` → `V аср`,
   `V-asr` → `V-аср`, `I kvartal` → `I квартал`;
@@ -1038,8 +1071,9 @@ starts a suffix the `ts` rule knows (`ўтсўндиргич`, `соатсоз`;
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is
-in the table comes back as lex.uz writes it most often, which may not be how
-it was written: `мебел` → `mebel` → `мебель`. A date written
+in the table comes back as the table has it -- as lex.uz writes it most
+often, or as the medical list does -- which may not be how it was written:
+`мебел` → `mebel` → `мебель`, while `мўъжиза` now comes back. A date written
 with a hyphen in Cyrillic comes back as the 1956 rules write it, without one
 (`2026-йил` → `2026-yil` → `2026 йил`; see "Dates and month names").
 
@@ -1147,7 +1181,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12'
+'uz-2026-alphabet+project-2026.12.2'
 
 ```
 
@@ -1156,8 +1190,9 @@ alphabet of Law No. O'RQ-1184, without official spelling rules. The part after
 it is this project's rule set, named by the year and month of the release that
 last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
-number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, and
-0.4.0, with the table of stems, is `2026.12`. A release that changes none of
+number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
+with the table of stems, `2026.12`, and 0.4.1 is `2026.12.2`. A release that
+changes none of
 their output keeps the value. The table is part of the rules: a new table is
 a new value. Store it next to
 converted text to know which rules produced it.

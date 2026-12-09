@@ -27,7 +27,8 @@ Seven positional rules are implemented:
     The Latin -> Cyrillic side of the same letter. ``ts`` is ц in loanwords
     (operatsiya -> операция, leykotsit -> лейкоцит) but т + с where a stem
     ending in t meets an Uzbek suffix beginning with s (ketsa -> кетса,
-    hayotsiz -> ҳаётсиз), and т + ш where the s opens the ``sh`` digraph
+    hayotsiz -> ҳаётсиз, otsimon -> отсимон, rahatsizlantiradi ->
+    раҳатсизлантиради), and т + ш where the s opens the ``sh`` digraph
     (adabiyotshunos -> адабиётшунос). Decided from the shape of the whole word
     and a short list of loanwords; :func:`_ts_splits` lists the checks in
     order.
@@ -512,8 +513,27 @@ _TS_FOLLOWERS = (
     "gina", "kina", "yu", "u", "ku", "yoq", "mikan",  # particles that close a verb form
 )
 
+# siz (-less) and simon (-like) make words that take the suffixes of a noun
+# -- -lik or the plural, a possessive, a case, a particle, each if it is
+# there (harakatsizliklari, otsimonlar) -- and verbs with lan and lash, with
+# a causative, a passive, a negative and an ending, each if it is there
+# (rahatsizlantiradi, zararsizlantirilmagan, qadrsizlanishi): 0.4.1. Each
+# suffix in its place, so natsizm, mozaitsizm (m) and pretsizion (ion) stay
+# ц.
+_TS_ADJECTIVE = (
+    "(?:siz|simon)"
+    "(?:(?:lan|lash)(?:tir)?(?:il)?(?:ma)?"
+    "(?:ish|uv(?:chi)?|gan|gach|ib|adi(?:gan)?|a(?:man|san|miz|siz)|di(?:m|ng|k|ngiz)?"
+    "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?"
+    "(?:lik(?:lar)?|lig(?=i)|lar)?"
+    "(?:i|im|ing|imiz|ingiz)?"
+    "(?:ning|ni|ga|ka|da|dan|dagi|gacha|cha|dek|day)?"
+    "(?:man|san|miz|siz|dir(?:lar)?|mi|chi|gina)?"
+)
+
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
+    "|" + _TS_ADJECTIVE
 )
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
@@ -547,7 +567,10 @@ def _ts_splits(word: str, i: int) -> bool:
 
     4. The s opens an Uzbek suffix and everything after it is suffixes: т + с
        (ketsa, ketsinmi, hayotsizlik). Starting with the right letters is not
-       enough -- meditsina and natsizm stay ц.
+       enough -- meditsina and natsizm stay ц. After ``siz`` and ``simon``
+       the suffixes of a noun and of a verb made with ``lan`` or ``lash``
+       follow, each in its place (otsimonlar, harakatsizliklari,
+       rahatsizlantiradi; 0.4.1).
     5. Otherwise ц, the table's reading (leykotsit, protsent, litsey).
     """
     rest = word[i + 1:]
@@ -747,6 +770,8 @@ _ROMAN_COUNTED += (
     "kvartal", "semestr", "smena", "kitob", "kategoriya", "oʻrin", "yarim", "yarmi", "xalqaro",
     "respublika", "konferensiya", "kongress", "anjuman", "simpozium",
 )
+# Medical texts (0.4.1): I tip, I trimestr, V davr, II faza, V juft.
+_ROMAN_COUNTED += ("tip", "trimestr", "davr", "faza", "juft")
 _ROMAN_COUNTED = tuple(dict.fromkeys(_ROMAN_COUNTED + tuple(map(latin_1995_word_to_2026, _ROMAN_COUNTED))))
 
 # The words that make one letter before them a letter, whatever else would
@@ -796,10 +821,12 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
       jild tom sinf kurs boʻlim guruh chorak bosqich daraja toifa qurultoy
       syezd sessiya chaqiriq jahon kvartal semestr smena kitob kategoriya
       oʻrin yarim yarmi xalqaro respublika konferensiya kongress anjuman
-      simpozium``, or with their ``latin_2026`` forms (``bölim``, ``çorak``,
-      ``bosqiç``, ``çaqiriq``, ``örin``): ``V asr`` -> ``V аср``,
-      ``V-asr`` -> ``V-аср``, ``I jahon urushi`` -> ``I жаҳон уруши``,
-      ``I Xalqaro konferensiya`` -> ``I Халқаро конференция``; or
+      simpozium tip trimestr davr faza juft``, or with their ``latin_2026``
+      forms (``bölim``, ``çorak``, ``bosqiç``, ``çaqiriq``, ``örin``):
+      ``V asr`` -> ``V аср``, ``V-asr`` -> ``V-аср``, ``I jahon urushi`` ->
+      ``I жаҳон уруши``, ``I Xalqaro konferensiya`` -> ``I Халқаро
+      конференция``, ``I tipdagi`` -> ``I типдаги`` (the last five since
+      0.4.1); or
     * (b) after a word of two letters or more that begins with a capital,
       and not before a full stop: ``Pyotr I`` -> ``Пётр I``, ``Nikolay I``
       -> ``Николай I``.

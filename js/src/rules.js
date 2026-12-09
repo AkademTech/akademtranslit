@@ -310,9 +310,21 @@ const TS_FOLLOWERS = [
   "gina", "kina", "yu", "u", "ku", "yoq", "mikan",
 ];
 
+// After siz and simon: the suffixes of a noun, and of a verb made with lan or
+// lash, each in its place (see rules.py, _TS_ADJECTIVE; 0.4.1).
+const TS_ADJECTIVE =
+  "(?:siz|simon)" +
+  "(?:(?:lan|lash)(?:tir)?(?:il)?(?:ma)?" +
+  "(?:ish|uv(?:chi)?|gan|gach|ib|adi(?:gan)?|a(?:man|san|miz|siz)|di(?:m|ng|k|ngiz)?" +
+  "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?" +
+  "(?:lik(?:lar)?|lig(?=i)|lar)?" +
+  "(?:i|im|ing|imiz|ingiz)?" +
+  "(?:ning|ni|ga|ka|da|dan|dagi|gacha|cha|dek|day)?" +
+  "(?:man|san|miz|siz|dir(?:lar)?|mi|chi|gina)?";
+
 // fullmatch: anchored at both ends.
 const TS_SUFFIX_RE = new RegExp(
-  "^(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*$",
+  "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" + TS_ADJECTIVE + ")$",
   "u",
 );
 
@@ -603,6 +615,7 @@ const ROMAN_COUNTED_1995 = [
   "bosqich", "daraja", "toifa", "qurultoy", "syezd", "sessiya", "chaqiriq", "jahon",
   "kvartal", "semestr", "smena", "kitob", "kategoriya", "oʻrin", "yarim", "yarmi", "xalqaro",
   "respublika", "konferensiya", "kongress", "anjuman", "simpozium",
+  "tip", "trimestr", "davr", "faza", "juft", // 0.4.1
 ];
 export const ROMAN_COUNTED = [...new Set([...ROMAN_COUNTED_1995, ...ROMAN_COUNTED_1995.map(latin1995WordTo2026)])];
 

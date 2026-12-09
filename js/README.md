@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.4.0, the same as the Python library. Not on npm: `"private": true`
+Version 0.4.1, the same as the Python library. Not on npm: `"private": true`
 until a decision to publish.
 
 ## What is measured
@@ -15,7 +15,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.4.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
+| `golden/golden-0.4.1.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,512 / 2,512 |
 | calls the golden file does not make (`protect: false`, terms, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 20,096 / 20,096 |
@@ -25,6 +25,7 @@ Every number below is the output of a test in this directory, run on Node
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
+| the changes of 0.4.1 (`ts` before `-simon` and `-siz`, the shorter stems and the medical stems of the table, five words after a Roman numeral, `.int`), with the tables of `tests/test_changes_0_4_1.py`, and every medical stem of `evaluation/medical-2026-12/` (`test/changes-0.4.1.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -62,11 +63,11 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,066 stems that the
+The Python library writes Cyrillic with a table of 1,055 stems that the
 letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; see "Words
 the letters cannot tell" in its [README](../README.md)). Here the table is a
 module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
+`package.json`), which `index.js` does not import: 36 KB, 12 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic` and `validate`:
 

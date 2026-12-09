@@ -1,6 +1,8 @@
-// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
+// list of medical stems.
 //
-// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz:
+// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz
+// and evaluation/medical-2026-12/stems.tsv:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
@@ -11,12 +13,12 @@
 
 import { Lexicon } from "./rules.js";
 
-/** The table made from lex.uz (1066 stems). */
+/** The table made from lex.uz and the medical stems (1055 stems). */
 export const lexicon = new Lexicon(
   `\
 absess абцесс
+absses абсцес
 abssess абсцесс
-abssessiz абсцессиз
 adrenalektomiya адреналэктомия
 adsorbsion адсорбцион
 adyuvant адъювант
@@ -25,31 +27,32 @@ agentstve агентстве
 agentstvo агентство
 agentstvom агентством
 agentstvu агентству
-aksenti акценти
+aksent акцент
 aksept акцепт
 akseptlangan акцептланган
-akseptlangunga акцептлангунга
+akseptlangun акцептлангун
 akseptlanmasa акцептланмаса
-akseptlaydi акцептлайди
-aksionerlik акционерлик
+akseptlayd акцептлайд
+aksioner акционер
 aksionernogo акционерного
 aksiy акций
 aksiya акция
 aksiz акциз
-aksizosti акцизости
+aksizost акцизост
 akvakultura аквакультура
 albinizm альбинизм
 albom альбом
 albumin+ альбумин
-albuminatlar альбуминатлар
+albuminat альбуминат
 aldegid альдегид
 alkogol алкоголь алкогол
 alkogolnogo алкогольного
 almanax альманах
-alpinistlar альпинистлар
+alpinist альпинист
 alpinizm альпинизм
+alsgeymer альцгеймер
 alternativ альтернатив
-amalgamalar амальгамалар
+amalgama амальгама
 andezibazalt андезибазальт
 anensefaliya анэнцефалия
 anoftalm анофтальм
@@ -59,7 +62,7 @@ apelsin апельсин
 apostil апостиль апостил
 asfalt асфальт
 asfaltbeton асфальтбетон
-asfaltitlar асфальтитлар
+asfaltit асфальтит
 asfaltlangan асфальтланган
 asfaltobeton асфальтобетон
 assit асцит
@@ -67,12 +70,11 @@ atsga атсга
 atslar атслар
 atsning атснинг
 attraksion аттракцион
-attraksionlar аттракционлар
 auksion аукцион
 auskultatsiya аускультация
+autsors аутсорс
 autsorser аутсорсер
-autsorsing аутсорсинг
-autstaffing аутстаффинг
+autstaff аутстафф
 avtombil автомбиль автомбил
 avtomobil автомобиль автомобил
 avtomobilnogo автомобильного
@@ -81,13 +83,12 @@ avtossepka автосцепка
 avtostansiya автостанция
 balzam бальзам
 barelyef барельеф
-barofunksiyaning барофункциянинг
-barofunksiyasi барофункцияси
+barofunksiya барофункция
 baryer барьер
 batalyon батальон
 bazalt базальт
 belorus белорусь белорус
-belyolari бельёлари
+belyo бельё
 benzolsulfonat бензолсульфонат
 bezopasnostyu безопасностью
 bilyard бильярд
@@ -96,15 +97,14 @@ bolshe больше
 bolshoy большой
 borbe борьбе
 bove бовэ
-brakonyerlik браконьерлик
+brakonyer браконьер
 brakonyerlikka браконьерликка
 bryussel брюссель брюссел
-bsetda бсэтда
-btstda бтстда
+bset бсэт
+btst бтст
 buldozer бульдозер
 bulvar бульвар
-bulyonlar бульонлар
-butsimon бутсимон
+bulyon бульон
 byulleten бюллетень бюллетен
 chast часть част
 chastyu частью
@@ -112,7 +112,6 @@ cherepitsa черепица
 chislennost численность численност
 dalneyshemu дальнейшему
 dalnomer дальномер
-daraxtsimon дарахтсимон
 dekalkomaniya декалькомания
 delfin дельфин
 delta дельта
@@ -127,16 +126,17 @@ deyatelnost деятельность деятельност
 deystvitelno действительно
 dezinfeksion дезинфекцион
 dezinfeksiya дезинфекция
-dezinfeksiyalanadi дезинфекцияланади
+dezinfeksiyalanad дезинфекцияланад
 dezinfeksiyalangan дезинфекцияланган
-dezinfeksiyalovchi дезинфекцияловчи
+dezinfeksiyalov дезинфекциялов
 dezinseksiya дезинсекция
 dibrometil дибромэтил
-dibromtetraftoretanlar дибромтетрафторэтанлар
+dibromtetraftoretan дибромтетрафторэтан
 dietiletilfosfonat диэтилэтилфосфонат
+differensi дифференци
 differensial дифференциал
 differensiatsiya дифференциация
-differensiyalashgan дифференциялашган
+differensiya дифференция
 diffraksiya диффракция
 diftoretan дифторэтан
 dikalsiy дикальций
@@ -146,16 +146,15 @@ disfunksional дисфункционал
 disfunksiya дисфункция
 disol дисоль дисол
 disproporsional диспропорционал
-disseksiyasi диссекцияси
+disseksiya диссекция
 dissirkulyator дисциркулятор
 distansion дистанцион
-distansiyadan дистанциядан
-distansiyasi дистанцияси
+distansiya дистанция
 distribyuter дистрибьютер
 dixloretan дихлорэтан
-dixlorftoretanlar дихлорфторэтанлар
-dixlortetraftoretanlar дихлортетрафторэтанлар
-dixlortriftoretanlar дихлортрифторэтанлар
+dixlorftoretan дихлорфторэтан
+dixlortetraftoretan дихлортетрафторэтан
+dixlortriftoretan дихлортрифторэтан
 dizenfeksiya дизенфекция
 doljnost должность должност
 dopolnitelno дополнительно
@@ -165,11 +164,11 @@ doshkolnogo дошкольного
 dosye досье
 drel дрель дрел
 drob дробь дроб
-dsenmga дсэнмга
+dsenm дсэнм
 dyuar дьюар
 dyubel дюбель дюбел
-efiroaldegidli эфироальдегидли
-ekoaksiyalarni экоакцияларни
+efiroaldegid эфироальдегид
+ekoaksiya экоакция
 ekokultura экокультура
 ekssentrik эксцентрик
 eksteryer экстерьер
@@ -184,11 +183,12 @@ elektroensefalograf электроэнцефалограф
 elektroensefalografiya электроэнцефалография
 elektromobil электромобиль электромобил
 elektrostansiya электростанция
-elektrstansiyalari электрстанциялари
+elektrstansiya электрстанция
 emulgator эмульгатор
 emulgatsiyalanmagan эмульгацияланмаган
 emulsion эмульсион
 emulsiya эмульсия
+endarterektomiya эндартерэктомия
 ensefalit энцефалит
 ensefalomiyelit энцефаломиелит
 ensefalopatiya энцефалопатия
@@ -203,7 +203,7 @@ fakultet факультет
 falshbort фальшборт
 falsovka фальцовка
 fassiya фасция
-feldegerlik фельдегерлик
+feldeger фельдегер
 feldsher фельдшер
 feldyeger фельдъегер
 festival фестиваль фестивал
@@ -211,11 +211,11 @@ film фильм
 filtr фильтр
 filtratsiya фильтрация
 filtrlangan фильтрланган
-filtrlovchi фильтрловчи
-filyerlar фильерлар
-flansli фланцли
+filtrlov фильтрлов
+filyer фильер
+flans фланц
 fluoressensiya флуоресценция
-folgoizollar фольгоизоллар
+folgoizol фольгоизол
 folklor фольклор
 folklorshunos фольклоршунос
 forel форель форел
@@ -227,10 +227,10 @@ fraksion фракцион
 fraksiya фракция
 fransuz француз
 friksion фрикцион
-frityurnitsalar фритюрницалар
+frityurnitsa фритюрница
 fruits фруитс
 fruts фрутс
-funksii функции
+funksi функци
 funksional функционал
 funksiy функций
 funksiya функция
@@ -238,8 +238,8 @@ funksiyaviy функциявий
 fyuchers фьючерс
 gastrol гастроль гастрол
 gayana гайана
-gazgolderlar газгольдерлар
-gejning гэжнинг
+gazgolder газгольдер
+gej гэж
 geksaxlorsiklogeksan гексахлорциклогексан
 gelmintologiya гельминтология
 gelmintoz гельминтоз
@@ -252,9 +252,9 @@ geslar гэслар
 gesni гэсни
 gesning гэснинг
 gidroelektrostansiya гидроэлектростанция
-gidroelektrstansiyalar гидроэлектрстанциялар
+gidroelektrstansiya гидроэлектрстанция
 gidrogel гидрогель гидрогел
-gigagersdan гигагерцдан
+gigagers гигагерц
 gilza гильза
 giperaldosteronizm гиперальдостеронизм
 giperfunksiya гиперфункция
@@ -262,16 +262,10 @@ gisterektomiya гистерэктомия
 glushitel глушитель глушител
 grifel грифель грифел
 gruzopodyemnostyu грузоподъемностью
-gtsda гтсда
-gtsdan гтсдан
-gtsga гтсга
+gts гтс
 gusenitsa гусеница
-harakatsizlantirish ҳаракатсизлантириш
-hetkdan ҳэткдан
-hetkga ҳэткга
+hetk ҳэтк
 hetkka ҳэткка
-hetklar ҳэтклар
-hetkning ҳэткнинг
 idensifikatsiya иденцификация
 imet иметь имет
 impotensiya импотенция
@@ -289,13 +283,13 @@ infeksiyalangan инфекцияланган
 infiltrat инфильтрат
 infiltratsiya инфильтрация
 insident инцидент
-inspeksii инспекции
+inspeksi инспекци
 inspeksion инспекцион
 inspeksiya инспекция
 inspeksiyu инспекцию
 inssenirovka инсценировка
 instansiya инстанция
-instruksiyalar инструкциялар
+instruksiya инструкция
 insult инсульт
 intellektualnoy интеллектуальной
 intervensiya интервенция
@@ -310,7 +304,7 @@ iobyekt иобъект
 isklyuchitelno исключительно
 ispolnitelnogo исполнительного
 ispolnitelnoy исполнительной
-ispolzovanii использовании
+ispolzovani использовани
 ispolzovaniya использования
 ispolzovaniye использование
 ispolzovaniyem использованием
@@ -349,13 +343,13 @@ kegl кегль кегл
 keratokonyuktivit кератоконъюктивит
 keratokonyunktivit кератоконъюнктивит
 keshyu кешью
-kgesini кгэсини
-kgeslar кгэслар
+kge кгэ
+kges кгэс
 kilka килька
 kilovolt киловольт
 kinofestival кинофестиваль кинофестивал
 kinofilm кинофильм
-kinokonserni киноконцерни
+kinokonser киноконцер
 kinokonsert киноконцерт
 knyaz князь княз
 koksidoidoz кокцидоидоз
@@ -365,7 +359,7 @@ kolleksiya коллекция
 kolposkopiya кольпоскопия
 kolproktektomiya колпроктэктомия
 kommunalnoy коммунальной
-kompetensii компетенции
+kompetensi компетенци
 kompetensiya компетенция
 kompetensiyaviy компетенциявий
 kompetentnost компетентность компетентност
@@ -376,11 +370,11 @@ konferensaloqa конференцалоқа
 konferensiya конференция
 konfidensial конфиденциал
 konki коньки
-konkurensii конкуренции
+konkurensi конкуренци
 konselyariya концелярия
 konsentrat концентрат
 konsentrator концентратор
-konsentratsii концентрации
+konsentratsi концентраци
 konsentratsiya концентрация
 konsentratsiyalangan концентрацияланган
 konsentratsiyalanmagan концентрацияланмаган
@@ -394,14 +388,15 @@ konsertmeyster концертмейстер
 konsession концессион
 konsessioner концессионер
 konsessiya концессия
-konsistensiyasi консистенцияси
-konslagerlarining концлагерларининг
+konsistensiya консистенция
+konslager концлагер
 konsorsium консорциум
-konstruksii конструкции
+konstruksi конструкци
 konstruksion конструкцион
 konstruksiya конструкция
 konstruksiyalangan конструкцияланган
 konstruksiyaviy конструкциявий
+konsult консульт
 konsultant консультант
 konsultativ консультатив
 konsultatsion консультацион
@@ -413,10 +408,11 @@ konvension конвенцион
 konvensiya конвенция
 konvergensiya конвергенция
 konveyer конвейер
+konvulsiya конвульсия
 konyak коньяк
 konyuktival конъюктивал
-konyuktivitlar конъюктивитлар
-konyukturasi конъюктураси
+konyuktivit конъюктивит
+konyuktura конъюктура
 konyunktiva конъюнктива
 konyunktival конъюнктивал
 konyunktivit конъюнктивит
@@ -425,22 +421,21 @@ konyuntival конъюнтивал
 korreksion коррекцион
 korreksiya коррекция
 korreksiyalangan коррекцияланган
-korreksiyalovchi коррекцияловчи
-korrespondensiyalanuvchi корреспонденцияланувчи
+korreksiyalov коррекциялов
+korrespondensiyalanuv корреспонденцияланув
 korrupsiogen коррупциоген
 korrupsion коррупцион
 korrupsiya коррупция
 korrupsiyaviy коррупциявий
 krapivnitsa крапивница
-kronsirkuli кронциркули
-kronsirkullar кронциркуллар
+kronsirku кронцирку
+kronsirkul кронциркул
 kultivator культиватор
 kultivatsiya культивация
-kulturalari культуралари
-kulturasi культураси
+kultura культура
 kulturnogo культурного
 kuryer курьер
-kvasslar квасцлар
+kvass квасц
 kvintil квинтиль квинтил
 kvitansiya квитанция
 lager лагерь лагер
@@ -449,12 +444,12 @@ laminektomiya ламинэктомия
 lazanya лазанья
 leksiya лекция
 leykoplastr лейкопластрь лейкопластр
-leyomiomasi лейомиомаси
+leyomioma лейомиома
 leysit лейцит
 lgot льгот
 lichnost личность личност
 limfadenektomiya лимфаденэктомия
-limfangioleyomiomatozi лимфангиолейомиоматози
+limfangioleyomiomatoz лимфангиолейомиоматоз
 litsa лица
 litsam лицам
 lyuminessent люминесцент
@@ -465,7 +460,7 @@ maltodekstrin мальтодекстрин
 mamuriy маьмурий
 mangold мангольд
 manifold манифольд
-mantilyalar мантильялар
+mantilya мантилья
 mastektomiya мастэктомия
 materialnogo материального
 matritsa матрица
@@ -483,20 +478,22 @@ meteostansiya метеостанция
 mev+ мэв
 meyotik мейотик
 mgs мгц
-mhtekmning мҳтэкмнинг
+mhtekm мҳтэкм
 mikroalbuminuriya микроальбуминурия
 mikroges микрогэс
 mikrokalkulyator микрокалькулятор
-mikroproyeksiyalash микропроекциялаш
+mikroproyeksiya микропроекция
 mikrorayon микрорайон
+mkmol мкмоль
 mmol ммоль ммол
 mnojitel множитель множител
 modelyer модельер
 mojjevelnik можжевельник
 molbert мольберт
-molvalarning мольваларнинг
+molva мольва
 motokultivator мотокультиватор
 mozaitsizm мозаицизм
+moʻjiza мўъжиза
 moʻtabar мўътабар
 moʻtadil мўътадил
 mukovissedoz муковисцедоз
@@ -507,7 +504,7 @@ multibiometrik мультибиометрик
 multidissiplinar мультидисциплинар
 multiindikator мультииндикатор
 multilift мультилифт
-multilisting мультилистинг
+multilist мультилист
 multimedia мультимедиа
 multimediya мультимедия
 multimodal мультимодал
@@ -537,7 +534,7 @@ noinyeksion ноинъекцион
 nol ноль нол
 norefedrin норэфедрин
 norepinefrin норэпинефрин
-nspeksiyasi нспекцияси
+nspeksiya нспекция
 nyukasl ньюкасл
 obespechit обеспечить обеспечит
 oblast область област
@@ -566,9 +563,7 @@ ofitsialnom официальном
 oftalmologiya офтальмология
 oftalmoskop офтальмоскоп
 oftalmoskopiya офтальмоскопия
-oitsga оитсга
-oitsni оитсни
-oitsning оитснинг
+oits оитс
 okonchatelnaya окончательная
 oktabrom октабром
 oktabromdifenil октабромдифенил
@@ -582,14 +577,12 @@ ossillografiya осциллография
 ossilogramma осцилограмма
 osvobodit освободить освободит
 otel отель отел
-otseklarga отсекларга
-otsimonlar отсимонлар
-otsutstvii отсутствии
+otsek отсек
+otsutstvi отсутстви
 otsutstviya отсутствия
 otsutstviye отсутствие
 otvetstvennogo ответственного
 otvetstvennost ответственность ответственност
-oʻtsimon ўтсимон
 oʻzdeuavto ўздэуавто
 oʻznaslelita ўзнаслэлита
 palpator пальпатор
@@ -610,11 +603,11 @@ pentaftoretan пентафторэтан
 pentaftoroktansulfon пентафтороктансульфон
 peredayetsya передается
 perftoroktansulfon перфтороктансульфон
-perftoroktansulfonamidlar перфтороктансульфонамидлар
+perftoroktansulfonamid перфтороктансульфонамид
 perftoroktansulfonilftorid перфтороктансульфонилфторид
-peroksosulfatlar пероксосульфатлар
-persulfatlar персульфатлар
-peryodatlar перйодатлар
+peroksosulfat пероксосульфат
+persulfat персульфат
+peryodat перйодат
 pinset пинцет
 plener пленэр
 pnevmonektomiya пневмонэктомия
@@ -628,13 +621,13 @@ poluchatel получатель получател
 polzovaniya пользования
 polzovaniye пользование
 polzovatel пользователь пользовател
-porsiyalar порциялар
+porsiya порция
 portlandsement портландцемент
-portsigarlar портсигарлар
+portsigar портсигар
 postrezeksion пострезекцион
 potensial потенциал
 potensiala потенциала
-potensiometrlar потенциометрлар
+potensiometr потенциометр
 potrebitelskix потребительских
 potrebnost потребность потребност
 poyabzal пойабзал
@@ -653,7 +646,7 @@ predvaritelnogo предварительного
 preferensiya преференция
 premyera премьера
 prepodavatel преподаватель преподавател
-prezumpsiyasi презумпцияси
+prezumpsiya презумпция
 prilagayutsya прилагаются
 primenyayetsya применяется
 primenyayutsya применяются
@@ -666,14 +659,13 @@ prinuditelnogo принудительного
 prodoljitelnost продолжительность продолжительност
 prodovolstvennogo продовольственного
 prodovolstvennoy продовольственной
-produksii продукции
+produksi продукци
 produksiya продукция
 produksiyu продукцию
 professionalnogo профессионального
 professionalnoy профессиональной
 proporsional пропорционал
-proporsiyalari пропорциялари
-proporsiyalarning пропорцияларнинг
+proporsiya пропорция
 provinsiya провинция
 provoditsya проводится
 proyeksion проекцион
@@ -682,12 +674,12 @@ proyeksiyaviy проекциявий
 prudensial пруденциал
 psixokorreksion психокоррекцион
 psixokorreksiya психокоррекция
-psixopatsimon психопатсимон
 pulmonektomiya пульмонэктомия
 pulmonolog пульмонолог
 pulmonologik пульмонологик
 pulmonologiya пульмонология
 pulpit пульпит
+puls+ пульс
 pulsar пульсар
 pulsatsiya пульсация
 pulsoksimetriya пульсоксиметрия
@@ -698,13 +690,12 @@ putsolansement пуцоланцемент
 pyesa пьеса
 pyezoelektrik пьезоэлектрик
 pyezometr пьезометр
-qanotsimon қанотсимон
 qatiy қатьий
 qozoqkentsoy қозоқкентсой
 rabitsa рабица
 radiostansiya радиостанция
 raketamodel ракетамодель ракетамодел
-raketnitsalar ракетницалар
+raketnitsa ракетница
 rasprostranyayetsya распространяется
 rastitelnogo растительного
 rastitelnoye растительное
@@ -725,7 +716,7 @@ refraksion рефракцион
 refraksiya рефракция
 reintroduksiya реинтродукция
 rekognossirovka рекогносцировка
-rekonstruksii реконструкции
+rekonstruksi реконструкци
 rekonstruksiya реконструкция
 rekonstruksiyaqilish реконструкцияқилиш
 rekonstuksiya реконстукция
@@ -740,7 +731,7 @@ rentgenendovaskulyar рентгенэндоваскуляр
 reoensefalografiya реоэнцефалография
 reproduksion репродукцион
 reproduksiya репродукция
-retraksiyasi ретракцияси
+retraksiya ретракция
 revaksinatsiya ревакцинация
 revalvatsiya ревальвация
 revni рэвни
@@ -751,8 +742,8 @@ rezultat результат
 rezultatam результатам
 rezultate результате
 rezultatov результатов
-rikketsiozlar риккетсиозлар
-rogulkalar рогулькалар
+rikketsioz риккетсиоз
+rogulka рогулька
 rubilnik рубильник
 rubl рубль рубл
 rukavitsa рукавица
@@ -761,16 +752,15 @@ rukovoditel руководитель руководител
 sake сакэ
 saldo сальдо
 salto сальто
-samolyotsozlik самолётсозлик
+samolyotsoz самолётсоз
 samostoyatelno самостоятельно
 samostoyatelnogo самостоятельного
 sanksiya санкция
 sanksiyalanmagan санкцияланмаган
-sanksiyalari санкциялари
 sanksiyaviy санкциявий
-savatsimon саватсимон
+sefalosporin цефалоспорин
 sefazolin цефазолин
-sefepim цефепим
+sefep цефеп
 sefozalin цефозалин
 seftriakson цефтриаксон
 sekretar секретарь секретар
@@ -802,13 +792,15 @@ sentra центра
 sentralnogo центрального
 sentrax центрах
 sentre центре
-sentrifuga центрифуга
+sentrifu центрифу
 sentrom центром
 sentrov центров
-sentrovkasi центровкаси
+sentrovka центровка
 sentru центру
 senzura цензура
 seolit цеолит
+serebral церебрал
+serebro+ церебро
 sesarka цесарка
 sex+ цех
 sexlari цехлари
@@ -850,6 +842,7 @@ sinka цинка
 sinklangan цинкланган
 sirk+ цирк
 sirkoniy цирконий
+sirkul циркул
 sirkulyar циркуляр
 sirkulyatsion циркуляцион
 sirkulyatsiya циркуляция
@@ -878,11 +871,11 @@ sivetta циветта
 sivilizatsiya цивилизация
 skalpel скальпель скальпел
 skorost скорость скорост
-skulpturalarning скульптураларнинг
+skulptura скульптура
 sledovatel следователь следовател
 smesitel смеситель смесител
 sootvetstvenno соответственно
-sootvetstvii соответствии
+sootvetstvi соответстви
 sootvetstviya соответствия
 sootvetstviye соответствие
 sootvetstvovat соответствовать соответствоват
@@ -902,10 +895,10 @@ spitsa спица
 splenektomiya спленэктомия
 ssenarist сценарист
 ssenariy сценарий
-ssepleniyalar сцеплениялар
+ssepleniya сцепления
 ssepleniye сцепление
 ssintigrafik сцинтиграфик
-stansii станции
+stansi станци
 stansion станцион
 stansionar станционар
 stansiy станций
@@ -924,7 +917,6 @@ substansiya субстанция
 subvensiya субвенция
 subyekt субъект
 subyektiv субъектив
-subyektlari субъектлари
 subyektov субъектов
 sudya судья
 sudyalikka судьяликка
@@ -935,35 +927,35 @@ sulfatlangan сульфатланган
 sulfid сульфид
 sulfinlangan сульфинланган
 sulfirlangan сульфирланган
-sulfoazotli сульфоазотли
-sulfoksilatlar сульфоксилатлар
+sulfoazot сульфоазот
+sulfoksilat сульфоксилат
 sulfonilkarbamid сульфонилкарбамид
 sulfurinlangan сульфуринланган
 sultamitsillin сультамициллин
 suniy суньий
 superelita суперэлита
 superkompyuter суперкомпьютер
-supersulfatli суперсульфатли
-sutemizuvchilar сутэмизувчилар
-svetilniklar светильниклар
+supersulfat суперсульфат
+sutemizuv сутэмизув
+svetilnik светильник
 svidetelstva свидетельства
 svidetelstvo свидетельство
-syezdlar съездлар
+syezd съезд
 syurveyer сюрвейер
 taminot таьминот
 tamirlash таьмирлаш
 tangensial тангенциал
 tashgres ташгрэс
-tasiri таьсири
-tayerlash тайерлаш
+tasir таьсир
+tayer тайер
 tedda тэдда
 teddagi тэддаги
 tedni тэдни
 tedning тэднинг
 telefilm телефильм
-telekonferensiyalar телеконференциялар
+telekonferensiya телеконференция
 tendensiya тенденция
-tetrabromsiklooktanlar тетрабромциклооктанлар
+tetrabromsiklooktan тетрабромциклооктан
 tetraftoretan тетрафторэтан
 tetraxloretilen тетрахлорэтилен
 tigel тигель тигел
@@ -971,24 +963,21 @@ timektomiya тимэктомия
 tiosulfat тиосульфат
 tireoidektomiya тиреоидэктомия
 tkan ткань ткан
-tmekda тмэкда
-tmekga тмэкга
-tmekning тмэкнинг
+tmek тмэк
 tokar токарь токар
 tolko только
 traksion тракцион
-transaksiyalar трансакциялар
+transaksiya трансакция
 tranzaksion транзакцион
 tranzaksiya транзакция
 triftoretan трифторэтан
-trisulfidi трисульфиди
+trisulfid трисульфид
 trixloretilen трихлорэтилен
-trixlortriftoretanlar трихлортрифторэтанлар
+trixlortriftoretan трихлортрифторэтан
 trombektomiya тромбэктомия
 tryufel трюфель трюфел
-tsoyaeatda тсояэатда
-tsoyaeatga тсояэатга
-tstbdan тстбдан
+tsoyaeat тсояэат
+tstb тстб
 turistskoy туристской
 tyul тюль тюл
 tyutor тьютор
@@ -997,6 +986,7 @@ ugol уголь угол
 ugor угорь угор
 ukazat указать указат
 ulnar ульнар
+ultra ультра
 ultrabinafsha ультрабинафша
 ultratovush ультратовуш
 umivalnik умивальник
@@ -1004,7 +994,7 @@ umumekologik умумэкологик
 umumeʼtirof умумэътироф
 umumyurisdiksiya умумюрисдикция
 uns+ унц
-unsiyasi унцияси
+unsiya унция
 uplachivayutsya уплачиваются
 ustanavlivat устанавливать устанавливат
 ustanavlivayetsya устанавливается
@@ -1025,6 +1015,7 @@ videozapis видеозапись видеозапис
 viklyuchatel виключатель виключател
 violonchel виолончель виолончел
 visseral висцерал
+vitrektomiya витрэктомия
 vklyuchayutsya включаются
 vklyuchitelno включительно
 vladelsa владельца
@@ -1038,12 +1029,12 @@ volyer вольер
 vozlojit возложить возложит
 vozmojnost возможность возможност
 vulvit вульвит
-vyezda въезда
+vyez въез
 vzimayetsya взимается
 xlopya хлопья
-xlordiftoretanlar хлордифторэтанлар
+xlordiftoretan хлордифторэтан
 xloretilfosfon хлорэтилфосфон
-xloretoksi хлорэтокси
+xloretok хлорэток
 xlorpentaftoretan хлорпентафторэтан
 xlorsulfon хлорсульфон
 xmel хмель хмел
@@ -1081,5 +1072,5 @@ zemelnogo земельного
 zmeevik змеэвик
 zvenya звенья
 `,
-  "lexuz-core-2026-12-06",
+  "lexuz-core-2026-12-06+medical-2026-12",
 );
