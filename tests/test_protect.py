@@ -738,11 +738,13 @@ for _source, _target in PAIRS:
     )
 
 # The golden inputs that have a protected span and whose output protection
-# changes: the tokens McDonald, ToshKent, tOSHKENT, SpO2, pH, B12 and PaCO2,
-# two DOIs, two URLs and three e-mail addresses.
+# changes: the tokens ToshKent, tOSHKENT, SpO2, pH and B12, two URLs and
+# three e-mail addresses. (Until 0.5.0 also McDonald, PaCO2 and the two DOIs
+# 10.1234/abcd.5678: since 0.5.0 a word with c or w comes out as it is with
+# nothing protected too.)
 CHANGED_BY_PROTECTION = [
-    "c0872", "c0873", "c0874", "c0984", "c0985", "c0990", "c0991",
-    "c1031", "c1032", "c1033", "c1034", "c1035", "c1036", "c1037",
+    "c0873", "c0874", "c0984", "c0985", "c0990",
+    "c1033", "c1034", "c1035", "c1036", "c1037",
 ]
 
 # The golden inputs among c0001-c1139 whose case protect=False now keeps per
@@ -789,8 +791,10 @@ CHANGED_BY_0_4_1 = ["c0953", "c0954", "c1016", "c1023"]
 
 # The golden inputs among c0001-c1139 whose conversion 0.5.0 changes
 # (tests/test_changes_0_5_0.py): premyer, from the review of the table --
-# премьер.
-CHANGED_BY_0_5_0 = ["c0980"]
+# премьер; and, with nothing protected, McDonald, PaCO2, the two DOIs
+# 10.1234/abcd.5678 and the URL of one, whose words with c come out as they
+# are (McDonald, abcd). McDonald and PaCO2 are in CHANGED_BY_CASE_UNITS too.
+CHANGED_BY_0_5_0 = ["c0872", "c0980", "c0991", "c1031", "c1032", "c1033"]
 
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
@@ -803,10 +807,12 @@ CHANGED_BY_0_5_0 = ["c0980"]
 # alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
 # added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
 # 0.4.1, when CHANGED_BY_0_5_0 was.)
-BEFORE_PROTECTION_SHA256 = "eb8c945f69f17b6fefaace93f738dde8d3e83d417afbcd50b80d57531c854a8c"
+BEFORE_PROTECTION_SHA256 = "887c5ef22d77b04ac65c07dfb58a1f6b46000fc623f126cece6857300ddceb2a"
 
-# The same with protect=False on CHANGED_BY_CASE_UNITS, after case units.
-CASE_UNITS_SHA256 = "f8a91be6d8cb4556e2312a4794d3c2091fafb57f8218069b0589f127476970b3"
+# The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
+# but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
+# value was taken from 0.4.1 on the other five when 0.5.0 changed them.
+CASE_UNITS_SHA256 = "848ff4cb3855b4d7e30e1f65aed877dd13375d6967b6f0eac025d30cbfd581c0"
 
 # The same on CHANGED_BY_WORD_LEVEL_AUTO, after word-level auto.
 WORD_LEVEL_AUTO_SHA256 = "4fff68422384a9821c039e91ccb5c6c98aa32cdec7f6855545d2ba50f073ddce"
@@ -824,7 +830,7 @@ LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f2
 CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0e00a85a3"
 
 # The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0.
-CHANGES_0_5_0_SHA256 = "b25e493c4f93413bccd4357495e8c78f4c737b33fd676397f0483fadaec024f0"
+CHANGES_0_5_0_SHA256 = "9a70b3cbc5fe5310f00bfe16e6e88692beda239e79a9e075350a4909a8f90927"
 
 
 def _golden_cases_before_protection():
@@ -851,8 +857,9 @@ def test_protect_false_gives_the_output_from_before_protection():
 
 
 def test_protect_false_on_the_inputs_whose_case_units_changed():
-    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_CASE_UNITS]
-    assert [case["id"] for case in cases] == CHANGED_BY_CASE_UNITS
+    ids = [case_id for case_id in CHANGED_BY_CASE_UNITS if case_id not in CHANGED_BY_0_5_0]
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in ids]
+    assert [case["id"] for case in cases] == ids and len(ids) == 5
     assert _protect_false_sha256(cases) == CASE_UNITS_SHA256
 
 

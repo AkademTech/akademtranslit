@@ -15,12 +15,14 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import unicodedata
 from pathlib import Path
 
 import pytest
 
 import akademtranslit
-from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, Protect, convert, segments, to_cyrillic, to_latin
+from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, Protect, convert, rules, segments, to_cyrillic, to_latin
 from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import lexicon_word_to_cyrillic
 
@@ -385,3 +387,106 @@ def test_a_roman_numeral_with_a_suffix_in_latin():
     assert to_latin("IIIda va XXIdagi") == to_latin("IIIda va XXIdagi", variant=LATIN_1995) == "IIIda va XXIdagi"
     # With a numeral of one letter after a capitalised word (Pyotr I), as before.
     assert to_cyrillic("Pyotr I-da") == "Пётр I-да"
+
+
+# --- B3: words with c or w ------------------------------------------------------------------
+
+FOREIGN = [
+    ("Facebookda", "Facebookda", "Facebookda"),
+    ("COVID-19ga", "COVID-19га", "COVID-19ga"),
+    ("WHOning", "WHOning", "WHOning"),
+    ("Microsoft", "Microsoft", "Microsoft"),
+    ("Chicago", "Chicago", "Chicago"),  # was Чиcаго, Çicago
+    ("show", "show", "show"),  # was шоw, şow
+    ("web-sayt", "web-сайт", "web-sayt"),  # each part of a hyphenated word on its own
+    ("kyc", "kyc", "kyc"),
+    ("face-id", "face-ид", "face-id"),
+    ("Wo'rd", "Wo'rd", "Wo'rd"),  # as it is, the apostrophe too
+    # The c of ch is Uzbek: as before.
+    ("Chilonzor", "Чилонзор", "Çilonzor"),
+    ("choy", "чой", "çoy"),
+    ("MChJ", "МЧЖ", "MÇJ"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic, latin_2026_form", FOREIGN)
+def test_a_word_with_c_or_w(latin, cyrillic, latin_2026_form):
+    assert to_cyrillic(latin) == cyrillic
+    assert convert(latin, source=LATIN_1995, target=CYRILLIC) == cyrillic
+    assert to_latin(latin) == convert(latin, source=LATIN_1995, target=LATIN_2026) == latin_2026_form
+    if rules.foreign_word(latin):
+        # From 2026 and within one orthography too.
+        assert convert(latin, source=LATIN_2026, target=LATIN_1995) == latin
+        assert convert(latin, source=LATIN_1995, target=LATIN_1995) == latin
+
+
+def test_a_word_with_c_or_w_in_latin_2026():
+    assert convert("Çicago va Microsoft", source=LATIN_2026, target=CYRILLIC) == "Çicago ва Microsoft"
+    assert convert("Microsoft va şahar", source=LATIN_2026, target=LATIN_1995) == "Microsoft va shahar"
+
+
+def test_a_word_with_c_or_w_takes_a_term_for_its_suffix():
+    assert to_cyrillic("Facebookda", protect=Protect(terms=("Facebook",))) == "Facebookда"
+    assert to_cyrillic("WHOning", protect=Protect(terms=("WHO",))) == "WHOнинг"
+
+
+def test_validate_is_as_before_on_words_with_c_or_w():
+    from akademtranslit import migration_report, validate
+
+    assert validate("Chicago", "latin_2026") == [(0, 7, "digraph", "Çicago")]
+    assert validate("show", "latin_2026") == [(0, 4, "digraph", "şow")]
+    assert validate("Wo'rd", "latin_1995") == [(0, 5, "mark-form", "Woʻrd")]
+    assert validate("Тошкент Wo'rd", "cyrillic") == [(8, 13, "latin-1995-word", "Wўрд")]
+    # migration_report counts what the conversion does: Chicago stays.
+    report = migration_report("show va Chicago")
+    assert report["result"] == "show va Chicago" and report["changed"] == 0
+
+
+def _script_of(ch: str):
+    """``"L"`` for a Latin letter a-z in either case, ``"C"`` for a Cyrillic
+    letter. Other Latin letters (ó, á, ú, ń and ı of c0949-c0952) are not
+    counted: c and w are the letters of 0.5.0, and the others come out as
+    they did before (Nókis -> Нóкис)."""
+    if not ch.isalpha():
+        return None
+    if "a" <= ch.lower() <= "z" and ch.isascii():
+        return "L"
+    return "C" if unicodedata.name(ch, "").startswith("CYRILLIC") else None
+
+
+def _mixed(word: str) -> bool:
+    return {_script_of(ch) for ch in word} - {None} == {"L", "C"}
+
+
+def _a_suffix_after_latin(word: str, text: str) -> bool:
+    """Latin and then a Cyrillic suffix: a token or a term of ``text`` (B1),
+    or a Roman numeral (B2)."""
+    cut = next(i for i, ch in enumerate(word) if _script_of(ch) == "C")
+    head, tail = word[:cut], word[cut:]
+    if any(_script_of(ch) == "L" for ch in tail):
+        return False
+    if rules.roman_numeral_suffix(head + convert(tail, source=CYRILLIC, target=LATIN_1995)) is not None:
+        return True
+    return (head, "token") in segments(text) or (head, "term") in segments(text)
+
+
+def test_no_word_of_latin_text_comes_out_in_both_scripts():
+    """The golden inputs with no Cyrillic letter, to Cyrillic: no word of the
+    output has a Latin and a Cyrillic letter, but a token or a term with its
+    suffix (B1) and a Roman numeral with its suffix (B2)."""
+    doc = json.loads((REPO / "golden" / "inputs.json").read_bytes().decode("utf-8"))
+    checked = 0
+    for case in doc["cases"]:
+        text = case["text"]
+        if any(_script_of(ch) == "C" for ch in text):
+            continue
+        checked += 1
+        sources = ["auto"] + [o for o in LATIN if o in case["tags"]]
+        for source in sources:
+            out = convert(text, source=source, target=CYRILLIC)
+            for word in rules._WORD_RE.findall(out):
+                assert not _mixed(word) or _a_suffix_after_latin(word, text), (case["id"], source, word)
+    assert checked > 700
+    for text in ("SpO2dagi XIXda Facebookda", "COVID-19ga WHOning web-sayt"):
+        words = rules._WORD_RE.findall(to_cyrillic(text))
+        assert all(not _mixed(word) or _a_suffix_after_latin(word, text) for word in words)

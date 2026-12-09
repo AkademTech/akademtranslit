@@ -930,6 +930,22 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
     return after != "." and previous[:1].isupper() and letters >= 2
 
 
+# A letter that Uzbek Latin does not have: w, and c that is not the c of ch.
+_FOREIGN_LETTER_RE = re.compile("[wW]|[cC](?![hH])")
+
+
+def foreign_word(word: str) -> bool:
+    """True if ``word`` has a ``w`` or a ``c`` that is not before ``h``, in
+    either case: letters that neither Latin orthography of Uzbek has
+    (``ch`` is one, and ``Chilonzor`` is Uzbek). Such a word, read as Latin,
+    comes out of :func:`~akademtranslit.convert` as it is, whatever the
+    target (0.5.0): ``Facebook``, ``Microsoft``, ``Chicago``, ``show``,
+    ``WHOning``. The parts of a word that a hyphen joins are words of their
+    own: ``web-sayt`` -> ``web-сайт``, ``COVID-19ga`` -> ``COVID-19га``.
+    """
+    return _FOREIGN_LETTER_RE.search(word) is not None
+
+
 # A run of capitals that may be a Roman numeral, and the lowercase letters after it.
 _ROMAN_SUFFIX_RE = re.compile("([IVXLCDM]{2,})([a-z]+)")
 

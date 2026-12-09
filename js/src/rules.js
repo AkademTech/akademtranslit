@@ -732,6 +732,18 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
 }
 
+// A letter that Uzbek Latin does not have: w, and c that is not the c of ch.
+const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
+
+/**
+ * True if ``word`` has a w or a c that is not before h, in either case (0.5.0):
+ * such a word, read as Latin, comes out of convert() as it is. See rules.py,
+ * foreign_word.
+ */
+export function foreignWord(word) {
+  return FOREIGN_LETTER_RE.test(word);
+}
+
 // A run of capitals that may be a Roman numeral, and the lowercase letters after it.
 const ROMAN_SUFFIX_RE = /^([IVXLCDM]{2,})([a-z]+)$/u;
 

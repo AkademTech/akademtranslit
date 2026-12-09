@@ -14,7 +14,7 @@ import { test } from "node:test";
 import * as lib from "../src/index.js";
 import { CYRILLIC, LATIN_1995, LATIN_2026, Protect, segments, toLatin } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
-import { Lexicon, lexiconWordToCyrillic } from "../src/rules.js";
+import { Lexicon, foreignWord, lexiconWordToCyrillic } from "../src/rules.js";
 
 // Python writes Cyrillic with the table of stems by default; so does the port, given it.
 const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
@@ -260,4 +260,49 @@ test("B2: a Roman numeral with a suffix", () => {
   assert.equal(toLatin("IIIda va XXIdagi"), "IIIda va XXIdagi");
   assert.equal(toLatin("IIIda va XXIdagi", LATIN_1995), "IIIda va XXIdagi");
   assert.equal(toCyrillic("Pyotr I-da"), "Пётр I-да");
+});
+
+// --- B3: words with c or w ------------------------------------------------------------------
+
+const FOREIGN = [
+  ["Facebookda", "Facebookda", "Facebookda"],
+  ["COVID-19ga", "COVID-19га", "COVID-19ga"],
+  ["WHOning", "WHOning", "WHOning"],
+  ["Microsoft", "Microsoft", "Microsoft"],
+  ["Chicago", "Chicago", "Chicago"],
+  ["show", "show", "show"],
+  ["web-sayt", "web-сайт", "web-sayt"],
+  ["kyc", "kyc", "kyc"],
+  ["face-id", "face-ид", "face-id"],
+  ["Wo'rd", "Wo'rd", "Wo'rd"],
+  ["Chilonzor", "Чилонзор", "Çilonzor"],
+  ["choy", "чой", "çoy"],
+  ["MChJ", "МЧЖ", "MÇJ"],
+];
+
+test("B3: a word with c or w", () => {
+  for (const [latin, cyrillic, latin2026Form] of FOREIGN) {
+    assert.equal(toCyrillic(latin), cyrillic, latin);
+    assert.equal(convert(latin, LATIN_1995, CYRILLIC), cyrillic, latin);
+    assert.equal(toLatin(latin), latin2026Form, latin);
+    assert.equal(lib.convert(latin, LATIN_1995, LATIN_2026), latin2026Form, latin);
+    if (foreignWord(latin)) {
+      assert.equal(lib.convert(latin, LATIN_2026, LATIN_1995), latin, latin);
+      assert.equal(lib.convert(latin, LATIN_1995, LATIN_1995), latin, latin);
+    }
+  }
+  assert.equal(convert("Çicago va Microsoft", LATIN_2026, CYRILLIC), "Çicago ва Microsoft");
+  assert.equal(lib.convert("Microsoft va şahar", LATIN_2026, LATIN_1995), "Microsoft va shahar");
+  assert.equal(toCyrillic("Facebookda", { protect: new Protect({ terms: ["Facebook"] }) }), "Facebookда");
+  assert.equal(toCyrillic("WHOning", { protect: new Protect({ terms: ["WHO"] }) }), "WHOнинг");
+});
+
+test("B3: validate is as before on words with c or w; migrationReport follows convert", () => {
+  assert.deepEqual(lib.validate("Chicago", "latin_2026"), [[0, 7, "digraph", "Çicago"]]);
+  assert.deepEqual(lib.validate("show", "latin_2026"), [[0, 4, "digraph", "şow"]]);
+  assert.deepEqual(lib.validate("Wo'rd", "latin_1995"), [[0, 5, "mark-form", "Woʻrd"]]);
+  assert.deepEqual(lib.validate("Тошкент Wo'rd", "cyrillic", { lexicon }), [[8, 13, "latin-1995-word", "Wўрд"]]);
+  const report = lib.migrationReport("show va Chicago");
+  assert.equal(report.result, "show va Chicago");
+  assert.equal(report.changed, 0);
 });

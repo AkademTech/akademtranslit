@@ -114,11 +114,16 @@ _CANONICAL_MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _S_TUTUQ_H = "s" + TUTUQ + "h"
 
 
-def _convert(text: str, source: str, target: str, lexicon=False) -> str:
-    # The package imports this module, so convert is looked up when called.
-    from . import convert
+def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=False) -> str:
+    """``convert(text, source, target, protect=False, lexicon=lexicon)``. A
+    word with ``c`` or ``w`` is kept as it is only with ``keep_foreign``, as
+    :func:`~akademtranslit.convert` keeps it (0.5.0): :func:`validate`
+    suggests what it suggested before, :func:`migration_report` counts what
+    the conversion does."""
+    # The package imports this module, so it is looked up when called.
+    from . import _convert_text
 
-    return convert(text, source, target, protect=False, lexicon=lexicon)
+    return _convert_text(text, source, target, _settings(False), _lexicon(lexicon), keep_foreign)
 
 
 def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list:
@@ -266,14 +271,14 @@ def migration_report(text: str, *, protect=True) -> dict:
             if _only_marks(word):
                 continue
             words += 1
-            new = _convert(word, LATIN_1995, LATIN_2026)
-            old = _convert(word, LATIN_1995, LATIN_1995)
+            new = _convert(word, LATIN_1995, LATIN_2026, keep_foreign=True)
+            old = _convert(word, LATIN_1995, LATIN_1995, keep_foreign=True)
             if new != old:
                 changed += 1
             start, end = a + match.start(), a + match.end()
             if (start, end) in found:
                 continue
-            again = _convert(new, LATIN_2026, LATIN_1995)
+            again = _convert(new, LATIN_2026, LATIN_1995, keep_foreign=True)
             if again != old:
                 check.append((start, end, ROUND_TRIP, again))
             elif _S_TUTUQ_H in canonicalize_marks(word.lower()):

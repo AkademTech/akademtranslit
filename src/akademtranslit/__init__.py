@@ -49,6 +49,7 @@ from .rules import (
     cyrillic_word_to_latin_1995,
     dates,
     e_prefix,
+    foreign_word,
     is_roman_numeral,
     latin_1995_word_to_2026,
     latin_1995_word_to_cyrillic,
@@ -443,6 +444,16 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         )
     settings = _settings(protect)
     table = _lexicon(lexicon)
+    return _convert_text(text, source, target, settings, table, True)
+
+
+def _convert_text(text: str, source: str, target: str, settings, table, keep_foreign: bool) -> str:
+    """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
+    one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
+    :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
+    or ``None``. ``keep_foreign`` keeps a word with ``c`` or ``w``, read as
+    Latin, as it is (0.5.0); :func:`validate` passes ``False``, and so
+    suggests what it suggested before."""
     if not text:
         return text
 
@@ -483,7 +494,12 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
                 return suffixed[0] + map_word(suffixed[1], transforms[script])
+            if keep_foreign and foreign_word(word):
+                return word
             return month_soft_sign(word, map_word(word, transforms[script]))
+        if keep_foreign and script != CYRILLIC and foreign_word(word):
+            # A word with c or w, read as Latin, is not Uzbek (0.5.0).
+            return word
         return map_word(word, transforms[script])
 
     def _piece(piece: str) -> str:

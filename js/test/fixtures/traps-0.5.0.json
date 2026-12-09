@@ -2892,7 +2892,7 @@
    "results": {
     "detect_script": "latin_2026",
     "normalize": "ozbek abc",
-    "to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "sort_key_cyrillic": [
@@ -2944,10 +2944,10 @@
     "convert_from_cyrillic_to_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_cyrillic_to_latin_1995": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_cyrillic_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
-    "convert_from_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_from_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_1995_to_latin_1995": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_1995_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
-    "convert_from_latin_2026_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_from_latin_2026_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_2026_to_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_2026_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "fold_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
@@ -3018,13 +3018,13 @@
       "Ö"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_auto_to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_latin_1995_protect_false": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_latin_2026_protect_false": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
-    "convert_terms_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
-    "convert_tags_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "convert_terms_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_tags_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_tag_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
-    "to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "segments_protect_false": [
      [
       "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
@@ -3100,9 +3100,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "normalize_apostrophes_unicode_strip_stress": "😀 Özbek 𝐀 𝅥𝅭 ̈abc",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
-    "convert_auto_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈абc",
+    "to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "validate_cyrillic_lexicon_false": [
      [
       2,
@@ -3791,7 +3791,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "fayl zi p rasm png hujjat dock mailto a b uz doi 10 1234 abc doi 10 12345 x y",
-    "to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "sort_key_cyrillic": [
@@ -3996,10 +3996,10 @@
     "convert_from_cyrillic_to_cyrillic": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_cyrillic_to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_cyrillic_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_from_latin_1995_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_from_latin_1995_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_latin_1995_to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_latin_1995_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_from_latin_2026_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_from_latin_2026_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_latin_2026_to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_from_latin_2026_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "fold_cyrillic": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
@@ -4187,13 +4187,13 @@
       "docK"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.доcК? МАИЛТО:а@б.уз ДОИ̇:10.1234/абc дои:10.12345/х.й.",
+    "convert_auto_to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз ДОИ̇:10.1234/abc дои:10.12345/х.й.",
     "convert_auto_to_latin_1995_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_auto_to_latin_2026_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_terms_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_tags_latin_1995_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_terms_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_tags_latin_1995_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_tag_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.доcК? МАИЛТО:а@б.уз ДОИ̇:10.1234/абc дои:10.12345/х.й.",
+    "to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз ДОИ̇:10.1234/abc дои:10.12345/х.й.",
     "segments_protect_false": [
      [
       "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
@@ -4390,9 +4390,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "normalize_apostrophes_unicode_strip_stress": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_auto_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.доcК? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_auto_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 2,
@@ -8020,13 +8020,13 @@
       "çi"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "{н, селеcт, а {файл.доcх} отҳер {х}} {г, селеcтординал, оффсет:1 оне {#чи} отҳер {#-чи}}",
+    "convert_auto_to_cyrillic_protect_false": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
     "convert_auto_to_latin_1995_protect_false": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
     "convert_auto_to_latin_2026_protect_false": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}",
     "convert_terms_to_cyrillic": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
     "convert_tags_latin_1995_to_cyrillic": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
     "to_latin_tag_latin_1995": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
-    "to_cyrillic_protect_false": "{н, селеcт, а {файл.доcх} отҳер {х}} {г, селеcтординал, оффсет:1 оне {#чи} отҳер {#-чи}}",
+    "to_cyrillic_protect_false": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
     "segments_protect_false": [
      [
       "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
@@ -8690,13 +8690,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "{а, плурал, оне {{б, селеcт, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
+    "convert_auto_to_cyrillic_protect_false": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
     "convert_auto_to_latin_1995_protect_false": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "convert_auto_to_latin_2026_protect_false": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "convert_terms_to_cyrillic": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
     "convert_tags_latin_1995_to_cyrillic": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
     "to_latin_tag_latin_1995": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
-    "to_cyrillic_protect_false": "{а, плурал, оне {{б, селеcт, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
+    "to_cyrillic_protect_false": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
     "segments_protect_false": [
      [
       "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
@@ -9297,13 +9297,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б cласс=\"х>й\">матн</б> &амп; &#х1Ф;",
+    "convert_auto_to_cyrillic_protect_false": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
     "convert_auto_to_latin_1995_protect_false": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "convert_auto_to_latin_2026_protect_false": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "convert_terms_to_cyrillic": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
     "convert_tags_latin_1995_to_cyrillic": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
     "to_latin_tag_latin_1995": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
-    "to_cyrillic_protect_false": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б cласс=\"х>й\">матн</б> &амп; &#х1Ф;",
+    "to_cyrillic_protect_false": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
     "segments_protect_false": [
      [
       "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
@@ -9859,13 +9859,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "C:\\Усерс\\Али\\ҳужжат.доcх ~/папка/файл ../а/б «/c/д» кирилл/лотин",
+    "convert_auto_to_cyrillic_protect_false": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
     "convert_auto_to_latin_1995_protect_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "convert_auto_to_latin_2026_protect_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "convert_terms_to_cyrillic": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
     "convert_tags_latin_1995_to_cyrillic": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
     "to_latin_tag_latin_1995": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
-    "to_cyrillic_protect_false": "C:\\Усерс\\Али\\ҳужжат.доcх ~/папка/файл ../а/б «/c/д» кирилл/лотин",
+    "to_cyrillic_protect_false": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
     "segments_protect_false": [
      [
       "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
@@ -10600,13 +10600,13 @@
       "ToşDUga"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне МcДоналд МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "convert_auto_to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
     "convert_auto_to_latin_1995_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "convert_auto_to_latin_2026_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
     "convert_terms_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ToshDU ChatGPT PhD AkademID 10та 2026йил 100мг ToshDUга ChatGPTда",
     "convert_tags_latin_1995_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTда",
     "to_latin_tag_latin_1995": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
-    "to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне МcДоналд МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
     "segments_protect_false": [
      [
       "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
@@ -10939,9 +10939,9 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "aslmatn va ozbek abc va toshduga",
-    "to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "to_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁c va ToshDUga",
-    "to_latin_2026": "AslMatn va Özbek, 𝐀𝐁c va ToşDUga",
+    "to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "to_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
+    "to_latin_2026": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
     "sort_key_cyrillic": [
      1097,
      1115,
@@ -11050,12 +11050,12 @@
     "convert_from_cyrillic_to_cyrillic": "AslMatn va Ўзбек, 𝐀𝐁c va ToshDUga",
     "convert_from_cyrillic_to_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁c va ToshDUga",
     "convert_from_cyrillic_to_latin_2026": "AslMatn va Özbek, 𝐀𝐁c va ToşDUga",
-    "convert_from_latin_1995_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "convert_from_latin_1995_to_latin_1995": "AslMatn va Ўзбек, 𝐀𝐁c va ToshDUga",
-    "convert_from_latin_1995_to_latin_2026": "AslMatn va Ўзбек, 𝐀𝐁c va ToşDUga",
-    "convert_from_latin_2026_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТосҳДУга",
-    "convert_from_latin_2026_to_latin_1995": "AslMatn va Ўзбек, 𝐀𝐁c va TosʼhDUga",
-    "convert_from_latin_2026_to_latin_2026": "AslMatn va Ўзбек, 𝐀𝐁c va ToshDUga",
+    "convert_from_latin_1995_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_from_latin_1995_to_latin_1995": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
+    "convert_from_latin_1995_to_latin_2026": "AslMatn va Ўзбек, 𝐀𝐁C va ToşDUga",
+    "convert_from_latin_2026_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТосҳДУга",
+    "convert_from_latin_2026_to_latin_1995": "AslMatn va Ўзбек, 𝐀𝐁C va TosʼhDUga",
+    "convert_from_latin_2026_to_latin_2026": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
     "fold_cyrillic": "AslMatn va zbek, 𝐀𝐁C va ToshDUga",
     "is_cyrillic": true,
     "segments": [
@@ -11068,7 +11068,7 @@
       null
      ]
     ],
-    "to_ascii": "AslMatn va Ozbek, ABc va ToshDUga",
+    "to_ascii": "AslMatn va Ozbek, ABC va ToshDUga",
     "script_spans": [
      [
       "AslMatn",
@@ -11151,13 +11151,13 @@
       "ToşDUga"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "АслМатн ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "convert_auto_to_latin_1995_protect_false": "AslMatn va Oʻzbek, 𝐀𝐁c va ToshDUga",
-    "convert_auto_to_latin_2026_protect_false": "AslMatn va Özbek, 𝐀𝐁c va ToşDUga",
+    "convert_auto_to_cyrillic_protect_false": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_auto_to_latin_1995_protect_false": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
+    "convert_auto_to_latin_2026_protect_false": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
     "convert_terms_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ToshDUга",
-    "convert_tags_latin_1995_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "to_latin_tag_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁c va ToshDUga",
-    "to_cyrillic_protect_false": "АслМатн ва Ўзбек, 𝐀𝐁c ва ТошДУга",
+    "convert_tags_latin_1995_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "to_latin_tag_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
+    "to_cyrillic_protect_false": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТошДУга",
     "segments_protect_false": [
      [
       "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
@@ -11285,9 +11285,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
     "normalize_apostrophes_unicode_strip_stress": "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "convert_auto_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТошДУга",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁c ва ТосҳДУга",
+    "to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_auto_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТосҳДУга",
     "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
@@ -11309,7 +11309,7 @@
        "𝐀𝐁c"
       ]
      ],
-     "result": "AslMatn va Ўзбек, 𝐀𝐁c va ToşDUga"
+     "result": "AslMatn va Ўзбек, 𝐀𝐁C va ToşDUga"
     },
     "migration_report_protect_false": {
      "words": 6,
@@ -11331,7 +11331,7 @@
        "𝐀𝐁c"
       ]
      ],
-     "result": "AslMatn va Ўзбек, 𝐀𝐁c va ToşDUga"
+     "result": "AslMatn va Ўзбек, 𝐀𝐁C va ToşDUga"
     },
     "str_lower": "aslmatn va ўзбек, 𝐀𝐁c va toshduga",
     "str_upper": "ASLMATN VA ЎЗБЕК, 𝐀𝐁C VA TOSHDUGA"
@@ -11640,13 +11640,13 @@
       "𐐀Ş"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ МcДоналд 𐐀Ш",
+    "convert_auto_to_cyrillic_protect_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "convert_auto_to_latin_1995_protect_false": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
     "convert_auto_to_latin_2026_protect_false": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
     "convert_terms_to_cyrillic": "ШАҲАР ToshDU ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "convert_tags_latin_1995_to_cyrillic": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "to_latin_tag_latin_1995": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
-    "to_cyrillic_protect_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ МcДоналд 𐐀Ш",
+    "to_cyrillic_protect_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "segments_protect_false": [
      [
       "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
@@ -15488,13 +15488,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "ҳисобот2.доcх в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
+    "convert_auto_to_cyrillic_protect_false": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
     "convert_auto_to_latin_1995_protect_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_auto_to_latin_2026_protect_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_terms_to_cyrillic": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_tags_latin_1995_to_cyrillic": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "to_latin_tag_latin_1995": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
-    "to_cyrillic_protect_false": "ҳисобот2.доcх в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
+    "to_cyrillic_protect_false": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
     "segments_protect_false": [
      [
       "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
@@ -20351,13 +20351,13 @@
       "á"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WиФи ҲиФи WиФида иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да CОВИД19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
+    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
     "convert_auto_to_latin_1995_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
     "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
     "to_latin_tag_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WиФи ҲиФи WиФида иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да CОВИД19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
+    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
     "segments_protect_false": [
      [
       "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -20773,9 +20773,9 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "aslmatnning aslmatnda aslmatnx ozbekning ozbekga ozbeki abcda abci toshduga toshdui toshdux aslmatnda aslmatnda",
-    "to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
-    "to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
+    "to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "sort_key_cyrillic": [
      1097,
      1115,
@@ -21119,12 +21119,12 @@
     "convert_from_cyrillic_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_from_cyrillic_to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_from_cyrillic_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_from_latin_1995_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_1995_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_2026_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁cда 𝐀𝐁cи ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
-    "convert_from_latin_2026_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci TosʼhDUga TosʼhDUi TosʼhDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_2026_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "convert_from_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "convert_from_latin_1995_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "convert_from_latin_1995_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
+    "convert_from_latin_2026_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
+    "convert_from_latin_2026_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci TosʼhDUga TosʼhDUi TosʼhDUx {AslMatnda} AslMatndaʼ",
+    "convert_from_latin_2026_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "fold_cyrillic": "AslMatnning AslMatnda AslMatnx zbekning zbekga zbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "is_cyrillic": true,
     "segments": [
@@ -21169,7 +21169,7 @@
       null
      ]
     ],
-    "to_ascii": "AslMatnning AslMatnda AslMatnx Ozbekning Ozbekga Ozbeki ABcda ABci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatnda",
+    "to_ascii": "AslMatnning AslMatnda AslMatnx Ozbekning Ozbekga Ozbeki ABCda ABCi ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatnda",
     "script_spans": [
      [
       "AslMatnning",
@@ -21369,13 +21369,13 @@
       "ToşDUx"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
-    "convert_auto_to_latin_1995_protect_false": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
-    "convert_auto_to_latin_2026_protect_false": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
+    "convert_auto_to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
+    "convert_auto_to_latin_1995_protect_false": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "convert_auto_to_latin_2026_protect_false": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "convert_terms_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбекi 𝐀𝐁Cда 𝐀𝐁Cи ToshDUга ToshDUи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_tags_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "to_latin_tag_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
-    "to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
+    "convert_tags_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "to_latin_tag_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
     "segments_protect_false": [
      [
       "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
@@ -21726,9 +21726,9 @@
       "Ўзбекі"
      ]
     ],
-    "to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_auto_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cда 𝐀𝐁cи ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁cда 𝐀𝐁cи ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
+    "to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "convert_auto_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
     "validate_cyrillic_lexicon_false": [
      [
       41,
@@ -21781,7 +21781,7 @@
        "𝐀𝐁ci"
       ]
      ],
-     "result": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ"
+     "result": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ"
     },
     "migration_report_protect_false": {
      "words": 13,
@@ -21821,7 +21821,7 @@
        "𝐀𝐁ci"
       ]
      ],
-     "result": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ"
+     "result": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ"
     },
     "str_lower": "aslmatnning aslmatnda aslmatnx ўзбекнинг ўзбекga ўзбекi 𝐀𝐁cda 𝐀𝐁ci toshduga toshdui toshdux {aslmatnda} aslmatndaʼ",
     "str_upper": "ASLMATNNING ASLMATNDA ASLMATNX ЎЗБЕКНИНГ ЎЗБЕКGA ЎЗБЕКI 𝐀𝐁CDA 𝐀𝐁CI TOSHDUGA TOSHDUI TOSHDUX {ASLMATNDA} ASLMATNDAʼ"
@@ -22326,9 +22326,9 @@
    "results": {
     "detect_script": "latin_2026",
     "normalize": "facebookda covid 19ga whoning microsoft chicago show web sayt chilonzor choy school word ozbek web chicago",
-    "to_cyrillic": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Chicago",
-    "to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
+    "to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "sort_key_cyrillic": [
      1102,
      1097,
@@ -22643,12 +22643,12 @@
     "convert_from_cyrillic_to_cyrillic": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "convert_from_cyrillic_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "convert_from_cyrillic_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
-    "convert_from_latin_1995_to_cyrillic": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Çиcаго",
-    "convert_from_latin_1995_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
-    "convert_from_latin_1995_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
-    "convert_from_latin_2026_to_cyrillic": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго сҳоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "convert_from_latin_2026_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago sʼhow web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Chicago",
-    "convert_from_latin_2026_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
+    "convert_from_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_from_latin_1995_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "convert_from_latin_1995_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
+    "convert_from_latin_2026_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_from_latin_2026_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "convert_from_latin_2026_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "fold_cyrillic": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
     "is_cyrillic": false,
     "segments": [
@@ -22869,13 +22869,13 @@
       "özbek"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "convert_auto_to_latin_1995_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Chicago",
-    "convert_auto_to_latin_2026_protect_false": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
-    "convert_terms_to_cyrillic": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "convert_tags_latin_1995_to_cyrillic": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Çиcаго",
-    "to_latin_tag_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Chicago",
-    "to_cyrillic_protect_false": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
+    "convert_auto_to_cyrillic_protect_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_auto_to_latin_1995_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "convert_auto_to_latin_2026_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
+    "convert_terms_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_tags_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "to_latin_tag_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "to_cyrillic_protect_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "segments_protect_false": [
      [
       "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
@@ -23113,9 +23113,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
     "normalize_apostrophes_unicode_strip_stress": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "convert_auto_to_cyrillic_lexicon_false": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго шоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "Фаcебоокда CОВИД-19га WҲОнинг Миcрософт Чиcаго сҳоw wеб-сайт Чилонзор чой СЧООЛ Wўрд ўзбек-wеб Чиcаго",
+    "to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_auto_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "validate_cyrillic_lexicon_false": [
      [
       84,
@@ -23138,9 +23138,9 @@
     ],
     "migration_report": {
      "words": 16,
-     "changed": 7,
+     "changed": 4,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -23162,13 +23162,13 @@
        "Chicago"
       ]
      ],
-     "result": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago"
+     "result": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago"
     },
     "migration_report_protect_false": {
      "words": 16,
-     "changed": 7,
+     "changed": 4,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -23190,7 +23190,7 @@
        "Chicago"
       ]
      ],
-     "result": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago"
+     "result": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago"
     },
     "str_lower": "facebookda covid-19ga whoning microsoft chicago show web-sayt chilonzor choy school wo'rd o'zbek-web çicago",
     "str_upper": "FACEBOOKDA COVID-19GA WHONING MICROSOFT CHICAGO SHOW WEB-SAYT CHILONZOR CHOY SCHOOL WO'RD O'ZBEK-WEB ÇICAGO"
