@@ -297,6 +297,43 @@ test("B3: a word with c or w", () => {
   assert.equal(toCyrillic("WHOning", { protect: new Protect({ terms: ["WHO"] }) }), "WHOнинг");
 });
 
+// --- B4: new Protect({ caseInsensitive }) -------------------------------------------------
+
+test("B4: terms in any case", () => {
+  const plain = new Protect({ tokens: false, terms: ["NIHSS"] });
+  const anyCase = new Protect({ tokens: false, terms: ["NIHSS"], caseInsensitive: true });
+  const text = "NIHSS, nihss, Nihssga, NiHsS";
+  assert.equal(toCyrillic(text, { protect: plain }), "NIHSS, ниҳсс, Ниҳссга, НиҲсС");
+  assert.equal(toCyrillic(text, { protect: anyCase }), "NIHSS, nihss, Nihssга, NiHsS");
+  assert.deepEqual(segments("aslmatnning", new Protect({ terms: ["AslMatn"], caseInsensitive: true })), [
+    ["aslmatn", "term"],
+    ["ning", null],
+  ]);
+  assert.deepEqual(segments("ЎЗБЕК ўзбек", new Protect({ terms: ["Ўзбек"], caseInsensitive: true })), [
+    ["ЎЗБЕК", "term"],
+    [" ", null],
+    ["ўзбек", "term"],
+  ]);
+  assert.equal(toCyrillic("NIHSSGA", { protect: anyCase }), "НИҲССГА");
+  // i, I, İ and ı are one letter, as in Python.
+  assert.deepEqual(segments("BİLİM bılım", new Protect({ terms: ["bilim"], caseInsensitive: true })), [
+    ["BİLİM", "term"],
+    [" ", null],
+    ["bılım", "term"],
+  ]);
+});
+
+test("B4: caseInsensitive is a setting", () => {
+  const anyCase = new Protect({ terms: ["NIHSS"], caseInsensitive: true });
+  assert.equal(anyCase.caseInsensitive, true);
+  assert.equal(new Protect().caseInsensitive, false);
+  assert.equal(String(anyCase), 'Protect({ terms: ["NIHSS"], caseInsensitive: true })');
+  assert.ok(anyCase.equals(new Protect({ terms: ["NIHSS"], caseInsensitive: 1 })));
+  assert.ok(!anyCase.equals(new Protect({ terms: ["NIHSS"] })));
+  assert.ok(Object.isFrozen(anyCase));
+  assert.throws(() => new Protect({ case_insensitive: true }), TypeError);
+});
+
 test("B3: validate is as before on words with c or w; migrationReport follows convert", () => {
   assert.deepEqual(lib.validate("Chicago", "latin_2026"), [[0, 7, "digraph", "Çicago"]]);
   assert.deepEqual(lib.validate("show", "latin_2026"), [[0, 4, "digraph", "şow"]]);

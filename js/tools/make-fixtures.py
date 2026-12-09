@@ -83,6 +83,7 @@ OPTION_FIELDS = (
     "convert_auto_to_latin_2026_protect_false",
     "convert_terms_to_cyrillic",
     "segments_terms",
+    "segments_terms_ci",
     "validate_cyrillic_protect_false",
     "validate_latin_1995_protect_false",
     "validate_latin_2026_protect_false",
@@ -135,6 +136,11 @@ def header(kind: str, inputs: bytes) -> dict:
 #: Terms for the Protect calls: an ASCII name, a Cyrillic one and one outside the BMP.
 TERMS = ("AslMatn", "Ўзбек", "\U0001d400\U0001d401C", "ToshDU")
 
+#: Terms with i, I, İ and ı, which re.IGNORECASE reads as one letter, and k and s,
+#: which match the Kelvin sign and long s (0.5.0, case_insensitive=True). The
+#: port's test has them too (test/support.js, DOTTED_TERMS).
+DOTTED_TERMS = ("bilim", "Kitob", "ıştır", "SİNOV")
+
 
 def extra_fields() -> dict:
     """Field name -> function of the text, for the calls the golden file lacks."""
@@ -150,6 +156,12 @@ def extra_fields() -> dict:
     out["to_cyrillic_protect_false"] = lambda text: lib.to_cyrillic(text, protect=False)
     out["segments_protect_false"] = lambda text: lib.segments(text, protect=False)
     out["segments_terms"] = lambda text: lib.segments(text, terms)
+    # 0.5.0: terms in any case.
+    terms_ci = lib.Protect(terms=TERMS, case_insensitive=True)
+    dotted = lib.Protect(terms=DOTTED_TERMS, case_insensitive=True)
+    out["convert_terms_ci_to_cyrillic"] = lambda text: lib.convert(text, target="cyrillic", protect=terms_ci)
+    out["segments_terms_ci"] = lambda text: lib.segments(text, terms_ci)
+    out["segments_dotted_terms_ci"] = lambda text: lib.segments(text, dotted)
     out["segments_no_tokens_no_paths"] = lambda text: lib.segments(text, lib.Protect(tokens=False, paths=False))
     out["segments_placeholders_only"] = lambda text: lib.segments(
         text,
@@ -285,6 +297,11 @@ TRAPS = [
     ("j056", "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL "
      "Wo'rd o'zbek-web Çicago",
      "words with c or w"),
+    ("j057", "ASLMATNda aslmatnning Aslmatnx " + chr(0x045E) + "ЗБЕКга " + chr(0x040E) + "ЗБЕКнинг toshdu TOSHDUni "
+     "B" + chr(0x0130) + "L" + chr(0x0130) + "M b" + chr(0x0131) + "l" + chr(0x0131) + "m BILIMlar "
+     + chr(0x212A) + "itobga " + chr(0x212A) + "ITOB " + "I" + chr(0x015E) + "TIR " + chr(0x0130) + chr(0x015F) + "tir "
+     + chr(0x017F) + "inov sinovda " + chr(0x1D41A) + chr(0x1D41B) + "c",
+     "terms in any case (case_insensitive): dotted and dotless i, the Kelvin sign, long s"),
 ]
 
 

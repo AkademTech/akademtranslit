@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-traps/1",
  "library_version": "0.5.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.3",
- "inputs_sha256": "b95b9c96b506886ed42cf7294e95009e0b56461080bafec62837d62769a0c524",
+ "inputs_sha256": "d366d0373a07cd8be39fc40cf8402762d5c80e4888f495e4c9c74d185061abd3",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -47,15 +47,18 @@
   "convert_auto_to_latin_2026_protect_false",
   "convert_latin_2026_to_cyrillic_lexicon_false",
   "convert_tags_latin_1995_to_cyrillic",
+  "convert_terms_ci_to_cyrillic",
   "convert_terms_to_cyrillic",
   "homoglyph_spans",
   "normalize_apostrophes_ascii_strip_invisible",
   "normalize_apostrophes_unicode_strip_both",
   "normalize_apostrophes_unicode_strip_stress",
+  "segments_dotted_terms_ci",
   "segments_no_tokens_no_paths",
   "segments_placeholders_only",
   "segments_protect_false",
   "segments_terms",
+  "segments_terms_ci",
   "sort_key_tag_latin_2026",
   "sort_key_text_latin_1995",
   "to_cyrillic_lexicon_false",
@@ -211,6 +214,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "𝐀𝐁 Toshkent shahri",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "𝐀𝐁 Тошкент шаҳри",
+    "segments_terms_ci": [
+     [
+      "𝐀𝐁 Toshkent shahri",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "𝐀𝐁 Toshkent shahri",
       null
@@ -421,6 +437,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "𐐀𐐨 oʻzbek 𐐨𐐀",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "segments_terms_ci": [
+     [
+      "𐐀𐐨 oʻzbek 𐐨𐐀",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "𐐀𐐨 oʻzbek 𐐨𐐀",
       null
@@ -717,6 +746,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "segments_terms_ci": [
+     [
+      "😀 Toshkent, 😀 Oʻzbekiston, 😀 Тошкент",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "😀 Toshkent, 😀 Oʻzbekiston, 😀 Тошкент",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "😀 Toshkent, 😀 Oʻzbekiston, 😀 Тошкент",
@@ -1000,6 +1042,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "𝐚'b o'zbek 𝐚'",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "𝐚ъб ўзбек 𝐚'",
+    "segments_terms_ci": [
+     [
+      "𝐚'b o'zbek 𝐚'",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "𝐚'b o'zbek 𝐚'",
       null
@@ -1366,6 +1421,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀ш Шавкат Ч𝐀",
+    "segments_terms_ci": [
+     [
+      "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
       null
@@ -1755,6 +1823,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "Та𝐀ш𝐁кент 𝐚𝐛",
+    "segments_terms_ci": [
+     [
+      "Ta𝐀sh𝐁kent 𝐚𝐛",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "Ta𝐀sh𝐁kent 𝐚𝐛",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "Ta𝐀sh𝐁kent 𝐚𝐛",
@@ -1974,6 +2055,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "Т𝐀шкент 😀 Ўзбекистон",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Т𝐀шкент 😀 Ўзбекистон",
+    "segments_terms_ci": [
+     [
+      "Т𝐀шкент 😀 Ўзбекистон",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "Т𝐀шкент 😀 Ўзбекистон",
       null
@@ -2280,6 +2374,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "😀 Toshkеnt va Tоshkent",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "😀 Toshkеnt va Tоshkent",
+    "segments_terms_ci": [
+     [
+      "😀 Toshkеnt va Tоshkent",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "😀 Toshkеnt va Tоshkent",
       null
@@ -2673,6 +2780,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "😀 Тош­кент 󠀁х ​шаҳар",
+    "segments_terms_ci": [
+     [
+      "😀 Tosh­kent 󠀁x ​shahar",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "😀 Tosh­kent 󠀁x ​shahar",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "😀 Tosh­kent 󠀁x ​shahar",
@@ -3032,6 +3152,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "segments_terms_ci": [
+     [
+      "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
       null
@@ -3532,6 +3665,107 @@
      ]
     ],
     "segments_terms": [
+     [
+      "Sayt: ",
+      null
+     ],
+     [
+      "Kun.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "KUN.İNFO",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "ſhahar.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "HTTPſ://x.uz/a",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "www.Kun.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "İnfo.uz",
+      "url"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "segments_terms_ci": [
+     [
+      "Sayt: ",
+      null
+     ],
+     [
+      "Kun.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "KUN.İNFO",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "ſhahar.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "HTTPſ://x.uz/a",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "www.Kun.uz",
+      "url"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "İnfo.uz",
+      "url"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "Sayt: ",
       null
@@ -4242,6 +4476,91 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "segments_terms_ci": [
+     [
+      "fayl.ZİP",
+      "path"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "rasm.PNG",
+      "path"
+     ],
+     [
+      ", hujjat.docK? ",
+      null
+     ],
+     [
+      "MAILTO:a@b.uz",
+      "email"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "DOİ:10.1234/abc",
+      "doi"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "doi:10.12345/x.y",
+      "doi"
+     ],
+     [
+      ".",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "fayl.ZİP",
+      "path"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "rasm.PNG",
+      "path"
+     ],
+     [
+      ", hujjat.docK? ",
+      null
+     ],
+     [
+      "MAILTO:a@b.uz",
+      "email"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "DOİ:10.1234/abc",
+      "doi"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "doi:10.12345/x.y",
+      "doi"
+     ],
+     [
+      ".",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "fayl.ZİP, rasm.PNG, hujjat.docK? ",
@@ -4655,6 +4974,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
+    "segments_terms_ci": [
+     [
+      "Toshkent\u001cshahar﻿uz \u001fqishloq",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "Toshkent\u001cshahar﻿uz \u001fqishloq",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "Toshkent\u001cshahar﻿uz \u001fqishloq",
@@ -4897,6 +5229,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      " Toshkent \u001f",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": " Тошкент \u001f",
+    "segments_terms_ci": [
+     [
+      " Toshkent \u001f",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       " Toshkent \u001f",
       null
@@ -5197,6 +5542,59 @@
      [
       " kitob",
       null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "{n,plural, one {# китоб} other {# китоб}}",
+    "segments_terms_ci": [
+     [
+      "{n,plural, one {#",
+      "placeholder"
+     ],
+     [
+      " kitob",
+      null
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      " kitob",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "{n,plural, one {#",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "kitob",
+      "term"
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "kitob",
+      "term"
      ],
      [
       "}}",
@@ -5518,6 +5916,35 @@
      ]
     ],
     "segments_terms": [
+     [
+      "https://x.uz",
+      "url"
+     ],
+     [
+      "matn ",
+      null
+     ],
+     [
+      "https://y.uz﻿matn",
+      "url"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "https://x.uzматн https://y.uz﻿matn",
+    "segments_terms_ci": [
+     [
+      "https://x.uz",
+      "url"
+     ],
+     [
+      "matn ",
+      null
+     ],
+     [
+      "https://y.uz﻿matn",
+      "url"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "https://x.uz",
       "url"
@@ -5865,6 +6292,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
+    "segments_terms_ci": [
+     [
+      "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
@@ -6196,6 +6636,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
+    "segments_terms_ci": [
+     [
+      "STRASSE Straße ǅemal İstanbul ŉ İSH",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "STRASSE Straße ǅemal İstanbul ŉ İSH",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "STRASSE Straße ǅemal İstanbul ŉ İSH",
@@ -6503,6 +6956,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "segments_terms_ci": [
+     [
+      "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
@@ -6711,6 +7177,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "ǅamol ǄAMOL ǆamol",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
+    "segments_terms_ci": [
+     [
+      "ǅamol ǄAMOL ǆamol",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "ǅamol ǄAMOL ǆamol",
       null
@@ -6965,6 +7444,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "Kelvin KASR K",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Келвин КАСР К",
+    "segments_terms_ci": [
+     [
+      "Kelvin KASR K",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "Kelvin KASR K",
       null
@@ -7437,6 +7929,59 @@
      ]
     ],
     "segments_terms": [
+     [
+      "{n, plural, one {",
+      "placeholder"
+     ],
+     [
+      "https://x.uz/a",
+      "url"
+     ],
+     [
+      "} other {",
+      "placeholder"
+     ],
+     [
+      "sayt ",
+      null
+     ],
+     [
+      "https://shahar.uz/b",
+      "url"
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
+    "segments_terms_ci": [
+     [
+      "{n, plural, one {",
+      "placeholder"
+     ],
+     [
+      "https://x.uz/a",
+      "url"
+     ],
+     [
+      "} other {",
+      "placeholder"
+     ],
+     [
+      "sayt ",
+      null
+     ],
+     [
+      "https://shahar.uz/b",
+      "url"
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "{n, plural, one {",
       "placeholder"
@@ -8034,6 +8579,99 @@
      ]
     ],
     "segments_terms": [
+     [
+      "{n, select, a {",
+      "placeholder"
+     ],
+     [
+      "fayl.docx",
+      "path"
+     ],
+     [
+      "} other {",
+      "placeholder"
+     ],
+     [
+      "x",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "{g, selectordinal, offset:1 one {#",
+      "placeholder"
+     ],
+     [
+      "chi",
+      null
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      "-chi",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
+    "segments_terms_ci": [
+     [
+      "{n, select, a {",
+      "placeholder"
+     ],
+     [
+      "fayl.docx",
+      "path"
+     ],
+     [
+      "} other {",
+      "placeholder"
+     ],
+     [
+      "x",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "{g, selectordinal, offset:1 one {#",
+      "placeholder"
+     ],
+     [
+      "chi",
+      null
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      "-chi",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "{n, select, a {",
       "placeholder"
@@ -8741,6 +9379,83 @@
       "placeholder"
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
+    "segments_terms_ci": [
+     [
+      "{a, plural, one {{b, select, x {{c, plural, one {#",
+      "placeholder"
+     ],
+     [
+      " ta",
+      null
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      " ta",
+      null
+     ],
+     [
+      "}}} other {",
+      "placeholder"
+     ],
+     [
+      "y",
+      null
+     ],
+     [
+      "}}} other {",
+      "placeholder"
+     ],
+     [
+      "z",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "{a, plural, one {{b, select, x {{c, plural, one {#",
+      "placeholder"
+     ],
+     [
+      " ta",
+      null
+     ],
+     [
+      "} other {#",
+      "placeholder"
+     ],
+     [
+      " ta",
+      null
+     ],
+     [
+      "}}} other {",
+      "placeholder"
+     ],
+     [
+      "y",
+      null
+     ],
+     [
+      "}}} other {",
+      "placeholder"
+     ],
+     [
+      "z",
+      null
+     ],
+     [
+      "}}",
+      "placeholder"
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "{a, plural, one {{b, select, x {{c, plural, one {#",
@@ -9372,6 +10087,131 @@
       "markup"
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
+    "segments_terms_ci": [
+     [
+      "%1$s",
+      "placeholder"
+     ],
+     [
+      " va ",
+      null
+     ],
+     [
+      "%(name)s",
+      "placeholder"
+     ],
+     [
+      ", 50%dan ",
+      null
+     ],
+     [
+      "{{ ism }}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<!-- izoh -->",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<b class=\"x>y\">",
+      "markup"
+     ],
+     [
+      "matn",
+      null
+     ],
+     [
+      "</b>",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "&amp;",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "&#x1F;",
+      "markup"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "%1$s",
+      "placeholder"
+     ],
+     [
+      " va ",
+      null
+     ],
+     [
+      "%(name)s",
+      "placeholder"
+     ],
+     [
+      ", 50%dan ",
+      null
+     ],
+     [
+      "{{ ism }}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<!-- izoh -->",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<b class=\"x>y\">",
+      "markup"
+     ],
+     [
+      "matn",
+      null
+     ],
+     [
+      "</b>",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "&amp;",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "&#x1F;",
+      "markup"
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "%1$s",
@@ -9873,6 +10713,75 @@
      ]
     ],
     "segments_terms": [
+     [
+      "C:\\Users\\Ali\\hujjat.docx",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "~/papka/fayl",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "../a/b",
+      "path"
+     ],
+     [
+      " «",
+      null
+     ],
+     [
+      "/c/d",
+      "path"
+     ],
+     [
+      "» kirill/lotin",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
+    "segments_terms_ci": [
+     [
+      "C:\\Users\\Ali\\hujjat.docx",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "~/papka/fayl",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "../a/b",
+      "path"
+     ],
+     [
+      " «",
+      null
+     ],
+     [
+      "/c/d",
+      "path"
+     ],
+     [
+      "» kirill/lotin",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "C:\\Users\\Ali\\hujjat.docx",
       "path"
@@ -10711,6 +11620,187 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ToshDU ChatGPT PhD AkademID 10та 2026йил 100мг ToshDUга ChatGPTда",
+    "segments_terms_ci": [
+     [
+      "pH",
+      "token"
+     ],
+     [
+      " 7,4 ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "B12",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iPhone",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "McDonald",
+      "token"
+     ],
+     [
+      " MChJ AQSh ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "PhD",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      " 10ta 2026yil 100mg ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "da",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "pH",
+      "token"
+     ],
+     [
+      " 7,4 ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "B12",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iPhone",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "McDonald",
+      "token"
+     ],
+     [
+      " MChJ AQSh ToshDU ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "PhD",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      " 10ta 2026yil 100mg ToshDUga ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "da",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
@@ -11198,6 +12288,51 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ToshDUга",
+    "segments_terms_ci": [
+     [
+      "AslMatn",
+      "term"
+     ],
+     [
+      " va ",
+      null
+     ],
+     [
+      "Ўзбек",
+      "term"
+     ],
+     [
+      ", ",
+      null
+     ],
+     [
+      "𝐀𝐁C",
+      "term"
+     ],
+     [
+      " va ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      "ga",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "AslMatn",
+      "token"
+     ],
+     [
+      " va Ўзбек, 𝐀𝐁C va ToshDUga",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "AslMatn va Ўзбек, 𝐀𝐁C va ToshDUga",
@@ -11675,6 +12810,43 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "ШАҲАР ToshDU ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
+    "segments_terms_ci": [
+     [
+      "ShAHAR ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      " OʻzMU AQShda TerSh MChJ ",
+      null
+     ],
+     [
+      "McDonald",
+      "token"
+     ],
+     [
+      " 𐐀SH",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ ",
+      null
+     ],
+     [
+      "McDonald",
+      "token"
+     ],
+     [
+      " 𐐀SH",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
@@ -12073,6 +13245,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
+    "segments_terms_ci": [
+     [
+      "ÖZBEK özbek GʻOʻZA",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ÖZBEK özbek GʻOʻZA",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "ÖZBEK özbek GʻOʻZA",
@@ -12379,6 +13564,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "segments_terms_ci": [
+     [
+      "ﬁle ﬀ Ⅳ ª º",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ﬁle ﬀ Ⅳ ª º",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "ﬁle ﬀ Ⅳ ª º",
@@ -12579,6 +13777,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "ＡＢＣ Toshkent Ａб",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "ＡＢＣ Тошкент Ａб",
+    "segments_terms_ci": [
+     [
+      "ＡＢＣ Toshkent Ａб",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "ＡＢＣ Toshkent Ａб",
       null
@@ -12836,6 +14047,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "1ª 2º Тошкент ʰ",
+    "segments_terms_ci": [
+     [
+      "1ª 2º Тошкент ʰ",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "1ª 2º Тошкент ʰ",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "1ª 2º Тошкент ʰ",
@@ -13028,6 +14252,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "   Toshkent 　",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "   Тошкент 　",
+    "segments_terms_ci": [
+     [
+      "   Toshkent 　",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "   Toshkent 　",
       null
@@ -13263,6 +14500,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "😀'salom' 😀bog' 😀o’zbek",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "😀'салом' 😀боғ 😀ўзбек",
+    "segments_terms_ci": [
+     [
+      "😀'salom' 😀bog' 😀o’zbek",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "😀'salom' 😀bog' 😀o’zbek",
       null
@@ -13635,6 +14885,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
+    "segments_terms_ci": [
+     [
+      "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
       null
@@ -14055,6 +15318,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "segments_terms_ci": [
+     [
+      "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -14415,6 +15691,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "И̇станбулı ıшıк",
+    "segments_terms_ci": [
+     [
+      "İstanbulı ışık",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "İstanbulı ışık",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "İstanbulı ışık",
@@ -14643,6 +15932,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "𝐀 𝐚 𝟎 𐐀",
+    "segments_terms_ci": [
+     [
+      "𝐀 𝐚 𝟎 𐐀",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "𝐀 𝐚 𝟎 𐐀",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "𝐀 𝐚 𝟎 𐐀",
@@ -14741,6 +16043,9 @@
     "to_cyrillic_protect_false": "",
     "segments_protect_false": [],
     "segments_terms": [],
+    "convert_terms_ci_to_cyrillic": "",
+    "segments_terms_ci": [],
+    "segments_dotted_terms_ci": [],
     "segments_no_tokens_no_paths": [],
     "segments_placeholders_only": [],
     "validate_cyrillic_protect_false": [],
@@ -15011,6 +16316,51 @@
      ]
     ],
     "segments_terms": [
+     [
+      "https://Ş𝐀.uz",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://𝐀Çx.uz",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://Şx.uz",
+      "url"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
+    "segments_terms_ci": [
+     [
+      "https://Ş𝐀.uz",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://𝐀Çx.uz",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://Şx.uz",
+      "url"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "https://Ş𝐀.uz",
       "url"
@@ -15539,6 +16889,83 @@
       "path"
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "segments_terms_ci": [
+     [
+      "hisobot2.docx",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "v2.pdf",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "www.kun.uz/a",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<!-- a > b -->",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "2026yil.pdf",
+      "path"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "hisobot2.docx",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "v2.pdf",
+      "path"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "www.kun.uz/a",
+      "url"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "<!-- a > b -->",
+      "markup"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "2026yil.pdf",
+      "path"
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "hisobot2.docx v2.pdf ",
@@ -15785,6 +17212,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "﻿Toshkent﻿",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "﻿Тошкент﻿",
+    "segments_terms_ci": [
+     [
+      "﻿Toshkent﻿",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "﻿Toshkent﻿",
       null
@@ -16143,6 +17583,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "й va ё Toshkent",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "й va ё Toshkent",
+    "segments_terms_ci": [
+     [
+      "й va ё Toshkent",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "й va ё Toshkent",
       null
@@ -16510,6 +17963,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "Şóh ğó oʻ",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Шóҳ ғó ў",
+    "segments_terms_ci": [
+     [
+      "Şóh ğó oʻ",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "Şóh ğó oʻ",
       null
@@ -16886,6 +18352,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "şahar ğalaba oʻrik Ishoq",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "шаҳар ғалаба ўрик Ишоқ",
+    "segments_terms_ci": [
+     [
+      "şahar ğalaba oʻrik Ishoq",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "şahar ğalaba oʻrik Ishoq",
       null
@@ -17322,6 +18801,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "segments_terms_ci": [
+     [
+      "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
@@ -17669,6 +19161,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "segments_terms_ci": [
+     [
+      "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
       null
@@ -18083,6 +19588,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "segments_terms_ci": [
+     [
+      "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
@@ -18392,6 +19910,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "марганец́ шприц𝐀 ненец̆лар ц😀",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "segments_terms_ci": [
+     [
+      "марганец́ шприц𝐀 ненец̆лар ц😀",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "марганец́ шприц𝐀 ненец̆лар ц😀",
       null
@@ -18796,6 +20327,19 @@
      ]
     ],
     "segments_terms": [
+     [
+      "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑йил",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "segments_terms_ci": [
+     [
+      "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑йил",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑йил",
       null
@@ -19281,6 +20825,107 @@
      ]
     ],
     "segments_terms": [
+     [
+      "<b>",
+      "markup"
+     ],
+     [
+      "1991",
+      null
+     ],
+     [
+      "</b>",
+      "markup"
+     ],
+     [
+      "-yil ",
+      null
+     ],
+     [
+      "{n}",
+      "placeholder"
+     ],
+     [
+      "-yil ",
+      null
+     ],
+     [
+      "%1$s",
+      "placeholder"
+     ],
+     [
+      " yil 1991-",
+      null
+     ],
+     [
+      "{yil}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://x.uz/1-sentabr",
+      "url"
+     ],
+     [
+      " 1-sentabr",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
+    "segments_terms_ci": [
+     [
+      "<b>",
+      "markup"
+     ],
+     [
+      "1991",
+      null
+     ],
+     [
+      "</b>",
+      "markup"
+     ],
+     [
+      "-yil ",
+      null
+     ],
+     [
+      "{n}",
+      "placeholder"
+     ],
+     [
+      "-yil ",
+      null
+     ],
+     [
+      "%1$s",
+      "placeholder"
+     ],
+     [
+      " yil 1991-",
+      null
+     ],
+     [
+      "{yil}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "https://x.uz/1-sentabr",
+      "url"
+     ],
+     [
+      " 1-sentabr",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
      [
       "<b>",
       "markup"
@@ -20518,6 +22163,315 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "segments_terms_ci": [
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dagi ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "WiFi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "HiFi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "WiFi",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "iPhone",
+      "token"
+     ],
+     [
+      "ni ",
+      null
+     ],
+     [
+      "mmHg",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "HbA1c",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "SpO2'da",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "pHi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "B12",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "COVID19",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ChatGPTDA",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "PhD",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "pH",
+      "token"
+     ],
+     [
+      "da iPhonen𝐀 ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dá",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dagi ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "WiFi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "HiFi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "WiFi",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "iPhone",
+      "token"
+     ],
+     [
+      "ni ",
+      null
+     ],
+     [
+      "mmHg",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "HbA1c",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "SpO2'da",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "pHi",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "B12",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "COVID19",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ChatGPTDA",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "PhD",
+      "token"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "pH",
+      "token"
+     ],
+     [
+      "da iPhonen𝐀 ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dá",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -21464,6 +23418,131 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбекi 𝐀𝐁Cда 𝐀𝐁Cи ToshDUга ToshDUи ТошДУх {AslMatnda} AslMatnдаъ",
+    "segments_terms_ci": [
+     [
+      "AslMatn",
+      "term"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "AslMatn",
+      "term"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AslMatnx",
+      "token"
+     ],
+     [
+      " Ўзбекнинг ",
+      null
+     ],
+     [
+      "Ўзбек",
+      "term"
+     ],
+     [
+      "ga Ўзбекi ",
+      null
+     ],
+     [
+      "𝐀𝐁C",
+      "term"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "𝐀𝐁C",
+      "term"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "ToshDU",
+      "term"
+     ],
+     [
+      "i ToshDUx ",
+      null
+     ],
+     [
+      "{AslMatnda}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn",
+      "term"
+     ],
+     [
+      "daʼ",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "AslMatn",
+      "token"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "AslMatn",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AslMatnx",
+      "token"
+     ],
+     [
+      " Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx ",
+      null
+     ],
+     [
+      "{AslMatnda}",
+      "placeholder"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn",
+      "token"
+     ],
+     [
+      "daʼ",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx ",
@@ -22200,6 +24279,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда MMXXVIдаги",
+    "segments_terms_ci": [
+     [
+      "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
@@ -22888,6 +24980,19 @@
       null
      ]
     ],
+    "convert_terms_ci_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "segments_terms_ci": [
+     [
+      "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
+      null
+     ]
+    ],
     "segments_no_tokens_no_paths": [
      [
       "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
@@ -23194,6 +25299,1199 @@
     },
     "str_lower": "facebookda covid-19ga whoning microsoft chicago show web-sayt chilonzor choy school wo'rd o'zbek-web çicago",
     "str_upper": "FACEBOOKDA COVID-19GA WHONING MICROSOFT CHICAGO SHOW WEB-SAYT CHILONZOR CHOY SCHOOL WO'RD O'ZBEK-WEB ÇICAGO"
+   }
+  },
+  {
+   "id": "j057",
+   "about": "terms in any case (case_insensitive): dotted and dotless i, the Kelvin sign, long s",
+   "text": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+   "results": {
+    "detect_script": "cyrillic",
+    "normalize": "aslmatnda aslmatnning aslmatnx ozbekga ozbekning toshdu toshduni bi li m b l m bilimlar kitobga kitob ishtir i shtir sinov sinovda abc",
+    "to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
+    "to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "sort_key_cyrillic": [
+     1097,
+     1115,
+     1108,
+     1109,
+     1097,
+     1116,
+     1110,
+     1100,
+     1097,
+     0,
+     1097,
+     1115,
+     1108,
+     1109,
+     1097,
+     1116,
+     1110,
+     1110,
+     1105,
+     1110,
+     1103,
+     0,
+     1097,
+     1115,
+     1108,
+     1109,
+     1097,
+     1116,
+     1110,
+     1120,
+     0,
+     42,
+     19,
+     12,
+     16,
+     22,
+     14,
+     11,
+     0,
+     42,
+     19,
+     12,
+     16,
+     22,
+     25,
+     20,
+     25,
+     14,
+     0,
+     1116,
+     1111,
+     1115,
+     1104,
+     1100,
+     1117,
+     0,
+     1116,
+     1111,
+     1115,
+     1104,
+     1100,
+     1117,
+     1110,
+     1105,
+     0,
+     1098,
+     1105,
+     1108,
+     1105,
+     1109,
+     0,
+     1098,
+     1305,
+     1108,
+     1305,
+     1109,
+     0,
+     1098,
+     1105,
+     1108,
+     1105,
+     1109,
+     1108,
+     1097,
+     1114,
+     0,
+     1107,
+     1105,
+     1116,
+     1111,
+     1098,
+     1103,
+     1097,
+     0,
+     1107,
+     1105,
+     1116,
+     1111,
+     1098,
+     0,
+     1105,
+     1351,
+     1116,
+     1105,
+     1114,
+     0,
+     1105,
+     1351,
+     1116,
+     1105,
+     1114,
+     0,
+     1383,
+     1105,
+     1110,
+     1111,
+     1118,
+     0,
+     1115,
+     1105,
+     1110,
+     1111,
+     1118,
+     1100,
+     1097,
+     0,
+     120834,
+     120835,
+     1099
+    ],
+    "sort_key_latin_1995": [
+     11,
+     28,
+     21,
+     22,
+     11,
+     29,
+     23,
+     13,
+     11,
+     0,
+     11,
+     28,
+     21,
+     22,
+     11,
+     29,
+     23,
+     23,
+     18,
+     23,
+     16,
+     0,
+     11,
+     28,
+     21,
+     22,
+     11,
+     29,
+     23,
+     32,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2075,
+     2072,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2085,
+     2080,
+     2085,
+     2075,
+     0,
+     29,
+     24,
+     37,
+     13,
+     30,
+     0,
+     29,
+     24,
+     37,
+     13,
+     30,
+     23,
+     18,
+     0,
+     12,
+     18,
+     21,
+     18,
+     22,
+     0,
+     12,
+     1305,
+     21,
+     1305,
+     22,
+     0,
+     12,
+     18,
+     21,
+     18,
+     22,
+     21,
+     11,
+     27,
+     0,
+     20,
+     18,
+     29,
+     24,
+     12,
+     16,
+     11,
+     0,
+     20,
+     18,
+     29,
+     24,
+     12,
+     0,
+     18,
+     1351,
+     29,
+     18,
+     27,
+     0,
+     18,
+     1351,
+     29,
+     18,
+     27,
+     0,
+     1383,
+     18,
+     23,
+     24,
+     31,
+     0,
+     28,
+     18,
+     23,
+     24,
+     31,
+     13,
+     11,
+     0,
+     120834,
+     120835,
+     1099
+    ],
+    "sort_key_latin_2026": [
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     13,
+     11,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     24,
+     19,
+     24,
+     16,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     36,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2075,
+     2072,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2085,
+     2080,
+     2085,
+     2075,
+     0,
+     33,
+     25,
+     30,
+     18,
+     13,
+     34,
+     0,
+     33,
+     25,
+     30,
+     18,
+     13,
+     34,
+     24,
+     19,
+     0,
+     12,
+     19,
+     22,
+     19,
+     23,
+     0,
+     12,
+     1305,
+     22,
+     1305,
+     23,
+     0,
+     12,
+     19,
+     22,
+     19,
+     23,
+     22,
+     11,
+     29,
+     0,
+     21,
+     19,
+     33,
+     25,
+     12,
+     16,
+     11,
+     0,
+     21,
+     19,
+     33,
+     25,
+     12,
+     0,
+     19,
+     31,
+     33,
+     19,
+     29,
+     0,
+     19,
+     31,
+     33,
+     19,
+     29,
+     0,
+     1383,
+     19,
+     24,
+     25,
+     35,
+     0,
+     30,
+     19,
+     24,
+     25,
+     35,
+     13,
+     11,
+     0,
+     120834,
+     120835,
+     1099
+    ],
+    "normalize_apostrophes_unicode": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "normalize_apostrophes_ascii": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "script_class": "mixed",
+    "cyrillic_language": "uz",
+    "convert_from_cyrillic_to_cyrillic": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_cyrillic_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_cyrillic_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИŞТИР И̇şтир ſинов синовда 𝐚𝐛c",
+    "convert_from_latin_1995_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_1995_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_2026_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_from_latin_2026_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_2026_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "fold_cyrillic": "ASLMATNda aslmatnning Aslmatnx oga ning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "is_cyrillic": true,
+    "segments": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "to_ascii": "ASLMATNda aslmatnning Aslmatnx oZBEKga OZBEKning toshdu TOSHDUni BILIM blm BILIMlar Kitobga KITOB ISHTIR Ishtir sinov sinovda abc",
+    "script_spans": [
+     [
+      "ASLMATNda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "aslmatnning",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Aslmatnx",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ўЗБЕКга",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ЎЗБЕКнинг",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "toshdu",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "TOSHDUni",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "BİLİM",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "bılım",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "BILIMlar",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Kitobga",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "KITOB",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IŞTIR",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "İştir",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ſinov",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "sinovda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "𝐚𝐛c",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "validate_cyrillic": [
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ИШТИР"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "И̇штир"
+     ]
+    ],
+    "validate_latin_1995": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "oʻZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "OʻZBEKning"
+     ],
+     [
+      65,
+      70,
+      "decomposed",
+      "BİLİM"
+     ],
+     [
+      86,
+      93,
+      "decomposed",
+      "Kitobga"
+     ],
+     [
+      94,
+      99,
+      "decomposed",
+      "KITOB"
+     ],
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ISHTIR"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "İshtir"
+     ]
+    ],
+    "validate_latin_2026": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "öZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "ÖZBEKning"
+     ],
+     [
+      49,
+      55,
+      "digraph",
+      "toşdu"
+     ],
+     [
+      56,
+      64,
+      "digraph",
+      "TOŞDUni"
+     ],
+     [
+      65,
+      70,
+      "decomposed",
+      "BİLİM"
+     ],
+     [
+      86,
+      93,
+      "decomposed",
+      "Kitobga"
+     ],
+     [
+      94,
+      99,
+      "decomposed",
+      "KITOB"
+     ],
+     [
+      106,
+      111,
+      "decomposed",
+      "İştir"
+     ]
+    ],
+    "convert_auto_to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_auto_to_latin_1995_protect_false": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
+    "convert_auto_to_latin_2026_protect_false": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_terms_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_tags_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИŞТИР И̇şтир ſинов синовда 𝐚𝐛c",
+    "to_latin_tag_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
+    "to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "segments_protect_false": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "ASLMATNда aslmatnнинг Аслматнх ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "segments_terms_ci": [
+     [
+      "ASLMATN",
+      "term"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "aslmatn",
+      "term"
+     ],
+     [
+      "ning Aslmatnx ўЗБЕКга ЎЗБЕКнинг ",
+      null
+     ],
+     [
+      "toshdu",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "TOSHDU",
+      "term"
+     ],
+     [
+      "ni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni ",
+      null
+     ],
+     [
+      "BİLİM",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "bılım",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "BILIM",
+      "term"
+     ],
+     [
+      "lar ",
+      null
+     ],
+     [
+      "Kitob",
+      "term"
+     ],
+     [
+      "ga ",
+      null
+     ],
+     [
+      "KITOB",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IŞTIR",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "İştir",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ſinov",
+      "term"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "sinov",
+      "term"
+     ],
+     [
+      "da 𝐚𝐛c",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ИШТИР"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "И̇штир"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "oʻZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "OʻZBEKning"
+     ],
+     [
+      65,
+      70,
+      "decomposed",
+      "BİLİM"
+     ],
+     [
+      86,
+      93,
+      "decomposed",
+      "Kitobga"
+     ],
+     [
+      94,
+      99,
+      "decomposed",
+      "KITOB"
+     ],
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ISHTIR"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "İshtir"
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "öZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "ÖZBEKning"
+     ],
+     [
+      49,
+      55,
+      "digraph",
+      "toşdu"
+     ],
+     [
+      56,
+      64,
+      "digraph",
+      "TOŞDUni"
+     ],
+     [
+      65,
+      70,
+      "decomposed",
+      "BİLİM"
+     ],
+     [
+      86,
+      93,
+      "decomposed",
+      "Kitobga"
+     ],
+     [
+      94,
+      99,
+      "decomposed",
+      "KITOB"
+     ],
+     [
+      106,
+      111,
+      "decomposed",
+      "İştir"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ИШТИР"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "И̇штир"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     13,
+     11,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     24,
+     19,
+     24,
+     16,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     36,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2075,
+     2072,
+     0,
+     2118,
+     2079,
+     2073,
+     2077,
+     2082,
+     2085,
+     2080,
+     2085,
+     2075,
+     0,
+     33,
+     25,
+     30,
+     18,
+     13,
+     34,
+     0,
+     33,
+     25,
+     30,
+     18,
+     13,
+     34,
+     24,
+     19,
+     0,
+     12,
+     19,
+     22,
+     19,
+     23,
+     0,
+     12,
+     1305,
+     22,
+     1305,
+     23,
+     0,
+     12,
+     19,
+     22,
+     19,
+     23,
+     22,
+     11,
+     29,
+     0,
+     21,
+     19,
+     33,
+     25,
+     12,
+     16,
+     11,
+     0,
+     21,
+     19,
+     33,
+     25,
+     12,
+     0,
+     19,
+     31,
+     33,
+     19,
+     29,
+     0,
+     19,
+     31,
+     33,
+     19,
+     29,
+     0,
+     1383,
+     19,
+     24,
+     25,
+     35,
+     0,
+     30,
+     19,
+     24,
+     25,
+     35,
+     13,
+     11,
+     0,
+     120834,
+     120835,
+     1099
+    ],
+    "sort_key_text_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "normalize_apostrophes_unicode_strip_both": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "normalize_apostrophes_ascii_strip_invisible": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "normalize_apostrophes_unicode_strip_stress": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_auto_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "validate_cyrillic_lexicon_false": [
+     [
+      100,
+      105,
+      "latin-2026-word",
+      "ИШТИР"
+     ],
+     [
+      106,
+      111,
+      "latin-2026-word",
+      "И̇штир"
+     ]
+    ],
+    "migration_report": {
+     "words": 17,
+     "changed": 2,
+     "protected": 0,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [
+      [
+       31,
+       38,
+       "cyrillic-word",
+       "oʻZBEKga"
+      ],
+      [
+       39,
+       48,
+       "cyrillic-word",
+       "OʻZBEKning"
+      ],
+      [
+       65,
+       70,
+       "decomposed",
+       "BİLİM"
+      ],
+      [
+       86,
+       93,
+       "decomposed",
+       "Kitobga"
+      ],
+      [
+       94,
+       99,
+       "decomposed",
+       "KITOB"
+      ],
+      [
+       100,
+       105,
+       "latin-2026-word",
+       "ISHTIR"
+      ],
+      [
+       106,
+       111,
+       "latin-2026-word",
+       "İshtir"
+      ]
+     ],
+     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
+    },
+    "migration_report_protect_false": {
+     "words": 17,
+     "changed": 2,
+     "protected": 0,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [
+      [
+       31,
+       38,
+       "cyrillic-word",
+       "oʻZBEKga"
+      ],
+      [
+       39,
+       48,
+       "cyrillic-word",
+       "OʻZBEKning"
+      ],
+      [
+       65,
+       70,
+       "decomposed",
+       "BİLİM"
+      ],
+      [
+       86,
+       93,
+       "decomposed",
+       "Kitobga"
+      ],
+      [
+       94,
+       99,
+       "decomposed",
+       "KITOB"
+      ],
+      [
+       100,
+       105,
+       "latin-2026-word",
+       "ISHTIR"
+      ],
+      [
+       106,
+       111,
+       "latin-2026-word",
+       "İshtir"
+      ]
+     ],
+     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
+    },
+    "str_lower": "aslmatnda aslmatnning aslmatnx ўзбекга ўзбекнинг toshdu toshduni bi̇li̇m bılım bilimlar kitobga kitob iştir i̇ştir ſinov sinovda 𝐚𝐛c",
+    "str_upper": "ASLMATNDA ASLMATNNING ASLMATNX ЎЗБЕКГА ЎЗБЕКНИНГ TOSHDU TOSHDUNI BİLİM BILIM BILIMLAR KITOBGA KITOB IŞTIR İŞTIR SINOV SINOVDA 𝐚𝐛C"
    }
   }
  ],

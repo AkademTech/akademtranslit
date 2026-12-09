@@ -56,12 +56,14 @@ const FLAGS = ["urls", "emails", "dois", "placeholders", "markup", "paths", "tok
 /**
  * Which spans segments() and the conversion functions protect. Every kind is
  * on by default; pass false to turn one off. ``terms`` is a list of strings
- * to keep as they are, matched exactly and only as whole words.
- * Protect.NONE protects nothing. Immutable; compare with equals().
+ * to keep as they are, matched exactly, as whole words or followed by an Uzbek
+ * suffix (0.5.0), which is converted. ``caseInsensitive`` (0.5.0, Python's
+ * case_insensitive) matches the terms in any case, as Python's re.IGNORECASE
+ * does. Protect.NONE protects nothing. Immutable; compare with equals().
  */
 export class Protect {
   constructor(options = undefined) {
-    const given = readOptions(options, [...FLAGS, "terms"], "Protect");
+    const given = readOptions(options, [...FLAGS, "terms", "caseInsensitive"], "Protect");
     let terms = given.terms === undefined ? [] : given.terms;
     if (typeof terms === "string") throw new TypeError("terms takes a sequence of strings, not one str");
     if (terms === null || typeof terms !== "object" || typeof terms[Symbol.iterator] !== "function") {
@@ -74,7 +76,8 @@ export class Protect {
     }
     for (const name of FLAGS) this[name] = given[name] === undefined ? true : Boolean(given[name]);
     this.terms = Object.freeze(terms);
-    Object.defineProperty(this, "_termsRe", { value: termsPattern(terms) });
+    this.caseInsensitive = Boolean(given.caseInsensitive);
+    Object.defineProperty(this, "_termsRe", { value: termsPattern(terms, this.caseInsensitive) });
     Object.freeze(this);
   }
 
@@ -84,13 +87,15 @@ export class Protect {
     return (
       FLAGS.every((name) => this[name] === other[name]) &&
       this.terms.length === other.terms.length &&
-      this.terms.every((term, i) => term === other.terms[i])
+      this.terms.every((term, i) => term === other.terms[i]) &&
+      this.caseInsensitive === other.caseInsensitive
     );
   }
 
   toString() {
     const parts = FLAGS.filter((name) => !this[name]).map((name) => `${name}: false`);
     if (this.terms.length) parts.push(`terms: ${JSON.stringify(this.terms)}`);
+    if (this.caseInsensitive) parts.push("caseInsensitive: true");
     return parts.length ? `Protect({ ${parts.join(", ")} })` : "Protect()";
   }
 }
@@ -670,22 +675,41 @@ export function findToken(scanner, pos, end) {
 const isHighSurrogate = (c) => c >= 0xd800 && c <= 0xdbff;
 const isLowSurrogate = (c) => c >= 0xdc00 && c <= 0xdfff;
 
+// The letters that Python's re.IGNORECASE reads as one, where the u and i
+// flags of a RegExp (simple case folding) do not: i, I, İ (U+0130), whose
+// lowercase is i, and ı (U+0131), which Python adds to i.
+const DOTTED_I = new Set(["i", "I", "\u{130}", "\u{131}"]);
+
+/**
+ * A term as a pattern that matches it as Python's re.IGNORECASE does, with
+ * the i and u flags: the ASCII letters as ci() spells them (k also matches
+ * U+212A KELVIN SIGN, s U+017F LONG S), the four letters of DOTTED_I as one,
+ * the other characters by the flags' case folding.
+ */
+function ignoreCase(term) {
+  let out = "";
+  for (const ch of term) out += DOTTED_I.has(ch) ? "[iI\\u0130\\u0131]" : ci(ch);
+  return out;
+}
+
 /**
  * The finder of the terms of a Protect (protect.py's _Terms): the longest
  * term that starts where no letter or digit is before it, then, where what
  * follows it is neither the end of the word nor a suffix, the shorter terms
  * that also match there, the longest first.
  */
-function termsPattern(terms) {
+function termsPattern(terms, caseInsensitive = false) {
   if (!terms.length) return null;
   // Longest first, by code points, then by code point order: Python's
   // sorted(set(terms), key=lambda term: (-len(term), term)).
   const longestFirst = [...new Set(terms)].sort(
     (a, b) => cpLength(b) - cpLength(a) || compareCodePoints(a, b),
   );
-  const alternatives = longestFirst.map(escapeRegExp).join("|");
-  const regex = new RegExp(`${NOT_AFTER_L}(?:${alternatives})`, "gu");
-  const singles = longestFirst.map((term) => new RegExp(escapeRegExp(term), "uy"));
+  const source = caseInsensitive ? ignoreCase : escapeRegExp;
+  const flags = caseInsensitive ? "i" : "";
+  const alternatives = longestFirst.map(source).join("|");
+  const regex = new RegExp(`${NOT_AFTER_L}(?:${alternatives})`, `gu${flags}`);
+  const singles = longestFirst.map((term) => new RegExp(source(term), `uy${flags}`));
   return (scanner, pos, end) => {
     const text = scanner.text;
     for (;;) {

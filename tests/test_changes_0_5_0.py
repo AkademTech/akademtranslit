@@ -442,6 +442,54 @@ def test_validate_is_as_before_on_words_with_c_or_w():
     assert report["result"] == "show va Chicago" and report["changed"] == 0
 
 
+# --- B4: Protect(case_insensitive=...) -------------------------------------------------------
+
+
+def test_case_insensitive_terms():
+    # Tokens off: NiHsS would be a token anyway.
+    plain = Protect(tokens=False, terms=("NIHSS",))
+    any_case = Protect(tokens=False, terms=("NIHSS",), case_insensitive=True)
+    text = "NIHSS, nihss, Nihssga, NiHsS"
+    assert to_cyrillic(text, protect=plain) == "NIHSS, ниҳсс, Ниҳссга, НиҲсС"
+    # The text is kept as it is written; the suffix is still converted.
+    assert to_cyrillic(text, protect=any_case) == "NIHSS, nihss, Nihssга, NiHsS"
+    assert segments("aslmatnning", Protect(terms=("AslMatn",), case_insensitive=True)) == [
+        ("aslmatn", "term"), ("ning", None),
+    ]
+    # Cyrillic terms too, and a suffix stays lowercase.
+    assert segments("ЎЗБЕК ўзбек", Protect(terms=("Ўзбек",), case_insensitive=True)) == [
+        ("ЎЗБЕК", "term"), (" ", None), ("ўзбек", "term"),
+    ]
+    assert to_cyrillic("NIHSSGA", protect=any_case) == "НИҲССГА"
+
+
+def test_case_insensitive_is_a_setting():
+    import pickle
+
+    any_case = Protect(terms=("NIHSS",), case_insensitive=True)
+    assert any_case.case_insensitive is True and Protect().case_insensitive is False
+    assert repr(any_case) == "Protect(terms=('NIHSS',), case_insensitive=True)"
+    assert repr(Protect(terms=("NIHSS",))) == "Protect(terms=('NIHSS',))"
+    assert any_case == Protect(terms=("NIHSS",), case_insensitive=1)
+    assert any_case != Protect(terms=("NIHSS",))
+    assert hash(any_case) == hash(Protect(terms=("NIHSS",), case_insensitive=True))
+    assert len({any_case, Protect(terms=("NIHSS",))}) == 2
+    assert pickle.loads(pickle.dumps(any_case)) == any_case
+    assert pickle.loads(pickle.dumps(any_case)).case_insensitive is True
+    with pytest.raises(AttributeError):
+        any_case.case_insensitive = False
+    # No terms: nothing to match, in any case.
+    assert segments("NIHSS", Protect(tokens=False, case_insensitive=True)) == [("NIHSS", None)]
+
+
+def test_a_protect_pickled_by_0_4_1_still_loads():
+    # 0.4.1 pickled a Protect as _rebuild with eight arguments.
+    from akademtranslit.protect import _rebuild
+
+    old = _rebuild(True, True, True, True, True, True, False, ("AslMatn",))
+    assert old == Protect(tokens=False, terms=("AslMatn",)) and old.case_insensitive is False
+
+
 def _script_of(ch: str):
     """``"L"`` for a Latin letter a-z in either case, ``"C"`` for a Cyrillic
     letter. Other Latin letters (ó, á, ú, ń and ı of c0949-c0952) are not

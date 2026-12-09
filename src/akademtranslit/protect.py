@@ -51,8 +51,9 @@ The kinds:
     file name with one of a fixed list of extensions (``hisobot.docx``).
     ``kirill/lotin`` is not a path.
 ``term``
-    Each of :attr:`Protect.terms`, exactly, as a whole word or followed by
-    an Uzbek suffix (see below).
+    Each of :attr:`Protect.terms`, exactly -- in any case with
+    ``case_insensitive=True`` (0.5.0) -- as a whole word or followed by an
+    Uzbek suffix (see below).
 ``token``
     A word of ASCII letters and digits, with apostrophes inside, that has no
     ``o`` or ``g`` followed by an apostrophe (that would make it Uzbek) and
@@ -124,16 +125,23 @@ class Protect:
     sequence of strings to keep as they are, such as product or company
     names: each is matched exactly, case included, as a whole word or
     followed by an Uzbek suffix, which is converted (``AslMatnning`` ->
-    ``AslMatnнинг``; see the module documentation).
-    :attr:`Protect.NONE` protects nothing. The arguments are keywords only.
+    ``AslMatnнинг``; see the module documentation). With
+    ``case_insensitive=True`` (0.5.0) a term matches in any case, as
+    :data:`re.IGNORECASE` matches: ``terms=("NIHSS",)`` keeps ``nihss`` and
+    ``Nihss`` too, as they are written; the suffix after it is still
+    lowercase. :attr:`Protect.NONE` protects nothing. The arguments are
+    keywords only.
 
     >>> Protect(tokens=False, terms=("AslMatn",))
     Protect(tokens=False, terms=('AslMatn',))
+    >>> Protect(terms=("NIHSS",), case_insensitive=True)
+    Protect(terms=('NIHSS',), case_insensitive=True)
 
-    Immutable, comparable and hashable.
+    Immutable, comparable and hashable; ``case_insensitive`` takes part in
+    all three, and in pickling.
     """
 
-    __slots__ = _FLAGS + ("terms", "_terms_re")
+    __slots__ = _FLAGS + ("terms", "case_insensitive", "_terms_re")
 
     def __init__(
         self,
@@ -146,6 +154,7 @@ class Protect:
         paths=True,
         tokens=True,
         terms=(),
+        case_insensitive=False,
     ):
         if isinstance(terms, str):
             raise TypeError("terms takes a sequence of strings, not one str")
@@ -159,7 +168,8 @@ class Protect:
         for name, value in zip(_FLAGS, flags):
             object.__setattr__(self, name, bool(value))
         object.__setattr__(self, "terms", terms)
-        object.__setattr__(self, "_terms_re", _terms_pattern(terms))
+        object.__setattr__(self, "case_insensitive", bool(case_insensitive))
+        object.__setattr__(self, "_terms_re", _terms_pattern(terms, self.case_insensitive))
 
     def __setattr__(self, name, value):
         raise AttributeError(f"Protect is immutable; cannot set {name!r}")
@@ -168,7 +178,7 @@ class Protect:
         raise AttributeError(f"Protect is immutable; cannot delete {name!r}")
 
     def _key(self) -> tuple:
-        return tuple(getattr(self, name) for name in _FLAGS) + (self.terms,)
+        return tuple(getattr(self, name) for name in _FLAGS) + (self.terms, self.case_insensitive)
 
     def __eq__(self, other):
         if not isinstance(other, Protect):
@@ -182,6 +192,8 @@ class Protect:
         parts = [f"{name}=False" for name in _FLAGS if not getattr(self, name)]
         if self.terms:
             parts.append(f"terms={self.terms!r}")
+        if self.case_insensitive:
+            parts.append("case_insensitive=True")
         return f"Protect({', '.join(parts)})"
 
     def __reduce__(self):
@@ -189,7 +201,8 @@ class Protect:
         return (_rebuild, self._key())
 
 
-def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms):
+def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms, case_insensitive=False):
+    # case_insensitive has a default: a Protect pickled before 0.5.0 has eight arguments.
     return Protect(
         urls=urls,
         emails=emails,
@@ -199,6 +212,7 @@ def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms):
         paths=paths,
         tokens=tokens,
         terms=terms,
+        case_insensitive=case_insensitive,
     )
 
 
@@ -842,10 +856,10 @@ class _Terms:
             pos = m.start() + 1
 
 
-def _terms_pattern(terms: tuple):
+def _terms_pattern(terms: tuple, case_insensitive: bool = False):
     if not terms:
         return None
-    return _Terms(terms)
+    return _Terms(terms, re.IGNORECASE if case_insensitive else 0)
 
 
 _URL_FINDERS = (_trimmed(_SCHEME_URL), _trimmed(_BARE_DOMAIN))
