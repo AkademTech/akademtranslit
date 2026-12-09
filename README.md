@@ -154,8 +154,8 @@ the text around them:
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
 | `path` | `/`, `./`, `../`, `~/` or `C:\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `hisobot.docx` |
-| `term` | a string you name, exactly and as a whole word | `Protect(terms=("AslMatn",))` |
-| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
+| `term` | a string you name, exactly (in any case with `case_insensitive=True`), as a whole word or before an Uzbek suffix | `Protect(terms=("AslMatn",))` |
+| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after it is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
 Trailing punctuation is not part of a URL, DOI or path (`https://shahar.uz.`
 ends before the dot), except a `)` that closes a `(` inside it. `kirill/lotin`
@@ -168,14 +168,64 @@ count as one capital); a number with a suffix or a unit, digits followed by
 lowercase letters only (`10ta`, `2026yil`, `100mg`); and an Uzbek abbreviation
 of a capital, one to four lowercase letters and two or more capitals
 (`ToshDU`, `SamDU`, `ToshPTI`), also with a suffix (`ToshDUga`, `SamDUda`).
-`ChatGPT`, `PhD` and `AkademID` do not have that shape and stay tokens, with a
-suffix too (`ChatGPTda`):
+`ChatGPT`, `PhD` and `AkademID` do not have that shape and stay tokens:
 
 ```python
 >>> to_cyrillic("10ta kitob, ToshDU va MChJ, ChatGPT")
 '10та китоб, ТошДУ ва МЧЖ, ChatGPT'
 
 ```
+
+**A suffix after a token or a term** (0.5.0). In medical and technical text
+a token often takes an Uzbek suffix. The suffix -- lowercase letters that
+make up the library's suffixes of a noun, `rules.STEM_SUFFIXES` -- is not
+protected and is converted with the text, so one word does not mix the two
+scripts in its Uzbek part:
+
+```python
+>>> from akademtranslit import Protect, segments, to_latin
+>>> to_cyrillic("SpO2da, SpO2dagi, mmHgga, ChatGPTda va iPhoneni")
+'SpO2да, SpO2даги, mmHgга, ChatGPTда ва iPhoneни'
+>>> to_cyrillic("WiFi, HbA1c, SpO2'da")
+"WiFi, HbA1c, SpO2'da"
+>>> segments("SpO2dagi")
+[('SpO2', 'token'), ('dagi', None)]
+
+```
+
+A token keeps the longest suffix after which what is left is still a token
+(`SpO2` + `dagi`), unless what is left would end in a capital after a
+lowercase letter and a shorter suffix leaves a token that does not
+(`WiFida` is `WiFi` + `da`). A suffix of one letter (`i`) follows only a
+digit, or a capital that does not follow a lowercase letter (`SpO2i`;
+`WiFi`, `HiFi` stay whole). A suffix after an apostrophe (`SpO2'da`) is not
+one. A term takes a suffix the same way; a word that is not a token takes
+one only through a term:
+
+```python
+>>> to_cyrillic("NIHSSga")
+'НИҲССга'
+>>> to_cyrillic("NIHSSga, AslMatnning", protect=Protect(terms=("NIHSS", "AslMatn")))
+'NIHSSга, AslMatnнинг'
+
+```
+
+**Words with `c` or `w`** (0.5.0). Neither Latin orthography of Uzbek has
+`w`, or `c` outside `ch`. A word with one, read as Latin, is not Uzbek: it
+comes out as it is, to Cyrillic and to either Latin orthography. Each part
+of a hyphenated word is a word of its own, and `ch` is Uzbek:
+
+```python
+>>> to_cyrillic("Facebookda, Microsoft, WHOning, COVID-19ga, web-sayt, Chilonzor")
+'Facebookda, Microsoft, WHOning, COVID-19га, web-сайт, Чилонзор'
+>>> to_latin("Chicago va show")
+'Chicago va show'
+
+```
+
+Its suffix is converted only with a term: `to_cyrillic("Facebookda",
+protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
+unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 
 `segments` shows how a text is split; `None` marks the pieces that are
 converted:
@@ -188,7 +238,9 @@ converted:
 ```
 
 `Protect` chooses the kinds, all of them on by default. `terms` adds strings
-of your own, matched exactly, case included:
+of your own, matched exactly, case included; with `case_insensitive=True`
+(0.5.0) in any case, as Python's `re.IGNORECASE` matches, and kept as they
+are written:
 
 ```python
 >>> from akademtranslit import Protect, convert
@@ -198,6 +250,9 @@ of your own, matched exactly, case included:
 >>> convert("pH va https://shahar.uz", source="latin_1995", target="cyrillic",
 ...         protect=Protect(urls=False))
 'pH ва ҳттпс://шаҳар.уз'
+>>> convert("NIHSS, nihss, Nihssga", source="latin_1995", target="cyrillic",
+...         protect=Protect(terms=("NIHSS",), case_insensitive=True))
+'NIHSS, nihss, Nihssга'
 
 ```
 
@@ -660,7 +715,8 @@ $ echo $?
 with no dependencies, the same files in Node and in a browser. It reproduces
 the golden vectors of the same release byte for byte
 (`js/test/golden.test.js`, run in CI). It is not on npm; its README says how
-to use it from a clone of this repository.
+to use it from a clone of this repository. It has everything but the
+spelling suggestions of 0.5.0, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
@@ -830,9 +886,10 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,055 stems, made from the words that
-lex.uz writes in both scripts and, since 0.4.1, from a list of medical stems.
-Converting to Cyrillic uses it by default;
+library keeps them as data: a table of 1,082 stems, made from the words that
+lex.uz writes in both scripts, since 0.4.1 from a list of medical stems, and
+since 0.5.0 with a review of the table and the first parts of compound
+words. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -849,7 +906,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). Thirteen stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). Fifteen stems take suffixes only, because
 as the start of any word they would change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`.
 
@@ -883,6 +940,45 @@ other Cyrillic, lex.uz's stays. So 14 stems come from the list: `konsult` →
 `мўъжиза` and others; `puls` → `пульс` takes suffixes only, as `pulsiz` is
 `pul` + `siz`.
 
+The third source (0.5.0) is `evaluation/lexicon-review-2026-12/review.tsv`
+(see the README there), AkademTranslit's review of the table, December
+2026, which `tools/build_lexicon.py` applies last, over the table of the
+other two. It takes out six stems, whatever source gives them: `tasir`
+(таьсир, from misspelt lex.uz pairs, which wrote `tasir-tusur`
+таьсир-тусур) and five that lex.uz pairs written without the tutuq gave
+(`mamuriy` маьмурий, for `maʼmuriy`; `taminot`, `tamirlash`, `qatiy`,
+`suniy`). It makes two take suffixes only: `senti` (центи began
+`sentimental`) and `pult` (пульт began `pultopar`, `pul` + `topar`). And it
+adds 33 stems, each, like a medical stem, the 1995 spelling of its
+Cyrillic, written otherwise by the rules and the table, and changing no word
+of lex.uz: 29 loanwords with a consonant and `ye`, written as the loanword
+is spelt in Russian (`atelye` → `ателье`, `premyer` → `премьер`,
+`felyeton` → `фельетон`), and four stems that keep a shorter one out of a
+longer word (`sinklin` keeps `sink` → `цинк` out of `sinklinal`, `konkistador`
+keeps `konki` → `коньки` out of `konkistadorlar`). Uzbek compounds with `ye`
+(`oqyelka`, `gulyetim`) keep `е`.
+
+The table also has the first parts of 49 compound loanwords (0.5.0;
+`prefixes.tsv` there): `aero`, `avto`, `foto`, `kino`, `tele`, `ultra` and
+others. A word that begins with one, ending where a letter ends, is written
+as that part and then the rest as the table writes it, when no longer stem
+of the table begins the word, and the rest has four letters or more and
+begins with a stem of the table. The part is written as the table has it,
+if it is a stem of the table (`ultra`), and by the rules otherwise:
+
+```python
+>>> to_cyrillic("fotoobyektiv, kinopremyera, avtoinspeksiya, ultrafiltr")
+'фотообъектив, кинопремьера, автоинспекция, ультрафильтр'
+>>> to_cyrillic("telefon, geolog, avtomobil, transport")
+'телефон, геолог, автомобиль, транспорт'
+
+```
+
+`telefon` and `geolog` have a rest of three letters, `avtomobil` is a longer
+stem of the table, and `transport` has no stem of the table after `trans`.
+A `Lexicon` of your own has no such parts unless you give them:
+`Lexicon(entries, source, prefixes)`.
+
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
 the whole data, from which the table was made:
@@ -894,6 +990,16 @@ the whole data, from which the table was made:
 | 0.4.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,219 / 105,832 (98.48 %) | 99.673 % |
 | 0.4.1, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.4.1 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,268 / 105,832 (98.52 %) | 99.677 % |
+| 0.5.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.5.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+
+0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
+10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
+spellings without the tutuq that the review takes out (`tamirlash`
+таьмирлаш 144, `qatiy` қатьий, `suniy` суньий, `taminot`, `mamuriy`, `tasiri`,
+`tasiridan`), and three are words that lex.uz writes two ways, which the
+first parts of compounds now write the other way (`kontrsiklik`, контрсиклик
+12; `neoadyuvant`, неоадювант 12 against неоадъювант 66; `polisulfidlar`).
 
 And on the 20 % of the stems that `tools/evaluate.py` holds out (8,471 of
 42,845, with all their forms), with a table made without them, to see what
@@ -906,17 +1012,21 @@ the table does to words it has not seen:
 | 0.4.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,663 / 21,518 (96.03 %) | 99.045 % |
 | 0.4.1, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.4.1, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,733 / 21,518 (96.35 %) | 99.148 % |
+| 0.5.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.5.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
-rules. It has the medical stems all the same, which are not held out; the
-forms it writes wrong that the rules write right are lex.uz's less common
-spellings of three of them, 3 forms in 8 occurrences: мўжизаси, ултра and
-консултант (0.4.0: none). On the whole data, the table writes 105 forms
-(1,497 occurrences) wrong that the rules write right: the less common
-spelling of a stem the table has, such as автомобил (371 times, against
-автомобиль 16,367) and, of the medical stems, серебрал (49, against церебрал
-249). What is still wrong in 0.4.0 is mostly not the
+rules. It has the medical stems, the review and the first parts of compounds
+all the same, which are not held out; the forms it writes wrong that the
+rules write right are lex.uz's less common spellings of three medical stems
+and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
+неоадювант (0.4.0: none; 0.4.1: the first three). On the whole data, the
+table writes 107 forms (1,518 occurrences) wrong that the rules write right
+(0.4.1: 105, 1,497): the less common spelling of a stem the table has, such
+as автомобил (371 times, against автомобиль 16,367) and, of the medical
+stems, серебрал (49, against церебрал 249). What is still wrong in 0.4.0 is
+mostly not the
 table's to fix: forms in fewer than 3 documents (611), the less common of two
 Cyrillic forms of one Latin form (457), a Latin spelling that is not the
 library's (260, such as `budjet` for бюджет), abbreviations (113) and
@@ -1035,8 +1145,19 @@ A Roman numeral stays Latin when Latin text is converted to Cyrillic (0.3.2):
 ```
 
 The word must be only the capitals `I V X L C D M` and a well-formed
-numeral from 1 to 3999 (`XIX`, `MMXXVI`; not `IIII`, `Xix` or `XIXda`).
-Two letters or more are a numeral wherever they stand. One `L`, `C`, `D`
+numeral from 1 to 3999 (`XIX`, `MMXXVI`; not `IIII`, `Xix` or `XIXasr`).
+Two letters or more are a numeral wherever they stand, and, since 0.5.0,
+before a suffix in the same word too: lowercase letters that make up the
+library's suffixes of a noun (`rules.STEM_SUFFIXES`), which are converted:
+
+```python
+>>> to_cyrillic("IIIda, IVga, XXIdagi; XIXasrda, Ida")
+'IIIда, IVга, XXIдаги; ХИХасрда, Ида'
+
+```
+
+(`asrda` is no suffix, and one letter before a suffix, `Ida`, is a word:
+a name.) One `L`, `C`, `D`
 or `M` is always a letter, whatever stands beside it: such numerals are
 rare, the letters are not (`D guruhida` → `Д гуруҳида`, `C toifa` →
 `C тоифа`, `M harfi` → `М ҳарфи`; `C` is not in the alphabet and stays).
@@ -1114,7 +1235,8 @@ mark a word was typed with never changes its key (since 0.2.0 this includes
 canonical form: marks written as `ʻ` and `ʼ`, and each word, or each letter
 unit of it (`ToshDU`, `OʻzBEKISTON`; see Case below), in lower case, with an
 initial capital, or in all caps (`OʻZBEKISTON` included); protected spans,
-such as `McDonald`, come back as they were. Other input comes back
+such as `McDonald`, come back as they were, and so does a word with `c` or
+`w` (0.5.0), its marks included. Other input comes back
 canonicalised — `o'zbek` as `oʻzbek`, `MChJ` as `MCHJ`. `migration_report`
 checks one text and lists the words that do not come back (see "Migrate an
 existing corpus to the 2026 alphabet").
@@ -1125,7 +1247,8 @@ Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиз�
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is
 in the table comes back as the table has it -- as lex.uz writes it most
-often, or as the medical list does -- which may not be how it was written:
+often, or as the medical list or the review does -- which may not be how it
+was written:
 `мебел` → `mebel` → `мебель`, while `мўъжиза` now comes back. A date written
 with a hyphen in Cyrillic comes back as the 1956 rules write it, without one
 (`2026-йил` → `2026-yil` → `2026 йил`; see "Dates and month names").
@@ -1160,7 +1283,9 @@ single letter for `Ch`, so they give `MCHJ` in `latin_1995`, and `АҚШда` an
 **Protected spans.** Every span that `segments` finds — a URL, an e-mail
 address, a DOI, markup, a placeholder, a path, a term, a token — comes out of
 `convert`, `to_latin` and `to_cyrillic` byte for byte, for every source and
-target; the test suite checks this on every golden input.
+target; the test suite checks this on every golden input. Since 0.5.0 an
+Uzbek suffix after a token or a term is not part of its span, and is
+converted.
 
 **Composed text.** `convert`, `to_latin` and `to_cyrillic` compose the text
 outside protected spans (Unicode NFC) before they convert it. A letter typed

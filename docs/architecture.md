@@ -315,6 +315,38 @@ second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
 two more steps: a shorter stem in place of an entry that is it and suffixes,
 and the medical stems. The library reads the table as before.
 
+In 0.5.0:
+
+- The table has a third source, `evaluation/lexicon-review-2026-12/review.tsv`,
+  which `tools/build_lexicon.py` applies as step 8 (`drop`, `suffixes`,
+  `add`), and the first parts of compound words, `prefixes.tsv` there,
+  written into the table files as `PREFIXES` (the third argument of
+  `Lexicon`). `lexicon_word_to_cyrillic` tries them first
+  (`_compound_to_cyrillic`): the longest prefix that ends where a letter
+  ends, when the stem `Lexicon.find` gives is not longer than it and the
+  rest, of `COMPOUND_REST_LETTERS` letters or more, begins with a stem of
+  the table; then the prefix (the table's, alone, or the rules') and the
+  rest as `find` and the rules write it on its own. `Lexicon.prefixes_of`
+  looks only at the prefixes that begin with the word's first character.
+- `protect`: a token or a term is followed by an Uzbek suffix
+  (`_suffix_after`: lowercase `a`-`z`, `STEM_SUFFIXES` whole, one letter
+  only after a digit or a capital that follows no lowercase letter), which
+  is left out of its span and converted with the text. `_token_head` cuts
+  the longest suffix after which the chunk is still a token, preferring one
+  that leaves no capital after a lowercase letter at the end (`WiFi` +
+  `da`); `_Terms.find` tries the longest term, then the shorter ones that
+  match at the same place, each with `_term_end`. `Protect` has
+  `case_insensitive`, which compiles the terms with `re.IGNORECASE`.
+- `convert`: a word read from a Latin orthography to Cyrillic that
+  `rules.roman_numeral_suffix` splits into a numeral of two letters or more
+  and a suffix keeps the numeral and converts the suffix; and a word read
+  from a Latin orthography with `w` or a `c` not before `h`
+  (`rules.foreign_word`) comes out as it is, to every target. The body of
+  `convert` is `_convert_text`, whose `keep_foreign` is `False` for
+  `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
+  and `True` for `migration_report`.
+- `spelling.py` (see Layout), Python only.
+
 ## Normalization
 
 `normalize` runs these steps in order:
@@ -545,4 +577,6 @@ ones. The table of stems is `js/src/lexicon.js`, written by
 it, and `convert`, `toCyrillic` and `validate` take it as `options.lexicon`.
 The JS tests that compare with Python's output pass it, since Python uses it
 by default; `options-<version>.json` holds Python's `lexicon=False` output,
-which the port gives without it.
+which the port gives without it. The spelling suggestions of 0.5.0
+(`spelling.py`) are not ported: `js/test/api.test.js` lists their names as
+Python only.

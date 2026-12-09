@@ -5,8 +5,9 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.4.1, the same as the Python library. Not on npm: `"private": true`
-until a decision to publish.
+Version 0.5.0, the same as the Python library, without its spelling
+suggestions (Python only). Not on npm: `"private": true` until a decision to
+publish.
 
 ## What is measured
 
@@ -15,17 +16,18 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.4.1.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
+| `golden/golden-0.5.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,512 / 2,512 |
-| calls the golden file does not make (`protect: false`, terms, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 20,096 / 20,096 |
-| the table of stems (`src/lexicon.js`): the entries of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
-| 52 inputs made for the places where JavaScript differs from Python, through all of the above, and 42 calls that raise | all equal |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 21,352 / 21,352 |
+| the table of stems (`src/lexicon.js`): the entries and the prefixes of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
+| 57 inputs made for the places where JavaScript differs from Python, through all of the above, and 42 calls that raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `re`'s `\w`, `\d`, `\s`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
 | the changes of 0.4.1 (`ts` before `-simon` and `-siz`, the shorter stems and the medical stems of the table, five words after a Roman numeral, `.int`), with the tables of `tests/test_changes_0_4_1.py`, and every medical stem of `evaluation/medical-2026-12/` (`test/changes-0.4.1.test.js`) | all equal |
+| the changes of 0.5.0 (the review of the table and the first parts of compounds, a suffix after a token or a term, a Roman numeral with a suffix, words with `c` or `w`, `caseInsensitive`), with the tables of `tests/test_changes_0_5_0.py`, and every row of `evaluation/lexicon-review-2026-12/` (`test/changes-0.5.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -63,11 +65,12 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,055 stems that the
-letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; see "Words
-the letters cannot tell" in its [README](../README.md)). Here the table is a
-module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 36 KB, 12 KB gzipped,
+The Python library writes Cyrillic with a table of 1,082 stems that the
+letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль), and with
+the first parts of 49 compound words (`fotoobyektiv` → фотообъектив; see
+"Words the letters cannot tell" in its [README](../README.md)). Here the
+table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
+`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic` and `validate`:
 
@@ -117,7 +120,7 @@ validate(text, orthography, { protect, lexicon })
 migrationReport(text, { protect })
 segments(text, protect = true)          // positional, as in Python
 sortKey(text, orthography)              // orthography is required
-new Protect({ urls, emails, dois, placeholders, markup, paths, tokens, terms })
+new Protect({ urls, emails, dois, placeholders, markup, paths, tokens, terms, caseInsensitive })
 ```
 
 Values are Python's: `"cyrillic"`, `"latin_1995"`, `"latin_2026"`, `"auto"`,
@@ -162,7 +165,9 @@ U+A7D5 (`toUpperCase()` gives a capital; Python 3.12 does not).
 `src/unicode.js` holds Python's character classes as JavaScript sees them
 (`re`'s `\w` is `[\p{L}\p{N}_]`, its `[^\W\d_]` is `[\p{L}\p{Nl}\p{No}]`,
 `str.isspace()` is 29 code points, `re.IGNORECASE` also matches `İ ı ſ K`),
-each with a comment and a test.
+each with a comment and a test. Terms in any case (`caseInsensitive`) use
+the RegExp flags `i` and `u` and spell out the letters where Python's
+`re.IGNORECASE` and the flags differ: `i`, `I`, `İ` and `ı` are one letter.
 
 ## Browsers
 

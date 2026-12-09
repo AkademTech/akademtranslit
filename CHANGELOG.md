@@ -1,5 +1,126 @@
 # Changelog
 
+## 0.5.0 — Unreleased
+
+A review of the table of stems and the first parts of compound words; an
+Uzbek suffix after a token, a term or a Roman numeral is converted; words
+with `c` or `w` are left as they are; terms in any case; and spelling
+suggestions from a list of words (Python only). `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.3`.
+
+### Changed (incompatible)
+
+- **A word with `c` or `w` is no longer converted.** Neither Latin
+  orthography of Uzbek has `w`, or `c` outside `ch`. A word with one, read
+  as Latin, now comes out of `convert`, `to_latin` and `to_cyrillic` as it
+  is, to every target (marks included): `Facebookda`, `Microsoft`,
+  `WHOning`, `show`, `Chicago` (were `Фаcебоокда`, `Миcрософт`, `WҲОнинг`,
+  `шоw` in Cyrillic, `şow`, `Çicago` in 2026). Each part of a hyphenated
+  word is a word of its own (`web-sayt` → `web-сайт`, `COVID-19ga` →
+  `COVID-19га`); `ch` is Uzbek (`Chilonzor` → `Чилонзор`). `validate` is
+  unchanged: it still suggests `Çicago` in 2026 text.
+- **The suffix after a token or a term is converted.** `ChatGPTda`,
+  `SpO2da`, `mmHgga` were one protected token; now the Uzbek suffix --
+  lowercase letters that `rules.STEM_SUFFIXES` matches whole -- is not
+  protected: `ChatGPTда`, `SpO2да`, `mmHgга`, `iPhoneни`, `SpO2даги`. A term
+  takes a suffix the same way (`AslMatnning` with the term `AslMatn` →
+  `AslMatnнинг`); before, a term matched only a whole word. `segments`
+  shows the suffix as a piece of its own.
+
+### Added
+
+- **A review of the table** (`evaluation/lexicon-review-2026-12/review.tsv`,
+  AkademTranslit's review, December 2026), the table's third source,
+  applied over the other two (`tools/build_lexicon.py`, step 8): six stems
+  out (`tasir` таьсир, from misspelt lex.uz pairs, which made `tasir-tusur`
+  таьсир-тусур; `mamuriy` маьмурий, `taminot`, `tamirlash`, `qatiy`,
+  `suniy`, from lex.uz pairs without the tutuq); two take suffixes only
+  (`senti`, which began `sentimental`; `pult`, which began `pultopar`); 33
+  added -- 29 loanwords with a consonant and `ye`, written as in Russian
+  (`atelye` → `ателье`, `premyer` → `премьер`, `felyeton` → `фельетон`),
+  and four that keep a shorter stem out of a longer word (`sinklin`,
+  `sinkret`, `sinkop`, `konkistador`: `sinkretik` → `синкретик`,
+  `konkistadorlar` → `конкистадорлар`). The table has 1,082 stems;
+  `Lexicon.source` is `lexuz-core-2026-12-06+medical-2026-12+review-2026-12`.
+- **The first parts of compound words** (`prefixes.tsv` there): 49, such as
+  `foto`, `kino`, `avto`, `aero`, `tele`, `ultra`. A word that begins with
+  one, where no longer stem of the table begins it and the rest (four
+  letters or more) begins with a stem of the table, is the part and then the
+  rest as the table writes it: `fotoobyektiv` → `фотообъектив`,
+  `kinopremyera` → `кинопремьера`, `avtoinspeksiya` → `автоинспекция`,
+  `aerostansiya` → `аэростанция`, `ultrafiltr` → `ультрафильтр`. `telefon`,
+  `geolog`, `avtomobil`, `transport` are as before. `Lexicon(entries,
+  source, prefixes=())` takes them; the built-in table has the 49, a
+  `Lexicon` of your own none.
+- **A Roman numeral before a suffix.** A numeral of two letters or more
+  followed in the same word by a suffix stays Latin in Cyrillic, and the
+  suffix is converted: `IIIda` → `IIIда`, `IVga` → `IVга`, `XXIda` →
+  `XXIда` (were `ИИИда` …). `XIXasrda`, `IIa` and one letter (`Ida`) are
+  words as before.
+- **`Protect(..., case_insensitive=False)`.** With `True` the terms match
+  in any case, as `re.IGNORECASE` matches, and are kept as written:
+  `nihss`, `Nihssga` with the term `NIHSS` → `nihss`, `Nihssга`. `repr`,
+  `==`, `hash` and pickling take it; a `Protect` pickled by 0.4.1 loads.
+- **Spelling suggestions (Python only)**, `akademtranslit.spelling`, also
+  exported from the package: `WordList` (from strings or
+  `WordList.from_file(path)`; `|`, `union`, `len`, `in`, `known`),
+  `suggest_spelling(text, words, *, protect=True, tutuq_min_length=5)` and
+  `apply_spelling(...)`, with the frozen dataclasses `Suggestion` and
+  `Change`. Three fixes, one or two to a word: `ye` (`patsient` →
+  `patsiyent`), `ts` (`nitrogliserin` → `nitroglitserin`) and `tutuq`
+  (`taqib` → `taʼqib`, in words of five letters or more), suggested where
+  the list knows the result and each fix is inside the word of the list,
+  not its suffixes (`statusi` is not `statutsi`). The library ships no list.
+
+### Privacy
+
+`WordList.from_file` reads the file its caller names; the library reads no
+other file. The library now imports `dataclasses` as well as `re`,
+`unicodedata` and `warnings`. `PRIVACY.md` and `tests/test_privacy.py` say
+and check exactly that.
+
+### Measured
+
+On the lex.uz word pairs (`tools/evaluate.py`, against 0.4.1), Latin →
+Cyrillic is right for 104,288 of 105,832 forms (98.54 %; 0.4.1: 98.52 %)
+and 99.677 % of occurrences, as in 0.4.1: 30 forms (151 occurrences) are
+now right, and 10 (201) now differ from lex.uz -- seven are lex.uz's own
+spellings without the tutuq that the review takes out (`tamirlash`
+таьмирлаш, 144), three are written two ways by lex.uz (`kontrsiklik`,
+`neoadyuvant`, `polisulfidlar`). On the stems held out of a table made
+without them: 96.35 % → 96.37 % of forms. Cyrillic → Latin is the same,
+form for form. Words with `c` or `w` change two lex.uz forms, `kyc` and
+`face-id` (6 occurrences), which were wrong before and still differ from
+lex.uz. On the headwords of a spelling dictionary (86,908 words), 151 change
+with the table, the same 151 as the review expected; and no word of the
+Cyrillic output has both a Latin and a Cyrillic letter (0.4.1: 51).
+
+### Output changes
+
+Golden diff 0.4.1 → 0.5.0, on the same 1256 inputs: `to_cyrillic` 2,
+`convert` from `latin_1995` and from `latin_2026` to Cyrillic 2 each, on 2
+inputs: `premyer` → `премьер` (the review) and `XIXda` → `XIXда` (a Roman
+numeral before a suffix). The suffixes after tokens and terms, words with
+`c` or `w` and `case_insensitive` change no golden value; every other field
+is unchanged.
+
+### JavaScript
+
+- The port has the same rules, the same table and prefixes
+  (`new Lexicon(entries, source, prefixes)`), and `new Protect({ ...,
+  caseInsensitive })`, byte for byte on the golden vectors and the
+  fixtures. It has no spelling functions.
+
+### Development
+
+- `tools/build_lexicon.py`: step 8, the review; the prefixes written into
+  both table files; `--report` shows both. `tools/evaluate.py` builds its
+  tables with the review and measures them with the prefixes.
+- `tests/test_changes_0_5_0.py`, `js/test/changes-0.5.0.test.js`,
+  `tests/test_spelling.py`. JS fixtures: traps j053-j057, terms in any case
+  on every golden input. Tests that had `ChatGPTda`, `SpO2ni` and `XIXda` as
+  one piece or one word now have the 0.5.0 output, with a note.
+
 ## 0.4.1 — Unreleased
 
 ### Fixed
