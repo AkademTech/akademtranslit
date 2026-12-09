@@ -278,6 +278,9 @@ by a dictionary:
   `TermizDU`, is a token and is not converted.
 - An Uzbek word typed with broken case, such as `ToshKent` or `tOSHKENT`, looks
   like a token and is left unconverted.
+- A token whose end looks like a suffix loses it (0.5.0): `eLearning` →
+  `eLearнинг`, `iBanking` → `iBankинг`, `eKundalik` → `eKundaлик`. Name such
+  a word as a term, `Protect(terms=("eLearning",))`, to keep it whole.
 
 ### Name the orthography with a language tag
 
@@ -1202,7 +1205,8 @@ and the members of two letters or more stay numerals:
 
 One letter followed by a full stop is an initial: `I. Boʻriyev` →
 `И. Бўриев`. The known limits: an Uzbek word in capitals that is also a
-numeral stays Latin (`MIX`, `DIV`); `Pyotr I.` and `Karl V.` at the end of
+numeral stays Latin (`MIX`, `DIV`), and since 0.5.0 before a suffix too
+(`MIXda` → `MIXда`); `Pyotr I.` and `Karl V.` at the end of
 a sentence are read as initials, `Пётр И.`, `Карл В.`; any capitalised
 word before one letter makes it a numeral, the first word of a sentence
 too, `Variant V` → `Вариант V`; a ruler's numeral linked by a comma to a
