@@ -64,6 +64,7 @@ from .rules import (
     word_class,
 )
 from .scripts import fold_homoglyphs, homoglyph_spans, script_spans
+from .spelling import Change, Suggestion, WordList, apply_spelling, suggest_spelling
 from .tables import (
     APOSTROPHE_VARIANTS,
     ASCII_CAPITALS,
@@ -87,6 +88,7 @@ __version__ = "0.5.0"
 __all__ = [
     "CYRILLIC",
     "CYRILLIC_ALPHABET",
+    "Change",
     "LATIN_1995",
     "LATIN_1995_ALPHABET",
     "LATIN_2026",
@@ -95,9 +97,12 @@ __all__ = [
     "REFORM_PAIRS",
     "RULES_VERSION",
     "SCRIPTS",
+    "Suggestion",
     "TURNED_COMMA",
     "TUTUQ",
+    "WordList",
     "__version__",
+    "apply_spelling",
     "convert",
     "cyrillic_language",
     "detect_script",
@@ -113,6 +118,7 @@ __all__ = [
     "script_spans",
     "segments",
     "sort_key",
+    "suggest_spelling",
     "tag_for_script",
     "to_ascii",
     "to_cyrillic",

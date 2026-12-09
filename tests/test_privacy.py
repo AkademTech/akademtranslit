@@ -2,11 +2,13 @@
 
 PRIVACY.md promises this. The tests below read the package source with
 ``ast``. The library -- every module but the command-line tool -- must import
-nothing but ``re``, ``unicodedata`` and ``warnings`` and call none of the
-built-ins that open files or run code. The command-line tool (``cli.py`` and
-``__main__.py``) may import ``argparse``, ``json``, ``sys`` and ``warnings``
-besides the package, and may open a file only to read it (mode ``"rb"``); no
-library module imports it.
+nothing but ``re``, ``unicodedata``, ``warnings`` and ``dataclasses`` (0.5.0,
+which does no I/O) and call none of the built-ins that open files or run
+code, with one exception (0.5.0): ``WordList.from_file`` in ``spelling.py``
+opens the file its caller names, to read it as UTF-8 text, and nothing else.
+The command-line tool (``cli.py`` and ``__main__.py``) may import
+``argparse``, ``json``, ``sys`` and ``warnings`` besides the package, and may
+open a file only to read it (mode ``"rb"``); no library module imports it.
 """
 
 from __future__ import annotations
@@ -19,7 +21,11 @@ PACKAGE = Path(__file__).resolve().parent.parent / "src" / "akademtranslit"
 # The modules of the command-line tool, which the library does not import.
 TOOL_FILES = ("cli.py", "__main__.py")
 
-ALLOWED_IMPORTS = frozenset({"re", "unicodedata", "warnings"})
+ALLOWED_IMPORTS = frozenset({"re", "unicodedata", "warnings", "dataclasses"})
+
+# The one call of a file built-in that the library makes (0.5.0): in this
+# file and this function, open(path, encoding="utf-8"), to read.
+READS_A_FILE = ("spelling.py", "from_file")
 TOOL_IMPORTS = frozenset({"argparse", "json", "sys", "warnings"})
 
 FORBIDDEN_CALLS = frozenset(
@@ -87,13 +93,29 @@ def test_package_imports_only_re_unicodedata_and_warnings():
     assert offenders == []
 
 
+def _reads_a_file(path: Path, node: ast.Call, tree: ast.Module) -> bool:
+    """Whether ``node`` is the one call allowed: ``open(path,
+    encoding="utf-8")`` in ``WordList.from_file`` of ``spelling.py``, with
+    no mode (text, to read) and nothing else."""
+    if (path.name, node.func.id) != (READS_A_FILE[0], "open") or len(node.args) != 1:
+        return False
+    if [(k.arg, getattr(k.value, "value", None)) for k in node.keywords] != [("encoding", "utf-8")]:
+        return False
+    functions = [f for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name == READS_A_FILE[1]]
+    return any(node in list(ast.walk(f)) for f in functions)
+
+
 def test_package_calls_no_file_or_code_builtins():
-    offenders = [
-        (path.name, node.lineno, node.func.id)
-        for path in _package_files()
-        for node in _calls(_parse(path), FORBIDDEN_CALLS)
-    ]
+    offenders = []
+    allowed = []
+    for path in _package_files():
+        tree = _parse(path)
+        for node in _calls(tree, FORBIDDEN_CALLS):
+            (allowed if _reads_a_file(path, node, tree) else offenders).append(
+                (path.name, node.lineno, node.func.id)
+            )
     assert offenders == []
+    assert [(name, call) for name, _, call in allowed] == [("spelling.py", "open")]
 
 
 def test_package_files_are_found():
