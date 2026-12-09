@@ -15,6 +15,7 @@
 // - fullmatch: ^...$.
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
+import { stemSuffixes } from "./rules.js";
 import { APOSTROPHE_VARIANTS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
@@ -558,6 +559,68 @@ function findComment(scanner, pos, end) {
   return [i, close + 3, MARKUP, null];
 }
 
+// --- a suffix after a token or a term (0.5.0) ---------------------------------------
+
+const ASCII_LOWER = /^[a-z]$/u;
+const ASCII_UPPER = /^[A-Z]$/u;
+const ASCII_DIGIT = /^[0-9]$/u;
+const ASCII_ALNUM = /^[A-Za-z0-9]$/u;
+const L_AT = new RegExp(L, "uy");
+
+/** Whether text.slice(at) begins with a letter or a digit (protect.py's _L). */
+function letterAt(text, at) {
+  L_AT.lastIndex = at;
+  return L_AT.test(text);
+}
+
+/**
+ * Whether text[headEnd:end], after a token or a term that ends at headEnd, is
+ * a suffix: lowercase a-z that STEM_SUFFIXES matches whole, of two letters or
+ * more, or of one after a digit or after a capital A-Z that does not follow a
+ * lowercase a-z (SpO2i; not WiFi). As protect.py's _suffix_after.
+ */
+function suffixAfter(text, headEnd, end) {
+  if (end - headEnd < 1 || !stemSuffixes(text.slice(headEnd, end), 0)) return false;
+  if (end - headEnd >= 2) return true;
+  const last = headEnd > 0 ? text[headEnd - 1] : "";
+  if (ASCII_DIGIT.test(last)) return true;
+  const before = headEnd > 1 ? text[headEnd - 2] : "";
+  return ASCII_UPPER.test(last) && !ASCII_LOWER.test(before);
+}
+
+/**
+ * How much of ``chunk``, a token, is protected: all of it, or what is left
+ * before the longest suffix; a token left that ends in a capital after a
+ * lowercase letter gives way to a shorter suffix after which it does not
+ * (WiFida: WiFi + da). As protect.py's _token_head.
+ */
+export function tokenHead(chunk) {
+  const n = chunk.length;
+  let k = n;
+  while (k > 0 && ASCII_LOWER.test(chunk[k - 1])) k -= 1;
+  let longest = null;
+  for (let cut = Math.max(k, 1); cut < n; cut++) {
+    if (ASCII_ALNUM.test(chunk[cut - 1]) && suffixAfter(chunk, cut, n) && isToken(chunk.slice(0, cut))) {
+      if (!(ASCII_UPPER.test(chunk[cut - 1]) && cut > 1 && ASCII_LOWER.test(chunk[cut - 2]))) return cut;
+      if (longest === null) longest = cut;
+    }
+  }
+  return longest === null ? n : longest;
+}
+
+/**
+ * Where the span of a term that ends at ``termEnd`` stops, or null if the
+ * term is not one there: at termEnd when no letter or digit follows it, or
+ * when only a suffix does, up to the end of the word (protect.py's _term_end).
+ */
+function termEnd(text, end, at) {
+  if (at >= end || !letterAt(text, at)) return at;
+  let j = at;
+  while (j < end && ASCII_LOWER.test(text[j])) j += 1;
+  if (j < end && letterAt(text, j)) return null;
+  return suffixAfter(text, at, j) ? at : null;
+}
+
 export function isToken(chunk) {
   if (!ASCII_CHUNK_RE.test(chunk) || UZBEK_RE.test(chunk)) return false;
   if (NUMBER_WITH_SUFFIX_RE.test(chunk)) return false; // 10ta, 2026yil, 100mg
@@ -597,7 +660,8 @@ export function findToken(scanner, pos, end) {
         pos = m.index;
         break;
       }
-      if (isToken(m[0])) return [m.index, m.index + m[0].length, TOKEN, null];
+      // A suffix after the token is not protected (0.5.0): SpO2da.
+      if (isToken(m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
       pos = m.index + m[0].length;
     }
   }
@@ -606,6 +670,12 @@ export function findToken(scanner, pos, end) {
 const isHighSurrogate = (c) => c >= 0xd800 && c <= 0xdbff;
 const isLowSurrogate = (c) => c >= 0xdc00 && c <= 0xdfff;
 
+/**
+ * The finder of the terms of a Protect (protect.py's _Terms): the longest
+ * term that starts where no letter or digit is before it, then, where what
+ * follows it is neither the end of the word nor a suffix, the shorter terms
+ * that also match there, the longest first.
+ */
 function termsPattern(terms) {
   if (!terms.length) return null;
   // Longest first, by code points, then by code point order: Python's
@@ -614,7 +684,31 @@ function termsPattern(terms) {
     (a, b) => cpLength(b) - cpLength(a) || compareCodePoints(a, b),
   );
   const alternatives = longestFirst.map(escapeRegExp).join("|");
-  return new RegExp(`${NOT_AFTER_L}(?:${alternatives})${NOT_BEFORE_L}`, "gu");
+  const regex = new RegExp(`${NOT_AFTER_L}(?:${alternatives})`, "gu");
+  const singles = longestFirst.map((term) => new RegExp(escapeRegExp(term), "uy"));
+  return (scanner, pos, end) => {
+    const text = scanner.text;
+    for (;;) {
+      const m = search(regex, scanner, pos, end);
+      if (m === null) return null;
+      const matchEnd = m.index + m[0].length;
+      let stop = termEnd(text, end, matchEnd);
+      if (stop === null) {
+        const view = scanner.view(end);
+        for (const single of singles) {
+          single.lastIndex = m.index;
+          const shorter = single.exec(view);
+          if (shorter !== null && m.index + shorter[0].length < matchEnd) {
+            stop = termEnd(text, end, m.index + shorter[0].length);
+            if (stop !== null) break;
+          }
+        }
+      }
+      if (stop !== null) return [m.index, stop, TERM, null];
+      // One code point on, as Python's m.start() + 1.
+      pos = m.index + (isHighSurrogate(text.charCodeAt(m.index)) && isLowSurrogate(text.charCodeAt(m.index + 1)) ? 2 : 1);
+    }
+  };
 }
 
 const URL_FINDERS = [trimmed(SCHEME_URL_RE, URL), trimmed(BARE_DOMAIN_RE, URL, searchBareDomain)];
@@ -633,7 +727,7 @@ function findersFor(settings) {
   if (settings.markup) finders.push(...MARKUP_FINDERS);
   if (settings.placeholders) finders.push(...PLACEHOLDER_FINDERS);
   if (settings.paths) finders.push(...PATH_FINDERS);
-  if (settings._termsRe !== null) finders.push(plain(settings._termsRe, TERM));
+  if (settings._termsRe !== null) finders.push(settings._termsRe);
   if (settings.tokens) finders.push(...TOKEN_FINDERS);
   return finders;
 }

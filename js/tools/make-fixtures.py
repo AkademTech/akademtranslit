@@ -271,6 +271,20 @@ TRAPS = [
      "dates beside emoji; two no-break spaces, two non-breaking hyphens"),
     ("j052", "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
      "dates next to and inside protected spans"),
+    # 0.5.0: a suffix after a token or a term, a Roman numeral with a suffix,
+    # words with c or w.
+    ("j053", "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di "
+     "B12da COVID19ga ChatGPTDA PhDga pHda iPhonen" + chr(0x1D400) + " SpO2da" + chr(0x0301),
+     "tokens with a suffix: the longest, of one letter, after an apostrophe, a capital, a combining mark"),
+    ("j054", "AslMatnning AslMatnda AslMatnx " + chr(0x040E) + "збекнинг " + chr(0x040E) + "збекga "
+     + chr(0x040E) + "збекi " + chr(0x1D400) + chr(0x1D401) + "Cda " + chr(0x1D400) + chr(0x1D401) + "Ci "
+     + "ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatnda" + chr(0x02BC),
+     "terms with a suffix: after a Cyrillic, an astral and an ASCII term; in a message; before a mark"),
+    ("j055", "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+     "Roman numerals with a suffix"),
+    ("j056", "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL "
+     "Wo'rd o'zbek-web Çicago",
+     "words with c or w"),
 ]
 
 

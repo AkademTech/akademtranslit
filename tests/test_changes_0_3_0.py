@@ -771,9 +771,11 @@ def test_each_unit_is_cased_by_its_own_letters():
     assert convert("TerSh", source=LATIN_2026, target=LATIN_1995) == "TerSʼh"
 
 
-@pytest.mark.parametrize("word", ["ChatGPTda", "AkademIDning"])
-def test_a_token_with_a_suffix_stays_as_it_is(word):
-    assert to_latin(word) == to_latin(word, variant=LATIN_1995) == to_cyrillic(word) == word
+@pytest.mark.parametrize("word, cyrillic", [("ChatGPTda", "ChatGPTда"), ("AkademIDning", "AkademIDнинг")])
+def test_a_token_with_a_suffix_stays_as_it_is(word, cyrillic):
+    assert to_latin(word) == to_latin(word, variant=LATIN_1995) == word
+    # Since 0.5.0 the suffix after the token is converted (tests/test_changes_0_5_0.py).
+    assert to_cyrillic(word) == cyrillic
 
 
 # --- s with comma below is read as ş ---------------------------------------------

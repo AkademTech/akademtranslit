@@ -6,6 +6,8 @@
   premyer премьер; sinklin синклин keeps sink цинк out of sinklinal); and
   the first parts of compound words (``prefixes.tsv``) let a stem of the
   table be found after them: fotoobyektiv -> фотообъектив.
+* B1: an Uzbek suffix after a token or a term is not protected, and is
+  converted: SpO2da -> SpO2да, AslMatnning -> AslMatnнинг with the term.
 
 ``js/test/changes-0.5.0.test.js`` has the same tables for the JavaScript port.
 """
@@ -18,7 +20,7 @@ from pathlib import Path
 import pytest
 
 import akademtranslit
-from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert, to_cyrillic
+from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, Protect, convert, segments, to_cyrillic, to_latin
 from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import lexicon_word_to_cyrillic
 
@@ -278,3 +280,71 @@ def test_the_files_of_the_review(bl):
     rows = bl.read_review(REVIEW)
     assert [row.row["action"] for row in rows].count("add") == 33
     assert bl.read_prefixes(PREFIXES) == PREFIX_ROWS
+
+
+# --- B1: a suffix after a token or a term ------------------------------------------------
+
+TOKEN_SUFFIXES = [
+    ("SpO2da", "SpO2да"),
+    ("mmHgga", "mmHgга"),
+    ("ChatGPTda", "ChatGPTда"),
+    ("iPhoneni", "iPhoneни"),
+    ("SpO2dagi", "SpO2даги"),  # the longest suffix: SpO2 + dagi
+    ("SpO2i", "SpO2и"),  # one letter after a digit
+    ("B12dan", "B12дан"),
+    ("COVID19ga", "COVID19га"),
+    ("3Di", "3Dи"),  # one letter after a capital that follows no lowercase letter
+    # WiF + ida would leave a capital after a lowercase letter; WiFi + da does not.
+    ("WiFida", "WiFiда"),
+    ("PhDga", "PhDга"),  # no other split: PhD + ga
+    ("pHda", "pHда"),
+    # Not split: one letter after a capital that follows a lowercase letter
+    # (Fi), no suffix, a suffix after an apostrophe, a capital in the suffix.
+    ("WiFi", "WiFi"),
+    ("HiFi", "HiFi"),
+    ("HbA1c", "HbA1c"),
+    ("pHi", "pHi"),
+    ("SpO2'da", "SpO2'da"),
+    ("ChatGPTDA", "ChatGPTDA"),
+    ("iPhonex", "iPhonex"),
+]
+
+
+@pytest.mark.parametrize("word, cyrillic", TOKEN_SUFFIXES)
+def test_a_suffix_after_a_token(word, cyrillic):
+    assert to_cyrillic(word) == cyrillic
+    assert convert(word, source=LATIN_1995, target=CYRILLIC) == cyrillic
+    # The Latin is the same in both orthographies, unless the suffix has sh or ch.
+    assert to_latin(word) == to_latin(word, variant=LATIN_1995) == word
+
+
+def test_a_suffix_after_a_token_is_a_piece_of_its_own():
+    assert segments("SpO2dagi va pH") == [("SpO2", "token"), ("dagi va ", None), ("pH", "token")]
+    assert segments("iPhoneni") == [("iPhone", "token"), ("ni", None)]
+    assert segments("WiFi") == [("WiFi", "token")]
+    assert segments("SpO2'da") == [("SpO2'da", "token")]
+    # Converted with the text: in latin_2026, ch is ç.
+    assert to_latin("SpO2chi") == "SpO2çi"
+    assert to_latin("SpO2chi", variant=LATIN_1995) == "SpO2chi"
+
+
+@pytest.mark.parametrize("word, terms, cyrillic", [
+    ("NIHSSga", (), "НИҲССга"),  # no term: converted, as before
+    ("NIHSSga", ("NIHSS",), "NIHSSга"),
+    ("AslMatnning", ("AslMatn",), "AslMatnнинг"),
+    ("Facebookda", ("Facebook",), "Facebookда"),
+    ("NIHSSGA", ("NIHSS",), "НИҲССГА"),  # a suffix is lowercase
+    ("NIHSSi", ("NIHSS",), "NIHSSи"),
+    ("Matnlar", ("Matn",), "Matnлар"),
+    ("Matnx", ("Matn",), "Матнх"),  # no suffix: not the term
+])
+def test_a_suffix_after_a_term(word, terms, cyrillic):
+    assert to_cyrillic(word, protect=Protect(tokens=False, terms=terms)) == cyrillic
+
+
+def test_a_suffix_after_a_term_is_a_piece_of_its_own():
+    terms = Protect(terms=("NIHSS",))
+    assert segments("NIHSSga, NIHSS", terms) == [("NIHSS", "term"), ("ga, ", None), ("NIHSS", "term")]
+    # A shorter term, where the longest is followed by no suffix: Matl + ar, Mat + lar.
+    assert segments("Matlar", Protect(tokens=False, terms=("Mat", "Matl"))) == [("Mat", "term"), ("lar", None)]
+    assert segments("Matlar", Protect(tokens=False, terms=("Matl",))) == [("Matlar", None)]

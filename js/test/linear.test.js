@@ -20,6 +20,7 @@ import {
   findToken,
   isToken,
   searchBareDomain,
+  tokenHead,
   trim,
 } from "../src/protect.js";
 import { APOSTROPHE_VARIANTS } from "../src/tables.js";
@@ -77,7 +78,9 @@ function findToken030(scanner, pos, end) {
   for (;;) {
     const m = search030(CHUNK_030, scanner, pos, end);
     if (m === null) return null;
-    if (isToken(m[0])) return [m.index, m.index + m[0].length, TOKEN, null];
+    // 0.5.0: a suffix after the token is not protected. The same cut of the
+    // chunk on both sides; the search for it is what is compared.
+    if (isToken(m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
     pos = m.index + m[0].length;
   }
 }

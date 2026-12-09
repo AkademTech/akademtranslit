@@ -4,14 +4,15 @@
 // A: a review of the table (evaluation/lexicon-review-2026-12/review.tsv)
 // takes six stems out, makes two take suffixes only and adds 33; the first
 // parts of compound words (prefixes.tsv) let a stem of the table be found
-// after them: fotoobyektiv -> фотообъектив.
+// after them: fotoobyektiv -> фотообъектив. B1: an Uzbek suffix after a
+// token or a term is converted: SpO2da -> SpO2да.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import * as lib from "../src/index.js";
-import { CYRILLIC, LATIN_1995, LATIN_2026 } from "../src/index.js";
+import { CYRILLIC, LATIN_1995, LATIN_2026, Protect, segments, toLatin } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
 import { Lexicon, lexiconWordToCyrillic } from "../src/rules.js";
 
@@ -165,4 +166,67 @@ test("A: the compound rule", () => {
   for (const [entries, prefixes, word, cyrillic] of COMPOUND_RULE) {
     assert.equal(lexiconWordToCyrillic(word, new Lexicon(entries, "test", prefixes)), cyrillic, word);
   }
+});
+
+// --- B1: a suffix after a token or a term ------------------------------------------------
+
+const TOKEN_SUFFIXES = [
+  ["SpO2da", "SpO2да"],
+  ["mmHgga", "mmHgга"],
+  ["ChatGPTda", "ChatGPTда"],
+  ["iPhoneni", "iPhoneни"],
+  ["SpO2dagi", "SpO2даги"],
+  ["SpO2i", "SpO2и"],
+  ["B12dan", "B12дан"],
+  ["COVID19ga", "COVID19га"],
+  ["3Di", "3Dи"],
+  ["WiFida", "WiFiда"],
+  ["PhDga", "PhDга"],
+  ["pHda", "pHда"],
+  ["WiFi", "WiFi"],
+  ["HiFi", "HiFi"],
+  ["HbA1c", "HbA1c"],
+  ["pHi", "pHi"],
+  ["SpO2'da", "SpO2'da"],
+  ["ChatGPTDA", "ChatGPTDA"],
+  ["iPhonex", "iPhonex"],
+];
+
+test("B1: a suffix after a token", () => {
+  for (const [word, cyrillic] of TOKEN_SUFFIXES) {
+    assert.equal(toCyrillic(word), cyrillic, word);
+    assert.equal(convert(word, LATIN_1995, CYRILLIC), cyrillic, word);
+    assert.equal(toLatin(word), word, word);
+    assert.equal(toLatin(word, LATIN_1995), word, word);
+  }
+  assert.deepEqual(segments("SpO2dagi va pH"), [["SpO2", "token"], ["dagi va ", null], ["pH", "token"]]);
+  assert.deepEqual(segments("iPhoneni"), [["iPhone", "token"], ["ni", null]]);
+  assert.deepEqual(segments("WiFi"), [["WiFi", "token"]]);
+  assert.deepEqual(segments("SpO2'da"), [["SpO2'da", "token"]]);
+  assert.equal(toLatin("SpO2chi"), "SpO2çi");
+  assert.equal(toLatin("SpO2chi", LATIN_1995), "SpO2chi");
+});
+
+const TERM_SUFFIXES = [
+  ["NIHSSga", [], "НИҲССга"],
+  ["NIHSSga", ["NIHSS"], "NIHSSга"],
+  ["AslMatnning", ["AslMatn"], "AslMatnнинг"],
+  ["Facebookda", ["Facebook"], "Facebookда"],
+  ["NIHSSGA", ["NIHSS"], "НИҲССГА"],
+  ["NIHSSi", ["NIHSS"], "NIHSSи"],
+  ["Matnlar", ["Matn"], "Matnлар"],
+  ["Matnx", ["Matn"], "Матнх"],
+];
+
+test("B1: a suffix after a term", () => {
+  for (const [word, terms, cyrillic] of TERM_SUFFIXES) {
+    assert.equal(toCyrillic(word, { protect: new Protect({ tokens: false, terms }) }), cyrillic, word);
+  }
+  const nihss = new Protect({ terms: ["NIHSS"] });
+  assert.deepEqual(segments("NIHSSga, NIHSS", nihss), [["NIHSS", "term"], ["ga, ", null], ["NIHSS", "term"]]);
+  assert.deepEqual(segments("Matlar", new Protect({ tokens: false, terms: ["Mat", "Matl"] })), [
+    ["Mat", "term"],
+    ["lar", null],
+  ]);
+  assert.deepEqual(segments("Matlar", new Protect({ tokens: false, terms: ["Matl"] })), [["Matlar", null]]);
 });

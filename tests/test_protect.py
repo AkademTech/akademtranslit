@@ -443,10 +443,14 @@ def test_not_a_path(text):
 
 
 def test_term():
+    # Since 0.5.0 a suffix after a term is not protected (Toshkentda); a term
+    # inside a longer word is not one (Toshkentcha: cha is no suffix).
     protect = Protect(tokens=False, terms=("Toshkent",))
-    assert segments("Toshkent va toshkent, Toshkentda", protect) == [
+    assert segments("Toshkent va toshkent, Toshkentda, Toshkentcha", protect) == [
         ("Toshkent", "term"),
-        (" va toshkent, Toshkentda", None),
+        (" va toshkent, ", None),
+        ("Toshkent", "term"),
+        ("da, Toshkentcha", None),
     ]
 
 
@@ -496,7 +500,8 @@ def test_a_word_with_o_or_g_and_an_apostrophe_is_uzbek(mark):
 def test_a_run_with_a_non_ascii_letter_is_not_a_token():
     assert segments("ÖzBEKISTON") == [("ÖzBEKISTON", None)]
     assert segments("iPhoneда") == [("iPhoneда", None)]  # да: Cyrillic U+0434 U+0430
-    assert segments("SpO2ni") == [("SpO2ni", "token")]
+    # Since 0.5.0 the Latin suffix after a token is a piece of its own.
+    assert segments("SpO2ni") == [("SpO2", "token"), ("ni", None)]
 
 
 def test_tokens_in_text():
@@ -553,11 +558,16 @@ def test_a_number_with_a_suffix_or_an_uzbek_abbreviation_is_not_a_token(word):
 @pytest.mark.parametrize(
     "word",
     ["4G", "B12", "mp3", "SpO2"]  # letters and digits in another order
-    + ["ChatGPT", "PhD", "AkademID", "McDonald", "iPhone", "YouTube", "eGFR", "mmHg"]
-    + ["ChatGPTda", "AkademIDning"],  # with a suffix
+    + ["ChatGPT", "PhD", "AkademID", "McDonald", "iPhone", "YouTube", "eGFR", "mmHg"],
 )
 def test_other_mixed_words_are_still_tokens(word):
     assert segments(word) == [(word, "token")]
+
+
+@pytest.mark.parametrize("word, token", [("ChatGPTda", "ChatGPT"), ("AkademIDning", "AkademID")])
+def test_a_token_with_a_suffix_is_still_a_token(word, token):
+    # Since 0.5.0 the suffix is a piece of its own, and is converted.
+    assert segments(word) == [(token, "token"), (word[len(token):], None)]
 
 
 @pytest.mark.parametrize(
