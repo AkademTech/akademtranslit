@@ -770,16 +770,22 @@ CHANGED_BY_0_4_0_LEXICON = [
     "c0962", "c0963", "c0969", "c0970", "c0971", "c0978", "c0979", "c1012", "c1013", "c1017", "c1021",
 ]
 
+# The golden inputs among c0001-c1139 whose conversion to Cyrillic 0.4.1
+# changes (tests/test_changes_0_4_1.py): rahatsizlantiradi, т + с before
+# -siz with more suffixes -- раҳатсизлантиради.
+CHANGED_BY_0_4_1 = ["c1023"]
+
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
-# CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES and
-# CHANGED_BY_0_4_0_LEXICON, from golden-0.3.0.json at that commit, as {id:
-# {field: output}} in the golden files' canonical JSON. (0.3.0, 0.3.1 and
-# 0.3.2 give the same on these inputs with protect=False; that is how the
-# value was taken when CHANGED_BY_0_3_2_RULES was added, again when it lost
-# the six letters alone, and again, from the 0.3.2 wheel, when
-# CHANGED_BY_0_4_0_LEXICON was added.)
-BEFORE_PROTECTION_SHA256 = "1fa16af557e5ee58e0a197c31f4432a2ab6d1cf92fc083ec605b5de3d9d29e22"
+# CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES,
+# CHANGED_BY_0_4_0_LEXICON and CHANGED_BY_0_4_1, from golden-0.3.0.json at
+# that commit, as {id: {field: output}} in the golden files' canonical JSON.
+# (0.3.0 to 0.4.0 give the same on these inputs with protect=False; that is
+# how the value was taken when CHANGED_BY_0_3_2_RULES was added, again when
+# it lost the six letters alone, again, from the 0.3.2 wheel, when
+# CHANGED_BY_0_4_0_LEXICON was added, and again, from 0.4.0, when
+# CHANGED_BY_0_4_1 was.)
+BEFORE_PROTECTION_SHA256 = "8dea667f7b214d6b4c25f44fdf8cf5bf0a1f123c29d4bb73fad747b0e3321248"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units.
 CASE_UNITS_SHA256 = "f8a91be6d8cb4556e2312a4794d3c2091fafb57f8218069b0589f127476970b3"
@@ -795,6 +801,9 @@ RULES_0_3_2_SHA256 = "31be906dc1f93bb2077945e249cd6433988b99c375bf648517e0a86067
 
 # The same on CHANGED_BY_0_4_0_LEXICON, with the table of 0.4.0.
 LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f29227866d"
+
+# The same on CHANGED_BY_0_4_1, with the rules and the table of 0.4.1.
+CHANGES_0_4_1_SHA256 = "54b7aaa910e19001b0d6f997696a07e0bb303cb5c256a4585962df5a68716d0e"
 
 
 def _golden_cases_before_protection():
@@ -814,7 +823,7 @@ def _protect_false_sha256(cases):
 def test_protect_false_gives_the_output_from_before_protection():
     changed = (
         CHANGED_BY_CASE_UNITS + CHANGED_BY_WORD_LEVEL_AUTO + CHANGED_BY_NFC + CHANGED_BY_0_3_2_RULES
-        + CHANGED_BY_0_4_0_LEXICON
+        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1
     )
     cases = [case for case in _golden_cases_before_protection() if case["id"] not in changed]
     assert _protect_false_sha256(cases) == BEFORE_PROTECTION_SHA256
@@ -848,6 +857,12 @@ def test_protect_false_on_the_inputs_that_the_table_of_0_4_0_changed():
     cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_4_0_LEXICON]
     assert [case["id"] for case in cases] == CHANGED_BY_0_4_0_LEXICON
     assert _protect_false_sha256(cases) == LEXICON_0_4_0_SHA256
+
+
+def test_protect_false_on_the_inputs_that_0_4_1_changed():
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_4_1]
+    assert [case["id"] for case in cases] == CHANGED_BY_0_4_1
+    assert _protect_false_sha256(cases) == CHANGES_0_4_1_SHA256
 
 
 def test_protection_changes_only_the_inputs_with_a_protected_span():

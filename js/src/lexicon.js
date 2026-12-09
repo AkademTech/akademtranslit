@@ -11,7 +11,7 @@
 
 import { Lexicon } from "./rules.js";
 
-/** The table made from lex.uz (1066 stems). */
+/** The table made from lex.uz (1058 stems). */
 export const lexicon = new Lexicon(
   `\
 absess абцесс
@@ -104,7 +104,6 @@ btstda бтстда
 buldozer бульдозер
 bulvar бульвар
 bulyonlar бульонлар
-butsimon бутсимон
 byulleten бюллетень бюллетен
 chast часть част
 chastyu частью
@@ -112,7 +111,6 @@ cherepitsa черепица
 chislennost численность численност
 dalneyshemu дальнейшему
 dalnomer дальномер
-daraxtsimon дарахтсимон
 dekalkomaniya декалькомания
 delfin дельфин
 delta дельта
@@ -266,7 +264,6 @@ gtsda гтсда
 gtsdan гтсдан
 gtsga гтсга
 gusenitsa гусеница
-harakatsizlantirish ҳаракатсизлантириш
 hetkdan ҳэткдан
 hetkga ҳэткга
 hetkka ҳэткка
@@ -583,13 +580,11 @@ ossilogramma осцилограмма
 osvobodit освободить освободит
 otel отель отел
 otseklarga отсекларга
-otsimonlar отсимонлар
 otsutstvii отсутствии
 otsutstviya отсутствия
 otsutstviye отсутствие
 otvetstvennogo ответственного
 otvetstvennost ответственность ответственност
-oʻtsimon ўтсимон
 oʻzdeuavto ўздэуавто
 oʻznaslelita ўзнаслэлита
 palpator пальпатор
@@ -682,7 +677,6 @@ proyeksiyaviy проекциявий
 prudensial пруденциал
 psixokorreksion психокоррекцион
 psixokorreksiya психокоррекция
-psixopatsimon психопатсимон
 pulmonektomiya пульмонэктомия
 pulmonolog пульмонолог
 pulmonologik пульмонологик
@@ -698,7 +692,6 @@ putsolansement пуцоланцемент
 pyesa пьеса
 pyezoelektrik пьезоэлектрик
 pyezometr пьезометр
-qanotsimon қанотсимон
 qatiy қатьий
 qozoqkentsoy қозоқкентсой
 rabitsa рабица
@@ -768,7 +761,6 @@ sanksiya санкция
 sanksiyalanmagan санкцияланмаган
 sanksiyalari санкциялари
 sanksiyaviy санкциявий
-savatsimon саватсимон
 sefazolin цефазолин
 sefepim цефепим
 sefozalin цефозалин

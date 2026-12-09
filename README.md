@@ -712,8 +712,13 @@ run in order and the first that applies wins:
   `-siz`, `-sizlik` or `-sevar`, and anything after it must be further suffixes
   or particles (`-lik`, `-lar`, `-ga`, `-da`, `-ni`, `-man`, `-mi`, `-gina`,
   `-yu`, `-ku`, `-yoq`, `-mikan`, …): ketsinmi → кетсинми, hayotsizlik →
-  ҳаётсизлик, aytsangizgina → айтсангизгина. Starting with the right letters is
-  not enough, so meditsina (`sin` + `a`) and natsizm (`siz` + `m`) keep `ц`;
+  ҳаётсизлик, aytsangizgina → айтсангизгина. Since 0.4.1 the `s` may also open
+  `-simon`, and after `-siz` and `-simon` come the suffixes of a noun, each in
+  its place (`-lik` or `-lar`, a possessive, a case, a particle), or a verb
+  made with `-lan` or `-lash` and its suffixes: otsimonlar → отсимонлар,
+  harakatsizliklari → ҳаракатсизликлари, rahatsizlantiradi →
+  раҳатсизлантиради. Starting with the right letters is not enough, so
+  meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
 
 The known misses:
@@ -725,7 +730,8 @@ The known misses:
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  soatsoz → соацоз (соатсоз), and suffixes such as `-simon` (otsimon → оцимон).
+  soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
+  оцимон).
 - pitsa and nitsa are wrong either way: питса and нитса now, пица and ница
   before 0.1.1, пицца and Ницца in fact.
 
@@ -771,7 +777,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,066 stems, made from the words that
+library keeps them as data: a table of 1,058 stems, made from the words that
 lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
