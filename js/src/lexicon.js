@@ -1,8 +1,9 @@
-// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
-// list of medical stems.
+// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a list
+// of medical stems and a review of the table.
 //
-// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz
-// and evaluation/medical-2026-12/stems.tsv:
+// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz,
+// evaluation/medical-2026-12/stems.tsv and
+// evaluation/lexicon-review-2026-12/review.tsv:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
@@ -13,7 +14,7 @@
 
 import { Lexicon } from "./rules.js";
 
-/** The table made from lex.uz and the medical stems (1055 stems). */
+/** The table made from lex.uz, the medical stems and the review (1082 stems). */
 export const lexicon = new Lexicon(
   `\
 absess абцесс
@@ -21,6 +22,7 @@ absses абсцес
 abssess абсцесс
 adrenalektomiya адреналэктомия
 adsorbsion адсорбцион
+adyektiv адъектив
 adyuvant адъювант
 agentstva агентства
 agentstve агентстве
@@ -60,12 +62,17 @@ ansambl ансамбль ансамбл
 antimonopolnogo антимонопольного
 apelsin апельсин
 apostil апостиль апостил
+aryergard арьергард
+aryerssena арьерсцена
 asfalt асфальт
 asfaltbeton асфальтбетон
 asfaltit асфальтит
 asfaltlangan асфальтланган
 asfaltobeton асфальтобетон
 assit асцит
+asyenda асьенда
+asyento асьенто
+atelye ателье
 atsga атсга
 atslar атслар
 atsning атснинг
@@ -103,8 +110,10 @@ bryussel брюссель брюссел
 bset бсэт
 btst бтст
 buldozer бульдозер
+bulteryer бультерьер
 bulvar бульвар
 bulyon бульон
+byef бьеф
 byulleten бюллетень бюллетен
 chast часть част
 chastyu частью
@@ -206,6 +215,7 @@ fassiya фасция
 feldeger фельдегер
 feldsher фельдшер
 feldyeger фельдъегер
+felyeton фельетон
 festival фестиваль фестивал
 film фильм
 filtr фильтр
@@ -235,6 +245,7 @@ funksional функционал
 funksiy функций
 funksiya функция
 funksiyaviy функциявий
+furyer фурьер
 fyuchers фьючерс
 gastrol гастроль гастрол
 gayana гайана
@@ -260,6 +271,7 @@ giperaldosteronizm гиперальдостеронизм
 giperfunksiya гиперфункция
 gisterektomiya гистерэктомия
 glushitel глушитель глушител
+gorelyef горельеф
 grifel грифель грифел
 gruzopodyemnostyu грузоподъемностью
 gts гтс
@@ -358,6 +370,7 @@ kolleksion коллекцион
 kolleksiya коллекция
 kolposkopiya кольпоскопия
 kolproktektomiya колпроктэктомия
+kolye колье
 kommunalnoy коммунальной
 kompetensi компетенци
 kompetensiya компетенция
@@ -370,6 +383,7 @@ konferensaloqa конференцалоқа
 konferensiya конференция
 konfidensial конфиденциал
 konki коньки
+konkistador конкистадор
 konkurensi конкуренци
 konselyariya концелярия
 konsentrat концентрат
@@ -435,6 +449,7 @@ kultivatsiya культивация
 kultura культура
 kulturnogo культурного
 kuryer курьер
+kvartiryer квартирьер
 kvass квасц
 kvintil квинтиль квинтил
 kvitansiya квитанция
@@ -457,10 +472,11 @@ makroprudensial макропруденциал
 maksimalnaya максимальная
 malabsorbsiya мальабсорбция
 maltodekstrin мальтодекстрин
-mamuriy маьмурий
 mangold мангольд
 manifold манифольд
 mantilya мантилья
+manyerizm маньеризм
+marselyeza марсельеза
 mastektomiya мастэктомия
 materialnogo материального
 matritsa матрица
@@ -468,6 +484,7 @@ mayolika майолика
 mayonez майонез
 mayor майор
 mebel мебель мебел
+medalyon медальон
 mejregionalnaya межрегиональная
 meningoensefalit менингоэнцефалит
 meniskektomiya менискэктомия
@@ -484,6 +501,7 @@ mikroges микрогэс
 mikrokalkulyator микрокалькулятор
 mikroproyeksiya микропроекция
 mikrorayon микрорайон
+mitralyeza митральеза
 mkmol мкмоль
 mmol ммоль ммол
 mnojitel множитель множител
@@ -515,6 +533,7 @@ multiplikatsiya мультипликация
 multisessiya мультисессия
 multispektral мультиспектрал
 multispiral мультиспирал
+mustye мустье
 nachalnik начальник
 nachalnika начальника
 nachalnikom начальником
@@ -568,6 +587,7 @@ okonchatelnaya окончательная
 oktabrom октабром
 oktabromdifenil октабромдифенил
 oktabromobifenil октабромобифенил
+olivye оливье
 opredelit определить определит
 opredelyayetsya определяется
 opsion опцион
@@ -588,6 +608,7 @@ oʻznaslelita ўзнаслэлита
 palpator пальпатор
 palto пальто
 panensefalit панэнцефалит
+papye папье
 paraformaldegid параформальдегид
 paralel паралель паралел
 paskal паскаль паскал
@@ -644,6 +665,7 @@ predstavlyat представлять представлят
 predstavlyayutsya представляются
 predvaritelnogo предварительного
 preferensiya преференция
+premyer премьер
 premyera премьера
 prepodavatel преподаватель преподавател
 prezumpsiya презумпция
@@ -683,19 +705,20 @@ puls+ пульс
 pulsar пульсар
 pulsatsiya пульсация
 pulsoksimetriya пульсоксиметрия
-pult пульт
+pult+ пульт
 punksion пункцион
 punksiya пункция
 putsolansement пуцоланцемент
 pyesa пьеса
+pyezo пьезо
 pyezoelektrik пьезоэлектрик
 pyezometr пьезометр
-qatiy қатьий
 qozoqkentsoy қозоқкентсой
 rabitsa рабица
 radiostansiya радиостанция
 raketamodel ракетамодель ракетамодел
 raketnitsa ракетница
+rantye рантье
 rasprostranyayetsya распространяется
 rastitelnogo растительного
 rastitelnoye растительное
@@ -785,7 +808,7 @@ sement цемент
 sementbeton цементбетон
 sementobeton цементобетон
 sennostey ценностей
-senti центи
+senti+ центи
 sentner центнер
 sentr+ центр
 sentra центра
@@ -806,6 +829,7 @@ sex+ цех
 sexlari цехлари
 seziy цезий
 sherst шерсть шерст
+shifonyer шифоньер
 shlakoportlandsement шлакопортландцемент
 shoʻba шўъба
 shpindel шпиндель шпиндел
@@ -840,6 +864,9 @@ silindrsimon цилиндрсимон
 sink цинк
 sinka цинка
 sinklangan цинкланган
+sinklin синклин
+sinkop синкоп
+sinkret синкрет
 sirk+ цирк
 sirkoniy цирконий
 sirkul циркул
@@ -932,7 +959,6 @@ sulfoksilat сульфоксилат
 sulfonilkarbamid сульфонилкарбамид
 sulfurinlangan сульфуринланган
 sultamitsillin сультамициллин
-suniy суньий
 superelita суперэлита
 superkompyuter суперкомпьютер
 supersulfat суперсульфат
@@ -942,11 +968,9 @@ svidetelstva свидетельства
 svidetelstvo свидетельство
 syezd съезд
 syurveyer сюрвейер
-taminot таьминот
-tamirlash таьмирлаш
 tangensial тангенциал
+tantyema тантьема
 tashgres ташгрэс
-tasir таьсир
 tayer тайер
 tedda тэдда
 teddagi тэддаги
@@ -1006,6 +1030,8 @@ utverjdayutsya утверждаются
 uzrtsb узртсб
 vaksina вакцина
 vaksinatsiya вакцинация
+varyete варьете
+vernyer верньер
 videofilm видеофильм
 videokolposkop видеокольпоскоп
 videokonferens видеоконференц
@@ -1013,6 +1039,7 @@ videokonferensaloqa видеоконференцалоқа
 videokonferensiya видеоконференция
 videozapis видеозапись видеозапис
 viklyuchatel виключатель виключател
+vinyetka виньетка
 violonchel виолончель виолончел
 visseral висцерал
 vitrektomiya витрэктомия
@@ -1026,6 +1053,7 @@ voditel водитель водител
 volfram вольфрам
 volt+ вольт
 volyer вольер
+vorobyevit воробьевит
 vozlojit возложить возложит
 vozmojnost возможность возможност
 vulvit вульвит
@@ -1072,5 +1100,5 @@ zemelnogo земельного
 zmeevik змеэвик
 zvenya звенья
 `,
-  "lexuz-core-2026-12-06+medical-2026-12",
+  "lexuz-core-2026-12-06+medical-2026-12+review-2026-12",
 );

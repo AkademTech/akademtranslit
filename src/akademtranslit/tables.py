@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.2"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.3"
 
 # --- the two modifier marks --------------------------------------------------
 #

@@ -21,7 +21,7 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
   });
   assert.equal(lines.join(""), body);
   assert.ok(lexicon.size > 1000);
-  assert.equal(lexicon.source, "lexuz-core-2026-12-06+medical-2026-12");
+  assert.equal(lexicon.source, "lexuz-core-2026-12-06+medical-2026-12+review-2026-12");
   assert.equal(python.match(/^SOURCE = "(.*)"$/mu)[1], lexicon.source);
 });
 

@@ -487,15 +487,15 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06+medical-2026-12"
+    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06+medical-2026-12+review-2026-12"
     for stem, alone, before, _ in table.items():
         assert convert(alone, source=CYRILLIC, target=LATIN_1995) == stem
         assert sum(ch not in "ʻʼ" for ch in stem) >= 3
         assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
-    # puls and serebro are medical stems (0.4.1).
+    # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
     assert [stem for stem, *_, only in table.items() if only] == [
-        "albumin", "mev", "multi", "puls", "seld", "sentr", "serebro", "sex", "sirk", "uns", "volt", "yodid",
-        "yul",
+        "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
+        "volt", "yodid", "yul",
     ]
 
 

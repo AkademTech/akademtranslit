@@ -6,11 +6,14 @@ The 1995 Latin alphabet has no letter for ``ц`` after a consonant, ``ъ``,
 which words have them, so they write реконструксия, обект, автомобил for
 ``rekonstruksiya``, ``obyekt``, ``avtomobil``. Those are data, not rules: the
 table has the stems that lex.uz writes otherwise, the same way in both
-scripts, with their Cyrillic, and, since 0.4.1, medical stems from a list.
+scripts, with their Cyrillic; since 0.4.1, medical stems from a list; and,
+since 0.5.0, what a review of the table took out, added or made take
+suffixes only.
 
 ``tools/build_lexicon.py`` makes the table, :mod:`akademtranslit.lexicon_data`,
-from ``evaluation/lexuz-2026-12/`` and ``evaluation/medical-2026-12/``; its
-docstring and the READMEs there say how. Converting to Cyrillic uses it by
+from ``evaluation/lexuz-2026-12/``, ``evaluation/medical-2026-12/`` and
+``evaluation/lexicon-review-2026-12/``; its docstring and the READMEs there
+say how. Converting to Cyrillic uses it by
 default (``lexicon=True``); ``lexicon=False`` gives the rules alone.
 
 One entry per stem, not per word form: the stem alone and before a suffix,
@@ -117,7 +120,7 @@ _BUILTIN = None
 
 
 def builtin() -> Lexicon:
-    """The table made from lex.uz and the medical stems
+    """The table made from lex.uz, the medical stems and the review
     (:mod:`akademtranslit.lexicon_data`), read on first use."""
     global _BUILTIN
     if _BUILTIN is None:
@@ -131,7 +134,7 @@ def resolve(lexicon):
     """The :class:`Lexicon` that ``lexicon``, the argument of
     :func:`~akademtranslit.convert`, :func:`~akademtranslit.to_cyrillic` and
     :func:`~akademtranslit.validate`, names, or ``None``: ``True`` is the
-    table made from lex.uz and the medical stems, ``False`` none.
+    table made from lex.uz, the medical stems and the review, ``False`` none.
     ``tools/build_lexicon.py`` passes
     a :class:`Lexicon` of its own."""
     if lexicon is True:

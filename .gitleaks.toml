@@ -17,6 +17,14 @@ useDefault = true
 description = "the trap fixture: golden field names"
 targetRules = ["generic-api-key"]
 condition = "AND"
+paths = ['''^js/test/fixtures/traps-0\.5\.0\.json$''']
+regexes = ['''^sort_key_latin_1995$''']
+
+# The same under its 0.4.1 name, which stays in the history.
+[[allowlists]]
+description = "the trap fixture as 0.4.1 named it: golden field names"
+targetRules = ["generic-api-key"]
+condition = "AND"
 paths = ['''^js/test/fixtures/traps-0\.4\.1\.json$''']
 regexes = ['''^sort_key_latin_1995$''']
 
