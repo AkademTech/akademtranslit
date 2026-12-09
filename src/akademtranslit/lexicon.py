@@ -61,7 +61,7 @@ class Lexicon:
     found in a word with ``sh`` there.
     """
 
-    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_length")
+    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start")
 
     def __init__(self, entries: str, source: str = "", prefixes=()) -> None:
         stems = {}
@@ -87,8 +87,12 @@ class Lexicon:
         self.source = source
         #: The first parts of compound words, as given (0.5.0).
         self.prefixes = prefixes
-        # The longest first: the first one a word begins with is the longest.
-        self._by_length = tuple(sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)))
+        # By their first character, the longest first in each group: a word
+        # is compared only with the prefixes that begin as it does.
+        by_start: dict = {}
+        for prefix in sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)):
+            by_start.setdefault(prefix[0], []).append(prefix)
+        self._by_start = {start: tuple(group) for start, group in by_start.items()}
 
     def __len__(self) -> int:
         return len(self._stems)
@@ -138,7 +142,7 @@ class Lexicon:
     def prefixes_of(self, word: str):
         """The prefixes of the table that ``word`` begins with, the longest
         first (0.5.0)."""
-        return [prefix for prefix in self._by_length if word.startswith(prefix)]
+        return [prefix for prefix in self._by_start.get(word[:1], ()) if word.startswith(prefix)]
 
 
 _BUILTIN = None

@@ -529,7 +529,7 @@ export class Lexicon {
   #shortest;
   #longest;
   #prefixes;
-  #byLength;
+  #byStart;
 
   constructor(entries, source = "", prefixes = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
@@ -558,8 +558,14 @@ export class Lexicon {
     this.#longest = lengths.length ? Math.max(...lengths) : 0;
     this.source = String(source);
     this.#prefixes = Object.freeze(given);
-    // The longest first, then by code point, as Python sorts them.
-    this.#byLength = [...new Set(given)].sort((a, b) => b.length - a.length || comparePython(a, b));
+    // By their first character, the longest first in each group, then by
+    // code point, as Python sorts them (lexicon.py, _by_start).
+    const byStart = new Map();
+    for (const prefix of [...new Set(given)].sort((a, b) => b.length - a.length || comparePython(a, b))) {
+      if (!byStart.has(prefix[0])) byStart.set(prefix[0], []);
+      byStart.get(prefix[0]).push(prefix);
+    }
+    this.#byStart = byStart;
     Object.freeze(this);
   }
 
@@ -575,7 +581,7 @@ export class Lexicon {
 
   /** The prefixes that ``word`` begins with, the longest first (0.5.0). */
   prefixesOf(word) {
-    return this.#byLength.filter((prefix) => word.startsWith(prefix));
+    return (this.#byStart.get(word[0]) ?? []).filter((prefix) => word.startsWith(prefix));
   }
 
   /** [alone, beforeSuffix], the Cyrillic of ``stem``, or null. */
