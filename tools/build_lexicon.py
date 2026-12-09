@@ -44,8 +44,20 @@ How the table is made:
    that takes suffixes only, marked ``+`` in the table: ``sex`` (цех) would
    make ``sexrli`` цехрли, while ``sex+`` is found in ``sexlar`` and not in
    ``sexrli``. It stays out if it still changes such a pair.
+6. An entry whose stem is a shorter stem followed by suffixes, with its
+   Cyrillic ending the same way, gives way to the shorter stem (0.4.1):
+   ``aksenti`` (акценти) is ``aksent`` + ``i``, so the table has ``aksent``
+   (акцент), which ``aksent`` alone needs too. The shorter stem is the
+   shortest head that only :data:`akademtranslit.rules.STEM_SUFFIXES`
+   follow, as in step 2, but one that the data need not have as a word. It
+   must pass step 4 on its own forms, leave every form that the table wrote
+   right before as it was (:func:`shorten`), and pass step 5 without taking
+   suffixes only; otherwise the entry stays. Entries that one shorter stem
+   already in the table answers for go. A stem that takes suffixes only
+   stays as it is.
 
-``--report`` lists the stems left out at 4 and 5 and the size of the files.
+``--report`` lists the stems left out at 4 and 5, those step 6 shortened or
+kept, and the size of the files.
 :func:`build` takes a predicate for the pairs it may see, so that
 ``tools/evaluate.py`` can build a table without the held-out stems.
 
@@ -315,6 +327,76 @@ def break_check(entries: list, pairs: list, check: bool = True):
         entries = [entry for entry in entries if entry[0] not in broken]
 
 
+# --- step 6: a shorter stem with suffixes ------------------------------------------------
+
+
+def shorter_stem(entry):
+    """The shorter stem of ``entry`` (step 6), or ``None``: the shortest head
+    of its stem, of :data:`MIN_LETTERS` letters or more, that ends where a
+    letter ends and that only suffixes follow, when the entry's Cyrillic
+    alone ends as the rules write those suffixes (акценти: акцент + и)."""
+    stem, alone, _, _ = entry
+    _, ends = _letters(stem)
+    for end in ends[:-1]:
+        head = stem[:end]
+        if (letters(head) >= MIN_LETTERS and lib.rules.STEM_SUFFIXES.fullmatch(stem, end)
+                and cyrillic_stem(Pair(alone, stem), head) is not None):
+            return head
+    return None
+
+
+def _begins_with(pair: Pair, head: str) -> bool:
+    return any(word.startswith(head) for word, _ in pair.words)
+
+
+def _right(pair: Pair, table) -> bool:
+    return lib.convert(pair.latn, source="latin_1995", target="cyrillic", lexicon=table) == pair.cyrl
+
+
+def shorten(entries: list, pairs: list):
+    """Step 6 on ``entries``, the table after step 5, with ``pairs``, the
+    pairs it was made from. Returns ``(entries, shortened, kept)``:
+    ``shortened`` maps each shorter stem to its entry (``None`` when it was
+    in the table already) and the stems it took the place of; ``kept`` maps
+    each stem that stays to why.
+
+    In the order of the shorter stems, each takes the place of its longer
+    ones only if every pair that a word of begins with it, and that the
+    table wrote right, is still right: so ``ats`` (атс, from ``atslar``) does
+    not, as it would write ``atseton`` атсетон."""
+    stems = {entry[0] for entry in entries}
+    groups = defaultdict(list)
+    for entry in entries:
+        head = None if entry[3] else shorter_stem(entry)
+        if head is not None:
+            groups[head].append(entry)
+    forms = [pair for pair in pairs if pair.consistent and WORD_KEY.fullmatch(pair.latn)]
+    suffixes = lib.rules.STEM_SUFFIXES
+    table = table_of(entries)
+    shortened, kept = {}, {}
+    for head in sorted(groups):
+        longer = groups[head]
+        new = None
+        if head not in stems:
+            mine = [form for form in forms if form.latn.startswith(head) and suffixes.fullmatch(form.latn, len(head))]
+            new, why = decide(head, mine)
+            if new is None:
+                kept.update((entry[0], f"{head}: {why}") for entry in longer)
+                continue
+        trial = sorted([entry for entry in entries if entry not in longer] + ([new] if new else []))
+        trial_table = table_of(trial)
+        lost = [pair for pair in pairs if _begins_with(pair, head) and _right(pair, table)
+                and not _right(pair, trial_table)]
+        if lost:
+            kept.update((entry[0], f"{head}: would write {lost[0].latn} otherwise ({lost[0].cyrl})")
+                        for entry in longer)
+            continue
+        entries, table = trial, trial_table
+        stems = {entry[0] for entry in entries}
+        shortened[head] = (new, [entry[0] for entry in longer])
+    return entries, shortened, kept
+
+
 # --- the table ----------------------------------------------------------------------------
 
 
@@ -327,7 +409,10 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     ``rules``, the stems left out there because the rules already write
     most of their forms right; ``broken``, stem -> a pair it changed even
     taking suffixes only (step 5); ``suffixes_only``, the stems that take
-    suffixes only; ``candidates``, the number of candidate stems.
+    suffixes only; ``candidates``, the number of candidate stems;
+    ``shortened``, a shorter stem -> its entry (``None`` if it was in the
+    table already) and the stems it took the place of, and ``kept``, a stem
+    that step 6 left as it was -> why.
     """
     seen = [pair for pair in pairs if keep is None or keep(pair)]
     words = defaultdict(list)
@@ -355,8 +440,23 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     retry = [decided[stem][:3] + (True,) for stem in sorted(broken)]
     if retry:
         entries, broken = break_check(sorted(entries + retry), seen, check)
+    # Step 6: a shorter stem takes the place of its longer ones, and gives it
+    # back if it changes a pair even so (step 5), rather than take suffixes
+    # only.
+    entries, shortened, kept = shorten(entries, seen)
+    while True:
+        entries, more = break_check(entries, seen, check)
+        back = sorted(stem for stem in more if stem in shortened)
+        broken.update((stem, pair) for stem, pair in more.items() if stem not in shortened)
+        if not back:
+            break
+        for stem in back:
+            new, longer = shortened.pop(stem)
+            entries = sorted(entries + [entry for entry in decided.values() if entry[0] in longer])
+            kept.update((old, f"{stem}: changes {more[stem].latn} ({more[stem].cyrl})") for old in longer)
     return {"entries": entries, "uncertain": uncertain, "rules": rules, "broken": broken,
-            "suffixes_only": sorted(entry[0] for entry in entries if entry[3]), "candidates": len(candidates)}
+            "suffixes_only": sorted(entry[0] for entry in entries if entry[3]), "candidates": len(candidates),
+            "shortened": shortened, "kept": kept}
 
 
 # --- the files ----------------------------------------------------------------------------
@@ -435,6 +535,13 @@ def report(result: dict, pairs: list) -> None:
     print("\nleft out by the break check, even taking suffixes only (step 5):")
     for stem, pair in sorted(result["broken"].items()):
         print(f"  {stem} [{_occurrences(stem, pairs)}]: {pair.latn} -> {pair.cyrl}")
+    print(f"\na shorter stem in place of longer ones (step 6): {len(result['shortened'])}")
+    for head, (new, longer) in sorted(result["shortened"].items()):
+        cyrillic = "in the table already" if new is None else " ".join(dict.fromkeys(new[1:3]))
+        print(f"  {head} ({cyrillic}): {', '.join(longer)}")
+    print(f"\nleft as they were by step 6: {len(result['kept'])}")
+    for stem, why in sorted(result["kept"].items()):
+        print(f"  {stem}: {why}")
 
 
 def _occurrences(stem: str, pairs: list) -> int:

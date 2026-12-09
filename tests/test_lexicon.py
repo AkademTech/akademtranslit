@@ -187,6 +187,46 @@ def test_a_word_of_the_stem_in_a_compound_is_not_another_stem(bl):
     assert entries(bl, rows) == {"avtomobil": ("автомобиль", "автомобил")}
 
 
+def test_an_entry_gives_way_to_a_shorter_stem(bl):
+    # Step 6: the data have aksenti, not aksent, so aksenti is its own stem;
+    # it is aksent + i, and акценти is акцент + и.
+    result = build(bl, [("акценти", "aksenti", "word", 5, 3)])
+    assert result["entries"] == [("aksent", "акцент", "акцент", False)]
+    assert result["shortened"] == {"aksent": (("aksent", "акцент", "акцент", False), ["aksenti"])}
+    table = bl.table_of(result["entries"])
+    for latin, cyrillic in (("aksent", "акцент"), ("aksenti", "акценти"), ("aksentlar", "акцентлар")):
+        assert convert(latin, source=LATIN_1995, target=CYRILLIC, lexicon=table) == cyrillic
+
+
+def test_a_shorter_stem_that_changes_a_word_the_table_wrote_right_is_not_taken(bl):
+    # ats (атс) would write atseton атсетон, which the rules write ацетон.
+    rows = [("атслар", "atslar", "word", 5, 3), ("ацетон", "atseton", "word", 10, 3)]
+    result = build(bl, rows)
+    assert result["entries"] == [("atslar", "атслар", "атслар", False)]
+    assert result["shortened"] == {} and result["kept"]["atslar"].startswith("ats: ")
+
+
+def test_a_shorter_stem_needs_the_votes_of_its_forms(bl):
+    # introdyuser: интродюсер 6, интродьюсер 4 -- below 90 %.
+    rows = [("интродьюсерлар", "introdyuserlar", "word", 4, 3), ("интродюсери", "introdyuseri", "word", 6, 3)]
+    result = build(bl, rows)
+    assert [entry[0] for entry in result["entries"]] == ["introdyuserlar"]
+    assert result["kept"]["introdyuserlar"].startswith("introdyuser: stem: ")
+
+
+def test_the_shorter_stem(bl):
+    assert bl.shorter_stem(("aksenti", "акценти", "акценти", False)) == "aksent"
+    assert bl.shorter_stem(("kulturalari", "культуралари", "культуралари", False)) == "kultura"  # the shortest
+    assert bl.shorter_stem(("osi", "оси", "оси", False)) is None  # os has two letters
+    assert bl.shorter_stem(("albomi", "альбомы", "альбомы", False)) is None  # ы is not и
+    assert bl.shorter_stem(("sentr", "центр", "центр", False)) is None  # r is no suffix
+
+
+def test_a_stem_that_takes_suffixes_only_does_not_give_way(bl):
+    entries = [("aksenti", "акценти", "акценти", True)]
+    assert bl.shorten(entries, []) == (entries, {}, {})
+
+
 def test_the_files_are_written_from_one_list(bl):
     rows = [("автомобиль", "avtomobil", "word", 100, 10), ("объект", "obyekt", "word", 100, 10)]
     found = build(bl, rows)["entries"]

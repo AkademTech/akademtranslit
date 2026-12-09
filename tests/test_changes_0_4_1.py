@@ -3,6 +3,9 @@
 * A: ``t`` before the suffixes ``-simon`` and ``-siz`` is т + с, with more
   suffixes after them (otsimon -> отсимон, rahatsizlantiradi ->
   раҳатсизлантиради); ц stays ц elsewhere.
+* B: an entry of the table that is a shorter stem and suffixes gives way to
+  the shorter stem (aksenti -> aksent, so aksent is акцент too), unless that
+  would change a word the table wrote right.
 
 ``js/test/changes-0.4.1.test.js`` has the same tables for the JavaScript port.
 """
@@ -110,3 +113,50 @@ def test_ts_is_still_ts_in_loans(latin, cyrillic, lexicon):
 def test_ts_is_still_ts_with_the_table(latin, cyrillic, source):
     text = latin if source == LATIN_1995 else latin_2026(latin)
     assert convert(text, source=source, target=CYRILLIC) == cyrillic
+
+
+# --- B: a stem of the table and its form without suffixes ------------------------------
+
+# The table had aksenti (акценти), not aksent: aksent was аксент. Now the
+# shorter stem is the entry, and both are акцент... (tools/build_lexicon.py,
+# step 6).
+SHORTER_STEMS = [
+    ("aksent", "акцент"),
+    ("aksenti", "акценти"),
+    ("aksentlar", "акцентлар"),
+    ("Aksentni", "Акцентни"),
+    ("kultura", "культура"),
+    ("kulturasi", "культураси"),
+    ("kulturani", "культурани"),
+    ("distansiya", "дистанция"),
+    ("proporsiyalarni", "пропорцияларни"),
+]
+
+# A shorter stem that would change a word the table wrote right is not
+# taken: ats (атс) would write atseton атсетон, sent (цент) sentabr
+# центабр, konk (коньк) konkurs конькурс. The longer entries stay.
+SHORTER_STEMS_NOT_TAKEN = [
+    ("atslar", "атслар"),
+    ("atseton", "ацетон"),
+    ("senti", "центи"),
+    ("sentabr", "сентябрь"),
+    ("konki", "коньки"),
+    ("konkurs", "конкурс"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", SHORTER_STEMS + SHORTER_STEMS_NOT_TAKEN)
+@pytest.mark.parametrize("source", LATIN)
+def test_a_shorter_stem_of_the_table(latin, cyrillic, source):
+    text = latin if source == LATIN_1995 else latin_2026(latin)
+    assert convert(text, source=source, target=CYRILLIC) == cyrillic
+    assert to_cyrillic(text) == cyrillic
+
+
+def test_the_shorter_stem_is_the_entry():
+    from akademtranslit.lexicon import builtin
+
+    table = builtin()
+    assert table.get("aksent") == ("акцент", "акцент") and table.get("aksenti") is None
+    assert table.get("kultura") == ("культура", "культура") and table.get("kulturasi") is None
+    assert table.get("ats") is None and table.get("atslar") == ("атслар", "атслар")

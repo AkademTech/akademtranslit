@@ -777,7 +777,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,058 stems, made from the words that
+library keeps them as data: a table of 1,041 stems, made from the words that
 lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
@@ -808,7 +808,11 @@ Cyrillic, alone and before a suffix, and a form that agrees is in at least 3
 documents; an abbreviation makes no entry but counts in the vote; and it
 leaves out a stem that would change a word of another stem that the rules
 get right. So `neft` stays `нефт`: lex.uz writes нефть 3,014 times and нефт
-476 times; and `mat` stays `мат` (235 times, against мать 5). `tools/build_lexicon.py
+476 times; and `mat` stays `мат` (235 times, against мать 5). Since 0.4.1 an
+entry that is a shorter stem and suffixes gives way to the shorter stem
+when it passes the same checks and changes no word the table wrote right:
+the data have `aksenti` (акценти) but not `aksent`, and the table has
+`aksent` → `акцент`. `tools/build_lexicon.py
 --check`, run in CI, makes the table again and compares; `--report` lists what
 was left out.
 

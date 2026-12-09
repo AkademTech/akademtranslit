@@ -2,7 +2,8 @@
 // with the same tables).
 //
 // A: t before the suffixes -simon and -siz is т + с, with more suffixes after
-// them; ц stays ц elsewhere.
+// them; ц stays ц elsewhere. B: an entry of the table that is a shorter stem
+// and suffixes gives way to the shorter stem (aksenti -> aksent).
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -88,6 +89,48 @@ test("A: t before -simon and -siz, auto and back", () => {
     assert.equal(toCyrillic(`Matnda ${latin} soʻzi`), `Матнда ${cyrillic} сўзи`, latin);
     assert.equal(toLatin(cyrillic, LATIN_1995), latin, cyrillic);
   }
+});
+
+// --- B: a stem of the table and its form without suffixes ------------------------------
+
+const SHORTER_STEMS = [
+  ["aksent", "акцент"],
+  ["aksenti", "акценти"],
+  ["aksentlar", "акцентлар"],
+  ["Aksentni", "Акцентни"],
+  ["kultura", "культура"],
+  ["kulturasi", "культураси"],
+  ["kulturani", "культурани"],
+  ["distansiya", "дистанция"],
+  ["proporsiyalarni", "пропорцияларни"],
+];
+
+const SHORTER_STEMS_NOT_TAKEN = [
+  ["atslar", "атслар"],
+  ["atseton", "ацетон"],
+  ["senti", "центи"],
+  ["sentabr", "сентябрь"],
+  ["konki", "коньки"],
+  ["konkurs", "конкурс"],
+];
+
+test("B: a shorter stem of the table", () => {
+  for (const [latin, cyrillic] of [...SHORTER_STEMS, ...SHORTER_STEMS_NOT_TAKEN]) {
+    for (const source of LATIN) {
+      const text = source === LATIN_1995 ? latin : latin2026(latin);
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, text);
+      assert.equal(toCyrillic(text), cyrillic, text);
+    }
+  }
+});
+
+test("B: the shorter stem is the entry", () => {
+  assert.deepEqual(lexicon.get("aksent"), ["акцент", "акцент"]);
+  assert.equal(lexicon.get("aksenti"), null);
+  assert.deepEqual(lexicon.get("kultura"), ["культура", "культура"]);
+  assert.equal(lexicon.get("kulturasi"), null);
+  assert.equal(lexicon.get("ats"), null);
+  assert.deepEqual(lexicon.get("atslar"), ["атслар", "атслар"]);
 });
 
 test("A: ts is still ц in loans", () => {
