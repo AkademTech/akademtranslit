@@ -9,6 +9,7 @@ two table files are what the data and the rules give.
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 
 import pytest
@@ -509,3 +510,6 @@ def test_the_javascript_table_has_the_same_entries():
         else f"{stem}{'+' if only else ''} {alone} {before}\n"
         for stem, alone, before, only in builtin().items()
     )
+    # The prefixes of compound words (0.5.0), the third argument of Lexicon.
+    array = js[js.index("  [\n", js.index("`,\n")):js.index("  ],\n);")]
+    assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49

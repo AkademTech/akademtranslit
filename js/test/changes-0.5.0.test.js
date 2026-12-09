@@ -1,0 +1,168 @@
+// Changes in 0.5.0 (as tests/test_changes_0_5_0.py for the Python library,
+// with the same tables).
+//
+// A: a review of the table (evaluation/lexicon-review-2026-12/review.tsv)
+// takes six stems out, makes two take suffixes only and adds 33; the first
+// parts of compound words (prefixes.tsv) let a stem of the table be found
+// after them: fotoobyektiv -> фотообъектив.
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import * as lib from "../src/index.js";
+import { CYRILLIC, LATIN_1995, LATIN_2026 } from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
+import { Lexicon, lexiconWordToCyrillic } from "../src/rules.js";
+
+// Python writes Cyrillic with the table of stems by default; so does the port, given it.
+const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
+const toCyrillic = (text, options) => lib.toCyrillic(text, { lexicon, ...options });
+const latin2026 = (latin) => lib.convert(latin, LATIN_1995, LATIN_2026);
+const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+
+const LATIN = [LATIN_1995, LATIN_2026];
+
+/** The rows of a TSV file of the review, after its # lines and header. */
+function rows(name) {
+  const text = readFileSync(new URL(`../../evaluation/lexicon-review-2026-12/${name}`, import.meta.url), "utf8");
+  let header = null;
+  const out = [];
+  for (const line of text.split("\n")) {
+    if (!line || line.startsWith("#")) continue;
+    const fields = line.split("\t");
+    if (header === null) header = fields;
+    else out.push(Object.fromEntries(header.map((key, i) => [key, fields[i]])));
+  }
+  return out;
+}
+
+// --- A: the review of the table --------------------------------------------------------
+
+const REVIEW = rows("review.tsv");
+const ADDED = REVIEW.filter((row) => row.action === "add");
+
+test("A: the review file", () => {
+  assert.equal(REVIEW.length, 41);
+  assert.deepEqual(
+    REVIEW.filter((row) => row.action === "drop").map((row) => row.latn),
+    ["tasir", "mamuriy", "taminot", "tamirlash", "qatiy", "suniy"],
+  );
+  assert.deepEqual(REVIEW.filter((row) => row.action === "suffixes").map((row) => row.latn), ["senti", "pult"]);
+  assert.equal(ADDED.length, 33);
+});
+
+test("A: every added row", () => {
+  for (const { latn, cyrl } of ADDED) {
+    assert.equal(lib.convert(cyrl, CYRILLIC, LATIN_1995, { protect: false }), latn, latn);
+    assert.equal(convert(latn, LATIN_1995, CYRILLIC), cyrl, latn);
+    assert.equal(convert(capitalize(latn), LATIN_1995, CYRILLIC), capitalize(cyrl), latn);
+    assert.equal(convert(latin2026(latn), LATIN_2026, CYRILLIC), cyrl, latn);
+    assert.equal(toCyrillic(latn), cyrl, latn);
+  }
+});
+
+test("A: the review in the table", () => {
+  const stems = new Map(lexicon.items().map(([stem, ...rest]) => [stem, rest]));
+  for (const row of REVIEW) {
+    if (row.action === "drop") assert.equal(stems.has(row.latn), false, row.latn);
+    else if (row.action === "suffixes") assert.equal(stems.get(row.latn)[2], true, row.latn);
+    else assert.deepEqual(stems.get(row.latn), [row.cyrl, row.cyrl, false], row.latn);
+  }
+});
+
+const REVIEW_WORDS = [
+  ["tasir-tusur", "тасир-тусур"],
+  ["mamuriy", "мамурий"],
+  ["sentimental", "сентиментал"],
+  ["pultopar", "пултопар"],
+  ["pultlari", "пультлари"],
+  ["sinkretik", "синкретик"],
+  ["sink", "цинк"],
+  ["sinklinal", "синклинал"],
+  ["sinkopa", "синкопа"],
+  ["konkistadorlar", "конкистадорлар"],
+  ["konkida", "конькида"],
+  ["premyer-ministr", "премьер-министр"],
+  ["atelye", "ателье"],
+  ["felyeton", "фельетон"],
+  ["oqyelka", "оқелка"],
+  ["gulyetim", "гулетим"],
+];
+
+test("A: the review on words", () => {
+  for (const [latin, cyrillic] of REVIEW_WORDS) {
+    for (const source of LATIN) {
+      const text = source === LATIN_1995 ? latin : latin2026(latin);
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, `${source} ${latin}`);
+    }
+  }
+});
+
+// --- A: the prefixes of compound words ------------------------------------------------
+
+const COMPOUNDS = [
+  ["fotoobyektiv", "фотообъектив"],
+  ["kinopremyera", "кинопремьера"],
+  ["avtoinspeksiya", "автоинспекция"],
+  ["aerostansiya", "аэростанция"],
+  ["ultrafiltr", "ультрафильтр"],
+  ["teleintervyu", "телеинтервью"],
+  ["Fotoobyektivlar", "Фотообъективлар"],
+  ["KINOPREMYERA", "КИНОПРЕМЬЕРА"],
+];
+
+const NOT_COMPOUNDS = [
+  ["telefon", "телефон"],
+  ["avtobus", "автобус"],
+  ["antiqa", "антиқа"],
+  ["geolog", "геолог"],
+  ["postda", "постда"],
+  ["avtomobil", "автомобиль"],
+  ["transport", "транспорт"],
+  ["monopoliya", "монополия"],
+  ["biologiya", "биология"],
+  ["geosinklinal", "геосинклинал"],
+];
+
+test("A: compounds", () => {
+  for (const [latin, cyrillic] of [...COMPOUNDS, ...NOT_COMPOUNDS]) {
+    for (const source of LATIN) {
+      const text = source === LATIN_1995 ? latin : latin2026(latin);
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, `${source} ${latin}`);
+    }
+  }
+});
+
+test("A: the table has the prefixes of the file; a Lexicon of one's own has none", () => {
+  assert.deepEqual([...lexicon.prefixes], rows("prefixes.tsv").map((row) => row.prefix));
+  assert.ok(Object.isFrozen(lexicon.prefixes));
+  const table = new Lexicon("obyekt объект\n");
+  assert.deepEqual([...table.prefixes], []);
+  assert.equal(lexiconWordToCyrillic("fotoobyektiv", table), "фотообектив");
+  assert.equal(lexiconWordToCyrillic("fotoobyektiv", new Lexicon("obyekt объект\n", "", ["foto"])), "фотообъектив");
+  assert.throws(() => new Lexicon("", "", "foto"), TypeError);
+  assert.throws(() => new Lexicon("", "", ["foto", ""]), TypeError);
+  assert.throws(() => new Lexicon("", "", ["foto", 1]), TypeError);
+});
+
+const COMPOUND_RULE = [
+  ["ultra ультра\nfiltr фильтр\n", ["ultra"], "ultrafiltr", "ультрафильтр"],
+  ["filtr фильтр\n", ["elektro"], "elektrofiltr", "электрофильтр"],
+  ["bust бюст\n", ["avto"], "avtobust", "автобюст"],
+  ["bus бусс\n", ["avto"], "avtobus", "автобус"],
+  ["avtomobil автомобиль\nmobil мобил\n", ["avto"], "avtomobil", "автомобиль"],
+  ["sex+ цех\n", ["mini"], "minisexlar", "миницехлар"],
+  ["sex+ цех\n", ["mini"], "minisexrli", "минисехрли"],
+  ["hoxlik ҳохлик\n", ["mas"], "mashoxlik", "машохлик"],
+  ["hoxlik ҳохлик\n", ["ma"], "mahoxlik", "маҳохлик"],
+  ["obyekt объект\n", ["foto", "fotoo"], "fotoobyekt", "фотообъект"],
+  ["sink цинк\n", ["geo"], "geosinklinal", "геоцинклинал"],
+  ["sink цинк\nsinklin синклин\n", ["geo"], "geosinklinal", "геосинклинал"],
+];
+
+test("A: the compound rule", () => {
+  for (const [entries, prefixes, word, cyrillic] of COMPOUND_RULE) {
+    assert.equal(lexiconWordToCyrillic(word, new Lexicon(entries, "test", prefixes)), cyrillic, word);
+  }
+});
