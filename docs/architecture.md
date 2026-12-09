@@ -47,7 +47,8 @@ no library module imports it. `tests/test_privacy.py` pins both.
   `re`.
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
-  and `validate`. `lexicon_data.py` is the table made from lex.uz, written
+  and `validate`. `lexicon_data.py` is the table made from lex.uz and the
+  medical stems (`evaluation/`), written
   by `tools/build_lexicon.py`; `lexicon.builtin()` reads it on first use. It
   uses `rules` (`STEM_SUFFIXES`).
 - `normalize.py` has `normalize`, `fold_cyrillic`, `fold_latin_2026` and

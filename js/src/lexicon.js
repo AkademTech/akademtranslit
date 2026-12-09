@@ -1,6 +1,8 @@
-// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
+// list of medical stems.
 //
-// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz:
+// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz
+// and evaluation/medical-2026-12/stems.tsv:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
@@ -11,7 +13,7 @@
 
 import { Lexicon } from "./rules.js";
 
-/** The table made from lex.uz (1041 stems). */
+/** The table made from lex.uz and the medical stems (1055 stems). */
 export const lexicon = new Lexicon(
   `\
 absess абцесс
@@ -48,6 +50,7 @@ alkogolnogo алкогольного
 almanax альманах
 alpinist альпинист
 alpinizm альпинизм
+alsgeymer альцгеймер
 alternativ альтернатив
 amalgama амальгама
 andezibazalt андезибазальт
@@ -130,6 +133,7 @@ dezinseksiya дезинсекция
 dibrometil дибромэтил
 dibromtetraftoretan дибромтетрафторэтан
 dietiletilfosfonat диэтилэтилфосфонат
+differensi дифференци
 differensial дифференциал
 differensiatsiya дифференциация
 differensiya дифференция
@@ -184,6 +188,7 @@ emulgator эмульгатор
 emulgatsiyalanmagan эмульгацияланмаган
 emulsion эмульсион
 emulsiya эмульсия
+endarterektomiya эндартерэктомия
 ensefalit энцефалит
 ensefalomiyelit энцефаломиелит
 ensefalopatiya энцефалопатия
@@ -391,6 +396,7 @@ konstruksion конструкцион
 konstruksiya конструкция
 konstruksiyalangan конструкцияланган
 konstruksiyaviy конструкциявий
+konsult консульт
 konsultant консультант
 konsultativ консультатив
 konsultatsion консультацион
@@ -402,6 +408,7 @@ konvension конвенцион
 konvensiya конвенция
 konvergensiya конвергенция
 konveyer конвейер
+konvulsiya конвульсия
 konyak коньяк
 konyuktival конъюктивал
 konyuktivit конъюктивит
@@ -477,6 +484,7 @@ mikroges микрогэс
 mikrokalkulyator микрокалькулятор
 mikroproyeksiya микропроекция
 mikrorayon микрорайон
+mkmol мкмоль
 mmol ммоль ммол
 mnojitel множитель множител
 modelyer модельер
@@ -485,6 +493,7 @@ molbert мольберт
 molva мольва
 motokultivator мотокультиватор
 mozaitsizm мозаицизм
+moʻjiza мўъжиза
 moʻtabar мўътабар
 moʻtadil мўътадил
 mukovissedoz муковисцедоз
@@ -670,6 +679,7 @@ pulmonolog пульмонолог
 pulmonologik пульмонологик
 pulmonologiya пульмонология
 pulpit пульпит
+puls+ пульс
 pulsar пульсар
 pulsatsiya пульсация
 pulsoksimetriya пульсоксиметрия
@@ -748,6 +758,7 @@ samostoyatelnogo самостоятельного
 sanksiya санкция
 sanksiyalanmagan санкцияланмаган
 sanksiyaviy санкциявий
+sefalosporin цефалоспорин
 sefazolin цефазолин
 sefep цефеп
 sefozalin цефозалин
@@ -788,6 +799,8 @@ sentrovka центровка
 sentru центру
 senzura цензура
 seolit цеолит
+serebral церебрал
+serebro+ церебро
 sesarka цесарка
 sex+ цех
 sexlari цехлари
@@ -829,6 +842,7 @@ sinka цинка
 sinklangan цинкланган
 sirk+ цирк
 sirkoniy цирконий
+sirkul циркул
 sirkulyar циркуляр
 sirkulyatsion циркуляцион
 sirkulyatsiya циркуляция
@@ -972,6 +986,7 @@ ugol уголь угол
 ugor угорь угор
 ukazat указать указат
 ulnar ульнар
+ultra ультра
 ultrabinafsha ультрабинафша
 ultratovush ультратовуш
 umivalnik умивальник
@@ -1000,6 +1015,7 @@ videozapis видеозапись видеозапис
 viklyuchatel виключатель виключател
 violonchel виолончель виолончел
 visseral висцерал
+vitrektomiya витрэктомия
 vklyuchayutsya включаются
 vklyuchitelno включительно
 vladelsa владельца
@@ -1056,5 +1072,5 @@ zemelnogo земельного
 zmeevik змеэвик
 zvenya звенья
 `,
-  "lexuz-core-2026-12-06",
+  "lexuz-core-2026-12-06+medical-2026-12",
 );

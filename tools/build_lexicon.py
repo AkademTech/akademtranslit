@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
+list of medical stems.
 
     python tools/build_lexicon.py --write    # write the table, in Python and in JavaScript
     python tools/build_lexicon.py --check    # exit 1 if the files differ from a fresh build
@@ -7,7 +8,9 @@
 
 The data is ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz`` (see the
 README there): Cyrillic and 1995 Latin word forms that lex.uz pairs, with how
-often they occur and in how many documents. One list of entries is written
+often they occur and in how many documents; and, since 0.4.1,
+``evaluation/medical-2026-12/stems.tsv``, medical stems with their Cyrillic
+(step 7). One list of entries is written
 twice, as ``src/akademtranslit/lexicon_data.py`` and ``js/src/lexicon.js``;
 :mod:`akademtranslit.lexicon` says how the library uses it.
 
@@ -55,9 +58,14 @@ How the table is made:
    suffixes only; otherwise the entry stays. Entries that one shorter stem
    already in the table answers for go. A stem that takes suffixes only
    stays as it is.
+7. The medical stems come after, each as given (0.4.1, :func:`add_medical`):
+   a row makes an entry when its Latin is the 1995 spelling of its Cyrillic,
+   the rules and the table from lex.uz write it otherwise, and it passes
+   step 5 on the lex.uz pairs, taking suffixes only if it must. Where lex.uz
+   has an entry for the same stem with other Cyrillic, lex.uz's stays.
 
 ``--report`` lists the stems left out at 4 and 5, those step 6 shortened or
-kept, and the size of the files.
+kept, what step 7 made of each medical row, and the size of the files.
 :func:`build` takes a predicate for the pairs it may see, so that
 ``tools/evaluate.py`` can build a table without the held-out stems.
 
@@ -76,7 +84,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
-SOURCE = "lexuz-core-2026-12-06"
+MEDICAL = REPO / "evaluation" / "medical-2026-12" / "stems.tsv"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12"
 PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
 JS_FILE = REPO / "js" / "src" / "lexicon.js"
 
@@ -140,6 +149,24 @@ def read_pairs(path: Path = DATA) -> list:
                 continue
             row = dict(zip(header, fields))
             pairs.append(Pair(row["cyrl"], row["latn"], row["kind"], int(row["count"]), int(row["docs"]), row))
+    return pairs
+
+
+def read_medical(path: Path = MEDICAL) -> list:
+    """The rows of the medical stems at ``path`` (step 7) as pairs of kind
+    ``medical``, after its ``#`` lines and header; ``row`` has the status."""
+    pairs = []
+    with open(path, encoding="utf-8", newline="\n") as f:
+        header = None
+        for line in f:
+            if line.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if header is None:
+                header = fields
+                continue
+            row = dict(zip(header, fields))
+            pairs.append(Pair(row["cyrl"], row["latn"], "medical", 0, 0, row))
     return pairs
 
 
@@ -397,10 +424,57 @@ def shorten(entries: list, pairs: list):
     return entries, shortened, kept
 
 
+# --- step 7: the medical stems ----------------------------------------------------------------
+
+
+def add_medical(entries: list, pairs: list, medical: list, check: bool = True):
+    """Step 7 (0.4.1): ``entries``, the table made from ``pairs`` (lex.uz),
+    with entries from ``medical``, the rows of :func:`read_medical`.
+
+    A row makes an entry ``(latn, cyrl, cyrl, False)`` when (1) its Latin is
+    the 1995 spelling of its Cyrillic, ``convert(cyrl, protect=False)``; (2)
+    the rules and the lex.uz table write it otherwise; and (3) it passes
+    step 5 as an entry from lex.uz does: one that changes a pair of lex.uz
+    is tried again taking suffixes only, and left out if it still does.
+    Where lex.uz has an entry for the same stem, lex.uz's stays.
+
+    Returns ``(entries, report)``: ``report`` has the rows by what became of
+    them -- ``not_1995``, ``right``, ``conflicts`` (with the lex.uz entry),
+    ``short``, ``added`` (the stems), ``suffixes_only`` and ``broken`` (stem
+    -> a pair of lex.uz it changed even taking suffixes only)."""
+    report = {"not_1995": [], "right": [], "conflicts": [], "short": [], "added": [], "suffixes_only": [],
+              "broken": {}}
+    if not medical:
+        return entries, report
+    lexuz = {entry[0]: entry for entry in entries}
+    table = table_of(entries)
+    new = []
+    for row in medical:
+        if lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False) != row.latn:
+            report["not_1995"].append(row)
+        elif _right(row, table):
+            report["right"].append(row)
+        elif row.latn in lexuz:
+            report["conflicts"].append((row, lexuz[row.latn]))
+        elif letters(row.latn) < MIN_LETTERS:
+            report["short"].append(row)
+        else:
+            new.append((row.latn, row.cyrl, row.cyrl, False))
+    mine = {entry[0] for entry in new}
+    combined, broken = break_check(sorted(entries + new), pairs, check)
+    retry = [entry[:3] + (True,) for entry in new if entry[0] in broken]
+    if retry:
+        combined, broken = break_check(sorted(combined + retry), pairs, check)
+    report["broken"] = broken
+    report["added"] = sorted(entry[0] for entry in combined if entry[0] in mine)
+    report["suffixes_only"] = sorted(entry[0] for entry in combined if entry[0] in mine and entry[3])
+    return combined, report
+
+
 # --- the table ----------------------------------------------------------------------------
 
 
-def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = True) -> dict:
+def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = True, medical=()) -> dict:
     """The table from ``pairs``, :func:`prepare` d, seeing only those that
     ``keep`` accepts (all, if it is ``None``).
 
@@ -412,7 +486,8 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     suffixes only; ``candidates``, the number of candidate stems;
     ``shortened``, a shorter stem -> its entry (``None`` if it was in the
     table already) and the stems it took the place of, and ``kept``, a stem
-    that step 6 left as it was -> why.
+    that step 6 left as it was -> why; ``medical``, what step 7 made of
+    ``medical``, the rows of :func:`read_medical` (none by default).
     """
     seen = [pair for pair in pairs if keep is None or keep(pair)]
     words = defaultdict(list)
@@ -454,18 +529,22 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
             new, longer = shortened.pop(stem)
             entries = sorted(entries + [entry for entry in decided.values() if entry[0] in longer])
             kept.update((old, f"{stem}: changes {more[stem].latn} ({more[stem].cyrl})") for old in longer)
+    # Step 7: the medical stems, after the table from lex.uz.
+    entries, from_medical = add_medical(entries, seen, list(medical), check)
     return {"entries": entries, "uncertain": uncertain, "rules": rules, "broken": broken,
             "suffixes_only": sorted(entry[0] for entry in entries if entry[3]), "candidates": len(candidates),
-            "shortened": shortened, "kept": kept}
+            "shortened": shortened, "kept": kept, "medical": from_medical}
 
 
 # --- the files ----------------------------------------------------------------------------
 
 _PYTHON_HEAD = '''\
-"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+"""The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
+list of medical stems.
 
 Made by ``tools/build_lexicon.py`` from
-``evaluation/lexuz-2026-12/{data}``: do not edit, run
+``evaluation/lexuz-2026-12/{data}`` and
+``evaluation/medical-2026-12/{medical}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
 alone and, if it differs, before a suffix; ``+`` after a stem that takes
@@ -478,9 +557,11 @@ ENTRIES = """\\
 '''
 
 _JS_HEAD = """\
-// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs.
+// The Latin -> Cyrillic exceptions table, made from lex.uz word pairs and a
+// list of medical stems.
 //
-// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data}:
+// Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data}
+// and evaluation/medical-2026-12/{medical}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
@@ -491,7 +572,7 @@ _JS_HEAD = """\
 
 import {{ Lexicon }} from "./rules.js";
 
-/** The table made from lex.uz ({count} stems). */
+/** The table made from lex.uz and the medical stems ({count} stems). */
 export const lexicon = new Lexicon(
   `\\
 """
@@ -499,12 +580,13 @@ export const lexicon = new Lexicon(
 
 def python_text(entries: list) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return _PYTHON_HEAD.format(data=DATA.name, source=SOURCE) + body + '"""\n'
+    return _PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, source=SOURCE) + body + '"""\n'
 
 
 def js_text(entries: list) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return _JS_HEAD.format(data=DATA.name, count=len(entries)) + body + f'`,\n  "{SOURCE}",\n);\n'
+    return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, count=len(entries)) + body
+            + f'`,\n  "{SOURCE}",\n);\n')
 
 
 def report(result: dict, pairs: list) -> None:
@@ -542,6 +624,24 @@ def report(result: dict, pairs: list) -> None:
     print(f"\nleft as they were by step 6: {len(result['kept'])}")
     for stem, why in sorted(result["kept"].items()):
         print(f"  {stem}: {why}")
+    medical = result["medical"]
+    print(f"\nthe medical stems (step 7): {MEDICAL.relative_to(REPO)}")
+    print(f"  not the 1995 spelling of their Cyrillic: {len(medical['not_1995'])}")
+    for row in medical["not_1995"]:
+        back = lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False)
+        print(f"    {row.latn} {row.cyrl}: the 1995 spelling is {back}")
+    print(f"  right already, by the rules or the lex.uz table: {len(medical['right'])}")
+    print(f"  lex.uz has the stem with other Cyrillic, and its entry stays: {len(medical['conflicts'])}")
+    for row, entry in medical["conflicts"]:
+        print(f"    {row.latn} {row.cyrl}: lex.uz {' '.join(dict.fromkeys(entry[1:3]))}")
+    print(f"  shorter than {MIN_LETTERS} letters: {len(medical['short'])}")
+    for row in medical["short"]:
+        print(f"    {row.latn} {row.cyrl}")
+    print(f"  entries: {len(medical['added'])}, of them taking suffixes only: {len(medical['suffixes_only'])}")
+    print("    " + ", ".join(stem + ("+" if stem in medical["suffixes_only"] else "") for stem in medical["added"]))
+    print(f"  left out by the break check, even taking suffixes only: {len(medical['broken'])}")
+    for stem, pair in sorted(medical["broken"].items()):
+        print(f"    {stem}: {pair.latn} -> {pair.cyrl}")
 
 
 def _occurrences(stem: str, pairs: list) -> int:
@@ -557,7 +657,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     load_library()
     pairs = prepare(read_pairs())
-    result = build(pairs)
+    result = build(pairs, medical=read_medical())
     texts = {PYTHON_FILE: python_text(result["entries"]), JS_FILE: js_text(result["entries"])}
     if args.write:
         for path, text in texts.items():

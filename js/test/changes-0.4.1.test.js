@@ -5,9 +5,10 @@
 // them; ц stays ц elsewhere. B: an entry of the table that is a shorter stem
 // and suffixes gives way to the shorter stem (aksenti -> aksent). C: one I, V
 // or X before tip, trimestr, davr, faza or juft is a numeral. D: a bare domain
-// may end in .int.
+// may end in .int. E: the table has entries from a list of medical stems too.
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import * as lib from "../src/index.js";
@@ -125,6 +126,77 @@ test("B: a shorter stem of the table", () => {
       assert.equal(toCyrillic(text), cyrillic, text);
     }
   }
+});
+
+// --- E: the medical stems ---------------------------------------------------------------
+
+const MEDICAL_WORDS = [
+  ["konsult", "консульт"],
+  ["konsultatsiya", "консультация"],
+  ["ultra", "ультра"],
+  ["ultratovush", "ультратовуш"],
+  ["sirkul", "циркул"],
+  ["moʻjiza", "мўъжиза"],
+  ["moʻjizasi", "мўъжизаси"],
+  ["alsgeymer", "альцгеймер"],
+  ["puls", "пульс"],
+  ["pulsi", "пульси"],
+  ["pulslar", "пульслар"],
+  ["pulsiz", "пулсиз"],
+  ["puli", "пули"],
+  ["konvulsiya", "конвульсия"],
+  ["mkmol", "мкмоль"],
+  ["serebral", "церебрал"],
+  ["serebro", "церебро"],
+  ["sefalosporin", "цефалоспорин"],
+  ["sefalosporinlar", "цефалоспоринлар"],
+  ["endarterektomiya", "эндартерэктомия"],
+  ["vitrektomiya", "витрэктомия"],
+  ["Bemorda Alsgeymer kasalligi", "Беморда Альцгеймер касаллиги"],
+];
+
+const DIFFERENSI = [
+  ["differensi", "дифференци"],
+  ["differensial", "дифференциал"],
+  ["differensiatsiya", "дифференциация"],
+  ["differensiyalashgan", "дифференциялашган"],
+  ["differensirovka", "дифференцировка"],
+];
+
+test("E: medical stems", () => {
+  for (const [latin, cyrillic] of [...MEDICAL_WORDS, ...DIFFERENSI]) {
+    for (const source of LATIN) {
+      const text = source === LATIN_1995 ? latin : latin2026(latin);
+      assert.equal(convert(text, source, CYRILLIC), cyrillic, text);
+    }
+  }
+  assert.deepEqual(lexicon.get("differensi"), ["дифференци", "дифференци"]);
+  assert.equal(lexicon.get("differens"), null);
+  assert.deepEqual(lexicon.get("mkmol"), ["мкмоль", "мкмоль"]);
+  assert.ok(lexicon.items().some(([stem, , , only]) => stem === "puls" && only));
+  for (const stem of ["patsient", "nitrogliserin", "braxiosefal"]) assert.equal(lexicon.get(stem), null);
+});
+
+// Every row of evaluation/medical-2026-12/stems.tsv whose Latin is the 1995
+// spelling of its Cyrillic (as tests/test_medical_stems.py).
+test("E: every medical stem", () => {
+  const text = readFileSync(new URL("../../evaluation/medical-2026-12/stems.tsv", import.meta.url), "utf8");
+  const rows = text
+    .split("\n")
+    .filter((line) => line && !line.startsWith("#"))
+    .slice(1)
+    .map((line) => line.split("\t"));
+  assert.equal(rows.length, 80);
+  const notStandard = [];
+  for (const [latin, cyrillic] of rows) {
+    if (lib.convert(cyrillic, CYRILLIC, LATIN_1995, { protect: false }) !== latin) {
+      notStandard.push(latin);
+      continue;
+    }
+    assert.equal(convert(latin, LATIN_1995, CYRILLIC), cyrillic, latin);
+    assert.equal(convert(latin2026(latin), LATIN_2026, CYRILLIC), cyrillic, latin);
+  }
+  assert.deepEqual(notStandard, ["braxiosefal", "nitrogliserin", "patsient"]);
 });
 
 test("B: the shorter stem is the entry", () => {

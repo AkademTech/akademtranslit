@@ -9,6 +9,9 @@
 * C: one I, V or X before ``tip``, ``trimestr``, ``davr``, ``faza`` or
   ``juft`` is a numeral (I tip -> I тип).
 * D: a bare domain may end in ``.int`` (who.int).
+* E: the table has entries from a list of medical stems
+  (``evaluation/medical-2026-12/``) too: konsult -> консульт, puls ->
+  пульс.
 
 ``js/test/changes-0.4.1.test.js`` has the same tables for the JavaScript port.
 """
@@ -241,6 +244,66 @@ INT_WORDS = [
 @pytest.mark.parametrize("latin, cyrillic", INT_WORDS)
 def test_words_with_int_are_converted(latin, cyrillic):
     assert to_cyrillic(latin) == cyrillic
+
+
+# --- E: the medical stems ---------------------------------------------------------------
+
+# Entries made from evaluation/medical-2026-12/stems.tsv (tests/test_medical_stems.py
+# has every row), with suffixes. puls takes suffixes only: pulsiz is pul + siz.
+MEDICAL_WORDS = [
+    ("konsult", "консульт"),
+    ("konsultatsiya", "консультация"),
+    ("ultra", "ультра"),
+    ("ultratovush", "ультратовуш"),
+    ("sirkul", "циркул"),
+    ("moʻjiza", "мўъжиза"),
+    ("moʻjizasi", "мўъжизаси"),
+    ("alsgeymer", "альцгеймер"),
+    ("puls", "пульс"),
+    ("pulsi", "пульси"),
+    ("pulslar", "пульслар"),
+    ("pulsiz", "пулсиз"),
+    ("puli", "пули"),
+    ("konvulsiya", "конвульсия"),
+    ("mkmol", "мкмоль"),
+    ("serebral", "церебрал"),
+    ("serebro", "церебро"),
+    ("sefalosporin", "цефалоспорин"),
+    ("sefalosporinlar", "цефалоспоринлар"),
+    ("endarterektomiya", "эндартерэктомия"),
+    ("vitrektomiya", "витрэктомия"),
+    ("Bemorda Alsgeymer kasalligi", "Беморда Альцгеймер касаллиги"),
+]
+
+# differensi is a stem that ends in i (дифференци), not differens + i: the
+# entry is as the row has it, and the longer stems of lex.uz still win.
+DIFFERENSI = [
+    ("differensi", "дифференци"),
+    ("differensial", "дифференциал"),
+    ("differensiatsiya", "дифференциация"),
+    ("differensiyalashgan", "дифференциялашган"),
+    ("differensirovka", "дифференцировка"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", MEDICAL_WORDS + DIFFERENSI)
+@pytest.mark.parametrize("source", LATIN)
+def test_medical_stems(latin, cyrillic, source):
+    text = latin if source == LATIN_1995 else latin_2026(latin)
+    assert convert(text, source=source, target=CYRILLIC) == cyrillic
+
+
+def test_medical_entries():
+    from akademtranslit.lexicon import builtin
+
+    table = builtin()
+    assert table.get("differensi") == ("дифференци", "дифференци")
+    assert table.get("differens") is None
+    assert table.get("mkmol") == ("мкмоль", "мкмоль")  # one Cyrillic, alone and before a suffix
+    assert ("puls", "пульс", "пульс", True) in table.items()
+    # Not the 1995 spelling: no entry.
+    for stem in ("patsient", "nitrogliserin", "braxiosefal"):
+        assert table.get(stem) is None
 
 
 def test_the_shorter_stem_is_the_entry():

@@ -62,11 +62,11 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,041 stems that the
+The Python library writes Cyrillic with a table of 1,055 stems that the
 letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; see "Words
 the letters cannot tell" in its [README](../README.md)). Here the table is a
 module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
+`package.json`), which `index.js` does not import: 36 KB, 12 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic` and `validate`:
 

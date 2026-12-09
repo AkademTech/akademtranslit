@@ -777,8 +777,9 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,041 stems, made from the words that
-lex.uz writes in both scripts. Converting to Cyrillic uses it by default;
+library keeps them as data: a table of 1,055 stems, made from the words that
+lex.uz writes in both scripts and, since 0.4.1, from a list of medical stems.
+Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -795,7 +796,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). Eleven stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). Thirteen stems take suffixes only, because
 as the start of any word they would change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`.
 
@@ -815,6 +816,19 @@ the data have `aksenti` (акценти) but not `aksent`, and the table has
 `aksent` → `акцент`. `tools/build_lexicon.py
 --check`, run in CI, makes the table again and compares; `--report` lists what
 was left out.
+
+The second source (0.4.1) is `evaluation/medical-2026-12/stems.tsv` (see the
+README there): 80 medical stems with their Cyrillic, from the AkademTech
+medical terms list, December 2026. A row makes an entry when (1) its Latin is
+the 1995 spelling of its Cyrillic, which three rows are not (`patsient`, the
+1995 spelling being `patsiyent`); (2) the rules and the table from lex.uz
+write it otherwise, which 63 rows they do not; and (3) it changes no word of
+another stem that the rules get right, the same check as for lex.uz, taking
+suffixes only if it must. Where lex.uz has an entry for the same stem with
+other Cyrillic, lex.uz's stays. So 14 stems come from the list: `konsult` →
+`консульт`, `ultra` → `ультра`, `alsgeymer` → `альцгеймер`, `moʻjiza` →
+`мўъжиза` and others; `puls` → `пульс` takes suffixes only, as `pulsiz` is
+`pul` + `siz`.
 
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On

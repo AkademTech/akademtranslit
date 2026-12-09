@@ -771,9 +771,11 @@ CHANGED_BY_0_4_0_LEXICON = [
 ]
 
 # The golden inputs among c0001-c1139 whose conversion to Cyrillic 0.4.1
-# changes (tests/test_changes_0_4_1.py): rahatsizlantiradi, т + с before
-# -siz with more suffixes -- раҳатсизлантиради.
-CHANGED_BY_0_4_1 = ["c1023"]
+# changes (tests/test_changes_0_4_1.py): puls, pulsi and moʻjiza, from the
+# medical stems of the table -- пульс, пульси, мўъжиза; and
+# rahatsizlantiradi, т + с before -siz with more suffixes --
+# раҳатсизлантиради.
+CHANGED_BY_0_4_1 = ["c0953", "c0954", "c1016", "c1023"]
 
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
@@ -785,7 +787,7 @@ CHANGED_BY_0_4_1 = ["c1023"]
 # it lost the six letters alone, again, from the 0.3.2 wheel, when
 # CHANGED_BY_0_4_0_LEXICON was added, and again, from 0.4.0, when
 # CHANGED_BY_0_4_1 was.)
-BEFORE_PROTECTION_SHA256 = "8dea667f7b214d6b4c25f44fdf8cf5bf0a1f123c29d4bb73fad747b0e3321248"
+BEFORE_PROTECTION_SHA256 = "826bf59c2ab90cd225a44f9a119798f640ad8f777b8fd4481bccef520104aa18"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units.
 CASE_UNITS_SHA256 = "f8a91be6d8cb4556e2312a4794d3c2091fafb57f8218069b0589f127476970b3"
@@ -803,7 +805,7 @@ RULES_0_3_2_SHA256 = "31be906dc1f93bb2077945e249cd6433988b99c375bf648517e0a86067
 LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f29227866d"
 
 # The same on CHANGED_BY_0_4_1, with the rules and the table of 0.4.1.
-CHANGES_0_4_1_SHA256 = "54b7aaa910e19001b0d6f997696a07e0bb303cb5c256a4585962df5a68716d0e"
+CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0e00a85a3"
 
 
 def _golden_cases_before_protection():

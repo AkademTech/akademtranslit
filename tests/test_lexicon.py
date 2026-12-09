@@ -227,6 +227,69 @@ def test_a_stem_that_takes_suffixes_only_does_not_give_way(bl):
     assert bl.shorten(entries, []) == (entries, {}, {})
 
 
+def medical(bl, *rows):
+    return [bl.Pair(cyrl, latn, "medical", 0, 0, {"status": "listed"}) for latn, cyrl in rows]
+
+
+def test_medical_stems(bl):
+    # Step 7: a row makes an entry when its Latin is the 1995 spelling of its
+    # Cyrillic and the rules and the lex.uz table write it otherwise.
+    rows = [("объект", "obyekt", "word", 100, 10)]
+    stems = medical(
+        bl,
+        ("ultra", "ультра"),  # an entry
+        ("atsidoz", "ацидоз"),  # the rules write it right
+        ("braxiosefal", "брахиоцефал"),  # the 1995 spelling is braxiotsefal
+        ("obyekt", "обьект"),  # lex.uz has the stem with other Cyrillic
+    )
+    result = build(bl, rows, medical=stems)
+    assert result["entries"] == [("obyekt", "объект", "объект", False), ("ultra", "ультра", "ультра", False)]
+    report = result["medical"]
+    assert [row.latn for row in report["not_1995"]] == ["braxiosefal"]
+    assert [row.latn for row in report["right"]] == ["atsidoz"]
+    assert [(row.latn, entry[1]) for row, entry in report["conflicts"]] == [("obyekt", "объект")]
+    assert report["added"] == ["ultra"] and report["suffixes_only"] == [] and report["broken"] == {}
+
+
+# pul (money) is right by the rules; puls (pulse) alone would make pulsiz
+# (pul + siz) пульсиз, so it takes suffixes only. With pulsi (pul + si)
+# пулси in the data too, it is left out.
+PUL_ROWS = [("пул", "pul", "word", 1000, 100), ("пулсиз", "pulsiz", "word", 300, 100)]
+
+
+def test_a_medical_stem_takes_suffixes_only_when_it_must(bl):
+    result = build(bl, PUL_ROWS, medical=medical(bl, ("puls", "пульс")))
+    assert result["entries"] == [("puls", "пульс", "пульс", True)]
+    assert result["medical"]["suffixes_only"] == ["puls"]
+    table = bl.table_of(result["entries"])
+    for latin, cyrillic in (("puls", "пульс"), ("pulsni", "пульсни"), ("pulsiz", "пулсиз")):
+        assert convert(latin, source=LATIN_1995, target=CYRILLIC, lexicon=table) == cyrillic
+
+
+def test_a_medical_stem_that_breaks_a_pair_even_so_is_left_out(bl):
+    rows = PUL_ROWS + [("пулси", "pulsi", "word", 50, 10)]
+    result = build(bl, rows, medical=medical(bl, ("puls", "пульс")))
+    assert result["entries"] == [] and result["medical"]["added"] == []
+    assert result["medical"]["broken"]["puls"].latn == "pulsi"
+
+
+def test_medical_stems_are_not_shortened(bl):
+    # differensi is a stem that ends in i, not differens + i (step 6 is for
+    # lex.uz entries only).
+    result = build(bl, [], medical=medical(bl, ("differensi", "дифференци")))
+    assert result["entries"] == [("differensi", "дифференци", "дифференци", False)]
+    assert result["shortened"] == {}
+
+
+def test_the_medical_stems_file(bl):
+    if not bl.MEDICAL.is_file():
+        pytest.skip("evaluation/medical-2026-12 is not here")
+    rows = bl.read_medical()
+    assert len(rows) == 80 and len({row.latn for row in rows}) == 80
+    assert {row.row["status"] for row in rows} == {"confirmed", "listed"}
+    assert all(row.kind == "medical" and row.latn == row.latn.lower() for row in rows)
+
+
 def test_the_files_are_written_from_one_list(bl):
     rows = [("автомобиль", "avtomobil", "word", 100, 10), ("объект", "obyekt", "word", 100, 10)]
     found = build(bl, rows)["entries"]
@@ -414,13 +477,15 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06"
+    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06+medical-2026-12"
     for stem, alone, before, _ in table.items():
         assert convert(alone, source=CYRILLIC, target=LATIN_1995) == stem
         assert sum(ch not in "ʻʼ" for ch in stem) >= 3
         assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
+    # puls and serebro are medical stems (0.4.1).
     assert [stem for stem, *_, only in table.items() if only] == [
-        "albumin", "mev", "multi", "seld", "sentr", "sex", "sirk", "uns", "volt", "yodid", "yul",
+        "albumin", "mev", "multi", "puls", "seld", "sentr", "serebro", "sex", "sirk", "uns", "volt", "yodid",
+        "yul",
     ]
 
 
