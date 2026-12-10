@@ -580,7 +580,7 @@ Salom, {name}! Sizda {n, number} ta xabar bor	Салом, {наме}! Сизда
 <b>Şahar</b> <a href="https://şahar.uz">havola</a>	<б>Шаҳар</б> <а ҳреф="ҳттпс://шаҳар.уз">ҳавола</а>
 &nbsp;çoy &amp; şakar	&нбсп;чой &амп; шакар
 SpO2 92%, pH 7,35, PaCO2 45 mmHg	СпО2 92%, пҲ 7,35, ПаCО2 45 ммҲг
-McDonaldʼs va iPhone, YouTube	МcДоналдъс ва иПҳоне, ЁуТубе
+McDonald's va iPhone, YouTube	МcДоналдъс ва иПҳоне, ЁуТубе
 AkademTeç va AslMatn	АкадемТеч ва АслМатн
 «AKADEMTEÇ» MÇJ	«АКАДЕМТЕЧ» МЧЖ
 AQŞ va BMT	АҚШ ва БМТ

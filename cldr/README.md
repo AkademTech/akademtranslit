@@ -10,7 +10,11 @@ fixed and nothing else changed, for a ticket of its own (see "Ticket 1").
 On 7 December 2026 the check was brought up to `akademtranslit` 0.4.0; the
 numbers did not change. On 9 December 2026 it was brought up to 0.4.1, which
 reads one more 2026 input (`rahatsizlantiradi`) with т + с before an Uzbek
-suffix; the other numbers did not change.
+suffix; the other numbers did not change. On 10 December 2026 it was brought
+up to 0.5.0, which leaves a word with c or w as it is written and keeps a
+Roman numeral of two letters or more in Latin before a suffix (`XIXda` →
+`XIXда`); the check explains both (below), and the Cyrillic words of the
+collation check are one fewer (598).
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -141,26 +145,27 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.4.1 and its golden vectors
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.5.0 and its golden vectors
 (1256 inputs; plus 666 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
 tokens such as pH), and its Cyrillic with `lexicon=False`, since a transform
 has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
-and 0.4.0 the numbers were the same, apart from the one input of 0.4.1 above. With 0.3.1 (1188 inputs) the kinds of difference
+to 0.4.1 the numbers were the same, apart from the inputs of 0.4.1 and 0.5.0
+above. With 0.3.1 (1188 inputs) the kinds of difference
 were the same, apart from the rules of the library that are new in 0.3.2
 (below).
 
 | Check | Result |
 | --- | --- |
-| 1995 → 2026, against the library | 663 inputs; 1 differs, explained: a lone mark |
-| 2026 → 1995, against the library | 666 inputs; 1 differs, explained: a text with ō and a word with sh, which the library reads word by word |
+| 1995 → 2026, against the library | 663 inputs; 2 differ, explained: a lone mark; a word with c or w |
+| 2026 → 1995, against the library | 666 inputs; 2 differ, explained: a text with ō and a word with sh, which the library reads word by word; a word with c or w |
 | Cyrillic → 2026 = existing `uz_Cyrl-uz_Latn` then 1995 → 2026 | 456 inputs; 15 differ, all intended: с + ҳ (4), ь before о (6), a single capital Е Ё Ю Я Ц (5) |
 | Cyrillic → 2026 → Cyrillic | 371 of 456 come back unchanged; the existing Cyrillic → 1995 → Cyrillic: 296 |
-| 2026 → 1995 → 2026 | 655 of 666 unchanged; the other 11 are ō ǒ ș, which come back as ö ş |
+| 2026 → 1995 → 2026 | 654 of 666 unchanged; 11 are ō ǒ ș, which come back as ö ş; 1 has an apostrophe written ' in a word with c or w, which comes back as ʼ |
 | Collation, option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
 | Collation, option B | 2026 words: 625, same order as the library |
-| Collation, `uz_Cyrl` | 599 words, same order as the library |
+| Collation, `uz_Cyrl` | 598 words, same order as the library |
 | Ticket 1, Cyrillic → 1995, proposed against existing | 456 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
 | Ticket 1, 1995 → Cyrillic, proposed against existing | 639 inputs with letters; 210 differ, all one of the defects: e after a consonant (121), an apostrophe after o or g (77), y before oʻ (7), s + ʼ + h (5) |
 | Ticket 1, э where the library writes е | existing 140 of 639, proposed 0 of 639 |
@@ -175,7 +180,7 @@ Since 0.3.2 the library applies three rules that look at whole words and the
 text around them. A character transform cannot apply them, and they are not
 part of this proposal. The check counts a difference as explained when these
 rules are all of it: 7 of 456 Cyrillic inputs and 44 of 666 2026 inputs
-converted to Cyrillic.
+converted to Cyrillic (one of the 44 also has a word with c or w, below).
 
 - Dates. Cyrillic writes no hyphen after the number of a year or of a day of
   the month (`1956 йил 22 сентябрь`), Latin writes one (`1956-yil
@@ -187,7 +192,8 @@ converted to Cyrillic.
 - Roman numerals. Converting Latin to Cyrillic, the library keeps a Roman
   numeral in Latin letters (`XIX asr` → `XIX аср`). Two letters or more are
   always a numeral; one letter (`I`, `V`, `X`) only by the words around it,
-  so `V asr` → `V аср` but `V harfi` → `В ҳарфи`.
+  so `V asr` → `V аср` but `V harfi` → `В ҳарфи`. From 0.5.0 a numeral of
+  two letters or more stays Latin before a suffix too (`XIXda` → `XIXда`).
 
 The transforms convert these words letter by letter, as the existing
 `uz_Cyrl-uz_Latn` does.
@@ -197,6 +203,15 @@ table of stems made from the Cyrillic and Latin texts of lex.uz (`albom` →
 `альбом`, `sirk` → `цирк`): their Cyrillic spelling cannot be read from the
 Latin letters. A transform has no word list, so the check takes the library's
 Cyrillic with `lexicon=False`, and the table does not count.
+
+From 0.5.0 the library leaves a word with c or w (a c not before h) as it is
+written, from Latin to Cyrillic and between the Latin orthographies
+(`Facebook`, `abcd`): neither letter is in the Uzbek alphabet, and converting
+the other letters would mix two scripts in one word. The transforms convert
+such a word letter by letter. The check takes the transform's output for each
+such word, puts the word back as it is written and counts the difference as
+explained when nothing else is left: 1 input each way between 1995 and 2026
+and 11 of 666 2026 inputs converted to Cyrillic.
 
 ## Left as in the existing transform
 
@@ -257,7 +272,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.4.1     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.5.0     # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```
