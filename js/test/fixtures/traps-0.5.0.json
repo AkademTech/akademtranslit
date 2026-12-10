@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-traps/1",
  "library_version": "0.5.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.3",
- "inputs_sha256": "d366d0373a07cd8be39fc40cf8402762d5c80e4888f495e4c9c74d185061abd3",
+ "inputs_sha256": "f8eb6ca6806675d25cdbb29cf534b5e92f1fd257ed7d6a443344860b7a0d654e",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -21154,7 +21154,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2da phi 3di b12da covid19ga chatgptda phdga phda iphonena spo2d",
-    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "sort_key_cyrillic": [
@@ -21582,10 +21582,10 @@
     "convert_from_cyrillic_to_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "convert_from_latin_1995_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_1995_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "convert_from_latin_2026_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_2026_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "fold_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -21632,27 +21632,27 @@
       null
      ],
      [
-      "WiFi",
+      "WiFida",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
-      "iPhone",
+      "iPhoneni",
       "token"
      ],
      [
-      "ni ",
+      " ",
       null
      ],
      [
-      "mmHg",
+      "mmHgga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
@@ -21720,19 +21720,19 @@
       null
      ],
      [
-      "PhD",
+      "PhDga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
-      "pH",
+      "pHda",
       "token"
      ],
      [
-      "da iPhonen𝐀 ",
+      " iPhonen𝐀 ",
       null
      ],
      [
@@ -21999,8 +21999,8 @@
     "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
     "convert_auto_to_latin_1995_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
-    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "to_latin_tag_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
     "segments_protect_false": [
@@ -22051,27 +22051,27 @@
       null
      ],
      [
-      "WiFi",
+      "WiFida",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
-      "iPhone",
+      "iPhoneni",
       "token"
      ],
      [
-      "ni ",
+      " ",
       null
      ],
      [
-      "mmHg",
+      "mmHgga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
@@ -22139,19 +22139,19 @@
       null
      ],
      [
-      "PhD",
+      "PhDga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
-      "pH",
+      "pHda",
       "token"
      ],
      [
-      "da iPhonen𝐀 ",
+      " iPhonen𝐀 ",
       null
      ],
      [
@@ -22163,7 +22163,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "segments_terms_ci": [
      [
       "SpO2",
@@ -22206,27 +22206,27 @@
       null
      ],
      [
-      "WiFi",
+      "WiFida",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
-      "iPhone",
+      "iPhoneni",
       "token"
      ],
      [
-      "ni ",
+      " ",
       null
      ],
      [
-      "mmHg",
+      "mmHgga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
@@ -22294,19 +22294,19 @@
       null
      ],
      [
-      "PhD",
+      "PhDga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
-      "pH",
+      "pHda",
       "token"
      ],
      [
-      "da iPhonen𝐀 ",
+      " iPhonen𝐀 ",
       null
      ],
      [
@@ -22360,27 +22360,27 @@
       null
      ],
      [
-      "WiFi",
+      "WiFida",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
-      "iPhone",
+      "iPhoneni",
       "token"
      ],
      [
-      "ni ",
+      " ",
       null
      ],
      [
-      "mmHg",
+      "mmHgga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
@@ -22448,19 +22448,19 @@
       null
      ],
      [
-      "PhD",
+      "PhDga",
       "token"
      ],
      [
-      "ga ",
+      " ",
       null
      ],
      [
-      "pH",
+      "pHda",
       "token"
      ],
      [
-      "da iPhonen𝐀 ",
+      " iPhonen𝐀 ",
       null
      ],
      [
@@ -22673,9 +22673,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "normalize_apostrophes_unicode_strip_stress": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2da",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
-    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgга ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHда иПҳонен𝐀 SpO2дá",
+    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
     "validate_cyrillic_lexicon_false": [
      [
       138,
@@ -22685,7 +22685,7 @@
      ]
     ],
     "migration_report": {
-     "words": 14,
+     "words": 9,
      "changed": 0,
      "protected": 19,
      "round_trip": true,
@@ -22727,7 +22727,7 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "aslmatnning aslmatnda aslmatnx ozbekning ozbekga ozbeki abcda abci toshduga toshdui toshdux aslmatnda aslmatnda",
-    "to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
     "to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "sort_key_cyrillic": [
@@ -23073,29 +23073,29 @@
     "convert_from_cyrillic_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_from_cyrillic_to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁cda 𝐀𝐁ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_from_cyrillic_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁cda 𝐀𝐁ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "convert_from_latin_1995_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
     "convert_from_latin_1995_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_from_latin_1995_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
-    "convert_from_latin_2026_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
+    "convert_from_latin_2026_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatndaъ",
     "convert_from_latin_2026_to_latin_1995": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci TosʼhDUga TosʼhDUi TosʼhDUx {AslMatnda} AslMatndaʼ",
     "convert_from_latin_2026_to_latin_2026": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "fold_cyrillic": "AslMatnning AslMatnda AslMatnx zbekning zbekga zbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "is_cyrillic": true,
     "segments": [
      [
-      "AslMatn",
+      "AslMatnning",
       "token"
      ],
      [
-      "ning ",
+      " ",
       null
      ],
      [
-      "AslMatn",
+      "AslMatnda",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
@@ -23115,11 +23115,11 @@
       null
      ],
      [
-      "AslMatn",
+      "AslMatnda",
       "token"
      ],
      [
-      "daʼ",
+      "ʼ",
       null
      ]
     ],
@@ -23327,7 +23327,7 @@
     "convert_auto_to_latin_1995_protect_false": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_auto_to_latin_2026_protect_false": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "convert_terms_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбекi 𝐀𝐁Cда 𝐀𝐁Cи ToshDUга ToshDUи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_tags_latin_1995_to_cyrillic": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
+    "convert_tags_latin_1995_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
     "to_latin_tag_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
     "segments_protect_false": [
@@ -23503,19 +23503,19 @@
     ],
     "segments_dotted_terms_ci": [
      [
-      "AslMatn",
+      "AslMatnning",
       "token"
      ],
      [
-      "ning ",
+      " ",
       null
      ],
      [
-      "AslMatn",
+      "AslMatnda",
       "token"
      ],
      [
-      "da ",
+      " ",
       null
      ],
      [
@@ -23535,11 +23535,11 @@
       null
      ],
      [
-      "AslMatn",
+      "AslMatnda",
       "token"
      ],
      [
-      "daʼ",
+      "ʼ",
       null
      ]
     ],
@@ -23805,9 +23805,9 @@
       "Ўзбекі"
      ]
     ],
-    "to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_auto_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatnдаъ",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatnнинг AslMatnда AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatnдаъ",
+    "to_cyrillic_lexicon_false": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
+    "convert_auto_to_cyrillic_lexicon_false": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {AslMatnda} AslMatndaъ",
     "validate_cyrillic_lexicon_false": [
      [
       41,
@@ -23823,7 +23823,7 @@
      ]
     ],
     "migration_report": {
-     "words": 11,
+     "words": 8,
      "changed": 3,
      "protected": 5,
      "round_trip": true,
@@ -26492,6 +26492,1470 @@
     },
     "str_lower": "aslmatnda aslmatnning aslmatnx ўзбекга ўзбекнинг toshdu toshduni bi̇li̇m bılım bilimlar kitobga kitob iştir i̇ştir ſinov sinovda 𝐚𝐛c",
     "str_upper": "ASLMATNDA ASLMATNNING ASLMATNX ЎЗБЕКГА ЎЗБЕКНИНГ TOSHDU TOSHDUNI BİLİM BILIM BILIMLAR KITOBGA KITOB IŞTIR İŞTIR SINOV SINOVDA 𝐚𝐛C"
+   }
+  },
+  {
+   "id": "j058",
+   "about": "tokens split only after a digit or two capitals; the rest whole, as 0.4.1",
+   "text": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+   "results": {
+    "detect_script": "latin_1995",
+    "normalize": "elearning ibanking mbanking ekundalik etalim esim youtubeda githubda egovda akademtechda iggga iosda 3dda akademidning chatgpti spo2dan mmhgni aslmatnning",
+    "to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "sort_key_cyrillic": [
+     1101,
+     1108,
+     1101,
+     1097,
+     1114,
+     1110,
+     1105,
+     1110,
+     1103,
+     0,
+     1105,
+     1098,
+     1097,
+     1110,
+     1107,
+     1105,
+     1110,
+     1103,
+     0,
+     1109,
+     1098,
+     1097,
+     1110,
+     1107,
+     1105,
+     1110,
+     1103,
+     0,
+     1101,
+     1107,
+     1117,
+     1110,
+     1100,
+     1097,
+     1108,
+     1105,
+     1107,
+     0,
+     1101,
+     1116,
+     1097,
+     1108,
+     1105,
+     1109,
+     0,
+     1101,
+     1115,
+     1105,
+     1109,
+     0,
+     1121,
+     1111,
+     1117,
+     1116,
+     1117,
+     1098,
+     1101,
+     1100,
+     1097,
+     0,
+     1103,
+     1105,
+     1116,
+     1104,
+     1117,
+     1098,
+     1100,
+     1097,
+     0,
+     1101,
+     1103,
+     1111,
+     1118,
+     1100,
+     1097,
+     0,
+     1097,
+     1107,
+     1097,
+     1100,
+     1101,
+     1109,
+     1116,
+     1101,
+     1099,
+     1104,
+     1100,
+     1097,
+     0,
+     1105,
+     1103,
+     1103,
+     1103,
+     1097,
+     0,
+     1105,
+     1111,
+     1115,
+     1100,
+     1097,
+     0,
+     4,
+     1100,
+     1100,
+     1097,
+     0,
+     1097,
+     1107,
+     1097,
+     1100,
+     1101,
+     1109,
+     1105,
+     1100,
+     1110,
+     1105,
+     1110,
+     1103,
+     0,
+     1099,
+     1104,
+     1097,
+     1116,
+     1103,
+     1112,
+     1116,
+     1105,
+     0,
+     1115,
+     1112,
+     1111,
+     3,
+     1100,
+     1097,
+     1110,
+     0,
+     1109,
+     1109,
+     1104,
+     1103,
+     1110,
+     1105,
+     0,
+     1097,
+     1115,
+     1108,
+     1109,
+     1097,
+     1116,
+     1110,
+     1110,
+     1105,
+     1110,
+     1103
+    ],
+    "sort_key_latin_1995": [
+     14,
+     21,
+     14,
+     11,
+     27,
+     23,
+     18,
+     23,
+     16,
+     0,
+     18,
+     12,
+     11,
+     23,
+     20,
+     18,
+     23,
+     16,
+     0,
+     22,
+     12,
+     11,
+     23,
+     20,
+     18,
+     23,
+     16,
+     0,
+     14,
+     20,
+     30,
+     23,
+     13,
+     11,
+     21,
+     18,
+     20,
+     0,
+     14,
+     29,
+     11,
+     21,
+     18,
+     22,
+     0,
+     14,
+     28,
+     18,
+     22,
+     0,
+     33,
+     24,
+     30,
+     29,
+     30,
+     12,
+     14,
+     13,
+     11,
+     0,
+     16,
+     18,
+     29,
+     17,
+     30,
+     12,
+     13,
+     11,
+     0,
+     14,
+     16,
+     24,
+     31,
+     13,
+     11,
+     0,
+     11,
+     20,
+     11,
+     13,
+     14,
+     22,
+     29,
+     14,
+     38,
+     13,
+     11,
+     0,
+     18,
+     16,
+     16,
+     16,
+     11,
+     0,
+     18,
+     24,
+     28,
+     13,
+     11,
+     0,
+     4,
+     13,
+     13,
+     11,
+     0,
+     11,
+     20,
+     11,
+     13,
+     14,
+     22,
+     18,
+     13,
+     23,
+     18,
+     23,
+     16,
+     0,
+     38,
+     11,
+     29,
+     16,
+     25,
+     29,
+     18,
+     0,
+     28,
+     25,
+     24,
+     3,
+     13,
+     11,
+     23,
+     0,
+     22,
+     22,
+     17,
+     16,
+     23,
+     18,
+     0,
+     11,
+     28,
+     21,
+     22,
+     11,
+     29,
+     23,
+     23,
+     18,
+     23,
+     16
+    ],
+    "sort_key_latin_2026": [
+     14,
+     22,
+     14,
+     11,
+     29,
+     24,
+     19,
+     24,
+     16,
+     0,
+     19,
+     12,
+     11,
+     24,
+     21,
+     19,
+     24,
+     16,
+     0,
+     23,
+     12,
+     11,
+     24,
+     21,
+     19,
+     24,
+     16,
+     0,
+     14,
+     21,
+     34,
+     24,
+     13,
+     11,
+     22,
+     19,
+     21,
+     0,
+     14,
+     33,
+     11,
+     22,
+     19,
+     23,
+     0,
+     14,
+     30,
+     19,
+     23,
+     0,
+     37,
+     25,
+     34,
+     33,
+     34,
+     12,
+     14,
+     13,
+     11,
+     0,
+     16,
+     19,
+     33,
+     18,
+     34,
+     12,
+     13,
+     11,
+     0,
+     14,
+     16,
+     25,
+     35,
+     13,
+     11,
+     0,
+     11,
+     21,
+     11,
+     13,
+     14,
+     23,
+     33,
+     14,
+     1099,
+     18,
+     13,
+     11,
+     0,
+     19,
+     16,
+     16,
+     16,
+     11,
+     0,
+     19,
+     25,
+     30,
+     13,
+     11,
+     0,
+     4,
+     13,
+     13,
+     11,
+     0,
+     11,
+     21,
+     11,
+     13,
+     14,
+     23,
+     19,
+     13,
+     24,
+     19,
+     24,
+     16,
+     0,
+     1099,
+     18,
+     11,
+     33,
+     16,
+     27,
+     33,
+     19,
+     0,
+     30,
+     27,
+     25,
+     3,
+     13,
+     11,
+     24,
+     0,
+     23,
+     23,
+     18,
+     16,
+     24,
+     19,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     24,
+     19,
+     24,
+     16
+    ],
+    "normalize_apostrophes_unicode": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "normalize_apostrophes_ascii": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_cyrillic_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_cyrillic_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_from_latin_1995_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_latin_1995_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_latin_2026_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_from_latin_2026_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_from_latin_2026_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "fold_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "eLearning",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eKundalik",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eTalim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eSim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YouTubeda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "GitHubda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eGovda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademTechda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IgGga",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iOS",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dan ",
+      null
+     ],
+     [
+      "mmHgni",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn'ning",
+      "token"
+     ]
+    ],
+    "to_ascii": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnning",
+    "script_spans": [
+     [
+      "eLearning",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iBanking",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mBanking",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eKundalik",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eTalim",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eSim",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YouTubeda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "GitHubda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eGovda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademTechda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IgGga",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iOSda",
+      "latin"
+     ],
+     [
+      " 3",
+      null
+     ],
+     [
+      "Dda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademIDning",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ChatGPTi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "SpO",
+      "latin"
+     ],
+     [
+      "2",
+      null
+     ],
+     [
+      "dan",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mmHgni",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn'ning",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "validate_cyrillic": [],
+    "validate_latin_1995": [],
+    "validate_latin_2026": [],
+    "convert_auto_to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "convert_auto_to_latin_1995_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "convert_auto_to_latin_2026_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
+    "convert_terms_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_tags_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "to_latin_tag_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "segments_protect_false": [
+     [
+      "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "eLearning",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eKundalik",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eTalim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eSim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YouTubeda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "GitHubda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eGovda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademTechda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IgGga",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iOS",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dan ",
+      null
+     ],
+     [
+      "mmHgni",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn'ning",
+      "token"
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "segments_terms_ci": [
+     [
+      "eLearning",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eKundalik",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eTalim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eSim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YouTubeda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "GitHubda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eGovda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademTechda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IgGga",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iOS",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dan ",
+      null
+     ],
+     [
+      "mmHgni",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn'ning",
+      "token"
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "eLearning",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "mBanking",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eKundalik",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eTalim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eSim",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YouTubeda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "GitHubda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "eGovda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AkademTechda",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "IgGga",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "iOS",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "3D",
+      "token"
+     ],
+     [
+      "da ",
+      null
+     ],
+     [
+      "AkademID",
+      "token"
+     ],
+     [
+      "ning ",
+      null
+     ],
+     [
+      "ChatGPT",
+      "token"
+     ],
+     [
+      "i ",
+      null
+     ],
+     [
+      "SpO2",
+      "token"
+     ],
+     [
+      "dan ",
+      null
+     ],
+     [
+      "mmHgni",
+      "token"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "AslMatn'ning",
+      "token"
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [],
+    "validate_latin_1995_protect_false": [
+     [
+      143,
+      155,
+      "mark-form",
+      "AslMatnʼning"
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      76,
+      88,
+      "digraph",
+      "AkademTeçda"
+     ],
+     [
+      119,
+      127,
+      "digraph",
+      "ÇatGPTi"
+     ],
+     [
+      143,
+      155,
+      "mark-form",
+      "AslMatnʼning"
+     ]
+    ],
+    "validate_tag_cyrillic": [],
+    "sort_key_tag_latin_2026": [
+     14,
+     22,
+     14,
+     11,
+     29,
+     24,
+     19,
+     24,
+     16,
+     0,
+     19,
+     12,
+     11,
+     24,
+     21,
+     19,
+     24,
+     16,
+     0,
+     23,
+     12,
+     11,
+     24,
+     21,
+     19,
+     24,
+     16,
+     0,
+     14,
+     21,
+     34,
+     24,
+     13,
+     11,
+     22,
+     19,
+     21,
+     0,
+     14,
+     33,
+     11,
+     22,
+     19,
+     23,
+     0,
+     14,
+     30,
+     19,
+     23,
+     0,
+     37,
+     25,
+     34,
+     33,
+     34,
+     12,
+     14,
+     13,
+     11,
+     0,
+     16,
+     19,
+     33,
+     18,
+     34,
+     12,
+     13,
+     11,
+     0,
+     14,
+     16,
+     25,
+     35,
+     13,
+     11,
+     0,
+     11,
+     21,
+     11,
+     13,
+     14,
+     23,
+     33,
+     14,
+     1099,
+     18,
+     13,
+     11,
+     0,
+     19,
+     16,
+     16,
+     16,
+     11,
+     0,
+     19,
+     25,
+     30,
+     13,
+     11,
+     0,
+     4,
+     13,
+     13,
+     11,
+     0,
+     11,
+     21,
+     11,
+     13,
+     14,
+     23,
+     19,
+     13,
+     24,
+     19,
+     24,
+     16,
+     0,
+     1099,
+     18,
+     11,
+     33,
+     16,
+     27,
+     33,
+     19,
+     0,
+     30,
+     27,
+     25,
+     3,
+     13,
+     11,
+     24,
+     0,
+     23,
+     23,
+     18,
+     16,
+     24,
+     19,
+     0,
+     11,
+     30,
+     22,
+     23,
+     11,
+     33,
+     24,
+     24,
+     19,
+     24,
+     16
+    ],
+    "sort_key_text_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "normalize_apostrophes_unicode_strip_both": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "normalize_apostrophes_ascii_strip_invisible": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "normalize_apostrophes_unicode_strip_stress": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_auto_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "validate_cyrillic_lexicon_false": [],
+    "migration_report": {
+     "words": 5,
+     "changed": 0,
+     "protected": 18,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [],
+     "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning"
+    },
+    "migration_report_protect_false": {
+     "words": 19,
+     "changed": 2,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [
+      [
+       143,
+       155,
+       "mark-form",
+       "AslMatnʼning"
+      ]
+     ],
+     "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning"
+    },
+    "str_lower": "elearning ibanking mbanking ekundalik etalim esim youtubeda githubda egovda akademtechda iggga iosda 3dda akademidning chatgpti spo2dan mmhgni aslmatn'ning",
+    "str_upper": "ELEARNING IBANKING MBANKING EKUNDALIK ETALIM ESIM YOUTUBEDA GITHUBDA EGOVDA AKADEMTECHDA IGGGA IOSDA 3DDA AKADEMIDNING CHATGPTI SPO2DAN MMHGNI ASLMATN'NING"
    }
   }
  ],

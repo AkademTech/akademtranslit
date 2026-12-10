@@ -72,17 +72,21 @@ The kinds:
 after a token or a term: a run of lowercase ``a``-``z`` that
 :data:`~akademtranslit.rules.STEM_SUFFIXES` matches whole. The suffix is
 not protected, and is converted with the text: ``SpO2da`` -> ``SpO2да``,
-``ChatGPTda`` -> ``ChatGPTда``, ``iPhoneni`` -> ``iPhoneни``. A token keeps
-the longest suffix after which what is left is still a token
-(``SpO2dagi`` is ``SpO2`` and ``dagi``), unless what is left ends in a
-capital after a lowercase letter and a shorter suffix leaves a token that
-does not (``WiFida`` is ``WiFi`` and ``da``, not ``WiF`` and ``ida``;
-``PhDga`` is ``PhD`` and ``ga``); a term is followed by its suffix
-up to the end of the word, and the word is not the term's otherwise. A
-suffix of one letter (``i``) follows only a digit or a capital ``A``-``Z``
-that does not follow a lowercase ``a``-``z``: ``SpO2i`` is ``SpO2`` and
-``i``, while ``WiFi`` and ``HiFi`` stay whole; after anything else the
-suffix has two letters or more. A suffix after an apostrophe
+``ChatGPTda`` -> ``ChatGPTда``.
+
+A token is split only where the split is plain: before all the lowercase
+letters at its end, when what is left ends in a digit (``SpO2`` + ``dagi``,
+``SpO2`` + ``i``) or in two capitals, a capital after a capital or a digit
+(``ChatGPT`` + ``da``, ``iOS`` + ``da``, ``3D`` + ``da``), and is still a
+token. Any other token is whole, its suffix too, as before 0.5.0:
+``iPhoneni``, ``YouTubeda``, ``eLearning``, ``eKundalik``, ``PhDga``,
+``mmHgga``, ``WiFida``. A term is followed by its suffix up to the end of
+the word, and the word is not the term's otherwise; a suffix of one letter
+(``i``) follows a term only after a digit or a capital ``A``-``Z`` that
+does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). Naming
+a token as a term is how to have its suffix converted: ``mmHgga`` with
+``terms=("mmHg",)`` is ``mmHg`` and ``ga``, the term and its suffix winning
+over the token ``mmHgga`` that starts with it. A suffix after an apostrophe
 (``SpO2'da``) is not one: the word is a token as before. :func:`segments`
 shows the suffix as a piece of its own, with the kind ``None``.
 
@@ -449,7 +453,8 @@ def _better(a: tuple, b: tuple) -> bool:
 #
 # Each takes the scanner, a start and an end, and returns the first span it
 # finds in text[start:end] as (start, stop, kind, inner), or None. inner is None
-# unless the span has pieces of its own (an ICU plural or select).
+# unless the span has pieces of its own (an ICU plural or select; a term and the
+# suffix after it, 0.5.0).
 
 # A letter or digit, not counting the three apostrophe marks that Unicode
 # calls letters (U+02B9, U+02BB, U+02BC).
@@ -717,16 +722,15 @@ def _find_comment(scanner, pos, end):
 _ASCII_LOWER = frozenset("abcdefghijklmnopqrstuvwxyz")
 _ASCII_UPPER = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 _ASCII_DIGITS = frozenset("0123456789")
-_ASCII_ALNUM = _ASCII_LOWER | _ASCII_UPPER | _ASCII_DIGITS
 _L_RE = re.compile(_L)
 
 
 def _suffix_after(text: str, head_end: int, end: int) -> bool:
-    """Whether ``text[head_end:end]``, after a token or a term that ends at
+    """Whether ``text[head_end:end]``, after a term that ends at
     ``head_end``, is a suffix: lowercase ``a``-``z`` that
     :data:`~akademtranslit.rules.STEM_SUFFIXES` matches whole, of two letters
     or more, or of one after a digit or after a capital ``A``-``Z`` that does
-    not follow a lowercase ``a``-``z`` (``SpO2i``; not ``WiFi``)."""
+    not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``)."""
     if end - head_end < 1 or STEM_SUFFIXES.fullmatch(text, head_end, end) is None:
         return False
     if end - head_end >= 2:
@@ -740,29 +744,33 @@ def _suffix_after(text: str, head_end: int, end: int) -> bool:
 
 def _token_head(chunk: str) -> int:
     """How much of ``chunk``, a token, is protected: all of it, or what is
-    left before the longest suffix after which it is still a token. A token
-    left that ends in a capital after a lowercase letter (``WiF``) gives way
-    to a shorter suffix after which it does not: ``WiFida`` is ``WiFi`` and
-    ``da``, not ``WiF`` and ``ida``; ``PhDga`` is still ``PhD`` and ``ga``."""
+    left before the lowercase letters at its end, when they are a suffix
+    (:data:`~akademtranslit.rules.STEM_SUFFIXES`, whole, of any length) and
+    what is left ends in a digit or in a capital after a capital or a digit,
+    and is still a token: ``SpO2dagi`` is ``SpO2`` and ``dagi``,
+    ``ChatGPTda`` ``ChatGPT`` and ``da``, ``3Dda`` ``3D`` and ``da``.
+    ``iPhoneni``, ``eLearning``, ``PhDga`` and ``WiFida`` are whole."""
     n = len(chunk)
-    k = n
-    while k > 0 and chunk[k - 1] in _ASCII_LOWER:
-        k -= 1
-    longest = None
-    for cut in range(max(k, 1), n):
-        if chunk[cut - 1] in _ASCII_ALNUM and _suffix_after(chunk, cut, n) and _is_token(chunk[:cut]):
-            if not (chunk[cut - 1] in _ASCII_UPPER and cut > 1 and chunk[cut - 2] in _ASCII_LOWER):
-                return cut
-            if longest is None:
-                longest = cut
-    return n if longest is None else longest
+    cut = n
+    while cut > 0 and chunk[cut - 1] in _ASCII_LOWER:
+        cut -= 1
+    if cut == 0 or cut == n:
+        return n
+    last = chunk[cut - 1]
+    if last not in _ASCII_DIGITS:
+        before = chunk[cut - 2] if cut > 1 else ""
+        if last not in _ASCII_UPPER or not (before in _ASCII_UPPER or before in _ASCII_DIGITS):
+            return n
+    if STEM_SUFFIXES.fullmatch(chunk, cut) is None or not _is_token(chunk[:cut]):
+        return n
+    return cut
 
 
-def _term_end(text: str, term_end: int, end: int):
-    """Where the span of a term that ends at ``term_end`` stops, or ``None``
+def _term_reach(text: str, term_end: int, end: int):
+    """Where the word of a term that ends at ``term_end`` stops, or ``None``
     if the term is not one there: at ``term_end`` when no letter or digit
-    follows it, or when only a suffix (:func:`_suffix_after`) does, up to
-    the end of the word."""
+    follows it; at the end of the word when only a suffix
+    (:func:`_suffix_after`) does."""
     if term_end >= end or _L_RE.match(text, term_end, end) is None:
         return term_end
     j = term_end
@@ -770,7 +778,7 @@ def _term_end(text: str, term_end: int, end: int):
         j += 1
     if j < end and _L_RE.match(text, j, end) is not None:
         return None
-    return term_end if _suffix_after(text, term_end, j) else None
+    return j if _suffix_after(text, term_end, j) else None
 
 
 def _is_token(chunk: str) -> bool:
@@ -826,8 +834,13 @@ class _Terms:
 
     ``regex`` finds the longest term that starts where no letter or digit is
     before it. Where what follows it is neither the end of the word nor a
-    suffix (:func:`_term_end`), the shorter terms that also match there are
-    tried, the longest first, each with its own pattern in ``singles``."""
+    suffix (:func:`_term_reach`), the shorter terms that also match there are
+    tried, the longest first, each with its own pattern in ``singles``.
+
+    A term with a suffix is found as one span, the term and the suffix, with
+    the two as its pieces: the suffix is not protected, and the span is as
+    long as the word, so it wins over a token that is the whole word
+    (``mmHgga`` with the term ``mmHg``: a term comes before a token)."""
 
     __slots__ = ("regex", "singles")
 
@@ -843,16 +856,20 @@ class _Terms:
             m = self.regex.search(text, pos, end)
             if m is None:
                 return None
-            stop = _term_end(text, m.end(), end)
-            if stop is None:
+            stop = m.end()
+            reach = _term_reach(text, stop, end)
+            if reach is None:
                 for single in self.singles:
                     shorter = single.match(text, m.start(), end)
                     if shorter is not None and shorter.end() < m.end():
-                        stop = _term_end(text, shorter.end(), end)
-                        if stop is not None:
+                        stop = shorter.end()
+                        reach = _term_reach(text, stop, end)
+                        if reach is not None:
                             break
-            if stop is not None:
+            if reach == stop:
                 return (m.start(), stop, TERM, None)
+            if reach is not None:
+                return (m.start(), reach, TERM, ((m.start(), stop, TERM), (stop, reach, None)))
             pos = m.start() + 1
 
 

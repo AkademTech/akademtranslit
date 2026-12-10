@@ -5,7 +5,8 @@
 // takes six stems out, makes two take suffixes only and adds 33; the first
 // parts of compound words (prefixes.tsv) let a stem of the table be found
 // after them: fotoobyektiv -> фотообъектив. B1: an Uzbek suffix after a
-// token or a term is converted: SpO2da -> SpO2да.
+// token that ends in a digit or two capitals, or after a term, is converted:
+// SpO2da -> SpO2да; other tokens are whole (eLearning, iPhoneni).
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -170,41 +171,83 @@ test("A: the compound rule", () => {
 
 // --- B1: a suffix after a token or a term ------------------------------------------------
 
+// Split only where the token plainly ends: in a digit, or in two capitals.
 const TOKEN_SUFFIXES = [
   ["SpO2da", "SpO2да"],
-  ["mmHgga", "mmHgга"],
-  ["ChatGPTda", "ChatGPTда"],
-  ["iPhoneni", "iPhoneни"],
   ["SpO2dagi", "SpO2даги"],
   ["SpO2i", "SpO2и"],
+  ["ChatGPTda", "ChatGPTда"],
+  ["iOSda", "iOSда"],
+  ["3Dda", "3Dда"],
+  ["3Di", "3Dи"],
   ["B12dan", "B12дан"],
   ["COVID19ga", "COVID19га"],
-  ["3Di", "3Dи"],
-  ["WiFida", "WiFiда"],
-  ["PhDga", "PhDга"],
-  ["pHda", "pHда"],
-  ["WiFi", "WiFi"],
-  ["HiFi", "HiFi"],
-  ["HbA1c", "HbA1c"],
-  ["pHi", "pHi"],
-  ["SpO2'da", "SpO2'da"],
-  ["ChatGPTDA", "ChatGPTDA"],
-  ["iPhonex", "iPhonex"],
+  ["AkademIDning", "AkademIDнинг"],
+  ["ChatGPTi", "ChatGPTи"],
+];
+
+// Any other token is whole, as 0.4.1 has it.
+const WHOLE_TOKENS = [
+  "eLearning",
+  "iBanking",
+  "mBanking",
+  "eKundalik",
+  "eTalim",
+  "eSim",
+  "iPhoneni",
+  "YouTubeda",
+  "GitHubda",
+  "eGovda",
+  "AkademTechda",
+  "PhDga",
+  "pHda",
+  "mmHgga",
+  "WiFi",
+  "WiFida",
+  "IgGga",
+  "HiFi",
+  "HbA1c",
+  "pHi",
+  "SpO2'da",
+  "ChatGPTDA",
+  "iPhonex",
 ];
 
 test("B1: a suffix after a token", () => {
-  for (const [word, cyrillic] of TOKEN_SUFFIXES) {
+  for (const [word, cyrillic] of [...TOKEN_SUFFIXES, ...WHOLE_TOKENS.map((word) => [word, word])]) {
     assert.equal(toCyrillic(word), cyrillic, word);
     assert.equal(convert(word, LATIN_1995, CYRILLIC), cyrillic, word);
     assert.equal(toLatin(word), word, word);
     assert.equal(toLatin(word, LATIN_1995), word, word);
   }
+  for (const word of WHOLE_TOKENS) assert.deepEqual(segments(word), [[word, "token"]], word);
   assert.deepEqual(segments("SpO2dagi va pH"), [["SpO2", "token"], ["dagi va ", null], ["pH", "token"]]);
-  assert.deepEqual(segments("iPhoneni"), [["iPhone", "token"], ["ni", null]]);
-  assert.deepEqual(segments("WiFi"), [["WiFi", "token"]]);
+  assert.deepEqual(segments("3Dda"), [["3D", "token"], ["da", null]]);
   assert.deepEqual(segments("SpO2'da"), [["SpO2'da", "token"]]);
   assert.equal(toLatin("SpO2chi"), "SpO2çi");
   assert.equal(toLatin("SpO2chi", LATIN_1995), "SpO2chi");
+});
+
+// A term with its suffix is as long as the word and comes before a token.
+const TERMS_OVER_TOKENS = [
+  ["mmHgga", ["mmHg"], "mmHgга"],
+  ["WiFida", ["WiFi"], "WiFiда"],
+  ["iPhoneni", ["iPhone"], "iPhoneни"],
+  ["eLearningda", ["eLearning"], "eLearningда"],
+  ["AslMatnning", ["AslMatn"], "AslMatnнинг"],
+  ["ChatGPTda", ["Chat"], "ChatGPTда"],
+  ["AslMatn'ning", ["AslMatn"], "AslMatn'ning"],
+];
+
+test("B1: a term with its suffix wins over a token", () => {
+  for (const [word, terms, cyrillic] of TERMS_OVER_TOKENS) {
+    assert.equal(toCyrillic(word, { protect: new Protect({ terms }) }), cyrillic, word);
+  }
+  assert.deepEqual(segments("mmHgga va WiFi", new Protect({ terms: ["mmHg", "WiFi"] })), [
+    ["mmHg", "term"],
+    ["ga va ", null],
+    ["WiFi", "term"],
+  ]);
 });
 
 const TERM_SUFFIXES = [

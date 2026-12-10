@@ -332,7 +332,9 @@ function search(regex, scanner, pos, end) {
 // --- the finders -----------------------------------------------------------------
 //
 // Each takes the scanner, a start and an end, and returns the first span it
-// finds in text[start:end] as [start, stop, kind, inner], or null.
+// finds in text[start:end] as [start, stop, kind, inner], or null. inner is null
+// unless the span has pieces of its own (an ICU plural or select; a term and
+// the suffix after it, 0.5.0).
 
 // A letter or digit, not counting the three apostrophe marks that Unicode
 // calls letters (U+02B9, U+02BB, U+02BC): Python's [^\W_ʹʻʼ]. As a guard on
@@ -569,7 +571,6 @@ function findComment(scanner, pos, end) {
 const ASCII_LOWER = /^[a-z]$/u;
 const ASCII_UPPER = /^[A-Z]$/u;
 const ASCII_DIGIT = /^[0-9]$/u;
-const ASCII_ALNUM = /^[A-Za-z0-9]$/u;
 const L_AT = new RegExp(L, "uy");
 
 /** Whether text.slice(at) begins with a letter or a digit (protect.py's _L). */
@@ -579,10 +580,10 @@ function letterAt(text, at) {
 }
 
 /**
- * Whether text[headEnd:end], after a token or a term that ends at headEnd, is
- * a suffix: lowercase a-z that STEM_SUFFIXES matches whole, of two letters or
- * more, or of one after a digit or after a capital A-Z that does not follow a
- * lowercase a-z (SpO2i; not WiFi). As protect.py's _suffix_after.
+ * Whether text[headEnd:end], after a term that ends at headEnd, is a suffix:
+ * lowercase a-z that STEM_SUFFIXES matches whole, of two letters or more, or
+ * of one after a digit or after a capital A-Z that does not follow a
+ * lowercase a-z (NIHSSi; not WiFi). As protect.py's _suffix_after.
  */
 function suffixAfter(text, headEnd, end) {
   if (end - headEnd < 1 || !stemSuffixes(text.slice(headEnd, end), 0)) return false;
@@ -595,35 +596,37 @@ function suffixAfter(text, headEnd, end) {
 
 /**
  * How much of ``chunk``, a token, is protected: all of it, or what is left
- * before the longest suffix; a token left that ends in a capital after a
- * lowercase letter gives way to a shorter suffix after which it does not
- * (WiFida: WiFi + da). As protect.py's _token_head.
+ * before the lowercase letters at its end, when they are a suffix
+ * (STEM_SUFFIXES, whole) and what is left ends in a digit or in a capital
+ * after a capital or a digit, and is still a token: SpO2 + dagi, ChatGPT + da,
+ * 3D + da; iPhoneni, eLearning, PhDga and WiFida are whole. As protect.py's
+ * _token_head.
  */
 export function tokenHead(chunk) {
   const n = chunk.length;
-  let k = n;
-  while (k > 0 && ASCII_LOWER.test(chunk[k - 1])) k -= 1;
-  let longest = null;
-  for (let cut = Math.max(k, 1); cut < n; cut++) {
-    if (ASCII_ALNUM.test(chunk[cut - 1]) && suffixAfter(chunk, cut, n) && isToken(chunk.slice(0, cut))) {
-      if (!(ASCII_UPPER.test(chunk[cut - 1]) && cut > 1 && ASCII_LOWER.test(chunk[cut - 2]))) return cut;
-      if (longest === null) longest = cut;
-    }
+  let cut = n;
+  while (cut > 0 && ASCII_LOWER.test(chunk[cut - 1])) cut -= 1;
+  if (cut === 0 || cut === n) return n;
+  const last = chunk[cut - 1];
+  if (!ASCII_DIGIT.test(last)) {
+    const before = cut > 1 ? chunk[cut - 2] : "";
+    if (!ASCII_UPPER.test(last) || !(ASCII_UPPER.test(before) || ASCII_DIGIT.test(before))) return n;
   }
-  return longest === null ? n : longest;
+  if (!stemSuffixes(chunk.slice(cut), 0) || !isToken(chunk.slice(0, cut))) return n;
+  return cut;
 }
 
 /**
- * Where the span of a term that ends at ``termEnd`` stops, or null if the
- * term is not one there: at termEnd when no letter or digit follows it, or
- * when only a suffix does, up to the end of the word (protect.py's _term_end).
+ * Where the word of a term that ends at ``at`` stops, or null if the term is
+ * not one there: at ``at`` when no letter or digit follows it; at the end of
+ * the word when only a suffix (suffixAfter) does. As protect.py's _term_reach.
  */
-function termEnd(text, end, at) {
+function termReach(text, end, at) {
   if (at >= end || !letterAt(text, at)) return at;
   let j = at;
   while (j < end && ASCII_LOWER.test(text[j])) j += 1;
   if (j < end && letterAt(text, j)) return null;
-  return suffixAfter(text, at, j) ? at : null;
+  return suffixAfter(text, at, j) ? j : null;
 }
 
 export function isToken(chunk) {
@@ -716,19 +719,25 @@ function termsPattern(terms, caseInsensitive = false) {
       const m = search(regex, scanner, pos, end);
       if (m === null) return null;
       const matchEnd = m.index + m[0].length;
-      let stop = termEnd(text, end, matchEnd);
-      if (stop === null) {
+      let stop = matchEnd;
+      let reach = termReach(text, end, stop);
+      if (reach === null) {
         const view = scanner.view(end);
         for (const single of singles) {
           single.lastIndex = m.index;
           const shorter = single.exec(view);
           if (shorter !== null && m.index + shorter[0].length < matchEnd) {
-            stop = termEnd(text, end, m.index + shorter[0].length);
-            if (stop !== null) break;
+            stop = m.index + shorter[0].length;
+            reach = termReach(text, end, stop);
+            if (reach !== null) break;
           }
         }
       }
-      if (stop !== null) return [m.index, stop, TERM, null];
+      if (reach === stop) return [m.index, stop, TERM, null];
+      // A term and its suffix: one span as long as the word, so it wins over a
+      // token that is the whole word (mmHgga with the term mmHg); the suffix is
+      // a piece that is not protected (protect.py's _Terms).
+      if (reach !== null) return [m.index, reach, TERM, [[m.index, stop, TERM], [stop, reach, null]]];
       // One code point on, as Python's m.start() + 1.
       pos = m.index + (isHighSurrogate(text.charCodeAt(m.index)) && isLowSurrogate(text.charCodeAt(m.index + 1)) ? 2 : 1);
     }

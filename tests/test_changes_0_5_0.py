@@ -6,8 +6,10 @@
   premyer премьер; sinklin синклин keeps sink цинк out of sinklinal); and
   the first parts of compound words (``prefixes.tsv``) let a stem of the
   table be found after them: fotoobyektiv -> фотообъектив.
-* B1: an Uzbek suffix after a token or a term is not protected, and is
-  converted: SpO2da -> SpO2да, AslMatnning -> AslMatnнинг with the term.
+* B1: an Uzbek suffix after a token that ends in a digit or in two capitals,
+  or after a term, is not protected, and is converted: SpO2da -> SpO2да,
+  ChatGPTda -> ChatGPTда, AslMatnning -> AslMatnнинг with the term; any
+  other token is whole, as 0.4.1 has it (eLearning, iPhoneni, PhDga).
 
 ``js/test/changes-0.5.0.test.js`` has the same tables for the JavaScript port.
 """
@@ -286,33 +288,54 @@ def test_the_files_of_the_review(bl):
 
 # --- B1: a suffix after a token or a term ------------------------------------------------
 
+# A token is split only where it plainly ends: in a digit, or in two capitals
+# (a capital after a capital or a digit); the suffix is all the lowercase
+# letters after it, of any length.
 TOKEN_SUFFIXES = [
     ("SpO2da", "SpO2да"),
-    ("mmHgga", "mmHgга"),
-    ("ChatGPTda", "ChatGPTда"),
-    ("iPhoneni", "iPhoneни"),
     ("SpO2dagi", "SpO2даги"),  # the longest suffix: SpO2 + dagi
     ("SpO2i", "SpO2и"),  # one letter after a digit
+    ("ChatGPTda", "ChatGPTда"),
+    ("iOSda", "iOSда"),
+    ("3Dda", "3Dда"),  # a capital after a digit
+    ("3Di", "3Dи"),
     ("B12dan", "B12дан"),
     ("COVID19ga", "COVID19га"),
-    ("3Di", "3Dи"),  # one letter after a capital that follows no lowercase letter
-    # WiF + ida would leave a capital after a lowercase letter; WiFi + da does not.
-    ("WiFida", "WiFiда"),
-    ("PhDga", "PhDга"),  # no other split: PhD + ga
-    ("pHda", "pHда"),
-    # Not split: one letter after a capital that follows a lowercase letter
-    # (Fi), no suffix, a suffix after an apostrophe, a capital in the suffix.
-    ("WiFi", "WiFi"),
-    ("HiFi", "HiFi"),
-    ("HbA1c", "HbA1c"),
-    ("pHi", "pHi"),
-    ("SpO2'da", "SpO2'da"),
-    ("ChatGPTDA", "ChatGPTDA"),
-    ("iPhonex", "iPhonex"),
+    ("AkademIDning", "AkademIDнинг"),
+    ("ChatGPTi", "ChatGPTи"),
+]
+
+# Any other token is whole, its suffix too, as 0.4.1 has it: one that ends in a
+# lowercase letter or in one capital after a lowercase letter.
+WHOLE_TOKENS = [
+    "eLearning",
+    "iBanking",
+    "mBanking",
+    "eKundalik",
+    "eTalim",
+    "eSim",
+    "iPhoneni",
+    "YouTubeda",
+    "GitHubda",
+    "eGovda",
+    "AkademTechda",
+    "PhDga",
+    "pHda",
+    "mmHgga",
+    "WiFi",
+    "WiFida",
+    "IgGga",
+    # No suffix, a suffix after an apostrophe, a capital in the suffix.
+    "HiFi",
+    "HbA1c",
+    "pHi",
+    "SpO2'da",
+    "ChatGPTDA",
+    "iPhonex",
 ]
 
 
-@pytest.mark.parametrize("word, cyrillic", TOKEN_SUFFIXES)
+@pytest.mark.parametrize("word, cyrillic", TOKEN_SUFFIXES + [(word, word) for word in WHOLE_TOKENS])
 def test_a_suffix_after_a_token(word, cyrillic):
     assert to_cyrillic(word) == cyrillic
     assert convert(word, source=LATIN_1995, target=CYRILLIC) == cyrillic
@@ -320,14 +343,43 @@ def test_a_suffix_after_a_token(word, cyrillic):
     assert to_latin(word) == to_latin(word, variant=LATIN_1995) == word
 
 
+@pytest.mark.parametrize("word", WHOLE_TOKENS)
+def test_a_token_that_does_not_plainly_end_is_whole(word):
+    assert segments(word) == [(word, "token")]
+
+
 def test_a_suffix_after_a_token_is_a_piece_of_its_own():
     assert segments("SpO2dagi va pH") == [("SpO2", "token"), ("dagi va ", None), ("pH", "token")]
-    assert segments("iPhoneni") == [("iPhone", "token"), ("ni", None)]
-    assert segments("WiFi") == [("WiFi", "token")]
+    assert segments("3Dda") == [("3D", "token"), ("da", None)]
+    assert segments("iPhoneni") == [("iPhoneni", "token")]
     assert segments("SpO2'da") == [("SpO2'da", "token")]
     # Converted with the text: in latin_2026, ch is ç.
     assert to_latin("SpO2chi") == "SpO2çi"
     assert to_latin("SpO2chi", variant=LATIN_1995) == "SpO2chi"
+
+
+# A term with its suffix is as long as the word, and a term comes before a
+# token: the token that is the whole word (mmHgga) gives way.
+TERMS_OVER_TOKENS = [
+    ("mmHgga", ("mmHg",), "mmHgга"),
+    ("WiFida", ("WiFi",), "WiFiда"),
+    ("iPhoneni", ("iPhone",), "iPhoneни"),
+    ("eLearningda", ("eLearning",), "eLearningда"),
+    ("AslMatnning", ("AslMatn",), "AslMatnнинг"),
+    ("ChatGPTda", ("Chat",), "ChatGPTда"),  # Chat is not the term here: G follows
+    ("AslMatn'ning", ("AslMatn",), "AslMatn'ning"),  # the token is longer, as 0.4.1
+]
+
+
+@pytest.mark.parametrize("word, terms, cyrillic", TERMS_OVER_TOKENS)
+def test_a_term_with_its_suffix_wins_over_a_token(word, terms, cyrillic):
+    assert to_cyrillic(word, protect=Protect(terms=terms)) == cyrillic
+
+
+def test_a_term_with_its_suffix_is_two_pieces():
+    assert segments("mmHgga va WiFi", Protect(terms=("mmHg", "WiFi"))) == [
+        ("mmHg", "term"), ("ga va ", None), ("WiFi", "term"),
+    ]
 
 
 @pytest.mark.parametrize("word, terms, cyrillic", [

@@ -155,7 +155,7 @@ the text around them:
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
 | `path` | `/`, `./`, `../`, `~/` or `C:\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `hisobot.docx` |
 | `term` | a string you name, exactly (in any case with `case_insensitive=True`), as a whole word or before an Uzbek suffix | `Protect(terms=("AslMatn",))` |
-| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after it is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
+| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after a digit or two capitals is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
 Trailing punctuation is not part of a URL, DOI or path (`https://shahar.uz.`
 ends before the dot), except a `)` that closes a `(` inside it. `kirill/lotin`
@@ -177,36 +177,48 @@ of a capital, one to four lowercase letters and two or more capitals
 ```
 
 **A suffix after a token or a term** (0.5.0). In medical and technical text
-a token often takes an Uzbek suffix. The suffix -- lowercase letters that
-make up the library's suffixes of a noun, `rules.STEM_SUFFIXES` -- is not
-protected and is converted with the text, so one word does not mix the two
-scripts in its Uzbek part:
+a token often takes an Uzbek suffix. Where the token plainly ends -- in a
+digit, or in two capitals (a capital after a capital or a digit) -- the
+lowercase letters after it that make up the library's suffixes of a noun
+(`rules.STEM_SUFFIXES`), one letter or more, are not protected and are
+converted with the text, so one word does not mix the two scripts in its
+Uzbek part:
 
 ```python
 >>> from akademtranslit import Protect, segments, to_latin
->>> to_cyrillic("SpO2da, SpO2dagi, mmHgga, ChatGPTda va iPhoneni")
-'SpO2да, SpO2даги, mmHgга, ChatGPTда ва iPhoneни'
->>> to_cyrillic("WiFi, HbA1c, SpO2'da")
-"WiFi, HbA1c, SpO2'da"
+>>> to_cyrillic("SpO2da, SpO2dagi, SpO2i, ChatGPTda, iOSda va 3Dda")
+'SpO2да, SpO2даги, SpO2и, ChatGPTда, iOSда ва 3Dда'
 >>> segments("SpO2dagi")
 [('SpO2', 'token'), ('dagi', None)]
 
 ```
 
-A token keeps the longest suffix after which what is left is still a token
-(`SpO2` + `dagi`), unless what is left would end in a capital after a
-lowercase letter and a shorter suffix leaves a token that does not
-(`WiFida` is `WiFi` + `da`). A suffix of one letter (`i`) follows only a
-digit, or a capital that does not follow a lowercase letter (`SpO2i`;
-`WiFi`, `HiFi` stay whole). A suffix after an apostrophe (`SpO2'da`) is not
-one. A term takes a suffix the same way; a word that is not a token takes
-one only through a term:
+Any other token is whole, as before 0.5.0: where a token ends in a
+lowercase letter, or in one capital after a lowercase letter, its end
+cannot be told from a suffix. `eLearning` and `eKundalik` are names, not
+`eLearn` + `ing` and `eKunda` + `lik`:
+
+```python
+>>> to_cyrillic("eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida")
+'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida'
+>>> to_cyrillic("WiFi, HbA1c, SpO2'da")
+"WiFi, HbA1c, SpO2'da"
+
+```
+
+A suffix after an apostrophe (`SpO2'da`) is not one. A term takes a suffix
+whatever it ends in (one letter, `i`, only after a digit or a capital that
+does not follow a lowercase letter), and the term with its suffix comes
+before a token that is the whole word. So naming a token as a term is how
+to have its suffix converted, and a word that is not a token takes a
+suffix only through a term:
 
 ```python
 >>> to_cyrillic("NIHSSga")
 'НИҲССга'
->>> to_cyrillic("NIHSSga, AslMatnning", protect=Protect(terms=("NIHSS", "AslMatn")))
-'NIHSSга, AslMatnнинг'
+>>> to_cyrillic("NIHSSga, mmHgga, WiFida, AslMatnning",
+...             protect=Protect(terms=("NIHSS", "mmHg", "WiFi", "AslMatn")))
+'NIHSSга, mmHgга, WiFiда, AslMatnнинг'
 
 ```
 
@@ -278,9 +290,10 @@ by a dictionary:
   `TermizDU`, is a token and is not converted.
 - An Uzbek word typed with broken case, such as `ToshKent` or `tOSHKENT`, looks
   like a token and is left unconverted.
-- A token whose end looks like a suffix loses it (0.5.0): `eLearning` →
-  `eLearнинг`, `iBanking` → `iBankинг`, `eKundalik` → `eKundaлик`. Name such
-  a word as a term, `Protect(terms=("eLearning",))`, to keep it whole.
+- A token that ends in a lowercase letter, or in one capital after a
+  lowercase letter, keeps an Uzbek suffix after it unconverted, as before
+  0.5.0: `iPhoneni`, `PhDga`. Name the token as a term,
+  `Protect(terms=("iPhone",))`, to have the suffix converted: `iPhoneни`.
 
 ### Name the orthography with a language tag
 

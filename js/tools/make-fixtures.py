@@ -302,6 +302,10 @@ TRAPS = [
      + chr(0x212A) + "itobga " + chr(0x212A) + "ITOB " + "I" + chr(0x015E) + "TIR " + chr(0x0130) + chr(0x015F) + "tir "
      + chr(0x017F) + "inov sinovda " + chr(0x1D41A) + chr(0x1D41B) + "c",
      "terms in any case (case_insensitive): dotted and dotless i, the Kelvin sign, long s"),
+    # 0.5.0, after review: a token is split only after a digit or two capitals.
+    ("j058", "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda "
+     "IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+     "tokens split only after a digit or two capitals; the rest whole, as 0.4.1"),
 ]
 
 

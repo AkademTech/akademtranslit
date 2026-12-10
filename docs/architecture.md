@@ -328,15 +328,21 @@ In 0.5.0:
   the table; then the prefix (the table's, alone, or the rules') and the
   rest as `find` and the rules write it on its own. `Lexicon.prefixes_of`
   looks only at the prefixes that begin with the word's first character.
-- `protect`: a token or a term is followed by an Uzbek suffix
-  (`_suffix_after`: lowercase `a`-`z`, `STEM_SUFFIXES` whole, one letter
-  only after a digit or a capital that follows no lowercase letter), which
-  is left out of its span and converted with the text. `_token_head` cuts
-  the longest suffix after which the chunk is still a token, preferring one
-  that leaves no capital after a lowercase letter at the end (`WiFi` +
-  `da`); `_Terms.find` tries the longest term, then the shorter ones that
-  match at the same place, each with `_term_end`. `Protect` has
-  `case_insensitive`, which compiles the terms with `re.IGNORECASE`.
+- `protect`: a token or a term may be followed by an Uzbek suffix, which is
+  left out of its span and converted with the text. `_token_head` cuts a
+  token only before all the lowercase `a`-`z` at its end, when they are
+  `STEM_SUFFIXES` whole and what is left ends in a digit or in a capital
+  after a capital or a digit and is still a token (`SpO2` + `dagi`,
+  `ChatGPT` + `da`); any other token is whole (`iPhoneni`, `eLearning`).
+  After a term the suffix is `_suffix_after` (lowercase `a`-`z`,
+  `STEM_SUFFIXES` whole, one letter only after a digit or a capital that
+  follows no lowercase letter) up to the end of the word; `_Terms.find`
+  tries the longest term, then the shorter ones that match at the same
+  place, each with `_term_reach`, and gives a term with a suffix as one
+  span as long as the word with two pieces, the term and the suffix (kind
+  `None`), so it comes before a token that is the whole word (`mmHgga`
+  with the term `mmHg`). `Protect` has `case_insensitive`, which compiles
+  the terms with `re.IGNORECASE`.
 - `convert`: a word read from a Latin orthography to Cyrillic that
   `rules.roman_numeral_suffix` splits into a numeral of two letters or more
   and a suffix keeps the numeral and converts the suffix; and a word read
