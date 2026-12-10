@@ -281,7 +281,7 @@ const ROMAN_SUFFIXES = [
   ["IVga", "IVга"],
   ["XXIda", "XXIда"],
   ["XIXda", "XIXда"],
-  ["MMXXVIdagi", "MMXXVIдаги"],
+  ["XXXIXda", "XXXIXда"],
   ["IIi", "IIи"],
   ["XXI asrning IIIda", "XXI асрнинг IIIда"],
   ["XIXasrda", "ХИХасрда"],
@@ -291,6 +291,20 @@ const ROMAN_SUFFIXES = [
   ["Ida", "Ида"],
   ["I-da", "И-да"],
   ["Vga", "Вга"],
+  // As 0.4.1: L, C, D or M before a suffix is a word (DXX, an abbreviation).
+  ["DXXga", "ДХХга"],
+  ["MXXning", "МХХнинг"],
+  ["MIXda", "МИХда"],
+  ["DIVga", "ДИВга"],
+  ["LIda", "ЛИда"],
+  ["MDga", "МДга"],
+  ["MMlar", "ММлар"],
+  ["LXda", "ЛХда"],
+  ["XLga", "ХЛга"],
+  ["XLIda", "ХЛИда"],
+  ["MMXXVIdagi", "ММХХВИдаги"],
+  ["CDda", "CDda"],
+  ["XCIXda", "XCIXda"],
 ];
 
 test("B2: a Roman numeral with a suffix", () => {

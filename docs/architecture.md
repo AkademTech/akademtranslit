@@ -344,8 +344,9 @@ In 0.5.0:
   with the term `mmHg`). `Protect` has `case_insensitive`, which compiles
   the terms with `re.IGNORECASE`.
 - `convert`: a word read from a Latin orthography to Cyrillic that
-  `rules.roman_numeral_suffix` splits into a numeral of two letters or more
-  and a suffix keeps the numeral and converts the suffix; and a word read
+  `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
+  of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
+  suffix; and a word read
   from a Latin orthography with `w` or a `c` not before `h`
   (`rules.foreign_word`) comes out as it is, to every target. The body of
   `convert` is `_convert_text`, whose `keep_foreign` is `False` for

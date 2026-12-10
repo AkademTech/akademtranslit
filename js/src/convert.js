@@ -268,7 +268,8 @@ export function convertText(text, source, target, settings, table, keepForeign) 
     if (toCyrillic && script !== CYRILLIC) {
       // The rules that need the whole word as it stands, and the text around
       // it: a Roman numeral (numeral, from romanNumerals) stays as it is; so
-      // does one of two letters or more before a suffix, which is converted (0.5.0).
+      // does one of two letters or more, I, V and X only, before a suffix, which
+      // is converted (0.5.0).
       if (numeral) return word;
       const suffixed = romanNumeralSuffix(word);
       if (suffixed !== null) return suffixed[0] + mapWord(suffixed[1], transforms[script]);

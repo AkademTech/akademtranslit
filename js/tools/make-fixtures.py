@@ -306,6 +306,8 @@ TRAPS = [
     ("j058", "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda "
      "IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
      "tokens split only after a digit or two capitals; the rest whole, as 0.4.1"),
+    ("j059", "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
+     "a numeral before a suffix only of I, V and X; with L, C, D or M a word, as 0.4.1"),
 ]
 
 

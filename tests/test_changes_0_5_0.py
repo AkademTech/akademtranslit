@@ -411,7 +411,7 @@ ROMAN_SUFFIXES = [
     ("IVga", "IVга"),
     ("XXIda", "XXIда"),
     ("XIXda", "XIXда"),
-    ("MMXXVIdagi", "MMXXVIдаги"),
+    ("XXXIXda", "XXXIXда"),  # 39, the largest of I, V and X
     ("IIi", "IIи"),  # a suffix of one letter after a numeral
     ("XXI asrning IIIda", "XXI асрнинг IIIда"),
     # As 0.4.1: no suffix (asrda, a), a capital in the suffix, a numeral that
@@ -423,6 +423,22 @@ ROMAN_SUFFIXES = [
     ("Ida", "Ида"),
     ("I-da", "И-да"),
     ("Vga", "Вга"),
+    # As 0.4.1: a numeral with L, C, D or M before a suffix is a word, most
+    # often an Uzbek abbreviation (DXX, Davlat xavfsizlik xizmati).
+    ("DXXga", "ДХХга"),
+    ("MXXning", "МХХнинг"),
+    ("MIXda", "МИХда"),
+    ("DIVga", "ДИВга"),
+    ("LIda", "ЛИда"),
+    ("MDga", "МДга"),
+    ("MMlar", "ММлар"),
+    ("LXda", "ЛХда"),
+    ("XLga", "ХЛга"),
+    ("XLIda", "ХЛИда"),
+    ("MMXXVIdagi", "ММХХВИдаги"),
+    # With c: a word with c is left as it is (B3).
+    ("CDda", "CDda"),
+    ("XCIXda", "XCIXda"),
 ]
 
 

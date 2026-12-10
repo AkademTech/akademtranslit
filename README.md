@@ -1162,18 +1162,22 @@ A Roman numeral stays Latin when Latin text is converted to Cyrillic (0.3.2):
 
 The word must be only the capitals `I V X L C D M` and a well-formed
 numeral from 1 to 3999 (`XIX`, `MMXXVI`; not `IIII`, `Xix` or `XIXasr`).
-Two letters or more are a numeral wherever they stand, and, since 0.5.0,
-before a suffix in the same word too: lowercase letters that make up the
-library's suffixes of a noun (`rules.STEM_SUFFIXES`), which are converted:
+Two letters or more are a numeral wherever they stand. Since 0.5.0 a
+numeral of two letters or more of `I`, `V` and `X` only -- up to 39,
+`XXXIX`: stages, centuries, chapters -- is one before a suffix in the same
+word too: lowercase letters that make up the library's suffixes of a noun
+(`rules.STEM_SUFFIXES`), which are converted:
 
 ```python
->>> to_cyrillic("IIIda, IVga, XXIdagi; XIXasrda, Ida")
-'IIIда, IVга, XXIдаги; ХИХасрда, Ида'
+>>> to_cyrillic("IIIda, IVga, XXIdagi; XIXasrda, Ida, DXXga, MIXda")
+'IIIда, IVга, XXIдаги; ХИХасрда, Ида, ДХХга, МИХда'
 
 ```
 
 (`asrda` is no suffix, and one letter before a suffix, `Ida`, is a word:
-a name.) One `L`, `C`, `D`
+a name. With `L`, `C`, `D` or `M` before a suffix the word is more often
+an Uzbek abbreviation, `DXX` for Davlat xavfsizlik xizmati, and is
+converted as before; with `c` it is left as it is, `CDda`.) One `L`, `C`, `D`
 or `M` is always a letter, whatever stands beside it: such numerals are
 rare, the letters are not (`D guruhida` → `Д гуруҳида`, `C toifa` →
 `C тоифа`, `M harfi` → `М ҳарфи`; `C` is not in the alphabet and stays).
@@ -1218,8 +1222,7 @@ and the members of two letters or more stay numerals:
 
 One letter followed by a full stop is an initial: `I. Boʻriyev` →
 `И. Бўриев`. The known limits: an Uzbek word in capitals that is also a
-numeral stays Latin (`MIX`, `DIV`), and since 0.5.0 before a suffix too
-(`MIXda` → `MIXда`); `Pyotr I.` and `Karl V.` at the end of
+numeral stays Latin (`MIX`, `DIV`); `Pyotr I.` and `Karl V.` at the end of
 a sentence are read as initials, `Пётр И.`, `Карл В.`; any capitalised
 word before one letter makes it a numeral, the first word of a sentence
 too, `Variant V` → `Вариант V`; a ruler's numeral linked by a comma to a

@@ -946,19 +946,24 @@ def foreign_word(word: str) -> bool:
     return _FOREIGN_LETTER_RE.search(word) is not None
 
 
-# A run of capitals that may be a Roman numeral, and the lowercase letters after it.
-_ROMAN_SUFFIX_RE = re.compile("([IVXLCDM]{2,})([a-z]+)")
+# A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.
+_ROMAN_SUFFIX_RE = re.compile("([IVX]{2,})([a-z]+)")
 
 
 def roman_numeral_suffix(word: str):
     """``(numeral, suffix)`` when ``word`` is a Roman numeral of two letters
-    or more followed directly by a suffix, lowercase letters that
-    :data:`STEM_SUFFIXES` matches whole; ``None`` otherwise (0.5.0).
+    or more, of the letters ``I``, ``V`` and ``X`` only, followed directly
+    by a suffix, lowercase letters that :data:`STEM_SUFFIXES` matches whole;
+    ``None`` otherwise (0.5.0).
 
     Conversion to Cyrillic keeps the numeral and converts the suffix:
     ``IIIda`` -> ``IIIда``, ``IVga`` -> ``IVга``, ``XXIda`` -> ``XXIда``.
-    ``XIXasrda`` (``asrda`` is no suffix) and ``IIa`` are words as before,
-    and so is a numeral of one letter: ``Ida`` -> ``Ида``, a name.
+    Such numerals run up to 39 (``XXXIX``): stages, centuries, chapters.
+    ``L``, ``C``, ``D`` and ``M`` before a suffix are more often an Uzbek
+    abbreviation than a numeral, and are words as before: ``DXXga`` ->
+    ``ДХХга``, ``MIXda`` -> ``МИХда``, ``LIda`` -> ``ЛИда``. ``XIXasrda``
+    (``asrda`` is no suffix) and ``IIa`` are words as before, and so is a
+    numeral of one letter: ``Ida`` -> ``Ида``, a name.
     """
     m = _ROMAN_SUFFIX_RE.fullmatch(word)
     if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:

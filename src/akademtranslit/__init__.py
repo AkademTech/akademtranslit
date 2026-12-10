@@ -494,7 +494,8 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
             # The rules that need the whole word as it stands, and the text
             # around it: a Roman numeral (numeral, from _roman_numerals,
             # which sees the words beside it) stays as it is; so does one of
-            # two letters or more before a suffix, which is converted (0.5.0).
+            # two letters or more, I, V and X only, before a suffix, which is
+            # converted (0.5.0).
             if numeral:
                 return word
             suffixed = roman_numeral_suffix(word)

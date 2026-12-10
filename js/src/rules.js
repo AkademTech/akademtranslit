@@ -750,14 +750,14 @@ export function foreignWord(word) {
   return FOREIGN_LETTER_RE.test(word);
 }
 
-// A run of capitals that may be a Roman numeral, and the lowercase letters after it.
-const ROMAN_SUFFIX_RE = /^([IVXLCDM]{2,})([a-z]+)$/u;
+// A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.
+const ROMAN_SUFFIX_RE = /^([IVX]{2,})([a-z]+)$/u;
 
 /**
- * [numeral, suffix] when ``word`` is a Roman numeral of two letters or more
- * followed directly by a suffix (lowercase letters that STEM_SUFFIXES matches
- * whole), null otherwise (0.5.0): IIIda -> IIIда. See rules.py,
- * roman_numeral_suffix.
+ * [numeral, suffix] when ``word`` is a Roman numeral of two letters or more,
+ * of I, V and X only (up to 39), followed directly by a suffix (lowercase
+ * letters that STEM_SUFFIXES matches whole), null otherwise (0.5.0):
+ * IIIda -> IIIда; DXXga, MIXda are words. See rules.py, roman_numeral_suffix.
  */
 export function romanNumeralSuffix(word) {
   const m = ROMAN_SUFFIX_RE.exec(word);
