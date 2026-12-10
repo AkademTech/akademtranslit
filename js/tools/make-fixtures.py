@@ -311,6 +311,12 @@ TRAPS = [
     ("j060", "Nókis áke úy qońır Nókisda Kóshe Straße " + chr(0x0130) + "stanbul " + chr(0x014E) + "zbekiston "
      "Nókis-shahar " + chr(0x014D) + "zbek To" + chr(0x0219) + "kent " + chr(0x01D2) + "rta No" + chr(0x0301) + "kis",
      "words with a Latin letter Uzbek does not have; the accepted forms of ö and ş; o and a combining acute"),
+    # 0.5.1: a term does not start after a letter and a mark.
+    ("j061", "bo" + chr(0x02BB) + "AslMatn ta" + chr(0x02BC) + "AslMatnda 2'AslMatn " + chr(0x2018) + "AslMatn"
+     + chr(0x2019) + "ga 'AslMatn' " + chr(0x02BB) + chr(0x02BB) + "AslMatn o" + chr(0x02BB) + chr(0x040E) + "збек "
+     + chr(0x1D400) + chr(0x02BB) + chr(0x1D400) + chr(0x1D401) + "C x`ToshDU " + chr(0x02BB) + "bilim o"
+     + chr(0x02BC) + "B" + chr(0x0130) + "L" + chr(0x0130) + "M",
+     "a term after a letter or digit and a mark (an astral letter, a Cyrillic term, in any case): none; after a mark alone"),
 ]
 
 

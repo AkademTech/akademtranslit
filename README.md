@@ -154,7 +154,7 @@ the text around them:
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
 | `path` | `/`, `./`, `../`, `~/` or `C:\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `hisobot.docx` |
-| `term` | a string you name, exactly (in any case with `case_insensitive=True`), as a whole word or before an Uzbek suffix | `Protect(terms=("AslMatn",))` |
+| `term` | a string you name, exactly, as a whole word or before an Uzbek suffix (with `case_insensitive=True` also in any other case, but then as a whole word only); not after a letter and `ʻ` or `ʼ` | `Protect(terms=("AslMatn",))` |
 | `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after a digit or two capitals is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
 Trailing punctuation is not part of a URL, DOI or path (`https://shahar.uz.`
@@ -259,7 +259,12 @@ converted:
 `Protect` chooses the kinds, all of them on by default. `terms` adds strings
 of your own, matched exactly, case included; with `case_insensitive=True`
 (0.5.0) in any case, as Python's `re.IGNORECASE` matches, and kept as they
-are written:
+are written. In a case other than its own a term is a whole word only: a
+suffix follows a term only where it is written as it is given (0.5.1), so
+with the term `PAR`, `parda` is an Uzbek word and is converted. A term
+starts where a word starts, not after a letter and `ʻ` or `ʼ` (0.5.1): the
+term `sh` is not found in `boʻsh` or `taʼsh`, while a quote before a word,
+as in `‘AslMatn’`, does not stop one:
 
 ```python
 >>> from akademtranslit import Protect, convert
@@ -271,7 +276,12 @@ are written:
 'pH ва ҳттпс://шаҳар.уз'
 >>> convert("NIHSS, nihss, Nihssga", source="latin_1995", target="cyrillic",
 ...         protect=Protect(terms=("NIHSS",), case_insensitive=True))
-'NIHSS, nihss, Nihssга'
+'NIHSS, nihss, Ниҳссга'
+>>> convert("PARda, par, parda", source="latin_1995", target="cyrillic",
+...         protect=Protect(terms=("PAR",), case_insensitive=True))
+'PARда, par, парда'
+>>> to_cyrillic("boʻsh, taʼsh, ‘AslMatn’", protect=Protect(terms=("sh", "AslMatn")))
+'бўш, таъш, ‘AslMatn’'
 
 ```
 
@@ -1421,7 +1431,8 @@ release is the second or a later one in its month to change the output, its
 number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, and 0.5.0 is
 `2026.12.3`. A release that changes none of
-their output keeps the value. The table is part of the rules: a new table is
+their output keeps the value; so does one that changes only what
+`Protect(terms=...)` keeps, as 0.5.1 does. The table is part of the rules: a new table is
 a new value. Store it next to
 converted text to know which rules produced it.
 

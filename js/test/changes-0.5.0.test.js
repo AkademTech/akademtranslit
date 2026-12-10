@@ -395,9 +395,15 @@ test("B4: terms in any case", () => {
   const anyCase = new Protect({ tokens: false, terms: ["NIHSS"], caseInsensitive: true });
   const text = "NIHSS, nihss, Nihssga, NiHsS";
   assert.equal(toCyrillic(text, { protect: plain }), "NIHSS, ниҳсс, Ниҳссга, НиҲсС");
-  assert.equal(toCyrillic(text, { protect: anyCase }), "NIHSS, nihss, Nihssга, NiHsS");
+  // Since 0.5.1 a suffix follows a term only in the term's own case: Nihssga
+  // is a word and is converted (0.5.0 gave Nihssга), and aslmatnning is one
+  // piece (0.5.0: aslmatn + ning).
+  assert.equal(toCyrillic(text, { protect: anyCase }), "NIHSS, nihss, Ниҳссга, NiHsS");
   assert.deepEqual(segments("aslmatnning", new Protect({ terms: ["AslMatn"], caseInsensitive: true })), [
-    ["aslmatn", "term"],
+    ["aslmatnning", null],
+  ]);
+  assert.deepEqual(segments("AslMatnning", new Protect({ terms: ["AslMatn"], caseInsensitive: true })), [
+    ["AslMatn", "term"],
     ["ning", null],
   ]);
   assert.deepEqual(segments("ЎЗБЕК ўзбек", new Protect({ terms: ["Ўзбек"], caseInsensitive: true })), [

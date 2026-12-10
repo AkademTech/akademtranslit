@@ -560,10 +560,15 @@ def test_case_insensitive_terms():
     any_case = Protect(tokens=False, terms=("NIHSS",), case_insensitive=True)
     text = "NIHSS, nihss, Nihssga, NiHsS"
     assert to_cyrillic(text, protect=plain) == "NIHSS, ниҳсс, Ниҳссга, НиҲсС"
-    # The text is kept as it is written; the suffix is still converted.
-    assert to_cyrillic(text, protect=any_case) == "NIHSS, nihss, Nihssга, NiHsS"
+    # The text is kept as it is written. Since 0.5.1 a suffix follows a term
+    # only in the term's own case: Nihssga is a word and is converted (0.5.0
+    # gave Nihssга), and aslmatnning is one piece (0.5.0: aslmatn + ning).
+    assert to_cyrillic(text, protect=any_case) == "NIHSS, nihss, Ниҳссга, NiHsS"
     assert segments("aslmatnning", Protect(terms=("AslMatn",), case_insensitive=True)) == [
-        ("aslmatn", "term"), ("ning", None),
+        ("aslmatnning", None),
+    ]
+    assert segments("AslMatnning", Protect(terms=("AslMatn",), case_insensitive=True)) == [
+        ("AslMatn", "term"), ("ning", None),
     ]
     # Cyrillic terms too, and a suffix stays lowercase.
     assert segments("ЎЗБЕК ўзбек", Protect(terms=("Ўзбек",), case_insensitive=True)) == [
