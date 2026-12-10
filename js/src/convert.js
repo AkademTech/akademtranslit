@@ -17,6 +17,7 @@ import {
   convertCyrillicWord,
   dates,
   ePrefix,
+  foreignWord,
   isRomanNumeral,
   latin1995WordTo2026,
   latin1995WordToCyrillic,
@@ -27,6 +28,7 @@ import {
   monthSoftSign,
   namesALetter,
   resolveLexicon,
+  romanNumeralSuffix,
   romanSeriesMember,
   wordClass,
   wordRegExp,
@@ -224,6 +226,17 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
   }
   const settings = settingsFor(protect);
   const table = resolveLexicon(lexicon, "convert");
+  return convertText(text, source, target, settings, table, true);
+}
+
+/**
+ * convert() with its arguments read (__init__.py's _convert_text): ``source``
+ * "auto" or one of SCRIPTS, ``target`` one of them, ``settings`` a Protect,
+ * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
+ * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
+ * (0.5.0); validate() passes false.
+ */
+export function convertText(text, source, target, settings, table, keepForeign) {
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
@@ -255,10 +268,18 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
     }
     if (toCyrillic && script !== CYRILLIC) {
       // The rules that need the whole word as it stands, and the text around
-      // it: a Roman numeral (numeral, from romanNumerals) stays as it is.
+      // it: a Roman numeral (numeral, from romanNumerals) stays as it is; so
+      // does one of two letters or more, I, V and X only, before a suffix, which
+      // is converted (0.5.0).
       if (numeral) return word;
+      const suffixed = romanNumeralSuffix(word);
+      if (suffixed !== null) return suffixed[0] + mapWord(suffixed[1], transforms[script]);
+      if (keepForeign && foreignWord(word)) return word;
       return monthSoftSign(word, mapWord(word, transforms[script]));
     }
+    // A word with c, w or another letter Uzbek does not have, read as Latin, is
+    // not Uzbek (0.5.0).
+    if (keepForeign && script !== CYRILLIC && foreignWord(word)) return word;
     return mapWord(word, transforms[script]);
   };
   // mapWord canonicalises the marks even when there are no steps. Then dates:

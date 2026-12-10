@@ -49,6 +49,7 @@ from .rules import (
     cyrillic_word_to_latin_1995,
     dates,
     e_prefix,
+    foreign_word,
     is_roman_numeral,
     latin_1995_word_to_2026,
     latin_1995_word_to_cyrillic,
@@ -59,9 +60,11 @@ from .rules import (
     map_words,
     map_words_by,
     month_soft_sign,
+    roman_numeral_suffix,
     word_class,
 )
 from .scripts import fold_homoglyphs, homoglyph_spans, script_spans
+from .spelling import Change, Suggestion, WordList, apply_spelling, suggest_spelling
 from .tables import (
     APOSTROPHE_VARIANTS,
     ASCII_CAPITALS,
@@ -80,11 +83,12 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 __all__ = [
     "CYRILLIC",
     "CYRILLIC_ALPHABET",
+    "Change",
     "LATIN_1995",
     "LATIN_1995_ALPHABET",
     "LATIN_2026",
@@ -93,9 +97,12 @@ __all__ = [
     "REFORM_PAIRS",
     "RULES_VERSION",
     "SCRIPTS",
+    "Suggestion",
     "TURNED_COMMA",
     "TUTUQ",
+    "WordList",
     "__version__",
+    "apply_spelling",
     "convert",
     "cyrillic_language",
     "detect_script",
@@ -111,6 +118,7 @@ __all__ = [
     "script_spans",
     "segments",
     "sort_key",
+    "suggest_spelling",
     "tag_for_script",
     "to_ascii",
     "to_cyrillic",
@@ -442,6 +450,17 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         )
     settings = _settings(protect)
     table = _lexicon(lexicon)
+    return _convert_text(text, source, target, settings, table, True)
+
+
+def _convert_text(text: str, source: str, target: str, settings, table, keep_foreign: bool) -> str:
+    """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
+    one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
+    :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
+    or ``None``. ``keep_foreign`` keeps a word with a letter that Uzbek Latin
+    does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
+    ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
+    ``False``, and so suggests what it suggested before."""
     if not text:
         return text
 
@@ -475,10 +494,21 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         if to_cyrillic and script != CYRILLIC:
             # The rules that need the whole word as it stands, and the text
             # around it: a Roman numeral (numeral, from _roman_numerals,
-            # which sees the words beside it) stays as it is.
+            # which sees the words beside it) stays as it is; so does one of
+            # two letters or more, I, V and X only, before a suffix, which is
+            # converted (0.5.0).
             if numeral:
                 return word
+            suffixed = roman_numeral_suffix(word)
+            if suffixed is not None:
+                return suffixed[0] + map_word(suffixed[1], transforms[script])
+            if keep_foreign and foreign_word(word):
+                return word
             return month_soft_sign(word, map_word(word, transforms[script]))
+        if keep_foreign and script != CYRILLIC and foreign_word(word):
+            # A word with c, w or another letter Uzbek does not have, read
+            # as Latin, is not Uzbek (0.5.0).
+            return word
         return map_word(word, transforms[script])
 
     def _piece(piece: str) -> str:

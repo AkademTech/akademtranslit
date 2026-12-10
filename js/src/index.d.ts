@@ -63,8 +63,13 @@ export interface ProtectOptions {
   markup?: boolean;
   paths?: boolean;
   tokens?: boolean;
-  /** Names to keep as they are, matched exactly and as whole words. Not one string. */
+  /**
+   * Names to keep as they are, matched exactly, as whole words or followed by
+   * an Uzbek suffix, which is converted (0.5.0). Not one string.
+   */
   terms?: Iterable<string>;
+  /** Match the terms in any case, as Python's re.IGNORECASE does (0.5.0; Python's case_insensitive). */
+  caseInsensitive?: boolean;
 }
 
 /**
@@ -83,6 +88,8 @@ export declare class Protect {
   readonly paths: boolean;
   readonly tokens: boolean;
   readonly terms: readonly string[];
+  /** The terms match in any case (0.5.0). */
+  readonly caseInsensitive: boolean;
   /** True if other is a Protect with the same settings (Python's ==). */
   equals(other: unknown): boolean;
   toString(): string;
@@ -108,6 +115,8 @@ export interface Lexicon {
   readonly size: number;
   /** The data it was made from. */
   readonly source: string;
+  /** The first parts of compound words, after which a stem is found too (0.5.0). */
+  readonly prefixes: readonly string[];
   /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
   get(stem: string): [alone: string, beforeSuffix: string] | null;
   /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */

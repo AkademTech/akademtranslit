@@ -6,5 +6,6 @@ graft tools
 graft docs
 graft evaluation/official
 graft evaluation/medical-2026-12
+graft evaluation/lexicon-review-2026-12
 prune js
 global-exclude __pycache__ *.py[cod]

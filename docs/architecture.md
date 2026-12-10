@@ -26,9 +26,11 @@ Sorting (`sort_key`), detection (`detect_script`, `script_class`,
 ## Layout
 
 Everything is in `src/akademtranslit/`. The library's only imports from
-outside the package are `re`, `unicodedata` and `warnings`. The command-line
-tool (`cli.py`, `__main__.py`) also imports `argparse`, `json` and `sys`, and
-no library module imports it. `tests/test_privacy.py` pins both.
+outside the package are `re`, `unicodedata` and `warnings`, and it opens no
+file: `WordList.from_file` takes the lines of a file its caller has opened.
+The command-line tool (`cli.py`, `__main__.py`) also
+imports `argparse`, `json` and `sys`, and no library module imports it.
+`tests/test_privacy.py` pins both.
 
 - `tables.py` is data only: orthography names, `RULES_VERSION`, the two
   marks and the eight `APOSTROPHE_VARIANTS`, `DEFAULT_IGNORABLE` (Unicode
@@ -43,8 +45,10 @@ no library module imports it. `tests/test_privacy.py` pins both.
   rules and `convert_cyrillic_word`, the Cyrillic step of `convert`; and,
   from 0.3.2, the rules that look at a whole word or at the text around it:
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
-  `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`. It uses `tables` and
-  `re`.
+  `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
+  `foreign_word` and `roman_numeral_suffix`. It uses `tables`, `re` and
+  `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
+  `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
   and `validate`. `lexicon_data.py` is the table made from lex.uz and the
@@ -81,6 +85,14 @@ no library module imports it. `tests/test_privacy.py` pins both.
   `_auto_sources`, which decides how `source="auto"` reads each word. It
   uses `unicodedata` for NFC in `convert` and `detect_script` and for
   `to_ascii`.
+- `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
+  `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
+  tutuq that a list of words knows. It uses `protect` (`_spans`,
+  `_settings`), `rules` (`_WORD_RE`, `word_class`, `canonicalize_marks`,
+  `foreign_word`, `STEM_SUFFIXES`), `tables` and `unicodedata`;
+  `WordList.from_file` reads the lines it is given (an open text file or
+  any iterable), and `Suggestion` and `Change` are immutable records
+  (`_Record`, with `__slots__`) rather than dataclasses.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `checks.CODES`, `tags._orthography`, `argparse`, `json`, `sys`
@@ -306,6 +318,47 @@ place (`_TS_ADJECTIVE`), as т + с; `_ROMAN_COUNTED` has `tip`, `trimestr`,
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
 two more steps: a shorter stem in place of an entry that is it and suffixes,
 and the medical stems. The library reads the table as before.
+
+In 0.5.0:
+
+- The table has a third source, `evaluation/lexicon-review-2026-12/review.tsv`,
+  which `tools/build_lexicon.py` applies as step 8 (`drop`, `suffixes`,
+  `add`), and the first parts of compound words, `prefixes.tsv` there,
+  written into the table files as `PREFIXES` (the third argument of
+  `Lexicon`). `lexicon_word_to_cyrillic` tries them first
+  (`_compound_to_cyrillic`): the longest prefix that ends where a letter
+  ends, when the stem `Lexicon.find` gives is not longer than it and the
+  rest, of `COMPOUND_REST_LETTERS` letters or more, begins with a stem of
+  the table; then the prefix (the table's, alone, or the rules') and the
+  rest as `find` and the rules write it on its own. `Lexicon.prefixes_of`
+  looks only at the prefixes that begin with the word's first character.
+- `protect`: a token or a term may be followed by an Uzbek suffix, which is
+  left out of its span and converted with the text. `_token_head` cuts a
+  token only before all the lowercase `a`-`z` at its end, when they are
+  `STEM_SUFFIXES` whole and what is left ends in a digit or in a capital
+  after a capital or a digit and is still a token (`SpO2` + `dagi`,
+  `ChatGPT` + `da`); any other token is whole (`iPhoneni`, `eLearning`).
+  After a term the suffix is `_suffix_after` (lowercase `a`-`z`,
+  `STEM_SUFFIXES` whole, one letter only after a digit or a capital that
+  follows no lowercase letter) up to the end of the word; `_Terms.find`
+  tries the longest term, then the shorter ones that match at the same
+  place, each with `_term_reach`, and gives a term with a suffix as one
+  span as long as the word with two pieces, the term and the suffix (kind
+  `None`), so it comes before a token that is the whole word (`mmHgga`
+  with the term `mmHg`). `Protect` has `case_insensitive`, which compiles
+  the terms with `re.IGNORECASE`.
+- `convert`: a word read from a Latin orthography to Cyrillic that
+  `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
+  of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
+  suffix; and a word read
+  from a Latin orthography with `w`, a `c` not before `h`, or another Latin
+  letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
+  input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
+  is, to every target. The body of
+  `convert` is `_convert_text`, whose `keep_foreign` is `False` for
+  `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
+  and `True` for `migration_report`.
+- `spelling.py` (see Layout), Python only.
 
 ## Normalization
 
@@ -537,4 +590,6 @@ ones. The table of stems is `js/src/lexicon.js`, written by
 it, and `convert`, `toCyrillic` and `validate` take it as `options.lexicon`.
 The JS tests that compare with Python's output pass it, since Python uses it
 by default; `options-<version>.json` holds Python's `lexicon=False` output,
-which the port gives without it.
+which the port gives without it. The spelling suggestions of 0.5.0
+(`spelling.py`) are not ported: `js/test/api.test.js` lists their names as
+Python only.

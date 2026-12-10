@@ -65,7 +65,9 @@ def _find_token_030(scanner, pos, end):
         if m is None:
             return None
         if protect._is_token(m.group()):
-            return (m.start(), m.end(), protect.TOKEN, None)
+            # 0.5.0: a suffix after the token is not protected. The same cut of
+            # the chunk on both sides; the search for it is what is compared.
+            return (m.start(), m.start() + protect._token_head(m.group()), protect.TOKEN, None)
         pos = m.end()
 
 

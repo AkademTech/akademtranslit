@@ -83,6 +83,7 @@ OPTION_FIELDS = (
     "convert_auto_to_latin_2026_protect_false",
     "convert_terms_to_cyrillic",
     "segments_terms",
+    "segments_terms_ci",
     "validate_cyrillic_protect_false",
     "validate_latin_1995_protect_false",
     "validate_latin_2026_protect_false",
@@ -135,6 +136,11 @@ def header(kind: str, inputs: bytes) -> dict:
 #: Terms for the Protect calls: an ASCII name, a Cyrillic one and one outside the BMP.
 TERMS = ("AslMatn", "Ўзбек", "\U0001d400\U0001d401C", "ToshDU")
 
+#: Terms with i, I, İ and ı, which re.IGNORECASE reads as one letter, and k and s,
+#: which match the Kelvin sign and long s (0.5.0, case_insensitive=True). The
+#: port's test has them too (test/support.js, DOTTED_TERMS).
+DOTTED_TERMS = ("bilim", "Kitob", "ıştır", "SİNOV")
+
 
 def extra_fields() -> dict:
     """Field name -> function of the text, for the calls the golden file lacks."""
@@ -150,6 +156,12 @@ def extra_fields() -> dict:
     out["to_cyrillic_protect_false"] = lambda text: lib.to_cyrillic(text, protect=False)
     out["segments_protect_false"] = lambda text: lib.segments(text, protect=False)
     out["segments_terms"] = lambda text: lib.segments(text, terms)
+    # 0.5.0: terms in any case.
+    terms_ci = lib.Protect(terms=TERMS, case_insensitive=True)
+    dotted = lib.Protect(terms=DOTTED_TERMS, case_insensitive=True)
+    out["convert_terms_ci_to_cyrillic"] = lambda text: lib.convert(text, target="cyrillic", protect=terms_ci)
+    out["segments_terms_ci"] = lambda text: lib.segments(text, terms_ci)
+    out["segments_dotted_terms_ci"] = lambda text: lib.segments(text, dotted)
     out["segments_no_tokens_no_paths"] = lambda text: lib.segments(text, lib.Protect(tokens=False, paths=False))
     out["segments_placeholders_only"] = lambda text: lib.segments(
         text,
@@ -271,6 +283,34 @@ TRAPS = [
      "dates beside emoji; two no-break spaces, two non-breaking hyphens"),
     ("j052", "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
      "dates next to and inside protected spans"),
+    # 0.5.0: a suffix after a token or a term, a Roman numeral with a suffix,
+    # words with c or w.
+    ("j053", "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di "
+     "B12da COVID19ga ChatGPTDA PhDga pHda iPhonen" + chr(0x1D400) + " SpO2da" + chr(0x0301),
+     "tokens with a suffix: the longest, of one letter, after an apostrophe, a capital, a combining mark"),
+    ("j054", "AslMatnning AslMatnda AslMatnx " + chr(0x040E) + "збекнинг " + chr(0x040E) + "збекga "
+     + chr(0x040E) + "збекi " + chr(0x1D400) + chr(0x1D401) + "Cda " + chr(0x1D400) + chr(0x1D401) + "Ci "
+     + "ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatnda" + chr(0x02BC),
+     "terms with a suffix: after a Cyrillic, an astral and an ASCII term; in a message; before a mark"),
+    ("j055", "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+     "Roman numerals with a suffix"),
+    ("j056", "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL "
+     "Wo'rd o'zbek-web Çicago",
+     "words with c or w"),
+    ("j057", "ASLMATNda aslmatnning Aslmatnx " + chr(0x045E) + "ЗБЕКга " + chr(0x040E) + "ЗБЕКнинг toshdu TOSHDUni "
+     "B" + chr(0x0130) + "L" + chr(0x0130) + "M b" + chr(0x0131) + "l" + chr(0x0131) + "m BILIMlar "
+     + chr(0x212A) + "itobga " + chr(0x212A) + "ITOB " + "I" + chr(0x015E) + "TIR " + chr(0x0130) + chr(0x015F) + "tir "
+     + chr(0x017F) + "inov sinovda " + chr(0x1D41A) + chr(0x1D41B) + "c",
+     "terms in any case (case_insensitive): dotted and dotless i, the Kelvin sign, long s"),
+    # 0.5.0, after review: a token is split only after a digit or two capitals.
+    ("j058", "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda "
+     "IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+     "tokens split only after a digit or two capitals; the rest whole, as 0.4.1"),
+    ("j059", "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
+     "a numeral before a suffix only of I, V and X; with L, C, D or M a word, as 0.4.1"),
+    ("j060", "Nókis áke úy qońır Nókisda Kóshe Straße " + chr(0x0130) + "stanbul " + chr(0x014E) + "zbekiston "
+     "Nókis-shahar " + chr(0x014D) + "zbek To" + chr(0x0219) + "kent " + chr(0x01D2) + "rta No" + chr(0x0301) + "kis",
+     "words with a Latin letter Uzbek does not have; the accepted forms of ö and ş; o and a combining acute"),
 ]
 
 

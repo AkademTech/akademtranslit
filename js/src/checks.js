@@ -5,8 +5,8 @@
 // with UTF-16 offsets and converted once, at the end, with codePointIndexer().
 
 import { INVISIBLE_CLASS } from "./apostrophes.js";
-import { convert } from "./convert.js";
-import { settingsFor, spans } from "./protect.js";
+import { convert, convertText } from "./convert.js";
+import { Protect, settingsFor, spans } from "./protect.js";
 import {
   CYRILLIC_WORD,
   LATIN_1995_WORD,
@@ -106,8 +106,15 @@ const CANONICAL_MARKS = new Set([TURNED_COMMA, TUTUQ]);
 // s, the tutuq belgisi and h: s and h that latin_1995 keeps apart from sh.
 const S_TUTUQ_H = "s" + TUTUQ + "h";
 
-function convertWord(text, source, target, lexicon = null) {
-  return convert(text, source, target, { protect: false, lexicon });
+/**
+ * convert(text, source, target, { protect: false, lexicon }); a word with a
+ * letter that Uzbek Latin does not have (foreignWord: c, w, ó...) is kept as
+ * it is only with ``keepForeign``, as convert() keeps it (0.5.0):
+ * validate() suggests what it suggested before, migrationReport() counts what
+ * the conversion does. See checks.py, _convert.
+ */
+function convertWord(text, source, target, lexicon = null, keepForeign = false) {
+  return convertText(text, source, target, Protect.NONE, lexicon, keepForeign);
 }
 
 function resolve(orthography) {
@@ -192,13 +199,13 @@ export function migrationReport(text, options = undefined) {
       const word = match[0];
       if (onlyMarks(word)) continue;
       words += 1;
-      const neu = convertWord(word, LATIN_1995, LATIN_2026);
-      const old = convertWord(word, LATIN_1995, LATIN_1995);
+      const neu = convertWord(word, LATIN_1995, LATIN_2026, null, true);
+      const old = convertWord(word, LATIN_1995, LATIN_1995, null, true);
       if (neu !== old) changed += 1;
       const start = a + match.index;
       const end = start + word.length;
       if (found.has(`${start},${end}`)) continue;
-      const again = convertWord(neu, LATIN_2026, LATIN_1995);
+      const again = convertWord(neu, LATIN_2026, LATIN_1995, null, true);
       if (again !== old) {
         check.push([start, end, ROUND_TRIP, again]);
       } else if (canonicalizeMarks(word.toLowerCase()).includes(S_TUTUQ_H)) {

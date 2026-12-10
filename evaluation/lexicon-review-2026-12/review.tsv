@@ -1,0 +1,53 @@
+# The Latin -> Cyrillic table: AkademTranslit's review, December 2026.
+# A third source for tools/build_lexicon.py, read after lex.uz and the medical stems, and
+# applied over them:
+#   drop      the stem is not in the table, whatever the other sources say;
+#   suffixes  the stem takes suffixes only (a "+" in the table);
+#   add       the stem goes into the table with this Cyrillic.
+# The added loanwords are written in Cyrillic as the loanword is spelt in Russian: a consonant
+# and "ye" or "yo" in Latin is "ье", "ьо" in Cyrillic (atelye -> ателье). The Uzbek compounds
+# with ye- (oqyelka, gulyetim) keep "е" and are not here. Some added stems are written as the
+# rules write them: they keep a shorter stem of the table out of a longer word (sinklin keeps
+# sink -> цинк out of sinklinal).
+latn	action	cyrl	note
+tasir	drop		learnt from misspelt lex.uz pairs (таьсир); it broke the Uzbek tasir-tusur
+mamuriy	drop		learnt from lex.uz pairs written without the tutuq; its Cyrillic has ь (маьмурий); the word is maʼmuriy
+taminot	drop		as mamuriy: таьминот; the word is taʼminot
+tamirlash	drop		as mamuriy: таьмирлаш; the word is taʼmirlash
+qatiy	drop		as mamuriy: қатьий; the word is qatʼiy
+suniy	drop		as mamuriy: суньий; the word is sunʼiy
+senti	suffixes		senti (центи) began sentimental, sentimentalizm
+pult	suffixes		pult (пульт) began pultopar (pul + topar)
+sinklin	add	синклин	keeps sink (цинк) out of sinklinal, sinklinariy
+sinkret	add	синкрет	keeps sink (цинк) out of sinkretik, sinkretizm
+sinkop	add	синкоп	keeps sink (цинк) out of sinkopa
+konkistador	add	конкистадор	keeps konki (коньки) out of konkistadorlar
+adyektiv	add	адъектив	loanword, Cyrillic as in Russian
+aryergard	add	арьергард	loanword, Cyrillic as in Russian
+aryerssena	add	арьерсцена	loanword, Cyrillic as in Russian
+asyenda	add	асьенда	loanword, Cyrillic as in Russian
+asyento	add	асьенто	loanword, Cyrillic as in Russian
+atelye	add	ателье	loanword, Cyrillic as in Russian
+bulteryer	add	бультерьер	loanword, Cyrillic as in Russian
+byef	add	бьеф	loanword, Cyrillic as in Russian
+felyeton	add	фельетон	loanword, Cyrillic as in Russian
+furyer	add	фурьер	loanword, Cyrillic as in Russian
+gorelyef	add	горельеф	loanword, Cyrillic as in Russian
+kolye	add	колье	loanword, Cyrillic as in Russian
+kvartiryer	add	квартирьер	loanword, Cyrillic as in Russian
+manyerizm	add	маньеризм	loanword, Cyrillic as in Russian
+marselyeza	add	марсельеза	loanword, Cyrillic as in Russian
+mitralyeza	add	митральеза	loanword, Cyrillic as in Russian
+mustye	add	мустье	loanword, Cyrillic as in Russian
+olivye	add	оливье	loanword, Cyrillic as in Russian
+papye	add	папье	loanword, Cyrillic as in Russian
+premyer	add	премьер	loanword, Cyrillic as in Russian
+pyezo	add	пьезо	loanword, Cyrillic as in Russian
+rantye	add	рантье	loanword, Cyrillic as in Russian
+shifonyer	add	шифоньер	loanword, Cyrillic as in Russian
+tantyema	add	тантьема	loanword, Cyrillic as in Russian
+varyete	add	варьете	loanword, Cyrillic as in Russian
+vernyer	add	верньер	loanword, Cyrillic as in Russian
+vinyetka	add	виньетка	loanword, Cyrillic as in Russian
+vorobyevit	add	воробьевит	loanword, Cyrillic as in Russian
+medalyon	add	медальон	loanword, Cyrillic as in Russian

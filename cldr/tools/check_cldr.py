@@ -97,8 +97,32 @@ _MONTH_STEMS = (
     ("сентабр", "сентябр"), ("октабр", "октябр"),
 )
 _ROMAN_LOOKALIKE = str.maketrans("ивхлдмс", "ivxldmc")
-_LIBRARY_ONLY = ("dates, month names and Roman numerals: rules of the library (0.3.2) "
-                 "that a character transform does not have")
+_LIBRARY_ONLY = ("dates, month names and Roman numerals: rules of the library (0.3.2; "
+                 "a numeral before a suffix, 0.5.0) that a character transform does not have")
+_ROMAN_UPPER_LOOKALIKE = str.maketrans("ИВХЛДМС", "IVXLDMC")
+# A Roman numeral of two letters or more before the letters of a suffix (XIXda).
+_ROMAN_BEFORE_SUFFIX_RE = re.compile(r"\b[IVXLCDMИВХЛДМС]{2,}(?=[a-zа-яёўқғҳ])")
+
+# Words with c or w (c not before h): the library leaves them as they are
+# written, in every direction from Latin (0.5.0); the transforms convert
+# their letters one by one.
+_WORD_RE = re.compile(r"[^\W\d_]+(?:[ʻʼ’‘'][^\W\d_]+)*")
+_CW_RE = re.compile(r"[wW]|[cC](?![hH])")
+_CW = ("a word with c or w: the library leaves it as it is written (0.5.0), "
+       "the transform converts its letters")
+
+
+def without_cw(text: str, got: str, trans) -> str | None:
+    """``got`` with the transform's output for each word of ``text`` that has
+    c or w put back as the word is written, or None if ``text`` has none."""
+    words = [m.group(0) for m in _WORD_RE.finditer(nfc(text)) if _CW_RE.search(m.group(0))]
+    if not words:
+        return None
+    for word in words:
+        converted = trans.transliterate(word)
+        if converted != word:
+            got = got.replace(converted, word, 1)
+    return got
 
 
 def _neutral(s: str) -> str:
@@ -106,6 +130,8 @@ def _neutral(s: str) -> str:
     s = nfc(s)
     # Dates: the separator after the number (hyphen, U+2011, space or U+00A0).
     s = re.sub(r"(?<=\d)[-\u2011 \u00a0](?=\w)", "", s)
+    # A Roman numeral before a suffix (0.5.0): its look-alike letters, as one.
+    s = _ROMAN_BEFORE_SUFFIX_RE.sub(lambda m: m.group(0).translate(_ROMAN_UPPER_LOOKALIKE), s)
     # Month names: the soft sign and the я of сентябрь and октябрь.
     low = s.lower()
     for old, new in _MONTH_STEMS:
@@ -122,11 +148,13 @@ def explain_library_only(got: str, lib: str) -> str | None:
     return None
 
 
-def explain_latin(text: str, got: str, lib: str) -> str:
+def explain_latin(text: str, got: str, lib: str, trans) -> str:
     """Name the reason a Latin 1995/2026 result differs from the library."""
     common = explain_common(text, got, lib)
     if common:
         return common
+    if without_cw(text, got, trans) == lib:
+        return _CW
     if nfc(got) == nfc(lib):
         return "normalization form only (the transform outputs NFC)"
     if got.lower() == lib.lower():
@@ -229,7 +257,7 @@ def main() -> int:
             store.append((cid, text, got))
             if got == lib:
                 continue
-            kind = explain_latin(text, got, lib)
+            kind = explain_latin(text, got, lib, trans)
             kinds[kind] += 1
             report.append(f"- {direction} {cid} [{kind}]: {text!r} -> CLDR {got!r}, library {lib!r}")
         report.append(f"{direction}: {n} inputs, {sum(kinds.values())} differ — " +
@@ -300,16 +328,25 @@ def main() -> int:
                   f"(the existing Cyrillic -> 1995 -> Cyrillic: {old_ok})")
     for cid, text, got, back, old_back in rt_bad:
         report.append(f"- {cid}: {text!r} -> {got!r} -> {back!r} (existing 1995 round trip: {old_back!r})")
-    rt26 = alias = 0
+    rt26 = alias = apostrophe = 0
     for cid, text, got in tests_26_95:
-        if l95_26.transliterate(got) != nfc(text):
+        back = l95_26.transliterate(got)
+        if back != nfc(text):
             if set(unicodedata.normalize("NFD", text)) & {"\u0304", "\u030c", "\u0326"}:
                 alias += 1
                 continue
+            if back == nfc(text).replace("'", "ʼ"):
+                # A word with c or w keeps its ' in the library's 2026 output
+                # (0.5.0); the transforms write every ' as ʼ.
+                apostrophe += 1
+                report.append(f"- 2026 round trip {cid} [an apostrophe written ', which the transforms write ʼ]: "
+                              f"{text!r} -> {got!r} -> {back!r}")
+                continue
             rt26 += 1
-            report.append(f"- 2026 round trip {cid}: {text!r} -> {got!r} -> {l95_26.transliterate(got)!r}")
-    report.append(f"2026 -> 1995 -> 2026: {len(tests_26_95) - rt26 - alias} of {len(tests_26_95)} come back unchanged; "
-                  f"{alias} more are the spellings ō ǒ ș, which come back as ö ş")
+            report.append(f"- 2026 round trip {cid}: {text!r} -> {got!r} -> {back!r}")
+    report.append(f"2026 -> 1995 -> 2026: {len(tests_26_95) - rt26 - alias - apostrophe} of {len(tests_26_95)} come back unchanged; "
+                  f"{alias} more are the spellings ō ǒ ș, which come back as ö ş; "
+                  f"{apostrophe} more: an apostrophe written ', which comes back as ʼ")
     failures += rt26
     report.append("")
 
@@ -324,8 +361,13 @@ def main() -> int:
             continue
         low = text.lower()
         common = explain_common(text, got, lib)
+        fixed = without_cw(text, got, l26_c)
         if common:
             cause = common
+        elif fixed == lib:
+            cause = _CW
+        elif fixed is not None and explain_library_only(fixed, lib):
+            cause = _CW + "; and " + _LIBRARY_ONLY
         elif "ts" in low:
             cause = "ts: the library reads т + с before an Uzbek suffix, CLDR always ц"
         elif got.lower() == lib.lower():

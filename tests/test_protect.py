@@ -443,10 +443,14 @@ def test_not_a_path(text):
 
 
 def test_term():
+    # Since 0.5.0 a suffix after a term is not protected (Toshkentda); a term
+    # inside a longer word is not one (Toshkentcha: cha is no suffix).
     protect = Protect(tokens=False, terms=("Toshkent",))
-    assert segments("Toshkent va toshkent, Toshkentda", protect) == [
+    assert segments("Toshkent va toshkent, Toshkentda, Toshkentcha", protect) == [
         ("Toshkent", "term"),
-        (" va toshkent, Toshkentda", None),
+        (" va toshkent, ", None),
+        ("Toshkent", "term"),
+        ("da, Toshkentcha", None),
     ]
 
 
@@ -496,7 +500,8 @@ def test_a_word_with_o_or_g_and_an_apostrophe_is_uzbek(mark):
 def test_a_run_with_a_non_ascii_letter_is_not_a_token():
     assert segments("ÖzBEKISTON") == [("ÖzBEKISTON", None)]
     assert segments("iPhoneда") == [("iPhoneда", None)]  # да: Cyrillic U+0434 U+0430
-    assert segments("SpO2ni") == [("SpO2ni", "token")]
+    # Since 0.5.0 the Latin suffix after a token is a piece of its own.
+    assert segments("SpO2ni") == [("SpO2", "token"), ("ni", None)]
 
 
 def test_tokens_in_text():
@@ -553,11 +558,16 @@ def test_a_number_with_a_suffix_or_an_uzbek_abbreviation_is_not_a_token(word):
 @pytest.mark.parametrize(
     "word",
     ["4G", "B12", "mp3", "SpO2"]  # letters and digits in another order
-    + ["ChatGPT", "PhD", "AkademID", "McDonald", "iPhone", "YouTube", "eGFR", "mmHg"]
-    + ["ChatGPTda", "AkademIDning"],  # with a suffix
+    + ["ChatGPT", "PhD", "AkademID", "McDonald", "iPhone", "YouTube", "eGFR", "mmHg"],
 )
 def test_other_mixed_words_are_still_tokens(word):
     assert segments(word) == [(word, "token")]
+
+
+@pytest.mark.parametrize("word, token", [("ChatGPTda", "ChatGPT"), ("AkademIDning", "AkademID")])
+def test_a_token_with_a_suffix_is_still_a_token(word, token):
+    # Since 0.5.0 the suffix is a piece of its own, and is converted.
+    assert segments(word) == [(token, "token"), (word[len(token):], None)]
 
 
 @pytest.mark.parametrize(
@@ -728,11 +738,13 @@ for _source, _target in PAIRS:
     )
 
 # The golden inputs that have a protected span and whose output protection
-# changes: the tokens McDonald, ToshKent, tOSHKENT, SpO2, pH, B12 and PaCO2,
-# two DOIs, two URLs and three e-mail addresses.
+# changes: the tokens ToshKent, tOSHKENT, SpO2, pH and B12, two URLs and
+# three e-mail addresses. (Until 0.5.0 also McDonald, PaCO2 and the two DOIs
+# 10.1234/abcd.5678: since 0.5.0 a word with c or w comes out as it is with
+# nothing protected too.)
 CHANGED_BY_PROTECTION = [
-    "c0872", "c0873", "c0874", "c0984", "c0985", "c0990", "c0991",
-    "c1031", "c1032", "c1033", "c1034", "c1035", "c1036", "c1037",
+    "c0873", "c0874", "c0984", "c0985", "c0990",
+    "c1033", "c1034", "c1035", "c1036", "c1037",
 ]
 
 # The golden inputs among c0001-c1139 whose case protect=False now keeps per
@@ -777,20 +789,35 @@ CHANGED_BY_0_4_0_LEXICON = [
 # раҳатсизлантиради.
 CHANGED_BY_0_4_1 = ["c0953", "c0954", "c1016", "c1023"]
 
+# The golden inputs among c0001-c1139 whose conversion 0.5.0 changes
+# (tests/test_changes_0_5_0.py): premyer, from the review of the table --
+# премьер; and, with nothing protected, McDonald, PaCO2, the two DOIs
+# 10.1234/abcd.5678 and the URL of one, whose words with c come out as they
+# are (McDonald, abcd); and Nókis, áke, úy and qońır, whose words with a
+# Latin letter that Uzbek does not have come out as they are too. McDonald
+# and PaCO2 are in CHANGED_BY_CASE_UNITS too.
+CHANGED_BY_0_5_0 = [
+    "c0872", "c0949", "c0950", "c0951", "c0952", "c0980", "c0991", "c1031", "c1032", "c1033",
+]
+
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
 # CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES,
-# CHANGED_BY_0_4_0_LEXICON and CHANGED_BY_0_4_1, from golden-0.3.0.json at
-# that commit, as {id: {field: output}} in the golden files' canonical JSON.
-# (0.3.0 to 0.4.0 give the same on these inputs with protect=False; that is
-# how the value was taken when CHANGED_BY_0_3_2_RULES was added, again when
-# it lost the six letters alone, again, from the 0.3.2 wheel, when
-# CHANGED_BY_0_4_0_LEXICON was added, and again, from 0.4.0, when
-# CHANGED_BY_0_4_1 was.)
-BEFORE_PROTECTION_SHA256 = "826bf59c2ab90cd225a44f9a119798f640ad8f777b8fd4481bccef520104aa18"
+# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1 and CHANGED_BY_0_5_0, from
+# golden-0.3.0.json at that commit, as {id: {field: output}} in the golden
+# files' canonical JSON. (0.3.0 to 0.4.1 give the same on these inputs with
+# protect=False; that is how the value was taken when
+# CHANGED_BY_0_3_2_RULES was added, again when it lost the six letters
+# alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
+# added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
+# 0.4.1, when CHANGED_BY_0_5_0 was, and when it took the four words with
+# other Latin letters.)
+BEFORE_PROTECTION_SHA256 = "c3f3c2367ee7a64f68326dcde5232dcdaacadf96d4219070e00d4bfdb85b552b"
 
-# The same with protect=False on CHANGED_BY_CASE_UNITS, after case units.
-CASE_UNITS_SHA256 = "f8a91be6d8cb4556e2312a4794d3c2091fafb57f8218069b0589f127476970b3"
+# The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
+# but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
+# value was taken from 0.4.1 on the other five when 0.5.0 changed them.
+CASE_UNITS_SHA256 = "848ff4cb3855b4d7e30e1f65aed877dd13375d6967b6f0eac025d30cbfd581c0"
 
 # The same on CHANGED_BY_WORD_LEVEL_AUTO, after word-level auto.
 WORD_LEVEL_AUTO_SHA256 = "4fff68422384a9821c039e91ccb5c6c98aa32cdec7f6855545d2ba50f073ddce"
@@ -806,6 +833,9 @@ LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f2
 
 # The same on CHANGED_BY_0_4_1, with the rules and the table of 0.4.1.
 CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0e00a85a3"
+
+# The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0.
+CHANGES_0_5_0_SHA256 = "bb709e36cc4e709d0a20a75f13a40c5bde6871350f03d6b0579062f73cc732c4"
 
 
 def _golden_cases_before_protection():
@@ -825,15 +855,16 @@ def _protect_false_sha256(cases):
 def test_protect_false_gives_the_output_from_before_protection():
     changed = (
         CHANGED_BY_CASE_UNITS + CHANGED_BY_WORD_LEVEL_AUTO + CHANGED_BY_NFC + CHANGED_BY_0_3_2_RULES
-        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1
+        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0
     )
     cases = [case for case in _golden_cases_before_protection() if case["id"] not in changed]
     assert _protect_false_sha256(cases) == BEFORE_PROTECTION_SHA256
 
 
 def test_protect_false_on_the_inputs_whose_case_units_changed():
-    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_CASE_UNITS]
-    assert [case["id"] for case in cases] == CHANGED_BY_CASE_UNITS
+    ids = [case_id for case_id in CHANGED_BY_CASE_UNITS if case_id not in CHANGED_BY_0_5_0]
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in ids]
+    assert [case["id"] for case in cases] == ids and len(ids) == 5
     assert _protect_false_sha256(cases) == CASE_UNITS_SHA256
 
 
@@ -865,6 +896,12 @@ def test_protect_false_on_the_inputs_that_0_4_1_changed():
     cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_4_1]
     assert [case["id"] for case in cases] == CHANGED_BY_0_4_1
     assert _protect_false_sha256(cases) == CHANGES_0_4_1_SHA256
+
+
+def test_protect_false_on_the_inputs_that_0_5_0_changed():
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_5_0]
+    assert [case["id"] for case in cases] == CHANGED_BY_0_5_0
+    assert _protect_false_sha256(cases) == CHANGES_0_5_0_SHA256
 
 
 def test_protection_changes_only_the_inputs_with_a_protected_span():

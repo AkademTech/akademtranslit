@@ -104,6 +104,7 @@ from __future__ import annotations
 
 import re
 
+from .detection import _is_latin_letter
 from .tables import (
     APOSTROPHE_VARIANTS,
     CYRILLIC,
@@ -113,6 +114,7 @@ from .tables import (
     CYRILLIC_VOWELS,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
+    LATIN_2026_ALPHABET,
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
@@ -643,14 +645,65 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     suffix: avtomobil -> автомобиль, avtomobillar -> автомобиллар. A word that
     begins with no stem of the table is written as
     :func:`latin_1995_word_to_cyrillic` writes it.
+
+    A compound (0.5.0): when the word begins with one of the table's
+    prefixes, ending where a letter ends, no stem of the table longer than
+    the prefix begins the word, and the rest -- four letters or more, the
+    marks ``ʻ`` and ``ʼ`` not counted -- begins with a stem of the table
+    (one that takes suffixes only, as always, before suffixes only), the
+    word is the prefix and then the rest as the table writes it on its own:
+    fotoobyektiv -> фото + объектив, kinopremyera -> кино + премьера. The
+    prefix is written as the table has it alone if it is a stem of the table
+    (ultra -> ультра), as the rules write it on its own otherwise. The
+    longest such prefix is taken. ``telefon``, ``geolog`` (a rest of three
+    letters) and ``avtomobil`` (a longer stem of the table) are written as
+    before.
     """
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
     found = lexicon.find(word, starts)
+    if lexicon.prefixes:
+        compound = _compound_to_cyrillic(word, starts, found, lexicon)
+        if compound is not None:
+            return compound
     if found is None:
         return "".join(out)
     letters, stem = found
     return stem + "".join(out[letters:])
+
+
+#: The letters that the rest of a compound must have after its prefix (0.5.0).
+COMPOUND_REST_LETTERS = 4
+
+
+def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
+    """``word`` as a prefix of ``lexicon`` and a rest that begins with one of
+    its stems, in Cyrillic, or ``None`` (see :func:`lexicon_word_to_cyrillic`).
+    ``starts`` and ``found`` are what the word gave without the prefix."""
+    longest = 0 if found is None else (starts[found[0]] if found[0] < len(starts) else len(word))
+    for prefix in lexicon.prefixes_of(word):
+        end = len(prefix)
+        if longest > end:
+            return None  # a longer stem of the table begins the word, and every prefix is shorter still
+        if end >= len(word) or end not in starts:
+            continue
+        rest = word[end:]
+        if sum(ch not in _MARKS_NOT_LETTERS for ch in rest) < COMPOUND_REST_LETTERS:
+            continue
+        rest_starts: list[int] = []
+        rest_out = _latin_1995_letters_to_cyrillic(rest, rest_starts)
+        rest_found = lexicon.find(rest, rest_starts)
+        if rest_found is None:
+            continue
+        entry = lexicon.get(prefix)
+        head = entry[0] if entry is not None else latin_1995_word_to_cyrillic(prefix)
+        letters, stem = rest_found
+        return head + stem + "".join(rest_out[letters:])
+    return None
+
+
+# The two marks, which the letters of a compound's rest do not count.
+_MARKS_NOT_LETTERS = frozenset((TURNED_COMMA, TUTUQ))
 
 
 def _latin_1995_letters_to_cyrillic(word: str, starts=None) -> list:
@@ -877,6 +930,72 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
         return True
     letters = sum(ch not in APOSTROPHE_VARIANTS for ch in previous)
     return after != "." and previous[:1].isupper() and letters >= 2
+
+
+# A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
+_FOREIGN_LETTER_RE = re.compile("[wW]|[cC](?![hH])")
+
+
+def _both_cases(letters) -> set:
+    return {ch for letter in letters for ch in (letter, letter.upper())}
+
+
+#: The Latin letters of Uzbek (0.5.0), in both cases: a-z (c and w as
+#: :func:`foreign_word` reads them), the letters of the 2026 alphabet
+#: (``ğ ö ş ç``) and their other input forms that the library accepts
+#: (:data:`~akademtranslit.tables.LATIN_2026_INPUT_ALIASES`: o with macron,
+#: o with caron, s with comma below). The marks ``ʻ`` and ``ʼ`` and their
+#: other forms are not Latin letters.
+UZBEK_LATIN_LETTERS = frozenset(
+    _both_cases("abcdefghijklmnopqrstuvwxyz")
+    | _both_cases(LATIN_2026_ALPHABET)
+    | _both_cases(alias for alias, _ in LATIN_2026_INPUT_ALIASES)
+)
+
+
+def foreign_word(word: str) -> bool:
+    """True if ``word`` has a Latin letter that neither Latin orthography of
+    Uzbek has: a ``w``, a ``c`` that is not before ``h`` (``ch`` is one
+    letter, and ``Chilonzor`` is Uzbek), in either case, or any other Latin
+    letter -- one whose Unicode name begins with ``LATIN`` -- that is not in
+    :data:`UZBEK_LATIN_LETTERS`: ``á ó ú ń ı é ü ß ñ``... Such a word, read
+    as Latin, comes out of :func:`~akademtranslit.convert` as it is,
+    whatever the target (0.5.0): ``Facebook``, ``Microsoft``, ``Chicago``,
+    ``show``, ``WHOning``, ``Nókis``, ``qońır``. The parts of a word that a
+    hyphen joins are words of their own: ``web-sayt`` -> ``web-сайт``,
+    ``COVID-19ga`` -> ``COVID-19га``. :func:`~akademtranslit.suggest_spelling`
+    does not check such a word.
+    """
+    if _FOREIGN_LETTER_RE.search(word) is not None:
+        return True
+    if word.isascii():
+        return False
+    return any(ch not in UZBEK_LATIN_LETTERS and _is_latin_letter(ch) for ch in word)
+
+
+# A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.
+_ROMAN_SUFFIX_RE = re.compile("([IVX]{2,})([a-z]+)")
+
+
+def roman_numeral_suffix(word: str):
+    """``(numeral, suffix)`` when ``word`` is a Roman numeral of two letters
+    or more, of the letters ``I``, ``V`` and ``X`` only, followed directly
+    by a suffix, lowercase letters that :data:`STEM_SUFFIXES` matches whole;
+    ``None`` otherwise (0.5.0).
+
+    Conversion to Cyrillic keeps the numeral and converts the suffix:
+    ``IIIda`` -> ``IIIда``, ``IVga`` -> ``IVга``, ``XXIda`` -> ``XXIда``.
+    Such numerals run up to 39 (``XXXIX``): stages, centuries, chapters.
+    ``L``, ``C``, ``D`` and ``M`` before a suffix are more often an Uzbek
+    abbreviation than a numeral, and are words as before: ``DXXga`` ->
+    ``ДХХга``, ``MIXda`` -> ``МИХда``, ``LIda`` -> ``ЛИда``. ``XIXasrda``
+    (``asrda`` is no suffix) and ``IIa`` are words as before, and so is a
+    numeral of one letter: ``Ida`` -> ``Ида``, a name.
+    """
+    m = _ROMAN_SUFFIX_RE.fullmatch(word)
+    if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:
+        return None
+    return m.group(1), m.group(2)
 
 
 # The month names that Cyrillic writes with ь when they stand alone (январь,

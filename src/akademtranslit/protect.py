@@ -51,7 +51,9 @@ The kinds:
     file name with one of a fixed list of extensions (``hisobot.docx``).
     ``kirill/lotin`` is not a path.
 ``term``
-    Each of :attr:`Protect.terms`, exactly, as a whole word.
+    Each of :attr:`Protect.terms`, exactly -- in any case with
+    ``case_insensitive=True`` (0.5.0) -- as a whole word or followed by an
+    Uzbek suffix (see below).
 ``token``
     A word of ASCII letters and digits, with apostrophes inside, that has no
     ``o`` or ``g`` followed by an apostrophe (that would make it Uzbek) and
@@ -66,6 +68,28 @@ The kinds:
     ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens). A word
     with a letter from another alphabet is never a token.
 
+**A suffix after a token or a term** (0.5.0). A word may end in a suffix
+after a token or a term: a run of lowercase ``a``-``z`` that
+:data:`~akademtranslit.rules.STEM_SUFFIXES` matches whole. The suffix is
+not protected, and is converted with the text: ``SpO2da`` -> ``SpO2да``,
+``ChatGPTda`` -> ``ChatGPTда``.
+
+A token is split only where the split is plain: before all the lowercase
+letters at its end, when what is left ends in a digit (``SpO2`` + ``dagi``,
+``SpO2`` + ``i``) or in two capitals, a capital after a capital or a digit
+(``ChatGPT`` + ``da``, ``iOS`` + ``da``, ``3D`` + ``da``), and is still a
+token. Any other token is whole, its suffix too, as before 0.5.0:
+``iPhoneni``, ``YouTubeda``, ``eLearning``, ``eKundalik``, ``PhDga``,
+``mmHgga``, ``WiFida``. A term is followed by its suffix up to the end of
+the word, and the word is not the term's otherwise; a suffix of one letter
+(``i``) follows a term only after a digit or a capital ``A``-``Z`` that
+does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). Naming
+a token as a term is how to have its suffix converted: ``mmHgga`` with
+``terms=("mmHg",)`` is ``mmHg`` and ``ga``, the term and its suffix winning
+over the token ``mmHgga`` that starts with it. A suffix after an apostrophe
+(``SpO2'da``) is not one: the word is a token as before. :func:`segments`
+shows the suffix as a piece of its own, with the kind ``None``.
+
 The text is scanned as it is, without Unicode normalization. Where spans
 overlap, the one that starts first wins; of two that start together, the
 longer; of two that are also as long, the kind listed first above. Adjacent
@@ -76,6 +100,7 @@ from __future__ import annotations
 
 import re
 
+from .rules import STEM_SUFFIXES
 from .tables import APOSTROPHE_VARIANTS
 
 URL = "url"
@@ -102,16 +127,25 @@ class Protect:
 
     Every kind is on by default; pass ``False`` to turn one off. ``terms`` is a
     sequence of strings to keep as they are, such as product or company
-    names: each is matched exactly, case included, and only as a whole word.
-    :attr:`Protect.NONE` protects nothing. The arguments are keywords only.
+    names: each is matched exactly, case included, as a whole word or
+    followed by an Uzbek suffix, which is converted (``AslMatnning`` ->
+    ``AslMatnнинг``; see the module documentation). With
+    ``case_insensitive=True`` (0.5.0) a term matches in any case, as
+    :data:`re.IGNORECASE` matches: ``terms=("NIHSS",)`` keeps ``nihss`` and
+    ``Nihss`` too, as they are written; the suffix after it is still
+    lowercase. :attr:`Protect.NONE` protects nothing. The arguments are
+    keywords only.
 
     >>> Protect(tokens=False, terms=("AslMatn",))
     Protect(tokens=False, terms=('AslMatn',))
+    >>> Protect(terms=("NIHSS",), case_insensitive=True)
+    Protect(terms=('NIHSS',), case_insensitive=True)
 
-    Immutable, comparable and hashable.
+    Immutable, comparable and hashable; ``case_insensitive`` takes part in
+    all three, and in pickling.
     """
 
-    __slots__ = _FLAGS + ("terms", "_terms_re")
+    __slots__ = _FLAGS + ("terms", "case_insensitive", "_terms_re")
 
     def __init__(
         self,
@@ -124,6 +158,7 @@ class Protect:
         paths=True,
         tokens=True,
         terms=(),
+        case_insensitive=False,
     ):
         if isinstance(terms, str):
             raise TypeError("terms takes a sequence of strings, not one str")
@@ -137,7 +172,8 @@ class Protect:
         for name, value in zip(_FLAGS, flags):
             object.__setattr__(self, name, bool(value))
         object.__setattr__(self, "terms", terms)
-        object.__setattr__(self, "_terms_re", _terms_pattern(terms))
+        object.__setattr__(self, "case_insensitive", bool(case_insensitive))
+        object.__setattr__(self, "_terms_re", _terms_pattern(terms, self.case_insensitive))
 
     def __setattr__(self, name, value):
         raise AttributeError(f"Protect is immutable; cannot set {name!r}")
@@ -146,7 +182,7 @@ class Protect:
         raise AttributeError(f"Protect is immutable; cannot delete {name!r}")
 
     def _key(self) -> tuple:
-        return tuple(getattr(self, name) for name in _FLAGS) + (self.terms,)
+        return tuple(getattr(self, name) for name in _FLAGS) + (self.terms, self.case_insensitive)
 
     def __eq__(self, other):
         if not isinstance(other, Protect):
@@ -160,6 +196,8 @@ class Protect:
         parts = [f"{name}=False" for name in _FLAGS if not getattr(self, name)]
         if self.terms:
             parts.append(f"terms={self.terms!r}")
+        if self.case_insensitive:
+            parts.append("case_insensitive=True")
         return f"Protect({', '.join(parts)})"
 
     def __reduce__(self):
@@ -167,7 +205,8 @@ class Protect:
         return (_rebuild, self._key())
 
 
-def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms):
+def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms, case_insensitive=False):
+    # case_insensitive has a default: a Protect pickled before 0.5.0 has eight arguments.
     return Protect(
         urls=urls,
         emails=emails,
@@ -177,6 +216,7 @@ def _rebuild(urls, emails, dois, placeholders, markup, paths, tokens, terms):
         paths=paths,
         tokens=tokens,
         terms=terms,
+        case_insensitive=case_insensitive,
     )
 
 
@@ -413,7 +453,8 @@ def _better(a: tuple, b: tuple) -> bool:
 #
 # Each takes the scanner, a start and an end, and returns the first span it
 # finds in text[start:end] as (start, stop, kind, inner), or None. inner is None
-# unless the span has pieces of its own (an ICU plural or select).
+# unless the span has pieces of its own (an ICU plural or select; a term and the
+# suffix after it, 0.5.0).
 
 # A letter or digit, not counting the three apostrophe marks that Unicode
 # calls letters (U+02B9, U+02BB, U+02BC).
@@ -676,6 +717,70 @@ def _find_comment(scanner, pos, end):
     return (i, close + 3, MARKUP, None)
 
 
+# --- a suffix after a token or a term (0.5.0) ---------------------------------------
+
+_ASCII_LOWER = frozenset("abcdefghijklmnopqrstuvwxyz")
+_ASCII_UPPER = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+_ASCII_DIGITS = frozenset("0123456789")
+_L_RE = re.compile(_L)
+
+
+def _suffix_after(text: str, head_end: int, end: int) -> bool:
+    """Whether ``text[head_end:end]``, after a term that ends at
+    ``head_end``, is a suffix: lowercase ``a``-``z`` that
+    :data:`~akademtranslit.rules.STEM_SUFFIXES` matches whole, of two letters
+    or more, or of one after a digit or after a capital ``A``-``Z`` that does
+    not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``)."""
+    if end - head_end < 1 or STEM_SUFFIXES.fullmatch(text, head_end, end) is None:
+        return False
+    if end - head_end >= 2:
+        return True
+    last = text[head_end - 1] if head_end > 0 else ""
+    if last in _ASCII_DIGITS:
+        return True
+    before = text[head_end - 2] if head_end > 1 else ""
+    return last in _ASCII_UPPER and before not in _ASCII_LOWER
+
+
+def _token_head(chunk: str) -> int:
+    """How much of ``chunk``, a token, is protected: all of it, or what is
+    left before the lowercase letters at its end, when they are a suffix
+    (:data:`~akademtranslit.rules.STEM_SUFFIXES`, whole, of any length) and
+    what is left ends in a digit or in a capital after a capital or a digit,
+    and is still a token: ``SpO2dagi`` is ``SpO2`` and ``dagi``,
+    ``ChatGPTda`` ``ChatGPT`` and ``da``, ``3Dda`` ``3D`` and ``da``.
+    ``iPhoneni``, ``eLearning``, ``PhDga`` and ``WiFida`` are whole."""
+    n = len(chunk)
+    cut = n
+    while cut > 0 and chunk[cut - 1] in _ASCII_LOWER:
+        cut -= 1
+    if cut == 0 or cut == n:
+        return n
+    last = chunk[cut - 1]
+    if last not in _ASCII_DIGITS:
+        before = chunk[cut - 2] if cut > 1 else ""
+        if last not in _ASCII_UPPER or not (before in _ASCII_UPPER or before in _ASCII_DIGITS):
+            return n
+    if STEM_SUFFIXES.fullmatch(chunk, cut) is None or not _is_token(chunk[:cut]):
+        return n
+    return cut
+
+
+def _term_reach(text: str, term_end: int, end: int):
+    """Where the word of a term that ends at ``term_end`` stops, or ``None``
+    if the term is not one there: at ``term_end`` when no letter or digit
+    follows it; at the end of the word when only a suffix
+    (:func:`_suffix_after`) does."""
+    if term_end >= end or _L_RE.match(text, term_end, end) is None:
+        return term_end
+    j = term_end
+    while j < end and text[j] in _ASCII_LOWER:
+        j += 1
+    if j < end and _L_RE.match(text, j, end) is not None:
+        return None
+    return j if _suffix_after(text, term_end, j) else None
+
+
 def _is_token(chunk: str) -> bool:
     if _ASCII_CHUNK_RE.fullmatch(chunk) is None or _UZBEK_RE.search(chunk):
         return False
@@ -719,16 +824,59 @@ def _find_token(scanner, pos, end):
                 pos = m.start()
                 break
             if _is_token(m.group()):
-                return (m.start(), m.end(), TOKEN, None)
+                # A suffix after the token is not protected (0.5.0): SpO2da.
+                return (m.start(), m.start() + _token_head(m.group()), TOKEN, None)
             pos = m.end()
 
 
-def _terms_pattern(terms: tuple):
+class _Terms:
+    """The terms of a :class:`Protect`, and how to find them.
+
+    ``regex`` finds the longest term that starts where no letter or digit is
+    before it. Where what follows it is neither the end of the word nor a
+    suffix (:func:`_term_reach`), the shorter terms that also match there are
+    tried, the longest first, each with its own pattern in ``singles``.
+
+    A term with a suffix is found as one span, the term and the suffix, with
+    the two as its pieces: the suffix is not protected, and the span is as
+    long as the word, so it wins over a token that is the whole word
+    (``mmHgga`` with the term ``mmHg``: a term comes before a token)."""
+
+    __slots__ = ("regex", "singles")
+
+    def __init__(self, terms: tuple, flags: int = 0):
+        longest_first = sorted(set(terms), key=lambda term: (-len(term), term))
+        alternatives = "|".join(re.escape(term) for term in longest_first)
+        self.regex = re.compile("(?<!" + _L + ")(?:" + alternatives + ")", flags)
+        self.singles = tuple(re.compile(re.escape(term), flags) for term in longest_first)
+
+    def find(self, scanner, pos, end):
+        text = scanner.text
+        while True:
+            m = self.regex.search(text, pos, end)
+            if m is None:
+                return None
+            stop = m.end()
+            reach = _term_reach(text, stop, end)
+            if reach is None:
+                for single in self.singles:
+                    shorter = single.match(text, m.start(), end)
+                    if shorter is not None and shorter.end() < m.end():
+                        stop = shorter.end()
+                        reach = _term_reach(text, stop, end)
+                        if reach is not None:
+                            break
+            if reach == stop:
+                return (m.start(), stop, TERM, None)
+            if reach is not None:
+                return (m.start(), reach, TERM, ((m.start(), stop, TERM), (stop, reach, None)))
+            pos = m.start() + 1
+
+
+def _terms_pattern(terms: tuple, case_insensitive: bool = False):
     if not terms:
         return None
-    longest_first = sorted(set(terms), key=lambda term: (-len(term), term))
-    alternatives = "|".join(re.escape(term) for term in longest_first)
-    return _Pattern("(?<!" + _L + ")(?:" + alternatives + ")(?!" + _L + ")", TERM)
+    return _Terms(terms, re.IGNORECASE if case_insensitive else 0)
 
 
 _URL_FINDERS = (_trimmed(_SCHEME_URL), _trimmed(_BARE_DOMAIN))
@@ -755,7 +903,7 @@ def _finders(settings: Protect) -> list:
     if settings.paths:
         finders.extend(_PATH_FINDERS)
     if settings._terms_re is not None:
-        finders.append(_plain(settings._terms_re))
+        finders.append(settings._terms_re.find)
     if settings.tokens:
         finders.extend(_TOKEN_FINDERS)
     return finders

@@ -55,13 +55,22 @@ export const FIELDS = {
   ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`validate_${o}`, (text) => lib.validate(text, o, { lexicon })])),
 };
 
+/** make-fixtures.py's DOTTED_TERMS: i, I, İ, ı, k and s in terms matched in any case. */
+export const DOTTED_TERMS = ["bilim", "Kitob", "\u{131}\u{15F}t\u{131}r", "S\u{130}NOV"];
+
 /**
  * The calls tools/make-fixtures.py makes beyond the golden fields (its
  * extra_fields() and trap_results()), for ``terms``, the terms it used.
  */
 export function extraFields(terms) {
   const withTerms = new lib.Protect({ terms });
+  // 0.5.0: terms in any case (make-fixtures.py, DOTTED_TERMS).
+  const termsCi = new lib.Protect({ terms, caseInsensitive: true });
+  const dotted = new lib.Protect({ terms: DOTTED_TERMS, caseInsensitive: true });
   return {
+    convert_terms_ci_to_cyrillic: (text) => lib.convert(text, "auto", "cyrillic", { protect: termsCi, lexicon }),
+    segments_terms_ci: (text) => lib.segments(text, termsCi),
+    segments_dotted_terms_ci: (text) => lib.segments(text, dotted),
     ...Object.fromEntries(
       ORTHOGRAPHIES.map((t) => [
         `convert_auto_to_${t}_protect_false`,

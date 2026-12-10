@@ -6,11 +6,14 @@ The 1995 Latin alphabet has no letter for ``ц`` after a consonant, ``ъ``,
 which words have them, so they write реконструксия, обект, автомобил for
 ``rekonstruksiya``, ``obyekt``, ``avtomobil``. Those are data, not rules: the
 table has the stems that lex.uz writes otherwise, the same way in both
-scripts, with their Cyrillic, and, since 0.4.1, medical stems from a list.
+scripts, with their Cyrillic; since 0.4.1, medical stems from a list; and,
+since 0.5.0, what a review of the table took out, added or made take
+suffixes only.
 
 ``tools/build_lexicon.py`` makes the table, :mod:`akademtranslit.lexicon_data`,
-from ``evaluation/lexuz-2026-12/`` and ``evaluation/medical-2026-12/``; its
-docstring and the READMEs there say how. Converting to Cyrillic uses it by
+from ``evaluation/lexuz-2026-12/``, ``evaluation/medical-2026-12/`` and
+``evaluation/lexicon-review-2026-12/``; its docstring and the READMEs there
+say how. Converting to Cyrillic uses it by
 default (``lexicon=True``); ``lexicon=False`` gives the rules alone.
 
 One entry per stem, not per word form: the stem alone and before a suffix,
@@ -20,6 +23,12 @@ stays: ``kompyuterlar`` -> ``компьютерлар``). The rest of the word i
 by the rules. A few stems take suffixes only, where the stem alone would
 change another word: ``sex`` is цех in ``sexlar`` (цехлар), not in
 ``sexrli``.
+
+Since 0.5.0 the table also has the first parts of compound loanwords
+(``foto``, ``kino``, ``avto``, ``ultra``; ``evaluation/lexicon-review-2026-12/
+prefixes.tsv``), so that a stem is found after them: ``fotoobyektiv`` ->
+``фото`` + ``объектив``, ``avtoinspeksiya`` -> ``авто`` + ``инспекция``.
+:func:`~akademtranslit.rules.lexicon_word_to_cyrillic` says when.
 """
 
 from __future__ import annotations
@@ -40,7 +49,11 @@ class Lexicon:
     stem (``sex+ цех``) marks a stem that takes suffixes only: it is found in
     a word only alone or followed by
     :data:`~akademtranslit.rules.STEM_SUFFIXES` (``sexlar``, not ``sexrli``).
-    ``source`` names the data it was made from.
+    ``source`` names the data it was made from. ``prefixes`` (0.5.0) are the
+    first parts of compound words, in lowercase ``latin_1995``, after which
+    a stem of the table is found too; none by default. The table that
+    ``lexicon=True`` names has the 49 of
+    ``evaluation/lexicon-review-2026-12/prefixes.tsv``.
 
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
@@ -48,9 +61,9 @@ class Lexicon:
     found in a word with ``sh`` there.
     """
 
-    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source")
+    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start")
 
-    def __init__(self, entries: str, source: str = "") -> None:
+    def __init__(self, entries: str, source: str = "", prefixes=()) -> None:
         stems = {}
         suffixes_only = set()
         for line in entries.split("\n"):
@@ -61,11 +74,25 @@ class Lexicon:
                 stem = stem[:-1]
                 suffixes_only.add(stem)
             stems[stem] = (alone, before[0] if before else alone)
+        if isinstance(prefixes, str):
+            raise TypeError("prefixes takes a sequence of strings, not one str")
+        prefixes = tuple(prefixes)
+        for prefix in prefixes:
+            if not isinstance(prefix, str) or not prefix:
+                raise TypeError(f"a prefix must be a non-empty str, not {prefix!r}")
         self._stems = stems
         self._suffixes_only = frozenset(suffixes_only)
         self._shortest = min(map(len, stems), default=0)
         self._longest = max(map(len, stems), default=0)
         self.source = source
+        #: The first parts of compound words, as given (0.5.0).
+        self.prefixes = prefixes
+        # By their first character, the longest first in each group: a word
+        # is compared only with the prefixes that begin as it does.
+        by_start: dict = {}
+        for prefix in sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)):
+            by_start.setdefault(prefix[0], []).append(prefix)
+        self._by_start = {start: tuple(group) for start, group in by_start.items()}
 
     def __len__(self) -> int:
         return len(self._stems)
@@ -112,18 +139,24 @@ class Lexicon:
             return letters, entry[0] if end == length else entry[1]
         return None
 
+    def prefixes_of(self, word: str):
+        """The prefixes of the table that ``word`` begins with, the longest
+        first (0.5.0)."""
+        return [prefix for prefix in self._by_start.get(word[:1], ()) if word.startswith(prefix)]
+
 
 _BUILTIN = None
 
 
 def builtin() -> Lexicon:
-    """The table made from lex.uz and the medical stems
-    (:mod:`akademtranslit.lexicon_data`), read on first use."""
+    """The table made from lex.uz, the medical stems and the review
+    (:mod:`akademtranslit.lexicon_data`), with its prefixes, read on first
+    use."""
     global _BUILTIN
     if _BUILTIN is None:
-        from .lexicon_data import ENTRIES, SOURCE
+        from .lexicon_data import ENTRIES, PREFIXES, SOURCE
 
-        _BUILTIN = Lexicon(ENTRIES, SOURCE)
+        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES)
     return _BUILTIN
 
 
@@ -131,7 +164,7 @@ def resolve(lexicon):
     """The :class:`Lexicon` that ``lexicon``, the argument of
     :func:`~akademtranslit.convert`, :func:`~akademtranslit.to_cyrillic` and
     :func:`~akademtranslit.validate`, names, or ``None``: ``True`` is the
-    table made from lex.uz and the medical stems, ``False`` none.
+    table made from lex.uz, the medical stems and the review, ``False`` none.
     ``tools/build_lexicon.py`` passes
     a :class:`Lexicon` of its own."""
     if lexicon is True:

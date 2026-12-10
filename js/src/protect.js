@@ -15,6 +15,7 @@
 // - fullmatch: ^...$.
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
+import { stemSuffixes } from "./rules.js";
 import { APOSTROPHE_VARIANTS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
@@ -55,12 +56,14 @@ const FLAGS = ["urls", "emails", "dois", "placeholders", "markup", "paths", "tok
 /**
  * Which spans segments() and the conversion functions protect. Every kind is
  * on by default; pass false to turn one off. ``terms`` is a list of strings
- * to keep as they are, matched exactly and only as whole words.
- * Protect.NONE protects nothing. Immutable; compare with equals().
+ * to keep as they are, matched exactly, as whole words or followed by an Uzbek
+ * suffix (0.5.0), which is converted. ``caseInsensitive`` (0.5.0, Python's
+ * case_insensitive) matches the terms in any case, as Python's re.IGNORECASE
+ * does. Protect.NONE protects nothing. Immutable; compare with equals().
  */
 export class Protect {
   constructor(options = undefined) {
-    const given = readOptions(options, [...FLAGS, "terms"], "Protect");
+    const given = readOptions(options, [...FLAGS, "terms", "caseInsensitive"], "Protect");
     let terms = given.terms === undefined ? [] : given.terms;
     if (typeof terms === "string") throw new TypeError("terms takes a sequence of strings, not one str");
     if (terms === null || typeof terms !== "object" || typeof terms[Symbol.iterator] !== "function") {
@@ -73,7 +76,8 @@ export class Protect {
     }
     for (const name of FLAGS) this[name] = given[name] === undefined ? true : Boolean(given[name]);
     this.terms = Object.freeze(terms);
-    Object.defineProperty(this, "_termsRe", { value: termsPattern(terms) });
+    this.caseInsensitive = Boolean(given.caseInsensitive);
+    Object.defineProperty(this, "_termsRe", { value: termsPattern(terms, this.caseInsensitive) });
     Object.freeze(this);
   }
 
@@ -83,13 +87,15 @@ export class Protect {
     return (
       FLAGS.every((name) => this[name] === other[name]) &&
       this.terms.length === other.terms.length &&
-      this.terms.every((term, i) => term === other.terms[i])
+      this.terms.every((term, i) => term === other.terms[i]) &&
+      this.caseInsensitive === other.caseInsensitive
     );
   }
 
   toString() {
     const parts = FLAGS.filter((name) => !this[name]).map((name) => `${name}: false`);
     if (this.terms.length) parts.push(`terms: ${JSON.stringify(this.terms)}`);
+    if (this.caseInsensitive) parts.push("caseInsensitive: true");
     return parts.length ? `Protect({ ${parts.join(", ")} })` : "Protect()";
   }
 }
@@ -326,7 +332,9 @@ function search(regex, scanner, pos, end) {
 // --- the finders -----------------------------------------------------------------
 //
 // Each takes the scanner, a start and an end, and returns the first span it
-// finds in text[start:end] as [start, stop, kind, inner], or null.
+// finds in text[start:end] as [start, stop, kind, inner], or null. inner is null
+// unless the span has pieces of its own (an ICU plural or select; a term and
+// the suffix after it, 0.5.0).
 
 // A letter or digit, not counting the three apostrophe marks that Unicode
 // calls letters (U+02B9, U+02BB, U+02BC): Python's [^\W_ʹʻʼ]. As a guard on
@@ -558,6 +566,69 @@ function findComment(scanner, pos, end) {
   return [i, close + 3, MARKUP, null];
 }
 
+// --- a suffix after a token or a term (0.5.0) ---------------------------------------
+
+const ASCII_LOWER = /^[a-z]$/u;
+const ASCII_UPPER = /^[A-Z]$/u;
+const ASCII_DIGIT = /^[0-9]$/u;
+const L_AT = new RegExp(L, "uy");
+
+/** Whether text.slice(at) begins with a letter or a digit (protect.py's _L). */
+function letterAt(text, at) {
+  L_AT.lastIndex = at;
+  return L_AT.test(text);
+}
+
+/**
+ * Whether text[headEnd:end], after a term that ends at headEnd, is a suffix:
+ * lowercase a-z that STEM_SUFFIXES matches whole, of two letters or more, or
+ * of one after a digit or after a capital A-Z that does not follow a
+ * lowercase a-z (NIHSSi; not WiFi). As protect.py's _suffix_after.
+ */
+function suffixAfter(text, headEnd, end) {
+  if (end - headEnd < 1 || !stemSuffixes(text.slice(headEnd, end), 0)) return false;
+  if (end - headEnd >= 2) return true;
+  const last = headEnd > 0 ? text[headEnd - 1] : "";
+  if (ASCII_DIGIT.test(last)) return true;
+  const before = headEnd > 1 ? text[headEnd - 2] : "";
+  return ASCII_UPPER.test(last) && !ASCII_LOWER.test(before);
+}
+
+/**
+ * How much of ``chunk``, a token, is protected: all of it, or what is left
+ * before the lowercase letters at its end, when they are a suffix
+ * (STEM_SUFFIXES, whole) and what is left ends in a digit or in a capital
+ * after a capital or a digit, and is still a token: SpO2 + dagi, ChatGPT + da,
+ * 3D + da; iPhoneni, eLearning, PhDga and WiFida are whole. As protect.py's
+ * _token_head.
+ */
+export function tokenHead(chunk) {
+  const n = chunk.length;
+  let cut = n;
+  while (cut > 0 && ASCII_LOWER.test(chunk[cut - 1])) cut -= 1;
+  if (cut === 0 || cut === n) return n;
+  const last = chunk[cut - 1];
+  if (!ASCII_DIGIT.test(last)) {
+    const before = cut > 1 ? chunk[cut - 2] : "";
+    if (!ASCII_UPPER.test(last) || !(ASCII_UPPER.test(before) || ASCII_DIGIT.test(before))) return n;
+  }
+  if (!stemSuffixes(chunk.slice(cut), 0) || !isToken(chunk.slice(0, cut))) return n;
+  return cut;
+}
+
+/**
+ * Where the word of a term that ends at ``at`` stops, or null if the term is
+ * not one there: at ``at`` when no letter or digit follows it; at the end of
+ * the word when only a suffix (suffixAfter) does. As protect.py's _term_reach.
+ */
+function termReach(text, end, at) {
+  if (at >= end || !letterAt(text, at)) return at;
+  let j = at;
+  while (j < end && ASCII_LOWER.test(text[j])) j += 1;
+  if (j < end && letterAt(text, j)) return null;
+  return suffixAfter(text, at, j) ? j : null;
+}
+
 export function isToken(chunk) {
   if (!ASCII_CHUNK_RE.test(chunk) || UZBEK_RE.test(chunk)) return false;
   if (NUMBER_WITH_SUFFIX_RE.test(chunk)) return false; // 10ta, 2026yil, 100mg
@@ -597,7 +668,8 @@ export function findToken(scanner, pos, end) {
         pos = m.index;
         break;
       }
-      if (isToken(m[0])) return [m.index, m.index + m[0].length, TOKEN, null];
+      // A suffix after the token is not protected (0.5.0): SpO2da.
+      if (isToken(m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
       pos = m.index + m[0].length;
     }
   }
@@ -606,15 +678,70 @@ export function findToken(scanner, pos, end) {
 const isHighSurrogate = (c) => c >= 0xd800 && c <= 0xdbff;
 const isLowSurrogate = (c) => c >= 0xdc00 && c <= 0xdfff;
 
-function termsPattern(terms) {
+// The letters that Python's re.IGNORECASE reads as one, where the u and i
+// flags of a RegExp (simple case folding) do not: i, I, İ (U+0130), whose
+// lowercase is i, and ı (U+0131), which Python adds to i.
+const DOTTED_I = new Set(["i", "I", "\u{130}", "\u{131}"]);
+
+/**
+ * A term as a pattern that matches it as Python's re.IGNORECASE does, with
+ * the i and u flags: the ASCII letters as ci() spells them (k also matches
+ * U+212A KELVIN SIGN, s U+017F LONG S), the four letters of DOTTED_I as one,
+ * the other characters by the flags' case folding.
+ */
+function ignoreCase(term) {
+  let out = "";
+  for (const ch of term) out += DOTTED_I.has(ch) ? "[iI\\u0130\\u0131]" : ci(ch);
+  return out;
+}
+
+/**
+ * The finder of the terms of a Protect (protect.py's _Terms): the longest
+ * term that starts where no letter or digit is before it, then, where what
+ * follows it is neither the end of the word nor a suffix, the shorter terms
+ * that also match there, the longest first.
+ */
+function termsPattern(terms, caseInsensitive = false) {
   if (!terms.length) return null;
   // Longest first, by code points, then by code point order: Python's
   // sorted(set(terms), key=lambda term: (-len(term), term)).
   const longestFirst = [...new Set(terms)].sort(
     (a, b) => cpLength(b) - cpLength(a) || compareCodePoints(a, b),
   );
-  const alternatives = longestFirst.map(escapeRegExp).join("|");
-  return new RegExp(`${NOT_AFTER_L}(?:${alternatives})${NOT_BEFORE_L}`, "gu");
+  const source = caseInsensitive ? ignoreCase : escapeRegExp;
+  const flags = caseInsensitive ? "i" : "";
+  const alternatives = longestFirst.map(source).join("|");
+  const regex = new RegExp(`${NOT_AFTER_L}(?:${alternatives})`, `gu${flags}`);
+  const singles = longestFirst.map((term) => new RegExp(source(term), `uy${flags}`));
+  return (scanner, pos, end) => {
+    const text = scanner.text;
+    for (;;) {
+      const m = search(regex, scanner, pos, end);
+      if (m === null) return null;
+      const matchEnd = m.index + m[0].length;
+      let stop = matchEnd;
+      let reach = termReach(text, end, stop);
+      if (reach === null) {
+        const view = scanner.view(end);
+        for (const single of singles) {
+          single.lastIndex = m.index;
+          const shorter = single.exec(view);
+          if (shorter !== null && m.index + shorter[0].length < matchEnd) {
+            stop = m.index + shorter[0].length;
+            reach = termReach(text, end, stop);
+            if (reach !== null) break;
+          }
+        }
+      }
+      if (reach === stop) return [m.index, stop, TERM, null];
+      // A term and its suffix: one span as long as the word, so it wins over a
+      // token that is the whole word (mmHgga with the term mmHg); the suffix is
+      // a piece that is not protected (protect.py's _Terms).
+      if (reach !== null) return [m.index, reach, TERM, [[m.index, stop, TERM], [stop, reach, null]]];
+      // One code point on, as Python's m.start() + 1.
+      pos = m.index + (isHighSurrogate(text.charCodeAt(m.index)) && isLowSurrogate(text.charCodeAt(m.index + 1)) ? 2 : 1);
+    }
+  };
 }
 
 const URL_FINDERS = [trimmed(SCHEME_URL_RE, URL), trimmed(BARE_DOMAIN_RE, URL, searchBareDomain)];
@@ -633,7 +760,7 @@ function findersFor(settings) {
   if (settings.markup) finders.push(...MARKUP_FINDERS);
   if (settings.placeholders) finders.push(...PLACEHOLDER_FINDERS);
   if (settings.paths) finders.push(...PATH_FINDERS);
-  if (settings._termsRe !== null) finders.push(plain(settings._termsRe, TERM));
+  if (settings._termsRe !== null) finders.push(settings._termsRe);
   if (settings.tokens) finders.push(...TOKEN_FINDERS);
   return finders;
 }

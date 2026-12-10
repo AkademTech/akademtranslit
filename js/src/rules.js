@@ -11,6 +11,7 @@ import {
   CYRILLIC_VOWELS,
   LATIN_1995_TO_2026_STEPS,
   LATIN_1995_TO_CYRILLIC,
+  LATIN_2026_ALPHABET,
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
@@ -18,7 +19,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper, typeName } from "./unicode.js";
+import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isLatinLetter, isUpper, typeName } from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -408,9 +409,48 @@ export function lexiconWordToCyrillic(word, lexicon) {
   const starts = [];
   const out = latin1995Letters(word, starts);
   const found = lexicon.find(word, starts);
+  if (lexicon.prefixes.length) {
+    const compound = compoundToCyrillic(word, starts, found, lexicon);
+    if (compound !== null) return compound;
+  }
   if (found === null) return out.join("");
   const [letters, stem] = found;
   return stem + out.slice(letters).join("");
+}
+
+// The letters that the rest of a compound must have after its prefix (0.5.0).
+const COMPOUND_REST_LETTERS = 4;
+
+// The two marks, which the letters of a compound's rest do not count.
+const MARKS_NOT_LETTERS = new Set([TURNED_COMMA, TUTUQ]);
+
+/**
+ * ``word`` as a prefix of ``lexicon`` and a rest that begins with one of its
+ * stems, in Cyrillic, or null (0.5.0; see rules.py, _compound_to_cyrillic):
+ * the longest prefix that the word begins with, ending where a letter ends,
+ * when no longer stem of the table begins the word and the rest, of four
+ * letters or more, begins with a stem of the table. The prefix is the
+ * table's (alone) if it is a stem of the table, the rules' otherwise.
+ */
+function compoundToCyrillic(word, starts, found, lexicon) {
+  const longest = found === null ? 0 : found[0] < starts.length ? starts[found[0]] : word.length;
+  for (const prefix of lexicon.prefixesOf(word)) {
+    const end = prefix.length;
+    if (longest > end) return null;
+    if (end >= word.length || !starts.includes(end)) continue;
+    const rest = word.slice(end);
+    let letters = 0;
+    for (const ch of rest) if (!MARKS_NOT_LETTERS.has(ch)) letters += 1;
+    if (letters < COMPOUND_REST_LETTERS) continue;
+    const restStarts = [];
+    const restOut = latin1995Letters(rest, restStarts);
+    const restFound = lexicon.find(rest, restStarts);
+    if (restFound === null) continue;
+    const entry = lexicon.get(prefix);
+    const head = entry !== null ? entry[0] : latin1995WordToCyrillic(prefix);
+    return head + restFound[1] + restOut.slice(restFound[0]).join("");
+  }
+  return null;
 }
 
 /**
@@ -477,18 +517,30 @@ function latin1995Letters(word, starts = null) {
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
  * stem a line: the stem, its Cyrillic alone and, if it differs, its Cyrillic
  * before a suffix, separated by one space; a + after the stem marks one that
- * takes suffixes only. ``source`` names the data it was made from. The one
- * made from lex.uz is ``lexicon`` in ./lexicon.js, which index.js does not
- * import.
+ * takes suffixes only. ``source`` names the data it was made from.
+ * ``prefixes`` (0.5.0), an array of lowercase latin_1995 strings, are the
+ * first parts of compound words, after which a stem of the table is found
+ * too (fotoobyektiv -> фото + объектив; see lexiconWordToCyrillic()); none
+ * by default. The one made from lex.uz is ``lexicon`` in ./lexicon.js, with
+ * 49 prefixes, which index.js does not import.
  */
 export class Lexicon {
   #stems;
   #suffixesOnly;
   #shortest;
   #longest;
+  #prefixes;
+  #byStart;
 
-  constructor(entries, source = "") {
+  constructor(entries, source = "", prefixes = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
+    if (typeof prefixes === "string" || prefixes === null || typeof prefixes[Symbol.iterator] !== "function") {
+      throw new TypeError("Lexicon prefixes must be an array of strings");
+    }
+    const given = [...prefixes];
+    for (const prefix of given) {
+      if (typeof prefix !== "string" || !prefix) throw new TypeError("a Lexicon prefix must be a non-empty string");
+    }
     const stems = new Map();
     const suffixesOnly = new Set();
     for (const line of entries.split("\n")) {
@@ -506,12 +558,31 @@ export class Lexicon {
     this.#shortest = lengths.length ? Math.min(...lengths) : 0;
     this.#longest = lengths.length ? Math.max(...lengths) : 0;
     this.source = String(source);
+    this.#prefixes = Object.freeze(given);
+    // By their first character, the longest first in each group, then by
+    // code point, as Python sorts them (lexicon.py, _by_start).
+    const byStart = new Map();
+    for (const prefix of [...new Set(given)].sort((a, b) => b.length - a.length || comparePython(a, b))) {
+      if (!byStart.has(prefix[0])) byStart.set(prefix[0], []);
+      byStart.get(prefix[0]).push(prefix);
+    }
+    this.#byStart = byStart;
     Object.freeze(this);
   }
 
   /** The number of stems. */
   get size() {
     return this.#stems.size;
+  }
+
+  /** The first parts of compound words, as given (0.5.0); frozen. */
+  get prefixes() {
+    return this.#prefixes;
+  }
+
+  /** The prefixes that ``word`` begins with, the longest first (0.5.0). */
+  prefixesOf(word) {
+    return (this.#byStart.get(word[0]) ?? []).filter((prefix) => word.startsWith(prefix));
   }
 
   /** [alone, beforeSuffix], the Cyrillic of ``stem``, or null. */
@@ -666,6 +737,54 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   const chars = Array.from(previous);
   const letters = chars.filter((ch) => !MARKS.has(ch)).length;
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
+}
+
+// A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
+const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
+const ASCII_ONLY_RE = /^[\u0000-\u007f]*$/u;
+
+const bothCases = (letters) => [...letters].flatMap((letter) => [letter, letter.toUpperCase()]);
+
+/**
+ * The Latin letters of Uzbek (0.5.0), in both cases: a-z, the letters of the
+ * 2026 alphabet (ğ ö ş ç) and their other input forms (LATIN_2026_INPUT_ALIASES).
+ * As rules.py's UZBEK_LATIN_LETTERS.
+ */
+export const UZBEK_LATIN_LETTERS = Object.freeze(
+  new Set([
+    ...bothCases("abcdefghijklmnopqrstuvwxyz"),
+    ...bothCases(LATIN_2026_ALPHABET),
+    ...bothCases(LATIN_2026_INPUT_ALIASES.map(([alias]) => alias)),
+  ]),
+);
+
+/**
+ * True if ``word`` has a Latin letter that neither Latin orthography of Uzbek
+ * has (0.5.0): a w, a c that is not before h, in either case, or any other
+ * Latin letter (isLatinLetter: its Unicode name begins with LATIN) that is not
+ * in UZBEK_LATIN_LETTERS (á ó ú ń ı é ü ß ñ...). Such a word, read as Latin,
+ * comes out of convert() as it is. See rules.py, foreign_word.
+ */
+export function foreignWord(word) {
+  if (FOREIGN_LETTER_RE.test(word)) return true;
+  if (ASCII_ONLY_RE.test(word)) return false;
+  for (const ch of word) if (!UZBEK_LATIN_LETTERS.has(ch) && isLatinLetter(ch)) return true;
+  return false;
+}
+
+// A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.
+const ROMAN_SUFFIX_RE = /^([IVX]{2,})([a-z]+)$/u;
+
+/**
+ * [numeral, suffix] when ``word`` is a Roman numeral of two letters or more,
+ * of I, V and X only (up to 39), followed directly by a suffix (lowercase
+ * letters that STEM_SUFFIXES matches whole), null otherwise (0.5.0):
+ * IIIda -> IIIда; DXXga, MIXda are words. See rules.py, roman_numeral_suffix.
+ */
+export function romanNumeralSuffix(word) {
+  const m = ROMAN_SUFFIX_RE.exec(word);
+  if (m === null || !isRomanNumeral(m[1]) || !stemSuffixes(m[2], 0)) return null;
+  return [m[1], m[2]];
 }
 
 // The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.
