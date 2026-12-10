@@ -60,8 +60,10 @@ const FLAGS = ["urls", "emails", "dois", "placeholders", "markup", "paths", "tok
  * suffix (0.5.0), which is converted; not after a letter or digit, nor after
  * a letter or digit and a mark (0.5.1: sh is not a term in boʻsh).
  * ``caseInsensitive`` (0.5.0, Python's case_insensitive) matches the terms in
- * any case, as Python's re.IGNORECASE does. Protect.NONE protects nothing.
- * Immutable; compare with equals().
+ * any case, as Python's re.IGNORECASE does, but as whole words only: a suffix
+ * follows a term only in the case it is given in (0.5.1: NIHSSga -> NIHSSга,
+ * Nihssga -> Ниҳссга). Protect.NONE protects nothing. Immutable; compare with
+ * equals().
  */
 export class Protect {
   constructor(options = undefined) {
@@ -723,6 +725,17 @@ function termsPattern(terms, caseInsensitive = false) {
   const alternatives = longestFirst.map(source).join("|");
   const regex = new RegExp(`${TERM_START}(?:${alternatives})`, `gu${flags}`);
   const singles = longestFirst.map((term) => new RegExp(source(term), `uy${flags}`));
+  // In any case, the terms as they are given: only these take a suffix
+  // (0.5.1). null when the terms match in their own case.
+  const exact = caseInsensitive ? new Set(terms) : null;
+  // termReach of the term text[start:stop]; a suffix only after a term in its
+  // own case (0.5.1): par with the term PAR, but not parda (protect.py's
+  // _Terms._reach).
+  const reachOf = (text, end, start, stop) => {
+    const reach = termReach(text, end, stop);
+    if (reach !== null && reach !== stop && exact !== null && !exact.has(text.slice(start, stop))) return null;
+    return reach;
+  };
   return (scanner, pos, end) => {
     const text = scanner.text;
     for (;;) {
@@ -730,7 +743,7 @@ function termsPattern(terms, caseInsensitive = false) {
       if (m === null) return null;
       const matchEnd = m.index + m[0].length;
       let stop = matchEnd;
-      let reach = termReach(text, end, stop);
+      let reach = reachOf(text, end, m.index, stop);
       if (reach === null) {
         const view = scanner.view(end);
         for (const single of singles) {
@@ -738,7 +751,7 @@ function termsPattern(terms, caseInsensitive = false) {
           const shorter = single.exec(view);
           if (shorter !== null && m.index + shorter[0].length < matchEnd) {
             stop = m.index + shorter[0].length;
-            reach = termReach(text, end, stop);
+            reach = reachOf(text, end, m.index, stop);
             if (reach !== null) break;
           }
         }

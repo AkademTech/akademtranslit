@@ -271,7 +271,7 @@ are written:
 'pH ва ҳттпс://шаҳар.уз'
 >>> convert("NIHSS, nihss, Nihssga", source="latin_1995", target="cyrillic",
 ...         protect=Protect(terms=("NIHSS",), case_insensitive=True))
-'NIHSS, nihss, Nihssга'
+'NIHSS, nihss, Ниҳссга'
 
 ```
 

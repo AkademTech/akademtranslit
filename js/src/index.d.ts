@@ -68,7 +68,11 @@ export interface ProtectOptions {
    * an Uzbek suffix, which is converted (0.5.0). Not one string.
    */
   terms?: Iterable<string>;
-  /** Match the terms in any case, as Python's re.IGNORECASE does (0.5.0; Python's case_insensitive). */
+  /**
+   * Match the terms in any case, as Python's re.IGNORECASE does (0.5.0; Python's
+   * case_insensitive), but as whole words only: a suffix follows a term only in
+   * the case it is given in (0.5.1).
+   */
   caseInsensitive?: boolean;
 }
 

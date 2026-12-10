@@ -25986,22 +25986,10 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "ASLMATNда aslmatnнинг Аслматнх ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_terms_ci_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг toshdu ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "segments_terms_ci": [
      [
-      "ASLMATN",
-      "term"
-     ],
-     [
-      "da ",
-      null
-     ],
-     [
-      "aslmatn",
-      "term"
-     ],
-     [
-      "ning Aslmatnx ўЗБЕКга ЎЗБЕКнинг ",
+      "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг ",
       null
      ],
      [
@@ -26009,15 +25997,7 @@
       "term"
      ],
      [
-      " ",
-      null
-     ],
-     [
-      "TOSHDU",
-      "term"
-     ],
-     [
-      "ni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+      " TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
       null
      ]
     ],
@@ -26039,23 +26019,7 @@
       "term"
      ],
      [
-      " ",
-      null
-     ],
-     [
-      "BILIM",
-      "term"
-     ],
-     [
-      "lar ",
-      null
-     ],
-     [
-      "Kitob",
-      "term"
-     ],
-     [
-      "ga ",
+      " BILIMlar Kitobga ",
       null
      ],
      [
@@ -26087,15 +26051,7 @@
       "term"
      ],
      [
-      " ",
-      null
-     ],
-     [
-      "sinov",
-      "term"
-     ],
-     [
-      "da 𝐚𝐛c",
+      " sinovda 𝐚𝐛c",
       null
      ]
     ],

@@ -51,9 +51,11 @@ The kinds:
     file name with one of a fixed list of extensions (``hisobot.docx``).
     ``kirill/lotin`` is not a path.
 ``term``
-    Each of :attr:`Protect.terms`, exactly -- in any case with
-    ``case_insensitive=True`` (0.5.0) -- as a whole word or followed by an
-    Uzbek suffix (see below). A term does not start after a letter or digit,
+    Each of :attr:`Protect.terms`, exactly, as a whole word or followed by an
+    Uzbek suffix (see below). With ``case_insensitive=True`` (0.5.0) a term
+    in another case counts too, but only as a whole word (0.5.1): with
+    ``PAR``, ``par`` and ``PARda`` are terms, ``parda`` is a word and is
+    converted. A term does not start after a letter or digit,
     nor after a letter or digit and an apostrophe mark (0.5.1): ``sh`` is
     not a term in ``boʻsh`` or ``taʼsh``. A mark after no letter, such as an
     opening quote (``‘AslMatn’``), does not stop one.
@@ -86,10 +88,12 @@ token. Any other token is whole, its suffix too, as before 0.5.0:
 ``mmHgga``, ``WiFida``. A term is followed by its suffix up to the end of
 the word, and the word is not the term's otherwise; a suffix of one letter
 (``i``) follows a term only after a digit or a capital ``A``-``Z`` that
-does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). Naming
-a token as a term is how to have its suffix converted: ``mmHgga`` with
-``terms=("mmHg",)`` is ``mmHg`` and ``ga``, the term and its suffix winning
-over the token ``mmHgga`` that starts with it. A suffix after an apostrophe
+does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). With
+``case_insensitive=True`` a suffix follows a term only where the term is
+written as it is given (0.5.1). Naming a token as a term is how to have its
+suffix converted: ``mmHgga`` with ``terms=("mmHg",)`` is ``mmHg`` and
+``ga``, the term and its suffix winning over the token ``mmHgga`` that
+starts with it. A suffix after an apostrophe
 (``SpO2'da``) is not one: the word is a token as before. :func:`segments`
 shows the suffix as a piece of its own, with the kind ``None``.
 
@@ -135,9 +139,10 @@ class Protect:
     ``AslMatnнинг``; see the module documentation). With
     ``case_insensitive=True`` (0.5.0) a term matches in any case, as
     :data:`re.IGNORECASE` matches: ``terms=("NIHSS",)`` keeps ``nihss`` and
-    ``Nihss`` too, as they are written; the suffix after it is still
-    lowercase. :attr:`Protect.NONE` protects nothing. The arguments are
-    keywords only.
+    ``Nihss`` too, as they are written, but as whole words only; a suffix
+    follows a term only in the case it is given in (0.5.1: ``NIHSSga`` ->
+    ``NIHSSга``, ``Nihssga`` -> ``Ниҳссга``). :attr:`Protect.NONE` protects
+    nothing. The arguments are keywords only.
 
     >>> Protect(tokens=False, terms=("AslMatn",))
     Protect(tokens=False, terms=('AslMatn',))
@@ -854,13 +859,26 @@ class _Terms:
     long as the word, so it wins over a token that is the whole word
     (``mmHgga`` with the term ``mmHg``: a term comes before a token)."""
 
-    __slots__ = ("regex", "singles")
+    __slots__ = ("regex", "singles", "exact")
 
     def __init__(self, terms: tuple, flags: int = 0):
         longest_first = sorted(set(terms), key=lambda term: (-len(term), term))
         alternatives = "|".join(re.escape(term) for term in longest_first)
         self.regex = re.compile(_TERM_START + "(?:" + alternatives + ")", flags)
         self.singles = tuple(re.compile(re.escape(term), flags) for term in longest_first)
+        # In any case (re.IGNORECASE), the terms as they are given: only these
+        # take a suffix (0.5.1). None when the terms match in their own case.
+        self.exact = frozenset(terms) if flags & re.IGNORECASE else None
+
+    def _reach(self, text: str, start: int, stop: int, end: int):
+        """:func:`_term_reach` of the term ``text[start:stop]``; a suffix
+        only after a term in its own case (0.5.1). In any case a term is a
+        whole word: ``par`` with the term ``PAR``, but not ``parda``, which
+        is an Uzbek word."""
+        reach = _term_reach(text, stop, end)
+        if reach is not None and reach != stop and self.exact is not None and text[start:stop] not in self.exact:
+            return None
+        return reach
 
     def find(self, scanner, pos, end):
         text = scanner.text
@@ -869,13 +887,13 @@ class _Terms:
             if m is None:
                 return None
             stop = m.end()
-            reach = _term_reach(text, stop, end)
+            reach = self._reach(text, m.start(), stop, end)
             if reach is None:
                 for single in self.singles:
                     shorter = single.match(text, m.start(), end)
                     if shorter is not None and shorter.end() < m.end():
                         stop = shorter.end()
-                        reach = _term_reach(text, stop, end)
+                        reach = self._reach(text, m.start(), stop, end)
                         if reach is not None:
                             break
             if reach == stop:
