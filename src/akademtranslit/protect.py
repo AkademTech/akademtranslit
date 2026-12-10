@@ -53,7 +53,10 @@ The kinds:
 ``term``
     Each of :attr:`Protect.terms`, exactly -- in any case with
     ``case_insensitive=True`` (0.5.0) -- as a whole word or followed by an
-    Uzbek suffix (see below).
+    Uzbek suffix (see below). A term does not start after a letter or digit,
+    nor after a letter or digit and an apostrophe mark (0.5.1): ``sh`` is
+    not a term in ``boʻsh`` or ``taʼsh``. A mark after no letter, such as an
+    opening quote (``‘AslMatn’``), does not stop one.
 ``token``
     A word of ASCII letters and digits, with apostrophes inside, that has no
     ``o`` or ``g`` followed by an apostrophe (that would make it Uzbek) and
@@ -829,12 +832,21 @@ def _find_token(scanner, pos, end):
             pos = m.end()
 
 
+# Where a term may start: not after a letter or digit, and not after a letter
+# or digit and a mark (0.5.1). Before, only the first: a mark is not a letter,
+# so in boʻsh, qoʻshing and taʼsh the term sh was found after the mark.
+_TERM_START = "(?<!" + _L + ")(?<!" + _L + _MARK + ")"
+
+
 class _Terms:
     """The terms of a :class:`Protect`, and how to find them.
 
-    ``regex`` finds the longest term that starts where no letter or digit is
-    before it. Where what follows it is neither the end of the word nor a
-    suffix (:func:`_term_reach`), the shorter terms that also match there are
+    ``regex`` finds the longest term that starts where neither a letter or
+    digit nor a letter or digit and a mark is just before it (the mark since
+    0.5.1: ``sh`` in ``boʻsh`` is not a term; a mark after no letter, an
+    opening quote as in ``‘AslMatn’``, does not stop one). Where what
+    follows it is neither the end of the word nor a suffix
+    (:func:`_term_reach`), the shorter terms that also match there are
     tried, the longest first, each with its own pattern in ``singles``.
 
     A term with a suffix is found as one span, the term and the suffix, with
@@ -847,7 +859,7 @@ class _Terms:
     def __init__(self, terms: tuple, flags: int = 0):
         longest_first = sorted(set(terms), key=lambda term: (-len(term), term))
         alternatives = "|".join(re.escape(term) for term in longest_first)
-        self.regex = re.compile("(?<!" + _L + ")(?:" + alternatives + ")", flags)
+        self.regex = re.compile(_TERM_START + "(?:" + alternatives + ")", flags)
         self.singles = tuple(re.compile(re.escape(term), flags) for term in longest_first)
 
     def find(self, scanner, pos, end):
