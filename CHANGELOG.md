@@ -1,6 +1,64 @@
 # Changelog
 
-## 0.5.0 — Unreleased
+## 0.5.1 — 2026-12-10
+
+Two fixes to the terms of `Protect`. The conversion rules are those of
+0.5.0: `RULES_VERSION` is still `uz-2026-alphabet+project-2026.12.3`.
+
+### Fixed
+
+- **A term no longer starts inside a word after `ʻ` or `ʼ`.** A term was
+  found where no letter or digit was just before it. The marks are not
+  letters, so the place after `oʻ`, `gʻ` or a tutuq inside a word counted
+  as the start of a word: with the term `sh`, `boʻsh` → `бўsh` and `taʼsh`
+  → `таъsh` (as early as 0.4.1), `qoʻshing` → `қўshинг` and `boʻshlar` →
+  `бўshлар` (0.5.0, with the suffix after a term); with the term
+  `zbekiston`, `Oʻzbekiston` → `Ўzbekiston`. A term now does not start
+  after a letter or digit and a mark (`ʻ`, `ʼ` or another of their forms in
+  `APOSTROPHE_VARIANTS`): `бўш`, `таъш`, `қўшинг`, `бўшлар`, `Ўзбекистон`.
+  A mark after no letter, such as an opening quote, does not stop a term:
+  `‘AslMatn’ga` and `'AslMatn'` with the term `AslMatn` are as in 0.5.0.
+  The end of a term is as before; a suffix after an apostrophe
+  (`AslMatn'ning`) is still not one.
+- **With `case_insensitive=True`, a suffix follows a term only in its own
+  case.** A term found in any case was also followed by a suffix, so with
+  terms such as `PAR`, `PORT` and `START`, Uzbek words that begin with them
+  were cut: `parda` → `parда`, `portda` → `portда`, `startdan` →
+  `startдан`. A term in a case other than its own is now a term only as a
+  whole word (`par`, `Port`, `nihss` stay as they are, as in 0.5.0), and a
+  suffix follows a term only where it is written as it is given (`PARda` →
+  `PARда`, `PORTga` → `PORTга`, `NIHSSga` → `NIHSSга`): `parda`, `portda`,
+  `startdan` → `парда`, `портда`, `стартдан`. With `case_insensitive=False`,
+  the default, nothing changes.
+
+### Changed (incompatible)
+
+- With `case_insensitive=True`, a term in another case followed by a
+  suffix is now an Uzbek word and is converted: `Nihssga` with the term
+  `NIHSS` → `Ниҳссга` (0.5.0: `Nihssга`). To keep it, name that form too:
+  `terms=("NIHSS", "Nihss")`.
+
+### Output changes
+
+Golden diff 0.5.0 → 0.5.1, on the same 1256 inputs: no value changes; the
+two files differ only in `library_version`. On the lex.uz word pairs
+(`tools/evaluate.py`, against 0.5.0) both directions are the same, form for
+form: neither fix touches a text converted without terms.
+
+### JavaScript
+
+- The same two fixes, byte for byte with the Python library on the golden
+  vectors and the fixtures.
+
+### Development
+
+- `tests/test_changes_0_5_1.py`, `js/test/changes-0.5.1.test.js`: every row
+  of the two fixes, and every form of the mark. JS fixtures: trap j061 (a
+  term after a letter and a mark); j057 (terms in any case) changes with the
+  second fix. The 0.5.0 tests and README example of `case_insensitive`
+  have the 0.5.1 output, with a note.
+
+## 0.5.0 — 2026-12-10
 
 A review of the table of stems and the first parts of compound words; an
 Uzbek suffix after a token that plainly ends, a term or a Roman numeral of
@@ -151,7 +209,7 @@ every other field is unchanged.
 - JS: the Latin letter ranges are in `unicode.js` (still exported from
   `detection.js`), so that `rules.js` reads them without a cycle of imports.
 
-## 0.4.1 — Unreleased
+## 0.4.1 — 2026-12-09
 
 ### Fixed
 
@@ -241,7 +299,7 @@ golden input. Every other field is unchanged.
   spelling). The kept 0.3.0 expression of a bare domain in the
   differential tests of 0.3.1 has the ending `int` too.
 
-## 0.4.0 — Unreleased
+## 0.4.0 — 2026-12-07
 
 ### Changed
 

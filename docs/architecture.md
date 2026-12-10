@@ -360,6 +360,13 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
+In 0.5.1, `protect` only: `_Terms.regex` begins with `_TERM_START`, which
+also refuses a term after a letter or digit and a mark (`sh` in `boʻsh`),
+and `_Terms._reach` refuses a suffix after a term that `case_insensitive`
+found in a case other than its own (`_Terms.exact`, the terms as given), so
+`parda` with the term `PAR` is a word. The port has the same in
+`termsPattern` (`TERM_START`, `reachOf`).
+
 ## Normalization
 
 `normalize` runs these steps in order:
