@@ -676,6 +676,14 @@ it yours as a `WordList`.
   in the order of the text; a word with two suggestions or more is left as
   it is.
 
+**Known limitations.** The fixes are tried on the letters alone, so a word
+the list knows in another sense can be suggested. A word written without
+the `ʻ` of `gʻ` may read as a short word with the tutuq and a suffix:
+`tamga` (for `tamgʻa`) gets `taʼmga` when the list has `taʼm` (`taʼm` +
+`ga`), and `apply_spelling` makes it. The `ʻ` of `oʻ` and `gʻ` is not one
+of the fixes: tried on real text, it suggested far more wrong spellings than
+right ones (`oyda` → `oʻyda`). The suggestions are for a reader to accept.
+
 `WordList.from_file` reads the lines it is given and opens no file itself,
 and `Suggestion` and `Change` are plain immutable classes: the library still
 reads and writes no files and imports only `re`, `unicodedata` and
@@ -1240,7 +1248,10 @@ and the members of two letters or more stay numerals:
 
 One letter followed by a full stop is an initial: `I. Boʻriyev` →
 `И. Бўриев`. The known limits: an Uzbek word in capitals that is also a
-numeral stays Latin (`MIX`, `DIV`); `Pyotr I.` and `Karl V.` at the end of
+numeral stays Latin (`MIX`, `DIV`); a numeral before a suffix is not a
+member of a series, so one letter before it is read on its own,
+`I–IIIda` → `И–IIIда` (`I–III boblarda` → `I–III бобларда` is right);
+`Pyotr I.` and `Karl V.` at the end of
 a sentence are read as initials, `Пётр И.`, `Карл В.`; any capitalised
 word before one letter makes it a numeral, the first word of a sentence
 too, `Variant V` → `Вариант V`; a ruler's numeral linked by a comma to a
@@ -1273,8 +1284,9 @@ mark a word was typed with never changes its key (since 0.2.0 this includes
 canonical form: marks written as `ʻ` and `ʼ`, and each word, or each letter
 unit of it (`ToshDU`, `OʻzBEKISTON`; see Case below), in lower case, with an
 initial capital, or in all caps (`OʻZBEKISTON` included); protected spans,
-such as `McDonald`, come back as they were, and so does a word with `c` or
-`w` (0.5.0), its marks included. Other input comes back
+such as `McDonald`, come back as they were, and so does a word with a
+letter Uzbek does not have -- `c`, `w`, `ó`, `ı` (0.5.0) -- its marks
+included. Other input comes back
 canonicalised — `o'zbek` as `oʻzbek`, `MChJ` as `MCHJ`. `migration_report`
 checks one text and lists the words that do not come back (see "Migrate an
 existing corpus to the 2026 alphabet").
@@ -1322,8 +1334,8 @@ single letter for `Ch`, so they give `MCHJ` in `latin_1995`, and `АҚШда` an
 address, a DOI, markup, a placeholder, a path, a term, a token — comes out of
 `convert`, `to_latin` and `to_cyrillic` byte for byte, for every source and
 target; the test suite checks this on every golden input. Since 0.5.0 an
-Uzbek suffix after a token or a term is not part of its span, and is
-converted.
+Uzbek suffix after a term, or after a token that ends in a digit or in two
+capitals, is not part of its span, and is converted.
 
 **Composed text.** `convert`, `to_latin` and `to_cyrillic` compose the text
 outside protected spans (Unicode NFC) before they convert it. A letter typed

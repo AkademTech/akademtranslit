@@ -27,7 +27,7 @@ Every number below is the output of a test in this directory, run on Node
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
 | the changes of 0.4.1 (`ts` before `-simon` and `-siz`, the shorter stems and the medical stems of the table, five words after a Roman numeral, `.int`), with the tables of `tests/test_changes_0_4_1.py`, and every medical stem of `evaluation/medical-2026-12/` (`test/changes-0.4.1.test.js`) | all equal |
-| the changes of 0.5.0 (the review of the table and the first parts of compounds, a suffix after a token or a term, a Roman numeral with a suffix, words with `c` or `w`, `caseInsensitive`), with the tables of `tests/test_changes_0_5_0.py`, and every row of `evaluation/lexicon-review-2026-12/` (`test/changes-0.5.0.test.js`) | all equal |
+| the changes of 0.5.0 (the review of the table and the first parts of compounds, a suffix after a token that ends in a digit or two capitals or after a term, a Roman numeral of `I`, `V` and `X` with a suffix, words with a letter Uzbek does not have (`c`, `w`, `ó`...), `caseInsensitive`), with the tables of `tests/test_changes_0_5_0.py`, and every row of `evaluation/lexicon-review-2026-12/` (`test/changes-0.5.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`

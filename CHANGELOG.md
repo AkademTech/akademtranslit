@@ -3,29 +3,44 @@
 ## 0.5.0 — Unreleased
 
 A review of the table of stems and the first parts of compound words; an
-Uzbek suffix after a token, a term or a Roman numeral is converted; words
-with `c` or `w` are left as they are; terms in any case; and spelling
-suggestions from a list of words (Python only). `RULES_VERSION` is
-`uz-2026-alphabet+project-2026.12.3`.
+Uzbek suffix after a token that plainly ends, a term or a Roman numeral of
+`I`, `V` and `X` is converted; words with a Latin letter that Uzbek does
+not have (`c`, `w`, `ó`, `ı`...) are left as they are; terms in any case;
+and spelling suggestions from a list of words (Python only). The library
+still reads no file and imports only `re`, `unicodedata` and `warnings`.
+`RULES_VERSION` is `uz-2026-alphabet+project-2026.12.3`.
 
 ### Changed (incompatible)
 
-- **A word with `c` or `w` is no longer converted.** Neither Latin
-  orthography of Uzbek has `w`, or `c` outside `ch`. A word with one, read
-  as Latin, now comes out of `convert`, `to_latin` and `to_cyrillic` as it
-  is, to every target (marks included): `Facebookda`, `Microsoft`,
-  `WHOning`, `show`, `Chicago` (were `Фаcебоокда`, `Миcрософт`, `WҲОнинг`,
-  `шоw` in Cyrillic, `şow`, `Çicago` in 2026). Each part of a hyphenated
+- **A word with a letter Uzbek does not have is no longer converted.**
+  Neither Latin orthography of Uzbek has `w`, or `c` outside `ch`, or any
+  Latin letter but `a`-`z`, `ğ ö ş ç` and the other forms of them the
+  library accepts (o with macron or caron, s with comma below). A word with
+  one -- `w`, a `c` not before `h`, `á ó ú ń ı é ü ß`... -- read as Latin,
+  now comes out of `convert`, `to_latin` and `to_cyrillic` as it is, to
+  every target (marks included), so one word no longer mixes two scripts:
+  `Facebookda`, `Microsoft`, `WHOning`, `show`, `Chicago`, `Nókis`,
+  `qońır` (were `Фаcебоокда`, `Миcрософт`, `WҲОнинг`, `шоw`, `Нóкис`,
+  `қоńıр` in Cyrillic, `şow`, `Çicago` in 2026). Each part of a hyphenated
   word is a word of its own (`web-sayt` → `web-сайт`, `COVID-19ga` →
-  `COVID-19га`); `ch` is Uzbek (`Chilonzor` → `Чилонзор`). `validate` is
-  unchanged: it still suggests `Çicago` in 2026 text.
-- **The suffix after a token or a term is converted.** `ChatGPTda`,
-  `SpO2da`, `mmHgga` were one protected token; now the Uzbek suffix --
-  lowercase letters that `rules.STEM_SUFFIXES` matches whole -- is not
-  protected: `ChatGPTда`, `SpO2да`, `mmHgга`, `iPhoneни`, `SpO2даги`. A term
-  takes a suffix the same way (`AslMatnning` with the term `AslMatn` →
-  `AslMatnнинг`); before, a term matched only a whole word. `segments`
-  shows the suffix as a piece of its own.
+  `COVID-19га`, `Nókis-shahar` → `Nókis-шаҳар`); `ch` is Uzbek
+  (`Chilonzor` → `Чилонзор`). `rules.foreign_word` is the test, and
+  `rules.UZBEK_LATIN_LETTERS` the letters. `validate` is unchanged: it
+  still suggests `Çicago` in 2026 text.
+- **The suffix after a token that plainly ends, or after a term, is
+  converted.** A token that ends in a digit or in two capitals (a capital
+  after a capital or a digit) is no longer protected with the lowercase
+  letters after it when they are an Uzbek suffix -- lowercase letters that
+  `rules.STEM_SUFFIXES` matches whole, one or more: `SpO2da`, `SpO2dagi`,
+  `SpO2i`, `ChatGPTda`, `iOSda`, `3Dda` → `SpO2да`, `SpO2даги`, `SpO2и`,
+  `ChatGPTда`, `iOSда`, `3Dда`. Any other token is whole, as before:
+  `eLearning`, `iBanking`, `eKundalik`, `iPhoneni`, `YouTubeda`, `PhDga`,
+  `mmHgga`, `WiFida`. A term takes a suffix whatever it ends in
+  (`AslMatnning` with the term `AslMatn` → `AslMatnнинг`); before, a term
+  matched only a whole word. A term with its suffix wins over a token that
+  is the whole word, so naming a token as a term converts its suffix:
+  `mmHgga` with the term `mmHg` → `mmHgга`. `segments` shows the suffix as
+  a piece of its own.
 
 ### Added
 
@@ -52,32 +67,41 @@ suggestions from a list of words (Python only). `RULES_VERSION` is
   `geolog`, `avtomobil`, `transport` are as before. `Lexicon(entries,
   source, prefixes=())` takes them; the built-in table has the 49, a
   `Lexicon` of your own none.
-- **A Roman numeral before a suffix.** A numeral of two letters or more
+- **A Roman numeral before a suffix.** A numeral of two letters or more of
+  `I`, `V` and `X` only (up to 39, `XXXIX`: stages, centuries, chapters)
   followed in the same word by a suffix stays Latin in Cyrillic, and the
-  suffix is converted: `IIIda` → `IIIда`, `IVga` → `IVга`, `XXIda` →
-  `XXIда` (were `ИИИда` …). `XIXasrda`, `IIa` and one letter (`Ida`) are
-  words as before.
+  suffix is converted: `IIIda` → `IIIда`, `IVga` → `IVга`, `XIXda` →
+  `XIXда`, `XXIda` → `XXIда` (were `ИИИда` …). With `L`, `C`, `D` or `M`
+  the word is more often an Uzbek abbreviation and is converted as before
+  (`DXXga` → `ДХХга`, `MIXda` → `МИХда`, `LIda` → `ЛИда`; with `c`, as
+  above, `CDda` stays). `XIXasrda`, `IIa` and one letter (`Ida`) are words
+  as before.
 - **`Protect(..., case_insensitive=False)`.** With `True` the terms match
   in any case, as `re.IGNORECASE` matches, and are kept as written:
   `nihss`, `Nihssga` with the term `NIHSS` → `nihss`, `Nihssга`. `repr`,
   `==`, `hash` and pickling take it; a `Protect` pickled by 0.4.1 loads.
 - **Spelling suggestions (Python only)**, `akademtranslit.spelling`, also
-  exported from the package: `WordList` (from strings or
-  `WordList.from_file(path)`; `|`, `union`, `len`, `in`, `known`),
-  `suggest_spelling(text, words, *, protect=True, tutuq_min_length=5)` and
-  `apply_spelling(...)`, with the frozen dataclasses `Suggestion` and
-  `Change`. Three fixes, one or two to a word: `ye` (`patsient` →
+  exported from the package: `WordList` (from strings, or from the lines
+  of a file you have opened, `WordList.from_file(fp)`; `|`, `union`,
+  `len`, `in`, `known`), `suggest_spelling(text, words, *, protect=True,
+  tutuq_min_length=5)` and `apply_spelling(...)`, with `Suggestion` and
+  `Change`, immutable records (`==`, `hash`, `repr`, pickling as a frozen
+  dataclass has them). Three fixes, one or two to a word: `ye` (`patsient` →
   `patsiyent`), `ts` (`nitrogliserin` → `nitroglitserin`) and `tutuq`
   (`taqib` → `taʼqib`, in words of five letters or more), suggested where
   the list knows the result and each fix is inside the word of the list,
-  not its suffixes (`statusi` is not `statutsi`). The library ships no list.
+  not its suffixes (`statusi` is not `statutsi`). A word with a letter
+  Uzbek does not have is not checked. The library ships no list. A known
+  limit: `tamga` (for `tamgʻa`) gets `taʼmga` when the list has `taʼm`.
 
 ### Privacy
 
-`WordList.from_file` reads the file its caller names; the library reads no
-other file. The library now imports `dataclasses` as well as `re`,
-`unicodedata` and `warnings`. `PRIVACY.md` and `tests/test_privacy.py` say
-and check exactly that.
+Unchanged. The library reads and writes no files and imports only `re`,
+`unicodedata` and `warnings`: `WordList.from_file` takes a file the caller
+has opened (`with open("sozlar.txt", encoding="utf-8") as f:
+WordList.from_file(f)`), or any lines, and `Suggestion` and `Change` are
+not dataclasses. `PRIVACY.md` and `tests/test_privacy.py` are those of
+0.4.1.
 
 ### Measured
 
@@ -91,18 +115,22 @@ spellings without the tutuq that the review takes out (`tamirlash`
 without them: 96.35 % → 96.37 % of forms. Cyrillic → Latin is the same,
 form for form. Words with `c` or `w` change two lex.uz forms, `kyc` and
 `face-id` (6 occurrences), which were wrong before and still differ from
-lex.uz. On the headwords of a spelling dictionary (86,908 words), 151 change
-with the table, the same 151 as the review expected; and no word of the
-Cyrillic output has both a Latin and a Cyrillic letter (0.4.1: 51).
+lex.uz; no lex.uz form has another Latin letter that Uzbek does not have.
+On the headwords of a spelling dictionary (86,908 words), 151 change with
+the table, the same 151 as the review expected, and 51 have `c` or `w`;
+none has another such letter, and neither has a list of 10,980 personal
+names or of 3,033 place names. No word of the Cyrillic output has both a
+Latin and a Cyrillic letter (0.4.1: 51 in the dictionary).
 
 ### Output changes
 
-Golden diff 0.4.1 → 0.5.0, on the same 1256 inputs: `to_cyrillic` 2,
-`convert` from `latin_1995` and from `latin_2026` to Cyrillic 2 each, on 2
-inputs: `premyer` → `премьер` (the review) and `XIXda` → `XIXда` (a Roman
-numeral before a suffix). The suffixes after tokens and terms, words with
-`c` or `w` and `case_insensitive` change no golden value; every other field
-is unchanged.
+Golden diff 0.4.1 → 0.5.0, on the same 1256 inputs: `to_cyrillic` 6,
+`convert` from `latin_1995` and from `latin_2026` to Cyrillic 6 each, on 6
+inputs: `premyer` → `премьер` (the review); `XIXda` → `XIXда` (a Roman
+numeral before a suffix); and `Nókis`, `áke`, `úy`, `qońır`, left as they
+are (were `Нóкис`, `áке`, `úй`, `қоńıр`). The suffixes after tokens and
+terms, words with `c` or `w` and `case_insensitive` change no golden value;
+every other field is unchanged.
 
 ### JavaScript
 
@@ -117,9 +145,11 @@ is unchanged.
   both table files; `--report` shows both. `tools/evaluate.py` builds its
   tables with the review and measures them with the prefixes.
 - `tests/test_changes_0_5_0.py`, `js/test/changes-0.5.0.test.js`,
-  `tests/test_spelling.py`. JS fixtures: traps j053-j057, terms in any case
+  `tests/test_spelling.py`. JS fixtures: traps j053-j060, terms in any case
   on every golden input. Tests that had `ChatGPTda`, `SpO2ni` and `XIXda` as
   one piece or one word now have the 0.5.0 output, with a note.
+- JS: the Latin letter ranges are in `unicode.js` (still exported from
+  `detection.js`), so that `rules.js` reads them without a cycle of imports.
 
 ## 0.4.1 — Unreleased
 
