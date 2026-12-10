@@ -22,7 +22,7 @@ from akademtranslit import APOSTROPHE_VARIANTS, Protect, segments, to_cyrillic
 
 # --- A: a term does not start after a letter and a mark --------------------------------
 
-# (input, terms, output): the task's table.
+# (input, terms, output): the words of the fix, and two that stay as in 0.5.0.
 TERM_AFTER_A_MARK = [
     ("boʻsh", ("sh",), "бўш"),  # 0.4.1 and 0.5.0: бўsh
     ("qoʻshing", ("sh",), "қўшинг"),  # 0.5.0: қўshинг
@@ -74,7 +74,7 @@ def test_the_end_of_a_term_is_as_before():
 
 PAR_PORT_START = ("PAR", "PORT", "START")
 
-# (input, terms, output), all with case_insensitive=True: the task's table.
+# (input, terms, output), all with case_insensitive=True.
 IN_ANY_CASE = [
     ("parda", PAR_PORT_START, "парда"),  # 0.5.0: parда
     ("portda", PAR_PORT_START, "портда"),  # 0.5.0: portда

@@ -77,7 +77,7 @@ test("A: the end of a term is as before", () => {
 
 const PAR_PORT_START = ["PAR", "PORT", "START"];
 
-// [input, terms, output], all with caseInsensitive: the task's table.
+// [input, terms, output], all with caseInsensitive.
 const IN_ANY_CASE = [
   ["parda", PAR_PORT_START, "парда"], // 0.5.0: parда
   ["portda", PAR_PORT_START, "портда"], // 0.5.0: portда
