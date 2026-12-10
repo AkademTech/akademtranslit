@@ -116,7 +116,9 @@ _S_TUTUQ_H = "s" + TUTUQ + "h"
 
 def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=False) -> str:
     """``convert(text, source, target, protect=False, lexicon=lexicon)``. A
-    word with ``c`` or ``w`` is kept as it is only with ``keep_foreign``, as
+    word with a letter that Uzbek Latin does not have (``c``, ``w``, ``ó``...;
+    :func:`~akademtranslit.rules.foreign_word`) is kept as it is only with
+    ``keep_foreign``, as
     :func:`~akademtranslit.convert` keeps it (0.5.0): :func:`validate`
     suggests what it suggested before, :func:`migration_report` counts what
     the conversion does."""

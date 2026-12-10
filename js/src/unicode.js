@@ -204,6 +204,40 @@ export function ci(literal) {
 /** The body of [A-Za-z0-9] under re.IGNORECASE. */
 export const ASCII_ALNUM_CI_BODY = "A-Za-z0-9\\u0130\\u0131\\u017F\\u212A";
 
+// --- Latin letters ------------------------------------------------------------------
+
+// Trap: Python's "Latin letter" is unicodedata.name(ch).startswith("LATIN ")
+// for a letter (str.isalpha()). JavaScript has no character names, and
+// \p{Script=Latin} is a different set (it has ª, º, fullwidth A and the
+// modifier letters, whose names do not start with LATIN). These are the 28
+// ranges of the Python definition in Unicode 15.0, 1213 code points;
+// test/traps.test.js compares them with test/fixtures/unicode-15.0.json.
+// (In detection.js before 0.5.0, which still exports them.)
+export const LATIN_LETTER_RANGES = Object.freeze([
+  [0x41, 0x5a], [0x61, 0x7a], [0xc0, 0xd6], [0xd8, 0xf6], [0xf8, 0x2af],
+  [0x1d00, 0x1d25], [0x1d62, 0x1d65], [0x1d6b, 0x1d77], [0x1d79, 0x1d9a],
+  [0x1e00, 0x1eff], [0x2090, 0x209c], [0x2184, 0x2184], [0x2c60, 0x2c7c],
+  [0x2c7e, 0x2c7f], [0xa722, 0xa76f], [0xa771, 0xa787], [0xa78b, 0xa7ca],
+  [0xa7d0, 0xa7d1], [0xa7d3, 0xa7d3], [0xa7d5, 0xa7d9], [0xa7f5, 0xa7f7],
+  [0xa7fa, 0xa7ff], [0xab30, 0xab5a], [0xab60, 0xab64], [0xab66, 0xab68],
+  [0xfb00, 0xfb06], [0x1df00, 0x1df1e], [0x1df25, 0x1df2a],
+].map((range) => Object.freeze(range)));
+
+/** A Latin letter, as a RegExp class (u flag). */
+export const LATIN_LETTER_CLASS =
+  "[" +
+  LATIN_LETTER_RANGES.map(([a, b]) =>
+    a === b ? `\\u{${a.toString(16)}}` : `\\u{${a.toString(16)}}-\\u{${b.toString(16)}}`,
+  ).join("") +
+  "]";
+
+const LATIN_LETTER_RE = new RegExp(`^${LATIN_LETTER_CLASS}$`, "u");
+
+/** A letter whose Unicode name begins with LATIN (one code point). */
+export function isLatinLetter(ch) {
+  return LATIN_LETTER_RE.test(ch);
+}
+
 // --- arguments ----------------------------------------------------------------------
 
 /** The name of a value's type, for messages. */

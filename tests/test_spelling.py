@@ -125,6 +125,13 @@ def test_what_is_not_checked():
     assert suggestions("https://x.uz/patsient", protect=False) == {"patsient": ("patsiyent",)}
 
 
+def test_a_word_with_a_letter_uzbek_does_not_have_is_not_checked():
+    # The sign conversion keeps a word by (rules.foreign_word): c, w, and any
+    # other Latin letter that Uzbek does not have.
+    words = WordList(["pátsiyent", "patsiyent"])
+    assert suggestions("pátsient Nókis patsient", words) == {"patsient": ("patsiyent",)}
+
+
 def test_the_parts_of_a_hyphenated_word():
     found = suggest_spelling("patsient-taqib", WORDS)
     assert [(item.start, item.end, item.suggestions) for item in found] == [(0, 8, ("patsiyent",)), (9, 14, ("taʼqib",))]

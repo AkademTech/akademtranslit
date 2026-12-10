@@ -11,6 +11,7 @@ import {
   CYRILLIC_VOWELS,
   LATIN_1995_TO_2026_STEPS,
   LATIN_1995_TO_CYRILLIC,
+  LATIN_2026_ALPHABET,
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
@@ -18,7 +19,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isUpper, typeName } from "./unicode.js";
+import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isLatinLetter, isUpper, typeName } from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -738,16 +739,37 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
   return after !== "." && chars.length > 0 && isUpper(chars[0]) && letters >= 2;
 }
 
-// A letter that Uzbek Latin does not have: w, and c that is not the c of ch.
+// A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
 const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
+const ASCII_ONLY_RE = /^[\u0000-\u007f]*$/u;
+
+const bothCases = (letters) => [...letters].flatMap((letter) => [letter, letter.toUpperCase()]);
 
 /**
- * True if ``word`` has a w or a c that is not before h, in either case (0.5.0):
- * such a word, read as Latin, comes out of convert() as it is. See rules.py,
- * foreign_word.
+ * The Latin letters of Uzbek (0.5.0), in both cases: a-z, the letters of the
+ * 2026 alphabet (ğ ö ş ç) and their other input forms (LATIN_2026_INPUT_ALIASES).
+ * As rules.py's UZBEK_LATIN_LETTERS.
+ */
+export const UZBEK_LATIN_LETTERS = Object.freeze(
+  new Set([
+    ...bothCases("abcdefghijklmnopqrstuvwxyz"),
+    ...bothCases(LATIN_2026_ALPHABET),
+    ...bothCases(LATIN_2026_INPUT_ALIASES.map(([alias]) => alias)),
+  ]),
+);
+
+/**
+ * True if ``word`` has a Latin letter that neither Latin orthography of Uzbek
+ * has (0.5.0): a w, a c that is not before h, in either case, or any other
+ * Latin letter (isLatinLetter: its Unicode name begins with LATIN) that is not
+ * in UZBEK_LATIN_LETTERS (á ó ú ń ı é ü ß ñ...). Such a word, read as Latin,
+ * comes out of convert() as it is. See rules.py, foreign_word.
  */
 export function foreignWord(word) {
-  return FOREIGN_LETTER_RE.test(word);
+  if (FOREIGN_LETTER_RE.test(word)) return true;
+  if (ASCII_ONLY_RE.test(word)) return false;
+  for (const ch of word) if (!UZBEK_LATIN_LETTERS.has(ch) && isLatinLetter(ch)) return true;
+  return false;
 }
 
 // A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.

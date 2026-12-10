@@ -232,8 +232,9 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
 /**
  * convert() with its arguments read (__init__.py's _convert_text): ``source``
  * "auto" or one of SCRIPTS, ``target`` one of them, ``settings`` a Protect,
- * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with c or w, read
- * as Latin, as it is (0.5.0); validate() passes false.
+ * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
+ * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
+ * (0.5.0); validate() passes false.
  */
 export function convertText(text, source, target, settings, table, keepForeign) {
   if (!text) return text;
@@ -276,7 +277,8 @@ export function convertText(text, source, target, settings, table, keepForeign) 
       if (keepForeign && foreignWord(word)) return word;
       return monthSoftSign(word, mapWord(word, transforms[script]));
     }
-    // A word with c or w, read as Latin, is not Uzbek (0.5.0).
+    // A word with c, w or another letter Uzbek does not have, read as Latin, is
+    // not Uzbek (0.5.0).
     if (keepForeign && script !== CYRILLIC && foreignWord(word)) return word;
     return mapWord(word, transforms[script]);
   };

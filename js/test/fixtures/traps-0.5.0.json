@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-traps/1",
  "library_version": "0.5.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.3",
- "inputs_sha256": "cdaf38d94bae162ebdb262cb600d8d2922015436004b6a84325cec9e01d6316b",
+ "inputs_sha256": "022e5a17d4046a811d925df033e5fb0d60b1db1b32e4ace18dc4975c21191488",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -3651,13 +3651,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "Сайт: Кун.уз, КУН.И̇НФО, ſҳаҳар.уз, ҲТТПſ://х.уз/а, www.Кун.уз, И̇нфо.уз",
-    "convert_auto_to_latin_1995_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
-    "convert_auto_to_latin_2026_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_auto_to_cyrillic_protect_false": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
+    "convert_auto_to_latin_1995_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_auto_to_latin_2026_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_terms_to_cyrillic": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_tags_latin_1995_to_cyrillic": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "to_latin_tag_latin_1995": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
-    "to_cyrillic_protect_false": "Сайт: Кун.уз, КУН.И̇НФО, ſҳаҳар.уз, ҲТТПſ://х.уз/а, www.Кун.уз, И̇нфо.уз",
+    "to_cyrillic_protect_false": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
     "segments_protect_false": [
      [
       "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
@@ -4012,7 +4012,7 @@
        "İnfo"
       ]
      ],
-     "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
+     "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
     },
     "str_lower": "sayt: kun.uz, kun.i̇nfo, ſhahar.uz, httpſ://x.uz/a, www.kun.uz, i̇nfo.uz",
     "str_upper": "SAYT: KUN.UZ, KUN.İNFO, SHAHAR.UZ, HTTPS://X.UZ/A, WWW.KUN.UZ, İNFO.UZ"
@@ -4421,13 +4421,13 @@
       "docK"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз ДОИ̇:10.1234/abc дои:10.12345/х.й.",
-    "convert_auto_to_latin_1995_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "convert_auto_to_latin_2026_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_auto_to_cyrillic_protect_false": "файл.ZİP, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
+    "convert_auto_to_latin_1995_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_auto_to_latin_2026_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_terms_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_tags_latin_1995_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_tag_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
-    "to_cyrillic_protect_false": "файл.ЗИ̇П, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз ДОИ̇:10.1234/abc дои:10.12345/х.й.",
+    "to_cyrillic_protect_false": "файл.ZİP, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
     "segments_protect_false": [
      [
       "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
@@ -4755,7 +4755,7 @@
        "DOİ"
       ]
      ],
-     "result": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y."
+     "result": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y."
     },
     "str_lower": "fayl.zi̇p, rasm.png, hujjat.dock? mailto:a@b.uz doi̇:10.1234/abc doi:10.12345/x.y.",
     "str_upper": "FAYL.ZİP, RASM.PNG, HUJJAT.DOCK? MAILTO:A@B.UZ DOİ:10.1234/ABC DOI:10.12345/X.Y."
@@ -6394,9 +6394,9 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "strasse stra e d emal i stanbul n i sh",
-    "to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "to_latin_1995": "STRASSE Straße ǆemal İstanbul ŉ İSH",
-    "to_latin_2026": "STRASSE Straße ǆemal İstanbul ŉ İŞ",
+    "to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "sort_key_cyrillic": [
      1115,
      1116,
@@ -6514,12 +6514,12 @@
     "convert_from_cyrillic_to_cyrillic": "STRASSE Straße ǆemal İstanbul ŉ İSH",
     "convert_from_cyrillic_to_latin_1995": "STRASSE Straße ǆemal İstanbul ŉ İSH",
     "convert_from_cyrillic_to_latin_2026": "STRASSE Straße ǆemal İstanbul ŉ İŞ",
-    "convert_from_latin_1995_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "convert_from_latin_1995_to_latin_1995": "STRASSE Straße ǆemal İstanbul ŉ İSH",
-    "convert_from_latin_1995_to_latin_2026": "STRASSE Straße ǆemal İstanbul ŉ İŞ",
-    "convert_from_latin_2026_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇СҲ",
-    "convert_from_latin_2026_to_latin_1995": "STRASSE Straße ǆemal İstanbul ŉ İSʼH",
-    "convert_from_latin_2026_to_latin_2026": "STRASSE Straße ǆemal İstanbul ŉ İSH",
+    "convert_from_latin_1995_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_from_latin_1995_to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_from_latin_1995_to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_from_latin_2026_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_from_latin_2026_to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_from_latin_2026_to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "fold_cyrillic": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "is_cyrillic": false,
     "segments": [
@@ -6528,7 +6528,7 @@
       null
      ]
     ],
-    "to_ascii": "STRASSE Strae dzemal Istanbul n ISH",
+    "to_ascii": "STRASSE Strae Dzemal Istanbul n ISH",
     "script_spans": [
      [
       "STRASSE",
@@ -6617,13 +6617,13 @@
       "İŞ"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "convert_auto_to_latin_1995_protect_false": "STRASSE Straße ǆemal İstanbul ŉ İSH",
-    "convert_auto_to_latin_2026_protect_false": "STRASSE Straße ǆemal İstanbul ŉ İŞ",
-    "convert_terms_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "convert_tags_latin_1995_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "to_latin_tag_latin_1995": "STRASSE Straße ǆemal İstanbul ŉ İSH",
-    "to_cyrillic_protect_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
+    "convert_auto_to_cyrillic_protect_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_auto_to_latin_1995_protect_false": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_auto_to_latin_2026_protect_false": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_terms_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_tags_latin_1995_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "to_latin_tag_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "to_cyrillic_protect_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "segments_protect_false": [
      [
       "STRASSE Straße ǅemal İstanbul ŉ İSH",
@@ -6636,7 +6636,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
+    "convert_terms_ci_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "segments_terms_ci": [
      [
       "STRASSE Straße ǅemal İstanbul ŉ İSH",
@@ -6745,13 +6745,13 @@
     "normalize_apostrophes_ascii_strip_invisible": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "normalize_apostrophes_unicode_strip_stress": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "convert_auto_to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇Ш",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "СТРАССЕ Страßе ǆемал И̇станбул ŉ И̇СҲ",
+    "to_cyrillic_lexicon_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_auto_to_cyrillic_lexicon_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 6,
-     "changed": 1,
+     "changed": 0,
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
@@ -6775,11 +6775,11 @@
        "İSH"
       ]
      ],
-     "result": "STRASSE Straße ǆemal İstanbul ŉ İŞ"
+     "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
     "migration_report_protect_false": {
      "words": 6,
-     "changed": 1,
+     "changed": 0,
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
@@ -6803,7 +6803,7 @@
        "İSH"
       ]
      ],
-     "result": "STRASSE Straße ǆemal İstanbul ŉ İŞ"
+     "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
     "str_lower": "strasse straße ǆemal i̇stanbul ŉ i̇sh",
     "str_upper": "STRASSE STRASSE ǄEMAL İSTANBUL ʼN İSH"
@@ -7041,9 +7041,9 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "d amol d amol d amol",
-    "to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
-    "to_latin_1995": "ǆamol ǄAMOL ǆamol",
-    "to_latin_2026": "ǆamol ǄAMOL ǆamol",
+    "to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "to_latin_1995": "ǅamol ǄAMOL ǆamol",
+    "to_latin_2026": "ǅamol ǄAMOL ǆamol",
     "sort_key_cyrillic": [
      1454,
      1097,
@@ -7108,12 +7108,12 @@
     "convert_from_cyrillic_to_cyrillic": "ǆamol ǄAMOL ǆamol",
     "convert_from_cyrillic_to_latin_1995": "ǆamol ǄAMOL ǆamol",
     "convert_from_cyrillic_to_latin_2026": "ǆamol ǄAMOL ǆamol",
-    "convert_from_latin_1995_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
-    "convert_from_latin_1995_to_latin_1995": "ǆamol ǄAMOL ǆamol",
-    "convert_from_latin_1995_to_latin_2026": "ǆamol ǄAMOL ǆamol",
-    "convert_from_latin_2026_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
-    "convert_from_latin_2026_to_latin_1995": "ǆamol ǄAMOL ǆamol",
-    "convert_from_latin_2026_to_latin_2026": "ǆamol ǄAMOL ǆamol",
+    "convert_from_latin_1995_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_from_latin_1995_to_latin_1995": "ǅamol ǄAMOL ǆamol",
+    "convert_from_latin_1995_to_latin_2026": "ǅamol ǄAMOL ǆamol",
+    "convert_from_latin_2026_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_from_latin_2026_to_latin_1995": "ǅamol ǄAMOL ǆamol",
+    "convert_from_latin_2026_to_latin_2026": "ǅamol ǄAMOL ǆamol",
     "fold_cyrillic": "ǅamol ǄAMOL ǆamol",
     "is_cyrillic": false,
     "segments": [
@@ -7122,7 +7122,7 @@
       null
      ]
     ],
-    "to_ascii": "dzamol DZAMOL dzamol",
+    "to_ascii": "Dzamol DZAMOL dzamol",
     "script_spans": [
      [
       "ǅamol",
@@ -7163,13 +7163,13 @@
       "ǆamol"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "ǆамол ǄАМОЛ ǆамол",
-    "convert_auto_to_latin_1995_protect_false": "ǆamol ǄAMOL ǆamol",
-    "convert_auto_to_latin_2026_protect_false": "ǆamol ǄAMOL ǆamol",
-    "convert_terms_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
-    "convert_tags_latin_1995_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
-    "to_latin_tag_latin_1995": "ǆamol ǄAMOL ǆamol",
-    "to_cyrillic_protect_false": "ǆамол ǄАМОЛ ǆамол",
+    "convert_auto_to_cyrillic_protect_false": "ǅamol ǄAMOL ǆamol",
+    "convert_auto_to_latin_1995_protect_false": "ǅamol ǄAMOL ǆamol",
+    "convert_auto_to_latin_2026_protect_false": "ǅamol ǄAMOL ǆamol",
+    "convert_terms_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_tags_latin_1995_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "to_latin_tag_latin_1995": "ǅamol ǄAMOL ǆamol",
+    "to_cyrillic_protect_false": "ǅamol ǄAMOL ǆamol",
     "segments_protect_false": [
      [
       "ǅamol ǄAMOL ǆamol",
@@ -7182,7 +7182,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "ǆамол ǄАМОЛ ǆамол",
+    "convert_terms_ci_to_cyrillic": "ǅamol ǄAMOL ǆamol",
     "segments_terms_ci": [
      [
       "ǅamol ǄAMOL ǆamol",
@@ -7249,9 +7249,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "ǅamol ǄAMOL ǆamol",
     "normalize_apostrophes_unicode_strip_stress": "ǅamol ǄAMOL ǆamol",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
-    "convert_auto_to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "ǆамол ǄАМОЛ ǆамол",
+    "to_cyrillic_lexicon_false": "ǅamol ǄAMOL ǆamol",
+    "convert_auto_to_cyrillic_lexicon_false": "ǅamol ǄAMOL ǆamol",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ǅamol ǄAMOL ǆamol",
     "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 3,
@@ -7267,7 +7267,7 @@
        "ǆamol"
       ]
      ],
-     "result": "ǆamol ǄAMOL ǆamol"
+     "result": "ǅamol ǄAMOL ǆamol"
     },
     "migration_report_protect_false": {
      "words": 3,
@@ -7283,7 +7283,7 @@
        "ǆamol"
       ]
      ],
-     "result": "ǆamol ǄAMOL ǆamol"
+     "result": "ǅamol ǄAMOL ǆamol"
     },
     "str_lower": "ǆamol ǆamol ǆamol",
     "str_upper": "ǄAMOL ǄAMOL ǄAMOL"
@@ -13445,7 +13445,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "file ff iv a o",
-    "to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
     "sort_key_cyrillic": [
@@ -13488,10 +13488,10 @@
     "convert_from_cyrillic_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_cyrillic_to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_cyrillic_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
-    "convert_from_latin_1995_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "convert_from_latin_1995_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_latin_1995_to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_latin_1995_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
-    "convert_from_latin_2026_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "convert_from_latin_2026_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_latin_2026_to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "convert_from_latin_2026_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
     "fold_cyrillic": "ﬁle ﬀ Ⅳ ª º",
@@ -13545,13 +13545,13 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_auto_to_cyrillic_protect_false": "ﬁле ﬀ Ⅳ ª º",
+    "convert_auto_to_cyrillic_protect_false": "ﬁle ﬀ Ⅳ ª º",
     "convert_auto_to_latin_1995_protect_false": "ﬁle ﬀ Ⅳ ª º",
     "convert_auto_to_latin_2026_protect_false": "ﬁle ﬀ Ⅳ ª º",
-    "convert_terms_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
-    "convert_tags_latin_1995_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "convert_terms_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
+    "convert_tags_latin_1995_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "to_latin_tag_latin_1995": "ﬁle ﬀ Ⅳ ª º",
-    "to_cyrillic_protect_false": "ﬁле ﬀ Ⅳ ª º",
+    "to_cyrillic_protect_false": "ﬁle ﬀ Ⅳ ª º",
     "segments_protect_false": [
      [
       "ﬁle ﬀ Ⅳ ª º",
@@ -13564,7 +13564,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "ﬁле ﬀ Ⅳ ª º",
+    "convert_terms_ci_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "segments_terms_ci": [
      [
       "ﬁle ﬀ Ⅳ ª º",
@@ -13609,9 +13609,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "ﬁle ﬀ Ⅳ ª º",
     "normalize_apostrophes_unicode_strip_stress": "ﬁle ﬀ Ⅳ ª º",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
-    "convert_auto_to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "ﬁле ﬀ Ⅳ ª º",
+    "to_cyrillic_lexicon_false": "ﬁle ﬀ Ⅳ ª º",
+    "convert_auto_to_cyrillic_lexicon_false": "ﬁle ﬀ Ⅳ ª º",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ﬁle ﬀ Ⅳ ª º",
     "validate_cyrillic_lexicon_false": [],
     "migration_report": {
      "words": 5,
@@ -15055,7 +15055,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "zbek zbek g ul zbek ayrat",
-    "to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "sort_key_cyrillic": [
@@ -15155,10 +15155,10 @@
     "convert_from_cyrillic_to_cyrillic": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_from_cyrillic_to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_from_cyrillic_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
-    "convert_from_latin_1995_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_from_latin_1995_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "convert_from_latin_1995_to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_from_latin_1995_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
-    "convert_from_latin_2026_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_from_latin_2026_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "convert_from_latin_2026_to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_from_latin_2026_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "fold_cyrillic": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -15299,13 +15299,13 @@
       "ğayrat"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_auto_to_cyrillic_protect_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "convert_auto_to_latin_1995_protect_false": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_auto_to_latin_2026_protect_false": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
-    "convert_terms_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
-    "convert_tags_latin_1995_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_terms_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_tags_latin_1995_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "to_latin_tag_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
-    "to_cyrillic_protect_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "to_cyrillic_protect_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "segments_protect_false": [
      [
       "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -15318,7 +15318,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "convert_terms_ci_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "segments_terms_ci": [
      [
       "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -15458,9 +15458,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "normalize_apostrophes_unicode_strip_stress": "ozbek OZBEK g̃ul ŏzbek ḡayrat",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
-    "convert_auto_to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "óзбек ÓЗБЕК г̃ул ŏзбек ḡайрат",
+    "to_cyrillic_lexicon_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_auto_to_cyrillic_lexicon_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "validate_cyrillic_lexicon_false": [
      [
       0,
@@ -15554,9 +15554,9 @@
    "results": {
     "detect_script": "latin_2026",
     "normalize": "i stanbul sh k",
-    "to_cyrillic": "И̇станбулı ıшıк",
-    "to_latin_1995": "İstanbulı ıshık",
-    "to_latin_2026": "İstanbulı ışık",
+    "to_cyrillic": "İstanbulı ışık",
+    "to_latin_1995": "İstanbulı ışık",
+    "to_latin_2026": "İstanbulı ışık",
     "sort_key_cyrillic": [
      1105,
      1115,
@@ -15612,12 +15612,12 @@
     "convert_from_cyrillic_to_cyrillic": "İstanbulı ışık",
     "convert_from_cyrillic_to_latin_1995": "İstanbulı ışık",
     "convert_from_cyrillic_to_latin_2026": "İstanbulı ışık",
-    "convert_from_latin_1995_to_cyrillic": "И̇станбулı ışıк",
-    "convert_from_latin_1995_to_latin_1995": "İstanbulı ışık",
-    "convert_from_latin_1995_to_latin_2026": "İstanbulı ışık",
-    "convert_from_latin_2026_to_cyrillic": "И̇станбулı ıшıк",
-    "convert_from_latin_2026_to_latin_1995": "İstanbulı ıshık",
-    "convert_from_latin_2026_to_latin_2026": "İstanbulı ışık",
+    "convert_from_latin_1995_to_cyrillic": "İstanbulı ışık",
+    "convert_from_latin_1995_to_latin_1995": "İstanbulı ışık",
+    "convert_from_latin_1995_to_latin_2026": "İstanbulı ışık",
+    "convert_from_latin_2026_to_cyrillic": "İstanbulı ışık",
+    "convert_from_latin_2026_to_latin_1995": "İstanbulı ışık",
+    "convert_from_latin_2026_to_latin_2026": "İstanbulı ışık",
     "fold_cyrillic": "İstanbulı ışık",
     "is_cyrillic": false,
     "segments": [
@@ -15672,13 +15672,13 @@
       "İstanbulı"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "И̇станбулı ıшıк",
-    "convert_auto_to_latin_1995_protect_false": "İstanbulı ıshık",
-    "convert_auto_to_latin_2026_protect_false": "İstanbulı ışık",
-    "convert_terms_to_cyrillic": "И̇станбулı ıшıк",
-    "convert_tags_latin_1995_to_cyrillic": "И̇станбулı ışıк",
-    "to_latin_tag_latin_1995": "İstanbulı ıshık",
-    "to_cyrillic_protect_false": "И̇станбулı ıшıк",
+    "convert_auto_to_cyrillic_protect_false": "İstanbulı ışık",
+    "convert_auto_to_latin_1995_protect_false": "İstanbulı ışık",
+    "convert_auto_to_latin_2026_protect_false": "İstanbulı ışık",
+    "convert_terms_to_cyrillic": "İstanbulı ışık",
+    "convert_tags_latin_1995_to_cyrillic": "İstanbulı ışık",
+    "to_latin_tag_latin_1995": "İstanbulı ışık",
+    "to_cyrillic_protect_false": "İstanbulı ışık",
     "segments_protect_false": [
      [
       "İstanbulı ışık",
@@ -15691,7 +15691,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "И̇станбулı ıшıк",
+    "convert_terms_ci_to_cyrillic": "İstanbulı ışık",
     "segments_terms_ci": [
      [
       "İstanbulı ışık",
@@ -15775,9 +15775,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "İstanbulı ışık",
     "normalize_apostrophes_unicode_strip_stress": "İstanbulı ışık",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
-    "convert_auto_to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "И̇станбулı ıшıк",
+    "to_cyrillic_lexicon_false": "İstanbulı ışık",
+    "convert_auto_to_cyrillic_lexicon_false": "İstanbulı ışık",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "İstanbulı ışık",
     "validate_cyrillic_lexicon_false": [
      [
       10,
@@ -15790,7 +15790,7 @@
      "words": 2,
      "changed": 0,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -15806,13 +15806,13 @@
        "ıshık"
       ]
      ],
-     "result": "İstanbulı ışık"
+     "result": "İstanbulı ışık"
     },
     "migration_report_protect_false": {
      "words": 2,
      "changed": 0,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -15828,7 +15828,7 @@
        "ıshık"
       ]
      ],
-     "result": "İstanbulı ışık"
+     "result": "İstanbulı ışık"
     },
     "str_lower": "i̇stanbulı ışık",
     "str_upper": "İSTANBULI IŞIK"
@@ -17817,8 +17817,8 @@
    "results": {
     "detect_script": "latin_2026",
     "normalize": "sh h g o",
-    "to_cyrillic": "Шóҳ ғó ў",
-    "to_latin_1995": "Shóh gʻó oʻ",
+    "to_cyrillic": "Şóh ğó ў",
+    "to_latin_1995": "Şóh ğó oʻ",
     "to_latin_2026": "Şóh ğó ö",
     "sort_key_cyrillic": [
      1351,
@@ -17857,11 +17857,11 @@
     "convert_from_cyrillic_to_cyrillic": "Şóh ğó oʻ",
     "convert_from_cyrillic_to_latin_1995": "Şóh ğó oʻ",
     "convert_from_cyrillic_to_latin_2026": "Şóh ğó ö",
-    "convert_from_latin_1995_to_cyrillic": "Şóҳ ğó ў",
+    "convert_from_latin_1995_to_cyrillic": "Şóh ğó ў",
     "convert_from_latin_1995_to_latin_1995": "Şóh ğó oʻ",
     "convert_from_latin_1995_to_latin_2026": "Şóh ğó ö",
-    "convert_from_latin_2026_to_cyrillic": "Шóҳ ғó ў",
-    "convert_from_latin_2026_to_latin_1995": "Shóh gʻó oʻ",
+    "convert_from_latin_2026_to_cyrillic": "Şóh ğó ў",
+    "convert_from_latin_2026_to_latin_1995": "Şóh ğó oʻ",
     "convert_from_latin_2026_to_latin_2026": "Şóh ğó oʻ",
     "fold_cyrillic": "Şóh ğó oʻ",
     "is_cyrillic": false,
@@ -17949,13 +17949,13 @@
       "ö"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "Шóҳ ғó ў",
-    "convert_auto_to_latin_1995_protect_false": "Shóh gʻó oʻ",
+    "convert_auto_to_cyrillic_protect_false": "Şóh ğó ў",
+    "convert_auto_to_latin_1995_protect_false": "Şóh ğó oʻ",
     "convert_auto_to_latin_2026_protect_false": "Şóh ğó ö",
-    "convert_terms_to_cyrillic": "Шóҳ ғó ў",
-    "convert_tags_latin_1995_to_cyrillic": "Şóҳ ğó ў",
-    "to_latin_tag_latin_1995": "Shóh gʻó oʻ",
-    "to_cyrillic_protect_false": "Шóҳ ғó ў",
+    "convert_terms_to_cyrillic": "Şóh ğó ў",
+    "convert_tags_latin_1995_to_cyrillic": "Şóh ğó ў",
+    "to_latin_tag_latin_1995": "Şóh ğó oʻ",
+    "to_cyrillic_protect_false": "Şóh ğó ў",
     "segments_protect_false": [
      [
       "Şóh ğó oʻ",
@@ -17968,7 +17968,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "Шóҳ ғó ў",
+    "convert_terms_ci_to_cyrillic": "Şóh ğó ў",
     "segments_terms_ci": [
      [
       "Şóh ğó oʻ",
@@ -18082,9 +18082,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "Şóh ğó o'",
     "normalize_apostrophes_unicode_strip_stress": "Şóh ğó oʻ",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "Шóҳ ғó ў",
-    "convert_auto_to_cyrillic_lexicon_false": "Шóҳ ғó ў",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "Шóҳ ғó ў",
+    "to_cyrillic_lexicon_false": "Şóh ğó ў",
+    "convert_auto_to_cyrillic_lexicon_false": "Şóh ğó ў",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Şóh ğó ў",
     "validate_cyrillic_lexicon_false": [
      [
       0,
@@ -18109,7 +18109,7 @@
      "words": 3,
      "changed": 1,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -18131,7 +18131,7 @@
      "words": 3,
      "changed": 1,
      "protected": 0,
-     "round_trip": false,
+     "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.3",
      "check": [
       [
@@ -18911,9 +18911,9 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "1 i yun 1 i yul 2026 yi l 1 iyu i yun",
-    "to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "sort_key_cyrillic": [
      2,
      1105,
@@ -19017,12 +19017,12 @@
     "convert_from_cyrillic_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_from_cyrillic_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_from_cyrillic_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_from_latin_1995_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_from_latin_1995_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_from_latin_1995_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_from_latin_2026_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_from_latin_2026_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_from_latin_2026_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_1995_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_1995_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_1995_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_2026_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_2026_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_from_latin_2026_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "fold_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "is_cyrillic": false,
     "segments": [
@@ -19147,13 +19147,13 @@
       "İYUN"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_auto_to_latin_1995_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_auto_to_latin_2026_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "convert_terms_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_tags_latin_1995_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "to_latin_tag_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
-    "to_cyrillic_protect_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "convert_auto_to_cyrillic_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_auto_to_latin_1995_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_auto_to_latin_2026_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_terms_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_tags_latin_1995_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "to_latin_tag_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "to_cyrillic_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "segments_protect_false": [
      [
       "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -19166,7 +19166,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "convert_terms_ci_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "segments_terms_ci": [
      [
       "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -19308,9 +19308,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "normalize_apostrophes_unicode_strip_stress": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_auto_to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "1-И̇ЮН, 1-И̇юл, 2026-ЙИ̇Л, 1-июṅ, И̇ЮН",
+    "to_cyrillic_lexicon_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_auto_to_cyrillic_lexicon_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "validate_cyrillic_lexicon_false": [
      [
       31,
@@ -19357,7 +19357,7 @@
        "İYUN"
       ]
      ],
-     "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
+     "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
     },
     "migration_report_protect_false": {
      "words": 5,
@@ -19397,7 +19397,7 @@
        "İYUN"
       ]
      ],
-     "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
+     "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
     },
     "str_lower": "1-i̇yun, 1-i̇yul, 2026-yi̇l, 1-iyuṅ, i̇yun",
     "str_upper": "1-İYUN, 1-İYUL, 2026-YİL, 1-IYUṄ, İYUN"
@@ -21154,7 +21154,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2da phi 3di b12da covid19ga chatgptda phdga phda iphonena spo2d",
-    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "sort_key_cyrillic": [
@@ -21582,10 +21582,10 @@
     "convert_from_cyrillic_to_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "convert_from_latin_1995_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_1995_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "convert_from_latin_2026_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_2026_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "fold_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -21996,13 +21996,13 @@
       "á"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
+    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
     "convert_auto_to_latin_1995_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
-    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "to_latin_tag_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2дá",
+    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
     "segments_protect_false": [
      [
       "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -22163,7 +22163,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "segments_terms_ci": [
      [
       "SpO2",
@@ -22673,9 +22673,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "normalize_apostrophes_unicode_strip_stress": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2da",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
-    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2дá",
+    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "validate_cyrillic_lexicon_false": [
      [
       138,
@@ -25308,9 +25308,9 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "aslmatnda aslmatnning aslmatnx ozbekga ozbekning toshdu toshduni bi li m b l m bilimlar kitobga kitob ishtir i shtir sinov sinovda abc",
-    "to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
-    "to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
+    "to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "sort_key_cyrillic": [
      1097,
      1115,
@@ -25709,12 +25709,12 @@
     "convert_from_cyrillic_to_cyrillic": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_cyrillic_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_cyrillic_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
-    "convert_from_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИŞТИР И̇şтир ſинов синовда 𝐚𝐛c",
-    "convert_from_latin_1995_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
-    "convert_from_latin_1995_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
-    "convert_from_latin_2026_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "convert_from_latin_2026_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
-    "convert_from_latin_2026_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИŞТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_from_latin_1995_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_1995_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_2026_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_from_latin_2026_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_from_latin_2026_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "fold_cyrillic": "ASLMATNda aslmatnning Aslmatnx oga ning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "is_cyrillic": true,
     "segments": [
@@ -25967,13 +25967,13 @@
       "İştir"
      ]
     ],
-    "convert_auto_to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "convert_auto_to_latin_1995_protect_false": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
-    "convert_auto_to_latin_2026_protect_false": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
-    "convert_terms_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "convert_tags_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИŞТИР И̇şтир ſинов синовда 𝐚𝐛c",
-    "to_latin_tag_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İshtir ſinov sinovda 𝐚𝐛c",
-    "to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_auto_to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_auto_to_latin_1995_protect_false": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_auto_to_latin_2026_protect_false": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_terms_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_tags_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИŞТИР İştir ſinov синовда 𝐚𝐛c",
+    "to_latin_tag_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
+    "to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "segments_protect_false": [
      [
       "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
@@ -25986,7 +25986,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "ASLMATNда aslmatnнинг Аслматнх ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "convert_terms_ci_to_cyrillic": "ASLMATNда aslmatnнинг Аслматнх ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "segments_terms_ci": [
      [
       "ASLMATN",
@@ -26369,9 +26369,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "normalize_apostrophes_unicode_strip_stress": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "convert_auto_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни БИ̇ЛИ̇М бıлıм БИЛИМлар Китобга КИТОБ ИШТИР И̇штир ſинов синовда 𝐚𝐛c",
+    "to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_auto_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "validate_cyrillic_lexicon_false": [
      [
       100,
@@ -26436,7 +26436,7 @@
        "İshtir"
       ]
      ],
-     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
+     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
     },
     "migration_report_protect_false": {
      "words": 17,
@@ -26488,7 +26488,7 @@
        "İshtir"
       ]
      ],
-     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
+     "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
     },
     "str_lower": "aslmatnda aslmatnning aslmatnx ўзбекга ўзбекнинг toshdu toshduni bi̇li̇m bılım bilimlar kitobga kitob iştir i̇ştir ſinov sinovda 𝐚𝐛c",
     "str_upper": "ASLMATNDA ASLMATNNING ASLMATNX ЎЗБЕКГА ЎЗБЕКНИНГ TOSHDU TOSHDUNI BİLİM BILIM BILIMLAR KITOBGA KITOB IŞTIR İŞTIR SINOV SINOVDA 𝐚𝐛C"
@@ -28509,6 +28509,1121 @@
     },
     "str_lower": "xxxixda dxxga mxxning mixda divga lida mdga mmlar lxda xlga xlida mmxxvidagi iiida",
     "str_upper": "XXXIXDA DXXGA MXXNING MIXDA DIVGA LIDA MDGA MMLAR LXDA XLGA XLIDA MMXXVIDAGI IIIDA"
+   }
+  },
+  {
+   "id": "j060",
+   "about": "words with a Latin letter Uzbek does not have; the accepted forms of ö and ş; o and a combining acute",
+   "text": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+   "results": {
+    "detect_script": "latin_2026",
+    "normalize": "n kis ke y qo r n kisda k she stra e i stanbul zbekiston n kis shahar ozbek toshkent orta n kis",
+    "to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
+    "to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "sort_key_cyrillic": [
+     1110,
+     1243,
+     1107,
+     1105,
+     1115,
+     0,
+     1225,
+     1107,
+     1101,
+     0,
+     1250,
+     1121,
+     0,
+     1113,
+     1111,
+     1324,
+     1305,
+     1114,
+     0,
+     1110,
+     1243,
+     1107,
+     1105,
+     1115,
+     1100,
+     1097,
+     0,
+     1107,
+     1243,
+     1115,
+     1104,
+     1101,
+     0,
+     1115,
+     1116,
+     1114,
+     1097,
+     1223,
+     1101,
+     0,
+     1105,
+     1115,
+     1116,
+     1097,
+     1110,
+     1098,
+     1117,
+     1108,
+     0,
+     1335,
+     1122,
+     1098,
+     1101,
+     1107,
+     1105,
+     1115,
+     1116,
+     1111,
+     1110,
+     0,
+     1110,
+     1243,
+     1107,
+     1105,
+     1115,
+     1115,
+     1104,
+     1097,
+     1104,
+     1097,
+     1114,
+     0,
+     1333,
+     1122,
+     1098,
+     1101,
+     1107,
+     0,
+     1116,
+     1111,
+     1537,
+     1107,
+     1101,
+     1110,
+     1116,
+     0,
+     1466,
+     1114,
+     1116,
+     1097,
+     0,
+     1110,
+     1243,
+     1107,
+     1105,
+     1115
+    ],
+    "sort_key_latin_1995": [
+     23,
+     1243,
+     20,
+     18,
+     28,
+     0,
+     1225,
+     20,
+     14,
+     0,
+     1250,
+     33,
+     0,
+     26,
+     24,
+     1324,
+     1305,
+     27,
+     0,
+     23,
+     1243,
+     20,
+     18,
+     28,
+     13,
+     11,
+     0,
+     20,
+     1243,
+     37,
+     14,
+     0,
+     28,
+     29,
+     27,
+     11,
+     1223,
+     14,
+     0,
+     18,
+     28,
+     29,
+     11,
+     23,
+     12,
+     30,
+     21,
+     0,
+     1335,
+     34,
+     12,
+     14,
+     20,
+     18,
+     28,
+     29,
+     24,
+     23,
+     0,
+     23,
+     1243,
+     20,
+     18,
+     28,
+     37,
+     11,
+     17,
+     11,
+     27,
+     0,
+     1333,
+     34,
+     12,
+     14,
+     20,
+     0,
+     29,
+     24,
+     1537,
+     20,
+     14,
+     23,
+     29,
+     0,
+     1466,
+     27,
+     29,
+     11,
+     0,
+     23,
+     1243,
+     20,
+     18,
+     28
+    ],
+    "sort_key_latin_2026": [
+     24,
+     1243,
+     21,
+     19,
+     30,
+     0,
+     1225,
+     21,
+     14,
+     0,
+     1250,
+     37,
+     0,
+     28,
+     25,
+     1324,
+     1305,
+     29,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30,
+     13,
+     11,
+     0,
+     21,
+     1243,
+     30,
+     18,
+     14,
+     0,
+     30,
+     33,
+     29,
+     11,
+     1223,
+     14,
+     0,
+     19,
+     30,
+     33,
+     11,
+     24,
+     12,
+     34,
+     22,
+     0,
+     1335,
+     38,
+     12,
+     14,
+     21,
+     19,
+     30,
+     33,
+     25,
+     24,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30,
+     30,
+     18,
+     11,
+     18,
+     11,
+     29,
+     0,
+     26,
+     38,
+     12,
+     14,
+     21,
+     0,
+     33,
+     25,
+     31,
+     21,
+     14,
+     24,
+     33,
+     0,
+     26,
+     29,
+     33,
+     11,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30
+    ],
+    "normalize_apostrophes_unicode": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "normalize_apostrophes_ascii": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "convert_from_cyrillic_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "convert_from_cyrillic_to_latin_2026": "Nókis áke úy qońır Nókisda Kóşe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "convert_from_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōзбек Тоșкент ǒрта Nókis",
+    "convert_from_latin_1995_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "convert_from_latin_1995_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "convert_from_latin_2026_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-сҳаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_from_latin_2026_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-sʼhahar oʻzbek Toshkent oʻrta Nókis",
+    "convert_from_latin_2026_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar özbek Toşkent örta Nókis",
+    "fold_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "to_ascii": "Nokis ake uy qonr Nokisda Koshe Strae Istanbul Ozbekiston Nokis-shahar ozbek Toshkent orta Nokis",
+    "script_spans": [
+     [
+      "Nókis",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "áke",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "úy",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "qońır",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Nókisda",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Kóshe",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Straße",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "İstanbul",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Ŏzbekiston",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Nókis",
+      "latin"
+     ],
+     [
+      "-",
+      null
+     ],
+     [
+      "shahar",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ōzbek",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Toșkent",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ǒrta",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "No",
+      "latin"
+     ],
+     [
+      "́",
+      null
+     ],
+     [
+      "kis",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toşkent ǒrta Nókis",
+    "validate_cyrillic": [
+     [
+      73,
+      78,
+      "latin-2026-word",
+      "ўзбек"
+     ],
+     [
+      79,
+      86,
+      "latin-2026-word",
+      "Тошкент"
+     ],
+     [
+      87,
+      91,
+      "latin-2026-word",
+      "ўрта"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "validate_latin_1995": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Noʻkisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Koʻshe"
+     ],
+     [
+      40,
+      48,
+      "decomposed",
+      "İstanbul"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Oʻzbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "oʻzbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toshkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "oʻrta"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "validate_latin_2026": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Nökisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Köşe"
+     ],
+     [
+      40,
+      48,
+      "decomposed",
+      "İstanbul"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Özbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      66,
+      72,
+      "digraph",
+      "şahar"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "özbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toşkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "örta"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "convert_auto_to_cyrillic_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_auto_to_latin_1995_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
+    "convert_auto_to_latin_2026_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "convert_terms_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_tags_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōзбек Тоșкент ǒрта Nókis",
+    "to_latin_tag_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
+    "to_cyrillic_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "segments_protect_false": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "segments_terms_ci": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      73,
+      78,
+      "latin-2026-word",
+      "ўзбек"
+     ],
+     [
+      79,
+      86,
+      "latin-2026-word",
+      "Тошкент"
+     ],
+     [
+      87,
+      91,
+      "latin-2026-word",
+      "ўрта"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Noʻkisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Koʻshe"
+     ],
+     [
+      40,
+      48,
+      "decomposed",
+      "İstanbul"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Oʻzbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "oʻzbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toshkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "oʻrta"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Nökisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Köşe"
+     ],
+     [
+      40,
+      48,
+      "decomposed",
+      "İstanbul"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Özbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      66,
+      72,
+      "digraph",
+      "şahar"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "özbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toşkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "örta"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      73,
+      78,
+      "latin-2026-word",
+      "ўзбек"
+     ],
+     [
+      79,
+      86,
+      "latin-2026-word",
+      "Тошкент"
+     ],
+     [
+      87,
+      91,
+      "latin-2026-word",
+      "ўрта"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     24,
+     1243,
+     21,
+     19,
+     30,
+     0,
+     1225,
+     21,
+     14,
+     0,
+     1250,
+     37,
+     0,
+     28,
+     25,
+     1324,
+     1305,
+     29,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30,
+     13,
+     11,
+     0,
+     21,
+     1243,
+     30,
+     18,
+     14,
+     0,
+     30,
+     33,
+     29,
+     11,
+     1223,
+     14,
+     0,
+     19,
+     30,
+     33,
+     11,
+     24,
+     12,
+     34,
+     22,
+     0,
+     1335,
+     38,
+     12,
+     14,
+     21,
+     19,
+     30,
+     33,
+     25,
+     24,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30,
+     30,
+     18,
+     11,
+     18,
+     11,
+     29,
+     0,
+     26,
+     38,
+     12,
+     14,
+     21,
+     0,
+     33,
+     25,
+     31,
+     21,
+     14,
+     24,
+     33,
+     0,
+     26,
+     29,
+     33,
+     11,
+     0,
+     24,
+     1243,
+     21,
+     19,
+     30
+    ],
+    "sort_key_text_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "normalize_apostrophes_unicode_strip_both": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nokis",
+    "normalize_apostrophes_ascii_strip_invisible": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
+    "normalize_apostrophes_unicode_strip_stress": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nokis",
+    "homoglyph_spans": [
+     [
+      79,
+      86,
+      "Toşkent"
+     ]
+    ],
+    "to_cyrillic_lexicon_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_auto_to_cyrillic_lexicon_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-сҳаҳар ўзбек Тошкент ўрта Nókis",
+    "validate_cyrillic_lexicon_false": [
+     [
+      73,
+      78,
+      "latin-2026-word",
+      "ўзбек"
+     ],
+     [
+      79,
+      86,
+      "latin-2026-word",
+      "Тошкент"
+     ],
+     [
+      87,
+      91,
+      "latin-2026-word",
+      "ўрта"
+     ],
+     [
+      93,
+      95,
+      "decomposed",
+      "ó"
+     ]
+    ],
+    "migration_report": {
+     "words": 16,
+     "changed": 4,
+     "protected": 0,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [
+      [
+       0,
+       5,
+       "look-alike",
+       "Noʻkis"
+      ],
+      [
+       19,
+       26,
+       "look-alike",
+       "Noʻkisda"
+      ],
+      [
+       27,
+       32,
+       "look-alike",
+       "Koʻshe"
+      ],
+      [
+       40,
+       48,
+       "decomposed",
+       "İstanbul"
+      ],
+      [
+       49,
+       59,
+       "look-alike",
+       "Oʻzbekiston"
+      ],
+      [
+       60,
+       65,
+       "look-alike",
+       "Noʻkis"
+      ],
+      [
+       73,
+       78,
+       "letter-form",
+       "oʻzbek"
+      ],
+      [
+       79,
+       86,
+       "letter-form",
+       "Toshkent"
+      ],
+      [
+       87,
+       91,
+       "letter-form",
+       "oʻrta"
+      ],
+      [
+       93,
+       95,
+       "decomposed",
+       "ó"
+      ]
+     ],
+     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis"
+    },
+    "migration_report_protect_false": {
+     "words": 16,
+     "changed": 4,
+     "protected": 0,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.3",
+     "check": [
+      [
+       0,
+       5,
+       "look-alike",
+       "Noʻkis"
+      ],
+      [
+       19,
+       26,
+       "look-alike",
+       "Noʻkisda"
+      ],
+      [
+       27,
+       32,
+       "look-alike",
+       "Koʻshe"
+      ],
+      [
+       40,
+       48,
+       "decomposed",
+       "İstanbul"
+      ],
+      [
+       49,
+       59,
+       "look-alike",
+       "Oʻzbekiston"
+      ],
+      [
+       60,
+       65,
+       "look-alike",
+       "Noʻkis"
+      ],
+      [
+       73,
+       78,
+       "letter-form",
+       "oʻzbek"
+      ],
+      [
+       79,
+       86,
+       "letter-form",
+       "Toshkent"
+      ],
+      [
+       87,
+       91,
+       "letter-form",
+       "oʻrta"
+      ],
+      [
+       93,
+       95,
+       "decomposed",
+       "ó"
+      ]
+     ],
+     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis"
+    },
+    "str_lower": "nókis áke úy qońır nókisda kóshe straße i̇stanbul ŏzbekiston nókis-shahar ōzbek toșkent ǒrta nókis",
+    "str_upper": "NÓKIS ÁKE ÚY QOŃIR NÓKISDA KÓSHE STRASSE İSTANBUL ŎZBEKISTON NÓKIS-SHAHAR ŌZBEK TOȘKENT ǑRTA NÓKIS"
    }
   }
  ],

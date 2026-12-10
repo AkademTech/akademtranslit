@@ -45,8 +45,10 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   rules and `convert_cyrillic_word`, the Cyrillic step of `convert`; and,
   from 0.3.2, the rules that look at a whole word or at the text around it:
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
-  `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`. It uses `tables` and
-  `re`.
+  `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
+  `foreign_word` and `roman_numeral_suffix`. It uses `tables`, `re` and
+  `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
+  `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
   and `validate`. `lexicon_data.py` is the table made from lex.uz and the
@@ -347,8 +349,10 @@ In 0.5.0:
   `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
   of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
   suffix; and a word read
-  from a Latin orthography with `w` or a `c` not before `h`
-  (`rules.foreign_word`) comes out as it is, to every target. The body of
+  from a Latin orthography with `w`, a `c` not before `h`, or another Latin
+  letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
+  input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
+  is, to every target. The body of
   `convert` is `_convert_text`, whose `keep_foreign` is `False` for
   `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
   and `True` for `migration_report`.

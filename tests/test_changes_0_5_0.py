@@ -488,6 +488,47 @@ def test_a_word_with_c_or_w(latin, cyrillic, latin_2026_form):
         assert convert(latin, source=LATIN_1995, target=LATIN_1995) == latin
 
 
+# Any other Latin letter that Uzbek does not have keeps the word as it is too
+# (c0949-c0952 of the golden inputs: 0.4.1 gave Нóкис, áке, úй, қоńıр).
+OTHER_LATIN = [
+    ("Nókis", "Nókis", "Nókis"),
+    ("áke", "áke", "áke"),
+    ("úy", "úy", "úy"),
+    ("qońır", "qońır", "qońır"),
+    ("Nókisda", "Nókisda", "Nókisda"),
+    ("Kóshe", "Kóshe", "Kóshe"),  # sh too: the word is not Uzbek
+    ("Straße", "Straße", "Straße"),
+    ("İstanbul", "İstanbul", "İstanbul"),  # capital I with a dot (0.4.1: И̇станбул)
+    ("Ŏzbekiston", "Ŏzbekiston", "Ŏzbekiston"),  # o with breve: a look-alike, not an accepted form
+    ("Nókis-shahar", "Nókis-шаҳар", "Nókis-şahar"),  # each part on its own
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic, latin_2026_form", OTHER_LATIN)
+def test_a_word_with_another_latin_letter(latin, cyrillic, latin_2026_form):
+    assert to_cyrillic(latin) == cyrillic
+    assert convert(latin, source=LATIN_1995, target=CYRILLIC) == cyrillic
+    assert convert(latin, source="auto", target=CYRILLIC) == cyrillic
+    assert to_latin(latin) == latin_2026_form
+    assert convert(latin_2026_form, source=LATIN_2026, target=LATIN_1995) == latin
+
+
+def test_the_latin_letters_of_uzbek():
+    assert rules.UZBEK_LATIN_LETTERS == frozenset(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "ğöşçĞÖŞÇ"
+        "ōǒșŌǑȘ"  # o with macron and caron, s with comma below
+    )
+    # The other forms of ö and ş that the library accepts are Uzbek: converted.
+    assert convert("Ōzbekiston Toșkent Ǒrta", source=LATIN_2026, target=CYRILLIC) == "Ўзбекистон Тошкент Ўрта"
+    assert convert("Özbekiston Şahar Çorak Ğalaba", source=LATIN_2026, target=CYRILLIC) == "Ўзбекистон Шаҳар Чорак Ғалаба"
+    # The marks are not letters: any form of them is Uzbek.
+    for word in ("o'zbek", "o‘zbek", "o`zbek", "maʼno", "ma´no", "maʹno"):
+        assert not rules.foreign_word(word), word
+    for word in ("Nókis", "qońır", "ı", "İ", "ß", "ñ", "é", "ü", "ø", "ǵ", "ﬁ", "Ŏ"):
+        assert rules.foreign_word(word), word
+
+
 def test_a_word_with_c_or_w_in_latin_2026():
     assert convert("Çicago va Microsoft", source=LATIN_2026, target=CYRILLIC) == "Çicago ва Microsoft"
     assert convert("Microsoft va şahar", source=LATIN_2026, target=LATIN_1995) == "Microsoft va shahar"
@@ -559,13 +600,11 @@ def test_a_protect_pickled_by_0_4_1_still_loads():
 
 
 def _script_of(ch: str):
-    """``"L"`` for a Latin letter a-z in either case, ``"C"`` for a Cyrillic
-    letter. Other Latin letters (ó, á, ú, ń and ı of c0949-c0952) are not
-    counted: c and w are the letters of 0.5.0, and the others come out as
-    they did before (Nókis -> Нóкис)."""
+    """``"L"`` for a Latin letter (its Unicode name begins with LATIN: a-z,
+    and ó, á, ú, ń, ı of c0949-c0952 too), ``"C"`` for a Cyrillic letter."""
     if not ch.isalpha():
         return None
-    if "a" <= ch.lower() <= "z" and ch.isascii():
+    if unicodedata.name(ch, "").startswith("LATIN "):
         return "L"
     return "C" if unicodedata.name(ch, "").startswith("CYRILLIC") else None
 
@@ -603,6 +642,6 @@ def test_no_word_of_latin_text_comes_out_in_both_scripts():
             for word in rules._WORD_RE.findall(out):
                 assert not _mixed(word) or _a_suffix_after_latin(word, text), (case["id"], source, word)
     assert checked > 700
-    for text in ("SpO2dagi XIXda Facebookda", "COVID-19ga WHOning web-sayt"):
+    for text in ("SpO2dagi XIXda Facebookda", "COVID-19ga WHOning web-sayt", "Nókis qońır-da Straße İstanbulda"):
         words = rules._WORD_RE.findall(to_cyrillic(text))
         assert all(not _mixed(word) or _a_suffix_after_latin(word, text) for word in words)

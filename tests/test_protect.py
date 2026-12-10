@@ -793,8 +793,12 @@ CHANGED_BY_0_4_1 = ["c0953", "c0954", "c1016", "c1023"]
 # (tests/test_changes_0_5_0.py): premyer, from the review of the table --
 # премьер; and, with nothing protected, McDonald, PaCO2, the two DOIs
 # 10.1234/abcd.5678 and the URL of one, whose words with c come out as they
-# are (McDonald, abcd). McDonald and PaCO2 are in CHANGED_BY_CASE_UNITS too.
-CHANGED_BY_0_5_0 = ["c0872", "c0980", "c0991", "c1031", "c1032", "c1033"]
+# are (McDonald, abcd); and Nókis, áke, úy and qońır, whose words with a
+# Latin letter that Uzbek does not have come out as they are too. McDonald
+# and PaCO2 are in CHANGED_BY_CASE_UNITS too.
+CHANGED_BY_0_5_0 = [
+    "c0872", "c0949", "c0950", "c0951", "c0952", "c0980", "c0991", "c1031", "c1032", "c1033",
+]
 
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
@@ -806,8 +810,9 @@ CHANGED_BY_0_5_0 = ["c0872", "c0980", "c0991", "c1031", "c1032", "c1033"]
 # CHANGED_BY_0_3_2_RULES was added, again when it lost the six letters
 # alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
 # added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
-# 0.4.1, when CHANGED_BY_0_5_0 was.)
-BEFORE_PROTECTION_SHA256 = "887c5ef22d77b04ac65c07dfb58a1f6b46000fc623f126cece6857300ddceb2a"
+# 0.4.1, when CHANGED_BY_0_5_0 was, and when it took the four words with
+# other Latin letters.)
+BEFORE_PROTECTION_SHA256 = "c3f3c2367ee7a64f68326dcde5232dcdaacadf96d4219070e00d4bfdb85b552b"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
 # but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
@@ -830,7 +835,7 @@ LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f2
 CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0e00a85a3"
 
 # The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0.
-CHANGES_0_5_0_SHA256 = "9a70b3cbc5fe5310f00bfe16e6e88692beda239e79a9e075350a4909a8f90927"
+CHANGES_0_5_0_SHA256 = "bb709e36cc4e709d0a20a75f13a40c5bde6871350f03d6b0579062f73cc732c4"
 
 
 def _golden_cases_before_protection():

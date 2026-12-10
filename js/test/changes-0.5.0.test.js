@@ -15,7 +15,7 @@ import { test } from "node:test";
 import * as lib from "../src/index.js";
 import { CYRILLIC, LATIN_1995, LATIN_2026, Protect, segments, toLatin } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
-import { Lexicon, foreignWord, lexiconWordToCyrillic } from "../src/rules.js";
+import { Lexicon, UZBEK_LATIN_LETTERS, foreignWord, lexiconWordToCyrillic } from "../src/rules.js";
 
 // Python writes Cyrillic with the table of stems by default; so does the port, given it.
 const convert = (text, source, target, options) => lib.convert(text, source, target, { lexicon, ...options });
@@ -337,6 +337,33 @@ const FOREIGN = [
   ["MChJ", "МЧЖ", "MÇJ"],
 ];
 
+// Any other Latin letter that Uzbek does not have keeps the word too (c0949-c0952).
+const OTHER_LATIN = [
+  ["Nókis", "Nókis", "Nókis"],
+  ["áke", "áke", "áke"],
+  ["úy", "úy", "úy"],
+  ["qońır", "qońır", "qońır"],
+  ["Nókisda", "Nókisda", "Nókisda"],
+  ["Kóshe", "Kóshe", "Kóshe"],
+  ["Straße", "Straße", "Straße"],
+  ["İstanbul", "İstanbul", "İstanbul"],
+  ["Ŏzbekiston", "Ŏzbekiston", "Ŏzbekiston"],
+  ["Nókis-shahar", "Nókis-шаҳар", "Nókis-şahar"],
+];
+
+test("B3: the Latin letters of Uzbek", () => {
+  const expected = new Set([
+    ..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    ..."ğöşçĞÖŞÇ",
+    ..."ōǒșŌǑȘ",
+  ]);
+  assert.deepEqual([...UZBEK_LATIN_LETTERS].sort(), [...expected].sort());
+  assert.equal(convert("Ōzbekiston Toșkent Ǒrta", LATIN_2026, CYRILLIC), "Ўзбекистон Тошкент Ўрта");
+  assert.equal(convert("Özbekiston Şahar Çorak Ğalaba", LATIN_2026, CYRILLIC), "Ўзбекистон Шаҳар Чорак Ғалаба");
+  for (const word of ["o'zbek", "o‘zbek", "o`zbek", "maʼno", "ma´no", "maʹno"]) assert.equal(foreignWord(word), false, word);
+  for (const word of ["Nókis", "qońır", "ı", "İ", "ß", "ñ", "é", "ü", "ø", "ǵ", "ﬁ", "Ŏ"]) assert.equal(foreignWord(word), true, word);
+});
+
 test("B3: a word with c or w", () => {
   for (const [latin, cyrillic, latin2026Form] of FOREIGN) {
     assert.equal(toCyrillic(latin), cyrillic, latin);
@@ -347,6 +374,13 @@ test("B3: a word with c or w", () => {
       assert.equal(lib.convert(latin, LATIN_2026, LATIN_1995), latin, latin);
       assert.equal(lib.convert(latin, LATIN_1995, LATIN_1995), latin, latin);
     }
+  }
+  for (const [latin, cyrillic, latin2026Form] of OTHER_LATIN) {
+    assert.equal(toCyrillic(latin), cyrillic, latin);
+    assert.equal(convert(latin, LATIN_1995, CYRILLIC), cyrillic, latin);
+    assert.equal(convert(latin, "auto", CYRILLIC), cyrillic, latin);
+    assert.equal(toLatin(latin), latin2026Form, latin);
+    assert.equal(lib.convert(latin2026Form, LATIN_2026, LATIN_1995), latin, latin);
   }
   assert.equal(convert("Çicago va Microsoft", LATIN_2026, CYRILLIC), "Çicago ва Microsoft");
   assert.equal(lib.convert("Microsoft va şahar", LATIN_2026, LATIN_1995), "Microsoft va shahar");

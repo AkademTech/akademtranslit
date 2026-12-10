@@ -308,6 +308,9 @@ TRAPS = [
      "tokens split only after a digit or two capitals; the rest whole, as 0.4.1"),
     ("j059", "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
      "a numeral before a suffix only of I, V and X; with L, C, D or M a word, as 0.4.1"),
+    ("j060", "Nókis áke úy qońır Nókisda Kóshe Straße " + chr(0x0130) + "stanbul " + chr(0x014E) + "zbekiston "
+     "Nókis-shahar " + chr(0x014D) + "zbek To" + chr(0x0219) + "kent " + chr(0x01D2) + "rta No" + chr(0x0301) + "kis",
+     "words with a Latin letter Uzbek does not have; the accepted forms of ö and ş; o and a combining acute"),
 ]
 
 

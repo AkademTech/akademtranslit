@@ -265,7 +265,8 @@ def _suggest_word(word: str, words: WordList, tutuq_min_length: int):
 def _words(text: str, protect):
     """``(start, end, word)`` for each word of ``text`` that suggest_spelling
     checks: outside the protected spans, in the 1995 Latin, without a digit
-    beside it, and without c or w."""
+    beside it, and without a letter that Uzbek Latin does not have (c, w,
+    ó...: rules.foreign_word)."""
     settings = _settings(protect)
     if not text:
         return
@@ -293,7 +294,8 @@ def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_leng
     not checked. Of the rest, each word -- each part of a hyphenated word on
     its own -- is checked if it is ``latin_1995``: not a word with a Cyrillic
     letter or a letter of ``latin_2026``, with no digit beside it, and with
-    no ``c`` or ``w`` (a foreign word). A word that
+    no letter that Uzbek Latin does not have -- ``c``, ``w``, ``ó``, ``ı``
+    ...: a foreign word (:func:`~akademtranslit.rules.foreign_word`). A word that
     :meth:`WordList.known` knows has no suggestion.
 
     The other words get one fix or two of these:
@@ -339,7 +341,7 @@ def apply_spelling(text: str, words: WordList, *, protect=True, tutuq_min_length
     a word has only one, and the list of :class:`Change` made, in the order
     of the text; ``start`` and ``end`` are in ``text`` as given. A word with
     two suggestions or more is left as it is; so are protected spans and
-    words with ``c`` or ``w``.
+    foreign words (``c``, ``w``, ``ó``...).
     """
     changes = []
     pieces, last = [], 0

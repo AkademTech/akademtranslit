@@ -222,14 +222,21 @@ suffix only through a term:
 
 ```
 
-**Words with `c` or `w`** (0.5.0). Neither Latin orthography of Uzbek has
-`w`, or `c` outside `ch`. A word with one, read as Latin, is not Uzbek: it
-comes out as it is, to Cyrillic and to either Latin orthography. Each part
-of a hyphenated word is a word of its own, and `ch` is Uzbek:
+**Words with letters Uzbek does not have** (0.5.0). Neither Latin
+orthography of Uzbek has `w`, or `c` outside `ch`, or any other Latin
+letter but `a`-`z`, the 2026 letters `ğ ö ş ç` and the other forms of them
+the library accepts (o with macron or caron, s with comma below): not `á`,
+`ó`, `ú`, `ń`, `ı`, `é`, `ü`, `ß`. A word with one, read as Latin, is not
+Uzbek -- a foreign name, or Karakalpak, Kazakh or Turkish: it comes out as
+it is, to Cyrillic and to either Latin orthography, so one word does not
+mix the two scripts. Each part of a hyphenated word is a word of its own,
+and `ch` is Uzbek:
 
 ```python
 >>> to_cyrillic("Facebookda, Microsoft, WHOning, COVID-19ga, web-sayt, Chilonzor")
 'Facebookda, Microsoft, WHOning, COVID-19га, web-сайт, Чилонзор'
+>>> to_cyrillic("Nókis, qońır, Straße va Nókis-shahar")
+'Nókis, qońır, Straße ва Nókis-шаҳар'
 >>> to_latin("Chicago va show")
 'Chicago va show'
 
@@ -645,8 +652,9 @@ it yours as a `WordList`.
 - **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
-  not one with a Cyrillic or a 2026 letter, a digit beside it, `c` or `w`,
-  and not one the list knows. It tries one or two fixes -- `ye` (`e` after
+  not one with a Cyrillic or a 2026 letter, a digit beside it, or a letter
+  Uzbek does not have (`c`, `w`, `ó`, as conversion reads them), and not
+  one the list knows. It tries one or two fixes -- `ye` (`e` after
   `a e i o u`), `ts` (`s` after a vowel, not the `s` of `sh`), `tutuq` (`ʼ`
   between a vowel and a consonant, not `y`, not beside `oʻ`, `gʻ` or another
   mark, only in a word of `tutuq_min_length` letters or more) -- and

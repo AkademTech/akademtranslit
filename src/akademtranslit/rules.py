@@ -104,6 +104,7 @@ from __future__ import annotations
 
 import re
 
+from .detection import _is_latin_letter
 from .tables import (
     APOSTROPHE_VARIANTS,
     CYRILLIC,
@@ -113,6 +114,7 @@ from .tables import (
     CYRILLIC_VOWELS,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
+    LATIN_2026_ALPHABET,
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
@@ -930,20 +932,45 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
     return after != "." and previous[:1].isupper() and letters >= 2
 
 
-# A letter that Uzbek Latin does not have: w, and c that is not the c of ch.
+# A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
 _FOREIGN_LETTER_RE = re.compile("[wW]|[cC](?![hH])")
 
 
+def _both_cases(letters) -> set:
+    return {ch for letter in letters for ch in (letter, letter.upper())}
+
+
+#: The Latin letters of Uzbek (0.5.0), in both cases: a-z (c and w as
+#: :func:`foreign_word` reads them), the letters of the 2026 alphabet
+#: (``ğ ö ş ç``) and their other input forms that the library accepts
+#: (:data:`~akademtranslit.tables.LATIN_2026_INPUT_ALIASES`: o with macron,
+#: o with caron, s with comma below). The marks ``ʻ`` and ``ʼ`` and their
+#: other forms are not Latin letters.
+UZBEK_LATIN_LETTERS = frozenset(
+    _both_cases("abcdefghijklmnopqrstuvwxyz")
+    | _both_cases(LATIN_2026_ALPHABET)
+    | _both_cases(alias for alias, _ in LATIN_2026_INPUT_ALIASES)
+)
+
+
 def foreign_word(word: str) -> bool:
-    """True if ``word`` has a ``w`` or a ``c`` that is not before ``h``, in
-    either case: letters that neither Latin orthography of Uzbek has
-    (``ch`` is one, and ``Chilonzor`` is Uzbek). Such a word, read as Latin,
-    comes out of :func:`~akademtranslit.convert` as it is, whatever the
-    target (0.5.0): ``Facebook``, ``Microsoft``, ``Chicago``, ``show``,
-    ``WHOning``. The parts of a word that a hyphen joins are words of their
-    own: ``web-sayt`` -> ``web-сайт``, ``COVID-19ga`` -> ``COVID-19га``.
+    """True if ``word`` has a Latin letter that neither Latin orthography of
+    Uzbek has: a ``w``, a ``c`` that is not before ``h`` (``ch`` is one
+    letter, and ``Chilonzor`` is Uzbek), in either case, or any other Latin
+    letter -- one whose Unicode name begins with ``LATIN`` -- that is not in
+    :data:`UZBEK_LATIN_LETTERS`: ``á ó ú ń ı é ü ß ñ``... Such a word, read
+    as Latin, comes out of :func:`~akademtranslit.convert` as it is,
+    whatever the target (0.5.0): ``Facebook``, ``Microsoft``, ``Chicago``,
+    ``show``, ``WHOning``, ``Nókis``, ``qońır``. The parts of a word that a
+    hyphen joins are words of their own: ``web-sayt`` -> ``web-сайт``,
+    ``COVID-19ga`` -> ``COVID-19га``. :func:`~akademtranslit.suggest_spelling`
+    does not check such a word.
     """
-    return _FOREIGN_LETTER_RE.search(word) is not None
+    if _FOREIGN_LETTER_RE.search(word) is not None:
+        return True
+    if word.isascii():
+        return False
+    return any(ch not in UZBEK_LATIN_LETTERS and _is_latin_letter(ch) for ch in word)
 
 
 # A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.

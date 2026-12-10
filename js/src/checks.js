@@ -107,8 +107,9 @@ const CANONICAL_MARKS = new Set([TURNED_COMMA, TUTUQ]);
 const S_TUTUQ_H = "s" + TUTUQ + "h";
 
 /**
- * convert(text, source, target, { protect: false, lexicon }); a word with c or
- * w is kept as it is only with ``keepForeign``, as convert() keeps it (0.5.0):
+ * convert(text, source, target, { protect: false, lexicon }); a word with a
+ * letter that Uzbek Latin does not have (foreignWord: c, w, ó...) is kept as
+ * it is only with ``keepForeign``, as convert() keeps it (0.5.0):
  * validate() suggests what it suggested before, migrationReport() counts what
  * the conversion does. See checks.py, _convert.
  */

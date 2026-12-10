@@ -457,9 +457,10 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
     :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
-    or ``None``. ``keep_foreign`` keeps a word with ``c`` or ``w``, read as
-    Latin, as it is (0.5.0); :func:`validate` passes ``False``, and so
-    suggests what it suggested before."""
+    or ``None``. ``keep_foreign`` keeps a word with a letter that Uzbek Latin
+    does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
+    ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
+    ``False``, and so suggests what it suggested before."""
     if not text:
         return text
 
@@ -505,7 +506,8 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
                 return word
             return month_soft_sign(word, map_word(word, transforms[script]))
         if keep_foreign and script != CYRILLIC and foreign_word(word):
-            # A word with c or w, read as Latin, is not Uzbek (0.5.0).
+            # A word with c, w or another letter Uzbek does not have, read
+            # as Latin, is not Uzbek (0.5.0).
             return word
         return map_word(word, transforms[script])
 
