@@ -641,9 +641,17 @@ it yours as a `WordList`.
 
 ```
 
-- **`WordList(words)`**, **`WordList.from_file(path)`**: the list, from strings
-  or from a UTF-8 file of one word a line (`#` lines and empty lines left
-  out). Words are kept in lowercase and NFC, with the marks as the library
+- **`WordList(words)`**, **`WordList.from_file(fp)`**: the list, from strings
+  or from the lines of a text file you have opened, one word a line (`#`
+  lines and empty lines left out; any iterable of lines will do). The
+  library opens no file:
+
+  ```python
+  with open("sozlar.txt", encoding="utf-8") as f:
+      words = WordList.from_file(f)
+  ```
+
+  Words are kept in lowercase and NFC, with the marks as the library
   writes them (`a'zo` is `aʼzo`); a word with a space is left out and
   counted in `skipped`. `a | b` and `WordList.union(a, b, …)` join lists;
   `len()` and `in` work. `known(word)` is true for a word of the list, and
@@ -668,9 +676,11 @@ it yours as a `WordList`.
   in the order of the text; a word with two suggestions or more is left as
   it is.
 
-`WordList.from_file` is the one function of the library that reads a file:
-the one its caller names (see [PRIVACY.md](PRIVACY.md)). The JavaScript port
-has no spelling functions.
+`WordList.from_file` reads the lines it is given and opens no file itself,
+and `Suggestion` and `Change` are plain immutable classes: the library still
+reads and writes no files and imports only `re`, `unicodedata` and
+`warnings` (see [PRIVACY.md](PRIVACY.md)). The JavaScript port has no
+spelling functions.
 
 ## Command line
 

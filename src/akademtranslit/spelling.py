@@ -9,8 +9,8 @@ finds the words of a text that the list does not have, and suggests the
 spellings that one or two of those fixes make and that the list does have;
 :func:`apply_spelling` makes the fixes where there is only one suggestion.
 
-The list is a :class:`WordList`, of words or read from a file. The library
-does not ship one.
+The list is a :class:`WordList`, of words or of the lines of a file the
+caller has opened: the library opens no file. It does not ship a list.
 
     >>> words = WordList(["patsiyent", "taʼqib", "kitob"])
     >>> suggest_spelling("Patsientga taqib kitoblar", words)  # doctest: +NORMALIZE_WHITESPACE
@@ -25,7 +25,6 @@ Python only: the JavaScript port has no spelling functions.
 from __future__ import annotations
 
 import unicodedata
-from dataclasses import dataclass
 
 from .protect import _settings, _spans
 from .rules import (
@@ -73,7 +72,8 @@ class WordList:
     """A list of correctly spelt ``latin_1995`` words.
 
     ``WordList(words)`` takes any iterable of strings, and
-    :meth:`from_file` a UTF-8 file of one word a line. Each word is
+    :meth:`from_file` the lines of a text file the caller has opened, one
+    word a line. Each word is
     normalised (:func:`normalize_word`); one with a space in it is left out
     and counted in :attr:`skipped`. ``a | b`` and ``WordList.union(a, b,
     ...)`` give the words of both. ``len()`` is the number of words, and
@@ -108,15 +108,26 @@ class WordList:
         self.skipped = skipped
 
     @classmethod
-    def from_file(cls, path) -> "WordList":
-        """The words of the UTF-8 file at ``path``, one a line. Empty lines and
-        lines that start with ``#`` are left out.
+    def from_file(cls, fp) -> "WordList":
+        """The words of ``fp``, one a line: a text file the caller has
+        opened, or any iterable of lines. Empty lines and lines that start
+        with ``#`` are left out; the end of each line is stripped.
 
-        The one place where the library reads a file: the one its caller
-        names here (see PRIVACY.md)."""
-        with open(path, encoding="utf-8") as f:
-            lines = f.read().split("\n")
-        return cls(line for line in lines if line.strip() and not line.startswith("#"))
+        The library opens no file (see PRIVACY.md): the caller opens it, as
+        UTF-8::
+
+            with open("sozlar.txt", encoding="utf-8") as f:
+                words = WordList.from_file(f)
+
+        >>> WordList.from_file(["# a list\\n", "kitob\\n", "\\n", "taʼqib\\n"])
+        <WordList: 2 words>
+        """
+        if isinstance(fp, (str, bytes)) or hasattr(fp, "__fspath__"):
+            raise TypeError(
+                "from_file takes an open text file or an iterable of lines, not a path: "
+                'with open(path, encoding="utf-8") as f: WordList.from_file(f)'
+            )
+        return cls(line for line in fp if line.strip() and not line.startswith("#"))
 
     def union(self, *others: "WordList") -> "WordList":
         """A list with the words of this one and ``others``; ``skipped`` is
@@ -163,32 +174,69 @@ class WordList:
         return heads
 
 
-@dataclass(frozen=True)
-class Suggestion:
+class _Record:
+    """An immutable record of the fields named in ``__slots__``: equal, hashed,
+    shown, pickled and copied by them, as a frozen dataclass is (the library
+    does not import :mod:`dataclasses`; see PRIVACY.md)."""
+
+    __slots__ = ()
+
+    def __init__(self, *values) -> None:
+        if len(values) != len(self.__slots__):
+            raise TypeError(f"{type(self).__name__} takes {len(self.__slots__)} values, not {len(values)}")
+        for name, value in zip(self.__slots__, values):
+            object.__setattr__(self, name, value)
+
+    def _values(self) -> tuple:
+        return tuple(getattr(self, name) for name in self.__slots__)
+
+    def __setattr__(self, name, value):
+        raise AttributeError(f"{type(self).__name__} is immutable; cannot set {name!r}")
+
+    def __delattr__(self, name):
+        raise AttributeError(f"{type(self).__name__} is immutable; cannot delete {name!r}")
+
+    def __eq__(self, other):
+        if other.__class__ is self.__class__:
+            return self._values() == other._values()
+        return NotImplemented
+
+    def __hash__(self) -> int:
+        return hash(self._values())
+
+    def __repr__(self) -> str:
+        fields = ", ".join(f"{name}={value!r}" for name, value in zip(self.__slots__, self._values()))
+        return f"{type(self).__name__}({fields})"
+
+    def __reduce__(self):
+        return (type(self), self._values())
+
+
+class Suggestion(_Record):
     """A word of the text that the list does not have, and how it may be
     spelt. ``text[start:end]`` is ``word``; ``suggestions`` are the
     spellings, sorted and each once, in the case of ``word``; ``rules`` are
     the names of the fixes that make them (``"ye"``, ``"ts"``,
-    ``"tutuq"``), sorted."""
+    ``"tutuq"``), sorted. Immutable, comparable and hashable."""
 
-    start: int
-    end: int
-    word: str
-    suggestions: tuple
-    rules: tuple
+    __slots__ = ("start", "end", "word", "suggestions", "rules")
+    __match_args__ = __slots__
+
+    def __init__(self, start: int, end: int, word: str, suggestions: tuple, rules: tuple) -> None:
+        super().__init__(start, end, word, suggestions, rules)
 
 
-@dataclass(frozen=True)
-class Change:
+class Change(_Record):
     """A fix :func:`apply_spelling` made: ``text[start:end]`` of the text it
     was given was ``old`` and is now ``new``, by ``rule`` -- the name of the
-    fix, or two names joined by ``+`` (``"tutuq+ye"``)."""
+    fix, or two names joined by ``+`` (``"tutuq+ye"``). Immutable,
+    comparable and hashable."""
 
-    start: int
-    end: int
-    old: str
-    new: str
-    rule: str
+    __slots__ = ("start", "end", "old", "new", "rule")
+    __match_args__ = __slots__
+
+    def __init__(self, start: int, end: int, old: str, new: str, rule: str) -> None:
+        super().__init__(start, end, old, new, rule)
 
 
 def _fixes(word: str, tutuq: bool) -> list:

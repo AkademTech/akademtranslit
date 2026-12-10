@@ -5,12 +5,9 @@ not a service.
 
 - It collects no data. Each function works only on the arguments it is given
   and returns a result; nothing is kept between calls.
-- It opens no network connections and writes no files. It reads a file only
-  when the calling program names one: `WordList.from_file(path)` (0.5.0)
-  reads the list of words at `path` for spelling suggestions, and nothing
-  else does. The library imports four standard-library modules, `re`,
-  `unicodedata`, `warnings` and `dataclasses` (0.5.0), and
-  `tests/test_privacy.py` fails if either changes.
+- It opens no network connections and reads or writes no files. The library
+  imports three standard-library modules, `re`, `unicodedata` and `warnings`,
+  and `tests/test_privacy.py` fails if that changes.
 - The only message it emits is a `FutureWarning` when a language tag names no
   orthography (see the README). Python's `warnings` module handles it; it
   contains the tag, never the text being converted.

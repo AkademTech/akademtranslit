@@ -26,9 +26,9 @@ Sorting (`sort_key`), detection (`detect_script`, `script_class`,
 ## Layout
 
 Everything is in `src/akademtranslit/`. The library's only imports from
-outside the package are `re`, `unicodedata`, `warnings` and, since 0.5.0,
-`dataclasses`; it opens one file, the word list its caller names to
-`WordList.from_file`. The command-line tool (`cli.py`, `__main__.py`) also
+outside the package are `re`, `unicodedata` and `warnings`, and it opens no
+file: `WordList.from_file` takes the lines of a file its caller has opened.
+The command-line tool (`cli.py`, `__main__.py`) also
 imports `argparse`, `json` and `sys`, and no library module imports it.
 `tests/test_privacy.py` pins both.
 
@@ -89,8 +89,10 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
   `_settings`), `rules` (`_WORD_RE`, `word_class`, `canonicalize_marks`,
-  `foreign_word`, `STEM_SUFFIXES`), `tables`, `dataclasses` and
-  `unicodedata`; `WordList.from_file` opens the file it is given, to read.
+  `foreign_word`, `STEM_SUFFIXES`), `tables` and `unicodedata`;
+  `WordList.from_file` reads the lines it is given (an open text file or
+  any iterable), and `Suggestion` and `Change` are immutable records
+  (`_Record`, with `__slots__`) rather than dataclasses.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `checks.CODES`, `tags._orthography`, `argparse`, `json`, `sys`

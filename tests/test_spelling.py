@@ -6,8 +6,6 @@ none.
 
 from __future__ import annotations
 
-import dataclasses
-
 import pytest
 
 from akademtranslit import Change, Protect, Suggestion, WordList, apply_spelling, suggest_spelling, spelling
@@ -35,11 +33,29 @@ def test_word_list():
 
 
 def test_word_list_from_a_file(tmp_path):
+    # The caller opens the file; the library reads the lines it is given.
     path = tmp_path / "words.txt"
-    path.write_text("# a comment\nkitob\n\nTaʼqib\nikki soʻz\n", encoding="utf-8")
-    words = WordList.from_file(path)
+    path.write_text("# a comment\nkitob\n\nTaʼqib\r\nikki soʻz\n  \n#\n", encoding="utf-8")
+    with open(path, encoding="utf-8") as f:
+        words = WordList.from_file(f)
     assert list(words) == ["kitob", "taʼqib"] and words.skipped == 1
-    assert list(WordList.from_file(str(path))) == ["kitob", "taʼqib"]
+    # Any lines will do: a list, a generator, io.StringIO.
+    import io
+
+    assert list(WordList.from_file(["kitob\n", "# x\n", "Daftar"])) == ["daftar", "kitob"]
+    assert list(WordList.from_file(line for line in ("kitob",))) == ["kitob"]
+    assert list(WordList.from_file(io.StringIO("kitob\ntaʼqib\n"))) == ["kitob", "taʼqib"]
+
+
+def test_word_list_from_a_file_takes_no_path(tmp_path):
+    path = tmp_path / "words.txt"
+    path.write_text("kitob\n", encoding="utf-8")
+    for given in (path, str(path), b"words.txt"):
+        with pytest.raises(TypeError, match="not a path"):
+            WordList.from_file(given)
+    # A file opened in binary mode gives bytes, not words.
+    with open(path, "rb") as f, pytest.raises(TypeError):
+        WordList.from_file(f)
 
 
 def test_word_lists_together():
@@ -151,9 +167,37 @@ def test_suggestions_are_frozen_and_the_same_every_time():
     first = suggest_spelling(text, words)
     assert first == suggest_spelling(text, words)
     assert [item.start for item in first] == sorted(item.start for item in first)
-    assert dataclasses.is_dataclass(first[0])
-    with pytest.raises(dataclasses.FrozenInstanceError):
+    with pytest.raises(AttributeError):
         first[0].word = "x"
+    with pytest.raises(AttributeError):
+        del first[0].word
+
+
+@pytest.mark.parametrize("record, fields", [
+    (Suggestion(0, 8, "patsient", ("patsiyent",), ("ye",)), ("start", "end", "word", "suggestions", "rules")),
+    (Change(0, 8, "patsient", "patsiyent", "ye"), ("start", "end", "old", "new", "rule")),
+])
+def test_suggestion_and_change_are_records(record, fields):
+    """As a frozen dataclass: fields by position or by name, ==, hash, repr,
+    pickle and copy; immutable; no __dict__."""
+    import copy
+    import pickle
+
+    cls = type(record)
+    values = tuple(getattr(record, name) for name in fields)
+    assert cls(**dict(zip(fields, values))) == record == cls(*values)
+    assert record != cls(*values[:-1], "other") and record != values
+    assert hash(record) == hash(cls(*values)) and len({record, cls(*values)}) == 1
+    assert repr(record) == f"{cls.__name__}(" + ", ".join(f"{n}={v!r}" for n, v in zip(fields, values)) + ")"
+    assert pickle.loads(pickle.dumps(record)) == record
+    assert copy.copy(record) == record and copy.deepcopy(record) == record
+    assert cls.__match_args__ == fields
+    assert not hasattr(record, "__dict__")
+    with pytest.raises(AttributeError):
+        record.start = 1
+    with pytest.raises(TypeError):
+        cls(*values[:-1])
+    assert Suggestion(0, 1, "a", ("b",), ("ye",)) != Change(0, 1, "a", "b", "ye")
 
 
 # --- apply_spelling ---------------------------------------------------------------------
