@@ -1,6 +1,6 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.6.1",
+ "library_version": "0.7.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.4",
  "inputs_sha256": "82d81eee58589d40e1cb31a5d6991bcdb52e456c26a4cc1c9e13d651d93a517b",
  "made_by": "js/tools/make-fixtures.py",
@@ -64,9 +64,15 @@
   "to_cyrillic_lexicon_false",
   "to_cyrillic_protect_false",
   "to_latin_tag_latin_1995",
+  "validate_counts_cyrillic",
+  "validate_counts_latin_1995",
+  "validate_counts_latin_2026",
+  "validate_cyrillic_codes_shown",
   "validate_cyrillic_lexicon_false",
   "validate_cyrillic_protect_false",
+  "validate_latin_1995_codes_shown",
   "validate_latin_1995_protect_false",
+  "validate_latin_2026_codes_shown",
   "validate_latin_2026_protect_false",
   "validate_tag_cyrillic"
  ],
@@ -290,6 +296,27 @@
     "convert_auto_to_cyrillic_lexicon_false": "𝐀𝐁 Тошкент шаҳри",
     "convert_latin_2026_to_cyrillic_lexicon_false": "𝐀𝐁 Тосҳкент сҳаҳри",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      3,
+      11,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      12,
+      18,
+      "digraph",
+      "şahri"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -521,6 +548,16 @@
       "ўзбек"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -861,6 +898,40 @@
       "Ўзбекистон"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      29,
+      36,
+      "cyrillic-word",
+      "Toshkent"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 1,
+     "latin-1995-word": 1,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      2,
+      10,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      29,
+      36,
+      "cyrillic-word",
+      "Toşkent"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -1145,6 +1216,39 @@
       10,
       "latin-1995-word",
       "ўзбек"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "mark-form": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      3,
+      "mark-form",
+      "𝐚ʼb"
+     ],
+     [
+      4,
+      10,
+      "mark-form",
+      "oʻzbek"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 1,
+     "mark-form": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      3,
+      "mark-form",
+      "𝐚ʼb"
      ]
     ],
     "migration_report": {
@@ -1608,6 +1712,16 @@
       "Ч𝐀"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-2026-word": 5
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "latin-2026-word": 5
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -1872,6 +1986,21 @@
     "convert_auto_to_cyrillic_lexicon_false": "Та𝐀ш𝐁кент 𝐚𝐛",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Та𝐀сҳ𝐁кент 𝐚𝐛",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      10,
+      "digraph",
+      "Ta𝐀ş𝐁kent"
+     ]
+    ],
     "migration_report": {
      "words": 2,
      "changed": 1,
@@ -2133,6 +2262,42 @@
     "convert_auto_to_cyrillic_lexicon_false": "Т𝐀шкент 😀 Ўзбекистон",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Т𝐀шкент 😀 Ўзбекистон",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "T𝐀shkent"
+     ],
+     [
+      10,
+      20,
+      "cyrillic-word",
+      "Oʻzbekiston"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "T𝐀şkent"
+     ],
+     [
+      10,
+      20,
+      "cyrillic-word",
+      "Özbekiston"
+     ]
+    ],
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -2492,6 +2657,57 @@
     "convert_auto_to_cyrillic_lexicon_false": "😀 Toshkеnt va Tоshkent",
     "convert_latin_2026_to_cyrillic_lexicon_false": "😀 Тосҳкент ва Тосҳкент",
     "validate_cyrillic_lexicon_false": [
+     [
+      2,
+      10,
+      "mixed-script",
+      "Toshkent"
+     ],
+     [
+      14,
+      22,
+      "mixed-script",
+      "Toshkent"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "mixed-script": 2
+    },
+    "validate_cyrillic_codes_shown": [
+     [
+      2,
+      10,
+      "mixed-script",
+      "Toshkent"
+     ],
+     [
+      14,
+      22,
+      "mixed-script",
+      "Toshkent"
+     ]
+    ],
+    "validate_counts_latin_1995": {
+     "mixed-script": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      2,
+      10,
+      "mixed-script",
+      "Toshkent"
+     ],
+     [
+      14,
+      22,
+      "mixed-script",
+      "Toshkent"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "mixed-script": 2
+    },
+    "validate_latin_2026_codes_shown": [
      [
       2,
       10,
@@ -2934,6 +3150,32 @@
       ""
      ]
     ],
+    "validate_counts_cyrillic": {
+     "invisible": 3
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "invisible": 3
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "invisible": 3,
+     "digraph": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      2,
+      6,
+      "digraph",
+      "Toş"
+     ],
+     [
+      16,
+      22,
+      "digraph",
+      "şahar"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 2,
@@ -3233,6 +3475,18 @@
       "Ö"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -3966,6 +4220,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -4702,6 +4962,16 @@
     "convert_auto_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_latin_2026_to_cyrillic_lexicon_false": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -5082,6 +5352,38 @@
       ""
      ]
     ],
+    "validate_counts_cyrillic": {
+     "invisible": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "invisible": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "invisible": 1,
+     "digraph": 3
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      4,
+      "digraph",
+      "Toş"
+     ],
+     [
+      10,
+      16,
+      "digraph",
+      "şahar"
+     ],
+     [
+      21,
+      28,
+      "digraph",
+      "qişloq"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 3,
@@ -5278,6 +5580,21 @@
     "convert_auto_to_cyrillic_lexicon_false": " Тошкент \u001f",
     "convert_latin_2026_to_cyrillic_lexicon_false": " Тосҳкент \u001f",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      2,
+      10,
+      "digraph",
+      "Toşkent"
+     ]
+    ],
     "migration_report": {
      "words": 1,
      "changed": 1,
@@ -5679,6 +5996,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "{n,plural, one {# китоб} other {# китоб}}",
     "convert_latin_2026_to_cyrillic_lexicon_false": "{n,plural, one {# китоб} other {# китоб}}",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -6029,6 +6352,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "https://x.uzматн https://y.uz﻿matn",
     "convert_latin_2026_to_cyrillic_lexicon_false": "https://x.uzматн https://y.uz﻿matn",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -6354,6 +6683,21 @@
     "convert_auto_to_cyrillic_lexicon_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²сҳаҳар ⅧⅧ",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      28,
+      35,
+      "digraph",
+      "²şahar"
+     ]
+    ],
     "migration_report": {
      "words": 10,
      "changed": 1,
@@ -6738,6 +7082,24 @@
     "convert_auto_to_cyrillic_lexicon_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "convert_latin_2026_to_cyrillic_lexicon_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 3
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 2,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      32,
+      35,
+      "digraph",
+      "İŞ"
+     ]
+    ],
     "migration_report": {
      "words": 6,
      "changed": 0,
@@ -7001,6 +7363,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_latin_2026_to_cyrillic_lexicon_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -7242,6 +7610,16 @@
     "convert_auto_to_cyrillic_lexicon_false": "ǅamol ǄAMOL ǆamol",
     "convert_latin_2026_to_cyrillic_lexicon_false": "ǅamol ǄAMOL ǆamol",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -7529,6 +7907,16 @@
     "convert_auto_to_cyrillic_lexicon_false": "Келвин КАСР К",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Келвин КАСР К",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 3
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 3
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -8114,6 +8502,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
     "convert_latin_2026_to_cyrillic_lexicon_false": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -8895,6 +9289,27 @@
     "convert_auto_to_cyrillic_lexicon_false": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
     "convert_latin_2026_to_cyrillic_lexicon_false": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      71,
+      74,
+      "digraph",
+      "çi"
+     ],
+     [
+      85,
+      88,
+      "digraph",
+      "çi"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -9600,6 +10015,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
     "convert_latin_2026_to_cyrillic_lexicon_false": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -10353,6 +10774,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
     "convert_latin_2026_to_cyrillic_lexicon_false": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -10878,6 +11305,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
     "convert_latin_2026_to_cyrillic_lexicon_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -11963,6 +12396,39 @@
     "convert_auto_to_cyrillic_lexicon_false": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTда",
     "convert_latin_2026_to_cyrillic_lexicon_false": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚСҳ ТосҳДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТосҳДУга ChatGPTда",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 4
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      35,
+      39,
+      "digraph",
+      "MÇJ"
+     ],
+     [
+      40,
+      44,
+      "digraph",
+      "AQŞ"
+     ],
+     [
+      45,
+      51,
+      "digraph",
+      "ToşDU"
+     ],
+     [
+      92,
+      100,
+      "digraph",
+      "ToşDUga"
+     ]
+    ],
     "migration_report": {
      "words": 8,
      "changed": 4,
@@ -12389,6 +12855,37 @@
     "convert_auto_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
     "convert_latin_2026_to_cyrillic_lexicon_false": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТосҳДУга",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      11,
+      16,
+      "cyrillic-word",
+      "Oʻzbek"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 1,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      11,
+      16,
+      "cyrillic-word",
+      "Özbek"
+     ],
+     [
+      25,
+      33,
+      "digraph",
+      "ToşDUga"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 1,
@@ -12940,6 +13437,54 @@
       "ЎзМУ"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 1,
+     "digraph": 6
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      6,
+      "digraph",
+      "ŞAHAR"
+     ],
+     [
+      7,
+      13,
+      "digraph",
+      "ToşDU"
+     ],
+     [
+      20,
+      26,
+      "digraph",
+      "AQŞda"
+     ],
+     [
+      27,
+      32,
+      "digraph",
+      "TerŞ"
+     ],
+     [
+      33,
+      37,
+      "digraph",
+      "MÇJ"
+     ],
+     [
+      47,
+      50,
+      "digraph",
+      "𐐀Ş"
+     ]
+    ],
     "migration_report": {
      "words": 7,
      "changed": 7,
@@ -13343,6 +13888,20 @@
       "ҒЎЗА"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 2,
+     "latin-1995-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 2
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 2,
+     "latin-1995-word": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 1,
@@ -13566,6 +14125,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "ﬁle ﬀ Ⅳ ª º",
     "convert_latin_2026_to_cyrillic_lexicon_false": "ﬁle ﬀ Ⅳ ª º",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -13810,6 +14375,37 @@
     "convert_auto_to_cyrillic_lexicon_false": "ＡＢＣ Тошкент Ａб",
     "convert_latin_2026_to_cyrillic_lexicon_false": "ＡＢＣ Тосҳкент Ａб",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      13,
+      15,
+      "cyrillic-word",
+      "Ａb"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 1,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      4,
+      12,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      13,
+      15,
+      "cyrillic-word",
+      "Ａb"
+     ]
+    ],
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -14069,6 +14665,30 @@
     "convert_auto_to_cyrillic_lexicon_false": "1ª 2º Тошкент ʰ",
     "convert_latin_2026_to_cyrillic_lexicon_false": "1ª 2º Тошкент ʰ",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      6,
+      13,
+      "cyrillic-word",
+      "Toshkent"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      6,
+      13,
+      "cyrillic-word",
+      "Toşkent"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -14265,6 +14885,21 @@
     "convert_auto_to_cyrillic_lexicon_false": "   Тошкент 　",
     "convert_latin_2026_to_cyrillic_lexicon_false": "   Тосҳкент 　",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      3,
+      11,
+      "digraph",
+      "Toşkent"
+     ]
+    ],
     "migration_report": {
      "words": 1,
      "changed": 1,
@@ -14578,6 +15213,31 @@
       "ўзбек"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "mark-form": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      10,
+      14,
+      "mark-form",
+      "bogʻ"
+     ],
+     [
+      16,
+      22,
+      "mark-form",
+      "oʻzbek"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 2
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -14950,6 +15610,28 @@
     "convert_auto_to_cyrillic_lexicon_false": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
     "convert_latin_2026_to_cyrillic_lexicon_false": "Исҳоқ ва асҳоб, исҳ, Исҳоқ 😀 сҳ",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 3,
+     "digraph": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      18,
+      21,
+      "digraph",
+      "iş"
+     ],
+     [
+      23,
+      28,
+      "digraph",
+      "Işoq"
+     ]
+    ],
     "migration_report": {
      "words": 6,
      "changed": 5,
@@ -15437,6 +16119,46 @@
       "Ó"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 2,
+     "look-alike": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      19,
+      24,
+      "look-alike",
+      "oʻzbek"
+     ],
+     [
+      25,
+      31,
+      "look-alike",
+      "gʻayrat"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "decomposed": 2,
+     "look-alike": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      19,
+      24,
+      "look-alike",
+      "özbek"
+     ],
+     [
+      25,
+      31,
+      "look-alike",
+      "ğayrat"
+     ]
+    ],
     "migration_report": {
      "words": 8,
      "changed": 0,
@@ -15748,6 +16470,19 @@
       "ıшıк"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-2026-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1,
+     "latin-2026-word": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -15939,6 +16674,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "𝐀 𝐚 𝟎 𐐀",
     "convert_latin_2026_to_cyrillic_lexicon_false": "𝐀 𝐚 𝟎 𐐀",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -16024,6 +16765,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "",
     "convert_latin_2026_to_cyrillic_lexicon_false": "",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -16455,6 +17202,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "convert_latin_2026_to_cyrillic_lexicon_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -17007,6 +17760,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_latin_2026_to_cyrillic_lexicon_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -17289,6 +18048,26 @@
       10,
       "invisible",
       ""
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "invisible": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "invisible": 2
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "invisible": 2,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      1,
+      9,
+      "digraph",
+      "Toşkent"
      ]
     ],
     "migration_report": {
@@ -17693,6 +18472,53 @@
       "ё"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 2,
+     "cyrillic-word": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      1,
+      "cyrillic-word",
+      "i"
+     ],
+     [
+      6,
+      7,
+      "cyrillic-word",
+      "ye"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "decomposed": 2,
+     "cyrillic-word": 2,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      1,
+      "cyrillic-word",
+      "i"
+     ],
+     [
+      6,
+      7,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      9,
+      17,
+      "digraph",
+      "Toşkent"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 1,
@@ -18058,6 +18884,33 @@
       9,
       "latin-1995-word",
       "ў"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1,
+     "latin-2026-word": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "latin-2026-word": 2
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 1,
+     "look-alike": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      3,
+      "look-alike",
+      "Şöh"
+     ],
+     [
+      4,
+      6,
+      "look-alike",
+      "ğö"
      ]
     ],
     "migration_report": {
@@ -18458,6 +19311,27 @@
       "ўрик"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 1,
+     "latin-2026-word": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "latin-2026-word": 2
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 1,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      19,
+      24,
+      "digraph",
+      "Işoq"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 2,
@@ -18837,6 +19711,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
     "convert_latin_2026_to_cyrillic_lexicon_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 8,
      "changed": 0,
@@ -19274,6 +20154,18 @@
       "ṅ"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 5
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 5
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -19605,6 +20497,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
     "convert_latin_2026_to_cyrillic_lexicon_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 7,
      "changed": 0,
@@ -19998,6 +20896,78 @@
     "convert_auto_to_cyrillic_lexicon_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "convert_latin_2026_to_cyrillic_lexicon_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 5
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "marganes"
+     ],
+     [
+      10,
+      16,
+      "cyrillic-word",
+      "shprits𝐀"
+     ],
+     [
+      17,
+      22,
+      "cyrillic-word",
+      "nenes"
+     ],
+     [
+      23,
+      26,
+      "cyrillic-word",
+      "lar"
+     ],
+     [
+      27,
+      28,
+      "cyrillic-word",
+      "s"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 5
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "marganes"
+     ],
+     [
+      10,
+      16,
+      "cyrillic-word",
+      "şprits𝐀"
+     ],
+     [
+      17,
+      22,
+      "cyrillic-word",
+      "nenes"
+     ],
+     [
+      23,
+      26,
+      "cyrillic-word",
+      "lar"
+     ],
+     [
+      27,
+      28,
+      "cyrillic-word",
+      "s"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -20373,6 +21343,30 @@
     "convert_auto_to_cyrillic_lexicon_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
     "convert_latin_2026_to_cyrillic_lexicon_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      36,
+      39,
+      "cyrillic-word",
+      "yil"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "cyrillic-word": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      36,
+      39,
+      "cyrillic-word",
+      "yil"
+     ]
+    ],
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -21080,6 +22074,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
     "convert_latin_2026_to_cyrillic_lexicon_false": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1 сентябрь",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -22639,6 +23639,18 @@
       "á"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "decomposed": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1
+    },
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "decomposed": 1
+    },
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 9,
      "changed": 0,
@@ -23732,6 +24744,90 @@
       "Ўзбекі"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "mixed-script": 2
+    },
+    "validate_cyrillic_codes_shown": [
+     [
+      41,
+      48,
+      "mixed-script",
+      null
+     ],
+     [
+      49,
+      55,
+      "mixed-script",
+      "Ўзбекі"
+     ]
+    ],
+    "validate_counts_latin_1995": {
+     "mixed-script": 2,
+     "cyrillic-word": 1
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      31,
+      40,
+      "cyrillic-word",
+      "Oʻzbekning"
+     ],
+     [
+      41,
+      48,
+      "mixed-script",
+      null
+     ],
+     [
+      49,
+      55,
+      "mixed-script",
+      "Ўзбекі"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "mixed-script": 2,
+     "cyrillic-word": 1,
+     "digraph": 3
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      31,
+      40,
+      "cyrillic-word",
+      "Özbekning"
+     ],
+     [
+      41,
+      48,
+      "mixed-script",
+      null
+     ],
+     [
+      49,
+      55,
+      "mixed-script",
+      "Ўзбекі"
+     ],
+     [
+      67,
+      75,
+      "digraph",
+      "ToşDUga"
+     ],
+     [
+      76,
+      83,
+      "digraph",
+      "ToşDUi"
+     ],
+     [
+      84,
+      91,
+      "digraph",
+      "ToşDUx"
+     ]
+    ],
     "migration_report": {
      "words": 8,
      "changed": 3,
@@ -24275,6 +25371,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
     "convert_latin_2026_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 13,
      "changed": 0,
@@ -25125,6 +26227,65 @@
       107,
       "latin-2026-word",
       "Чиcаго"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 2,
+     "latin-2026-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "latin-2026-word": 1,
+     "mark-form": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      84,
+      89,
+      "mark-form",
+      "Woʻrd"
+     ],
+     [
+      90,
+      96,
+      "mark-form",
+      "oʻzbek"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 2,
+     "digraph": 5
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      40,
+      47,
+      "digraph",
+      "Çicago"
+     ],
+     [
+      48,
+      52,
+      "digraph",
+      "şow"
+     ],
+     [
+      62,
+      71,
+      "digraph",
+      "Çilonzor"
+     ],
+     [
+      72,
+      76,
+      "digraph",
+      "çoy"
+     ],
+     [
+      77,
+      83,
+      "digraph",
+      "SÇOOL"
      ]
     ],
     "migration_report": {
@@ -26226,6 +27387,60 @@
       111,
       "latin-2026-word",
       "И̇штир"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-2026-word": 2
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 3,
+     "cyrillic-word": 2,
+     "latin-2026-word": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "oʻZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "OʻZBEKning"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "decomposed": 4,
+     "cyrillic-word": 2,
+     "digraph": 2
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      31,
+      38,
+      "cyrillic-word",
+      "öZBEKga"
+     ],
+     [
+      39,
+      48,
+      "cyrillic-word",
+      "ÖZBEKning"
+     ],
+     [
+      49,
+      55,
+      "digraph",
+      "toşdu"
+     ],
+     [
+      56,
+      64,
+      "digraph",
+      "TOŞDUni"
      ]
     ],
     "migration_report": {
@@ -27774,6 +28989,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_latin_2026_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -28334,6 +29555,12 @@
     "convert_auto_to_cyrillic_lexicon_false": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
     "convert_latin_2026_to_cyrillic_lexicon_false": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
     "validate_cyrillic_lexicon_false": [],
+    "validate_counts_cyrillic": {},
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {},
+    "validate_latin_2026_codes_shown": [],
     "migration_report": {
      "words": 13,
      "changed": 0,
@@ -29325,6 +30552,128 @@
       95,
       "decomposed",
       "ó"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "decomposed": 1,
+     "latin-2026-word": 3
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 2,
+     "look-alike": 5,
+     "letter-form": 3
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Noʻkisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Koʻshe"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Oʻzbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Noʻkis"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "oʻzbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toshkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "oʻrta"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "decomposed": 2,
+     "look-alike": 5,
+     "letter-form": 3,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      5,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      19,
+      26,
+      "look-alike",
+      "Nökisda"
+     ],
+     [
+      27,
+      32,
+      "look-alike",
+      "Köşe"
+     ],
+     [
+      49,
+      59,
+      "look-alike",
+      "Özbekiston"
+     ],
+     [
+      60,
+      65,
+      "look-alike",
+      "Nökis"
+     ],
+     [
+      66,
+      72,
+      "digraph",
+      "şahar"
+     ],
+     [
+      73,
+      78,
+      "letter-form",
+      "özbek"
+     ],
+     [
+      79,
+      86,
+      "letter-form",
+      "Toşkent"
+     ],
+     [
+      87,
+      91,
+      "letter-form",
+      "örta"
      ]
     ],
     "migration_report": {
@@ -30419,6 +31768,61 @@
       "ўБИ̇ЛИ̇М"
      ]
     ],
+    "validate_counts_cyrillic": {
+     "mixed-script": 1,
+     "latin-1995-word": 2
+    },
+    "validate_cyrillic_codes_shown": [
+     [
+      66,
+      73,
+      "mixed-script",
+      "оʻЎзбек"
+     ]
+    ],
+    "validate_counts_latin_1995": {
+     "mixed-script": 1,
+     "wrong-mark": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      66,
+      73,
+      "mixed-script",
+      "оʻЎзбек"
+     ],
+     [
+      74,
+      79,
+      "wrong-mark",
+      "𝐀ʼ𝐀𝐁C"
+     ],
+     [
+      96,
+      103,
+      "wrong-mark",
+      "oʻBİLİM"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "mixed-script": 1,
+     "latin-1995-word": 2,
+     "wrong-mark": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      66,
+      73,
+      "mixed-script",
+      "оʻЎзбек"
+     ],
+     [
+      74,
+      79,
+      "wrong-mark",
+      "𝐀ʼ𝐀𝐁C"
+     ]
+    ],
     "migration_report": {
      "words": 5,
      "changed": 2,
@@ -30782,6 +32186,348 @@
    "args": [
     "",
     "nonsense"
+   ],
+   "kwargs": {},
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "digraph"
+    ]
+   },
+   "outcome": [
+    [
+     0,
+     8,
+     "digraph",
+     "Toşkent"
+    ],
+    [
+     9,
+     15,
+     "digraph",
+     "şahri"
+    ]
+   ]
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": null
+   },
+   "outcome": [
+    [
+     0,
+     8,
+     "digraph",
+     "Toşkent"
+    ],
+    [
+     9,
+     15,
+     "digraph",
+     "şahri"
+    ]
+   ]
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": []
+   },
+   "outcome": []
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": "digraph"
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": ""
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "foo"
+    ]
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "round-trip"
+    ]
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     1
+    ]
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "foo",
+     1
+    ]
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": 5
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": {
+     "digraph": 1
+    }
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "foo"
+    ]
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": "digraph"
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate",
+   "args": [
+    "Toshkent",
+    "auto"
+   ],
+   "kwargs": {
+    "codes": "digraph"
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent shahri Oʻzbekiston",
+    "latin_2026"
+   ],
+   "kwargs": {},
+   "outcome": {
+    "latin-1995-word": 1,
+    "digraph": 2
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent shahri Oʻzbekiston",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "digraph"
+    ]
+   },
+   "outcome": {
+    "digraph": 2
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": null
+   },
+   "outcome": {
+    "digraph": 2
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent shahri",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": []
+   },
+   "outcome": {}
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "",
+    "latin_2026"
+   ],
+   "kwargs": {},
+   "outcome": {}
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": "digraph"
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     "foo"
+    ]
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "",
+    "latin_2026"
+   ],
+   "kwargs": {
+    "codes": [
+     null
+    ]
+   },
+   "outcome": {
+    "error": "TypeError"
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent",
+    "auto"
+   ],
+   "kwargs": {},
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "validate_counts",
+   "args": [
+    "Toshkent",
+    null
    ],
    "kwargs": {},
    "outcome": {

@@ -101,6 +101,7 @@ darvoza
 daryo
 davlat
 davomida
+dedi
 dekabr
 dekabrda
 dekabrgaça
@@ -304,6 +305,9 @@ moksifloksatsin
 möjiza
 mötabar
 mötadil
+möʼjiza
+möʼtabar
+möʼtadil
 mçj
 mçjning
 muallif
@@ -589,6 +593,7 @@ yea
 yelena
 yelka
 yer
+yerʼ
 yetsa
 yetsin
 yevropa
@@ -621,5 +626,3 @@ zamin
 zarar
 zdes
 zhasur
-ʼ
-ʼa

@@ -453,3 +453,13 @@
 лицей, боцман, плацдарм, пицца, шприци	litsey, botsman, platsdarm, pitstsa, şpritsi
 МАРГАНЕЦ, Марганец	MARGANETS, Marganets
 1991-йил	1991-yil
+ʼЕрʼ	ʼYerʼ
+ʼМоскваʼ	ʼMoskvaʼ
+ʻТошкентʻ	ʻToşkentʻ
+ʼжамъʼ	ʼjamʼʼ
+ʼʼЕрʼʼ	ʼʼYerʼʼ
+ʼЕр	ʼYer
+Ерʼ	Yerʼ
+ʼЕрʻ	ʼYerʻ
+(ʼЕрʼ)	(ʼYerʼ)
+ʼЎЗБЕКИСТОНʼ	ʼÖZBEKISTONʼ

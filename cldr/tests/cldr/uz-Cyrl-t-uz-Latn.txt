@@ -632,3 +632,12 @@ V – VI asrlar, V - VI asrlar	В – ВИ асрлар, В - ВИ асрлар
 I VA II JAHON URUSHLARI	И ВА ИИ ЖАҲОН УРУШЛАРИ
 X – nomaʼlum, V – tezlik	Х – номаълум, В – тезлик
 Nikolay I, V harfi	Николай И, В ҳарфи
+ʼYerʼ	ЪЕръ
+ʼYerʼ dedi	ЪЕръ деди
+ʻYerʻ dedi	ʻЕрʻ деди
+ʼjamʼʼ	ъжамъъ
+ʼ2026ʼ	Ъ2026Ъ
+mo''jiza	мў'жиза
+mo‘’jiza	мў’жиза
+Mo''tabar	Мў'табар
+mo''tadil	мў'тадил

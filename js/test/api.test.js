@@ -57,6 +57,7 @@ const NAMES = {
   to_cyrillic: "toCyrillic",
   to_latin: "toLatin",
   validate: "validate",
+  validate_counts: "validateCounts",
 };
 
 // The names of Python's __all__ that the port does not have: the spelling
@@ -130,7 +131,8 @@ const SIGNATURES = {
   to_latin: [lib.toLatin, ["text", "variant"], ["protect"]],
   to_cyrillic: [lib.toCyrillic, ["text"], ["protect"]],
   sort_key: [lib.sortKey, ["text", "orthography"], []],
-  validate: [lib.validate, ["text", "orthography"], ["protect"]],
+  validate: [lib.validate, ["text", "orthography"], ["protect", "codes"]],
+  validate_counts: [lib.validateCounts, ["text", "orthography"], ["protect", "codes"]],
   migration_report: [lib.migrationReport, ["text"], ["protect"]],
   normalize_apostrophes: [lib.normalizeApostrophes, ["text", "style"], ["strip_invisible", "strip_stress"]],
   segments: [lib.segments, ["text", "protect"], []],
@@ -212,6 +214,7 @@ const TEXT_FUNCTIONS = {
   homoglyphSpans: (text) => lib.homoglyphSpans(text),
   sortKey: (text) => lib.sortKey(text, "latin_2026"),
   validate: (text) => lib.validate(text, "latin_2026"),
+  validateCounts: (text) => lib.validateCounts(text, "latin_2026"),
   migrationReport: (text) => lib.migrationReport(text),
 };
 
@@ -230,12 +233,14 @@ test("options: an unknown key, or options that are not an object, is a TypeError
   assert.throws(() => lib.toLatin("x", "latin_1995", { strip_invisible: true }), TypeError);
   assert.throws(() => lib.normalizeApostrophes("x", "unicode", { strip_invisible: true }), TypeError);
   assert.throws(() => lib.validate("x", "latin_2026", []), TypeError);
+  assert.throws(() => lib.validateCounts("x", "latin_2026", { code: ["digraph"] }), TypeError);
   assert.throws(() => new lib.Protect({ url: false }), TypeError);
 });
 
 test("a missing required argument is a TypeError, as in Python", () => {
   assert.throws(() => lib.sortKey("x"), TypeError);
   assert.throws(() => lib.validate("x"), TypeError);
+  assert.throws(() => lib.validateCounts("x"), TypeError);
   assert.throws(() => lib.scriptForTag(), TypeError);
   assert.throws(() => lib.tagForScript(), TypeError);
 });
@@ -251,6 +256,10 @@ test("errors: ValueError is RangeError, TypeError is TypeError", () => {
   assert.throws(() => lib.tagForScript("auto"), RangeError);
   assert.throws(() => new lib.Protect({ terms: "AslMatn" }), TypeError);
   assert.throws(() => new lib.Protect({ terms: [""] }), RangeError);
+  assert.throws(() => lib.validate("x", "latin_2026", { codes: ["foo"] }), RangeError);
+  assert.throws(() => lib.validate("x", "latin_2026", { codes: "digraph" }), TypeError);
+  assert.throws(() => lib.validateCounts("x", "latin_2026", { codes: ["foo"] }), RangeError);
+  assert.throws(() => lib.validateCounts("x", "latin_2026", { codes: "digraph" }), TypeError);
 });
 
 // --- defaults -----------------------------------------------------------------------------

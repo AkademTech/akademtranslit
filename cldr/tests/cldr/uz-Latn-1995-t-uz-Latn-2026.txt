@@ -660,3 +660,18 @@ V – VI asrlar, V - VI asrlar	V – VI asrlar, V - VI asrlar
 I VA II JAHON URUŞLARI	I VA II JAHON URUSHLARI
 X – nomaʼlum, V – tezlik	X – nomaʼlum, V – tezlik
 Nikolay I, V harfi	Nikolay I, V harfi
+ʼYerʼ	ʼYerʼ
+ʼMoskvaʼ	ʼMoskvaʼ
+ʻToşkentʻ	ʻToshkentʻ
+ʼYerʼ dedi	ʼYerʼ dedi
+ʻYerʻ dedi	ʻYerʻ dedi
+ʼjamʼʼ	ʼjamʼʼ
+ʼʼYerʼʼ	ʼʼYerʼʼ
+ʼYer	ʼYer
+Yerʼ	Yerʼ
+(ʼYerʼ)	(ʼYerʼ)
+ʼ2026ʼ	ʼ2026ʼ
+ʼÖZBEKISTONʼ	ʼOʻZBEKISTONʼ
+möʼjiza	moʻʼjiza
+Möʼtabar	Moʻʼtabar
+möʼtadil	moʻʼtadil

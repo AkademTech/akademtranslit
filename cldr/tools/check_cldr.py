@@ -83,10 +83,34 @@ def nfc(s: str) -> str:
 UZBEK_LATIN = set("abcdefghijklmnopqrstuvwxyzğöşçʻʼ")
 
 
+# akademtranslit 0.6.1: ʼ and ʻ before a word are quotes, not letters of it,
+# and two marks after o or g before a letter are one word (the turned comma and
+# the tutuq belgisi). A character transform reads each mark by itself.
+_QUOTES = ("ʼ ʻ before a word: quotes in the library (0.6.1), "
+           "the tutuq belgisi or ʻ to a character transform")
+_TWO_MARKS = ("two marks after o or g: one word in the library (0.6.1), "
+              "a character transform reads each mark by itself")
+_QUOTE_BEFORE_WORD_RE = re.compile(r"(?<!\w)[ʻʼ]+(?=[^\W\d_])")
+_TWO_MARKS_RE = re.compile(r"[oOgGоОгГўЎғҒ][ʻʼ‘’'`´][ʻʼ‘’'`´](?=[^\W\d_])")
+
+
+def explain_marks(text: str) -> str | None:
+    """The 0.6.1 word rules, if ``text`` has what they read, or None."""
+    text = nfc(text)
+    if _QUOTE_BEFORE_WORD_RE.search(text):
+        return _QUOTES
+    if _TWO_MARKS_RE.search(text):
+        return _TWO_MARKS
+    return None
+
+
 def explain_common(text: str, got: str, lib: str) -> str | None:
     """Reasons shared by every direction, or None."""
     if text.strip() in {"ʻ", "ʼ", "'", "‘", "’"}:
         return "a lone mark outside a word"
+    marks = explain_marks(text)
+    if marks:
+        return marks
     nfd = unicodedata.normalize("NFD", text)
     if ("\u0304" in nfd or "\u030c" in nfd) and re.search("[sScC][hH]", text):
         return ("ō ǒ: the library reads each word in its own orthography and does not count "
@@ -287,7 +311,9 @@ def main() -> int:
         lib = r["to_latin_2026"]
         if got != lib:
             low = text.lower()
-            if "сҳ" in low:
+            if explain_marks(text):
+                cause = explain_marks(text)
+            elif "сҳ" in low:
                 cause = "с+ҳ"
             elif "ц" in low:
                 cause = "ц: library ts/s by position, CLDR ts"
@@ -485,7 +511,10 @@ def main() -> int:
         for key, field in (("latin_2026", "to_latin_2026"), ("latin_1995", "to_latin_1995"),
                            ("cyrillic", "to_cyrillic")):
             for w in re.findall(r"[^\W\d_]+(?:[ʻʼ][^\W\d_]+)*ʻ?", r[field].lower()):
-                if only_alphabet(w, key):
+                # A "word" that begins with ʼ or ʻ is a word in quotes, which
+                # the library's sort_key reads without them (0.6.1): no entry
+                # of a sorted word list.
+                if w[:1] not in "ʻʼ" and only_alphabet(w, key):
                     words[key].add(w)
     sort_lists = {}
     for key, c, label in (("latin_2026", uz, "standard"), ("latin_1995", uz_trad, "traditional"),
