@@ -1,5 +1,69 @@
 # Changelog
 
+## 0.6.0 — 2026-12-14
+
+The tutuq belgisi now sorts after the letters in `sort_key`; the collation
+proposal in `cldr/` becomes one `uz` collation. The conversion rules are
+those of 0.5.1: `RULES_VERSION` is still
+`uz-2026-alphabet+project-2026.12.3`.
+
+### Changed (incompatible)
+
+- **`sort_key`: the tutuq belgisi sorts after the last letter.** In
+  `latin_1995` and `latin_2026` the tutuq belgisi `ʼ` has a weight of its
+  own, `11 + 28`: after `z` in 2026 and after `ch` in 1995, where the laws on
+  both Latin alphabets list it, last. Before, it was not counted, so `maʼno`
+  had the key of `mano` and sorted before `mazza`; now `maʼno` sorts after
+  `mazza` and before `me`. The mark is the one the library reads as the tutuq
+  belgisi: `ʼ`, and any apostrophe mark inside a word that does not follow `o`
+  or `g` (`maʼno`, `ma'no`, `ma’no` have one key). Letters outside the
+  alphabet (`1000 + code point`) still sort after it. Unchanged: `cyrillic`;
+  punctuation and quotes around a word; the turned comma of `oʻ` and `gʻ`
+  (a letter of its own in `latin_1995`, read as `o` and `g` in `latin_2026`);
+  the 1995 order `z oʻ gʻ sh ch`; `Isʼhoq` before `Ishonch` in 1995 (`s`
+  before `sh`). Keys stored by an earlier version differ for text with the
+  mark: compute them again.
+
+### Output changes
+
+Golden diff 0.5.1 → 0.6.0, on the same 1256 inputs: `sort_key_latin_1995`
+and `sort_key_latin_2026` change on 33 inputs each, the inputs that have the
+tutuq belgisi; each new key is the old one with `39` where the mark is.
+The other 28 fields, `tags` and `scripts` change on no input, and
+`convert`, `to_latin` and `to_cyrillic` give what they gave.
+
+### CLDR data (`cldr/`)
+
+- `collation/uz.xml` holds two collations in place of the two options:
+  `standard`, the 2026 alphabet with the tutuq belgisi in root order (no rule
+  for it) and the 1995 `oʻ` and `gʻ` (written with U+02BB, U+2018 or U+0027)
+  as tertiary variants of `ö` and `ğ`, without the 1995 contractions `sh` and
+  `ch`; and `traditional`, the existing CLDR rules unchanged, for data in the
+  1995 orthography (`uz-u-co-trad`). The rule
+  `&[last primary ignorable]<<ʼ` is gone.
+- `exemplars.md`: `auxiliary` gains `{oʻ} {gʻ}`; the alternative set for the
+  transition years gives way to one sentence. `README.md`: the Collation
+  section.
+
+### Documentation
+
+- `SECURITY.md`: fixes are released for the latest release only, named
+  without a version number (it still said 0.2.x).
+
+### JavaScript
+
+- The same change to `sortKey`, byte for byte with the Python library on the
+  golden vectors and the fixtures.
+
+### Development
+
+- `tests/test_changes_0_6_0.py`, `js/test/changes-0.6.0.test.js`: the weight,
+  the order, every form of the mark and what stays as it was;
+  `test_collation.py` tests the new order where it tested that the mark was
+  not counted. JS fixtures under their 0.6.0 names: `traps` changes in the
+  sort keys of the five trap inputs with the mark, the others only in
+  `library_version`.
+
 ## 0.5.1 — 2026-12-10
 
 Two fixes to the terms of `Protect`. The conversion rules are those of
