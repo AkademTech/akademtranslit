@@ -95,6 +95,19 @@ OPTION_FIELDS = (
     "convert_auto_to_cyrillic_lexicon_false",
     "convert_latin_2026_to_cyrillic_lexicon_false",
     "validate_cyrillic_lexicon_false",
+    "validate_counts_cyrillic",
+    "validate_counts_latin_1995",
+    "validate_counts_latin_2026",
+    "validate_cyrillic_codes_shown",
+    "validate_latin_1995_codes_shown",
+    "validate_latin_2026_codes_shown",
+)
+
+#: The codes of validate(..., codes=...) in the fields above (0.7.0): all but
+#: the four that an integrator leaves out before the target orthography is
+#: chosen. The port's test has them too (test/support.js, SHOWN_CODES).
+SHOWN_CODES = tuple(
+    code for code in lib.checks.CODES if code not in ("invisible", "decomposed", "latin-1995-word", "latin-2026-word")
 )
 
 
@@ -191,6 +204,12 @@ def extra_fields() -> dict:
         text, "latin_2026", "cyrillic", lexicon=False
     )
     out["validate_cyrillic_lexicon_false"] = lambda text: lib.validate(text, "cyrillic", lexicon=False)
+    # 0.7.0: the counts, and the findings of some codes only.
+    for orthography in ORTHOGRAPHIES:
+        out[f"validate_counts_{orthography}"] = lambda text, o=orthography: lib.validate_counts(text, o)
+        out[f"validate_{orthography}_codes_shown"] = (
+            lambda text, o=orthography: lib.validate(text, o, codes=SHOWN_CODES)
+        )
     return out
 
 
@@ -364,6 +383,32 @@ CALLS = [
     {"call": "validate", "args": ["Toshkent", "uz-Latn-2026"], "kwargs": {"protect": 0}},
     {"call": "validate", "args": ["", "latin_2026"], "kwargs": {}},
     {"call": "validate", "args": ["", "nonsense"], "kwargs": {}},
+    # 0.7.0: codes, and validate_counts.
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": ["digraph"]}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": None}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": []}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": "digraph"}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": ""}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": ["foo"]}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": ["round-trip"]}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": [1]}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": ["foo", 1]}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": 5}},
+    {"call": "validate", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": {"digraph": 1}}},
+    {"call": "validate", "args": ["", "latin_2026"], "kwargs": {"codes": ["foo"]}},
+    {"call": "validate", "args": ["", "latin_2026"], "kwargs": {"codes": "digraph"}},
+    {"call": "validate", "args": ["Toshkent", "auto"], "kwargs": {"codes": "digraph"}},
+    {"call": "validate_counts", "args": ["Toshkent shahri Oʻzbekiston", "latin_2026"], "kwargs": {}},
+    {"call": "validate_counts", "args": ["Toshkent shahri Oʻzbekiston", "latin_2026"],
+     "kwargs": {"codes": ["digraph"]}},
+    {"call": "validate_counts", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": None}},
+    {"call": "validate_counts", "args": ["Toshkent shahri", "latin_2026"], "kwargs": {"codes": []}},
+    {"call": "validate_counts", "args": ["", "latin_2026"], "kwargs": {}},
+    {"call": "validate_counts", "args": ["Toshkent", "latin_2026"], "kwargs": {"codes": "digraph"}},
+    {"call": "validate_counts", "args": ["Toshkent", "latin_2026"], "kwargs": {"codes": ["foo"]}},
+    {"call": "validate_counts", "args": ["", "latin_2026"], "kwargs": {"codes": [None]}},
+    {"call": "validate_counts", "args": ["Toshkent", "auto"], "kwargs": {}},
+    {"call": "validate_counts", "args": ["Toshkent", None], "kwargs": {}},
     {"call": "migration_report", "args": ["Toshkent"], "kwargs": {"protect": "no"}},
     {"call": "migration_report", "args": [""], "kwargs": {}},
     {"call": "normalize_apostrophes", "args": ["o'zbek", "fancy"], "kwargs": {}},

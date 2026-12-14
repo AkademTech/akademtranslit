@@ -14,7 +14,8 @@
 //
 // The table of stems for Latin -> Cyrillic, which Python uses by default, is
 // not imported here: it is the module "akademtranslit/lexicon" (./lexicon.js),
-// passed to convert(), toCyrillic() and validate() as options.lexicon.
+// passed to convert(), toCyrillic(), validate() and validateCounts() as
+// options.lexicon.
 
 export const VERSION = "0.6.1";
 
@@ -36,7 +37,7 @@ export { convert, detectScript, toAscii, toCyrillic, toLatin } from "./convert.j
 export { cyrillicLanguage, scriptClass } from "./detection.js";
 export { foldCyrillic, isCyrillic, normalize } from "./normalize.js";
 export { foldHomoglyphs, homoglyphSpans, scriptSpans } from "./scripts.js";
-export { migrationReport, validate } from "./checks.js";
+export { migrationReport, validate, validateCounts } from "./checks.js";
 export { normalizeApostrophes } from "./apostrophes.js";
 export { sortKey } from "./collation.js";
 export { scriptForTag, tagForScript } from "./tags.js";

@@ -909,6 +909,7 @@
   "to_ascii",
   "to_cyrillic",
   "to_latin",
-  "validate"
+  "validate",
+  "validate_counts"
  ]
 }

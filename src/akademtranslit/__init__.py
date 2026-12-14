@@ -27,7 +27,7 @@ from __future__ import annotations
 import unicodedata
 
 from .apostrophes import normalize_apostrophes
-from .checks import migration_report, validate
+from .checks import migration_report, validate, validate_counts
 from .collation import sort_key
 from .detection import cyrillic_language, script_class
 from .lexicon import resolve as _lexicon
@@ -124,6 +124,7 @@ __all__ = [
     "to_cyrillic",
     "to_latin",
     "validate",
+    "validate_counts",
 ]
 
 # Letters that exist only in latin_2026. One of them anywhere in the text is

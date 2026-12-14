@@ -104,6 +104,67 @@ def test_validate_ignore(run, sample):
     assert run(["validate", "--orthography", "latin_1995", "--ignore", "digraph,mark-form", sample])[0] == 0
 
 
+MIXED = "O" + COMBINING_DIAERESIS + "zbekiston va Tosh" + SOFT_HYPHEN + "kent shahri, Oʻzbekiston"
+
+
+def test_validate_codes(run):
+    text = MIXED.encode("utf-8")
+    assert run(["validate", "--orthography", "latin_2026", "--codes", "digraph"], text) == (
+        1,
+        "<stdin>:1:16: digraph: Tosh -> Toş\n<stdin>:1:26: digraph: shahri -> şahri\n",
+        "",
+    )
+    assert run(["validate", "--orthography", "latin_2026", "--codes", "invisible,latin-1995-word"], text) == (
+        1,
+        "<stdin>:1:20: invisible: U+00AD\n<stdin>:1:34: latin-1995-word: Oʻzbekiston -> Özbekiston\n",
+        "",
+    )
+    assert run(["validate", "--orthography", "latin_2026", "--codes", "mark-form"], text) == (0, "", "")
+
+
+def test_validate_codes_is_the_codes_argument(run):
+    # o'zbеk (a Cyrillic е) is mixed-script; without it, nothing in its place.
+    text = "o'zbеk".encode("utf-8")
+    assert run(["validate", "--orthography", "latin_1995"], text)[1] == "<stdin>:1:1: mixed-script: o'zbеk -> o'zbek\n"
+    assert run(["validate", "--orthography", "latin_1995", "--codes", "mark-form"], text) == (0, "", "")
+    assert run(["validate", "--orthography", "latin_1995", "--ignore", "mixed-script"], text) == (0, "", "")
+
+
+def test_validate_codes_and_ignore(run):
+    text = MIXED.encode("utf-8")
+    argv = ["validate", "--orthography", "latin_2026", "--codes", "digraph,invisible", "--ignore", "digraph"]
+    assert run(argv, text) == (1, "<stdin>:1:20: invisible: U+00AD\n", "")
+    argv = ["validate", "--orthography", "latin_2026", "--codes", "digraph", "--ignore", "digraph"]
+    assert run(argv, text) == (0, "", "")
+
+
+def test_validate_counts(run, sample):
+    text = MIXED.encode("utf-8")
+    assert run(["validate", "--orthography", "latin_2026", "--counts"], text) == (
+        1,
+        "invisible: 1\ndecomposed: 1\nlatin-1995-word: 1\ndigraph: 2\n",
+        "",
+    )
+    argv = ["validate", "--orthography", "latin_2026", "--counts", "--codes", "digraph,decomposed"]
+    assert run(argv, text) == (1, "decomposed: 1\ndigraph: 2\n", "")
+    argv = ["validate", "--orthography", "latin_2026", "--counts", "--ignore", "digraph"]
+    assert run(argv, text) == (1, "invisible: 1\ndecomposed: 1\nlatin-1995-word: 1\n", "")
+    assert run(["validate", "--orthography", "latin_1995", "--counts", sample]) == (1, "mark-form: 1\n", "")
+    assert run(["validate", "--orthography", "latin_1995", "--counts"], b"Toshkent") == (0, "", "")
+    assert run(["validate", "--orthography", "latin_1995", "--counts"], b"") == (0, "", "")
+
+
+def test_validate_counts_json(run):
+    text = MIXED.encode("utf-8")
+    code, out, err = run(["validate", "--orthography", "latin_2026", "--counts", "--json"], text)
+    assert (code, err) == (1, "")
+    assert list(json.loads(out).items()) == [
+        ("invisible", 1), ("decomposed", 1), ("latin-1995-word", 1), ("digraph", 2)
+    ]
+    assert out == json.dumps(json.loads(out), ensure_ascii=False, indent=2) + "\n"
+    assert run(["validate", "--orthography", "latin_1995", "--counts", "--json"], b"Toshkent") == (0, "{}\n", "")
+
+
 def test_validate_shows_invisible_and_decomposed_by_code_point(run):
     text = "O" + COMBINING_DIAERESIS + "zbekiston va Tosh" + SOFT_HYPHEN + "kent"
     assert run(["validate", "--orthography", "latin_2026"], text.encode("utf-8")) == (
@@ -218,6 +279,11 @@ def test_normalize(run):
         (["validate", "--orthography", "auto"], b"x", "argument --orthography: unknown orthography: 'auto'"),
         (["validate", "--orthography", "latin_1995", "--ignore", "foo"], b"x", "unknown code: 'foo'"),
         (["validate", "--orthography", "latin_1995", "--ignore", "round-trip"], b"x", "unknown code: 'round-trip'"),
+        (["validate", "--orthography", "latin_1995", "--codes", "foo"], b"x", "unknown code: 'foo'"),
+        (["validate", "--orthography", "latin_1995", "--codes", "separator"], b"x", "unknown code: 'separator'"),
+        (["validate", "--orthography", "latin_1995", "--codes", ""], b"x", "argument --codes: no code given"),
+        (["validate", "--orthography", "latin_1995", "--codes", ","], b"x", "argument --codes: no code given"),
+        (["validate", "--orthography", "latin_1995", "--counts", "--codes", ""], b"x", "no code given"),
         ([], b"", None),
         (["validate"], b"x", None),
     ],

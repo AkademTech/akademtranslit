@@ -4,7 +4,8 @@
 
     akademtranslit [--version] COMMAND ...
     akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect]
-    akademtranslit validate  [FILE] --orthography SCRIPT [--ignore CODES] [--no-protect] [--json]
+    akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
+                             [--no-protect] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
 
@@ -19,7 +20,13 @@ went in. Nothing else is read or written. ``SCRIPT`` is one of
   :func:`~akademtranslit.validate`, ``NAME:LINE:COLUMN: CODE: FOUND``, with
   ``-> SUGGESTION`` when there is one; lines and columns count from 1,
   columns in code points. ``invisible`` and ``decomposed`` show code points.
-  ``--ignore`` leaves out the codes it lists, separated by commas.
+  ``--codes`` (0.7.0) keeps only the codes it lists and ``--ignore`` leaves
+  out the codes it lists, each separated by commas; with both, the codes of
+  ``--codes`` that ``--ignore`` does not list. They are the ``codes``
+  argument of :func:`~akademtranslit.validate`, so a word whose finding is
+  left out gets no other. ``--counts`` (0.7.0) writes
+  :func:`~akademtranslit.validate_counts` instead, ``CODE: NUMBER`` per
+  line.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
 
@@ -27,8 +34,8 @@ went in. Nothing else is read or written. ``SCRIPT`` is one of
 ``validate`` finds something, or when ``report`` finds a text that does not
 come back from ``latin_2026`` or anything but ``separator`` to check; 2 for
 an error (a file that cannot be read, input that is not UTF-8, an unknown
-orthography or code). The library's warnings go to standard error as
-``akademtranslit: warning: ...``.
+orthography or code, ``--codes`` with no code). The library's warnings go to
+standard error as ``akademtranslit: warning: ...``.
 
 Not imported by the package: ``import akademtranslit`` does not load it.
 """
@@ -40,7 +47,7 @@ import json
 import sys
 import warnings
 
-from . import SCRIPTS, __version__, convert, migration_report, normalize, validate
+from . import SCRIPTS, __version__, convert, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
 from .tables import RULES_VERSION
 from .tags import _orthography
@@ -103,8 +110,13 @@ def _parser() -> argparse.ArgumentParser:
         "--orthography", required=True, metavar="SCRIPT", help="the orthography the text is meant to be in"
     )
     sub.add_argument(
+        "--codes", type=_some_codes, default=None, metavar="CODES",
+        help="the only codes to report, separated by commas (default: all)",
+    )
+    sub.add_argument(
         "--ignore", type=_codes, default=(), metavar="CODES", help="codes to leave out, separated by commas"
     )
+    sub.add_argument("--counts", action="store_true", help="write the number of findings of each code")
     sub.add_argument("--no-protect", action="store_true", help="check URLs, e-mail addresses and the like too")
     sub.add_argument(
         "--no-lexicon", action="store_true", help="suggest Cyrillic by the rules alone, without the table of stems"
@@ -129,6 +141,15 @@ def _codes(value: str) -> tuple:
     return codes
 
 
+def _some_codes(value: str) -> tuple:
+    """``--codes``: at least one code. An empty list would report nothing and
+    exit 0, as a check that passes; it is an error instead."""
+    codes = _codes(value)
+    if not codes:
+        raise argparse.ArgumentTypeError(f"no code given; expected one or more of {', '.join(CODES)}")
+    return codes
+
+
 # --- the commands -----------------------------------------------------------------
 
 
@@ -147,9 +168,20 @@ def _validate(parser, args, caught) -> int:
     with _Calls(parser, caught):
         orthography = _script(args.orthography, "--orthography")
     name, text = _read(parser, args.file)
+    codes = None
+    if args.codes is not None or args.ignore:
+        codes = [code for code in (CODES if args.codes is None else args.codes) if code not in args.ignore]
+    options = dict(protect=not args.no_protect, lexicon=not args.no_lexicon, codes=codes)
+    if args.counts:
+        with _Calls(parser, caught):
+            counts = validate_counts(text, orthography, **options)
+        if args.json:
+            _write_json(counts)
+        else:
+            _write("".join(f"{code}: {number}\n" for code, number in counts.items()))
+        return 1 if counts else 0
     with _Calls(parser, caught):
-        found = validate(text, orthography, protect=not args.no_protect, lexicon=not args.no_lexicon)
-    found = [finding for finding in found if finding[2] not in args.ignore]
+        found = validate(text, orthography, **options)
     if args.json:
         _write_json(_objects(text, found))
     else:

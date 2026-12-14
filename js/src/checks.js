@@ -29,7 +29,7 @@ import {
   TUTUQ,
 } from "./tables.js";
 import { orthography as readOrthography, SCRIPTS_REPR } from "./tags.js";
-import { codePointIndexer, readOptions, repr, requireArgument, requireString } from "./unicode.js";
+import { codePointIndexer, readOptions, repr, requireArgument, requireString, typeName } from "./unicode.js";
 
 // The codes of validate, in the order of the documentation.
 export const INVISIBLE = "invisible";
@@ -160,15 +160,64 @@ function inCodePoints(text, found) {
  * [start, end, code]; start and end count code points. options.protect is as
  * for convert(): protected spans are not checked. options.lexicon too: the
  * suggestion for a Latin word in cyrillic text uses it when it is given.
+ * options.codes (0.7.0), an array or a Set of codes of CODES, returns the
+ * findings with one of them only, picked after they are made: a word whose
+ * finding is left out gets none in its place. null or left out: all of them.
  */
 export function validate(text, orthography, options = undefined) {
-  requireString(text, "text", "validate");
-  requireArgument(orthography, "orthography", "validate");
-  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "validate");
+  return validated(text, orthography, options, "validate");
+}
+
+/**
+ * How many findings of each code validate() gives (0.7.0): a plain object of
+ * code -> number, with the codes that have at least one, in the order of
+ * CODES. The arguments and the errors are validate()'s.
+ */
+export function validateCounts(text, orthography, options = undefined) {
+  const counts = new Map();
+  for (const [, , code] of validated(text, orthography, options, "validateCounts")) {
+    counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
+  const out = {};
+  for (const code of CODES) if (counts.has(code)) out[code] = counts.get(code);
+  return out;
+}
+
+/** validate(), for validate() and validateCounts(); ``where`` names the caller in messages. */
+function validated(text, orthography, options, where) {
+  requireString(text, "text", where);
+  requireArgument(orthography, "orthography", where);
+  const { protect = true, lexicon, codes } = readOptions(options, ["protect", "lexicon", "codes"], where);
   orthography = resolve(orthography);
   const settings = settingsFor(protect);
-  const table = resolveLexicon(lexicon, "validate");
-  return inCodePoints(text, findings(text, orthography, settings, table));
+  const table = resolveLexicon(lexicon, where);
+  const wanted = readCodes(codes);
+  let found = findings(text, orthography, settings, table);
+  // After the findings are made: a word keeps at most one.
+  if (wanted !== null) found = found.filter(([, , code]) => wanted.has(code));
+  return inCodePoints(text, found);
+}
+
+/**
+ * The codes of options.codes as a Set, or null for all of them (undefined or
+ * null, Python's None). See checks.py, _codes: an array or a Set here, a
+ * list, tuple, set or frozenset there.
+ */
+function readCodes(codes) {
+  if (codes === undefined || codes === null) return null;
+  if (typeof codes === "string") throw new TypeError("codes takes an array or a Set of codes, not one str");
+  if (!Array.isArray(codes) && !(codes instanceof Set)) {
+    throw new TypeError(`codes takes an array or a Set of codes, not ${typeName(codes)}`);
+  }
+  for (const code of codes) {
+    if (typeof code !== "string") throw new TypeError(`a code must be a str, not ${typeName(code)}`);
+  }
+  for (const code of codes) {
+    if (!CODES.includes(code)) {
+      throw new RangeError(`unknown code: ${repr(code)}; expected one of ${CODES.join(", ")}`);
+    }
+  }
+  return new Set(codes);
 }
 
 /**

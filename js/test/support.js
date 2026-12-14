@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 
 import * as lib from "../src/index.js";
+import { CODES } from "../src/checks.js";
 import { lexicon } from "../src/lexicon.js";
 
 export const GOLDEN_DIR = new URL("../../golden/", import.meta.url);
@@ -54,6 +55,14 @@ export const FIELDS = {
   fold_homoglyphs: (text) => lib.foldHomoglyphs(text),
   ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`validate_${o}`, (text) => lib.validate(text, o, { lexicon })])),
 };
+
+/**
+ * make-fixtures.py's SHOWN_CODES (0.7.0): every code of validate() but the
+ * four an integrator leaves out before the target orthography is chosen.
+ */
+export const SHOWN_CODES = CODES.filter(
+  (code) => !["invisible", "decomposed", "latin-1995-word", "latin-2026-word"].includes(code),
+);
 
 /** make-fixtures.py's DOTTED_TERMS: i, I, İ, ı, k and s in terms matched in any case. */
 export const DOTTED_TERMS = ["bilim", "Kitob", "\u{131}\u{15F}t\u{131}r", "S\u{130}NOV"];
@@ -109,6 +118,14 @@ export function extraFields(terms) {
     convert_auto_to_cyrillic_lexicon_false: (text) => lib.convert(text, "auto", "cyrillic"),
     convert_latin_2026_to_cyrillic_lexicon_false: (text) => lib.convert(text, "latin_2026", "cyrillic"),
     validate_cyrillic_lexicon_false: (text) => lib.validate(text, "cyrillic"),
+    // 0.7.0: the counts, and the findings of some codes only (with the table,
+    // as Python's default).
+    ...Object.fromEntries(
+      ORTHOGRAPHIES.flatMap((o) => [
+        [`validate_counts_${o}`, (text) => lib.validateCounts(text, o, { lexicon })],
+        [`validate_${o}_codes_shown`, (text) => lib.validate(text, o, { codes: SHOWN_CODES, lexicon })],
+      ]),
+    ),
     migration_report: (text) => lib.migrationReport(text),
     migration_report_protect_false: (text) => lib.migrationReport(text, { protect: false }),
     // Python's str.lower()/str.upper() on the whole text.

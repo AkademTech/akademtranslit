@@ -132,6 +132,19 @@ export interface LexiconOption extends ProtectOption {
   lexicon?: Lexicon | null | false;
 }
 
+/** The options of validate() and validateCounts(). */
+export interface ValidateOptions extends LexiconOption {
+  /**
+   * The codes to return (0.7.0): an array or a Set of codes (Python: a list,
+   * tuple, set or frozenset); null or left out, all of them. Picked after the
+   * findings are made: a word whose finding is left out gets none in its place.
+   */
+  codes?: readonly ValidateCode[] | ReadonlySet<ValidateCode> | null;
+}
+
+/** The result of validateCounts(): code -> number, only codes with a finding, in the order of the codes. */
+export type ValidateCounts = { [Code in ValidateCode]?: number };
+
 /** The result of migrationReport(): Python's dict, with its keys in its order. */
 export interface MigrationReport {
   words: number;
@@ -244,11 +257,23 @@ export declare function homoglyphSpans(text: string): [start: number, stop: numb
 export declare function sortKey(text: string, orthography: Orthography): [weights: number[], text: string];
 
 /**
- * What in text does not belong to orthography, in order of [start, end, code].
- * @throws {RangeError} an unknown orthography, "auto" included.
- * @throws {TypeError} orthography is missing.
+ * What in text does not belong to orthography, in order of [start, end, code];
+ * with options.codes, the findings with one of those codes only (0.7.0).
+ * @throws {RangeError} an unknown orthography, "auto" included; an unknown code.
+ * @throws {TypeError} orthography is missing; codes is one string, not an
+ *   array or a Set, or holds something else than strings.
  */
-export declare function validate(text: string, orthography: Orthography, options?: LexiconOption): Finding[];
+export declare function validate(text: string, orthography: Orthography, options?: ValidateOptions): Finding[];
+
+/**
+ * How many findings of each code validate() gives (0.7.0): only the codes with
+ * one or more, in the order of the codes. The arguments and errors of validate().
+ */
+export declare function validateCounts(
+  text: string,
+  orthography: Orthography,
+  options?: ValidateOptions,
+): ValidateCounts;
 
 /** What converting a latin_1995 text to latin_2026 does to it. */
 export declare function migrationReport(text: string, options?: ProtectOption): MigrationReport;

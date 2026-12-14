@@ -3,15 +3,15 @@
 :func:`validate` lists what in a text does not belong to one orthography:
 characters that hide or that NFC writes differently, and words that show
 another orthography, a look-alike letter or another form of a mark. Each
-finding comes with the form it suggests. :func:`migration_report` is for a
-``latin_1995`` text on its way to ``latin_2026``: what conversion does to it,
-and the words to look at first.
+finding comes with the form it suggests; :func:`validate_counts` counts them
+by code. :func:`migration_report` is for a ``latin_1995`` text on its way to
+``latin_2026``: what conversion does to it, and the words to look at first.
 
 >>> from akademtranslit import validate
 >>> validate("Oʻzbekiston Respublikasi", "latin_2026")
 [(0, 11, 'latin-1995-word', 'Özbekiston')]
 
-Neither function changes the text. Protected spans
+None of them changes the text. Protected spans
 (:mod:`akademtranslit.protect`) are not checked.
 """
 
@@ -128,7 +128,7 @@ def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=Fa
     return _convert_text(text, source, target, _settings(False), _lexicon(lexicon), keep_foreign)
 
 
-def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list:
+def validate(text: str, orthography: str, *, protect=True, lexicon=True, codes=None) -> list:
     """What in ``text`` does not belong to ``orthography``.
 
     ``orthography`` is one of :data:`~akademtranslit.tables.SCRIPTS` or a
@@ -143,6 +143,16 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list
     ``(start, end, code)``: ``text[start:end]`` is what was found, ``code``
     says what it is, and ``suggestion`` is how it would be written in
     ``orthography``, or ``None``. Empty text gives ``[]``.
+
+    ``codes`` (0.7.0) picks the findings to return: ``None``, the default,
+    returns them all; a list, tuple, set or frozenset of codes of
+    :data:`CODES` returns those with one of these codes only, in the same
+    order, and an empty one returns ``[]``. The findings are made first and
+    picked after, so a word still gets at most one finding (see below): a
+    word whose finding is left out gets none in its place. A code that is
+    not in :data:`CODES` raises :class:`ValueError`; one ``str``
+    (``codes="digraph"``, which is not read as its letters), another kind of
+    collection, or a code that is not a ``str`` raises :class:`TypeError`.
 
     In any orthography:
 
@@ -195,13 +205,42 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list
     [(8, 14, 'latin-1995-word', 'ўрдак')]
     >>> validate(chr(0x212A) + "elvin", "latin_2026")  # KELVIN SIGN
     [(0, 6, 'decomposed', 'Kelvin')]
+    >>> validate("Toshkent shahri", "latin_2026", codes=["digraph"])
+    [(0, 8, 'digraph', 'Toşkent'), (9, 15, 'digraph', 'şahri')]
+    >>> validate("Oʻzbekiston", "latin_2026", codes={"digraph"})
+    []
     """
+    return _validate(text, orthography, protect, lexicon, codes)
+
+
+def validate_counts(text: str, orthography: str, *, protect=True, lexicon=True, codes=None) -> dict:
+    """How many findings of each code :func:`validate` gives (0.7.0).
+
+    The arguments, and the errors, are those of :func:`validate`. Returns a
+    dict of code -> number of findings, with the codes that have at least
+    one, in the order of :data:`CODES`. Empty text gives ``{}``.
+
+    >>> validate_counts("Oʻzbekiston va Toshkent shahri", "latin_2026")
+    {'latin-1995-word': 1, 'digraph': 2}
+    >>> validate_counts("Oʻzbekiston va Toshkent shahri", "latin_2026", codes=["digraph"])
+    {'digraph': 2}
+    """
+    counts = dict.fromkeys(CODES, 0)
+    for finding in _validate(text, orthography, protect, lexicon, codes):
+        counts[finding[2]] += 1
+    return {code: number for code, number in counts.items() if number}
+
+
+def _validate(text: str, orthography: str, protect, lexicon, codes) -> list:
+    """:func:`validate`. Called by it and by :func:`validate_counts` alone,
+    so that a warning points at the line that called them."""
     if orthography not in SCRIPTS:
         orthography = _orthography(
-            orthography, f"unknown orthography: {orthography!r}; expected one of {SCRIPTS}", stacklevel=2
+            orthography, f"unknown orthography: {orthography!r}; expected one of {SCRIPTS}", stacklevel=3
         )
     settings = _settings(protect)
     _lexicon(lexicon)  # a TypeError here, not at the first Latin word
+    wanted = _codes(codes)
     if not text:
         return []
     found = []
@@ -217,7 +256,29 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)
     found.sort(key=lambda finding: finding[:3])
+    if wanted is not None:
+        # After the findings are made: a word keeps at most one.
+        found = [finding for finding in found if finding[2] in wanted]
     return found
+
+
+def _codes(codes):
+    """The codes of the ``codes`` argument, as a frozenset, or ``None`` for
+    all of them."""
+    if codes is None:
+        return None
+    if isinstance(codes, str):
+        raise TypeError("codes takes a list, tuple, set or frozenset of codes, not one str")
+    if not isinstance(codes, (list, tuple, set, frozenset)):
+        raise TypeError(f"codes takes a list, tuple, set or frozenset of codes, not {type(codes).__name__}")
+    for code in codes:
+        if not isinstance(code, str):
+            raise TypeError(f"a code must be a str, not {type(code).__name__}")
+    # A set in sorted order, so that the same code is named on every run.
+    for code in codes if isinstance(codes, (list, tuple)) else sorted(codes):
+        if code not in CODES:
+            raise ValueError(f"unknown code: {code!r}; expected one of {', '.join(CODES)}")
+    return frozenset(codes)
 
 
 def migration_report(text: str, *, protect=True) -> dict:
