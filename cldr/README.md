@@ -146,14 +146,6 @@ has `traditional`.
 (the `<cr>` of `reference/collation_uz.xml`): oʻ gʻ sh ch after z. For older
 data in the 1995 orthography; BCP 47 `uz-u-co-trad`.
 
-Until 14 December 2026 this folder proposed two options instead. Option A
-added the 2026 letters to the existing rules in one tailoring, so a real s + h
-in 2026 text met the 1995 contraction sh and sorted after z. Option B was a
-separate 2026-only tailoring with no place in CLDR yet. Both made the tutuq
-belgisi a secondary difference (`&[last primary ignorable]<<ʼ`), so maʼno
-sorted next to mano; the alphabet tables of the laws of 1995 and 2026 and
-root all put it after the letters.
-
 **`uz_Cyrl`** (`collation/uz_Cyrl.xml`, new): Ё after Е, and Ў Қ Ғ Ҳ after Я,
 as in the Uzbek Cyrillic alphabet. There is no `uz_Cyrl` collation today, so
 root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у к г х.
