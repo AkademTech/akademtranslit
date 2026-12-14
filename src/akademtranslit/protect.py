@@ -660,7 +660,8 @@ _FILE_NAME = _Pattern(
 )
 
 # A run of letters and digits, joined by apostrophes, with a final apostrophe
-# after o or g -- the same shape as a word in rules._WORD_RE.
+# after o or g -- the shape of a word in rules._WORD_RE before 0.6.1, which
+# also joins two marks after o or g (mo''jiza).
 _CHUNK_RE = re.compile(
     "(?<!" + _L + ")"
     + _L + "+(?:" + _MARK + _L + "+)*(?:(?<=[oOgG])" + _MARK + ")?(?!" + _L + ")"

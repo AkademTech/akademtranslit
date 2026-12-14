@@ -26,6 +26,8 @@ such text, so `RULES_VERSION` is `uz-2026-alphabet+project-2026.12.4`.
   `suggest_spelling`, `apply_spelling`, `script_spans`, `homoglyph_spans`,
   `normalize_apostrophes` (`ʼRadioʼ` stays; it gave `ʼRadioʻ`) and
   `sort_key`, which does not count the quotes (`ʼmanoʼ` sorts as `mano`).
+  Sort keys stored by an earlier version differ for text with such quotes
+  and for words with two marks after `o` or `g`: compute them again.
   As before: `'Yer' dedi` → `'Ер' деди`, `‘Oʻzbekiston’` → `‘Ўзбекистон’`,
   `«jamʼ»` → `«жамъ»`, and a mark with no letter after it, which is the
   tutuq belgisi on its own (`ʼ` → `ъ`, and so `ʼ2026ʼ` → `ъ2026ъ`). The rule
