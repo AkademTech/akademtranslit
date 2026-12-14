@@ -2,7 +2,7 @@
 
 Exemplar characters are Survey Tool data in CLDR (`common/main/uz.xml`,
 `<characters>`), so they are entered by vetters, not by a pull request. These
-are the values to enter. Each proposed set was parsed with ICU 74.2's
+are the values to enter. The main and index sets were parsed with ICU 74.2's
 UnicodeSet (main: 29 elements, index: 28); `tools/check_cldr.py` does not test
 them.
 
@@ -21,30 +21,20 @@ T U V X Y Z — 28 letters — plus the tutuq belgisi ʼ (U+02BC).
 
 ```
 main:        [a b d e f g ğ h i j k l m n o ö p q r s ş ç t u v x y z ʼ]
-auxiliary:   [áàăâåäãā æ c éèĕêëē íìĭîïī ñ óòŏôøō œ úùŭûüū w ÿ]
+auxiliary:   [áàăâåäãā æ c éèĕêëē íìĭîïī ñ óòŏôøō œ úùŭûüū w ÿ {oʻ} {gʻ}]
 index:       [A B D E F G Ğ H I J K L M N O Ö P Q R S Ş Ç T U V X Y Z]
 ```
 
 - `main`: 28 letters and ʼ (29 elements).
 - `auxiliary`: ç and ö leave it, because they are now letters of the alphabet.
-  ō stays: it is not a letter of the alphabet.
+  ō stays: it is not a letter of the alphabet. {oʻ} and {gʻ} join it: the
+  1995 spellings of ö and ğ, still met in text.
 - `index`: 28 letters, in the law's order. `index` is displayed in collation
-  order, so it agrees with either collation option in `collation/`.
+  order, so it agrees with the `standard` collation in `collation/uz.xml`.
 
-## Alternative: the transition years
-
-While both Latin orthographies are in use, `main` can hold both. The index then
-follows collation option A (`collation/uz.xml`): the 2026 letters in place,
-the 1995 digraphs after Z.
-
-```
-main:        [a b d e f g ğ h i j k l m n o ö p q r s ş ç t u v x y z {oʻ} {gʻ} {sh} {ch} ʼ]
-auxiliary:   [áàăâåäãā æ c éèĕêëē íìĭîïī ñ óòŏôøō œ úùŭûüū w ÿ]
-index:       [A B D E F G Ğ H I J K L M N O Ö P Q R S Ş Ç T U V X Y Z {Oʻ} {Gʻ} {Sh} {Ch}]
-```
-
-Which of the two to enter, and when, depends on usage after 22 April 2027:
-CLDR follows the form in common use.
+The transition years, while 1995 text is still in use, need no second set:
+the `standard` collation sorts oʻ and gʻ with ö and ğ, and `auxiliary` has
+{oʻ} and {gʻ}.
 
 ## Cyrillic (`uz_Cyrl`) — unchanged
 

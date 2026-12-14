@@ -19,7 +19,8 @@ import { orthography as readOrthography, SCRIPTS_REPR } from "./tags.js";
 import { cpLength, isAlpha, isSpace, repr, requireArgument, requireString, strip } from "./unicode.js";
 
 // Weights: 0 for whitespace, 1-10 for the digits, 11 + k for the k-th unit of
-// the alphabet, 1000 + code point for any other letter.
+// the alphabet, then in the Latin orthographies the tutuq belgisi, and
+// 1000 + code point for any other letter.
 const SPACE = 0;
 const FIRST_DIGIT = 1;
 const FIRST_LETTER = 11;
@@ -31,9 +32,17 @@ const ALPHABETS = new Map([
   [LATIN_2026, LATIN_2026_ALPHABET],
 ]);
 
-const WEIGHTS = new Map(
-  [...ALPHABETS].map(([name, alphabet]) => [name, new Map(alphabet.map((unit, k) => [unit, FIRST_LETTER + k]))]),
-);
+// The orthographies whose alphabet ends with the tutuq belgisi: the laws on
+// both Latin alphabets list it last, after Z in 2026 and after Ch in 1995.
+const TUTUQ_LAST = new Set([LATIN_1995, LATIN_2026]);
+
+function weightsOf(name, alphabet) {
+  const table = new Map(alphabet.map((unit, k) => [unit, FIRST_LETTER + k]));
+  if (TUTUQ_LAST.has(name)) table.set(TUTUQ, FIRST_LETTER + alphabet.length);
+  return table;
+}
+
+const WEIGHTS = new Map([...ALPHABETS].map(([name, alphabet]) => [name, weightsOf(name, alphabet)]));
 
 // Units longer than one character (oʻ gʻ sh ch in latin_1995), longest first.
 const COMPOUND_UNITS = new Map(
@@ -43,7 +52,9 @@ const COMPOUND_UNITS = new Map(
   ]),
 );
 
-// Letters to Unicode (ʻ ʼ ʹ are category Lm), but never weighed as letters.
+// Letters to Unicode (ʻ ʼ ʹ are category Lm), but never weighed as other
+// letters: the tutuq belgisi has its own weight in the Latin orthographies
+// (WEIGHTS), and the rest are not counted.
 const MARKS = new Set([...APOSTROPHE_VARIANTS, TURNED_COMMA, TUTUQ]);
 
 const same = (word) => word;

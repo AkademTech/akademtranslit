@@ -1,4 +1,4 @@
-ICU 74.2, Unicode 15.1, akademtranslit 0.5.0, 1256 golden inputs, 666 inputs in the 2026 orthography (golden and derived)
+ICU 74.2, Unicode 15.1, akademtranslit 0.6.0, 1256 golden inputs, 666 inputs in the 2026 orthography (golden and derived)
 
 ## 1995 -> 2026 and 2026 -> 1995 against the library
 - 1995->2026 c0339 [a lone mark outside a word]: 'ʻ' -> CLDR 'ʻ', library 'ʼ'
@@ -235,10 +235,10 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - dc0945 [letters outside the Uzbek alphabet]: 'ó' -> CLDR 'о́', library 'ó'
 - dc0946 [letters outside the Uzbek alphabet]: 'ú' -> CLDR 'у́', library 'ú'
 - dc0947 [letters outside the Uzbek alphabet]: 'ń' -> CLDR 'н́', library 'ń'
-- dc0949 [letters outside the Uzbek alphabet]: 'Nókis' -> CLDR 'Но́кис', library 'Нóкис'
-- dc0950 [letters outside the Uzbek alphabet]: 'áke' -> CLDR 'а́ке', library 'áке'
-- dc0951 [letters outside the Uzbek alphabet]: 'úy' -> CLDR 'у́й', library 'úй'
-- dc0952 [letters outside the Uzbek alphabet]: 'qońır' -> CLDR 'қон́ıр', library 'қоńıр'
+- dc0949 [letters outside the Uzbek alphabet]: 'Nókis' -> CLDR 'Но́кис', library 'Nókis'
+- dc0950 [letters outside the Uzbek alphabet]: 'áke' -> CLDR 'а́ке', library 'áke'
+- dc0951 [letters outside the Uzbek alphabet]: 'úy' -> CLDR 'у́й', library 'úy'
+- dc0952 [letters outside the Uzbek alphabet]: 'qońır' -> CLDR 'қон́ıр', library 'qońır'
 - dc0991 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: 'PaCO2' -> CLDR 'ПаCО2', library 'PaCO2'
 - dc0992 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'aytsangizgina' -> CLDR 'айцангизгина', library 'айтсангизгина'
 - dc0993 [ts: the library reads т + с before an Uzbek suffix, CLDR always ц]: 'aytsakkina' -> CLDR 'айцаккина', library 'айтсаккина'
@@ -531,17 +531,11 @@ Cyrillic -> 1995 -> Cyrillic: existing 296 of 456 come back unchanged, proposed 
 - 1995 -> Cyrillic c1246 [1: e after a consonant]: 'I Xalqaro ilmiy-amaliy konferensiya' -> existing 'И Халқаро илмий-амалий конфэрэнсия', proposed 'И Халқаро илмий-амалий конференсия'
 - 1995 -> Cyrillic c1255 [1: e after a consonant]: 'X – nomaʼlum, V – tezlik' -> existing 'Х – номаълум, В – тэзлик', proposed 'Х – номаълум, В – тезлик'
 1995 -> Cyrillic: 639 inputs with letters, 210 differ from the existing transform — 1: e after a consonant: 121, 2: y before oʻ: 7, 3: s + ʼ + h: 5, 5: an apostrophe after o or g: 77
-э where the library writes е (defect 1): existing 140 of 639, proposed 0 of 639
+э where the library writes е (defect 1): existing 139 of 639, proposed 0 of 639
 
 ## Collation against the library's sort_key
-- latin_2026 A: library 'ashob' < 'aslmatn', ICU the other way
-- latin_2026 A: library 'ishoqov' < 'iş', ICU the other way
-- latin_2026 A: library 'sh' < 'sikl', ICU the other way
-- latin_2026 A: library 'çorshanbiyev' < 'çorşanbiyev', ICU the other way
-latin_2026 (option A): 625 words, 4 order differences
-  (option A: a real s + h in 2026 text, as in Ishoq or ashob, meets the 1995 contraction sh)
-latin_2026 (option B): 625 words, 0 order differences
-latin_1995 (option A): 625 words, 0 order differences
+latin_2026 (standard collation): 625 words, 0 order differences
+latin_1995 (traditional collation): 625 words, 0 order differences
 cyrillic: 598 words, 0 order differences
 
 RESULT: ok

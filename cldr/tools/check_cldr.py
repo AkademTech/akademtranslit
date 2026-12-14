@@ -67,8 +67,13 @@ def transliterator(path: Path, direction) -> icu.Transliterator:
     return icu.Transliterator.createFromRules(path.stem, load_rules(path, "tRule"), direction)
 
 
-def collator(path: Path) -> icu.RuleBasedCollator:
-    return icu.RuleBasedCollator(load_rules(path, "cr"))
+def collator(path: Path, kind: str = "standard") -> icu.RuleBasedCollator:
+    """The collation of type ``kind`` in ``path``."""
+    text = path.read_text(encoding="utf-8")
+    found = dict(re.findall(r'<collation type="([^"]+)">\s*<cr><!\[CDATA\[(.*?)\]\]></cr>', text, re.S))
+    if kind not in found:
+        raise SystemExit(f"no {kind} collation in {path}")
+    return icu.RuleBasedCollator(found[kind])
 
 
 def nfc(s: str) -> str:
@@ -458,12 +463,11 @@ def main() -> int:
     # 5. Collation.
     section("Collation against the library's sort_key")
     col = HERE / "collation"
-    uz = collator(col / "uz.xml")
+    uz = collator(col / "uz.xml", "standard")
+    uz_trad = collator(col / "uz.xml", "traditional")
     uz_cyrl = collator(col / "uz_Cyrl.xml")
-    for c in (uz, uz_cyrl):
+    for c in (uz, uz_trad, uz_cyrl):
         c.setStrength(icu.Collator.PRIMARY)
-    uz_b = collator(col / "uz_Latn_2026-option-b.xml")
-    uz_b.setStrength(icu.Collator.PRIMARY)
     singles_1995 = {x for x in at.LATIN_1995_ALPHABET if len(x) == 1}
 
     def only_alphabet(w: str, key: str) -> bool:
@@ -484,8 +488,8 @@ def main() -> int:
                 if only_alphabet(w, key):
                     words[key].add(w)
     sort_lists = {}
-    for key, c, label in (("latin_2026", uz, "A"), ("latin_2026", uz_b, "B"),
-                          ("latin_1995", uz, "A"), ("cyrillic", uz_cyrl, "")):
+    for key, c, label in (("latin_2026", uz, "standard"), ("latin_1995", uz_trad, "traditional"),
+                          ("cyrillic", uz_cyrl, "")):
         ws = sorted(words[key])
         lib = sorted(ws, key=lambda w: at.sort_key(w, key))
         cl = sorted(ws, key=c.getSortKey)
@@ -496,12 +500,9 @@ def main() -> int:
                 bad += 1
                 report.append(f"- {key} {label}: library {a!r} < {b!r}, ICU the other way")
         sort_lists[(key, label)] = cl
-        name = f"{key}" + (f" (option {label})" if label else "")
+        name = f"{key}" + (f" ({label} collation)" if label else "")
         report.append(f"{name}: {len(ws)} words, {bad} order differences")
-        if label == "A" and key == "latin_2026":
-            report.append("  (option A: a real s + h in 2026 text, as in Ishoq or ashob, meets the 1995 contraction sh)")
-        else:
-            failures += bad
+        failures += bad
     report.append("")
 
     # The test files: written with --write-tests, otherwise compared.
@@ -539,9 +540,8 @@ def main() -> int:
     files["cldr/uz-Cyrl-t-uz-Latn-2026.txt"] = cldr(tests_26_c)
     files["cldr/uz-Latn-t-uz-Cyrl.txt"] = cldr(tests_c_95)
     files["cldr/uz-Cyrl-t-uz-Latn.txt"] = cldr(tests_95_c)
-    for key, label, name in (("latin_2026", "A", "collation-uz-latn-2026-option-a.txt"),
-                             ("latin_2026", "B", "collation-uz-latn-2026-option-b.txt"),
-                             ("latin_1995", "A", "collation-uz-latn-1995.txt"),
+    for key, label, name in (("latin_2026", "standard", "collation-uz-latn-2026.txt"),
+                             ("latin_1995", "traditional", "collation-uz-latn-1995.txt"),
                              ("cyrillic", "", "collation-uz-cyrl.txt")):
         files[name] = "\n".join(sort_lists[(key, label)]) + "\n"
     out = HERE / "tests"

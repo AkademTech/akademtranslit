@@ -12,6 +12,31 @@ For terms of use, see http://www.unicode.org/copyright.html
 	</identity>
 	<collations>
 		<collation type="standard"><cr><![CDATA[
+# The Uzbek Latin alphabet of 2026 (Law No. O'RQ-1184 of 21 October 2026,
+# in force 22 April 2027): A B D E F G Ğ H I J K L M N O Ö P Q R S Ş Ç T U
+# V X Y Z, and the tutuq belgisi ʼ (U+02BC) last. The tutuq belgisi needs no
+# rule: root gives it a primary weight after the Latin letters, where the law
+# lists it (maʼno sorts after mazza and before me).
+&G<ğ<<<Ğ
+&O<ö<<<Ö
+&S<ş<<<Ş<ç<<<Ç
+# The transition: text in the 1995 orthography writes ö and ğ as oʻ and gʻ,
+# typed with U+02BB ʻ MODIFIER LETTER TURNED COMMA, U+2018 ‘ LEFT SINGLE
+# QUOTATION MARK or U+0027 APOSTROPHE (a pair of apostrophes encodes just one
+# of them). Each spelling is a tertiary variant of ö or ğ, so 1995 and 2026
+# text sort together. sh and ch do not contract: in 2026 text s + h is a real
+# sequence (Ishoq), and ş and ç are letters of their own.
+&ö<<<oʻ<<<o‘<<<o''
+&Ö<<<Oʻ<<<O‘<<<O''
+&ğ<<<gʻ<<<g‘<<<g''
+&Ğ<<<Gʻ<<<G‘<<<G''
+		]]></cr></collation>
+		<!--
+		The rules of the standard collation before the 2026 orthography,
+		unchanged: oʻ gʻ sh ch after z. For older data in the 1995
+		orthography (BCP 47: uz-u-co-trad).
+		-->
+		<collation type="traditional"><cr><![CDATA[
 # The following letters sort after z, see
 # https://en.wikipedia.org/wiki/Uzbek_alphabet#Alphabetical_order
 # Native speaker+linguists say that
@@ -28,17 +53,6 @@ For terms of use, see http://www.unicode.org/copyright.html
 <gʻ=g‘=g''<<<Gʻ=G‘=G''
 <sh<<<Sh<<<SH
 <ch<<<Ch<<<CH
-# The 2026 orthography (Law No. O'RQ-1184 of 21 October 2026, in force
-# 22 April 2027) writes the four letters above as ö, ğ, ş, ç and gives the
-# alphabet as A B D E F G Ğ H I J K L M N O Ö P Q R S Ş Ç T U V X Y Z.
-# These characters do not occur in 1995 text, so one tailoring sorts both
-# orthographies, each in its own alphabetical order.
-&g<ğ<<<Ğ
-&o<ö<<<Ö
-&s<ş<<<Ş<ç<<<Ç
-# The tutuq belgisi ʼ is not a letter: it does not change the primary order
-# (maʼno sorts next to mano, after it).
-&[last primary ignorable]<<ʼ
 		]]></cr></collation>
 	</collations>
 </ldml>

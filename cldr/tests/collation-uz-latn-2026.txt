@@ -1,6 +1,4 @@
-ʼ
 a
-ʼa
 aa
 ab
 abu
@@ -31,7 +29,6 @@ alievning
 alijon
 alişer
 aliyev
-aʼlo
 amaliy
 amikatsin
 amp
@@ -44,6 +41,7 @@ ariq
 asadullayev
 asal
 asfiksiya
+ashob
 aslmatn
 asr
 asrlar
@@ -60,8 +58,8 @@ aytsangizçi
 aytsin
 azitromitsin
 azitromitsinni
+aʼlo
 aʼzo
-ashob
 b
 ba
 bahor
@@ -196,6 +194,8 @@ intubatsiyasiz
 inyeksiya
 iphone
 isbn
+ishoq
+ishoqov
 iş
 işladi
 işlaydi
@@ -212,16 +212,14 @@ iyundagi
 iyunça
 izoleysin
 izoleytsin
-ishoq
-ishoqov
 j
 ja
 jahon
 jasur
 jild
 juda
-jurʼat
 jurnal
+jurʼat
 k
 ka
 kalsiy
@@ -271,8 +269,6 @@ lotin
 m
 ma
 makon
-maʼmur
-maʼno
 manzilida
 maqola
 maqolasi
@@ -286,6 +282,8 @@ mayda
 maydon
 mayer
 mayi
+maʼmur
+maʼno
 maʼyus
 medalyon
 meditsina
@@ -394,8 +392,8 @@ q
 qa
 qalam
 qaşqadaryo
-qatʼiy
 qator
+qatʼiy
 qaytsa
 qovun
 qöşiq
@@ -424,9 +422,9 @@ salom
 samarqand
 samdu
 samduda
+sano
 sanʼat
 sanʼatşunos
-sano
 sar
 saytida
 sement
@@ -438,6 +436,7 @@ sentabri
 sentyabr
 sentyabrda
 sex
+sh
 sikl
 siluet
 sinf
@@ -490,8 +489,8 @@ syujet
 çirçiq
 çora
 çorak
-çorşanbiyev
 çorshanbiyev
+çorşanbiyev
 çoy
 çöl
 çöqqi
@@ -504,8 +503,8 @@ tadqiqot
 talabalari
 talabasi
 tanitsa
-taʼsir
 taşkent
+taʼsir
 teatr
 telegram
 teoremasi
@@ -622,4 +621,5 @@ zamin
 zarar
 zdes
 zhasur
-sh
+ʼ
+ʼa

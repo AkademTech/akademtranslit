@@ -27,7 +27,8 @@ from .tables import (
 from .tags import _orthography
 
 # Weights: 0 for whitespace, 1-10 for the digits, 11 + k for the k-th unit of
-# the alphabet, 1000 + code point for any other letter.
+# the alphabet, then in the Latin orthographies the tutuq belgisi, and
+# 1000 + code point for any other letter.
 _SPACE = 0
 _FIRST_DIGIT = 1
 _FIRST_LETTER = 11
@@ -39,10 +40,19 @@ _ALPHABETS = {
     LATIN_2026: LATIN_2026_ALPHABET,
 }
 
-_WEIGHTS = {
-    orthography: {unit: _FIRST_LETTER + k for k, unit in enumerate(alphabet)}
-    for orthography, alphabet in _ALPHABETS.items()
-}
+# The orthographies whose alphabet ends with the tutuq belgisi: the laws on both
+# Latin alphabets list it last, after Z in 2026 and after Ch in 1995.
+_TUTUQ_LAST = (LATIN_1995, LATIN_2026)
+
+
+def _weights(orthography: str, alphabet: tuple) -> dict:
+    table = {unit: _FIRST_LETTER + k for k, unit in enumerate(alphabet)}
+    if orthography in _TUTUQ_LAST:
+        table[TUTUQ] = _FIRST_LETTER + len(alphabet)
+    return table
+
+
+_WEIGHTS = {orthography: _weights(orthography, alphabet) for orthography, alphabet in _ALPHABETS.items()}
 
 # Units longer than one character (oʻ gʻ sh ch in latin_1995), longest first.
 _COMPOUND_UNITS = {
@@ -50,7 +60,9 @@ _COMPOUND_UNITS = {
     for orthography, alphabet in _ALPHABETS.items()
 }
 
-# Letters to Unicode (ʻ ʼ ʹ are category Lm), but never weighed as letters.
+# Letters to Unicode (ʻ ʼ ʹ are category Lm), but never weighed as other
+# letters: the tutuq belgisi has its own weight in the Latin orthographies
+# (_WEIGHTS), and the rest are not counted.
 _MARKS = frozenset(APOSTROPHE_VARIANTS) | {TURNED_COMMA, TUTUQ}
 
 
@@ -81,16 +93,23 @@ def sort_key(text: str, orthography: str) -> tuple:
        is one character.
     5. Weights, in order: a run of whitespace is ``0`` (once, however long);
        the ASCII digits ``0``-``9`` are ``1``-``10``; the ``k``-th letter of
-       the orthography's alphabet is ``11 + k``; any other letter is
-       ``1000 + ord(letter)``. Everything else -- punctuation, symbols, the
-       tutuq belgisi and the other apostrophe marks -- is not counted, so the
-       whitespace on either side of it is one run.
+       the orthography's alphabet is ``11 + k``; in ``latin_1995`` and
+       ``latin_2026`` the tutuq belgisi comes next, ``11 + 28``, after ``z``
+       in 2026 and after ``ch`` in 1995, where the laws on both alphabets put
+       it (``maʼno`` sorts after ``mazza`` and before ``me``); any other
+       letter is ``1000 + ord(letter)``. Everything else is not counted, so
+       the whitespace on either side of it is one run: punctuation, symbols,
+       quotes around a word, the turned comma of ``oʻ`` and ``gʻ`` in
+       ``latin_2026`` (which reads them as ``o`` and ``g``), and in
+       ``cyrillic`` the tutuq belgisi and every other apostrophe mark.
     6. When the weights are equal, the NFC text decides, so the order is total
        and deterministic.
 
     >>> words = ["tabiat", "çaqmoq", "sabr", "şahar"]
     >>> sorted(words, key=lambda w: sort_key(w, "latin_2026"))
     ['sabr', 'şahar', 'çaqmoq', 'tabiat']
+    >>> sorted(["me", "maʼno", "mazza"], key=lambda w: sort_key(w, "latin_2026"))
+    ['mazza', 'maʼno', 'me']
     >>> words = ["shamol", "zarar", "choy", "oʻrik"]
     >>> sorted(words, key=lambda w: sort_key(w, "latin_1995"))
     ['zarar', 'oʻrik', 'shamol', 'choy']

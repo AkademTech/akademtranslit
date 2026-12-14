@@ -402,10 +402,12 @@ It puts the text in NFC, strips it, lowercases a working copy, reads the
 other input forms of `ö` and `ş` as those letters for `latin_2026`, and
 canonicalises the marks with `map_words`.
 The weights are one `0` for a run of whitespace, `1`–`10` for the digits,
-`11 + k` for the `k`-th unit of the orthography's alphabet, and
-`1000 + code point` for any other letter. In `latin_1995`, `oʻ`, `gʻ`, `sh`
-and `ch` are single units. Punctuation and the marks are not counted. The key
-is `(weights, NFC text)`, so ties are broken by the text.
+`11 + k` for the `k`-th unit of the orthography's alphabet, in `latin_1995`
+and `latin_2026` the tutuq belgisi right after the last unit (`_weights`,
+`_TUTUQ_LAST`; 0.6.0), and `1000 + code point` for any other letter. In
+`latin_1995`, `oʻ`, `gʻ`, `sh` and `ch` are single units. Punctuation, the
+other marks, and in `cyrillic` every mark, are not counted. The key is
+`(weights, NFC text)`, so ties are broken by the text.
 
 - `detect_script` (in `__init__.py`) composes the text (NFC) as `convert`
   does, then returns `cyrillic` if any character is in U+0400–U+052F, `latin_2026` if any character is in `_REFORM_LETTERS`

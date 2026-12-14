@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Fixes are released for the latest minor version only (currently 0.2.x). Older
-versions are not patched; upgrade to the latest release.
+Fixes are released for the latest release only (the newest version on PyPI);
+older versions are not patched — upgrade to the latest release.
 
 ## Reporting a vulnerability
 
