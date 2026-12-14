@@ -634,6 +634,44 @@ fix:
 - A `look-alike` letter may have been typed for `oʻ`/`gʻ` or `ö`/`ğ`, but it
   may also be the real letter of a foreign word (`Nókis`).
 
+To report some codes only, pass `codes` (0.7.0): a list, tuple, set or
+frozenset of codes of the table (`akademtranslit.checks.CODES`).
+`validate_counts` takes the same arguments and returns how many findings
+each code has, in the order of the table, without the codes that have none:
+
+```python
+>>> from akademtranslit import validate_counts
+>>> text = "Oʻzbekiston va Toshkent shahri"
+>>> validate(text, "latin_2026", codes=["digraph"])
+[(15, 23, 'digraph', 'Toşkent'), (24, 30, 'digraph', 'şahri')]
+>>> validate_counts(text, "latin_2026")
+{'latin-1995-word': 1, 'digraph': 2}
+>>> validate_counts(text, "latin_2026", codes={"digraph", "mark-form"})
+{'digraph': 2}
+>>> validate("Toshkеnt shahri", "latin_2026")  # a Cyrillic е, U+0435
+[(0, 8, 'mixed-script', 'Toshkent'), (9, 15, 'digraph', 'şahri')]
+>>> validate("Toshkеnt shahri", "latin_2026", codes=["digraph"])
+[(9, 15, 'digraph', 'şahri')]
+
+```
+
+The findings are made first and picked after, so a word still gets at most
+one, and a word whose finding is left out gets none in its place: in the
+last example the word with a Cyrillic `е` is not a `digraph`. `codes=None`,
+the default, reports every code, and an empty collection reports nothing. A
+code that is not in the table raises `ValueError`, which lists the codes;
+one string, such as `codes="digraph"`, raises `TypeError`, so that it is not
+read as its letters. In JavaScript `codes` is an option, an array or a
+`Set`, and `validateCounts` returns a plain object, its keys in the same
+order:
+
+```js
+import { validate, validateCounts } from "./akademtranslit/js/src/index.js";
+
+validate("Oʻzbekiston va Toshkent shahri", "latin_2026", {"codes": ["digraph"]}); // [[15, 23, "digraph", "Toşkent"], [24, 30, "digraph", "şahri"]]
+validateCounts("Oʻzbekiston va Toshkent shahri", "latin_2026"); // {"latin-1995-word": 1, "digraph": 2}
+```
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell
@@ -714,7 +752,8 @@ runs the same tool.
 ```text
 akademtranslit [--version] COMMAND ...
 akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon]
-akademtranslit validate  [FILE] --orthography SCRIPT [--ignore CODES] [--no-protect] [--no-lexicon] [--json]
+akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
+                         [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
 ```
@@ -729,13 +768,18 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
-  `invisible` and `decomposed` are shown as code points. `--ignore` leaves out
-  the codes it lists, separated by commas.
+  `invisible` and `decomposed` are shown as code points. `--codes` (0.7.0)
+  reports only the codes it lists, and `--ignore` leaves out the codes it
+  lists, each separated by commas; with both, the codes of `--codes` that
+  `--ignore` does not list. They are the `codes` argument of `validate`, so
+  a word whose finding is left out gets no other. `--counts` (0.7.0) writes
+  `CODE: NUMBER` for each code with a finding instead, in the order of the
+  table in "Check a text" (`validate_counts`).
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
 
-`--json` writes the findings, or the report, as JSON instead. `--no-protect`
+`--json` writes the findings, the counts or the report as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.
 `--no-lexicon` writes Cyrillic, and suggests it, by the rules alone, without
 the table of stems (`lexicon=False`).
@@ -746,7 +790,7 @@ error as `akademtranslit: warning: ...`.
 | --- | --- |
 | 0 | done; nothing found |
 | 1 | `validate` found something; or `report` found that the text does not come back, or something to check besides `separator` |
-| 2 | an error: a file that cannot be read, input that is not UTF-8, an unknown orthography, tag or code |
+| 2 | an error: a file that cannot be read, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code |
 
 ```console
 $ printf "Oʻzbekiston Respublikasi\nma'no https://shahar.uz\n" > matn.txt
@@ -755,6 +799,9 @@ $ akademtranslit convert --from latin_1995 matn.txt
 maʼno https://shahar.uz
 $ akademtranslit validate --orthography latin_1995 matn.txt
 matn.txt:2:1: mark-form: ma'no -> maʼno
+$ akademtranslit validate --orthography latin_2026 --counts matn.txt
+latin-1995-word: 1
+mark-form: 1
 $ akademtranslit report matn.txt
 words: 3
 changed: 1
@@ -1445,7 +1492,7 @@ number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
 and 0.6.1, with the quote marks around a word, is `2026.12.4`. A release
 that changes none of
-their output keeps the value; so does one that changes only what
+their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does. The table is part of the rules: a new table is
 a new value. Store it next to

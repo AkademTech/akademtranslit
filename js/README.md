@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.6.1, the same as the Python library, without its spelling
+Version 0.7.0, the same as the Python library, without its spelling
 suggestions (Python only). Not on npm: `"private": true` until a decision to
 publish.
 
@@ -16,12 +16,12 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.6.1.json`, every input and field, with the table of stems (`test/golden.test.js`) | 38,280 / 38,280 values (30 fields x 1,276 inputs) |
+| `golden/golden-0.7.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 38,280 / 38,280 values (30 fields x 1,276 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,552 / 2,552 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 21,692 / 21,692 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, and `validateCounts` and `validate` with `codes`) on every golden input | 29,348 / 29,348 |
 | the table of stems (`src/lexicon.js`): the entries and the prefixes of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
-| 61 inputs made for the places where JavaScript differs from Python, through all of the above, and 42 calls that raise | all equal |
+| 61 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `re`'s `\w`, `\d`, `\s`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
@@ -31,6 +31,7 @@ Every number below is the output of a test in this directory, run on Node
 | the fixes of 0.5.1 (a term does not start after a letter and a mark; with `caseInsensitive` a suffix follows a term only in its own case), with the tables of `tests/test_changes_0_5_1.py` (`test/changes-0.5.1.test.js`) | all equal |
 | the change of 0.6.0 (`sortKey`: the tutuq belgisi after the last letter in both Latin orthographies), with the tables of `tests/test_changes_0_6_0.py` (`test/changes-0.6.0.test.js`) | all equal |
 | the fixes of 0.6.1 (the quote marks around a word; two marks after `o` or `g` in one word; the capital of an initial-capital word at its first letter with case), with the tables of `tests/test_changes_0_6_1.py` (`test/changes-0.6.1.test.js`) | all equal |
+| the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on every golden input against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -48,7 +49,7 @@ git clone https://github.com/AkademTech/akademtranslit.git
 
 ```js
 // from a script next to the clone; any path to js/src/index.js will do
-import { convert, normalize, toCyrillic, toLatin, validate } from "./akademtranslit/js/src/index.js";
+import { convert, normalize, toCyrillic, toLatin, validate, validateCounts } from "./akademtranslit/js/src/index.js";
 
 toLatin("Тошкент давлат университети");               // "Toşkent davlat universiteti"
 toLatin("Тошкент давлат университети", "latin_1995"); // "Toshkent davlat universiteti"
@@ -61,6 +62,8 @@ convert("https://shahar.uz", "auto", "cyrillic", { protect: false }); // "ҳтт
 
 validate("Toshkent shahri", "latin_2026");
 // [[0, 8, "digraph", "Toşkent"], [9, 15, "digraph", "şahri"]]
+validateCounts("Oʻzbekiston va Toshkent shahri", "latin_2026", { codes: ["digraph", "mark-form"] });
+// { digraph: 2 }
 ```
 
 In a browser, serve `js/src/` with the page and import the same file from a
@@ -75,7 +78,7 @@ the first parts of 49 compound words (`fotoobyektiv` → фотообъекти�
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
 `package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
-`toCyrillic` and `validate`:
+`toCyrillic`, `validate` and `validateCounts`:
 
 ```js
 import { lexicon } from "./akademtranslit/js/src/lexicon.js";
@@ -104,7 +107,8 @@ which are Python only, and nothing else (`test/api.test.js`):
   `normalize`, `normalizeApostrophes`, `detectScript`, `scriptClass`,
   `scriptSpans`, `segments`, `isCyrillic`, `cyrillicLanguage`,
   `foldCyrillic`, `foldHomoglyphs`, `homoglyphSpans`, `sortKey`,
-  `validate`, `migrationReport`, `scriptForTag`, `tagForScript`;
+  `validate`, `validateCounts`, `migrationReport`, `scriptForTag`,
+  `tagForScript`;
 - constants as they are: `RULES_VERSION`, `CYRILLIC`, `LATIN_1995`,
   `LATIN_2026`, `SCRIPTS`, the three `*_ALPHABET`s, `TURNED_COMMA`, `TUTUQ`,
   `REFORM_PAIRS`, and `Protect`; `__version__` is `VERSION`.
@@ -119,7 +123,8 @@ convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon 
 toLatin(text, variant = "latin_2026", { protect })
 toCyrillic(text, { protect, lexicon })
 normalizeApostrophes(text, style = "unicode", { stripInvisible = false, stripStress = false })
-validate(text, orthography, { protect, lexicon })
+validate(text, orthography, { protect, lexicon, codes })
+validateCounts(text, orthography, { protect, lexicon, codes })
 migrationReport(text, { protect })
 segments(text, protect = true)          // positional, as in Python
 sortKey(text, orthography)              // orthography is required
@@ -148,6 +153,10 @@ keyword argument), and for a missing required argument. The same table is in
   `warning` is `"FutureWarning"` for those and `null` otherwise, and nothing
   is written to the console. This is the shape the golden file records. The
   functions that take an orthography read those two tags silently.
+- `codes` (0.7.0), Python's list, tuple, set or frozenset of codes, is an
+  array or a `Set`; `null` or left out is Python's `None`, every code.
+  `validateCounts()` returns a plain object, code -> number, with its keys
+  in Python's order, the order of the codes.
 - `migrationReport()` returns an object with Python's keys in Python's order:
   `words`, `changed`, `protected`, `round_trip`, `rules_version`, `check`,
   `result`.

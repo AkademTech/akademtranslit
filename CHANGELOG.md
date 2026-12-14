@@ -1,5 +1,84 @@
 # Changelog
 
+## 0.7.0 — 2026-12-14
+
+`validate` takes `codes`, to return the findings of some codes only, and
+`validate_counts` counts the findings by code. The conversion rules are
+those of 0.6.1: `RULES_VERSION` is still
+`uz-2026-alphabet+project-2026.12.4`.
+
+### Added
+
+- **`validate(..., codes=None)`.** An integrator shows the findings of
+  `validate` to users as a list of mistakes, but not every code: not
+  `invisible` and `decomposed`, and not `latin-1995-word` and
+  `latin-2026-word` until the target orthography is chosen. `codes=None`,
+  the default, returns every finding, as before; a list, tuple, set or
+  frozenset of codes of `akademtranslit.checks.CODES` returns the findings
+  with one of them only, in the same order; an empty one returns `[]`. The
+  findings are made first and picked after, so a word still gets at most
+  one finding, and a word whose finding is left out gets none in its place:
+  `o'zbеk` with a Cyrillic `е` is a `mixed-script` finding, and with
+  `codes=["mark-form"]` no finding at all. A code that is not in `CODES`
+  (`round-trip` and `separator` are `migration_report`'s) raises
+  `ValueError`, which lists the codes; one `str` (`codes="digraph"`),
+  another kind of collection or a code that is not a `str` raises
+  `TypeError`. Every argument is checked before the text is read.
+- **`validate_counts(text, orthography, *, protect=True, lexicon=True,
+  codes=None)`**: the number of findings of each code, as a dict with the
+  codes that have one or more, in the order of `CODES`; `{}` for empty
+  text. The arguments and the errors of `validate`.
+  `validate_counts("Oʻzbekiston va Toshkent shahri", "latin_2026")` is
+  `{'latin-1995-word': 1, 'digraph': 2}`. In `__all__`.
+- **Command line:** `validate --codes CODES` reports only the codes it
+  lists, separated by commas; with `--ignore` too, the codes of `--codes`
+  that `--ignore` does not list. `validate --counts` writes `CODE: NUMBER`
+  for each code with a finding instead, or one JSON object with `--json`;
+  the exit code is 1 when it counts a finding. `--codes` with no code
+  (`--codes ""`) is an error, exit code 2: it would check nothing and exit
+  0.
+- **JavaScript:** `validate(text, orthography, { codes })` and
+  `validateCounts(text, orthography, { codes })`, a plain object with its
+  keys in the same order. `codes` is an array or a `Set`; `null` or left
+  out is every code. `RangeError` where Python raises `ValueError`.
+  `index.d.ts`: `ValidateOptions`, `ValidateCounts`.
+
+### Changed
+
+- **CLDR data (`cldr/`): the check at 0.6.1.** `tools/check_cldr.py`, run
+  on the 0.6.1 golden vectors (1276 inputs), counted the 20 new inputs as
+  unexplained: a character transform reads `ʼ` and `ʻ` before a word as
+  letters and each of two marks after `o` or `g` by itself. The two rules
+  of 0.6.1 are now a reason of their own in every direction, and words in
+  quotes are no entries of the collation word lists, as `sort_key` reads
+  them without the quotes. The test files are made again under ICU 74.2
+  with 0.6.1: the check passes, 15 of 15 test files; `README.md` gives the
+  results at 0.6.1; `SHA256SUMS`, 27 files.
+
+### Unchanged
+
+- `convert`, `to_latin`, `to_cyrillic` and every other output: golden diff
+  0.6.1 → 0.7.0 on the same 1276 inputs, no field changes, `tags` 0 / 57,
+  `scripts` 0 / 6. `validate` without `codes` gives what it gave, so
+  `migration_report` does too.
+- `RULES_VERSION`: `uz-2026-alphabet+project-2026.12.4`. No release that
+  leaves the output of `convert`, `to_latin` and `to_cyrillic` as it was
+  changes it.
+
+### Development
+
+- `tests/test_changes_0_7_0.py`, `js/test/changes-0.7.0.test.js`, with the
+  same tables: each code alone and several, none, the kinds of collection,
+  the errors, one finding per word after the filter, and on every golden
+  input `validate` without `codes` as in `golden-0.6.1.json`, the codes
+  picking from its findings, and `validate_counts`. `tests/test_cli.py`:
+  `--codes`, `--counts`, with `--ignore` and `--json`, and the errors.
+- `js/tools/make-fixtures.py`: `validate_counts` and `validate` with
+  `codes` in each orthography on every golden input (`options`, 23
+  fields), and 24 calls with `codes` or of `validate_counts` (`traps`, 66
+  calls). JS fixtures under their 0.7.0 names; `.gitleaks.toml` allows the
+  trap fixture under that name.
+
 ## 0.6.1 — 2026-12-14
 
 `ʼ` and `ʻ` before a word are quotes, not letters of it, and two marks after

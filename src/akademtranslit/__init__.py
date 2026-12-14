@@ -83,7 +83,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.6.1"
+__version__ = "0.7.0"
 
 __all__ = [
     "CYRILLIC",

@@ -64,9 +64,9 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
 - `scripts.py` has `script_spans`, `homoglyph_spans` and `fold_homoglyphs`.
   It uses `rules` (`_WORD_RE`, `word_class`), `detection` (which letters are
   Latin and which Cyrillic) and `tables` (`HOMOGLYPHS`).
-- `checks.py` has `validate`, `migration_report` and `CODES`, the codes of
-  `validate`. It uses `apostrophes` (`_INVISIBLE_RE`), `detection`,
-  `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
+- `checks.py` has `validate`, `validate_counts`, `migration_report` and
+  `CODES`, the codes of `validate`. It uses `apostrophes` (`_INVISIBLE_RE`),
+  `detection`, `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
   `canonicalize_marks`), `scripts` (`_fold_word`), `tables`, `tags`
   (`_orthography`), `re` and `unicodedata`. It also calls `convert`, which it
   imports from the package inside the function that calls it, because the
@@ -471,6 +471,16 @@ the pieces of text between the protected spans:
 
 The findings are sorted by `(start, end, code)`.
 
+`codes` (0.7.0) is read by `_codes` into a frozenset before the text is: a
+list, tuple, set or frozenset of codes of `CODES`; a `str`, another kind of
+collection or a code that is not a `str` is a `TypeError`, an unknown code a
+`ValueError`. The steps above run as without it, and the sorted findings
+are then filtered, so a word still has at most one finding and a word whose
+finding is filtered out has none. `validate` and `validate_counts` both call
+`_validate`, so that the warning for the tag `uz` points at their caller;
+`validate_counts` counts the findings by code, in the order of `CODES`.
+`migration_report` calls `validate` without `codes`.
+
 `migration_report` converts the text to `latin_2026` and back with the same
 `protect`, takes `validate(text, "latin_1995")`, and goes over the words
 again: it counts them and the ones that change, and adds `round-trip` for a
@@ -493,10 +503,12 @@ are not translated. The library's warnings are caught with
 `ValueError` from the library, a file that cannot be read and input that is
 not UTF-8 are `argparse` errors: exit code 2. For `validate` and `report`,
 line and column are counted from the `\n` characters before each finding.
+`validate --codes` and `--ignore` make the `codes` argument of `validate`
+(0.7.0), and `--counts` calls `validate_counts` instead.
 
 ## Stability and compatibility
 
-- The public API is the 33 names in `__all__` in `__init__.py`, and the
+- The public API is the 39 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
 - `golden/` holds the output of the public functions on 1276 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
@@ -600,7 +612,8 @@ tables of `tests/test_changes_0_3_2.py`, and `js/test/readme.test.js` runs
 the JavaScript examples of the README, as `test_readme.py` runs the Python
 ones. The table of stems is `js/src/lexicon.js`, written by
 `tools/build_lexicon.py` with `lexicon_data.py`; `index.js` does not import
-it, and `convert`, `toCyrillic` and `validate` take it as `options.lexicon`.
+it, and `convert`, `toCyrillic`, `validate` and `validateCounts` take it as
+`options.lexicon`.
 The JS tests that compare with Python's output pass it, since Python uses it
 by default; `options-<version>.json` holds Python's `lexicon=False` output,
 which the port gives without it. The spelling suggestions of 0.5.0
