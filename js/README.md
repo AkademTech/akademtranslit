@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.5.1, the same as the Python library, without its spelling
+Version 0.6.0, the same as the Python library, without its spelling
 suggestions (Python only). Not on npm: `"private": true` until a decision to
 publish.
 
@@ -16,7 +16,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.5.1.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
+| `golden/golden-0.6.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 37,680 / 37,680 values (30 fields x 1,256 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,512 / 2,512 |
 | calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, and Python's `lexicon=False`, the port's default) on every golden input | 21,352 / 21,352 |
@@ -29,6 +29,7 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.4.1 (`ts` before `-simon` and `-siz`, the shorter stems and the medical stems of the table, five words after a Roman numeral, `.int`), with the tables of `tests/test_changes_0_4_1.py`, and every medical stem of `evaluation/medical-2026-12/` (`test/changes-0.4.1.test.js`) | all equal |
 | the changes of 0.5.0 (the review of the table and the first parts of compounds, a suffix after a token that ends in a digit or two capitals or after a term, a Roman numeral of `I`, `V` and `X` with a suffix, words with a letter Uzbek does not have (`c`, `w`, `ó`...), `caseInsensitive`), with the tables of `tests/test_changes_0_5_0.py`, and every row of `evaluation/lexicon-review-2026-12/` (`test/changes-0.5.0.test.js`) | all equal |
 | the fixes of 0.5.1 (a term does not start after a letter and a mark; with `caseInsensitive` a suffix follows a term only in its own case), with the tables of `tests/test_changes_0_5_1.py` (`test/changes-0.5.1.test.js`) | all equal |
+| the change of 0.6.0 (`sortKey`: the tutuq belgisi after the last letter in both Latin orthographies), with the tables of `tests/test_changes_0_6_0.py` (`test/changes-0.6.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`

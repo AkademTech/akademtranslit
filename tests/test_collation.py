@@ -81,8 +81,11 @@ def test_latin_1995_apostrophe_variants_have_one_primary_key():
     assert primary("ma'no", LATIN_1995) == primary("maʼno", LATIN_1995)
 
 
-def test_the_tutuq_belgisi_is_not_counted():
-    assert primary("maʼno", LATIN_1995) == primary("mano", LATIN_1995)
+@pytest.mark.parametrize("orthography", [LATIN_1995, LATIN_2026])
+def test_the_tutuq_belgisi_sorts_after_the_letters(orthography):
+    # Until 0.6.0 it was not counted: maʼno had the key of mano.
+    assert primary("maʼno", orthography) != primary("mano", orthography)
+    assert_sorts(["mano", "mazza", "maʼno", "me"], orthography)
 
 
 # --- cyrillic ----------------------------------------------------------------

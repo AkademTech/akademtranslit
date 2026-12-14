@@ -482,6 +482,8 @@ sorts differently in different orthographies.
 >>> from akademtranslit import sort_key
 >>> sorted(["tabiat", "çaqmoq", "sabr", "şahar"], key=lambda w: sort_key(w, "latin_2026"))
 ['sabr', 'şahar', 'çaqmoq', 'tabiat']
+>>> sorted(["me", "maʼno", "mazza"], key=lambda w: sort_key(w, "latin_2026"))
+['mazza', 'maʼno', 'me']
 >>> sorted(["choy", "shamol", "zarar", "oʻrik", "gʻoz"], key=lambda w: sort_key(w, "latin_1995"))
 ['zarar', 'oʻrik', 'gʻoz', 'shamol', 'choy']
 >>> sorted(["ҳаво", "ғоз", "ялпиз", "қовун", "ўрик"], key=lambda w: sort_key(w, "cyrillic"))
@@ -490,10 +492,14 @@ sorts differently in different orthographies.
 ```
 
 In `latin_1995`, `oʻ`, `gʻ`, `sh` and `ch` are single letters after `z`, while
-a separated `sʼh` is two: `Isʼhoq` sorts before `Ishonch`. Whitespace sorts
-before digits, digits before letters, and letters outside the alphabet after
-it; punctuation and the tutuq belgisi are not counted. When two keys tie on
-letters, the text itself decides, so the order is total.
+a separated `sʼh` is two: `Isʼhoq` sorts before `Ishonch`. The tutuq belgisi
+sorts after every letter of the alphabet — after `z` in `latin_2026`, after
+`ch` in `latin_1995` — where the laws on both alphabets list it: `maʼno` comes
+after `mazza` and before `me` (before 0.6.0 it was not counted, and `maʼno`
+sorted next to `mano`). Whitespace sorts before digits, digits before
+letters, and letters outside the alphabet after the tutuq belgisi;
+punctuation is not counted. When two keys tie on letters, the text itself
+decides, so the order is total.
 
 ### Put the apostrophes in one form
 
@@ -789,7 +795,8 @@ The three alphabets, in their alphabetical order, are exposed as
 | `cyrillic` (35) | А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Ъ Ь Э Ю Я Ў Қ Ғ Ҳ |
 
 The tutuq belgisi `ʼ` belongs to both Latin alphabets but is not a letter: it
-is a separate sign, `TUTUQ`, and is in neither list.
+is a separate sign, `TUTUQ`, and is in neither list. Both laws list it last,
+and `sort_key` sorts it there, after the last letter.
 
 | Sound | `cyrillic` | `latin_1995` | `latin_2026` |
 | --- | --- | --- | --- |
@@ -1432,7 +1439,8 @@ number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, and 0.5.0 is
 `2026.12.3`. A release that changes none of
 their output keeps the value; so does one that changes only what
-`Protect(terms=...)` keeps, as 0.5.1 does. The table is part of the rules: a new table is
+`Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
+as 0.6.0 does. The table is part of the rules: a new table is
 a new value. Store it next to
 converted text to know which rules produced it.
 
