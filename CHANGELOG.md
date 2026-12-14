@@ -1,5 +1,93 @@
 # Changelog
 
+## 0.6.1 — 2026-12-14
+
+`ʼ` and `ʻ` before a word are quotes, not letters of it, and two marks after
+`o` or `g` are one word. `convert`, `to_latin` and `to_cyrillic` change on
+such text, so `RULES_VERSION` is `uz-2026-alphabet+project-2026.12.4`.
+`normalize` is unchanged.
+
+### Fixed
+
+- **`ʼ` and `ʻ` around a word are quotes.** An integrator reported that a
+  word in quotes written with `ʼ` (U+02BC) or `ʻ` (U+02BB), as typed or as
+  a normalizer that turns `'` into `ʼ` writes it, was misread: the two are
+  letters to Unicode (category Lm), so the word took them in. `ʼЕрʼ` gave
+  `ʼerʼ`, `ʻТошкентʻ` gave `ʼtoshkentʼ`, `ʼYerʼ dedi` gave `Ъеръ деди` and
+  `ʼjamʼʼ` gave `ъжамъъ`; now `ʼYerʼ`, `ʻToshkentʻ`, `ʼЕрʼ деди` and
+  `ʼжамъʼ`. The marks before the first letter of a word (any of
+  `APOSTROPHE_VARIANTS`) are not part of it and stay as they are: an Uzbek
+  word does not begin with the tutuq belgisi or `ʻ`. A mark after the last
+  letter still is (`jamʼ`, `boʻ`), except that where marks open the word, as
+  many of the same mark at its end close it, outermost first: `ʼjamʼʼ` is
+  `ʼ` + `jamʼ` + `ʼ`, while `ʼЕрʻ` and `Ерʼ` keep their last mark. Every
+  function that splits text into words reads them so: `convert` in all
+  directions and with `source="auto"`, `validate`, `migration_report`,
+  `suggest_spelling`, `apply_spelling`, `script_spans`, `homoglyph_spans`,
+  `normalize_apostrophes` (`ʼRadioʼ` stays; it gave `ʼRadioʻ`) and
+  `sort_key`, which does not count the quotes (`ʼmanoʼ` sorts as `mano`).
+  As before: `'Yer' dedi` → `'Ер' деди`, `‘Oʻzbekiston’` → `‘Ўзбекистон’`,
+  `«jamʼ»` → `«жамъ»`, and a mark with no letter after it, which is the
+  tutuq belgisi on its own (`ʼ` → `ъ`, and so `ʼ2026ʼ` → `ъ2026ъ`). The rule
+  looks at one word: a quote around two keeps its closing mark in the last
+  (`ʼV asrʼ` → `ʼV асръ`).
+- **Two marks after `o` or `g` are one word.** `moʻʼjiza` is often typed
+  `mo''jiza` or `mo‘’jiza`: `oʻ` and the tutuq belgisi. The word was cut
+  after the first mark: `мў'жиза`, `moʻ'jiza`, `mö'jiza`. Now the two marks
+  before a letter are the turned comma and the tutuq belgisi in one word:
+  `мўъжиза`, `moʻʼjiza`, `möʼjiza`, and `validate` reports the whole word.
+  `normalize_apostrophes` writes them `ʻʼ`, or `''` with `style="ascii"`
+  (which left `moʻʼjiza` as it was before). One mark (`maʼno`, `oʻzbek`),
+  marks at the end of a word, `moʻʼjiza` itself and `мўъжиза` → `moʻjiza`
+  are as before.
+- **An initial capital goes on the first letter with case.** `apply_case`
+  made the first character of the result a capital, though it may have no
+  case: `𝐀Ş` (U+1D400 is a letter without case) gave `𝐀ş`, now `𝐀Ş`.
+
+### Unchanged
+
+- `normalize`: its output does not change in a patch release, so it reads
+  the words as 0.6.0 did, quotes included: `normalize("ʼЕрʼ")` is still
+  `er`.
+
+### Output changes
+
+Golden diff 0.6.0 → 0.6.1: on the 1256 inputs of 0.6.0 no field changes.
+`golden/inputs.json` gains 20 inputs, c1257–c1276: the reported rows, the
+edges of the rule and the two marks after `o` or `g`. On 18 of them 0.6.1
+differs from 0.6.0, in the conversion fields, `to_ascii`, the Latin sort
+keys, `script_spans`, `validate` and `normalize_apostrophes`; `normalize`
+is the same on all 20. The golden files of 0.1.1 to 0.6.0 are made again
+from their tags with the new inputs; their results on the earlier inputs
+are unchanged. On the lex.uz word pairs (`tools/evaluate.py`, against
+0.6.0) both directions are the same, form for form: Latin → Cyrillic
+104,288 of 105,832 forms (98.54 %).
+
+### Known
+
+- Words written in two scripts: `IgЕ` (Latin with a Cyrillic `Е`) →
+  `IgYe`; `Оʼзбек` (a Cyrillic `О`) → `Oʼzbek`.
+- An ASCII closing quote after `o` or `g` reads as the turned comma:
+  `'ma'no'` → `'маънў`.
+- `ts` and `s` in foreign proper names become `ц`: `Botsvana` → `Боцвана`,
+  and `Prinsipi` → `Принципи` through the table of stems.
+
+### JavaScript
+
+- The same three fixes, byte for byte with the Python library on the
+  golden vectors and the fixtures.
+
+### Development
+
+- `tests/test_changes_0_6_1.py`, `js/test/changes-0.6.1.test.js`: the
+  reported rows, the edges, every mark, the two marks after `o` or `g`,
+  what stays as it was, and each function that splits words. JS fixtures
+  under their 0.6.1 names: `traps` changes in j061 (marks before two of its
+  words) and, by the capital rule, in j005, j028, j041 and j054 (`𝐀` and
+  `𝐁` before a capital); `migration` and `options` gain the new inputs.
+  `test_changes_0_3_2.py` checks that its inputs are in a row, no longer
+  that they are the last.
+
 ## 0.6.0 — 2026-12-14
 
 The tutuq belgisi now sorts after the letters in `sort_key`; the collation

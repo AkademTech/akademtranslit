@@ -1287,6 +1287,12 @@ modifier apostrophe) is the tutuq belgisi. Most people type both as a plain
 `'`, so the library recovers the distinction from context: after `o` or `g` the
 mark is a turned comma, elsewhere it is the tutuq belgisi.
 
+A mark before the first letter of a word is a quote, not part of the word,
+and so is the same mark after its last letter when one opens it: `ʼЕрʼ`
+gives `ʼYerʼ`, while `jamʼ` keeps its tutuq belgisi, and two marks after `o`
+or `g` are `oʻ` and the tutuq belgisi in one word (`mo''jiza` → `moʻʼjiza`;
+both since 0.6.1).
+
 Input accepts eight characters for either mark: `ʻ` U+02BB, `ʼ` U+02BC, `’`
 U+2019, `‘` U+2018, `´` U+00B4, `ʹ` U+02B9, `'` U+0027 and `` ` `` U+0060.
 Conversion always emits the canonical two, which makes it idempotent and its
@@ -1426,7 +1432,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.3'
+'uz-2026-alphabet+project-2026.12.4'
 
 ```
 
@@ -1436,8 +1442,9 @@ it is this project's rule set, named by the year and month of the release that
 last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
 number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
-with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, and 0.5.0 is
-`2026.12.3`. A release that changes none of
+with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
+and 0.6.1, with the quote marks around a word, is `2026.12.4`. A release
+that changes none of
 their output keeps the value; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does. The table is part of the rules: a new table is

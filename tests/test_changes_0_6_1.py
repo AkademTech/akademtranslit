@@ -32,6 +32,9 @@ JavaScript port.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
 from akademtranslit import (
@@ -49,6 +52,8 @@ from akademtranslit import (
     script_spans,
     sort_key,
     suggest_spelling,
+    to_cyrillic,
+    to_latin,
     validate,
 )
 from akademtranslit import rules
@@ -308,6 +313,56 @@ def test_sort_key_does_not_count_the_quotes(orthography):
     assert primary("ʼjamʼʼ") == primary("jamʼ")
     assert primary("ʼ") == (39,)  # the tutuq belgisi on its own, as in 0.6.0
     assert primary("a ʼ b") == (11, 0, 39, 0, 12)
+
+
+# --- the golden inputs of 0.6.1 ----------------------------------------------------------
+
+GOLDEN_INPUTS = Path(__file__).resolve().parent.parent / "golden" / "inputs.json"
+
+# id -> (text, tags, (to_cyrillic, to_latin_1995, to_latin_2026)).
+NEW_INPUTS = {
+    "c1257": ("ʼЕрʼ", ["quotes-0.6.1", "consumer-report", "cyrillic"], ("ʼЕрʼ", "ʼYerʼ", "ʼYerʼ")),
+    "c1258": ("ʼМоскваʼ", ["quotes-0.6.1", "consumer-report", "cyrillic"], ("ʼМоскваʼ", "ʼMoskvaʼ", "ʼMoskvaʼ")),
+    "c1259": ("ʻТошкентʻ", ["quotes-0.6.1", "consumer-report", "cyrillic"],
+              ("ʻТошкентʻ", "ʻToshkentʻ", "ʻToşkentʻ")),
+    "c1260": ("ʼYerʼ", ["quotes-0.6.1", "consumer-report", "latin_1995"], ("ʼЕрʼ", "ʼYerʼ", "ʼYerʼ")),
+    "c1261": ("ʼYerʼ dedi", ["quotes-0.6.1", "consumer-report", "latin_1995"],
+              ("ʼЕрʼ деди", "ʼYerʼ dedi", "ʼYerʼ dedi")),
+    "c1262": ("ʻYerʻ dedi", ["quotes-0.6.1", "consumer-report", "latin_1995"],
+              ("ʻЕрʻ деди", "ʻYerʻ dedi", "ʻYerʻ dedi")),
+    "c1263": ("ʼjamʼʼ", ["quotes-0.6.1", "consumer-report", "latin_1995"], ("ʼжамъʼ", "ʼjamʼʼ", "ʼjamʼʼ")),
+    "c1264": ("ʼжамъʼ", ["quotes-0.6.1", "consumer-report", "cyrillic"], ("ʼжамъʼ", "ʼjamʼʼ", "ʼjamʼʼ")),
+    "c1265": ("ʼʼЕрʼʼ", ["quotes-0.6.1", "cyrillic"], ("ʼʼЕрʼʼ", "ʼʼYerʼʼ", "ʼʼYerʼʼ")),
+    "c1266": ("ʼЕр", ["quotes-0.6.1", "cyrillic"], ("ʼЕр", "ʼYer", "ʼYer")),
+    "c1267": ("Ерʼ", ["quotes-0.6.1", "cyrillic"], ("Ерʼ", "Yerʼ", "Yerʼ")),
+    "c1268": ("ʼЕрʻ", ["quotes-0.6.1", "cyrillic"], ("ʼЕрʼ", "ʼYerʼ", "ʼYerʼ")),
+    "c1269": ("(ʼЕрʼ)", ["quotes-0.6.1", "cyrillic"], ("(ʼЕрʼ)", "(ʼYerʼ)", "(ʼYerʼ)")),
+    "c1270": ("ʼ2026ʼ", ["quotes-0.6.1", "latin_1995"], ("ъ2026ъ", "ʼ2026ʼ", "ʼ2026ʼ")),
+    "c1271": ("ʼЎЗБЕКИСТОНʼ", ["quotes-0.6.1", "cyrillic"],
+              ("ʼЎЗБЕКИСТОНʼ", "ʼOʻZBEKISTONʼ", "ʼÖZBEKISTONʼ")),
+    "c1272": ("ʼЕрʼ https://example.com/ʼЕрʼ", ["quotes-0.6.1", "url", "cyrillic"],
+              ("ʼЕрʼ https://example.com/ʼЕрʼ", "ʼYerʼ https://example.com/ʼЕрʼ",
+               "ʼYerʼ https://example.com/ʼЕрʼ")),
+    "c1273": ("mo''jiza", ["two-marks-0.6.1", "latin_1995"], ("мўъжиза", "moʻʼjiza", "möʼjiza")),
+    "c1274": ("mo‘’jiza", ["two-marks-0.6.1", "latin_1995"], ("мўъжиза", "moʻʼjiza", "möʼjiza")),
+    "c1275": ("Mo''tabar", ["two-marks-0.6.1", "latin_1995"], ("Мўътабар", "Moʻʼtabar", "Möʼtabar")),
+    "c1276": ("mo''tadil", ["two-marks-0.6.1", "latin_1995"], ("мўътадил", "moʻʼtadil", "möʼtadil")),
+}
+
+
+def test_the_new_inputs_are_golden_inputs():
+    doc = json.loads(GOLDEN_INPUTS.read_bytes().decode("utf-8"))
+    cases = {case["id"]: case for case in doc["cases"]}
+    assert [case["id"] for case in doc["cases"]][-len(NEW_INPUTS):] == list(NEW_INPUTS)
+    assert {i: (cases[i]["text"], cases[i]["tags"]) for i in NEW_INPUTS} == {
+        i: (text, tags) for i, (text, tags, _) in NEW_INPUTS.items()
+    }
+
+
+@pytest.mark.parametrize("case_id", sorted(NEW_INPUTS))
+def test_the_new_inputs_convert(case_id):
+    text, _, expected = NEW_INPUTS[case_id]
+    assert (to_cyrillic(text), to_latin(text, LATIN_1995), to_latin(text)) == expected
 
 
 def test_normalize_is_as_in_0_6_0():
