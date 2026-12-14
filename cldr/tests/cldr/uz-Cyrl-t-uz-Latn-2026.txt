@@ -660,3 +660,18 @@ V – VI asrlar, V - VI asrlar	В – ВИ асрлар, В - ВИ асрлар
 I VA II JAHON URUŞLARI	И ВА ИИ ЖАҲОН УРУШЛАРИ
 X – nomaʼlum, V – tezlik	Х – номаълум, В – тезлик
 Nikolay I, V harfi	Николай И, В ҳарфи
+ʼYerʼ	ЪЕръ
+ʼMoskvaʼ	ЪМоскваъ
+ʻToşkentʻ	ʻТошкентʻ
+ʼYerʼ dedi	ЪЕръ деди
+ʻYerʻ dedi	ʻЕрʻ деди
+ʼjamʼʼ	ъжамъъ
+ʼʼYerʼʼ	ЪЪЕръъ
+ʼYer	ЪЕр
+Yerʼ	Еръ
+(ʼYerʼ)	(ЪЕръ)
+ʼ2026ʼ	Ъ2026Ъ
+ʼÖZBEKISTONʼ	ЪЎЗБЕКИСТОНЪ
+möʼjiza	мўъжиза
+Möʼtabar	Мўътабар
+möʼtadil	мўътадил

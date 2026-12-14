@@ -648,3 +648,12 @@ V – VI asrlar, V - VI asrlar	V – VI asrlar, V - VI asrlar
 I VA II JAHON URUSHLARI	I VA II JAHON URUŞLARI
 X – nomaʼlum, V – tezlik	X – nomaʼlum, V – tezlik
 Nikolay I, V harfi	Nikolay I, V harfi
+ʼYerʼ	ʼYerʼ
+ʼYerʼ dedi	ʼYerʼ dedi
+ʻYerʻ dedi	ʻYerʻ dedi
+ʼjamʼʼ	ʼjamʼʼ
+ʼ2026ʼ	ʼ2026ʼ
+mo''jiza	möʼjiza
+mo‘’jiza	möʼjiza
+Mo''tabar	Möʼtabar
+mo''tadil	möʼtadil

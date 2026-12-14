@@ -1,15 +1,15 @@
-ICU 74.2, Unicode 15.1, akademtranslit 0.6.0, 1256 golden inputs, 666 inputs in the 2026 orthography (golden and derived)
+ICU 74.2, Unicode 15.1, akademtranslit 0.6.1, 1276 golden inputs, 681 inputs in the 2026 orthography (golden and derived)
 
 ## 1995 -> 2026 and 2026 -> 1995 against the library
 - 1995->2026 c0339 [a lone mark outside a word]: 'ʻ' -> CLDR 'ʻ', library 'ʼ'
 - 1995->2026 c1154 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: "McDonald's va iPhone, YouTube" -> CLDR 'McDonaldʼs va iPhone, YouTube', library "McDonald's va iPhone, YouTube"
-1995->2026: 663 inputs, 2 differ — a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
+1995->2026: 672 inputs, 2 differ — a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
 - 2026->1995 c1181 [ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995]: 'Toshkent va Tōkyō' -> CLDR 'Tosʼhkent va Toʻkyoʻ', library 'Toshkent va Toʻkyoʻ'
 - 2026->1995 dc1154 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: "McDonald's va iPhone, YouTube" -> CLDR 'McDonaldʼs va iPhone, YouTube', library "McDonald's va iPhone, YouTube"
-2026->1995: 666 inputs, 2 differ — ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
+2026->1995: 681 inputs, 2 differ — ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
 
 ## Cyrillic -> 2026
-inputs: 456
+inputs: 466
 differs from existing uz_Cyrl-uz_Latn + 1995->2026: 15
 - c0022: 'Е' -> new 'Ye', via existing 'YE'
 - c0026: 'Ё' -> new 'Yo', via existing 'YO'
@@ -26,7 +26,7 @@ differs from existing uz_Cyrl-uz_Latn + 1995->2026: 15
 - c1136: 'павильон' -> new 'pavilyon', via existing 'pavilon'
 - c1137: 'почтальонлар' -> new 'poçtalyonlar', via existing 'poçtalonlar'
 - c1138: 'медальон' -> new 'medalyon', via existing 'medalon'
-differs from the library: 55 — ц: library ts/s by position, CLDR ts: 33, ъ: library drops it before е ё ю я after a consonant and after ў: 9, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 7, letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them: 6
+differs from the library: 56 — ц: library ts/s by position, CLDR ts: 33, ъ: library drops it before е ё ю я after a consonant and after ў: 9, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 7, letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them: 6, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 1
 - c0093 [ц: library ts/s by position, CLDR ts]: 'ц' -> CLDR 'ts', library 's'
 - c0094 [ц: library ts/s by position, CLDR ts]: 'Ц' -> CLDR 'Ts', library 'S'
 - c0423 [ц: library ts/s by position, CLDR ts]: 'вакцина' -> CLDR 'vaktsina', library 'vaksina'
@@ -82,10 +82,11 @@ differs from the library: 55 — ц: library ts/s by position, CLDR ts: 33, ъ: 
 - c1223 [ц: library ts/s by position, CLDR ts]: 'ненецлар, шприцни, ненецларнинг, шприцдаги' -> CLDR 'nenetslar, şpritsni, nenetslarning, şpritsdagi', library 'neneslar, şprisni, neneslarning, şprisdagi'
 - c1224 [ц: library ts/s by position, CLDR ts]: 'лицей, боцман, плацдарм, пицца, шприци' -> CLDR 'litsey, botsman, platsdarm, pitstsa, şpritsi', library 'litsey, botsman, platsdarm, pitssa, şpritsi'
 - c1225 [ц: library ts/s by position, CLDR ts]: 'МАРГАНЕЦ, Марганец' -> CLDR 'MARGANETS, Marganets', library 'MARGANES, Marganes'
+- c1268 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼЕрʻ' -> CLDR 'ʼYerʻ', library 'ʼYerʼ'
   (expected: с + ҳ, which the existing transform writes as the digraph sh; ь before о, now y; and a single capital Е Ё Ю Я Ц, now Ye Yo Yu Ya Ts)
 
 ## Round trips
-Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyrillic -> 1995 -> Cyrillic: 296)
+Cyrillic -> 2026 -> Cyrillic: 372 of 466 come back unchanged (the existing Cyrillic -> 1995 -> Cyrillic: 296)
 - c0105: 'ъ' -> 'ʼ' -> 'Ъ' (existing 1995 round trip: 'Ъ')
 - c0109: 'ь' -> '' -> '' (existing 1995 round trip: '')
 - c0110: 'Ь' -> '' -> '' (existing 1995 round trip: '')
@@ -171,8 +172,17 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - c1198: 'СЕНТЯБРЬ, СЕНТЯБРда' -> 'SENTYABR, SENTYABRda' -> 'СЕНТЯБР, СЕНТЯБРда' (existing 1995 round trip: 'СЭНТЯБР, СЭНТЯБРда')
 - c1204: '1956 йил 22 сентябрь' -> '1956 yil 22 sentyabr' -> '1956 йил 22 сентябр' (existing 1995 round trip: '1956 йил 22 сэнтябр')
 - c1211: '1956\xa0йил 22\xa0сентябрь' -> '1956\xa0yil 22\xa0sentyabr' -> '1956\xa0йил 22\xa0сентябр' (existing 1995 round trip: '1956\xa0йил 22\xa0сэнтябр')
+- c1257: 'ʼЕрʼ' -> 'ʼYerʼ' -> 'ЪЕръ' (existing 1995 round trip: 'ЪЕръ')
+- c1258: 'ʼМоскваʼ' -> 'ʼMoskvaʼ' -> 'ЪМоскваъ' (existing 1995 round trip: 'ЪМоскваъ')
+- c1264: 'ʼжамъʼ' -> 'ʼjamʼʼ' -> 'ъжамъъ' (existing 1995 round trip: 'ъжамъъ')
+- c1265: 'ʼʼЕрʼʼ' -> 'ʼʼYerʼʼ' -> 'ЪЪЕръъ' (existing 1995 round trip: 'ЪЪЕръъ')
+- c1266: 'ʼЕр' -> 'ʼYer' -> 'ЪЕр' (existing 1995 round trip: 'ЪЕр')
+- c1267: 'Ерʼ' -> 'Yerʼ' -> 'Еръ' (existing 1995 round trip: 'Еръ')
+- c1268: 'ʼЕрʻ' -> 'ʼYerʻ' -> 'ЪЕрʻ' (existing 1995 round trip: 'ЪЕрʻ')
+- c1269: '(ʼЕрʼ)' -> '(ʼYerʼ)' -> '(ЪЕръ)' (existing 1995 round trip: '(ЪЕръ)')
+- c1271: 'ʼЎЗБЕКИСТОНʼ' -> 'ʼÖZBEKISTONʼ' -> 'ЪЎЗБЕКИСТОНЪ' (existing 1995 round trip: 'ЪЎЗБЭКИСТОНЪ')
 - 2026 round trip dc1154 [an apostrophe written ', which the transforms write ʼ]: "McDonald's va iPhone, YouTube" -> 'McDonaldʼs va iPhone, YouTube' -> 'McDonaldʼs va iPhone, YouTube'
-2026 -> 1995 -> 2026: 654 of 666 come back unchanged; 11 more are the spellings ō ǒ ș, which come back as ö ş; 1 more: an apostrophe written ', which comes back as ʼ
+2026 -> 1995 -> 2026: 669 of 681 come back unchanged; 11 more are the spellings ō ǒ ș, which come back as ö ş; 1 more: an apostrophe written ', which comes back as ʼ
 
 ## 2026 -> Cyrillic
 - c1181 [ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995]: 'Toshkent va Tōkyō' -> CLDR 'Тосҳкент ва Тўкйў', library 'Тошкент ва Тўкйў'
@@ -297,7 +307,16 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - dc1246 [dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have]: 'I Xalqaro ilmiy-amaliy konferensiya' -> CLDR 'И Халқаро илмий-амалий конференсия', library 'I Халқаро илмий-амалий конференсия'
 - dc1253 [dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have]: 'V – VI asrlar, V - VI asrlar' -> CLDR 'В – ВИ асрлар, В - ВИ асрлар', library 'V – VI асрлар, V - VI асрлар'
 - dc1254 [dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have]: 'I VA II JAHON URUŞLARI' -> CLDR 'И ВА ИИ ЖАҲОН УРУШЛАРИ', library 'I ВА II ЖАҲОН УРУШЛАРИ'
-2026 -> Cyrillic: 666 inputs, 122 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 58, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 43, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 10, letters outside the Uzbek alphabet: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters; and dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 1
+- dc1257 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼYerʼ' -> CLDR 'ЪЕръ', library 'ʼЕрʼ'
+- dc1258 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼMoskvaʼ' -> CLDR 'ЪМоскваъ', library 'ʼМоскваʼ'
+- dc1261 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼYerʼ dedi' -> CLDR 'ЪЕръ деди', library 'ʼЕрʼ деди'
+- dc1263 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼjamʼʼ' -> CLDR 'ъжамъъ', library 'ʼжамъʼ'
+- dc1265 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼʼYerʼʼ' -> CLDR 'ЪЪЕръъ', library 'ʼʼЕрʼʼ'
+- dc1266 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼYer' -> CLDR 'ЪЕр', library 'ʼЕр'
+- dc1269 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: '(ʼYerʼ)' -> CLDR '(ЪЕръ)', library '(ʼЕрʼ)'
+- dc1270 [case]: 'ʼ2026ʼ' -> CLDR 'Ъ2026Ъ', library 'ъ2026ъ'
+- dc1271 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼÖZBEKISTONʼ' -> CLDR 'ЪЎЗБЕКИСТОНЪ', library 'ʼЎЗБЕКИСТОНʼ'
+2026 -> Cyrillic: 681 inputs, 131 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 58, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 43, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 10, letters outside the Uzbek alphabet: 8, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters; and dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 1, case: 1
 
 ## Ticket 1: proposed/uz_Cyrl-uz_Latn.xml (1995) against the existing transform
 - Cyrillic -> 1995 c0022 [4: a capital written with two letters]: 'Е' -> existing 'YE', proposed 'Ye'
@@ -318,8 +337,8 @@ Cyrillic -> 2026 -> Cyrillic: 371 of 456 come back unchanged (the existing Cyril
 - Cyrillic -> 1995 c1137 [6: ь before о]: 'почтальонлар' -> existing 'pochtalonlar', proposed 'pochtalyonlar'
 - Cyrillic -> 1995 c1138 [6: ь before о]: 'медальон' -> existing 'medalon', proposed 'medalyon'
 - Cyrillic -> 1995 c1177 [4: a capital written with two letters]: 'АҚШда ва МЧЖнинг' -> existing 'AQShda va MCHJning', proposed 'AQSHda va MCHJning'
-Cyrillic -> 1995: 456 inputs, 18 differ from the existing transform — 3: с + ҳ: 4, 4: a capital written with two letters: 8, 6: ь before о: 6
-Cyrillic -> 1995 -> Cyrillic: existing 296 of 456 come back unchanged, proposed 368 of 456
+Cyrillic -> 1995: 466 inputs, 18 differ from the existing transform — 3: с + ҳ: 4, 4: a capital written with two letters: 8, 6: ь before о: 6
+Cyrillic -> 1995 -> Cyrillic: existing 296 of 466 come back unchanged, proposed 369 of 466
 - 1995 -> Cyrillic c0155 [1: e after a consonant]: 'kecha' -> existing 'кэча', proposed 'кеча'
 - 1995 -> Cyrillic c0156 [1: e after a consonant]: 'KECHA' -> existing 'КЭЧА', proposed 'КЕЧА'
 - 1995 -> Cyrillic c0179 [1: e after a consonant]: 'bekat' -> existing 'бэкат', proposed 'бекат'
@@ -530,12 +549,18 @@ Cyrillic -> 1995 -> Cyrillic: existing 296 of 456 come back unchanged, proposed 
 - 1995 -> Cyrillic c1243 [1: e after a consonant]: 'I kvartal, I semestr, I smenada' -> existing 'И квартал, И сэмэстр, И смэнада', proposed 'И квартал, И семестр, И сменада'
 - 1995 -> Cyrillic c1246 [1: e after a consonant]: 'I Xalqaro ilmiy-amaliy konferensiya' -> existing 'И Халқаро илмий-амалий конфэрэнсия', proposed 'И Халқаро илмий-амалий конференсия'
 - 1995 -> Cyrillic c1255 [1: e after a consonant]: 'X – nomaʼlum, V – tezlik' -> existing 'Х – номаълум, В – тэзлик', proposed 'Х – номаълум, В – тезлик'
-1995 -> Cyrillic: 639 inputs with letters, 210 differ from the existing transform — 1: e after a consonant: 121, 2: y before oʻ: 7, 3: s + ʼ + h: 5, 5: an apostrophe after o or g: 77
-э where the library writes е (defect 1): existing 139 of 639, proposed 0 of 639
+- 1995 -> Cyrillic c1261 [1: e after a consonant]: 'ʼYerʼ dedi' -> existing 'ЪЕръ дэди', proposed 'ЪЕръ деди'
+- 1995 -> Cyrillic c1262 [1: e after a consonant]: 'ʻYerʻ dedi' -> existing 'ʻЕрʻ дэди', proposed 'ʻЕрʻ деди'
+- 1995 -> Cyrillic c1273 [5: an apostrophe after o or g]: "mo''jiza" -> existing "мо''жиза", proposed "мў'жиза"
+- 1995 -> Cyrillic c1274 [5: an apostrophe after o or g]: 'mo‘’jiza' -> existing 'мо‘’жиза', proposed 'мў’жиза'
+- 1995 -> Cyrillic c1275 [5: an apostrophe after o or g]: "Mo''tabar" -> existing "Мо''табар", proposed "Мў'табар"
+- 1995 -> Cyrillic c1276 [5: an apostrophe after o or g]: "mo''tadil" -> existing "мо''тадил", proposed "мў'тадил"
+1995 -> Cyrillic: 648 inputs with letters, 216 differ from the existing transform — 1: e after a consonant: 123, 2: y before oʻ: 7, 3: s + ʼ + h: 5, 5: an apostrophe after o or g: 81
+э where the library writes е (defect 1): existing 141 of 648, proposed 0 of 648
 
 ## Collation against the library's sort_key
-latin_2026 (standard collation): 625 words, 0 order differences
-latin_1995 (traditional collation): 625 words, 0 order differences
-cyrillic: 598 words, 0 order differences
+latin_2026 (standard collation): 628 words, 0 order differences
+latin_1995 (traditional collation): 628 words, 0 order differences
+cyrillic: 599 words, 0 order differences
 
 RESULT: ok

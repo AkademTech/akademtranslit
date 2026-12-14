@@ -101,6 +101,7 @@ darvoza
 daryo
 davlat
 davomida
+dedi
 dekabr
 dekabrda
 dekabrgacha
@@ -296,6 +297,9 @@ muhammad
 moʻjiza
 moʻtabar
 moʻtadil
+moʻʼjiza
+moʻʼtabar
+moʻʼtadil
 mchj
 mchjning
 n
@@ -533,6 +537,7 @@ yea
 yelena
 yelka
 yer
+yerʼ
 yetsa
 yetsin
 yevropa
@@ -621,5 +626,3 @@ chorshanbiyev
 choy
 choʻl
 choʻqqi
-ʼ
-ʼa
