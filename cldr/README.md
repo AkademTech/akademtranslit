@@ -14,7 +14,11 @@ suffix; the other numbers did not change. On 10 December 2026 it was brought
 up to 0.5.0, which leaves a word with c or w as it is written and keeps a
 Roman numeral of two letters or more in Latin before a suffix (`XIXda` →
 `XIXда`); the check explains both (below), and the Cyrillic words of the
-collation check are one fewer (598).
+collation check are one fewer (598). On 14 December 2026 the two collation
+options were replaced by one `uz` collation file with a `standard` (2026) and
+a `traditional` (1995) collation, and the tutuq belgisi left to root order
+(see "Collation"); the collation numbers under "Results" are those of the
+earlier options.
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -29,8 +33,7 @@ CLDR today has the 1995 orthography only.
 | --- | --- |
 | `transforms/uz_Latn_1995-uz_Latn_2026.xml` | new: 1995 ↔ 2026, both directions |
 | `transforms/uz_Cyrl-uz_Latn_2026.xml` | new: Cyrillic ↔ 2026, both directions; based on the existing `uz_Cyrl-uz_Latn` |
-| `collation/uz.xml` | option A: the existing `uz` collation plus the 2026 letters |
-| `collation/uz_Latn_2026-option-b.xml` | option B: a separate 2026-only tailoring, for comparison |
+| `collation/uz.xml` | the `uz` collation: `standard` for the 2026 orthography, with the 1995 oʻ and gʻ as variants of ö and ğ; `traditional`, the existing rules unchanged, for 1995 data |
 | `collation/uz_Cyrl.xml` | new: Uzbek Cyrillic alphabetical order |
 | `exemplars.md` | exemplar characters to enter in the Survey Tool |
 | `tests/cldr/` | test cases in CLDR's `common/testData/transforms` format |
@@ -121,23 +124,35 @@ The existing `uz_Cyrl-uz_Latn` with these changes:
   NFD text, where ş is s + U+0327; with the existing `[:^L:]` boundary, Алишер
   would come out as Alişyer.
 
-## Collation: two options
+## Collation
 
-**Option A — extend the standard `uz` collation** (`collation/uz.xml`). Add
-`&g<ğ`, `&o<ö`, `&s<ş<ç` to the existing tailoring, which keeps oʻ gʻ sh ch
-after z. ğ ö ş ç do not occur in 1995 text, so one tailoring sorts both
-orthographies, each in its own order, and mixed lists stay sensible during the
-transition. The cost: in 2026 text a real s + h (Ishoq, ashob, Ishoqov) meets
-the 1995 contraction sh and sorts after z. Such words are rare.
+`collation/uz.xml` holds two collations.
 
-**Option B — a separate 2026 tailoring** (`collation/uz_Latn_2026-option-b.xml`).
-Exact for 2026 text. CLDR would need a place for it: a variant locale or a new
-collation type.
+**`standard` — the 2026 orthography.** `&G<ğ`, `&O<ö`, `&S<ş<ç` give the
+alphabet of Law No. O'RQ-1184: A B D E F G Ğ H I J K L M N O Ö P Q R S Ş Ç T U
+V X Y Z. The tutuq belgisi ʼ (U+02BC) needs no rule: root gives it a primary
+weight after the Latin letters, which is where the law lists it, so maʼno
+sorts after mazza and before me.
 
-In both options the tutuq belgisi ʼ differs from a letter only at the
-secondary level (`&[last primary ignorable]<<ʼ`): maʼno sorts next to mano,
-after it. Today root gives ʼ a primary weight after the letters, so maʼno
-sorts after maqol.
+For the transition years, the 1995 spellings of ö and ğ are tertiary variants
+of them: oʻ, o‘ and o'' after ö, and the same for Ö, ğ and Ğ (U+02BB, U+2018
+and U+0027; a pair of apostrophes encodes one). So 1995 and 2026 text sort
+together. sh and ch do not contract: in 2026 text s + h is a real sequence
+(Ishoq, ashob, Ishoqov), and ş and ç are letters of their own. A 1995 word with
+sh or ch therefore sorts under s or c; data in the 1995 orthography as a whole
+has `traditional`.
+
+**`traditional` — the 1995 orthography.** The existing CLDR rules, unchanged
+(the `<cr>` of `reference/collation_uz.xml`): oʻ gʻ sh ch after z. For older
+data in the 1995 orthography; BCP 47 `uz-u-co-trad`.
+
+Until 14 December 2026 this folder proposed two options instead. Option A
+added the 2026 letters to the existing rules in one tailoring, so a real s + h
+in 2026 text met the 1995 contraction sh and sorted after z. Option B was a
+separate 2026-only tailoring with no place in CLDR yet. Both made the tutuq
+belgisi a secondary difference (`&[last primary ignorable]<<ʼ`), so maʼno
+sorted next to mano; the alphabet tables of the laws of 1995 and 2026 and
+root all put it after the letters.
 
 **`uz_Cyrl`** (`collation/uz_Cyrl.xml`, new): Ё after Е, and Ў Қ Ғ Ҳ after Я,
 as in the Uzbek Cyrillic alphabet. There is no `uz_Cyrl` collation today, so
@@ -163,8 +178,8 @@ were the same, apart from the rules of the library that are new in 0.3.2
 | Cyrillic → 2026 = existing `uz_Cyrl-uz_Latn` then 1995 → 2026 | 456 inputs; 15 differ, all intended: с + ҳ (4), ь before о (6), a single capital Е Ё Ю Я Ц (5) |
 | Cyrillic → 2026 → Cyrillic | 371 of 456 come back unchanged; the existing Cyrillic → 1995 → Cyrillic: 296 |
 | 2026 → 1995 → 2026 | 654 of 666 unchanged; 11 are ō ǒ ș, which come back as ö ş; 1 has an apostrophe written ' in a word with c or w, which comes back as ʼ |
-| Collation, option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
-| Collation, option B | 2026 words: 625, same order as the library |
+| Collation, the earlier option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
+| Collation, the earlier option B | 2026 words: 625, same order as the library |
 | Collation, `uz_Cyrl` | 598 words, same order as the library |
 | Ticket 1, Cyrillic → 1995, proposed against existing | 456 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
 | Ticket 1, 1995 → Cyrillic, proposed against existing | 639 inputs with letters; 210 differ, all one of the defects: e after a consonant (121), an apostrophe after o or g (77), y before oʻ (7), s + ʼ + h (5) |
