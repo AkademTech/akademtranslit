@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unicodedata
 
-from .rules import map_words
+from .rules import _sub_words, map_word
 from .tables import (
     APOSTROPHE_VARIANTS,
     CYRILLIC,
@@ -99,8 +99,9 @@ def sort_key(text: str, orthography: str) -> tuple:
        it (``maʼno`` sorts after ``mazza`` and before ``me``); any other
        letter is ``1000 + ord(letter)``. Everything else is not counted, so
        the whitespace on either side of it is one run: punctuation, symbols,
-       quotes around a word, the turned comma of ``oʻ`` and ``gʻ`` in
-       ``latin_2026`` (which reads them as ``o`` and ``g``), and in
+       quotes around a word (``ʼ`` and ``ʻ`` there too, since 0.6.1:
+       ``ʼmanoʼ`` has the key of ``mano``), the turned comma of ``oʻ`` and
+       ``gʻ`` in ``latin_2026`` (which reads them as ``o`` and ``g``), and in
        ``cyrillic`` the tutuq belgisi and every other apostrophe mark.
     6. When the weights are equal, the NFC text decides, so the order is total
        and deterministic.
@@ -130,7 +131,8 @@ def sort_key(text: str, orthography: str) -> tuple:
     if orthography == LATIN_2026:
         for alias, letter in LATIN_2026_INPUT_ALIASES:
             work = work.replace(alias, letter)
-    work = map_words(work, _same)
+    # The quote marks around a word go: ʼ there is not the tutuq belgisi (0.6.1).
+    work = _sub_words(work, lambda word: map_word(word, _same), quotes=False)
 
     table = _WEIGHTS[orthography]
     compounds = _COMPOUND_UNITS[orthography]

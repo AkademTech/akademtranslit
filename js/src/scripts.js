@@ -2,7 +2,7 @@
 // of src/akademtranslit/scripts.py; see the docstrings there.
 
 import { LATIN_LETTER_CLASS, isCyrillicLetter, isLatinLetter } from "./detection.js";
-import { CYRILLIC_WORD, LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD, wordClass, wordRegExp } from "./rules.js";
+import { CYRILLIC_WORD, LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD, wordClass, words } from "./rules.js";
 import { HOMOGLYPHS } from "./tables.js";
 import { codePointIndexer, requireString } from "./unicode.js";
 
@@ -35,7 +35,7 @@ export function scriptSpans(text) {
   requireString(text, "text", "scriptSpans");
   const pieces = [];
   let end = 0;
-  for (const match of text.matchAll(wordRegExp())) {
+  for (const match of words(text)) {
     if (match.index > end) pieces.push([text.slice(end, match.index), null]);
     const word = match[0];
     pieces.push([word, kindOf(word)]);
@@ -54,7 +54,7 @@ function kindOf(word) {
 /** The changes foldHomoglyphs() makes, as [start, stop, word] with UTF-16 offsets. */
 function changes(text) {
   const out = [];
-  for (const match of text.matchAll(wordRegExp())) {
+  for (const match of words(text)) {
     const word = match[0];
     const folded = foldWord(word);
     if (folded !== word) out.push([match.index, match.index + word.length, folded]);

@@ -27,7 +27,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from .rules import cyrillic_word_to_latin_1995, map_words
+from .rules import _map_runs, cyrillic_word_to_latin_1995
 from .tables import APOSTROPHE_VARIANTS, CYRILLIC_FIRST, CYRILLIC_LAST, TURNED_COMMA, TUTUQ
 
 # Cyrillic bounds, U+0400-U+052F, as everywhere in the package. Anything in
@@ -133,7 +133,9 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text)
     text = text.lower()
     if is_cyrillic(text):
-        text = map_words(text, cyrillic_word_to_latin_1995)
+        # The words as 0.6.0 read them, quote marks included: the key does not
+        # change in a patch release (ʼЕрʼ is still er).
+        text = _map_runs(text, cyrillic_word_to_latin_1995)
     text = "".join(ch for ch in text if ch not in _MARKS)
     text = fold_latin_2026(text)
     text = fold_cyrillic(text)

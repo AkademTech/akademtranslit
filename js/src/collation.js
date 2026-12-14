@@ -1,7 +1,7 @@
 // Alphabetical order for Uzbek text, in each of the three orthographies. A
 // port of src/akademtranslit/collation.py; see sort_key there.
 
-import { mapWords } from "./rules.js";
+import { mapWord, replaceWords } from "./rules.js";
 import {
   APOSTROPHE_VARIANTS,
   CYRILLIC,
@@ -81,7 +81,8 @@ export function sortKey(text, orthography) {
   if (orthography === LATIN_2026) {
     for (const [alias, letter] of LATIN_2026_INPUT_ALIASES) work = work.replaceAll(alias, letter);
   }
-  work = mapWords(work, same);
+  // The quote marks around a word go: ʼ there is not the tutuq belgisi (0.6.1).
+  work = replaceWords(work, (word) => mapWord(word, same), false);
 
   const table = WEIGHTS.get(orthography);
   const compounds = COMPOUND_UNITS.get(orthography);

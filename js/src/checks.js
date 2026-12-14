@@ -15,7 +15,7 @@ import {
   canonicalizeMarks,
   resolveLexicon,
   wordClass,
-  wordRegExp,
+  words as wordMatches,
 } from "./rules.js";
 import { foldWord, hasLatinLetter } from "./scripts.js";
 import {
@@ -130,7 +130,6 @@ function byFinding(x, y) {
 function findings(text, orthography, settings, lexicon) {
   if (!text) return [];
   const found = [];
-  const wordRe = wordRegExp();
   for (const [a, b, kind] of spans(text, settings)) {
     if (kind !== null) continue;
     const piece = text.slice(a, b);
@@ -138,7 +137,7 @@ function findings(text, orthography, settings, lexicon) {
       found.push([a + match.index, a + match.index + match[0].length, INVISIBLE, ""]);
     }
     for (const [i, j, composed] of decomposed(piece)) found.push([a + i, a + j, DECOMPOSED, composed]);
-    for (const match of piece.matchAll(wordRe)) {
+    for (const match of wordMatches(piece)) {
       const finding = checkWord(match[0], orthography, lexicon);
       if (finding !== null) found.push([a + match.index, a + match.index + match[0].length, ...finding]);
     }
@@ -189,13 +188,12 @@ export function migrationReport(text, options = undefined) {
   let words = 0;
   let changed = 0;
   let protectedSpans = 0;
-  const wordRe = wordRegExp();
   for (const [a, b, kind] of text ? spans(text, settings) : []) {
     if (kind !== null) {
       protectedSpans += 1;
       continue;
     }
-    for (const match of text.slice(a, b).matchAll(wordRe)) {
+    for (const match of wordMatches(text.slice(a, b))) {
       const word = match[0];
       if (onlyMarks(word)) continue;
       words += 1;

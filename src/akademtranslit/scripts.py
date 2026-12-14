@@ -22,11 +22,11 @@ from __future__ import annotations
 
 from .detection import _is_cyrillic_letter, _is_latin_letter
 from .rules import (
-    _WORD_RE,
     CYRILLIC_WORD,
     LATIN_1995_WORD,
     LATIN_2026_WORD,
     O_FORM_WORD,
+    _words,
     word_class,
 )
 from .tables import HOMOGLYPHS
@@ -73,7 +73,7 @@ def script_spans(text: str) -> list:
     """
     pieces = []
     end = 0
-    for match in _WORD_RE.finditer(text):
+    for match in _words(text):
         if match.start() > end:
             pieces.append((text[end:match.start()], None))
         word = match.group()
@@ -102,7 +102,7 @@ def homoglyph_spans(text: str) -> list:
     [(0, 8, 'Toshkent')]
     """
     spans = []
-    for match in _WORD_RE.finditer(text):
+    for match in _words(text):
         word = match.group()
         folded = _fold_word(word)
         if folded != word:

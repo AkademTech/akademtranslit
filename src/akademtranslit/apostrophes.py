@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from .rules import _WORD_RE
+from .rules import _sub_words
 from .tables import (
     APOSTROPHE_VARIANTS,
     CYRILLIC_FIRST,
@@ -63,12 +63,14 @@ def normalize_apostrophes(
     the tutuq belgisi) everywhere else. ``style="ascii"`` writes U+0027 (``'``)
     for both. Any other style raises :class:`ValueError`.
 
-    Only marks inside a Latin word change: a mark between two letters, and a
-    mark at the end of a word after ``o`` or ``g`` (``bogʻ``). Any of the eight
+    Only marks inside a Latin word change: a mark between two letters, a mark
+    at the end of a word after ``o`` or ``g`` (``bogʻ``), and two marks
+    between ``o`` or ``g`` and a letter, the turned comma and the tutuq
+    belgisi (``mo''jiza`` -> ``moʻʼjiza``, 0.6.1). Any of the eight
     :data:`~akademtranslit.tables.APOSTROPHE_VARIANTS` is read as a mark.
     Everything else is left as it is: letters and their case, quotes around a
-    word (``'salom'``), digits, punctuation, and every word that contains a
-    Cyrillic letter.
+    word (``'salom'``, and ``ʼsalomʼ`` since 0.6.1), digits, punctuation, and
+    every word that contains a Cyrillic letter.
 
     >>> normalize_apostrophes("O'zbekiston, ma’no, bog`")
     'Oʻzbekiston, maʼno, bogʻ'
@@ -108,8 +110,7 @@ def normalize_apostrophes(
     if strip_stress:
         text = _STRESS_RE.sub("", text)
 
-    def _one(match) -> str:
-        word = match.group(0)
+    def _one(word: str) -> str:
         if _has_cyrillic(word):
             return word
         out = list(word)
@@ -121,7 +122,11 @@ def normalize_apostrophes(
             nxt = word[i + 1] if i < last else ""
             inside = _is_letter(prev) and _is_letter(nxt)
             final = i == last and prev in _TURNED_COMMA_AFTER
-            if not (inside or final):
+            # Two marks after o or g and before a letter: oʻ and the tutuq
+            # belgisi, moʻʼjiza (0.6.1).
+            first = prev in _TURNED_COMMA_AFTER and nxt in _MARKS and _is_letter(word[i + 2:i + 3])
+            second = prev in _MARKS and word[i - 2:i - 1] in _TURNED_COMMA_AFTER and _is_letter(nxt)
+            if not (inside or final or first or second):
                 continue
             if style == "ascii":
                 out[i] = _ASCII_APOSTROPHE
@@ -129,4 +134,4 @@ def normalize_apostrophes(
                 out[i] = TURNED_COMMA if prev in _TURNED_COMMA_AFTER else TUTUQ
         return "".join(out)
 
-    return _WORD_RE.sub(_one, text)
+    return _sub_words(text, _one)
