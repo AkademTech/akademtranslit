@@ -26,12 +26,19 @@ import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isLatinLetter, isUppe
 /** The apostrophe marks, as a RegExp class. */
 export const APOS_CLASS = "[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]";
 
-// A word is a run of letters, optionally joined by apostrophe-like marks, and
-// optionally ending in one -- but only after o or g. Python's [^\W\d_] is
-// LETTER (see unicode.js): letters and the numbers that are not digits.
-const WORD_SOURCE = `${LETTER}+(?:${APOS_CLASS}${LETTER}+)*(?:(?<=[oOgG])${APOS_CLASS})?`;
+// A run is a run of letters, optionally joined by apostrophe-like marks, and
+// optionally ending in one -- but only after o or g. After o or g two marks
+// join too: mo''jiza is moʻʼjiza (0.6.1). Python's [^\W\d_] is LETTER (see
+// unicode.js): letters and the numbers that are not digits. ʻ ʼ ʹ are letters
+// (Lm), so a run may begin with them: the word is the run without the quote
+// marks around it (wordSpan, 0.6.1).
+const WORD_SOURCE =
+  `${LETTER}+(?:(?:(?<=[oOgG])${APOS_CLASS}{2}|${APOS_CLASS})${LETTER}+)*(?:(?<=[oOgG])${APOS_CLASS})?`;
 
-/** A new global RegExp for words; each caller keeps its own (lastIndex is state). */
+// The runs of 0.6.0, one mark between letters, for normalize() (mapRuns).
+const RUN_0_6_0_RE = new RegExp(`${LETTER}+(?:${APOS_CLASS}${LETTER}+)*(?:(?<=[oOgG])${APOS_CLASS})?`, "gu");
+
+/** A new global RegExp for runs; each caller keeps its own (lastIndex is state). */
 export function wordRegExp() {
   return new RegExp(WORD_SOURCE, "gu");
 }
@@ -39,6 +46,54 @@ export function wordRegExp() {
 const WORD_RE = wordRegExp();
 const MARKS = new Set(APOSTROPHE_VARIANTS);
 const TURNED_COMMA_AFTER = new Set("og");
+
+/**
+ * Where the word is in ``run``, a run of wordRegExp(): [start, end], UTF-16
+ * offsets (see rules.py, _word_span). The marks before its first letter are
+ * quotes; as many as open the run close it at the end, each the same mark as
+ * the one that opens it, outermost first; a run of marks only is a word. The
+ * marks are one UTF-16 unit each.
+ */
+function wordSpan(run) {
+  const size = run.length;
+  let start = 0;
+  while (start < size && MARKS.has(run[start])) start++;
+  if (start === size) return [0, size];
+  let end = size;
+  while (size - end < start && end - 1 > start && run[end - 1] === run[size - end]) end--;
+  return [start, end];
+}
+
+/**
+ * The words of ``text``, in order, as matchAll() gives matches: [word] with
+ * ``index`` (see rules.py, _words).
+ */
+export function words(text) {
+  const out = [];
+  for (const run of text.matchAll(WORD_RE)) {
+    const [start, end] = wordSpan(run[0]);
+    if (start === 0 && end === run[0].length) {
+      out.push(run);
+    } else {
+      const match = [run[0].slice(start, end)];
+      match.index = run.index + start;
+      out.push(match);
+    }
+  }
+  return out;
+}
+
+/**
+ * ``text`` with each word replaced by ``func(word)``; the quote marks around
+ * it are kept, or dropped with ``quotes`` false (see rules.py, _sub_words).
+ */
+export function replaceWords(text, func, quotes = true) {
+  return text.replace(WORD_RE, (run) => {
+    const [start, end] = wordSpan(run);
+    const word = func(run.slice(start, end));
+    return quotes ? run.slice(0, start) + word + run.slice(end) : word;
+  });
+}
 
 /** Rewrite every apostrophe variant to its canonical character. */
 export function canonicalizeMarks(wordLower) {
@@ -140,20 +195,29 @@ function applyCaseMasked(chars, result, mask) {
   if (cpLength(result) === chars.length && irregular(chars)) return copyCase(chars, result);
   if (cased.length > 1 && !cased.includes(LOWER)) return result.toUpperCase();
   if (cased[0] === UPPER) {
-    const first = String.fromCodePoint(result.codePointAt(0));
-    return first.toUpperCase() + result.slice(first.length);
+    // The first code point with case, which need not be the first (0.6.1).
+    let i = 0;
+    for (const ch of result) {
+      if (hasCase(ch)) return result.slice(0, i) + ch.toUpperCase() + result.slice(i + ch.length);
+      i += ch.length;
+    }
   }
   return result;
 }
 
-/** Apply ``transform`` to each word of ``text``, preserving everything else. */
+/** Apply ``transform`` to each word of ``text``, preserving everything else and the quote marks around a word. */
 export function mapWords(text, transform) {
-  return text.replace(WORD_RE, (word) => mapWord(word, transform));
+  return replaceWords(text, (word) => mapWord(word, transform));
 }
 
 /** mapWords() with a transform chosen for each word. */
 export function mapWordsBy(text, transformFor) {
-  return text.replace(WORD_RE, (word) => mapWord(word, transformFor(word)));
+  return replaceWords(text, (word) => mapWord(word, transformFor(word)));
+}
+
+/** mapWords() as 0.6.0 had it, each run of 0.6.0 a word, for normalize() (see rules.py, _map_runs). */
+export function mapRuns(text, transform) {
+  return text.replace(RUN_0_6_0_RE, (run) => mapWord(run, transform));
 }
 
 /** Apply ``transform`` to one word, as mapWords() does to each. */

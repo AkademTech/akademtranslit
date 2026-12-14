@@ -1025,7 +1025,9 @@ NEW_INPUTS = {
 def test_the_new_inputs_are_golden_inputs():
     doc = json.loads(GOLDEN_INPUTS.read_bytes().decode("utf-8"))
     cases = {case["id"]: case for case in doc["cases"]}
-    assert [case["id"] for case in doc["cases"]][-len(NEW_INPUTS):] == list(NEW_INPUTS)
+    ids = [case["id"] for case in doc["cases"]]
+    start = ids.index(next(iter(NEW_INPUTS)))  # in a row; 0.6.1 adds more after them
+    assert ids[start:start + len(NEW_INPUTS)] == list(NEW_INPUTS)
     assert {i: (cases[i]["text"], cases[i]["tags"]) for i in NEW_INPUTS} == {
         i: (text, [f"{tag}-0.3.2", orthography]) for i, (text, tag, orthography, _) in NEW_INPUTS.items()
     }

@@ -9485,6 +9485,175 @@
     "latin_1995"
    ],
    "text": "Nikolay I, V harfi"
+  },
+  {
+   "id": "c1257",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "cyrillic"
+   ],
+   "text": "ʼЕрʼ"
+  },
+  {
+   "id": "c1258",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "cyrillic"
+   ],
+   "text": "ʼМоскваʼ"
+  },
+  {
+   "id": "c1259",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "cyrillic"
+   ],
+   "text": "ʻТошкентʻ"
+  },
+  {
+   "id": "c1260",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "latin_1995"
+   ],
+   "text": "ʼYerʼ"
+  },
+  {
+   "id": "c1261",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "latin_1995"
+   ],
+   "text": "ʼYerʼ dedi"
+  },
+  {
+   "id": "c1262",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "latin_1995"
+   ],
+   "text": "ʻYerʻ dedi"
+  },
+  {
+   "id": "c1263",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "latin_1995"
+   ],
+   "text": "ʼjamʼʼ"
+  },
+  {
+   "id": "c1264",
+   "tags": [
+    "quotes-0.6.1",
+    "consumer-report",
+    "cyrillic"
+   ],
+   "text": "ʼжамъʼ"
+  },
+  {
+   "id": "c1265",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "ʼʼЕрʼʼ"
+  },
+  {
+   "id": "c1266",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "ʼЕр"
+  },
+  {
+   "id": "c1267",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "Ерʼ"
+  },
+  {
+   "id": "c1268",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "ʼЕрʻ"
+  },
+  {
+   "id": "c1269",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "(ʼЕрʼ)"
+  },
+  {
+   "id": "c1270",
+   "tags": [
+    "quotes-0.6.1",
+    "latin_1995"
+   ],
+   "text": "ʼ2026ʼ"
+  },
+  {
+   "id": "c1271",
+   "tags": [
+    "quotes-0.6.1",
+    "cyrillic"
+   ],
+   "text": "ʼЎЗБЕКИСТОНʼ"
+  },
+  {
+   "id": "c1272",
+   "tags": [
+    "quotes-0.6.1",
+    "url",
+    "cyrillic"
+   ],
+   "text": "ʼЕрʼ https://example.com/ʼЕрʼ"
+  },
+  {
+   "id": "c1273",
+   "tags": [
+    "two-marks-0.6.1",
+    "latin_1995"
+   ],
+   "text": "mo''jiza"
+  },
+  {
+   "id": "c1274",
+   "tags": [
+    "two-marks-0.6.1",
+    "latin_1995"
+   ],
+   "text": "mo‘’jiza"
+  },
+  {
+   "id": "c1275",
+   "tags": [
+    "two-marks-0.6.1",
+    "latin_1995"
+   ],
+   "text": "Mo''tabar"
+  },
+  {
+   "id": "c1276",
+   "tags": [
+    "two-marks-0.6.1",
+    "latin_1995"
+   ],
+   "text": "mo''tadil"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

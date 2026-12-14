@@ -34,7 +34,6 @@ from .lexicon import resolve as _lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
 from .rules import (
-    _WORD_RE,
     CYRILLIC_WORD,
     LATIN_1995_WORD,
     LATIN_2026_WORD,
@@ -45,6 +44,7 @@ from .rules import (
     E_PREFIX_TO_LATIN,
     _names_a_letter,
     _roman_series_member,
+    _words,
     convert_cyrillic_word,
     cyrillic_word_to_latin_1995,
     dates,
@@ -83,7 +83,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 __all__ = [
     "CYRILLIC",
@@ -211,7 +211,8 @@ def _auto_sources(pieces: list, target: str) -> dict:
         (CYRILLIC_WORD, LATIN_2026_WORD, LATIN_1995_WORD, O_FORM_WORD, SH_CH_WORD, PLAIN_WORD), 0
     )
     for piece in pieces:
-        for word in _WORD_RE.findall(piece):
+        for match in _words(piece):
+            word = match.group()
             kind = classes.get(word)
             if kind is None:
                 kind = classes[word] = word_class(word)
@@ -520,7 +521,7 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
         out = []
         crossed = set()
         size = last = 0
-        matches = list(_WORD_RE.finditer(piece))
+        matches = list(_words(piece))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         for index, match in enumerate(matches):
             between = piece[last:match.start()]

@@ -182,7 +182,11 @@ characters.
 
 1. `_WORD_RE` finds words: runs of letters, joined by apostrophe-like marks,
    with a trailing mark kept only after `o` or `g` (so the quote in `'salom'`
-   is not taken, while `togʻ` keeps its letter).
+   is not taken, while `togʻ` keeps its letter). Since 0.6.1 `_word_span`
+   takes the quote marks off a run, which `ʼ` and `ʻ` (letters to Unicode)
+   left on: the marks before its first letter, and as many of the same at
+   its end; two marks after `o` or `g` join a run (`mo''jiza`); and
+   `normalize` keeps the runs of 0.6.0 (`_map_runs`).
 2. `_case_mask` gives each character its case: capital, lowercase, or none
    (`ʻ`, `ʼ`). An `h` after a capital `S` or `C` is a capital when the word
    has another capital, since `Sh` and `Ch` are one letter: `MChJ` and `AQSh`
@@ -494,7 +498,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 33 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1256 fixed inputs,
+- `golden/` holds the output of the public functions on 1276 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,

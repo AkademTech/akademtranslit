@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "3ec5e4ea86d777db03540015296cf7278788c0a2c77782978eeda3db66bbcb47",
+ "inputs_sha256": "84b2a9412dbff5baa6746398285beaef3e5adb4572bd30ba3f7dc281d19a0414",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -8793,6 +8793,146 @@
    "to_cyrillic": "Николай И, В ҳарфи",
    "to_latin_1995": "Nikolay I, V harfi",
    "to_latin_2026": "Nikolay I, V harfi"
+  },
+  "c1257": {
+   "detect_script": "cyrillic",
+   "normalize": "er",
+   "to_cyrillic": "ʼерʼ",
+   "to_latin_1995": "ʼerʼ",
+   "to_latin_2026": "ʼerʼ"
+  },
+  "c1258": {
+   "detect_script": "cyrillic",
+   "normalize": "moskva",
+   "to_cyrillic": "ʼмоскваʼ",
+   "to_latin_1995": "ʼmoskvaʼ",
+   "to_latin_2026": "ʼmoskvaʼ"
+  },
+  "c1259": {
+   "detect_script": "cyrillic",
+   "normalize": "toshkent",
+   "to_cyrillic": "ʼтошкентʼ",
+   "to_latin_1995": "ʼtoshkentʼ",
+   "to_latin_2026": "ʼtoşkentʼ"
+  },
+  "c1260": {
+   "detect_script": "latin_1995",
+   "normalize": "yer",
+   "to_cyrillic": "Ъеръ",
+   "to_latin_1995": "ʼyerʼ",
+   "to_latin_2026": "ʼyerʼ"
+  },
+  "c1261": {
+   "detect_script": "latin_1995",
+   "normalize": "yer dedi",
+   "to_cyrillic": "Ъеръ деди",
+   "to_latin_1995": "ʼyerʼ dedi",
+   "to_latin_2026": "ʼyerʼ dedi"
+  },
+  "c1262": {
+   "detect_script": "latin_1995",
+   "normalize": "yer dedi",
+   "to_cyrillic": "Ъеръ деди",
+   "to_latin_1995": "ʼyerʼ dedi",
+   "to_latin_2026": "ʼyerʼ dedi"
+  },
+  "c1263": {
+   "detect_script": "latin_1995",
+   "normalize": "jam",
+   "to_cyrillic": "ъжамъъ",
+   "to_latin_1995": "ʼjamʼʼ",
+   "to_latin_2026": "ʼjamʼʼ"
+  },
+  "c1264": {
+   "detect_script": "cyrillic",
+   "normalize": "jam",
+   "to_cyrillic": "ʼжамъʼ",
+   "to_latin_1995": "ʼjamʼʼ",
+   "to_latin_2026": "ʼjamʼʼ"
+  },
+  "c1265": {
+   "detect_script": "cyrillic",
+   "normalize": "er",
+   "to_cyrillic": "ʼʼерʼʼ",
+   "to_latin_1995": "ʼʼerʼʼ",
+   "to_latin_2026": "ʼʼerʼʼ"
+  },
+  "c1266": {
+   "detect_script": "cyrillic",
+   "normalize": "er",
+   "to_cyrillic": "ʼер",
+   "to_latin_1995": "ʼer",
+   "to_latin_2026": "ʼer"
+  },
+  "c1267": {
+   "detect_script": "cyrillic",
+   "normalize": "yer",
+   "to_cyrillic": "Ерʼ",
+   "to_latin_1995": "Yerʼ",
+   "to_latin_2026": "Yerʼ"
+  },
+  "c1268": {
+   "detect_script": "cyrillic",
+   "normalize": "er",
+   "to_cyrillic": "ʼерʼ",
+   "to_latin_1995": "ʼerʼ",
+   "to_latin_2026": "ʼerʼ"
+  },
+  "c1269": {
+   "detect_script": "cyrillic",
+   "normalize": "er",
+   "to_cyrillic": "(ʼерʼ)",
+   "to_latin_1995": "(ʼerʼ)",
+   "to_latin_2026": "(ʼerʼ)"
+  },
+  "c1270": {
+   "detect_script": "latin_1995",
+   "normalize": "2026",
+   "to_cyrillic": "ъ2026ъ",
+   "to_latin_1995": "ʼ2026ʼ",
+   "to_latin_2026": "ʼ2026ʼ"
+  },
+  "c1271": {
+   "detect_script": "cyrillic",
+   "normalize": "ozbekiston",
+   "to_cyrillic": "ʼЎЗБЕКИСТОНʼ",
+   "to_latin_1995": "ʼOʻZBEKISTONʼ",
+   "to_latin_2026": "ʼÖZBEKISTONʼ"
+  },
+  "c1272": {
+   "detect_script": "cyrillic",
+   "normalize": "er https example com er",
+   "to_cyrillic": "ʼерʼ https://example.com/ʼерʼ",
+   "to_latin_1995": "ʼerʼ https://example.com/ʼerʼ",
+   "to_latin_2026": "ʼerʼ https://example.com/ʼerʼ"
+  },
+  "c1273": {
+   "detect_script": "latin_1995",
+   "normalize": "mojiza",
+   "to_cyrillic": "мў'жиза",
+   "to_latin_1995": "moʻ'jiza",
+   "to_latin_2026": "mö'jiza"
+  },
+  "c1274": {
+   "detect_script": "latin_1995",
+   "normalize": "mojiza",
+   "to_cyrillic": "мў’жиза",
+   "to_latin_1995": "moʻ’jiza",
+   "to_latin_2026": "mö’jiza"
+  },
+  "c1275": {
+   "detect_script": "latin_1995",
+   "normalize": "motabar",
+   "to_cyrillic": "Мў'табар",
+   "to_latin_1995": "Moʻ'tabar",
+   "to_latin_2026": "Mö'tabar"
+  },
+  "c1276": {
+   "detect_script": "latin_1995",
+   "normalize": "motadil",
+   "to_cyrillic": "мў'тадил",
+   "to_latin_1995": "moʻ'tadil",
+   "to_latin_2026": "mö'tadil"
   }
  },
  "schema": "akademtranslit-golden/1"

@@ -1,7 +1,7 @@
 // One output form for the apostrophe marks in Latin Uzbek text. A port of
 // src/akademtranslit/apostrophes.py.
 
-import { APOS_CLASS, CYRILLIC_CLASS, wordRegExp } from "./rules.js";
+import { APOS_CLASS, CYRILLIC_CLASS, replaceWords } from "./rules.js";
 import { APOSTROPHE_VARIANTS, DEFAULT_IGNORABLE, TURNED_COMMA, TUTUQ } from "./tables.js";
 import { LETTER, isAlpha, readOptions, repr, requireString } from "./unicode.js";
 
@@ -25,7 +25,6 @@ const INVISIBLE_RE = new RegExp(INVISIBLE_CLASS, "gu");
 const STRESS_RE = new RegExp(`(?<=${LETTER})\\u0301`, "gu");
 
 const HAS_CYRILLIC_RE = new RegExp(CYRILLIC_CLASS, "u");
-const WORD_RE = wordRegExp();
 
 // ʻ ʼ ʹ are letters to Unicode (category Lm); here they are marks.
 function isLetter(ch) {
@@ -49,7 +48,7 @@ export function normalizeApostrophes(text, style = "unicode", options = undefine
   if (stripInvisible) text = text.replace(INVISIBLE_RE, "");
   if (stripStress) text = text.replace(STRESS_RE, "");
 
-  return text.replace(WORD_RE, (word) => {
+  return replaceWords(text, (word) => {
     if (HAS_CYRILLIC_RE.test(word)) return word;
     // Code points: the neighbours of a mark may be outside the BMP (U+1D41A is
     // a letter), and Python sees them as one character.
@@ -63,7 +62,10 @@ export function normalizeApostrophes(text, style = "unicode", options = undefine
       const nxt = i < last ? chars[i + 1] : "";
       const inside = isLetter(prev) && isLetter(nxt);
       const final = i === last && TURNED_COMMA_AFTER.has(prev);
-      if (!(inside || final)) continue;
+      // Two marks after o or g and before a letter: oʻ and the tutuq belgisi (0.6.1).
+      const first = TURNED_COMMA_AFTER.has(prev) && MARKS.has(nxt) && isLetter(chars[i + 2] ?? "");
+      const second = MARKS.has(prev) && TURNED_COMMA_AFTER.has(chars[i - 2] ?? "") && isLetter(nxt);
+      if (!(inside || final || first || second)) continue;
       chars[i] = style === "ascii" ? ASCII_APOSTROPHE : TURNED_COMMA_AFTER.has(prev) ? TURNED_COMMA : TUTUQ;
       changed = true;
     }

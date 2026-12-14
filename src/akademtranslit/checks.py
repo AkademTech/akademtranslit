@@ -25,11 +25,11 @@ from .detection import _is_latin_letter
 from .lexicon import resolve as _lexicon
 from .protect import _settings, _spans
 from .rules import (
-    _WORD_RE,
     CYRILLIC_WORD,
     LATIN_1995_WORD,
     LATIN_2026_WORD,
     O_FORM_WORD,
+    _words,
     canonicalize_marks,
     word_class,
 )
@@ -212,7 +212,7 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True) -> list
         for match in _INVISIBLE_RUN_RE.finditer(piece):
             found.append((a + match.start(), a + match.end(), INVISIBLE, ""))
         found.extend((a + i, a + j, DECOMPOSED, composed) for i, j, composed in _decomposed(piece))
-        for match in _WORD_RE.finditer(piece):
+        for match in _words(piece):
             finding = _check_word(match.group(), orthography, lexicon)
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)
@@ -268,7 +268,7 @@ def migration_report(text: str, *, protect=True) -> dict:
         if kind is not None:
             protected += 1
             continue
-        for match in _WORD_RE.finditer(text[a:b]):
+        for match in _words(text[a:b]):
             word = match.group()
             if _only_marks(word):
                 continue

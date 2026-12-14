@@ -1,7 +1,7 @@
 // Cross-script normalization -- one search key for all three orthographies.
 // A port of src/akademtranslit/normalize.py; see the docstring there.
 
-import { CYRILLIC_CLASS, cyrillicWordToLatin1995, mapWords } from "./rules.js";
+import { CYRILLIC_CLASS, cyrillicWordToLatin1995, mapRuns } from "./rules.js";
 import { APOSTROPHE_VARIANTS, TURNED_COMMA, TUTUQ } from "./tables.js";
 import { requireString, strip } from "./unicode.js";
 
@@ -65,7 +65,9 @@ export function normalize(text) {
   text = text.replaceAll(ACUTE_ACCENT, TUTUQ);
   text = text.normalize("NFKC");
   text = text.toLowerCase();
-  if (CYRILLIC_TEST_RE.test(text)) text = mapWords(text, cyrillicWordToLatin1995);
+  // The words as 0.6.0 read them, quote marks included: the key does not
+  // change in a patch release.
+  if (CYRILLIC_TEST_RE.test(text)) text = mapRuns(text, cyrillicWordToLatin1995);
   text = text.replace(MARKS_RE, "");
   text = foldLatin2026(text);
   text = text.replace(CYRILLIC_ANY_RE, (ch) => CYRILLIC_FOLD.get(ch) ?? "");

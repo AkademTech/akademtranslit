@@ -31,7 +31,7 @@ import {
   romanNumeralSuffix,
   romanSeriesMember,
   wordClass,
-  wordRegExp,
+  words,
 } from "./rules.js";
 import {
   APOSTROPHE_VARIANTS,
@@ -81,9 +81,8 @@ function autoSources(pieces, target) {
     [SH_CH_WORD]: 0,
     [PLAIN_WORD]: 0,
   };
-  const wordRe = wordRegExp();
   for (const piece of pieces) {
-    for (const match of piece.matchAll(wordRe)) {
+    for (const match of words(piece)) {
       const word = match[0];
       let kind = classes.get(word);
       if (kind === undefined) {
@@ -257,7 +256,6 @@ export function convertText(text, source, target, settings, table, keepForeign) 
   const transforms = {};
   for (const script of SCRIPTS) transforms[script] = steps(script, target, table);
   const toCyrillic = target === CYRILLIC;
-  const wordRe = wordRegExp();
   const convertWord = (piece, match, numeral) => {
     const word = match[0];
     const script = sourceOf(word);
@@ -290,7 +288,7 @@ export function convertText(text, source, target, settings, table, keepForeign) 
     let converted = "";
     const crossed = new Set();
     let last = 0;
-    const matches = [...piece.matchAll(wordRe)];
+    const matches = words(piece);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
     for (const [index, match] of matches.entries()) {
       const between = piece.slice(last, match.index);

@@ -28,7 +28,6 @@ import unicodedata
 
 from .protect import _settings, _spans
 from .rules import (
-    _WORD_RE,
     LATIN_1995_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
@@ -37,6 +36,7 @@ from .rules import (
     foreign_word,
     word_class,
 )
+from .rules import _words as _word_matches
 from .tables import TURNED_COMMA, TUTUQ
 
 __all__ = ["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]
@@ -321,7 +321,7 @@ def _words(text: str, protect):
     for a, b, kind in _spans(text, settings):
         if kind is not None:
             continue
-        for match in _WORD_RE.finditer(text, a, b):
+        for match in _word_matches(text, a, b):
             start, end = match.start(), match.end()
             word = match.group()
             if text[start - 1:start].isdigit() or text[end:end + 1].isdigit():

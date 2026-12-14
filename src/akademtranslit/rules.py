@@ -127,13 +127,82 @@ from .tables import (
 
 _APOS_CLASS = "[" + re.escape("".join(APOSTROPHE_VARIANTS)) + "]"
 
-# A word is a run of letters, optionally joined by apostrophe-like marks, and
+# A run is a run of letters, optionally joined by apostrophe-like marks, and
 # optionally ending in one -- but only after ``o`` or ``g``, so that a closing
 # quote in 'salom' is not swallowed while the real letter in togʻ is kept.
+# After ``o`` or ``g`` two marks join too, the turned comma and the tutuq
+# belgisi: ``mo''jiza`` is ``moʻʼjiza`` (0.6.1). ʻ ʼ ʹ are letters to Unicode
+# (category Lm), so a run may also begin with them, and end with them after
+# any letter: the word is the run without the quote marks around it
+# (_word_span, 0.6.1).
 _WORD_RE = re.compile(
+    r"[^\W\d_]+(?:(?:(?<=[oOgG])" + _APOS_CLASS + "{2}|" + _APOS_CLASS + r")[^\W\d_]+)*"
+    r"(?:(?<=[oOgG])" + _APOS_CLASS + r")?",
+    re.UNICODE,
+)
+
+# The runs of 0.6.0, one mark between letters, for normalize() (_map_runs).
+_RUN_0_6_0_RE = re.compile(
     r"[^\W\d_]+(?:" + _APOS_CLASS + r"[^\W\d_]+)*(?:(?<=[oOgG])" + _APOS_CLASS + r")?",
     re.UNICODE,
 )
+
+_MARKS = frozenset(APOSTROPHE_VARIANTS)
+
+# Matches any text: a match of it on the span of a word is a match object of
+# the word (see _words).
+_SPAN_RE = re.compile(".+", re.DOTALL)
+
+
+def _word_span(run: str) -> tuple:
+    """Where the word is in ``run``, a run of :data:`_WORD_RE`: ``(start, end)``.
+
+    An Uzbek word does not begin with the tutuq belgisi or ``ʻ``, so the marks
+    before its first letter are quotes, not part of it (``ʼЕрʼ`` is ``ʼ`` +
+    ``Ер`` + ``ʼ``). A mark after its last letter is part of it (``jamʼ``,
+    ``boʻ``), except that as many as ``k`` of them, where ``k`` marks open the
+    run, close the quote when each is the same character as the one that
+    opens it, outermost first: ``ʼjamʼʼ`` is ``ʼ`` + ``jamʼ`` + ``ʼ``, while
+    ``ʼЕрʻ`` is ``ʼ`` + ``Ерʻ`` and ``Ерʼ`` is one word. A run of marks only
+    has no letter to begin: it is a word, the mark on its own, as before.
+    """
+    start = 0
+    size = len(run)
+    while start < size and run[start] in _MARKS:
+        start += 1
+    if start == size:
+        return 0, size
+    end = size
+    while size - end < start and end - 1 > start and run[end - 1] == run[size - end]:
+        end -= 1
+    return start, end
+
+
+def _words(text: str, pos: int = 0, endpos=None):
+    """The words of ``text[pos:endpos]``, in order, as match objects whose
+    ``group()``, ``start()``, ``end()`` and ``string`` are those of the word:
+    each run of :data:`_WORD_RE` without the quote marks around it (see
+    :func:`_word_span`)."""
+    for run in _WORD_RE.finditer(text, pos, len(text) if endpos is None else endpos):
+        start, end = _word_span(run.group())
+        if start == 0 and end == run.end() - run.start():
+            yield run
+        else:
+            yield _SPAN_RE.match(text, run.start() + start, run.start() + end)
+
+
+def _sub_words(text: str, func, quotes: bool = True) -> str:
+    """``text`` with each word (see :func:`_words`) replaced by ``func(word)``;
+    the quote marks around it are kept, or dropped with ``quotes=False``."""
+
+    def one(run) -> str:
+        whole = run.group()
+        start, end = _word_span(whole)
+        word = func(whole[start:end])
+        return whole[:start] + word + whole[end:] if quotes else word
+
+    return _WORD_RE.sub(one, text)
+
 
 # Marks that belong to a letter (oʻ, gʻ) versus the standalone tutuq belgisi.
 # Input may spell either with any of the variants; this resolves which is which
@@ -149,7 +218,9 @@ def canonicalize_marks(word_lower: str) -> str:
     belgisi and becomes :data:`~akademtranslit.tables.TUTUQ`.
 
     This is why ``o'zbek``, ``o’zbek`` and ``oʻzbek`` all read identically while
-    ``ma'no`` still resolves to the tutuq belgisi in ``maʼno``.
+    ``ma'no`` still resolves to the tutuq belgisi in ``maʼno``. A second mark
+    after ``o`` or ``g`` follows the turned comma, so it is the tutuq belgisi:
+    ``mo''jiza`` is ``moʻʼjiza``.
     """
     out: list[str] = []
     for i, ch in enumerate(word_lower):
@@ -251,7 +322,8 @@ def apply_case(source: str, result: str) -> str:
       before it;
     * otherwise, all caps in, all caps out -- ``ШОШИМОВА`` -> ``ŞOŞIMOVA``,
       never ``Şoşimova``;
-    * initial capital in, initial capital out;
+    * initial capital in, initial capital out: the first character of
+      ``result`` that has case is made a capital;
     * anything else lowercase.
 
     Length changes freely between input and output (``ш`` is one character,
@@ -278,7 +350,10 @@ def _apply_case(source: str, result: str, mask: str) -> str:
     if len(cased) > 1 and _LOWER not in cased:
         return result.upper()
     if cased[0] == _UPPER:
-        return result[0].upper() + result[1:]
+        # The first character with case, which need not be result[0] (0.6.1).
+        for i, ch in enumerate(result):
+            if ch.lower() != ch.upper():
+                return result[:i] + ch.upper() + result[i + 1:]
     return result
 
 
@@ -293,12 +368,14 @@ def map_words(text: str, transform) -> str:
     ``ToshDU`` is ``Tosh`` + ``DU``, ``OʻzMU`` is ``Oʻz`` + ``MU`` and
     ``AQShda`` is ``AQSh`` + ``da``, so they give ``ToşDU``, ``ÖzMU`` and
     ``AQŞda``. Digits, punctuation and whitespace pass through
-    untouched. It sees words only: URLs, DOIs and the other protected spans
-    are cut out by :func:`~akademtranslit.convert` before it gets here (see
-    :mod:`akademtranslit.protect`).
+    untouched, and so do the quote marks around a word (0.6.1): ``ʼ`` and
+    ``ʻ`` before its first letter, and as many of the same after its last
+    (see :func:`_word_span`). It sees words only: URLs, DOIs and the other
+    protected spans are cut out by :func:`~akademtranslit.convert` before it
+    gets here (see :mod:`akademtranslit.protect`).
     """
 
-    return _WORD_RE.sub(lambda match: map_word(match.group(0), transform), text)
+    return _sub_words(text, lambda word: map_word(word, transform))
 
 
 def map_words_by(text: str, transform_for) -> str:
@@ -308,9 +385,14 @@ def map_words_by(text: str, transform_for) -> str:
     the transform for it; :func:`~akademtranslit.convert` uses it to read each
     word in its own orthography when the source is ``"auto"``.
     """
-    return _WORD_RE.sub(
-        lambda match: map_word(match.group(0), transform_for(match.group(0))), text
-    )
+    return _sub_words(text, lambda word: map_word(word, transform_for(word)))
+
+
+def _map_runs(text: str, transform) -> str:
+    """:func:`map_words` as 0.6.0 had it: each run of 0.6.0 is a word, the
+    marks around it included. :func:`~akademtranslit.normalize` uses it,
+    since its output does not change in a patch release."""
+    return _RUN_0_6_0_RE.sub(lambda run: map_word(run.group(), transform), text)
 
 
 def map_word(source: str, transform) -> str:
@@ -1122,7 +1204,9 @@ def dates(text: str, target: str, crossed=None) -> str:
 
 
 def _word_after(match) -> str:
-    """The word right after ``match``, lowercase, or ``""``."""
+    """The word right after ``match``, lowercase, or ``""``. The run there,
+    with any quote mark before the word: a quoted word is not a date's
+    (``2026 ʼyilʼ`` stays as it is), as before 0.6.1."""
     word = _WORD_RE.match(match.string, match.end())
     return word.group().lower() if word else ""
 
