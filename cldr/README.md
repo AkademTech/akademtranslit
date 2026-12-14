@@ -17,8 +17,12 @@ Roman numeral of two letters or more in Latin before a suffix (`XIXda` →
 collation check are one fewer (598). On 14 December 2026 the two collation
 options were replaced by one `uz` collation file with a `standard` (2026) and
 a `traditional` (1995) collation, and the tutuq belgisi left to root order
-(see "Collation"); the collation numbers under "Results" are those of the
-earlier options.
+(see "Collation"). The check was brought up to `akademtranslit` 0.6.0, whose
+sort key puts the tutuq belgisi after the 28 letters, as root does: both
+collations now give the library's order. Since 0.5.1 the library leaves a
+word with a letter outside the Uzbek alphabet as it is written (`Nókis`);
+the check explains it as before, and one fewer input has э where the library
+writes е (139).
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -152,14 +156,14 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.5.0 and its golden vectors
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.6.0 and its golden vectors
 (1256 inputs; plus 666 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
 tokens such as pH), and its Cyrillic with `lexicon=False`, since a transform
 has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
-to 0.4.1 the numbers were the same, apart from the inputs of 0.4.1 and 0.5.0
-above. With 0.3.1 (1188 inputs) the kinds of difference
+to 0.5.1 the numbers were the same, apart from the inputs of 0.4.1, 0.5.0 and
+0.5.1 above and the collation rows. With 0.3.1 (1188 inputs) the kinds of difference
 were the same, apart from the rules of the library that are new in 0.3.2
 (below).
 
@@ -170,12 +174,12 @@ were the same, apart from the rules of the library that are new in 0.3.2
 | Cyrillic → 2026 = existing `uz_Cyrl-uz_Latn` then 1995 → 2026 | 456 inputs; 15 differ, all intended: с + ҳ (4), ь before о (6), a single capital Е Ё Ю Я Ц (5) |
 | Cyrillic → 2026 → Cyrillic | 371 of 456 come back unchanged; the existing Cyrillic → 1995 → Cyrillic: 296 |
 | 2026 → 1995 → 2026 | 654 of 666 unchanged; 11 are ō ǒ ș, which come back as ö ş; 1 has an apostrophe written ' in a word with c or w, which comes back as ʼ |
-| Collation, the earlier option A | 1995 words: 625, same order as the library; 2026 words: 625, 4 pairs differ (the s + h words above) |
-| Collation, the earlier option B | 2026 words: 625, same order as the library |
+| Collation, `uz` `standard` | 2026 words: 625, same order as the library (`latin_2026`) |
+| Collation, `uz` `traditional` | 1995 words: 625, same order as the library (`latin_1995`) |
 | Collation, `uz_Cyrl` | 598 words, same order as the library |
 | Ticket 1, Cyrillic → 1995, proposed against existing | 456 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
 | Ticket 1, 1995 → Cyrillic, proposed against existing | 639 inputs with letters; 210 differ, all one of the defects: e after a consonant (121), an apostrophe after o or g (77), y before oʻ (7), s + ʼ + h (5) |
-| Ticket 1, э where the library writes е | existing 140 of 639, proposed 0 of 639 |
+| Ticket 1, э where the library writes е | existing 139 of 639, proposed 0 of 639 |
 | Ticket 1, Cyrillic → 1995 → Cyrillic | existing 296 of 456 come back unchanged, proposed 368 of 456 |
 
 The test files in `tests/` are the output of the proposed rules under ICU. The
@@ -248,8 +252,8 @@ identical to the one in ICU 74.2 on all 1256 golden inputs, both directions):
 
 1. Latin → Cyrillic writes e as э after a consonant too: tezda → тэзда,
    Oʻzbekiston → Ўзбэкистон, kelajak → кэлажак. Of 639 golden 1995 inputs
-   that contain letters, 140 have э where the library writes е (check,
-   section "Ticket 1").
+   that contain letters, 139 have э where the library writes е (check,
+   section "Ticket 1"; 140 with 0.5.0).
 2. yoʻl → ёʻл (should be йўл): yo is taken before oʻ.
 3. Исҳоқ → Ishoq, which reads back as Ишоқ. The 1995 orthography writes
    Isʼhoq; Isʼhoq → Исъҳоқ.
@@ -279,7 +283,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.5.0     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.6.0     # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```
