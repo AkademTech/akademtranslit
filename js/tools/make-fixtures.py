@@ -24,6 +24,11 @@ The library is imported from ``src/`` of this repository, as
     call above; and calls that raise, with the exception they raise.
 ``tables-<version>.json``
     The library's tables, for comparison with the port's constants.
+``russian-<version>.json``
+    ``russian_spans(text)`` and ``to_latin(text, "latin_1995",
+    skip_russian=True)`` for every sentence of
+    ``evaluation/russian-2026-12/sentences.tsv`` (0.9.0, when the port got
+    them).
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -50,6 +55,7 @@ JS = Path(__file__).resolve().parent.parent
 REPO = JS.parent
 FIXTURES = JS / "test" / "fixtures"
 INPUTS = REPO / "golden" / "inputs.json"
+SENTENCES = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
 
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "tools"))
@@ -101,6 +107,18 @@ OPTION_FIELDS = (
     "validate_cyrillic_codes_shown",
     "validate_latin_1995_codes_shown",
     "validate_latin_2026_codes_shown",
+    # 0.9.0: convert_detailed in full, with the defaults and with every option
+    # changed, and skip_russian, which the port has since 0.9.0.
+    "convert_detailed_full_to_cyrillic",
+    "convert_detailed_full_to_latin_1995",
+    "convert_detailed_full_to_latin_2026",
+    "convert_detailed_options_to_cyrillic",
+    "convert_detailed_options_to_latin_1995",
+    "convert_detailed_options_to_latin_2026",
+    "convert_skip_russian_to_cyrillic",
+    "convert_skip_russian_to_latin_1995",
+    "convert_skip_russian_to_latin_2026",
+    "to_latin_skip_russian_latin_1995",
 )
 
 #: The codes of validate(..., codes=...) in the fields above (0.7.0): all but
@@ -210,7 +228,23 @@ def extra_fields() -> dict:
         out[f"validate_{orthography}_codes_shown"] = (
             lambda text, o=orthography: lib.validate(text, o, codes=SHOWN_CODES)
         )
+    # 0.9.0: convert_detailed in full (the golden file has it in short), with
+    # the defaults and with every option changed; skip_russian.
+    for target in ORTHOGRAPHIES:
+        out[f"convert_detailed_full_to_{target}"] = lambda text, t=target: full(lib.convert_detailed(text, target=t))
+        out[f"convert_detailed_options_to_{target}"] = lambda text, t=target: full(
+            lib.convert_detailed(text, target=t, protect=False, lexicon=False, fold=True, skip_russian=True, dates=False)
+        )
+        out[f"convert_skip_russian_to_{target}"] = lambda text, t=target: lib.convert(text, target=t, skip_russian=True)
+    out["to_latin_skip_russian_latin_1995"] = lambda text: lib.to_latin(text, "latin_1995", skip_russian=True)
     return out
+
+
+def full(words: list) -> list:
+    """``convert_detailed`` in full but for the sources, which the text gives:
+    ``[start, end, result, confidence, reasons, alternatives]`` for each
+    record (0.9.0)."""
+    return [[w.start, w.end, w.result, w.confidence, list(w.reasons), list(w.alternatives)] for w in words]
 
 
 # --- traps: inputs the golden file lacks ------------------------------------------------
@@ -336,6 +370,19 @@ TRAPS = [
      + chr(0x1D400) + chr(0x02BB) + chr(0x1D400) + chr(0x1D401) + "C x`ToshDU " + chr(0x02BB) + "bilim o"
      + chr(0x02BC) + "B" + chr(0x0130) + "L" + chr(0x0130) + "M",
      "a term after a letter or digit and a mark (an astral letter, a Cyrillic term, in any case): none; after a mark alone"),
+    # 0.9.0: russian_spans, skip_russian and convert_detailed in the port.
+    ("j062", chr(0x1F600) + " Ҳисобот тайёр. Мы ещё не «закончили» работу. " + chr(0x1D400)
+     + " У менга «Как дела у вас, что нового?» деб ёзди.",
+     "Russian passages after an emoji and an astral letter (code point offsets)"),
+    ("j063", "Мы ещё не" + chr(0x85) + "закончили работу." + chr(0x2028) + "Это не так, и он это знает…!"
+     + chr(0x1D7CE) + " Он и она тут.",
+     "Russian passages: U+0085 and U+2028 end a line; an astral digit after the end of a sentence"),
+    ("j064", chr(0x1D400) + " 'bog" + chr(0x02BB) + " dedi, " + chr(0x2018) + "ma" + chr(0x02BC) + "no" + chr(0x02BB)
+     + " " + chr(0x1F600) + "`tog" + chr(0x02BB) + " 'Tsiklog" + chr(0x02BB),
+     "closing quotes after astral characters: records, other forms, the mark in Cyrillic"),
+    ("j065", "O" + chr(0x0308) + "zbek " + chr(0x0438) + chr(0x0306) + "ўл, Toshk" + chr(0x0435) + "nt "
+     + "x" + chr(0x0301) + chr(0x0316) + " Мы ещё " + chr(0x0435) + chr(0x0308) + "лка не нашли.",
+     "decomposed letters, a homoglyph, combining marks that do not compose, a Russian passage"),
 ]
 
 
@@ -483,6 +530,7 @@ def tables() -> dict:
     apostrophes, checks, collation = module("apostrophes"), module("checks"), module("collation")
     detection, normalize, protect = module("detection"), module("normalize"), module("protect")
     rules, t = module("rules"), module("tables")
+    detailed, russian = module("detailed"), module("russian")
 
     public = {
         name: jsonable(getattr(t, name))
@@ -496,6 +544,23 @@ def tables() -> dict:
             "_TS_FOLLOWERS": jsonable(rules._TS_FOLLOWERS),
             "_CYRILLIC_CONSONANTS": jsonable(rules._CYRILLIC_CONSONANTS),
             "_CYRILLIC_IOTATED": jsonable(rules._CYRILLIC_IOTATED),
+            # 0.9.0
+            "QUOTE_MARKS": jsonable(rules.QUOTE_MARKS),
+            "CYRILLIC_CLOSING_MARKS": jsonable(rules.CYRILLIC_CLOSING_MARKS),
+        },
+        # 0.9.0: what the port of russian_spans and convert_detailed reads.
+        "russian": {
+            "RUSSIAN_FUNCTION_WORDS": jsonable(russian.RUSSIAN_FUNCTION_WORDS),
+            "MIN_WORDS": russian.MIN_WORDS,
+            "MIN_FUNCTION_WORDS": russian.MIN_FUNCTION_WORDS,
+            "_SENTENCE_ENDS": jsonable(russian._SENTENCE_ENDS),
+            "_LINE_ENDS": jsonable(russian._LINE_ENDS),
+            "_QUOTE_PAIRS": jsonable(russian._QUOTE_PAIRS),
+        },
+        "detailed": {
+            "REASONS": jsonable(detailed.REASONS),
+            "AMBIGUOUS_REASONS": jsonable(detailed.AMBIGUOUS_REASONS),
+            "_OTHER_LETTERS": jsonable(detailed._OTHER_LETTERS),
         },
         "normalize": {
             "_CYRILLIC_FOLD": jsonable(normalize._CYRILLIC_FOLD),
@@ -572,6 +637,9 @@ def unicode_tables() -> dict:
             "re_s": ranges(lambda ch: _RE_S.match(ch) is not None),
             "re_letter": ranges(lambda ch: _RE_LETTER.match(ch) is not None),
             "latin_letter": ranges(latin),
+            # 0.9.0: russian_spans and convert_detailed (nfc_bounds).
+            "isalnum": ranges(str.isalnum),
+            "combining": ranges(lambda ch: unicodedata.combining(ch) != 0),
         },
         "case": case,
         "nfc": nfc,
@@ -616,13 +684,43 @@ def documents() -> dict:
     table_doc = header("tables", inputs)
     table_doc.update(tables())
 
+    # 0.9.0: the evaluation set of the Russian passages.
+    sentences = SENTENCES.read_bytes()
+    russian = header("russian", sentences)
+    russian["results"] = {
+        row["id"]: {
+            "russian_spans": outcome(lambda r=row: lib.russian_spans(r["text"])),
+            "to_latin_skip_russian_latin_1995": outcome(
+                lambda r=row: lib.to_latin(r["text"], "latin_1995", skip_russian=True)
+            ),
+        }
+        for row in sentence_rows(sentences)
+    }
+
     return {
         f"migration-{version}.json": dump(migration),
         f"options-{version}.json": dump(options, compact=True),
         f"traps-{version}.json": dump(traps),
         f"tables-{version}.json": dump(table_doc),
+        f"russian-{version}.json": dump(russian),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
+
+
+def sentence_rows(data: bytes) -> list:
+    """The rows of evaluation/russian-2026-12/sentences.tsv, as dicts by the
+    header, without the ``#`` lines."""
+    header = None
+    rows = []
+    for line in data.decode("utf-8").split("\n"):
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if header is None:
+            header = fields
+            continue
+        rows.append(dict(zip(header, fields)))
+    return rows
 
 
 def main(argv=None) -> int:

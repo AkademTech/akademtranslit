@@ -14,16 +14,20 @@ import { test } from "node:test";
 
 import * as lib from "../src/index.js";
 import { LATIN_LETTER_RANGES, isLatinLetter } from "../src/detection.js";
-import { LETTER, S, W_BODY, hasCase, isAlpha, isMark, isSpace, isUpper } from "../src/unicode.js";
 import {
-  FIELDS,
-  PYTHON_ONLY_FIELDS,
-  differences,
-  extraFields,
-  readFixture,
-  readGolden,
-  sha256,
-} from "./support.js";
+  COMBINING_RANGES,
+  LETTER,
+  S,
+  W_BODY,
+  hasCase,
+  isAlnum,
+  isAlpha,
+  isCombining,
+  isMark,
+  isSpace,
+  isUpper,
+} from "../src/unicode.js";
+import { FIELDS, differences, extraFields, readFixture, readGolden, sha256 } from "./support.js";
 
 const version = lib.VERSION.replaceAll(".", "\\.");
 const traps = readFixture(new RegExp(`^traps-${version}\\.json$`, "u"));
@@ -40,8 +44,8 @@ test("trap fixture: header and fields", () => {
     "[" + traps.cases.map(({ id, text }) => `[${JSON.stringify(id)}, ${JSON.stringify(text)}]`).join(", ") + "]";
   assert.equal(sha256(Buffer.from(inputs, "utf8")), traps.inputs_sha256);
   const extras = extraFields(traps.terms);
-  // The golden fields of 0.8.0 that are Python only (russian_spans, convert_detailed) are not ported.
-  for (const field of traps.fields) assert.ok(field in FIELDS || field in extras || PYTHON_ONLY_FIELDS.has(field), field);
+  // 0.9.0: every field, russian_spans and convert_detailed too.
+  for (const field of traps.fields) assert.ok(field in FIELDS || field in extras, field);
   assert.ok(traps.cases.some(({ text }) => /[\u{10000}-\u{10FFFF}]/u.test(text)), "astral inputs");
 });
 
@@ -122,6 +126,8 @@ const CLASSES = {
   re_d: (ch) => /^\p{Nd}$/u.test(ch), // re \d: \p{Nd}
   re_s: (ch) => S_RE.test(ch), // re \s: as str.isspace()
   re_letter: (ch) => LETTER_RE.test(ch), // re [^\W\d_]: [\p{L}\p{Nl}\p{No}]
+  isalnum: isAlnum, // str.isalnum(): [\p{L}\p{N}] (0.9.0, russianSpans)
+  combining: isCombining, // unicodedata.combining(ch) != 0: a table (0.9.0, convertDetailed)
 };
 
 for (const [name, predicate] of Object.entries(CLASSES)) {
@@ -143,6 +149,21 @@ test("Unicode: the Latin letter table is Python's, exactly", () => {
   for (const ch of ["\u00aa", "\u00ba", "\u02b0", "\uff21"]) {
     assert.equal(/\p{Script=Latin}/u.test(ch), true, ch);
     assert.equal(isLatinLetter(ch), false, ch);
+  }
+});
+
+// Trap: the canonical combining class has no RegExp property; the port has
+// the code points of a class other than 0 as a table, which must be Python's
+// exactly (0.9.0).
+test("Unicode: the combining class table is Python's, exactly", () => {
+  assert.deepEqual(COMBINING_RANGES.map((range) => [...range]), unicode.classes.combining);
+  const { wrong, versionOnly } = compareClass("combining", isCombining);
+  assert.deepEqual(wrong, []);
+  assert.equal(versionOnly, 0);
+  // \p{M} would be wrong: U+034F COMBINING GRAPHEME JOINER and U+0903 are marks of class 0.
+  for (const ch of ["\u{34F}", "\u{903}"]) {
+    assert.equal(isMark(ch), true, ch);
+    assert.equal(isCombining(ch), false, ch);
   }
 });
 

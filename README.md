@@ -598,7 +598,7 @@ default is `fold=False`, the output of before; on the command line it is
 
 ```
 
-### Russian passages (Python only)
+### Russian passages
 
 Cyrillic text is converted as Uzbek, Russian sentences and quotes in it
 included. `russian_spans(text)` (0.8.0) finds the passages that look
@@ -625,8 +625,18 @@ not language identification. On `evaluation/russian-2026-12/`, 100 short
 sentences written for it, it finds 24 of 40 Russian passages (18 of 30
 sentences, 6 of 10 quotes in Uzbek sentences) and marks 1 of 60 Uzbek
 sentences, one with `музыка` written the Russian way; no Uzbek input of the
-golden vectors has a passage. It is off by default. The JavaScript port has
-it from 0.9.0.
+golden vectors has a passage. It is off by default.
+
+The JavaScript port has it since 0.9.0: `russianSpans(text)`, with the
+offsets in code points as Python counts them, and the option `skipRussian`
+of `convert`, `toLatin` and `convertDetailed`:
+
+```js
+import { convert, russianSpans } from "./akademtranslit/js/src/index.js";
+
+russianSpans("Йиғилиш бўлди. Мы ещё не закончили работу."); // [[15, 42]]
+convert("Йиғилиш бўлди. Мы ещё не закончили работу.", "auto", "latin_2026", {"skipRussian": true}); // "Yiğiliş böldi. Мы ещё не закончили работу."
+```
 
 ### Check a text
 
@@ -716,7 +726,7 @@ validate("Oʻzbekiston va Toshkent shahri", "latin_2026", {"codes": ["digraph"]}
 validateCounts("Oʻzbekiston va Toshkent shahri", "latin_2026"); // {"latin-1995-word": 1, "digraph": 2}
 ```
 
-### See how sure a conversion is (Python only)
+### See how sure a conversion is
 
 `validate` checks a text against one orthography; `convert_detailed`
 (0.8.0) converts it and says, word by word, what the letters could not
@@ -765,7 +775,13 @@ A word may have several reasons. An ambiguous word is not a wrong one:
 show it. The text between words is `certain`, with no reasons; where NFC
 changes the text (a letter typed with a combining mark), a record may hold
 more than one word, so that each starts and ends where the input can be
-cut. The JavaScript port has it from 0.9.0.
+cut.
+
+The JavaScript port has it since 0.9.0: `convertDetailed(text, source,
+target, options)`, with the options of `convert`, gives an array of frozen
+`Word` objects, `{ start, end, source, result, confidence, reasons,
+alternatives }`, the same records as Python's, `start` and `end` in code
+points; `REASONS` is exported too.
 
 ### Suggest spellings (Python only)
 
@@ -1684,7 +1700,7 @@ Each is a choice, not an accident; the tests hold the library to it.
   pronoun `Men` and goes on with `oroli...`.
 - **Russian passages.** Cyrillic text is converted as Uzbek, Russian
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
-  mappings"). `skip_russian=True` (since 0.8.0, Python only) keeps the
+  mappings"). `skip_russian=True` (since 0.8.0; in JavaScript since 0.9.0) keeps the
   passages `russian_spans` finds, but that is a heuristic: it finds 24 of
   40 Russian passages of its test set, and marks 1 of 60 Uzbek sentences
   (see "Russian passages"). A short Russian sentence, or one without `щ`,

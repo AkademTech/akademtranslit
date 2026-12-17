@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import * as lib from "../src/index.js";
-import { FIELDS, PYTHON_ONLY_FIELDS, outcome, readGolden, sameJson, sha256 } from "./support.js";
+import { FIELDS, outcome, readGolden, sameJson, sha256 } from "./support.js";
 
 const goldenName = `golden-${lib.VERSION}.json`;
 const bytes = {
@@ -48,15 +48,11 @@ test("golden header: schema, versions and input hashes", () => {
   assert.equal(tagInputs.scripts.length, 6);
 });
 
-test("every golden field is ported, and only those, but the Python-only ones of 0.8.0", () => {
+test("every golden field is ported, and only those", () => {
+  // 0.9.0: russian_spans and convert_detailed_*, Python only at 0.8.0, too.
   const goldenFields = new Set(Object.values(golden.results).flatMap((row) => Object.keys(row)));
   assert.equal(goldenFields.size, 37);
-  for (const field of PYTHON_ONLY_FIELDS) assert.ok(goldenFields.has(field), field);
-  assert.deepEqual(
-    [...goldenFields].filter((field) => !PYTHON_ONLY_FIELDS.has(field)).sort(),
-    Object.keys(FIELDS).sort(),
-  );
-  assert.equal(Object.keys(FIELDS).length, 33);
+  assert.deepEqual([...goldenFields].sort(), Object.keys(FIELDS).sort());
 });
 
 const table = [];

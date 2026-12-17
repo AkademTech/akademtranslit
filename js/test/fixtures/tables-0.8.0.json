@@ -724,7 +724,116 @@
    "ю",
    "я",
    "ё"
-  ]
+  ],
+  "QUOTE_MARKS": [
+   "'",
+   "`",
+   "ʻ",
+   "ʼ",
+   "‘",
+   "’"
+  ],
+  "CYRILLIC_CLOSING_MARKS": {
+   "'": "'",
+   "`": "`",
+   "‘": "’",
+   "’": "’"
+  }
+ },
+ "russian": {
+  "RUSSIAN_FUNCTION_WORDS": [
+   "бы",
+   "в",
+   "во",
+   "вы",
+   "для",
+   "его",
+   "её",
+   "же",
+   "и",
+   "из",
+   "или",
+   "их",
+   "к",
+   "как",
+   "ли",
+   "мы",
+   "на",
+   "не",
+   "но",
+   "о",
+   "об",
+   "он",
+   "она",
+   "они",
+   "от",
+   "по",
+   "при",
+   "с",
+   "со",
+   "что",
+   "это",
+   "я"
+  ],
+  "MIN_WORDS": 3,
+  "MIN_FUNCTION_WORDS": 2,
+  "_SENTENCE_ENDS": [
+   "!",
+   ".",
+   "?",
+   "…"
+  ],
+  "_LINE_ENDS": [
+   "\n",
+   "\u000b",
+   "\f",
+   "\r",
+   "\u001c",
+   "\u001d",
+   "\u001e",
+   "",
+   " ",
+   " "
+  ],
+  "_QUOTE_PAIRS": {
+   "«": "»",
+   "„": "“",
+   "\"": "\""
+  }
+ },
+ "detailed": {
+  "REASONS": [
+   "lexicon",
+   "proper-name",
+   "protected",
+   "russian-skipped",
+   "homoglyph-folded",
+   "closing-quote",
+   "ts-split",
+   "siya-tsiya",
+   "ye-after-consonant",
+   "foreign-letter-c-w",
+   "soft-sign-lost"
+  ],
+  "AMBIGUOUS_REASONS": [
+   "closing-quote",
+   "foreign-letter-c-w",
+   "siya-tsiya",
+   "ts-split",
+   "ye-after-consonant"
+  ],
+  "_OTHER_LETTERS": {
+   "ts-split": [
+    "тс"
+   ],
+   "siya-tsiya": [
+    "ц"
+   ],
+   "ye-after-consonant": [
+    "ъе",
+    "ье"
+   ]
+  }
  },
  "normalize": {
   "_CYRILLIC_FOLD": {

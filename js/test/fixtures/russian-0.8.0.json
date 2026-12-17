@@ -1,0 +1,534 @@
+{
+ "schema": "akademtranslit-js-fixture-russian/1",
+ "library_version": "0.8.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.5",
+ "inputs_sha256": "fa3d76d1d1ab2905c5c2481763f23ab07d63da45659262a7a33ea5fc154f5ba7",
+ "made_by": "js/tools/make-fixtures.py",
+ "results": {
+  "r001": {
+   "russian_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Мы приехали в Ташкент рано утром."
+  },
+  "r002": {
+   "russian_spans": [
+    [
+     0,
+     37
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Он работает на заводе уже десять лет."
+  },
+  "r003": {
+   "russian_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Документы нужно сдать до пятницы."
+  },
+  "r004": {
+   "russian_spans": [
+    [
+     0,
+     37
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Это решение было принято единогласно."
+  },
+  "r005": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Pojaluysta, zakroyte okno."
+  },
+  "r006": {
+   "russian_spans": [
+    [
+     0,
+     26
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Она не знала, что сказать."
+  },
+  "r007": {
+   "russian_spans": [
+    [
+     0,
+     24
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Вы получили наше письмо?"
+  },
+  "r008": {
+   "russian_spans": [
+    [
+     0,
+     36
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "В городе открылась новая библиотека."
+  },
+  "r009": {
+   "russian_spans": [
+    [
+     0,
+     31
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Студенты сдают экзамены в июне."
+  },
+  "r010": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Ya pozvonyu vam zavtra vecherom."
+  },
+  "r011": {
+   "russian_spans": [
+    [
+     0,
+     31
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Цены на продукты снова выросли."
+  },
+  "r012": {
+   "russian_spans": [
+    [
+     0,
+     39
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Мы ещё не закончили работу над отчётом."
+  },
+  "r013": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Pogoda segodnya tyoplaya i solnechnaya."
+  },
+  "r014": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "On vsegda prixodit vovremya."
+  },
+  "r015": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Gde naxoditsya blijayshaya apteka?"
+  },
+  "r016": {
+   "russian_spans": [
+    [
+     0,
+     36
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Это самый интересный музей в стране."
+  },
+  "r017": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Nam nujno bolshe vremeni dlya analiza."
+  },
+  "r018": {
+   "russian_spans": [
+    [
+     0,
+     39
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Конференция пройдёт в следующем месяце."
+  },
+  "r019": {
+   "russian_spans": [
+    [
+     0,
+     36
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Она живёт недалеко от центра города."
+  },
+  "r020": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Oni kupili novuyu mashinu."
+  },
+  "r021": {
+   "russian_spans": [
+    [
+     0,
+     23
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Спасибо за вашу помощь!"
+  },
+  "r022": {
+   "russian_spans": [
+    [
+     0,
+     32
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Я не понимаю, о чём вы говорите."
+  },
+  "r023": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Proyekt budet zavershyon k konsu goda."
+  },
+  "r024": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Deti igrayut vo dvore."
+  },
+  "r025": {
+   "russian_spans": [
+    [
+     0,
+     37
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Мы обсудили этот вопрос на совещании."
+  },
+  "r026": {
+   "russian_spans": [
+    [
+     0,
+     26
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Вода в реке была холодной."
+  },
+  "r027": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "On prochital knigu za dva dnya."
+  },
+  "r028": {
+   "russian_spans": [
+    [
+     0,
+     21
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Как пройти к вокзалу?"
+  },
+  "r029": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Otchyot podgotovlen po itogam pervogo kvartala."
+  },
+  "r030": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Rabochaya gruppa vstretitsya vo vtornik."
+  },
+  "r031": {
+   "russian_spans": [
+    [
+     20,
+     60
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Direktor yigʻilishda «Мы должны закончить проект до конца года» dedi."
+  },
+  "r032": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Onam telefonda «Ya skoro priyedu domoy» deb aytdi."
+  },
+  "r033": {
+   "russian_spans": [
+    [
+     30,
+     56
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Kitobning birinchi sahifasida «Посвящается моим родителям» deb yozilgan."
+  },
+  "r034": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Oʻqituvchi doskaga «Chto takoye demokratiya?» degan savolni yozdi."
+  },
+  "r035": {
+   "russian_spans": [
+    [
+     14,
+     44
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Mehmon kulib «Спасибо, всё было очень вкусно» dedi."
+  },
+  "r036": {
+   "russian_spans": [
+    [
+     21,
+     50
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Gazeta sarlavhasida \"Новый мост откроют в сентябре\" deb yozilgan edi."
+  },
+  "r037": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Eʼlonda «Vxod tolko dlya sotrudnikov» degan soʻzlar bor."
+  },
+  "r038": {
+   "russian_spans": [
+    [
+     9,
+     34
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "U menga „Не забудь взять документы“ deb eslatdi."
+  },
+  "r039": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Koʻrgazma «Iskusstvo i vremya» deb ataladi."
+  },
+  "r040": {
+   "russian_spans": [
+    [
+     10,
+     34
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Haydovchi «Мы приедем через полчаса» deb xabar berdi."
+  },
+  "r041": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Avtomobil sanoati tez rivojlanmoqda."
+  },
+  "r042": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Kompyuter sinfi yangi jihozlar bilan taʼminlandi."
+  },
+  "r043": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Obyekt qurilishi rejadan kechikdi."
+  },
+  "r044": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Yozuvchilar syezdida maʼruzalar tinglandi."
+  },
+  "r045": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Konsert soat yettida boshlanadi."
+  },
+  "r046": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Metro bekati uyimizga yaqin joylashgan."
+  },
+  "r047": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Universitet kutubxonasi ertalab sakkizda ochiladi."
+  },
+  "r048": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Ministr jurnalistlarning savollariga javob berdi."
+  },
+  "r049": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Teatr binosi rekonstruksiyadan keyin ochildi."
+  },
+  "r050": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Internet tezligi ikki baravar oshdi."
+  },
+  "r051": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Laboratoriya xodimlari yangi metodni sinab koʻrdilar."
+  },
+  "r052": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Direktor hisobotni tasdiqladi."
+  },
+  "r053": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Programmistlar konferensiyada maʼruza qildi."
+  },
+  "r054": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Tramvay yoʻnalishi yangi mahallagacha uzaytirildi."
+  },
+  "r055": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Bu elektron sistema juda qulay."
+  },
+  "r056": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Telefon va planshet sotuvi koʻpaydi."
+  },
+  "r057": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Futbol komandasi finalga chiqdi."
+  },
+  "r058": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Fermer dalaga paxta ekdi."
+  },
+  "r059": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Shahar markazi butunlay yangilandi."
+  },
+  "r060": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Bugun televizorda yangi film namoyish etiladi."
+  },
+  "r061": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Samolyot Toshkentga vaqtida qoʻndi."
+  },
+  "r062": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Poyezd vokzaldan kechqurun joʻnaydi."
+  },
+  "r063": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Bank kredit foizlarini pasaytirdi."
+  },
+  "r064": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Prezident yangi farmonni imzoladi."
+  },
+  "r065": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Onam bozordan olma va uzum olib keldi."
+  },
+  "r066": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Ona va bola parkda sayr qilishdi."
+  },
+  "r067": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Ota bolalariga ot sovgʻa qildi."
+  },
+  "r068": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Yomgʻirdan keyin yoʻlda iz qoldi."
+  },
+  "r069": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Maktab direktori ota-onalar bilan uchrashdi."
+  },
+  "r070": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Muzey ekspozitsiyasi boyitildi."
+  },
+  "r071": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Olimpiada gʻoliblari taqdirlandi."
+  },
+  "r072": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Milliy balet truppasi gastrolga joʻnadi."
+  },
+  "r073": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Restoran menyusida milliy taomlar bor."
+  },
+  "r074": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Aeroport terminali kengaytirildi."
+  },
+  "r075": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Injenerlar yangi koʻprik loyihasini tayyorladi."
+  },
+  "r076": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Magazin ertalab toʻqqizda ochiladi."
+  },
+  "r077": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Velosiped yoʻlaklari qurilmoqda."
+  },
+  "r078": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Kompaniya bu yil eksportni koʻpaytirdi."
+  },
+  "r079": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Kinoteatrda premyera boʻlib oʻtdi."
+  },
+  "r080": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Oʻquvchilar fizika va ximiya fanlaridan olimpiadaga tayyorlanmoqda."
+  },
+  "r081": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Shifokor bemorga retsept yozib berdi."
+  },
+  "r082": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Axborot texnologiyalari parki ishga tushirildi."
+  },
+  "r083": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Stadion tomoshabinlar bilan toʻla edi."
+  },
+  "r084": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Neft va gaz eksporti oʻsdi."
+  },
+  "r085": {
+   "russian_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "to_latin_skip_russian_latin_1995": "Оркестр классик музыка ижро этди."
+  },
+  "r086": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Elektr energiyasi tariflari oʻzgarmadi."
+  },
+  "r087": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Avtobus bekati koʻchib oʻtdi."
+  },
+  "r088": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Jurnal tahririyati yangi sonni nashrga tayyorladi."
+  },
+  "r089": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Sportchilar mashgʻulotni davom ettirmoqda."
+  },
+  "r090": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Bu proyekt davlat byudjeti hisobidan moliyalashtiriladi."
+  },
+  "r091": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Dizayner yangi kolleksiyani namoyish etdi."
+  },
+  "r092": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Kutubxona fondi yangi kitoblar bilan toʻldirildi."
+  },
+  "r093": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Men kompyuterda ishlayman."
+  },
+  "r094": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Bizning ofisimiz markazda."
+  },
+  "r095": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Salomatlik markazida bepul konsultatsiya beriladi."
+  },
+  "r096": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Transport vazirligi yangi avtobuslarni sotib oldi."
+  },
+  "r097": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Oʻzbekiston delegatsiyasi forumda ishtirok etdi."
+  },
+  "r098": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Opera va balet teatri mavsumni ochdi."
+  },
+  "r099": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Shaxmat turniri bugun yakunlandi."
+  },
+  "r100": {
+   "russian_spans": [],
+   "to_latin_skip_russian_latin_1995": "Studentlar stipendiyani vaqtida oldi."
+  }
+ }
+}

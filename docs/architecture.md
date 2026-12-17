@@ -64,7 +64,7 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
 - `scripts.py` has `script_spans`, `homoglyph_spans` and `fold_homoglyphs`.
   It uses `rules` (`_WORD_RE`, `word_class`), `detection` (which letters are
   Latin and which Cyrillic) and `tables` (`HOMOGLYPHS`).
-- `russian.py` (0.8.0, Python only) has `russian_spans`: it splits each
+- `russian.py` (0.8.0; in JavaScript `js/src/russian.js` since 0.9.0) has `russian_spans`: it splits each
   line into sentences (at `. ! ? …` before a character that is not a
   letter or digit, but not inside a quote) and quotes (`« »`, `„ “`,
   `" "`, opened and closed on the line), reads a sentence without its
@@ -76,7 +76,7 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
   `rules.py` imports `detection.py`.
-- `detailed.py` (0.8.0, Python only) has `Word`, a tuple with the fields of
+- `detailed.py` (0.8.0; in JavaScript `js/src/detailed.js` since 0.9.0) has `Word`, a tuple with the fields of
   a named tuple written out (the library imports neither `collections` nor
   `typing`), `REASONS`, and what finds them. `convert_detailed` runs
   `_convert_text` with a `records` list: `_piece` hands each word, with
@@ -676,3 +676,15 @@ by default; `options-<version>.json` holds Python's `lexicon=False` output,
 which the port gives without it. The spelling suggestions of 0.5.0
 (`spelling.py`) are not ported: `js/test/api.test.js` lists their names as
 Python only.
+
+Since 0.9.0 the port has `russianSpans`, `skipRussian` and
+`convertDetailed` (`js/src/russian.js`, `js/src/detailed.js`). They work in
+UTF-16 offsets, as `convertText` cuts the text, and give code points, as
+Python does (`codePointIndexer`): a `Word` of the port has Python's `start`
+and `end`. What JavaScript lacks is in `js/src/unicode.js`: `isAlnum`
+(`str.isalnum`, a sentence end) and `isCombining`, a table of the code
+points whose canonical combining class is not 0 (`nfc_bounds`), both
+checked on every code point against `unicode-<version>.json`. The fixtures
+hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
+golden file leaves out) on every golden and trap input, and the 100
+sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).

@@ -168,10 +168,11 @@ def detailed(words: list) -> dict:
     """``convert_detailed`` as the golden file holds it, in short: ``results``,
     the result of each record, and ``reasons``, ``[index, confidence,
     reasons]`` for each record with a reason; a record without one is
-    ``certain``."""
+    ``certain``. The keys in sorted order, as the golden file writes them,
+    so that the JS fixtures (written unsorted) have them so too (0.9.0)."""
     return {
-        "results": [word.result for word in words],
         "reasons": [[i, word.confidence, list(word.reasons)] for i, word in enumerate(words) if word.reasons],
+        "results": [word.result for word in words],
     }
 
 

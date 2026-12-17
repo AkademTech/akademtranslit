@@ -198,7 +198,7 @@ const NO_CASE = "-";
  * string of U, L and - (no case). An h after a capital S or C is a capital if
  * the word has another capital: Sh and Ch are one letter in latin_1995.
  */
-function caseMask(chars) {
+export function caseMask(chars) {
   const mask = [];
   let capitals = 0;
   for (const ch of chars) {
@@ -220,7 +220,7 @@ function caseMask(chars) {
 }
 
 /** Where the letter units of a word start, as code point indices. */
-function unitStarts(mask) {
+export function unitStarts(mask) {
   const starts = [0];
   let previous = NO_CASE;
   let capitals = 0;
@@ -546,16 +546,31 @@ export function latin1995WordToCyrillic(word) {
  * word (see rules.py, lexicon_word_to_cyrillic).
  */
 export function lexiconWordToCyrillic(word, lexicon) {
+  const [head, letters] = lexiconParts(word, lexicon);
+  return head + letters.join("");
+}
+
+/**
+ * How lexiconWordToCyrillic() writes ``word``, a lowercase latin_1995 word,
+ * with ``lexicon`` (or null, as latin1995WordToCyrillic() does): [head,
+ * letters, starts, used]. ``head`` is what the table writes (the stem, or a
+ * compound's prefix and stem) or ""; ``letters`` the Cyrillic of each letter
+ * the rules write after it; ``starts`` where each of those letters begins in
+ * ``word`` (UTF-16 units); ``used`` whether a stem of the table was used
+ * (0.9.0, for convertDetailed; see rules.py, _lexicon_parts).
+ */
+export function lexiconParts(word, lexicon) {
   const starts = [];
   const out = latin1995Letters(word, starts);
+  if (lexicon === null) return ["", out, starts, false];
   const found = lexicon.find(word, starts);
   if (lexicon.prefixes.length) {
-    const compound = compoundToCyrillic(word, starts, found, lexicon);
+    const compound = compoundParts(word, starts, found, lexicon);
     if (compound !== null) return compound;
   }
-  if (found === null) return out.join("");
+  if (found === null) return ["", out, starts, false];
   const [letters, stem] = found;
-  return stem + out.slice(letters).join("");
+  return [stem, out.slice(letters), starts.slice(letters), true];
 }
 
 // The letters that the rest of a compound must have after its prefix (0.5.0).
@@ -570,9 +585,12 @@ const MARKS_NOT_LETTERS = new Set([TURNED_COMMA, TUTUQ]);
  * the longest prefix that the word begins with, ending where a letter ends,
  * when no longer stem of the table begins the word and the rest, of four
  * letters or more, begins with a stem of the table. The prefix is the
- * table's (alone) if it is a stem of the table, the rules' otherwise.
+ * table's (alone) if it is a stem of the table, the rules' otherwise. As
+ * lexiconParts() gives it: [head, letters, starts, true], the prefix and the
+ * stem, then the rest's letters by the rules and where each begins in
+ * ``word`` (see rules.py, _compound_parts).
  */
-function compoundToCyrillic(word, starts, found, lexicon) {
+function compoundParts(word, starts, found, lexicon) {
   const longest = found === null ? 0 : found[0] < starts.length ? starts[found[0]] : word.length;
   for (const prefix of lexicon.prefixesOf(word)) {
     const end = prefix.length;
@@ -588,7 +606,12 @@ function compoundToCyrillic(word, starts, found, lexicon) {
     if (restFound === null) continue;
     const entry = lexicon.get(prefix);
     const head = entry !== null ? entry[0] : latin1995WordToCyrillic(prefix);
-    return head + restFound[1] + restOut.slice(restFound[0]).join("");
+    return [
+      head + restFound[1],
+      restOut.slice(restFound[0]),
+      restStarts.slice(restFound[0]).map((start) => end + start),
+      true,
+    ];
   }
   return null;
 }
@@ -968,7 +991,7 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
 }
 
 // A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
-const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
+export const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
 const ASCII_ONLY_RE = /^[\u0000-\u007f]*$/u;
 
 const bothCases = (letters) => [...letters].flatMap((letter) => [letter, letter.toUpperCase()]);

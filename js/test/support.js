@@ -58,16 +58,29 @@ export const FIELDS = {
   ...Object.fromEntries(
     ORTHOGRAPHIES.map((t) => [`convert_fold_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, fold: true })]),
   ),
+  // 0.8.0, Python only until 0.9.0: the Russian passages and convert_detailed,
+  // in short (tools/golden.py, detailed).
+  russian_spans: (text) => lib.russianSpans(text),
+  ...Object.fromEntries(
+    ORTHOGRAPHIES.map((t) => [`convert_detailed_to_${t}`, (text) => short(lib.convertDetailed(text, "auto", t, { lexicon }))]),
+  ),
 };
 
 /**
- * The golden fields of 0.8.0 that the port does not have yet (0.9.0):
- * russian_spans and convert_detailed, Python only.
+ * convertDetailed() as the golden file holds it (its keys sorted): [index,
+ * confidence, reasons] of each record with a reason, and the results.
  */
-export const PYTHON_ONLY_FIELDS = new Set([
-  "russian_spans",
-  ...ORTHOGRAPHIES.map((t) => `convert_detailed_to_${t}`),
-]);
+export function short(words) {
+  return {
+    reasons: words.flatMap((word, i) => (word.reasons.length ? [[i, word.confidence, [...word.reasons]]] : [])),
+    results: words.map((word) => word.result),
+  };
+}
+
+/** convertDetailed() as make-fixtures.py's full() gives it: each record but its source. */
+export function full(words) {
+  return words.map((w) => [w.start, w.end, w.result, w.confidence, [...w.reasons], [...w.alternatives]]);
+}
 
 /**
  * make-fixtures.py's SHOWN_CODES (0.7.0): every code of validate() but the
@@ -139,6 +152,20 @@ export function extraFields(terms) {
         [`validate_${o}_codes_shown`, (text) => lib.validate(text, o, { codes: SHOWN_CODES, lexicon })],
       ]),
     ),
+    // 0.9.0: convertDetailed in full, with the defaults and with every option
+    // changed (Python's lexicon=False: no table here); skipRussian.
+    ...Object.fromEntries(
+      ORTHOGRAPHIES.flatMap((t) => [
+        [`convert_detailed_full_to_${t}`, (text) => full(lib.convertDetailed(text, "auto", t, { lexicon }))],
+        [
+          `convert_detailed_options_to_${t}`,
+          (text) =>
+            full(lib.convertDetailed(text, "auto", t, { protect: false, fold: true, skipRussian: true, dates: false })),
+        ],
+        [`convert_skip_russian_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, skipRussian: true })],
+      ]),
+    ),
+    to_latin_skip_russian_latin_1995: (text) => lib.toLatin(text, "latin_1995", { skipRussian: true }),
     migration_report: (text) => lib.migrationReport(text),
     migration_report_protect_false: (text) => lib.migrationReport(text, { protect: false }),
     // Python's str.lower()/str.upper() on the whole text.

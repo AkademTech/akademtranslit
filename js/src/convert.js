@@ -5,6 +5,21 @@
 import { orthography, SCRIPTS_REPR } from "./tags.js";
 import { settingsFor, spans } from "./protect.js";
 import { foldHomoglyphs } from "./scripts.js";
+import { russianSpansUnits } from "./russian.js";
+import {
+  CLOSING_QUOTE,
+  FOREIGN_LETTER_C_W,
+  HOMOGLYPH_FOLDED,
+  PROPER_NAME,
+  SOFT_SIGN_LOST,
+  foreignLetter,
+  joined,
+  kept,
+  makeWord,
+  nfcBounds,
+  softSignLost,
+  toCyrillicNotes,
+} from "./detailed.js";
 import {
   CYRILLIC_CLASS,
   CYRILLIC_WORD,
@@ -49,6 +64,7 @@ import {
   SCRIPTS,
 } from "./tables.js";
 import {
+  codePointIndexer,
   escapeRegExp,
   isLowerText,
   isUpper,
@@ -279,26 +295,55 @@ function properNames(piece, matches, table, sourceOf) {
  * stems for Latin -> Cyrillic, ``lexicon`` from "akademtranslit/lexicon"
  * (Python's default, lexicon=True), or undefined, null or false for the
  * rules alone (the default here, Python's lexicon=False). options.fold
- * (0.8.0) and options.dates (0.9.0; true, the default, or false to keep the
- * separator of a date as the source has it) are as Python's fold and dates.
+ * (0.8.0), options.skipRussian (0.9.0; Python's skip_russian, 0.8.0) and
+ * options.dates (0.9.0; true, the default, or false to keep the separator of
+ * a date as the source has it) are as Python's fold, skip_russian and dates.
  */
 export function convert(text, source = "auto", target = LATIN_2026, options = undefined) {
   requireString(text, "text", "convert");
+  const read = readArguments(source, target, options, "convert");
+  return convertText(text, read.source, read.target, read.settings, read.table, true, read);
+}
+
+/**
+ * convert() a piece at a time, with how sure each piece is (0.9.0; Python's
+ * convert_detailed, 0.8.0): an array of Word, one for each word, protected
+ * span and text between them, whose results join to convert() with the same
+ * arguments; start and end count code points, as Python's do.
+ */
+export function convertDetailed(text, source = "auto", target = LATIN_2026, options = undefined) {
+  requireString(text, "text", "convertDetailed");
+  const read = readArguments(source, target, options, "convertDetailed");
+  const records = [];
+  convertText(text, read.source, read.target, read.settings, read.table, true, { ...read, records });
+  const cp = codePointIndexer(text);
+  return records.map((item) => makeWord(text, cp, item));
+}
+
+/** The arguments of convert() and convertDetailed(), read (__init__.py's _arguments). */
+function readArguments(source, target, options, where) {
   const {
     protect = true,
     lexicon,
     fold = false,
+    skipRussian = false,
     dates: writeDates = true,
-  } = readOptions(options, ["protect", "lexicon", "fold", "dates"], "convert");
+  } = readOptions(options, ["protect", "lexicon", "fold", "skipRussian", "dates"], where);
   if (!SCRIPTS.includes(source) && source !== "auto") {
     source = orthography(source, `unknown source script: ${repr(source)}; expected one of ${SCRIPTS_REPR} or 'auto'`);
   }
   if (!SCRIPTS.includes(target)) {
     target = orthography(target, `unknown target script: ${repr(target)}; expected one of ${SCRIPTS_REPR}`);
   }
-  const settings = settingsFor(protect);
-  const table = resolveLexicon(lexicon, "convert");
-  return convertText(text, source, target, settings, table, true, readFold(fold), readDates(writeDates));
+  return {
+    source,
+    target,
+    settings: settingsFor(protect),
+    table: resolveLexicon(lexicon, where),
+    fold: readFold(fold),
+    skipRussian: readSkipRussian(skipRussian),
+    writeDates: readDates(writeDates),
+  };
 }
 
 /** The fold option (0.8.0): true or false, as Python's fold=True or False. */
@@ -307,10 +352,45 @@ function readFold(fold) {
   throw new TypeError(`fold must be true or false, not ${repr(fold)}`);
 }
 
+/** The skipRussian option (0.9.0): true or false, as Python's skip_russian=True or False. */
+function readSkipRussian(skipRussian) {
+  if (skipRussian === true || skipRussian === false) return skipRussian;
+  throw new TypeError(`skipRussian must be true or false, not ${repr(skipRussian)}`);
+}
+
 /** The dates option (0.9.0): true or false, as Python's dates=True or False. */
 function readDates(writeDates) {
   if (writeDates === true || writeDates === false) return writeDates;
   throw new TypeError(`dates must be true or false, not ${repr(writeDates)}`);
+}
+
+// The kind of a span of russianSpans that skipRussian keeps as it is (__init__.py, RUSSIAN).
+const RUSSIAN = "russian";
+
+/**
+ * ``spanList``, the pieces of spans(), with each Russian passage
+ * (``russian``, [start, end] UTF-16 pairs in order) cut out of the
+ * unprotected ones as a piece of the kind RUSSIAN (__init__.py, _without_russian).
+ */
+function withoutRussian(spanList, russian) {
+  if (!russian.length) return spanList;
+  const out = [];
+  for (let [a, b, kind] of spanList) {
+    if (kind !== null) {
+      out.push([a, b, kind]);
+      continue;
+    }
+    for (let [start, end] of russian) {
+      start = Math.max(start, a);
+      end = Math.min(end, b);
+      if (start >= end) continue;
+      if (a < start) out.push([a, start, null]);
+      out.push([start, end, RUSSIAN]);
+      a = end;
+    }
+    if (a < b) out.push([a, b, null]);
+  }
+  return out;
 }
 
 /** A piece between the protected spans as convert() reads it: NFC, then foldHomoglyphs with ``fold``. */
@@ -324,17 +404,34 @@ function unprotected(piece, fold) {
  * "auto" or one of SCRIPTS, ``target`` one of them, ``settings`` a Protect,
  * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
  * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
- * (0.5.0); validate() passes false. ``fold`` runs foldHomoglyphs on the text
- * between the protected spans (0.8.0). ``writeDates``, the option dates,
- * runs dates() on each converted piece (0.9.0: false does not).
+ * (0.5.0); validate() passes false. The last argument holds the rest:
+ * ``fold`` runs foldHomoglyphs on the text between the protected spans
+ * (0.8.0); ``skipRussian`` keeps the passages of russianSpans as they are
+ * when ``source`` is Cyrillic or "auto", ``writeDates``, the option dates,
+ * runs dates() on each converted piece (false does not), and ``records``, an
+ * array or null, gets the records of convertDetailed, in UTF-16 offsets,
+ * whose results join to the output (all 0.9.0).
  */
-export function convertText(text, source, target, settings, table, keepForeign, fold = false, writeDates = true) {
+export function convertText(
+  text,
+  source,
+  target,
+  settings,
+  table,
+  keepForeign,
+  { fold = false, skipRussian = false, writeDates = true, records = null } = {},
+) {
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
   // (NFC), with fold written in one alphabet a word at a time, and converted,
-  // and only it decides the orthography.
-  const pieces = spans(text, settings).map(([a, b, kind]) =>
+  // and only it decides the orthography. Russian passages are cut out like
+  // protected spans with skipRussian.
+  let spanList = spans(text, settings);
+  if (skipRussian && (source === CYRILLIC || source === "auto")) {
+    spanList = withoutRussian(spanList, russianSpansUnits(text));
+  }
+  const pieces = spanList.map(([a, b, kind]) =>
     kind !== null ? [text.slice(a, b), kind] : [unprotected(text.slice(a, b), fold), null],
   );
   let sourceOf;
@@ -352,29 +449,31 @@ export function convertText(text, source, target, settings, table, keepForeign, 
   const toCyrillic = target === CYRILLIC;
   // The official names of the table, before its stems and the rules (0.8.0).
   const names = toCyrillic && table !== null && table.names.length > 0;
+  // [output, ruled]: the word converted, and whether the rules and the table
+  // wrote it (mapWord), not one of the rules for whole words (__init__.py, _word).
   const convertWord = (piece, match, numeral) => {
     const word = match[0];
     const script = sourceOf(word);
     if ((script === CYRILLIC) !== toCyrillic) {
       // The e of е-илова, e-ilova, read in the other script (0.4.0).
       const loneE = (script === CYRILLIC ? E_PREFIX_TO_LATIN : E_PREFIX_TO_CYRILLIC).get(word);
-      if (loneE !== undefined && ePrefix(piece, match.index + word.length)) return loneE;
+      if (loneE !== undefined && ePrefix(piece, match.index + word.length)) return [loneE, false];
     }
     if (toCyrillic && script !== CYRILLIC) {
       // The rules that need the whole word as it stands, and the text around
       // it: a Roman numeral (numeral, from romanNumerals) stays as it is; so
       // does one of two letters or more, I, V and X only, before a suffix, which
       // is converted (0.5.0).
-      if (numeral) return word;
+      if (numeral) return [word, false];
       const suffixed = romanNumeralSuffix(word);
-      if (suffixed !== null) return suffixed[0] + mapWord(suffixed[1], transforms[script]);
-      if (keepForeign && foreignWord(word)) return word;
-      return monthSoftSign(word, mapWord(word, transforms[script]));
+      if (suffixed !== null) return [suffixed[0] + mapWord(suffixed[1], transforms[script]), false];
+      if (keepForeign && foreignWord(word)) return [word, false];
+      return [monthSoftSign(word, mapWord(word, transforms[script])), true];
     }
     // A word with c, w or another letter Uzbek does not have, read as Latin, is
     // not Uzbek (0.5.0).
-    if (keepForeign && script !== CYRILLIC && foreignWord(word)) return word;
-    return mapWord(word, transforms[script]);
+    if (keepForeign && script !== CYRILLIC && foreignWord(word)) return [word, false];
+    return [mapWord(word, transforms[script]), true];
   };
   // mapWord canonicalises the marks even when there are no steps. Then dates:
   // the separator after the number of a year or a day of the month, before a
@@ -384,9 +483,11 @@ export function convertText(text, source, target, settings, table, keepForeign, 
   // Cyrillic, a closing ʻ or ʼ is written by the mark that opens the word
   // (0.9.0): mark is the closing quote of the word before as Cyrillic writes
   // it, the first character of the text after it.
+  // segments, an array or null, gets [match, word, named, ruled] for each word,
+  // for convertDetailed.
   const closing = source !== CYRILLIC;
   const closingMarks = closing && toCyrillic;
-  const convertPiece = (piece) => {
+  const convertPiece = (piece, segments = null) => {
     let converted = "";
     const crossed = new Set();
     let last = 0;
@@ -402,14 +503,16 @@ export function convertText(text, source, target, settings, table, keepForeign, 
       }
       if ((sourceOf(match[0]) === CYRILLIC) !== toCyrillic) crossed.add(converted.length + between.length);
       let word;
+      let ruled = false;
       if (named.has(index)) {
         const [cyrillic, rest] = named.get(index);
         word = cyrillic + (rest ? mapWord(rest, transforms[sourceOf(match[0])]) : "");
       } else {
-        word = convertWord(piece, match, numerals.has(index));
+        [word, ruled] = convertWord(piece, match, numerals.has(index));
       }
       converted += between + word;
       last = match.index + match[0].length;
+      if (segments !== null) segments.push([match, word, named.has(index), ruled]);
       if (closingMarks && last < piece.length && closingQuote(piece, match.index, last + 1)) {
         mark = cyrillicClosingMark(piece[match.index - 1], piece[last]);
       }
@@ -419,19 +522,107 @@ export function convertText(text, source, target, settings, table, keepForeign, 
     converted += tail;
     return writeDates ? dates(converted, target, crossed) : converted;
   };
+
+  if (records === null) {
+    let out = "";
+    for (const [piece, kind] of pieces) out += kind !== null ? piece : convertPiece(piece);
+    return out;
+  }
+
+  // convertDetailed: the same conversion, a record for each word and for the
+  // text between words, cut from the converted text (__init__.py).
+
+  // A word converted as one word read in ``script``, as convertWord's rules
+  // and table convert it: the reading of a closing quote as oʻ or gʻ.
+  const otherReading = (word, script) => {
+    if (script !== CYRILLIC && keepForeign && foreignWord(word)) return word;
+    const converted = mapWord(word, transforms[script]);
+    return toCyrillic && script !== CYRILLIC ? monthSoftSign(word, converted) : converted;
+  };
+
+  // The reasons and the other forms of one word (see REASONS).
+  const notes = (match, isName, ruled, composed) => {
+    const word = match[0];
+    const script = sourceOf(word);
+    let reasons = new Set();
+    let alternatives = [];
+    if (fold && composed.slice(match.index, match.index + word.length) !== word) reasons.add(HOMOGLYPH_FOLDED);
+    if (isName) {
+      reasons.add(PROPER_NAME);
+    } else if (script !== CYRILLIC) {
+      if (foreignLetter(word)) reasons.add(FOREIGN_LETTER_C_W);
+      if (toCyrillic && ruled) {
+        let more;
+        [more, alternatives] = toCyrillicNotes(word, script, table);
+        reasons = new Set([...reasons, ...more]);
+      }
+    } else if (!toCyrillic && softSignLost(word)) {
+      reasons.add(SOFT_SIGN_LOST);
+    }
+    return [reasons, alternatives];
+  };
+
+  // The records of the piece text[a:b], read as ``piece`` (NFC, folded) and
+  // converted to ``converted``, with ``segments`` from convertPiece.
+  const pieceRecords = (a, b, piece, converted, segments) => {
+    const composed = fold ? text.slice(a, b).normalize("NFC") : piece;
+    const local = [];
+    let last = 0;
+    let size = 0;
+    for (const [match, word, isName, ruled] of segments) {
+      const start = match.index;
+      const end = start + match[0].length;
+      if (start > last) {
+        local.push([last, start, converted.slice(size, size + start - last), new Set(), []]);
+        size += start - last;
+      }
+      const [reasons, alternatives] = notes(match, isName, ruled, composed);
+      local.push([start, end, converted.slice(size, size + word.length), reasons, alternatives]);
+      size += word.length;
+      last = end;
+      if (closing && end < piece.length && closingQuote(piece, start, end + 1)) {
+        // The closing mark goes with the word: its other reading is oʻ or gʻ.
+        // The other forms end in the mark as the result writes it.
+        const mark = piece[end];
+        const item = local.at(-1);
+        item[1] += 1;
+        item[2] += converted[size];
+        item[4] = [otherReading(match[0] + mark, sourceOf(match[0])), ...item[4].map((other) => other + converted[size])];
+        item[3].add(CLOSING_QUOTE);
+        size += 1;
+        last = end + 1;
+      }
+    }
+    if (last < piece.length) local.push([last, piece.length, converted.slice(size), new Set(), []]);
+    return joined(local, nfcBounds(text.slice(a, b), piece), a);
+  };
+
   let out = "";
-  for (const [piece, kind] of pieces) out += kind !== null ? piece : convertPiece(piece);
+  spanList.forEach(([a, b, kind], n) => {
+    const piece = pieces[n][0];
+    let converted;
+    if (kind === null) {
+      const segments = [];
+      converted = convertPiece(piece, segments);
+      records.push(...pieceRecords(a, b, piece, converted, segments));
+    } else {
+      converted = piece;
+      records.push(...kept(text, a, b, kind === RUSSIAN));
+    }
+    out += converted;
+  });
   return out;
 }
 
 /** Convert ``text`` to Latin, in ``variant`` (default latin_2026, or a tag for one). */
 export function toLatin(text, variant = LATIN_2026, options = undefined) {
   requireString(text, "text", "toLatin");
-  const { protect = true, fold = false, dates: writeDates = true } = readOptions(
-    options,
-    ["protect", "fold", "dates"],
-    "toLatin",
-  );
+  const {
+    protect = true,
+    fold = false,
+    skipRussian = false,
+    dates: writeDates = true,
+  } = readOptions(options, ["protect", "fold", "skipRussian", "dates"], "toLatin");
   if (variant !== LATIN_1995 && variant !== LATIN_2026) {
     const unknown = `unknown Latin variant: ${repr(variant)}; expected 'latin_1995' or 'latin_2026'`;
     if (SCRIPTS.includes(variant)) throw new RangeError(unknown);
@@ -444,7 +635,7 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
     }
     variant = script;
   }
-  return convert(text, "auto", variant, { protect, fold, dates: writeDates });
+  return convert(text, "auto", variant, { protect, fold, skipRussian, dates: writeDates });
 }
 
 /** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
