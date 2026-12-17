@@ -1,16 +1,28 @@
-ICU 74.2, Unicode 15.1, akademtranslit 0.6.1, 1276 golden inputs, 681 inputs in the 2026 orthography (golden and derived)
+ICU 74.2, Unicode 15.1, akademtranslit 0.8.0, 1300 golden inputs, 702 inputs in the 2026 orthography (golden and derived)
 
 ## 1995 -> 2026 and 2026 -> 1995 against the library
 - 1995->2026 c0339 [a lone mark outside a word]: 'ʻ' -> CLDR 'ʻ', library 'ʼ'
 - 1995->2026 c1154 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: "McDonald's va iPhone, YouTube" -> CLDR 'McDonaldʼs va iPhone, YouTube', library "McDonald's va iPhone, YouTube"
-1995->2026: 672 inputs, 2 differ — a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
+- 1995->2026 c1277 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "'ma'no'" -> CLDR "'maʼnö", library "'maʼno'"
+- 1995->2026 c1278 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: '‘ma’no’' -> CLDR '‘maʼnö', library '‘maʼno’'
+- 1995->2026 c1279 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "U 'tog' dedi va 'bog'!" -> CLDR "U 'toğ dedi va 'boğ!", library "U 'tog' dedi va 'bog'!"
+- 1995->2026 c1280 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "('bog') ['Tog'] {'o'}" -> CLDR "('boğ) ['Toğ] {'ö}", library "('bog') ['Tog'] {'o'}"
+- 1995->2026 c1281 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: "ʼbogʻ, `bog`, 'BOG'." -> CLDR "ʼboğ, `boğ, 'BOĞ.", library "ʼbogʻ, `bog`, 'BOG'."
+- 1995->2026 c1300 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "Obyekt, Botsvana, 'bog' va funksiya" -> CLDR "Obyekt, Botsvana, 'boğ va funksiya", library "Obyekt, Botsvana, 'bog' va funksiya"
+1995->2026: 687 inputs, 8 differ — a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform: 5, a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 1
 - 2026->1995 c1181 [ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995]: 'Toshkent va Tōkyō' -> CLDR 'Tosʼhkent va Toʻkyoʻ', library 'Toshkent va Toʻkyoʻ'
 - 2026->1995 dc1154 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: "McDonald's va iPhone, YouTube" -> CLDR 'McDonaldʼs va iPhone, YouTube', library "McDonald's va iPhone, YouTube"
-2026->1995: 681 inputs, 2 differ — ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1
+- 2026->1995 dc1277 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "'maʼno'" -> CLDR "'maʼnoʻ", library "'maʼno'"
+- 2026->1995 dc1278 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: '‘maʼno’' -> CLDR '‘maʼnoʻ', library '‘maʼno’'
+- 2026->1995 dc1279 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "U 'tog' dedi va 'bog'!" -> CLDR "U 'togʻ dedi va 'bogʻ!", library "U 'tog' dedi va 'bog'!"
+- 2026->1995 dc1280 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "('bog') ['Tog'] {'o'}" -> CLDR "('bogʻ) ['Togʻ] {'oʻ}", library "('bog') ['Tog'] {'o'}"
+- 2026->1995 dc1281 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: "ʼbogʻ, `bog`, 'BOG'." -> CLDR "ʼbogʻ, `bogʻ, 'BOGʻ.", library "ʼbogʻ, `bog`, 'BOG'."
+- 2026->1995 dc1300 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "Obyekt, Botsvana, 'bog' va funksiya" -> CLDR "Obyekt, Botsvana, 'bogʻ va funksiya", library "Obyekt, Botsvana, 'bog' va funksiya"
+2026->1995: 702 inputs, 8 differ — a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform: 5, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 1, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 1
 
 ## Cyrillic -> 2026
-inputs: 466
-differs from existing uz_Cyrl-uz_Latn + 1995->2026: 15
+inputs: 472
+differs from existing uz_Cyrl-uz_Latn + 1995->2026: 16
 - c0022: 'Е' -> new 'Ye', via existing 'YE'
 - c0026: 'Ё' -> new 'Yo', via existing 'YO'
 - c0094: 'Ц' -> new 'Ts', via existing 'TS'
@@ -26,7 +38,8 @@ differs from existing uz_Cyrl-uz_Latn + 1995->2026: 15
 - c1136: 'павильон' -> new 'pavilyon', via existing 'pavilon'
 - c1137: 'почтальонлар' -> new 'poçtalyonlar', via existing 'poçtalonlar'
 - c1138: 'медальон' -> new 'medalyon', via existing 'medalon'
-differs from the library: 56 — ц: library ts/s by position, CLDR ts: 33, ъ: library drops it before е ё ю я after a consonant and after ў: 9, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 7, letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them: 6, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 1
+- c1299: 'Альбом, сентябрь, бульон, мебель' -> new 'Albom, sentyabr, bulyon, mebel', via existing 'Albom, sentyabr, bulon, mebel'
+differs from the library: 62 — ц: library ts/s by position, CLDR ts: 34, letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them: 10, ъ: library drops it before е ё ю я after a consonant and after ў: 9, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 8, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 1
 - c0093 [ц: library ts/s by position, CLDR ts]: 'ц' -> CLDR 'ts', library 's'
 - c0094 [ц: library ts/s by position, CLDR ts]: 'Ц' -> CLDR 'Ts', library 'S'
 - c0423 [ц: library ts/s by position, CLDR ts]: 'вакцина' -> CLDR 'vaktsina', library 'vaksina'
@@ -83,10 +96,16 @@ differs from the library: 56 — ц: library ts/s by position, CLDR ts: 33, ъ: 
 - c1224 [ц: library ts/s by position, CLDR ts]: 'лицей, боцман, плацдарм, пицца, шприци' -> CLDR 'litsey, botsman, platsdarm, pitstsa, şpritsi', library 'litsey, botsman, platsdarm, pitssa, şpritsi'
 - c1225 [ц: library ts/s by position, CLDR ts]: 'МАРГАНЕЦ, Марганец' -> CLDR 'MARGANETS, Marganets', library 'MARGANES, Marganes'
 - c1268 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼЕрʻ' -> CLDR 'ʼYerʻ', library 'ʼYerʼ'
+- c1292 [letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them]: 'Мы ещё не закончили работу.' -> CLDR 'Mы yeщyo ne zakonçili rabotu.', library 'Mi yeşyo ne zakonçili rabotu.'
+- c1293 [letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them]: 'Йиғилиш бўлди. Вы получили наше письмо?' -> CLDR 'Yiğiliş böldi. Vы poluçili naşe pismo?', library 'Yiğiliş böldi. Vi poluçili naşe pismo?'
+- c1294 [letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them]: 'Директор «Мы должны закончить проект» деди.' -> CLDR 'Direktor «Mы doljnы zakonçit proyekt» dedi.', library 'Direktor «Mi doljni zakonçit proyekt» dedi.'
+- c1295 [letters outside the Uzbek alphabet (щ ы and others): the library folds them, CLDR keeps them]: 'Вода в реке была холодной.\nДарё суви совуқ эди.' -> CLDR 'Voda v reke bыla xolodnoy.\nDaryo suvi sovuq edi.', library 'Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.'
+- c1296 [ц: library ts/s by position, CLDR ts]: 'Автомобиль, компьютер, объект, съезд ва концерт.' -> CLDR 'Avtomobil, kompyuter, obʼyekt, sʼyezd va kontsert.', library 'Avtomobil, kompyuter, obyekt, syezd va konsert.'
+- c1299 [dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have]: 'Альбом, сентябрь, бульон, мебель' -> CLDR 'Albom, sentyabr, bulyon, mebel', library 'Albom, sentabr, bulyon, mebel'
   (expected: с + ҳ, which the existing transform writes as the digraph sh; ь before о, now y; and a single capital Е Ё Ю Я Ц, now Ye Yo Yu Ya Ts)
 
 ## Round trips
-Cyrillic -> 2026 -> Cyrillic: 372 of 466 come back unchanged (the existing Cyrillic -> 1995 -> Cyrillic: 296)
+Cyrillic -> 2026 -> Cyrillic: 374 of 472 come back unchanged (the existing Cyrillic -> 1995 -> Cyrillic: 296)
 - c0105: 'ъ' -> 'ʼ' -> 'Ъ' (existing 1995 round trip: 'Ъ')
 - c0109: 'ь' -> '' -> '' (existing 1995 round trip: '')
 - c0110: 'Ь' -> '' -> '' (existing 1995 round trip: '')
@@ -181,8 +200,18 @@ Cyrillic -> 2026 -> Cyrillic: 372 of 466 come back unchanged (the existing Cyril
 - c1268: 'ʼЕрʻ' -> 'ʼYerʻ' -> 'ЪЕрʻ' (existing 1995 round trip: 'ЪЕрʻ')
 - c1269: '(ʼЕрʼ)' -> '(ʼYerʼ)' -> '(ЪЕръ)' (existing 1995 round trip: '(ЪЕръ)')
 - c1271: 'ʼЎЗБЕКИСТОНʼ' -> 'ʼÖZBEKISTONʼ' -> 'ЪЎЗБЕКИСТОНЪ' (existing 1995 round trip: 'ЪЎЗБЭКИСТОНЪ')
+- c1293: 'Йиғилиш бўлди. Вы получили наше письмо?' -> 'Yiğiliş böldi. Vы poluçili naşe pismo?' -> 'Йиғилиш бўлди. Вы получили наше писмо?' (existing 1995 round trip: 'Йиғилиш бўлди. Вы получили нашэ писмо?')
+- c1294: 'Директор «Мы должны закончить проект» деди.' -> 'Direktor «Mы doljnы zakonçit proyekt» dedi.' -> 'Директор «Мы должны закончит проект» деди.' (existing 1995 round trip: 'Дирэктор «Мы должны закончит проект» дэди.')
+- c1296: 'Автомобиль, компьютер, объект, съезд ва концерт.' -> 'Avtomobil, kompyuter, obʼyekt, sʼyezd va kontsert.' -> 'Автомобил, компютер, объект, съезд ва концерт.' (existing 1995 round trip: 'Автомобил, компютэр, объект, съезд ва концэрт.')
+- c1299: 'Альбом, сентябрь, бульон, мебель' -> 'Albom, sentyabr, bulyon, mebel' -> 'Албом, сентябр, булён, мебел' (existing 1995 round trip: 'Албом, сэнтябр, булон, мэбэл')
 - 2026 round trip dc1154 [an apostrophe written ', which the transforms write ʼ]: "McDonald's va iPhone, YouTube" -> 'McDonaldʼs va iPhone, YouTube' -> 'McDonaldʼs va iPhone, YouTube'
-2026 -> 1995 -> 2026: 669 of 681 come back unchanged; 11 more are the spellings ō ǒ ș, which come back as ö ş; 1 more: an apostrophe written ', which comes back as ʼ
+- 2026 round trip dc1277 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "'maʼno'" -> "'maʼnoʻ" -> "'maʼnö"
+- 2026 round trip dc1278 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: '‘maʼno’' -> '‘maʼnoʻ' -> '‘maʼnö'
+- 2026 round trip dc1279 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "U 'tog' dedi va 'bog'!" -> "U 'togʻ dedi va 'bogʻ!" -> "U 'toğ dedi va 'boğ!"
+- 2026 round trip dc1280 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "('bog') ['Tog'] {'o'}" -> "('bogʻ) ['Togʻ] {'oʻ}" -> "('boğ) ['Toğ] {'ö}"
+- 2026 round trip dc1281 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "ʼbogʻ, `bog`, 'BOG'." -> "ʼbogʻ, `bogʻ, 'BOGʻ." -> "ʼboğ, `boğ, 'BOĞ."
+- 2026 round trip dc1300 [a mark after o or g that closes a quote around the word: a quote in the library (0.8.0), the turned comma of oʻ gʻ to a character transform]: "Obyekt, Botsvana, 'bog' va funksiya" -> "Obyekt, Botsvana, 'bogʻ va funksiya" -> "Obyekt, Botsvana, 'boğ va funksiya"
+2026 -> 1995 -> 2026: 684 of 702 come back unchanged; 11 more are the spellings ō ǒ ș, which come back as ö ş; 1 more: an apostrophe written ', which comes back as ʼ; 6 more: a mark after o or g that closes a quote, which comes back as ö ğ
 
 ## 2026 -> Cyrillic
 - c1181 [ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995]: 'Toshkent va Tōkyō' -> CLDR 'Тосҳкент ва Тўкйў', library 'Тошкент ва Тўкйў'
@@ -316,7 +345,10 @@ Cyrillic -> 2026 -> Cyrillic: 372 of 466 come back unchanged (the existing Cyril
 - dc1269 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: '(ʼYerʼ)' -> CLDR '(ЪЕръ)', library '(ʼЕрʼ)'
 - dc1270 [case]: 'ʼ2026ʼ' -> CLDR 'Ъ2026Ъ', library 'ъ2026ъ'
 - dc1271 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: 'ʼÖZBEKISTONʼ' -> CLDR 'ЪЎЗБЕКИСТОНЪ', library 'ʼЎЗБЕКИСТОНʼ'
-2026 -> Cyrillic: 681 inputs, 131 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 58, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 43, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 10, letters outside the Uzbek alphabet: 8, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters; and dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 1, case: 1
+- dc1281 [ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform]: "ʼbogʻ, `bog`, 'BOG'." -> CLDR "ъбогʻ, `бог`, 'БОГ'.", library "ʼбогʻ, `бог`, 'БОГ'."
+- dc1298 [a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters]: 'syezd, myelin, obyektiv, Facebook' -> CLDR 'сезд, мелин, обектив, Фаcебоок', library 'сезд, мелин, обектив, Facebook'
+- dc1299 [dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have]: 'Albom, sentabr, bulyon, mebel' -> CLDR 'Албом, сентабр, булён, мебел', library 'Албом, сентябрь, булён, мебел'
+2026 -> Cyrillic: 702 inputs, 134 differ from the library — ts: the library reads т + с before an Uzbek suffix, CLDR always ц: 58, dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 44, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters: 11, ʼ ʻ before a word: quotes in the library (0.6.1), the tutuq belgisi or ʻ to a character transform: 9, letters outside the Uzbek alphabet: 8, ō ǒ: the library reads each word in its own orthography and does not count them as 2026 letters, so a word with sh or ch is read as 1995: 1, a lone mark outside a word: 1, a word with c or w: the library leaves it as it is written (0.5.0), the transform converts its letters; and dates, month names and Roman numerals: rules of the library (0.3.2; a numeral before a suffix, 0.5.0) that a character transform does not have: 1, case: 1
 
 ## Ticket 1: proposed/uz_Cyrl-uz_Latn.xml (1995) against the existing transform
 - Cyrillic -> 1995 c0022 [4: a capital written with two letters]: 'Е' -> existing 'YE', proposed 'Ye'
@@ -337,8 +369,9 @@ Cyrillic -> 2026 -> Cyrillic: 372 of 466 come back unchanged (the existing Cyril
 - Cyrillic -> 1995 c1137 [6: ь before о]: 'почтальонлар' -> existing 'pochtalonlar', proposed 'pochtalyonlar'
 - Cyrillic -> 1995 c1138 [6: ь before о]: 'медальон' -> existing 'medalon', proposed 'medalyon'
 - Cyrillic -> 1995 c1177 [4: a capital written with two letters]: 'АҚШда ва МЧЖнинг' -> existing 'AQShda va MCHJning', proposed 'AQSHda va MCHJning'
-Cyrillic -> 1995: 466 inputs, 18 differ from the existing transform — 3: с + ҳ: 4, 4: a capital written with two letters: 8, 6: ь before о: 6
-Cyrillic -> 1995 -> Cyrillic: existing 296 of 466 come back unchanged, proposed 369 of 466
+- Cyrillic -> 1995 c1299 [6: ь before о]: 'Альбом, сентябрь, бульон, мебель' -> existing 'Albom, sentyabr, bulon, mebel', proposed 'Albom, sentyabr, bulyon, mebel'
+Cyrillic -> 1995: 472 inputs, 19 differ from the existing transform — 3: с + ҳ: 4, 4: a capital written with two letters: 8, 6: ь before о: 7
+Cyrillic -> 1995 -> Cyrillic: existing 296 of 472 come back unchanged, proposed 371 of 472
 - 1995 -> Cyrillic c0155 [1: e after a consonant]: 'kecha' -> existing 'кэча', proposed 'кеча'
 - 1995 -> Cyrillic c0156 [1: e after a consonant]: 'KECHA' -> existing 'КЭЧА', proposed 'КЕЧА'
 - 1995 -> Cyrillic c0179 [1: e after a consonant]: 'bekat' -> existing 'бэкат', proposed 'бекат'
@@ -555,12 +588,27 @@ Cyrillic -> 1995 -> Cyrillic: existing 296 of 466 come back unchanged, proposed 
 - 1995 -> Cyrillic c1274 [5: an apostrophe after o or g]: 'mo‘’jiza' -> existing 'мо‘’жиза', proposed 'мў’жиза'
 - 1995 -> Cyrillic c1275 [5: an apostrophe after o or g]: "Mo''tabar" -> existing "Мо''табар", proposed "Мў'табар"
 - 1995 -> Cyrillic c1276 [5: an apostrophe after o or g]: "mo''tadil" -> existing "мо''тадил", proposed "мў'тадил"
-1995 -> Cyrillic: 648 inputs with letters, 216 differ from the existing transform — 1: e after a consonant: 123, 2: y before oʻ: 7, 3: s + ʼ + h: 5, 5: an apostrophe after o or g: 81
-э where the library writes е (defect 1): existing 141 of 648, proposed 0 of 648
+- 1995 -> Cyrillic c1277 [5: an apostrophe after o or g]: "'ma'no'" -> existing "'ма'но'", proposed "'ма'нў"
+- 1995 -> Cyrillic c1278 [5: an apostrophe after o or g]: '‘ma’no’' -> existing '‘ма’но’', proposed '‘ма’нў'
+- 1995 -> Cyrillic c1279 [5: an apostrophe after o or g]: "U 'tog' dedi va 'bog'!" -> existing "У 'тог' дэди ва 'бог'!", proposed "У 'тоғ деди ва 'боғ!"
+- 1995 -> Cyrillic c1280 [5: an apostrophe after o or g]: "('bog') ['Tog'] {'o'}" -> existing "('бог') ['Тог'] {'о'}", proposed "('боғ) ['Тоғ] {'ў}"
+- 1995 -> Cyrillic c1281 [5: an apostrophe after o or g]: "ʼbogʻ, `bog`, 'BOG'." -> existing "ъбоғ, `бог`, 'БОГ'.", proposed "ъбоғ, `боғ, 'БОҒ."
+- 1995 -> Cyrillic c1282 [5: an apostrophe after o or g]: "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani" -> existing "'бог'' ва 'бог'5, (то'г'ри'), Бу 'ё'қ' дэгани", proposed "'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани"
+- 1995 -> Cyrillic c1283 [5: an apostrophe after o or g]: "bog' tog'. 'Bu bog'" -> existing "бог' тог'. 'Бу бог'", proposed "боғ тоғ. 'Бу боғ"
+- 1995 -> Cyrillic c1284 [5: an apostrophe after o or g]: 'x \'bog´ x \'bogʹ "\'bog\'"' -> existing 'х \'бог´ х \'богʹ "\'бог\'"', proposed 'х \'боғ х \'боғ "\'боғ"'
+- 1995 -> Cyrillic c1285 [1: e after a consonant]: 'Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi' -> existing 'Боцвана, Монцэррат, Сэнт-Киц ва Нэвис, Сан-Томэ ва Принсипи', proposed 'Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи'
+- 1995 -> Cyrillic c1286 [1: e after a consonant]: 'BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT' -> existing 'БОЦВАНА, САН-ТОМЭ ВА ПРИНСИПИ, СЭНТ-КИЦ ВА НЭВИС, МОНЦЭРРАТ', proposed 'БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ'
+- 1995 -> Cyrillic c1287 [1: e after a consonant]: 'Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA' -> existing 'Боцванада, Монцэрратдаги, Сан-Томэ ва Принсипининг, БОЦВАНАДА', proposed 'Боцванада, Монцерратдаги, Сан-Томе ва Принсипининг, БОЦВАНАДА'
+- 1995 -> Cyrillic c1288 [1: e after a consonant]: 'prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis' -> existing 'принсипи, Принсипи, боцвана, Сан-Томэ Ва Принсипи, Сэнт Киц ва Нэвис', proposed 'принсипи, Принсипи, боцвана, Сан-Томе Ва Принсипи, Сент Киц ва Невис'
+- 1995 -> Cyrillic c1297 [1: e after a consonant]: 'Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya' -> existing 'Опэрация, функсия, дэкомпрэссия, конвэрсия, сэртификация', proposed 'Операция, функсия, декомпрессия, конверсия, сертификация'
+- 1995 -> Cyrillic c1298 [1: e after a consonant]: 'syezd, myelin, obyektiv, Facebook' -> existing 'сезд, мелин, обектив, Фаcэбоок', proposed 'сезд, мелин, обектив, Фаcебоок'
+- 1995 -> Cyrillic c1300 [5: an apostrophe after o or g]: "Obyekt, Botsvana, 'bog' va funksiya" -> existing "Обект, Боцвана, 'бог' ва функсия", proposed "Обект, Боцвана, 'боғ ва функсия"
+1995 -> Cyrillic: 663 inputs with letters, 231 differ from the existing transform — 1: e after a consonant: 129, 2: y before oʻ: 7, 3: s + ʼ + h: 5, 5: an apostrophe after o or g: 90
+э where the library writes е (defect 1): existing 148 of 663, proposed 0 of 663
 
 ## Collation against the library's sort_key
-latin_2026 (standard collation): 628 words, 0 order differences
-latin_1995 (traditional collation): 628 words, 0 order differences
-cyrillic: 599 words, 0 order differences
+latin_2026 (standard collation): 673 words, 0 order differences
+latin_1995 (traditional collation): 673 words, 0 order differences
+cyrillic: 641 words, 0 order differences
 
 RESULT: ok

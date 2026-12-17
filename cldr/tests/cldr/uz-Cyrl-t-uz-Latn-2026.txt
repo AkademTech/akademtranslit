@@ -675,3 +675,23 @@ Yerʼ	Еръ
 möʼjiza	мўъжиза
 Möʼtabar	Мўътабар
 möʼtadil	мўътадил
+'maʼno'	'маъно'
+‘maʼno’	‘маъно’
+U 'tog' dedi va 'bog'!	У 'тог' деди ва 'бог'!
+('bog') ['Tog'] {'o'}	('бог') ['Тог'] {'о'}
+ʼbogʻ, `bog`, 'BOG'.	ъбогʻ, `бог`, 'БОГ'.
+'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani	'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани
+boğ toğ. 'Bu boğ	боғ тоғ. 'Бу боғ
+x 'boğ x 'boğ "'boğ"	х 'боғ х 'боғ "'боғ"
+Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи
+BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ
+Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA	Боцванада, Монцерратдаги, Сан-Томе ва Принсипининг, БОЦВАНАДА
+prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis	принсипи, Принсипи, боцвана, Сан-Томе Ва Принсипи, Сент Киц ва Невис
+Mi yeşyo ne zakonçili rabotu.	Ми ешё не закончили работу.
+Yiğiliş böldi. Vi poluçili naşe pismo?	Йиғилиш бўлди. Ви получили наше писмо?
+Direktor «Mi doljni zakonçit proyekt» dedi.	Директор «Ми должни закончит проект» деди.
+Avtomobil, kompyuter, obyekt, syezd va konsert.	Автомобил, компютер, обект, сезд ва консерт.
+Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Операция, функсия, декомпрессия, конверсия, сертификация
+syezd, myelin, obyektiv, Facebook	сезд, мелин, обектив, Фаcебоок
+Albom, sentabr, bulyon, mebel	Албом, сентабр, булён, мебел
+Obyekt, Botsvana, 'bog' va funksiya	Обект, Боцвана, 'бог' ва функсия

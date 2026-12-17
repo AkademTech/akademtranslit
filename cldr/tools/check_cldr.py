@@ -393,12 +393,19 @@ def main() -> int:
                   f"(the existing Cyrillic -> 1995 -> Cyrillic: {old_ok})")
     for cid, text, got, back, old_back in rt_bad:
         report.append(f"- {cid}: {text!r} -> {got!r} -> {back!r} (existing 1995 round trip: {old_back!r})")
-    rt26 = alias = apostrophe = 0
+    rt26 = alias = apostrophe = closing = 0
     for cid, text, got in tests_26_95:
         back = l95_26.transliterate(got)
         if back != nfc(text):
             if set(unicodedata.normalize("NFD", text)) & {"\u0304", "\u030c", "\u0326"}:
                 alias += 1
+                continue
+            if closing_quote(nfc(text)):
+                # A mark after o or g that closes a quote (0.8.0): 2026 -> 1995
+                # reads it as the turned comma of oʻ gʻ, so it comes back as ö ğ.
+                closing += 1
+                report.append(f"- 2026 round trip {cid} [{_CLOSING}]: "
+                              f"{text!r} -> {got!r} -> {back!r}")
                 continue
             if back == nfc(text).replace("'", "ʼ"):
                 # A word with c or w keeps its ' in the library's 2026 output
@@ -409,9 +416,10 @@ def main() -> int:
                 continue
             rt26 += 1
             report.append(f"- 2026 round trip {cid}: {text!r} -> {got!r} -> {back!r}")
-    report.append(f"2026 -> 1995 -> 2026: {len(tests_26_95) - rt26 - alias - apostrophe} of {len(tests_26_95)} come back unchanged; "
+    report.append(f"2026 -> 1995 -> 2026: {len(tests_26_95) - rt26 - alias - apostrophe - closing} of {len(tests_26_95)} come back unchanged; "
                   f"{alias} more are the spellings ō ǒ ș, which come back as ö ş; "
-                  f"{apostrophe} more: an apostrophe written ', which comes back as ʼ")
+                  f"{apostrophe} more: an apostrophe written ', which comes back as ʼ; "
+                  f"{closing} more: a mark after o or g that closes a quote, which comes back as ö ğ")
     failures += rt26
     report.append("")
 

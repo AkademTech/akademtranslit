@@ -463,3 +463,8 @@
 ʼЕрʻ	ʼYerʻ
 (ʼЕрʼ)	(ʼYerʼ)
 ʼЎЗБЕКИСТОНʼ	ʼOʻZBEKISTONʼ
+Мы ещё не закончили работу.	Mы yeщyo ne zakonchili rabotu.
+Йиғилиш бўлди. Вы получили наше письмо?	Yigʻilish boʻldi. Vы poluchili nashe pismo?
+Директор «Мы должны закончить проект» деди.	Direktor «Mы doljnы zakonchit proyekt» dedi.
+Автомобиль, компьютер, объект, съезд ва концерт.	Avtomobil, kompyuter, obʼyekt, sʼyezd va kontsert.
+Альбом, сентябрь, бульон, мебель	Albom, sentyabr, bulyon, mebel

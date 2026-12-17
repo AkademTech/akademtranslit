@@ -675,3 +675,23 @@ Yerʼ	Yerʼ
 möʼjiza	moʻʼjiza
 Möʼtabar	Moʻʼtabar
 möʼtadil	moʻʼtadil
+'maʼno'	'maʼnoʻ
+‘maʼno’	‘maʼnoʻ
+U 'tog' dedi va 'bog'!	U 'togʻ dedi va 'bogʻ!
+('bog') ['Tog'] {'o'}	('bogʻ) ['Togʻ] {'oʻ}
+ʼbogʻ, `bog`, 'BOG'.	ʼbogʻ, `bogʻ, 'BOGʻ.
+'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani	'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani
+boğ toğ. 'Bu boğ	bogʻ togʻ. 'Bu bogʻ
+x 'boğ x 'boğ "'boğ"	x 'bogʻ x 'bogʻ "'bogʻ"
+Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi
+BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT
+Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA	Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA
+prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis	prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis
+Mi yeşyo ne zakonçili rabotu.	Mi yeshyo ne zakonchili rabotu.
+Yiğiliş böldi. Vi poluçili naşe pismo?	Yigʻilish boʻldi. Vi poluchili nashe pismo?
+Direktor «Mi doljni zakonçit proyekt» dedi.	Direktor «Mi doljni zakonchit proyekt» dedi.
+Avtomobil, kompyuter, obyekt, syezd va konsert.	Avtomobil, kompyuter, obyekt, syezd va konsert.
+Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya
+syezd, myelin, obyektiv, Facebook	syezd, myelin, obyektiv, Facebook
+Albom, sentabr, bulyon, mebel	Albom, sentabr, bulyon, mebel
+Obyekt, Botsvana, 'bog' va funksiya	Obyekt, Botsvana, 'bogʻ va funksiya
