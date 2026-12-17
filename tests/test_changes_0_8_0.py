@@ -164,7 +164,17 @@ def test_validate_reads_the_word_without_its_closing_quote():
     assert validate("'bog'", LATIN_1995) == []
     assert validate("bog'", LATIN_1995) == [(0, 4, "mark-form", "bogʻ")]
     assert validate("'bog'", LATIN_2026) == []
-    assert validate("Тоғ 'bog'", CYRILLIC) == []
+    # In Cyrillic text the rule is not read: a Latin word with gʻ, as 0.7.0 finds it.
+    assert validate("Тоғ 'bog'", CYRILLIC) == [(5, 9, "latin-1995-word", "боғ")]
+
+
+def test_from_cyrillic_the_rule_is_not_read():
+    """The rule is for Latin text: convert from cyrillic reads the mark as
+    0.7.0 does, whatever the letters; auto and the Latin sources read it."""
+    assert convert("'bog'", CYRILLIC, LATIN_1995) == "'bogʻ"
+    assert convert("'bog'", CYRILLIC, CYRILLIC) == "'bogʻ"
+    assert convert("'bog'", "auto", LATIN_1995) == "'bog'"
+    assert [w.reasons for w in convert_detailed("'bog'", CYRILLIC, LATIN_1995)] == [(), ()]
 
 
 def test_migration_report_and_apply_spelling():

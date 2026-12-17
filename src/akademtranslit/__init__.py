@@ -715,6 +715,8 @@ def _convert_text(
     to_cyrillic = target == CYRILLIC
     # The official names of the table, before its stems and the rules (0.8.0).
     names = to_cyrillic and table is not None and bool(table.names)
+    # A quote that closes a word after o or g, from Latin and auto (0.8.0).
+    closing = source != CYRILLIC
 
     def _word(match, numeral: bool) -> tuple:
         """``(output, ruled)``: the word converted, and whether the rules
@@ -757,7 +759,7 @@ def _convert_text(
         out = []
         crossed = set()
         size = last = 0
-        matches = list(_words(piece, closing=True))
+        matches = list(_words(piece, closing=closing))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         named = _proper_names(piece, matches, table, source_of) if names else {}
         for index, match in enumerate(matches):
@@ -829,7 +831,7 @@ def _convert_text(
             local.append([start, end, converted[size:size + len(word)], reasons, alternatives])
             size += len(word)
             last = end
-            if end < len(piece) and _closing_quote(piece, start, end + 1):
+            if closing and end < len(piece) and _closing_quote(piece, start, end + 1):
                 # The closing mark goes with the word: its other reading is oʻ or gʻ.
                 mark = piece[end]
                 record = local[-1]

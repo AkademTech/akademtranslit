@@ -366,7 +366,8 @@ export function convertText(text, source, target, settings, table, keepForeign, 
     let converted = "";
     const crossed = new Set();
     let last = 0;
-    const matches = words(piece, true);
+    // A quote that closes a word after o or g, from Latin and auto (0.8.0).
+    const matches = words(piece, source !== CYRILLIC);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
     const named = names ? properNames(piece, matches, table, sourceOf) : new Map();
     for (const [index, match] of matches.entries()) {

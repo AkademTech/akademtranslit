@@ -218,9 +218,10 @@ characters.
    leave out a quote that closes the word after `o` or `g`
    (`_closing_quote`: one of `QUOTE_MARKS` before the end of the text, a
    space or punctuation, in a word that a quote mark opens): `'ma'no'` is
-   `ma'no`. `convert`, `normalize_apostrophes`, `validate`,
-   `migration_report` and the spelling suggestions pass it; `sort_key`,
-   `script_spans` and the homoglyph functions do not.
+   `ma'no`. `convert` (from a Latin orthography or `auto`, not from
+   `cyrillic`), `normalize_apostrophes`, `validate` (in the Latin
+   orthographies), `migration_report` and the spelling suggestions pass it;
+   `sort_key`, `script_spans` and the homoglyph functions do not.
 2. `_case_mask` gives each character its case: capital, lowercase, or none
    (`ʻ`, `ʼ`). An `h` after a capital `S` or `C` is a capital when the word
    has another capital, since `Sh` and `Ch` are one letter: `MChJ` and `AQSh`

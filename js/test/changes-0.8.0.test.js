@@ -139,7 +139,14 @@ test("B: validate reads the word without its closing quote", () => {
   assert.deepEqual(validate("'bog'", LATIN_1995), []);
   assert.deepEqual(validate("bog'", LATIN_1995), [[0, 4, "mark-form", "bogʻ"]]);
   assert.deepEqual(validate("'bog'", LATIN_2026), []);
-  assert.deepEqual(validate("Тоғ 'bog'", CYRILLIC), []);
+  // In Cyrillic text the rule is not read: a Latin word with gʻ, as 0.7.0 finds it.
+  assert.deepEqual(validate("Тоғ 'bog'", CYRILLIC), [[5, 9, "latin-1995-word", "боғ"]]);
+});
+
+test("B: from Cyrillic the rule is not read", () => {
+  assert.equal(convert("'bog'", CYRILLIC, LATIN_1995), "'bogʻ");
+  assert.equal(convert("'bog'", CYRILLIC, CYRILLIC), "'bogʻ");
+  assert.equal(convert("'bog'", "auto", LATIN_1995), "'bog'");
 });
 
 test("B: migrationReport, toLatin, toCyrillic and toAscii", () => {

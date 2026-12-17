@@ -251,7 +251,8 @@ def _validate(text: str, orthography: str, protect, lexicon, codes) -> list:
         for match in _INVISIBLE_RUN_RE.finditer(piece):
             found.append((a + match.start(), a + match.end(), INVISIBLE, ""))
         found.extend((a + i, a + j, DECOMPOSED, composed) for i, j, composed in _decomposed(piece))
-        for match in _words(piece, closing=True):
+        # A quote that closes a word after o or g, in Latin text (0.8.0).
+        for match in _words(piece, closing=orthography != CYRILLIC):
             finding = _check_word(match.group(), orthography, lexicon)
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)

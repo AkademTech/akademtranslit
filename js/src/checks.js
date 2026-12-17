@@ -137,7 +137,8 @@ function findings(text, orthography, settings, lexicon) {
       found.push([a + match.index, a + match.index + match[0].length, INVISIBLE, ""]);
     }
     for (const [i, j, composed] of decomposed(piece)) found.push([a + i, a + j, DECOMPOSED, composed]);
-    for (const match of wordMatches(piece, true)) {
+    // A quote that closes a word after o or g, in Latin text (0.8.0).
+    for (const match of wordMatches(piece, orthography !== CYRILLIC)) {
       const finding = checkWord(match[0], orthography, lexicon);
       if (finding !== null) found.push([a + match.index, a + match.index + match[0].length, ...finding]);
     }
