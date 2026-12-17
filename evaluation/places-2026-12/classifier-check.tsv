@@ -1,0 +1,252 @@
+# Classifier of the countries of the world (State Customs Committee, 29.02.2016 No. 01-02/15-07, registered 06.04.2016 No. 2773, annex 5): short names as published (most in capitals); Latin https://lex.uz/docs/-2924955, Cyrillic https://lex.uz/docs/2924955
+# akademtranslit 0.7.0: convert(latin, 'latin_1995', 'cyrillic'); class: same | ts-or-s (Latin ts or s that the official Cyrillic writes тс or с) | soft-sign (official ь) | e-or-yo (official э, йо, йе) | other
+latin	cyrillic_official	cyrillic_0_7_0	class
+AFGʻONISTON	АФҒОНИСТОН	АФҒОНИСТОН	same
+ALAND OROLLARI	АЛАНД ОРОЛЛАРИ	АЛАНД ОРОЛЛАРИ	same
+ALBANIYA	АЛБАНИЯ	АЛБАНИЯ	same
+AMERIKA SAMOASI	АМЕРИКА САМОАСИ	АМЕРИКА САМОАСИ	same
+ANDORRA	АНДОРРА	АНДОРРА	same
+ANGILYA	АНГИЛЬЯ	АНГИЛЯ	soft-sign
+ANGOLA	АНГОЛА	АНГОЛА	same
+ANTARKTIDA	АНТАРКТИДА	АНТАРКТИДА	same
+AQSH	АҚШ	АҚШ	same
+ARGENTINA	АРГЕНТИНА	АРГЕНТИНА	same
+ARMANISTON	АРМАНИСТОН	АРМАНИСТОН	same
+ARUBA	АРУБА	АРУБА	same
+AVLIYO YELENA	АВЛИЁ ЕЛЕНА	АВЛИЁ ЕЛЕНА	same
+AVSTRIYA	АВСТРИЯ	АВСТРИЯ	same
+Antigua va Barbuda	АНТИГУА ВА БАРБУДА	Антигуа ва Барбуда	same
+Avstraliya	АВСТРАЛИЯ	Австралия	same
+BAGAM OROLLARI	БАГАМ ОРОЛЛАРИ	БАГАМ ОРОЛЛАРИ	same
+BAHRAYN	БАҲРАЙН	БАҲРАЙН	same
+BANGLADESH	БАНГЛАДЕШ	БАНГЛАДЕШ	same
+BARBADOS	БАРБАДОС	БАРБАДОС	same
+BELARUS	БЕЛАРУСЬ	БЕЛАРУС	soft-sign
+BELGIYA	БЕЛЬГИЯ	БЕЛГИЯ	soft-sign
+BENIN	БЕНИН	БЕНИН	same
+BERMUD OROLLARI	БЕРМУД ОРОЛЛАРИ	БЕРМУД ОРОЛЛАРИ	same
+BIRL. ARAB AMIRLIKLARI	БИРЛ. АРАБ АМИРЛИКЛАРИ	БИРЛ. АРАБ АМИРЛИКЛАРИ	same
+BIRLASHGAN QIROLLIK	БИРЛАШГАН ҚИРОЛЛИК	БИРЛАШГАН ҚИРОЛЛИК	same
+BOLGARIYA	БОЛГАРИЯ	БОЛГАРИЯ	same
+BOLIVIYA	БОЛИВИЯ	БОЛИВИЯ	same
+BONEYR, SINT-ESATIUS I SABA	БОНЭЙР, СИНТ-ЭСАТИУС И САБА	БОНЕЙР, СИНТ-ЭСАТИУС I САБА	other
+BOTSVANA	БОТСВАНА	БОЦВАНА	ts-or-s
+BRAZILIYA	БРАЗИЛИЯ	БРАЗИЛИЯ	same
+BRITAN HUDUDLARI	БРИТАН ҲУДУДЛАРИ	БРИТАН ҲУДУДЛАРИ	same
+BURKINA-FASO	БУРКИНА-ФАСО	БУРКИНА-ФАСО	same
+BURUNDI	БУРУНДИ	БУРУНДИ	same
+BUTAN	БУТАН	БУТАН	same
+BUVE	БУВЕ	БУВЕ	same
+Beliz	БЕЛИЗ	Белиз	same
+Bosniya va Gertsegovina	БОСНИЯ ВА ГЕРЦЕГОВИНА	Босния ва Герцеговина	same
+Bruney Darussalam	БРУНЕЙ-ДОРУССАЛОМ	Бруней Даруссалам	other
+CHAD	ЧАД	ЧАД	same
+CHEXIYA	ЧЕХИЯ	ЧЕХИЯ	same
+CHILI	ЧИЛИ	ЧИЛИ	same
+Chernogoriya	ЧЕРНОГОРИЯ	Черногория	same
+DANIYA	ДАНИЯ	ДАНИЯ	same
+DJERSI	ДЖЕРСИ	ДЖЕРСИ	same
+DJIBUTI	ДЖИБУТИ	ДЖИБУТИ	same
+DOMINIKA	ДОМИНИКА	ДОМИНИКА	same
+DOMINIKA RESPUBLIKASI	ДОМИНИКА РЕСПУБЛИКАСИ	ДОМИНИКА РЕСПУБЛИКАСИ	same
+EFIOPIYA	ЭФИОПИЯ	ЭФИОПИЯ	same
+EKVADOR	ЭКВАДОР	ЭКВАДОР	same
+EKVATORIAL GVINEYA	ЭКВАТОРИАЛ ГВИНЕЯ	ЭКВАТОРИАЛ ГВИНЕЯ	same
+ERON	ЭРОН	ЭРОН	same
+ESTONIYA	ЭСТОНИЯ	ЭСТОНИЯ	same
+Eritreya	ЭРИТРЕЯ	Эритрея	same
+FALASTIN	ФАЛАСТИН	ФАЛАСТИН	same
+FARER OROLLARI	ФАРЕР ОРОЛЛАРИ	ФАРЕР ОРОЛЛАРИ	same
+FIJI	ФИЖИ	ФИЖИ	same
+FILIPPIN	ФИЛИППИН	ФИЛИППИН	same
+FINLYANDIYA	ФИНЛЯНДИЯ	ФИНЛЯНДИЯ	same
+FOLKLEND OROLLARI	ФОЛКЛЕНД ОРОЛЛАРИ	ФОЛКЛЕНД ОРОЛЛАРИ	same
+FR. JANUBIY HUDUDLARI	ФР. ЖАНУБИЙ ҲУДУДЛАРИ	ФР. ЖАНУБИЙ ҲУДУДЛАРИ	same
+FRANSIYA	ФРАНЦИЯ	ФРАНСИЯ	other
+FRANSUZ GVIANASI (FR.)	ФРАНЦУЗ ГВИАНАСИ (ФР.)	ФРАНЦУЗ ГВИАНАСИ (ФР.)	same
+FRANSUZ POLINEZIYASI	ФРАНЦУЗ ПОЛИНЕЗИЯСИ	ФРАНЦУЗ ПОЛИНЕЗИЯСИ	same
+GABON	ГАБОН	ГАБОН	same
+GAITI	ГАИТИ	ГАИТИ	same
+GANA	ГАНА	ГАНА	same
+GAYANA	ГАЙАНА	ГАЙАНА	same
+GERMANIYA	ГЕРМАНИЯ	ГЕРМАНИЯ	same
+GERNSI	ГЕРНСИ	ГЕРНСИ	same
+GIBRALTAR	ГИБРАЛТАР	ГИБРАЛТАР	same
+GONDURAS	ГОНДУРАС	ГОНДУРАС	same
+GONKONG	ГОНКОНГ	ГОНКОНГ	same
+GRENLANDIYA	ГРЕНЛАНДИЯ	ГРЕНЛАНДИЯ	same
+GRETSIYA	ГРЕЦИЯ	ГРЕЦИЯ	same
+GRUZIYA	ГРУЗИЯ	ГРУЗИЯ	same
+GUAM	ГУАМ	ГУАМ	same
+GVADELUPA	ГВАДЕЛУПА	ГВАДЕЛУПА	same
+GVATEMALA	ГВАТЕМАЛА	ГВАТЕМАЛА	same
+GVINEYA	ГВИНЕЯ	ГВИНЕЯ	same
+GVINEYA-BISAU	ГВИНЕЯ-БИСАУ	ГВИНЕЯ-БИСАУ	same
+Gambiya	ГАМБИЯ	Гамбия	same
+Grenada	ГРЕНАДА	Гренада	same
+GʻARBIY SAXROI KABIR	ҒАРБИЙ САХРОИ КАБИР	ҒАРБИЙ САХРОИ КАБИР	same
+HINDISTON	ҲИНДИСТОН	ҲИНДИСТОН	same
+INDONEZIYA	ИНДОНЕЗИЯ	ИНДОНЕЗИЯ	same
+IORDANIYA	ИОРДАНИЯ	ИОРДАНИЯ	same
+IRLANDIYA	ИРЛАНДИЯ	ИРЛАНДИЯ	same
+IROQ	ИРОҚ	ИРОҚ	same
+ISLANDIYA	ИСЛАНДИЯ	ИСЛАНДИЯ	same
+ISPANIYA	ИСПАНИЯ	ИСПАНИЯ	same
+ISROIL	ИСРОИЛ	ИСРОИЛ	same
+ITALIYA	ИТАЛИЯ	ИТАЛИЯ	same
+JANUBIY AFRIKA	ЖАНУБИЙ АФРИКА	ЖАНУБИЙ АФРИКА	same
+JANUBIY JORJIYA VA JANUBIY SANDVICH OROLLARI	ЖАНУБИЙ ЖОРЖИЯ ВА ЖАНУБИЙ САНДВИЧ ОРОЛЛАРИ	ЖАНУБИЙ ЖОРЖИЯ ВА ЖАНУБИЙ САНДВИЧ ОРОЛЛАРИ	same
+JANUBIY SUDAN	ЖАНУБИЙ СУДАН	ЖАНУБИЙ СУДАН	same
+JAZOIR	ЖАЗОИР	ЖАЗОИР	same
+KABO-VERDE	КАБО-ВЕРДЕ	КАБО-ВЕРДЕ	same
+KAMBOJA	КАМБОЖА	КАМБОЖА	same
+KAMERUN	КАМЕРУН	КАМЕРУН	same
+KAYMAN	КАЙМАН	КАЙМАН	same
+KIPR	КИПР	КИПР	same
+KIRIBATI	КИРИБАТИ	КИРИБАТИ	same
+KOKOS OROLLARI	КОКОС ОРОЛЛАРИ	КОКОС ОРОЛЛАРИ	same
+KOLUMBIYA	КОЛУМБИЯ	КОЛУМБИЯ	same
+KONGO	КОНГО	КОНГО	same
+KONGO (KDR)	КОНГО (КДР)	КОНГО (КДР)	same
+KOREYA	КОРЕЯ	КОРЕЯ	same
+KOREYA (KHDR)	КОРЕЯ (КҲДР)	КОРЕЯ (КҲДР)	same
+KOSTA-RIKA	КОСТА-РИКА	КОСТА-РИКА	same
+KOT DʼIVUAR	КОТ Д'ИВУАР	КОТ ДЪИВУАР	other
+KUBA	КУБА	КУБА	same
+KUK OROLLARI	КУК ОРОЛЛАРИ	КУК ОРОЛЛАРИ	same
+KYURASAO	КЮРАСАО	КЮРАСАО	same
+Kanada	КАНАДА	Канада	same
+Keniya	КЕНИЯ	Кения	same
+Komor orollari	КОМОР ОРОЛЛАРИ	Комор ороллари	same
+LAOS	ЛАОС	ЛАОС	same
+LATVIYA	ЛАТВИЯ	ЛАТВИЯ	same
+LESOTO	ЛЕСОТО	ЛЕСОТО	same
+LIBERIYA	ЛИБЕРИЯ	ЛИБЕРИЯ	same
+LITVA	ЛИТВА	ЛИТВА	same
+LIVAN	ЛИВАН	ЛИВАН	same
+LIVIYA	ЛИВИЯ	ЛИВИЯ	same
+LYUKSEMBURG	ЛЮКСЕМБУРГ	ЛЮКСЕМБУРГ	same
+Lixtenshteyn	ЛИХТЕНШТЕЙН	Лихтенштейн	same
+MADAGASKAR	МАДАГАСКАР	МАДАГАСКАР	same
+MAKAO	МАКАО	МАКАО	same
+MAKEDONIYA	МАКЕДОНИЯ	МАКЕДОНИЯ	same
+MALAVI	МАЛАВИ	МАЛАВИ	same
+MALDIV	МАЛЬДИВ	МАЛДИВ	soft-sign
+MALI	МАЛИ	МАЛИ	same
+MALTA	МАЛЬТА	МАЛТА	soft-sign
+MARIAN OROLLARI	МАРИАН ОРОЛЛАРИ	МАРИАН ОРОЛЛАРИ	same
+MARKAZIY — AFR. RESPUBLIKASI	МАРКАЗИЙ — АФР. РЕСПУБЛИКАСИ	МАРКАЗИЙ — АФР. РЕСПУБЛИКАСИ	same
+MAROKASH	МАРОКАШ	МАРОКАШ	same
+MARSHALL OROLLARI	МАРШАЛЛ ОРОЛЛАРИ	МАРШАЛЛ ОРОЛЛАРИ	same
+MARTINIKA	МАРТИНИКА	МАРТИНИКА	same
+MAVRIKIY	МАВРИКИЙ	МАВРИКИЙ	same
+MAVRITANIYA	МАВРИТАНИЯ	МАВРИТАНИЯ	same
+MAYOTTA	МАЙОТТА	МАЁТТА	e-or-yo
+MEKSIKA	МЕКСИКА	МЕКСИКА	same
+MEN OROLI	МЭН ОРОЛИ	МЕН ОРОЛИ	e-or-yo
+MIKRONEZIYA	МИКРОНЕЗИЯ	МИКРОНЕЗИЯ	same
+MISR	МИСР	МИСР	same
+MOLDOVA	МОЛДОВА	МОЛДОВА	same
+MONAKO	МОНАКО	МОНАКО	same
+MONTSERRAT	МОНТСЕРРАТ	МОНЦЕРРАТ	ts-or-s
+MOZAMBIK	МОЗАМБИК	МОЗАМБИК	same
+MYANMA	МЬЯНМА	МЯНМА	soft-sign
+Malayziya	МАЛАЙЗИЯ	Малайзия	same
+Moʻgʻuliston	МЎҒУЛИСТОН	Мўғулистон	same
+NAMIBIYA	НАМИБИЯ	НАМИБИЯ	same
+NEPAL	НЕПАЛ	НЕПАЛ	same
+NIDERLANDIYA	НИДЕРЛАНДИЯ	НИДЕРЛАНДИЯ	same
+NIDERLANDIYA ANTILLARI	НИДЕРЛАНДИЯ АНТИЛЛАРИ	НИДЕРЛАНДИЯ АНТИЛЛАРИ	same
+NIGER	НИГЕР	НИГЕР	same
+NIGERIYA	НИГЕРИЯ	НИГЕРИЯ	same
+NIKARAGUA	НИКАРАГУА	НИКАРАГУА	same
+NIUE (YANGI ZEL.)	НИУЭ (ЯНГИ ЗЕЛ.)	НИУЭ (ЯНГИ ЗЕЛ.)	same
+NORFOLK	НОРФОЛК	НОРФОЛК	same
+NORMAND OROLLARI	НОРМАНД ОРОЛЛАРИ	НОРМАНД ОРОЛЛАРИ	same
+NORVEGIYA	НОРВЕГИЯ	НОРВЕГИЯ	same
+Nauru	НАУРУ	Науру	same
+OZARBAYJON	ОЗАРБАЙЖОН	ОЗАРБАЙЖОН	same
+PANAMA	ПАНАМА	ПАНАМА	same
+PAPUA — YANGI GVINEYA	ПАПУА — ЯНГИ ГВИНЕЯ	ПАПУА — ЯНГИ ГВИНЕЯ	same
+PARAGVAY	ПАРАГВАЙ	ПАРАГВАЙ	same
+PERU	ПЕРУ	ПЕРУ	same
+PITKERN	ПИТКЭРН	ПИТКЕРН	e-or-yo
+POKISTON	ПОКИСТОН	ПОКИСТОН	same
+POLSHA	ПОЛЬША	ПОЛША	soft-sign
+PORTUGALIYA	ПОРТУГАЛИЯ	ПОРТУГАЛИЯ	same
+PUERTO-RIKO	ПУЭРТО-РИКО	ПУЭРТО-РИКО	same
+Palau	ПАЛАУ	Палау	same
+QATAR	ҚАТАР	ҚАТАР	same
+QIRGʻIZISTON	ҚИРҒИЗИСТОН	ҚИРҒИЗИСТОН	same
+QOZOGʻISTON	ҚОЗОҒИСТОН	ҚОЗОҒИСТОН	same
+QUVAYT	ҚУВАЙТ	ҚУВАЙТ	same
+REYUNON	РЕЮНЬОН	РЕЮНОН	soft-sign
+ROJDESTVO OROLI	РОЖДЕСТВО ОРОЛИ	РОЖДЕСТВО ОРОЛИ	same
+ROSSIYA	РОССИЯ	РОССИЯ	same
+RUANDA	РУАНДА	РУАНДА	same
+Ruminiya	РУМИНИЯ	Руминия	same
+SALVADOR	САЛЬВАДОР	САЛВАДОР	soft-sign
+SAMOA	САМОА	САМОА	same
+SAN-MARINO	САН-МАРИНО	САН-МАРИНО	same
+SAN-TOME VA PRINSIPI	САН-ТОМЕ ВА ПРИНСИПИ	САН-ТОМЕ ВА ПРИНЦИПИ	ts-or-s
+SAUDIYA ARABISTONI	САУДИЯ АРАБИСТОНИ	САУДИЯ АРАБИСТОНИ	same
+SEN-BARTELEMI	СЕН-БАРТЕЛЕМИ	СЕН-БАРТЕЛЕМИ	same
+SEN-MARTEN (FR.)	СЕН-МАРТЕН (ФР.)	СЕН-МАРТЕН (ФР.)	same
+SEN-PYER VA MIKELON	СЕН-ПЬЕР ВА МИКЕЛОН	СЕН-ПЕР ВА МИКЕЛОН	soft-sign
+SENEGAL	СЕНЕГАЛ	СЕНЕГАЛ	same
+SENT-KITS VA NEVIS	СЕНТ-КИТС ВА НЕВИС	СЕНТ-КИЦ ВА НЕВИС	ts-or-s
+SERBIYA	СЕРБИЯ	СЕРБИЯ	same
+SEYSHEL	СЕЙШЕЛ	СЕЙШЕЛ	same
+SHPITSBERGEN VA YAN-MAYEN	ШПИЦБЕРГЕН ВА ЯН-МАЙЕН	ШПИЦБЕРГЕН ВА ЯН-МАЕН	e-or-yo
+SHRI-LANKA	ШРИ-ЛАНКА	ШРИ-ЛАНКА	same
+SHVETSIYA	ШВЕЦИЯ	ШВЕЦИЯ	same
+SHVEYSARIYA	ШВЕЙЦАРИЯ	ШВЕЙСАРИЯ	other
+SINGAPUR	СИНГАПУР	СИНГАПУР	same
+SLOVAKIYA	СЛОВАКИЯ	СЛОВАКИЯ	same
+SLOVENIYA	СЛОВЕНИЯ	СЛОВЕНИЯ	same
+SOLOMONOROLLARI	СОЛОМОНОРОЛЛАРИ	СОЛОМОНОРОЛЛАРИ	same
+SOMALI	СОМАЛИ	СОМАЛИ	same
+SURIYA	СУРИЯ	СУРИЯ	same
+SVAZILEND	СВАЗИЛЕНД	СВАЗИЛЕНД	same
+SYERRA-LEONE	СЬЕРРА-ЛЕОНЕ	СЕРРА-ЛЕОНЕ	soft-sign
+Sent-Lyusiya	СЕНТ-ЛЮСИЯ	Сент-Люсия	same
+Sent-Vinsent va Grenadin orollari	СЕНТ-ВИНСЕНТ ВА ГРЕНАДИН	Сент-Винсент ва Гренадин ороллари	other
+Sudan	СУДАН	Судан	same
+Surinam	СУРИНАМ	Суринам	same
+TAILAND	ТАИЛАНД	ТАИЛАНД	same
+TANZANIYA	ТАНЗАНИЯ	ТАНЗАНИЯ	same
+TAYVAN	ТАЙВАНЬ	ТАЙВАН	soft-sign
+TERKS VA KAYKOS	ТЕРКС ВА КАЙКОС	ТЕРКС ВА КАЙКОС	same
+TIMOR-LESTE	ТИМОР-ЛЕСТЕ	ТИМОР-ЛЕСТЕ	same
+TINCH OKEANI KICHIK OROLLARI (AQSH)	ТИНЧ ОКЕАНИ КИЧИК ОРОЛЛАРИ (АҚШ)	ТИНЧ ОКЕАНИ КИЧИК ОРОЛЛАРИ (АҚШ)	same
+TOGO	ТОГО	ТОГО	same
+TOJIKISTON	ТОЖИКИСТОН	ТОЖИКИСТОН	same
+TOKELAU	ТОКЕЛАУ	ТОКЕЛАУ	same
+TONGA	ТОНГА	ТОНГА	same
+TRINIDAD VA TOBAGO	ТРИНИДАД ВА ТОБАГО	ТРИНИДАД ВА ТОБАГО	same
+TUNIS	ТУНИС	ТУНИС	same
+TURKIYA	ТУРКИЯ	ТУРКИЯ	same
+TUVALU	ТУВАЛУ	ТУВАЛУ	same
+Turkmaniston	ТУРКМАНИСТОН	Туркманистон	same
+UMMON	УММОН	УММОН	same
+UOLLIS VA FUTUNA	УОЛЛИС ВА ФУТУНА	УОЛЛИС ВА ФУТУНА	same
+URUGVAY	УРУГВАЙ	УРУГВАЙ	same
+Uganda	УГАНДА	Уганда	same
+Ukraina	УКРАИНА	Украина	same
+VANUATU	ВАНУАТУ	ВАНУАТУ	same
+VATIKAN	ВАТИКАН	ВАТИКАН	same
+VENESUELA	ВЕНЕСУЭЛА	ВЕНЕСУЭЛА	same
+VENGRIYA	ВЕНГРИЯ	ВЕНГРИЯ	same
+VIRGIN OROLLARI (AQSH)	ВИРГИН ОРОЛЛАРИ (АҚШ)	ВИРГИН ОРОЛЛАРИ (АҚШ)	same
+VIRGIN OROLLARI (BRIT.)	ВИРГИН ОРОЛЛАРИ (БРИТ.)	ВИРГИН ОРОЛЛАРИ (БРИТ.)	same
+VYETNAM	ВЬЕТНАМ	ВЕТНАМ	soft-sign
+XERD VA MAKDONALD	ХЕРД ВА МАКДОНАЛЬД	ХЕРД ВА МАКДОНАЛД	soft-sign
+XITOY	ХИТОЙ	ХИТОЙ	same
+XORVATIYA	ХОРВАТИЯ	ХОРВАТИЯ	same
+YAMAN	ЯМАН	ЯМАН	same
+YANGI KALEDONIYA (FR.)	ЯНГИ КАЛЕДОНИЯ (ФР.)	ЯНГИ КАЛЕДОНИЯ (ФР.)	same
+Yamayka	ЯМАЙКА	Ямайка	same
+Yangi Zelandiya	ЯНГИ ЗЕЛАНДИЯ	Янги Зеландия	same
+Yaponiya	ЯПОНИЯ	Япония	same
+ZAMBIYA	ЗАМБИЯ	ЗАМБИЯ	same
+ZIMBABVE	ЗИМБАБВЕ	ЗИМБАБВЕ	same

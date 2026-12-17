@@ -1,0 +1,6 @@
+# Official foreign place names whose Cyrillic writes тс or с where the 1995 rules write ц (classifier-check.tsv, class ts-or-s)
+latin_1995	cyrillic	source
+Botsvana	Ботсвана	classifier-2016
+Montserrat	Монтсеррат	classifier-2016
+San-Tome va Prinsipi	Сан-Томе ва Принсипи	classifier-2016
+Sent-Kits va Nevis	Сент-Китс ва Невис	classifier-2016
