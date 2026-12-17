@@ -27,6 +27,14 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
   const tuple = python.slice(python.indexOf("PREFIXES = (\n"), python.indexOf(")\n", python.indexOf("PREFIXES = (\n")));
   assert.deepEqual([...lexicon.prefixes], [...tuple.matchAll(/"([^"]+)",/gu)].map((m) => m[1]));
   assert.equal(lexicon.prefixes.length, 49);
+  // The official names (0.8.0): PROPER_NAMES = (...) in Python.
+  const at = python.indexOf("PROPER_NAMES = (\n");
+  const names = python.slice(at, python.indexOf("\n)\n", at));
+  assert.deepEqual(
+    lexicon.names.map((pair) => [...pair]),
+    [...names.matchAll(/\("([^"]+)", "([^"]+)"\),/gu)].map((m) => [m[1], m[2]]),
+  );
+  assert.equal(lexicon.names.length, 4);
 });
 
 test("Lexicon", () => {

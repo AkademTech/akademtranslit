@@ -200,8 +200,8 @@ test("out of scope rows are as they were", () => {
     ["IgЕ", C, L95, "IgYe"], // a Latin word with a Cyrillic Е
     ["Оʼзбек", C, L95, "Oʼzbek"], // a Cyrillic О and the tutuq belgisi
     ["'ma'no'", L95, C, "'маъно'"], // an ASCII closing quote after o: 'маънў until 0.8.0
-    ["Botsvana", L95, C, "Боцвана"],
-    ["Prinsipi", L95, C, "Принципи"],
+    ["Botsvana", L95, C, "Ботсвана"], // Боцвана until 0.8.0, the table of official names
+    ["Prinsipi", L95, C, "Принципи"], // alone, not the name San-Tome va Prinsipi
   ]);
 });
 

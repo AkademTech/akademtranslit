@@ -28,6 +28,7 @@ import {
   isLatinLetter,
   isSpace,
   isUpper,
+  repr,
   typeName,
 } from "./unicode.js";
 
@@ -628,6 +629,58 @@ function latin1995Letters(word, starts = null) {
   return out;
 }
 
+// The words of a name and what separates them: one space or one hyphen (0.8.0).
+const NAME_PARTS_RE = /([ -])/u;
+const NAME_WORD_RE = new RegExp(`^${LETTER}+$`, "u");
+
+/** [words, separators] of a name (see lexicon.py, _name_parts). */
+function nameParts(name, what) {
+  const parts = name.split(NAME_PARTS_RE);
+  const words = parts.filter((_, i) => i % 2 === 0);
+  const separators = parts.filter((_, i) => i % 2 === 1);
+  if (!words.every((word) => NAME_WORD_RE.test(word))) {
+    throw new RangeError(
+      `a name's ${what} must be words of letters joined by one space or hyphen, not ${repr(name)}`,
+    );
+  }
+  return [words, separators];
+}
+
+/**
+ * The names argument of Lexicon as frozen [latin, cyrillic] pairs, and the
+ * forms of nameForms() by their first UTF-16 unit, the names of more words
+ * first (see lexicon.py, _read_names).
+ */
+function readNames(names) {
+  if (typeof names === "string" || names === null || typeof names?.[Symbol.iterator] !== "function") {
+    throw new TypeError("names takes a sequence of [latin, cyrillic] pairs, not one string");
+  }
+  const pairs = [];
+  const forms = new Map();
+  for (const pair of names) {
+    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((s) => typeof s === "string")) {
+      throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], not ${repr(pair)}`);
+    }
+    const [latin, cyrillic] = pair;
+    const [words, separators] = nameParts(latin, "Latin");
+    const [cyrillicWords, cyrillicSeparators] = nameParts(cyrillic, "Cyrillic");
+    if (cyrillicSeparators.length !== separators.length || cyrillicSeparators.some((s, i) => s !== separators[i])) {
+      throw new RangeError(`${repr(cyrillic)} must have the words and separators of ${repr(latin)}`);
+    }
+    pairs.push(Object.freeze([latin, cyrillic]));
+    for (const capitals of [false, true]) {
+      const form = capitals
+        ? [words.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
+        : [words, separators, cyrillicWords, false];
+      const first = form[0][0][0];
+      if (!forms.has(first)) forms.set(first, []);
+      forms.get(first).push(Object.freeze(form));
+    }
+  }
+  for (const group of forms.values()) group.sort((a, b) => b[0].length - a[0].length);
+  return [Object.freeze(pairs), forms];
+}
+
 /**
  * A table of latin_1995 stems and their Cyrillic: the exceptions table for
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
@@ -637,8 +690,10 @@ function latin1995Letters(word, starts = null) {
  * ``prefixes`` (0.5.0), an array of lowercase latin_1995 strings, are the
  * first parts of compound words, after which a stem of the table is found
  * too (fotoobyektiv -> фото + объектив; see lexiconWordToCyrillic()); none
- * by default. The one made from lex.uz is ``lexicon`` in ./lexicon.js, with
- * 49 prefixes, which index.js does not import.
+ * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
+ * found whole, as written or in capitals, before the stems (Botsvana ->
+ * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
+ * ./lexicon.js, with 49 prefixes and 4 names, which index.js does not import.
  */
 export class Lexicon {
   #stems;
@@ -647,8 +702,10 @@ export class Lexicon {
   #longest;
   #prefixes;
   #byStart;
+  #names;
+  #nameForms;
 
-  constructor(entries, source = "", prefixes = []) {
+  constructor(entries, source = "", prefixes = [], names = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
     if (typeof prefixes === "string" || prefixes === null || typeof prefixes[Symbol.iterator] !== "function") {
       throw new TypeError("Lexicon prefixes must be an array of strings");
@@ -683,12 +740,27 @@ export class Lexicon {
       byStart.get(prefix[0]).push(prefix);
     }
     this.#byStart = byStart;
+    [this.#names, this.#nameForms] = readNames(names);
     Object.freeze(this);
   }
 
   /** The number of stems. */
   get size() {
     return this.#stems.size;
+  }
+
+  /** The proper names, as given: frozen [latin, cyrillic] pairs (0.8.0). */
+  get names() {
+    return this.#names;
+  }
+
+  /**
+   * The forms of the names that begin with ``first`` (one UTF-16 unit), the
+   * names of more words first: [words, separators, cyrillic, capitals], for
+   * each name as it is written and in capitals (see lexicon.py, name_forms; 0.8.0).
+   */
+  nameForms(first) {
+    return this.#nameForms.get(first) ?? [];
   }
 
   /** The first parts of compound words, as given (0.5.0); frozen. */

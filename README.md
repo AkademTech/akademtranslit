@@ -1085,6 +1085,31 @@ stem of the table, and `transport` has no stem of the table after `trans`.
 A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
 
+Since 0.8.0 the table also has official foreign names
+(`evaluation/places-2026-12/`): the four names of the classifier of the
+countries of the world (State Customs Committee, 2016) whose official
+Cyrillic writes `тс` or `с` where the rules write `ц`. A name is found
+whole -- all its words, with the space or hyphen between each two -- as the
+table writes it, first letters capital, or all in capitals, and its last word
+may have Uzbek suffixes after it. It comes before the stems and the rules; a
+word of a name on its own, or a name in another case, is converted as
+before:
+
+```python
+>>> to_cyrillic("Botsvana, SAN-TOME VA PRINSIPI, Montserratdagi, Sent-Kits va Nevisga")
+'Ботсвана, САН-ТОМЕ ВА ПРИНСИПИ, Монтсерратдаги, Сент-Китс ва Невисга'
+>>> to_cyrillic("Prinsipi, botsvana")
+'Принципи, боцвана'
+
+```
+
+Of the other 245 short names of the classifier, the rules write 221 as the
+classifier does; 24 have a `ь`, `э` or `йо` that the Latin does not show,
+or another form in the other script, and stay with the rules on purpose
+(see `evaluation/places-2026-12/README.md` and "Known limitations").
+`lexicon=False` leaves the names out too. A `Lexicon` of your own has none
+unless you give them: `Lexicon(entries, source, prefixes, names)`.
+
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
 the whole data, from which the table was made:
@@ -1507,9 +1532,11 @@ Each is a choice, not an accident; the tests hold the library to it.
   quote missing. A quote that opens elsewhere in the sentence does not
   count: in `'Bu bog'` the mark is `gʻ`.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
-  (see "Context-dependent rules"), and the table of stems has common words,
-  not names: `Botsvana` gives `Боцвана`, where the official Cyrillic is
-  `Ботсвана`. Keep such a name as it is written with
+  (see "Context-dependent rules"), and the table of stems has common words.
+  Of names it has four only, since 0.8.0: the official names of countries
+  and territories whose Cyrillic has `тс` or `с` there (`Botsvana` →
+  `Ботсвана`; see "Words the letters cannot tell"). Any other name is
+  written by the rules; keep one as it is written with
   `Protect(terms=...)`.
 - **`ь`, `э` and `йо` that the Latin does not show.** The 1995 Latin
   alphabet has no letter for `ь`, for `э` inside a word, or for `йо` apart

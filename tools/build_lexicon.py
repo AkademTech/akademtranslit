@@ -74,6 +74,17 @@ How the table is made:
    suffixes only if it must. Where the table has an entry for the same stem
    with other Cyrillic, the review's takes its place.
 
+9. The official foreign names come apart from the stems (0.8.0,
+   :func:`read_names`): ``evaluation/places-2026-12/proper-names.tsv``,
+   the names whose official Cyrillic writes тс or с where the rules write
+   ц (``Botsvana`` Ботсвана, ``San-Tome va Prinsipi`` Сан-Томе ва
+   Принсипи). A row is taken as it is, when its Latin is words of letters
+   joined by one space or hyphen, written the same in ``latin_2026``, its
+   Cyrillic has the same words and separators, and the rules and the
+   table of steps 1-8 write the Latin otherwise. The files hold them as
+   ``PROPER_NAMES``, the fourth argument of the ``Lexicon``; they take no
+   part in the steps.
+
 The files also hold the first parts of compound loanwords,
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` (0.5.0), as ``PREFIXES``:
 :func:`akademtranslit.rules.lexicon_word_to_cyrillic` finds a stem of the
@@ -105,6 +116,7 @@ DATA = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 MEDICAL = REPO / "evaluation" / "medical-2026-12" / "stems.tsv"
 REVIEW = REPO / "evaluation" / "lexicon-review-2026-12" / "review.tsv"
 PREFIXES = REPO / "evaluation" / "lexicon-review-2026-12" / "prefixes.tsv"
+NAMES = REPO / "evaluation" / "places-2026-12" / "proper-names.tsv"
 SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12"
 PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
 JS_FILE = REPO / "js" / "src" / "lexicon.js"
@@ -234,6 +246,47 @@ def read_prefixes(path: Path = PREFIXES) -> list:
     if prefixes != sorted(set(prefixes)):
         raise ValueError(f"{path.name}: the prefixes are not sorted, or one is repeated")
     return prefixes
+
+
+#: The columns of the names (step 9), in their order.
+NAME_COLUMNS = ("latin_1995", "cyrillic", "source")
+_NAME_RE = re.compile(r"[^\W\d_]+(?:[ -][^\W\d_]+)*")
+
+
+def read_names(path: Path = NAMES, table=None) -> list:
+    """Step 9 (0.8.0): the names at ``path``, after its ``#`` lines and
+    header, as ``(latin, cyrillic)`` pairs in the order of the file, sorted
+    and without repeats. Each must be words of letters joined by one space
+    or hyphen and written the same in ``latin_2026``; its Cyrillic must have
+    the same words and separators (:class:`akademtranslit.lexicon.Lexicon`
+    checks that); and the rules, with ``table`` (the table of steps 1-8) if
+    it is given, must write the Latin otherwise -- or the name need not be
+    in the table."""
+    names = []
+    with open(path, encoding="utf-8", newline="\n") as f:
+        header = None
+        for line in f:
+            if line.startswith("#"):
+                continue
+            fields = tuple(line.rstrip("\n").split("\t"))
+            if header is None:
+                if fields != NAME_COLUMNS:
+                    raise ValueError(f"{path.name}: the columns are {fields}, not {NAME_COLUMNS}")
+                header = fields
+                continue
+            latin, cyrillic, _source = fields
+            if not _NAME_RE.fullmatch(latin) or not _NAME_RE.fullmatch(cyrillic):
+                raise ValueError(f"{path.name}: not words joined by one space or hyphen: {latin!r}, {cyrillic!r}")
+            if lib.convert(latin, "latin_1995", "latin_2026", protect=False) != latin:
+                raise ValueError(f"{path.name}: {latin!r} is not written the same in latin_2026")
+            rules = lib.convert(latin, "latin_1995", "cyrillic", protect=False, lexicon=table or False)
+            if rules == cyrillic:
+                raise ValueError(f"{path.name}: the rules write {latin!r} as {cyrillic!r} already")
+            names.append((latin, cyrillic))
+    if names != sorted(set(names)):
+        raise ValueError(f"{path.name}: the names are not sorted, or one is repeated")
+    lib.lexicon.Lexicon("", "", (), names)  # the words and separators of each pair
+    return names
 
 
 def letters(text: str) -> int:
@@ -685,7 +738,8 @@ Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/{data}``,
 ``evaluation/medical-2026-12/{medical}`` and
 ``evaluation/lexicon-review-2026-12/{review}``, with the prefixes of
-``evaluation/lexicon-review-2026-12/{prefixes}``: do not edit, run
+``evaluation/lexicon-review-2026-12/{prefixes}`` and the names of
+``evaluation/places-2026-12/{names}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
 alone and, if it differs, before a suffix; ``+`` after a stem that takes
@@ -698,6 +752,11 @@ SOURCE = "{source}"
 PREFIXES = (
 {prefix_lines})
 
+#: Official foreign names whose Cyrillic writes тс or с where the rules write
+#: ц, as ``(latin_1995, cyrillic)`` (0.8.0).
+PROPER_NAMES = (
+{name_lines})
+
 ENTRIES = """\\
 '''
 
@@ -708,12 +767,13 @@ _JS_HEAD = """\
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data},
 // evaluation/medical-2026-12/{medical} and
 // evaluation/lexicon-review-2026-12/{review}, with the prefixes of
-// evaluation/lexicon-review-2026-12/{prefixes}:
+// evaluation/lexicon-review-2026-12/{prefixes} and the names of
+// evaluation/places-2026-12/{names}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
-// Then the source, and the first parts of compound words, after which a stem
-// of the table is found.
+// Then the source, the first parts of compound words, after which a stem of
+// the table is found, and official foreign names with their Cyrillic (0.8.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
@@ -742,21 +802,28 @@ def _prefix_lines(prefixes: list, indent: str, width: int = 80) -> str:
     return "".join(f"{indent}{line}\n" for line in lines)
 
 
-def python_text(entries: list, prefixes=()) -> str:
+def _name_lines(names: list, indent: str, open_: str, close: str) -> str:
+    """``names``, (latin, cyrillic) pairs, one a line, as tuples or arrays."""
+    return "".join(f'{indent}{open_}"{latin}", "{cyrillic}"{close},\n' for latin, cyrillic in names)
+
+
+def python_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
     return (_PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, prefixes=PREFIXES.name,
-                                source=SOURCE, prefix_lines=_prefix_lines(prefixes, "    "))
+                                names=NAMES.name, source=SOURCE, prefix_lines=_prefix_lines(prefixes, "    "),
+                                name_lines=_name_lines(names, "    ", "(", ")"))
             + body + '"""\n')
 
 
-def js_text(entries: list, prefixes=()) -> str:
+def js_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
     return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, prefixes=PREFIXES.name,
-                            count=len(entries)) + body
-            + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n);\n')
+                            names=NAMES.name, count=len(entries)) + body
+            + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n'
+            + f'  [\n{_name_lines(names, "    ", "[", "]")}  ],\n);\n')
 
 
-def report(result: dict, pairs: list, prefixes: list) -> None:
+def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
     entries = result["entries"]
     words = [p for p in pairs if p.kind == "word"]
     print(f"pairs {len(pairs)}, consistent {sum(p.consistent for p in pairs)}, "
@@ -773,7 +840,10 @@ def report(result: dict, pairs: list, prefixes: list) -> None:
           f"left out by the break check {len(result['broken'])}")
     print(f"prefixes of compound words: {len(prefixes)} ({PREFIXES.relative_to(REPO)}), "
           f"of them stems of the table: {', '.join(p for p in prefixes if any(e[0] == p for e in entries)) or 'none'}")
-    for path, text in ((PYTHON_FILE, python_text(entries, prefixes)), (JS_FILE, js_text(entries, prefixes))):
+    print(f"official names (step 9): {len(names)} ({NAMES.relative_to(REPO)}): "
+          + "; ".join(f"{latin} {cyrillic}" for latin, cyrillic in names))
+    for path, text in ((PYTHON_FILE, python_text(entries, prefixes, names)),
+                       (JS_FILE, js_text(entries, prefixes, names))):
         data = text.encode("utf-8")
         print(f"{path.relative_to(REPO)}: {len(data)} bytes, gzip {len(gzip.compress(data, mtime=0))} bytes")
     print("\nuncertain (step 4):")
@@ -851,12 +921,17 @@ def main(argv=None) -> int:
     pairs = prepare(read_pairs())
     result = build(pairs, medical=read_medical(), review=read_review())
     prefixes = read_prefixes()
-    texts = {PYTHON_FILE: python_text(result["entries"], prefixes), JS_FILE: js_text(result["entries"], prefixes)}
+    # Step 9: the names, checked against the table of steps 1-8 (0.8.0).
+    names = read_names(table=table_of(result["entries"], prefixes))
+    texts = {
+        PYTHON_FILE: python_text(result["entries"], prefixes, names),
+        JS_FILE: js_text(result["entries"], prefixes, names),
+    }
+    counts = f"{len(result['entries'])} stems, {len(prefixes)} prefixes and {len(names)} names"
     if args.write:
         for path, text in texts.items():
             path.write_bytes(text.encode("utf-8"))
-        print(f"wrote {len(result['entries'])} stems and {len(prefixes)} prefixes to "
-              f"{', '.join(str(p.relative_to(REPO)) for p in texts)}")
+        print(f"wrote {counts} to {', '.join(str(p.relative_to(REPO)) for p in texts)}")
         return 0
     if args.check:
         stale = [p for p, text in texts.items() if not p.is_file() or p.read_bytes() != text.encode("utf-8")]
@@ -864,9 +939,9 @@ def main(argv=None) -> int:
             print("stale: " + ", ".join(str(p.relative_to(REPO)) for p in stale)
                   + "; run python tools/build_lexicon.py --write")
             return 1
-        print(f"ok: {len(result['entries'])} stems and {len(prefixes)} prefixes, both files match")
+        print(f"ok: {counts}, both files match")
         return 0
-    report(result, pairs, prefixes)
+    report(result, pairs, prefixes, names)
     return 0
 
 

@@ -29,15 +29,37 @@ Since 0.5.0 the table also has the first parts of compound loanwords
 prefixes.tsv``), so that a stem is found after them: ``fotoobyektiv`` ->
 ``фото`` + ``объектив``, ``avtoinspeksiya`` -> ``авто`` + ``инспекция``.
 :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` says when.
+
+Since 0.8.0 it also has official foreign names whose Cyrillic writes ``тс``
+or ``с`` where the rules write ``ц`` (``evaluation/places-2026-12/
+proper-names.tsv``): ``Botsvana`` -> ``Ботсвана``, ``San-Tome va Prinsipi``
+-> ``Сан-Томе ва Принсипи``. A name is found whole, as it is written or in
+capitals, before the stems and the rules (see :meth:`Lexicon.name_forms`).
 """
 
 from __future__ import annotations
+
+import re
 
 from .rules import STEM_SUFFIXES
 
 #: After a stem in the table: the stem is found only alone or before
 #: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
 SUFFIXES_ONLY = "+"
+
+# The words of a name and what separates them: one space or one hyphen.
+_NAME_PARTS_RE = re.compile("([ -])")
+_NAME_WORD_RE = re.compile(r"[^\W\d_]+")
+
+
+def _name_parts(name: str, what: str) -> tuple:
+    """``(words, separators)`` of a name: its words, and the space or hyphen
+    between each two."""
+    parts = _NAME_PARTS_RE.split(name)
+    words, separators = tuple(parts[::2]), tuple(parts[1::2])
+    if not all(_NAME_WORD_RE.fullmatch(word) for word in words):
+        raise ValueError(f"a name's {what} must be words of letters joined by one space or hyphen, not {name!r}")
+    return words, separators
 
 
 class Lexicon:
@@ -55,15 +77,25 @@ class Lexicon:
     ``lexicon=True`` names has the 49 of
     ``evaluation/lexicon-review-2026-12/prefixes.tsv``.
 
+    ``names`` (0.8.0) are proper names and their Cyrillic, as pairs
+    ``(latin, cyrillic)``: the name in ``latin_1995``, its words of letters
+    joined by one space or one hyphen, first letters capital as one writes
+    it in a sentence, and its Cyrillic with the same words and separators.
+    None by default; the table that ``lexicon=True`` names has the four of
+    ``evaluation/places-2026-12/proper-names.tsv``.
+
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
     where a letter of the word ends, so that a stem ending in ``s`` is not
     found in a word with ``sh`` there.
     """
 
-    __slots__ = ("_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start")
+    __slots__ = (
+        "_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start",
+        "names", "_names",
+    )
 
-    def __init__(self, entries: str, source: str = "", prefixes=()) -> None:
+    def __init__(self, entries: str, source: str = "", prefixes=(), names=()) -> None:
         stems = {}
         suffixes_only = set()
         for line in entries.split("\n"):
@@ -93,6 +125,16 @@ class Lexicon:
         for prefix in sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)):
             by_start.setdefault(prefix[0], []).append(prefix)
         self._by_start = {start: tuple(group) for start, group in by_start.items()}
+        self.names, self._names = _read_names(names)
+
+    def name_forms(self, first: str) -> tuple:
+        """The forms of the names that begin with the character ``first``
+        (0.8.0), the names of more words first: ``(words, separators,
+        cyrillic, capitals)``, for each name as it is written and in
+        capitals. ``words`` and ``cyrillic`` are the words of the name and
+        of its Cyrillic, ``separators`` the space or hyphen between each two
+        words; ``capitals`` is true for the form in capitals."""
+        return self._names.get(first, ())
 
     def __len__(self) -> int:
         return len(self._stems)
@@ -145,18 +187,47 @@ class Lexicon:
         return [prefix for prefix in self._by_start.get(word[:1], ()) if word.startswith(prefix)]
 
 
+def _read_names(names) -> tuple:
+    """``names``, the argument of :class:`Lexicon`, as a tuple of pairs, and
+    the forms of :meth:`Lexicon.name_forms` by their first character."""
+    if isinstance(names, str):
+        raise TypeError("names takes a sequence of (latin, cyrillic) pairs, not one str")
+    pairs = []
+    forms: dict = {}
+    for pair in names:
+        if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(isinstance(s, str) for s in pair):
+            raise TypeError(f"a name must be a pair of str, (latin, cyrillic), not {pair!r}")
+        latin, cyrillic = pair
+        words, separators = _name_parts(latin, "Latin")
+        cyrillic_words, cyrillic_separators = _name_parts(cyrillic, "Cyrillic")
+        if cyrillic_separators != separators:
+            raise ValueError(f"{cyrillic!r} must have the words and separators of {latin!r}")
+        pairs.append((latin, cyrillic))
+        for capitals in (False, True):
+            if capitals:
+                form = (tuple(w.upper() for w in words), separators, tuple(w.upper() for w in cyrillic_words), True)
+            else:
+                form = (words, separators, cyrillic_words, False)
+            forms.setdefault(form[0][0][0], []).append(form)
+    by_first = {
+        first: tuple(sorted(group, key=lambda form: -len(form[0])))
+        for first, group in forms.items()
+    }
+    return tuple(pairs), by_first
+
+
 _BUILTIN = None
 
 
 def builtin() -> Lexicon:
     """The table made from lex.uz, the medical stems and the review
-    (:mod:`akademtranslit.lexicon_data`), with its prefixes, read on first
-    use."""
+    (:mod:`akademtranslit.lexicon_data`), with its prefixes and, since 0.8.0,
+    the official foreign names, read on first use."""
     global _BUILTIN
     if _BUILTIN is None:
-        from .lexicon_data import ENTRIES, PREFIXES, SOURCE
+        from .lexicon_data import ENTRIES, PREFIXES, PROPER_NAMES, SOURCE
 
-        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES)
+        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES, PROPER_NAMES)
     return _BUILTIN
 
 

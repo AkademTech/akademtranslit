@@ -72,8 +72,9 @@ module script or a module Worker (see "Browsers" below).
 ### The table of stems
 
 The Python library writes Cyrillic with a table of 1,082 stems that the
-letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль), and with
-the first parts of 49 compound words (`fotoobyektiv` → фотообъектив; see
+letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль), with
+the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,
+since 0.8.0, with 4 official foreign names (`Botsvana` → Ботсвана; see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
 `package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,

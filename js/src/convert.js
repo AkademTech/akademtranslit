@@ -14,6 +14,8 @@ import {
   O_FORM_WORD,
   PLAIN_WORD,
   SH_CH_WORD,
+  applyCase,
+  canonicalizeMarks,
   convertCyrillicWord,
   dates,
   ePrefix,
@@ -30,6 +32,7 @@ import {
   resolveLexicon,
   romanNumeralSuffix,
   romanSeriesMember,
+  stemSuffixes,
   wordClass,
   words,
 } from "./rules.js";
@@ -42,7 +45,15 @@ import {
   LATIN_2026,
   SCRIPTS,
 } from "./tables.js";
-import { escapeRegExp, isUpper, readOptions, repr, requireString } from "./unicode.js";
+import {
+  escapeRegExp,
+  isLowerText,
+  isUpper,
+  isUpperText,
+  readOptions,
+  repr,
+  requireString,
+} from "./unicode.js";
 
 // Letters that exist only in latin_2026, with the other input forms of ö (o
 // with macron and caron) and ş (s with comma below).
@@ -206,6 +217,56 @@ function romanNumerals(piece, matches) {
 }
 
 /**
+ * True if ``rest``, what follows the last word of a name in a word read in
+ * ``script``, is Uzbek suffixes (STEM_SUFFIXES): in lowercase, or in capitals
+ * after a name in capitals (see __init__.py, _name_suffix; 0.8.0).
+ */
+function nameSuffix(rest, capitals, script) {
+  if (!(isLowerText(rest) || (capitals && isUpperText(rest)))) return false;
+  let lower = canonicalizeMarks(rest.toLowerCase());
+  if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
+  return stemSuffixes(lower, 0);
+}
+
+/**
+ * The words of ``piece`` (``matches``, in order) that are a name of ``table``
+ * (Lexicon.nameForms, 0.8.0): a Map index -> [cyrillic, rest], the Cyrillic of
+ * the word of the name and the suffixes after it, for the last word only (see
+ * __init__.py, _proper_names). A name is found whole, its words read as Latin,
+ * as the table writes it or in capitals, with its separators; the names of
+ * more words are tried first.
+ */
+function properNames(piece, matches, table, sourceOf) {
+  const found = new Map();
+  const count = matches.length;
+  const end = (k) => matches[k].index + matches[k][0].length;
+  let i = 0;
+  while (i < count) {
+    let size = 0;
+    for (const [words, separators, cyrillic, capitals] of table.nameForms(matches[i][0][0])) {
+      const n = words.length;
+      if (i + n > count) continue;
+      const group = matches.slice(i, i + n).map((match) => match[0]);
+      if (group.slice(0, -1).some((word, k) => word !== words[k]) || !group[n - 1].startsWith(words[n - 1])) continue;
+      let apart = false;
+      for (let k = i; k < i + n - 1; k++) {
+        if (piece.slice(end(k), matches[k + 1].index) !== separators[k - i]) apart = true;
+      }
+      if (apart || group.some((word) => sourceOf(word) === CYRILLIC)) continue;
+      const rest = group[n - 1].slice(words[n - 1].length);
+      if (rest && !nameSuffix(rest, capitals, sourceOf(group[n - 1]))) continue;
+      for (let k = 0; k < n; k++) {
+        found.set(i + k, [applyCase(group[k].slice(0, words[k].length), cyrillic[k]), k === n - 1 ? rest : ""]);
+      }
+      size = n;
+      break;
+    }
+    i += size || 1;
+  }
+  return found;
+}
+
+/**
  * Convert ``text`` from one orthography to another. ``source`` is "auto" (the
  * default: each word is read in the orthography it shows) or one of SCRIPTS or
  * a language tag; so is ``target`` (default latin_2026). options.protect is
@@ -256,6 +317,8 @@ export function convertText(text, source, target, settings, table, keepForeign) 
   const transforms = {};
   for (const script of SCRIPTS) transforms[script] = steps(script, target, table);
   const toCyrillic = target === CYRILLIC;
+  // The official names of the table, before its stems and the rules (0.8.0).
+  const names = toCyrillic && table !== null && table.names.length > 0;
   const convertWord = (piece, match, numeral) => {
     const word = match[0];
     const script = sourceOf(word);
@@ -290,10 +353,18 @@ export function convertText(text, source, target, settings, table, keepForeign) 
     let last = 0;
     const matches = words(piece, true);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
+    const named = names ? properNames(piece, matches, table, sourceOf) : new Map();
     for (const [index, match] of matches.entries()) {
       const between = piece.slice(last, match.index);
       if ((sourceOf(match[0]) === CYRILLIC) !== toCyrillic) crossed.add(converted.length + between.length);
-      converted += between + convertWord(piece, match, numerals.has(index));
+      let word;
+      if (named.has(index)) {
+        const [cyrillic, rest] = named.get(index);
+        word = cyrillic + (rest ? mapWord(rest, transforms[sourceOf(match[0])]) : "");
+      } else {
+        word = convertWord(piece, match, numerals.has(index));
+      }
+      converted += between + word;
       last = match.index + match[0].length;
     }
     converted += piece.slice(last);

@@ -121,6 +121,8 @@ export interface Lexicon {
   readonly source: string;
   /** The first parts of compound words, after which a stem is found too (0.5.0). */
   readonly prefixes: readonly string[];
+  /** Proper names found whole before the stems, as [latin, cyrillic] (0.8.0). */
+  readonly names: readonly (readonly [latin: string, cyrillic: string])[];
   /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
   get(stem: string): [alone: string, beforeSuffix: string] | null;
   /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */

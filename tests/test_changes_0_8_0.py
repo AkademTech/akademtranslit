@@ -10,11 +10,21 @@ B. A quote that closes a word after ``o`` or ``g``. In Latin text, one of
    Latin), ``normalize_apostrophes``, ``validate``, ``migration_report`` and
    ``apply_spelling`` read it; the closing mark comes out as it went in.
 
+C. Official foreign names (``evaluation/places-2026-12/proper-names.tsv``):
+   the four names whose official Cyrillic writes ``тс`` or ``с`` where the
+   rules write ``ц``. A name is found whole, as the table writes it or in
+   capitals, its last word with Uzbek suffixes or none, before the stems and
+   the rules, when the text is converted to Cyrillic with the table
+   (``lexicon=True``): ``Botsvana`` -> ``Ботсвана``. ``prinsipi`` and
+   ``Prinsipi`` alone are as before.
+
 ``js/test/changes-0.8.0.test.js`` has the same tables for the JavaScript
 port.
 """
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import pytest
 
@@ -35,8 +45,12 @@ from akademtranslit import (
     to_latin,
     validate,
 )
+from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import QUOTE_MARKS, _closing_quote, _words
 from akademtranslit.tables import APOSTROPHE_VARIANTS
+
+REPO = Path(__file__).resolve().parent.parent
+PLACES = REPO / "evaluation" / "places-2026-12"
 
 # --- B: the closing quote ------------------------------------------------------------------
 
@@ -154,3 +168,133 @@ def test_the_other_functions_keep_the_words_of_0_7_0():
     assert script_spans("'bog'") == [("'", None), ("bog'", "latin_1995")]
     assert normalize("'bog'") == normalize("'bogʻ")
     assert sort_key("'bog'", LATIN_1995)[0] == sort_key("'bogʻ", LATIN_1995)[0]
+
+
+# --- C: the official names ------------------------------------------------------------------
+
+# (text, source, 0.8.0, 0.7.0), to Cyrillic with the table.
+NAMES = [
+    ("Botsvana", LATIN_1995, "Ботсвана", "Боцвана"),
+    ("Montserrat", LATIN_1995, "Монтсеррат", "Монцеррат"),
+    ("Sent-Kits va Nevis", LATIN_1995, "Сент-Китс ва Невис", "Сент-Киц ва Невис"),
+    ("San-Tome va Prinsipi", LATIN_1995, "Сан-Томе ва Принсипи", "Сан-Томе ва Принципи"),
+    ("BOTSVANA", LATIN_1995, "БОТСВАНА", "БОЦВАНА"),
+    ("SAN-TOME VA PRINSIPI", LATIN_1995, "САН-ТОМЕ ВА ПРИНСИПИ", "САН-ТОМЕ ВА ПРИНЦИПИ"),
+    ("Botsvanada", LATIN_1995, "Ботсванада", "Боцванада"),
+    ("San-Tome va Prinsipining", LATIN_1995, "Сан-Томе ва Принсипининг", "Сан-Томе ва Принципининг"),
+    ("BOTSVANADA, BOTSVANAda", LATIN_1995, "БОТСВАНАДА, БОТСВАНАда", "БОЦВАНАДА, БОЦВАНАда"),
+    ("Montserratdagi", "auto", "Монтсерратдаги", "Монцерратдаги"),
+    ("Botsvanaçi va Montserratni", LATIN_2026, "Ботсваначи ва Монтсерратни", "Боцваначи ва Монцерратни"),
+    ("Sent-Kits va Nevisga Botsvanadan", LATIN_1995, "Сент-Китс ва Невисга Ботсванадан",
+     "Сент-Киц ва Невисга Боцванадан"),
+]
+
+# (text, source, output): as 0.7.0 gives them.
+NOT_NAMES = [
+    ("prinsipi", LATIN_1995, "принципи"),
+    ("Prinsipi", LATIN_1995, "Принципи"),  # alone, not the name
+    ("botsvana", LATIN_1995, "боцвана"),  # neither as the table writes it nor in capitals
+    ("San-Tome Va Prinsipi", LATIN_1995, "Сан-Томе Ва Принципи"),
+    ("Sent-Kits  va Nevis", LATIN_1995, "Сент-Киц  ва Невис"),  # two spaces
+    ("Sent Kits va Nevis", LATIN_1995, "Сент Киц ва Невис"),  # a space for the hyphen
+    ("Botsvanax", LATIN_1995, "Боцванах"),  # not a suffix
+    ("BotsvanaDA", LATIN_1995, "BotsvanaDA"),  # irregular case: a token, protected
+    ("Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"),  # a Latin word in Cyrillic text
+]
+
+
+def _without_names() -> Lexicon:
+    """The table of 0.7.0: the stems and prefixes of lexicon=True, no names."""
+    from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
+
+    return Lexicon(ENTRIES, SOURCE, PREFIXES)
+
+
+@pytest.mark.parametrize("text, source, new, old", NAMES)
+def test_the_official_names(text, source, new, old):
+    assert convert(text, source, CYRILLIC) == new
+    assert convert(text, source, CYRILLIC, lexicon=_without_names()) == old
+
+
+@pytest.mark.parametrize("text, source, expected", NOT_NAMES)
+def test_what_is_not_one_of_the_names(text, source, expected):
+    assert convert(text, source, CYRILLIC) == expected
+
+
+def test_the_names_are_for_cyrillic_only():
+    assert to_cyrillic("Botsvana") == "Ботсвана"
+    assert to_cyrillic("Botsvana", lexicon=False) == "Боцвана"
+    assert convert("Ботсвана", CYRILLIC, LATIN_1995) == "Botsvana"
+    assert convert("Botsvana", LATIN_1995, LATIN_2026) == "Botsvana"
+
+
+def test_the_table_of_names():
+    rows = [
+        tuple(line.split("\t")[:2])
+        for line in (PLACES / "proper-names.tsv").read_text(encoding="utf-8").splitlines()[2:]
+    ]
+    assert builtin().names == tuple(rows) and len(rows) == 4
+    table = Lexicon("", "test", (), [("Botsvana", "Ботсвана")])
+    assert table.names == (("Botsvana", "Ботсвана"),) and len(table) == 0
+    assert convert("Botsvanada", LATIN_1995, CYRILLIC, lexicon=table) == "Ботсванада"
+    assert Lexicon("").names == ()
+    with pytest.raises(TypeError):
+        Lexicon("", "", (), "Botsvana")
+    with pytest.raises(TypeError):
+        Lexicon("", "", (), [("Botsvana",)])
+    with pytest.raises(TypeError):
+        Lexicon("", "", (), [("Botsvana", 1)])
+    with pytest.raises(ValueError):
+        Lexicon("", "", (), [("Sent-Kits va Nevis", "Сент Китс ва Невис")])
+    with pytest.raises(ValueError):
+        Lexicon("", "", (), [("Sent-Kits  va", "Сент-Китс  ва")])
+    with pytest.raises(ValueError):
+        Lexicon("", "", (), [("Botsvana2", "Ботсвана2")])
+
+
+def test_build_lexicon_step_9(tmp_path):
+    """tools/build_lexicon.py reads the names (step 9) and refuses a row the
+    rules already write, or one that is not words joined by a space or a
+    hyphen."""
+    import importlib.util
+
+    import akademtranslit
+
+    generator = REPO / "tools" / "build_lexicon.py"
+    if not generator.is_file():
+        pytest.skip("tools/ is not here")
+    spec = importlib.util.spec_from_file_location("build_lexicon", generator)
+    bl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bl)
+    bl.lib = akademtranslit
+    table = _without_names()  # the table of steps 1-8, as main() passes it
+    assert tuple(bl.read_names(table=table)) == builtin().names
+    with pytest.raises(ValueError):
+        bl.read_names()  # the rules alone write Принсипи: only the stem prinsip writes ц
+    head = "# names\nlatin_1995\tcyrillic\tsource\n"
+    for row in ("Toshkent\tТошкент\tx\n", "Botsvana 2\tБотсвана 2\tx\n", "Shimol\tШимол\tx\n"):
+        path = tmp_path / "names.tsv"
+        path.write_text(head + row, encoding="utf-8")
+        with pytest.raises(ValueError):
+            bl.read_names(path, table)
+
+
+def test_the_classifier_check():
+    """classifier-check.tsv: the four ts-or-s rows are now the official
+    Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same."""
+    header, same = None, 0
+    for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if header is None:
+            header = fields
+            continue
+        row = dict(zip(header, fields))
+        got = convert(row["latin"], LATIN_1995, CYRILLIC)
+        if row["class"] == "ts-or-s":
+            assert got == row["cyrillic_official"].upper() == got.upper(), row
+        else:
+            assert got == row["cyrillic_0_7_0"], row
+        same += got.upper() == row["cyrillic_official"].upper()
+    assert same == 225

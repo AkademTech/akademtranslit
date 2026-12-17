@@ -8,8 +8,13 @@
 //    quote mark after the start of the text, a space or an opening bracket:
 //    'ma'no' -> 'маъно'. convert (every direction from Latin),
 //    normalizeApostrophes, validate and migrationReport read it.
+// C. Official foreign names: the four of evaluation/places-2026-12, found
+//    whole, as the table writes them or in capitals, the last word with
+//    Uzbek suffixes or none, before the stems and the rules, with the table
+//    (the option lexicon): Botsvana -> Ботсвана.
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -27,8 +32,12 @@ import {
   toLatin,
   validate,
 } from "../src/index.js";
-import { QUOTE_MARKS, closingQuote, words } from "../src/rules.js";
+import { lexicon } from "../src/lexicon.js";
+import { Lexicon, QUOTE_MARKS, closingQuote, words } from "../src/rules.js";
 import { APOSTROPHE_VARIANTS } from "../src/tables.js";
+import { isLowerText, isUpperText } from "../src/unicode.js";
+
+const PLACES = new URL("../../evaluation/places-2026-12/", import.meta.url);
 
 // --- B: the closing quote ------------------------------------------------------------------
 
@@ -143,4 +152,116 @@ test("B: the other functions keep the words of 0.7.0", () => {
   assert.deepEqual(scriptSpans("'bog'"), [["'", null], ["bog'", "latin_1995"]]);
   assert.equal(normalize("'bog'"), normalize("'bogʻ"));
   assert.deepEqual(sortKey("'bog'", LATIN_1995)[0], sortKey("'bogʻ", LATIN_1995)[0]);
+});
+
+// --- C: the official names ------------------------------------------------------------------
+
+// [text, source, 0.8.0, 0.7.0], to Cyrillic with the table.
+const NAMES = [
+  ["Botsvana", LATIN_1995, "Ботсвана", "Боцвана"],
+  ["Montserrat", LATIN_1995, "Монтсеррат", "Монцеррат"],
+  ["Sent-Kits va Nevis", LATIN_1995, "Сент-Китс ва Невис", "Сент-Киц ва Невис"],
+  ["San-Tome va Prinsipi", LATIN_1995, "Сан-Томе ва Принсипи", "Сан-Томе ва Принципи"],
+  ["BOTSVANA", LATIN_1995, "БОТСВАНА", "БОЦВАНА"],
+  ["SAN-TOME VA PRINSIPI", LATIN_1995, "САН-ТОМЕ ВА ПРИНСИПИ", "САН-ТОМЕ ВА ПРИНЦИПИ"],
+  ["Botsvanada", LATIN_1995, "Ботсванада", "Боцванада"],
+  ["San-Tome va Prinsipining", LATIN_1995, "Сан-Томе ва Принсипининг", "Сан-Томе ва Принципининг"],
+  ["BOTSVANADA, BOTSVANAda", LATIN_1995, "БОТСВАНАДА, БОТСВАНАда", "БОЦВАНАДА, БОЦВАНАда"],
+  ["Montserratdagi", "auto", "Монтсерратдаги", "Монцерратдаги"],
+  ["Botsvanaçi va Montserratni", LATIN_2026, "Ботсваначи ва Монтсерратни", "Боцваначи ва Монцерратни"],
+  ["Sent-Kits va Nevisga Botsvanadan", LATIN_1995, "Сент-Китс ва Невисга Ботсванадан", "Сент-Киц ва Невисга Боцванадан"],
+];
+
+// [text, source, output]: as 0.7.0 gives them.
+const NOT_NAMES = [
+  ["prinsipi", LATIN_1995, "принципи"],
+  ["Prinsipi", LATIN_1995, "Принципи"],
+  ["botsvana", LATIN_1995, "боцвана"],
+  ["San-Tome Va Prinsipi", LATIN_1995, "Сан-Томе Ва Принципи"],
+  ["Sent-Kits  va Nevis", LATIN_1995, "Сент-Киц  ва Невис"],
+  ["Sent Kits va Nevis", LATIN_1995, "Сент Киц ва Невис"],
+  ["Botsvanax", LATIN_1995, "Боцванах"],
+  ["BotsvanaDA", LATIN_1995, "BotsvanaDA"],
+  ["Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"],
+];
+
+/** The table of 0.7.0: the stems and prefixes of ./lexicon.js, no names. */
+function withoutNames() {
+  const entries = lexicon
+    .items()
+    .map(([stem, alone, before, only]) => `${stem}${only ? "+" : ""} ${alone}${before === alone ? "" : ` ${before}`}\n`)
+    .join("");
+  return new Lexicon(entries, lexicon.source, lexicon.prefixes);
+}
+
+test("C: the official names", () => {
+  const old = withoutNames();
+  for (const [text, source, neu, before] of NAMES) {
+    assert.equal(convert(text, source, CYRILLIC, { lexicon }), neu, text);
+    assert.equal(convert(text, source, CYRILLIC, { lexicon: old }), before, text);
+  }
+  for (const [text, source, expected] of NOT_NAMES) assert.equal(convert(text, source, CYRILLIC, { lexicon }), expected, text);
+});
+
+test("C: the names are for Cyrillic with the table only", () => {
+  assert.equal(toCyrillic("Botsvana", { lexicon }), "Ботсвана");
+  assert.equal(toCyrillic("Botsvana"), "Боцвана"); // the port's default: no table
+  assert.equal(convert("Ботсвана", CYRILLIC, LATIN_1995), "Botsvana");
+  assert.equal(convert("Botsvana", LATIN_1995, LATIN_2026, { lexicon }), "Botsvana");
+});
+
+test("C: the table of names", () => {
+  const rows = readFileSync(new URL("proper-names.tsv", PLACES), "utf8")
+    .split("\n")
+    .slice(2)
+    .filter(Boolean)
+    .map((line) => line.split("\t").slice(0, 2));
+  assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
+  assert.equal(rows.length, 4);
+  const table = new Lexicon("", "test", [], [["Botsvana", "Ботсвана"]]);
+  assert.deepEqual(table.names.map((pair) => [...pair]), [["Botsvana", "Ботсвана"]]);
+  assert.equal(table.size, 0);
+  assert.equal(convert("Botsvanada", LATIN_1995, CYRILLIC, { lexicon: table }), "Ботсванада");
+  assert.deepEqual(new Lexicon("").names, []);
+  assert.throws(() => new Lexicon("", "", [], "Botsvana"), TypeError);
+  assert.throws(() => new Lexicon("", "", [], [["Botsvana"]]), TypeError);
+  assert.throws(() => new Lexicon("", "", [], [["Botsvana", 1]]), TypeError);
+  assert.throws(() => new Lexicon("", "", [], [["Sent-Kits va Nevis", "Сент Китс ва Невис"]]), RangeError);
+  assert.throws(() => new Lexicon("", "", [], [["Sent-Kits  va", "Сент-Китс  ва"]]), RangeError);
+  assert.throws(() => new Lexicon("", "", [], [["Botsvana2", "Ботсвана2"]]), RangeError);
+});
+
+test("C: the classifier check, 221 -> 225 same", () => {
+  let header = null;
+  let same = 0;
+  for (const line of readFileSync(new URL("classifier-check.tsv", PLACES), "utf8").split("\n")) {
+    if (!line || line.startsWith("#")) continue;
+    const fields = line.split("\t");
+    if (header === null) {
+      header = fields;
+      continue;
+    }
+    const row = Object.fromEntries(header.map((name, i) => [name, fields[i]]));
+    const got = convert(row.latin, LATIN_1995, CYRILLIC, { lexicon });
+    if (row.class === "ts-or-s") assert.equal(got, row.cyrillic_official.toUpperCase(), row.latin);
+    else assert.equal(got, row.cyrillic_0_7_0, row.latin);
+    if (got.toUpperCase() === row.cyrillic_official.toUpperCase()) same++;
+  }
+  assert.equal(same, 225);
+});
+
+test("C: str.islower() and str.isupper() of Python", () => {
+  for (const [text, lower, upper] of [
+    ["da", true, false],
+    ["DA", false, true],
+    ["Da", false, false],
+    ["ʼda", true, false],
+    ["ʼ", false, false],
+    ["ǅa", false, false], // a titlecase letter
+    ["ß", true, false],
+    ["\u{1D41A}", true, false], // MATHEMATICAL BOLD SMALL A
+  ]) {
+    assert.equal(isLowerText(text), lower, text);
+    assert.equal(isUpperText(text), upper, text);
+  }
 });

@@ -4,12 +4,13 @@
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz,
 // evaluation/medical-2026-12/stems.tsv and
 // evaluation/lexicon-review-2026-12/review.tsv, with the prefixes of
-// evaluation/lexicon-review-2026-12/prefixes.tsv:
+// evaluation/lexicon-review-2026-12/prefixes.tsv and the names of
+// evaluation/places-2026-12/proper-names.tsv:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
-// Then the source, and the first parts of compound words, after which a stem
-// of the table is found.
+// Then the source, the first parts of compound words, after which a stem of
+// the table is found, and official foreign names with their Cyrillic (0.8.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", { lexicon }),
@@ -1111,5 +1112,11 @@ zvenya звенья
     "mikro", "mini", "mono", "multi", "nano", "neo", "neyro", "onko", "pato",
     "poli", "post", "psevdo", "psixo", "radio", "stereo", "super", "tele", "termo",
     "topo", "trans", "ultra", "video",
+  ],
+  [
+    ["Botsvana", "Ботсвана"],
+    ["Montserrat", "Монтсеррат"],
+    ["San-Tome va Prinsipi", "Сан-Томе ва Принсипи"],
+    ["Sent-Kits va Nevis", "Сент-Китс ва Невис"],
   ],
 );

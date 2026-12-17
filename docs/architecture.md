@@ -321,6 +321,16 @@ stems:
   restored by `map_word`, as for any other step. `convert` and
   `to_cyrillic` use the table by default, `validate` for its Cyrillic
   suggestions; nothing else does.
+- The names of the table (0.8.0): `Lexicon(entries, source, prefixes,
+  names)` keeps `(latin, cyrillic)` pairs and, by first character, each
+  name as written and in capitals (`Lexicon.name_forms`). Before the words
+  of a piece are converted to Cyrillic, `_proper_names` (in `__init__.py`)
+  finds the names in them: all the words of one, with its separators, read
+  as Latin, the last one with `STEM_SUFFIXES` after it or nothing
+  (`_name_suffix`); the names of more words first. Such a word is the
+  name's Cyrillic word (`apply_case`) and its suffix as `map_word` writes
+  it; the other per-word rules do not see it. `tools/build_lexicon.py` step
+  9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its

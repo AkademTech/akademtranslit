@@ -511,5 +511,9 @@ def test_the_javascript_table_has_the_same_entries():
         for stem, alone, before, only in builtin().items()
     )
     # The prefixes of compound words (0.5.0), the third argument of Lexicon.
-    array = js[js.index("  [\n", js.index("`,\n")):js.index("  ],\n);")]
+    start = js.index("  [\n", js.index("`,\n"))
+    array = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49
+    # The official names (0.8.0), the fourth.
+    names = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
+    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == builtin().names and len(builtin().names) == 4

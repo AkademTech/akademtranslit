@@ -40,11 +40,14 @@ from .rules import (
     O_FORM_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
+    STEM_SUFFIXES,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
     _names_a_letter,
     _roman_series_member,
     _words,
+    apply_case,
+    canonicalize_marks,
     convert_cyrillic_word,
     cyrillic_word_to_latin_1995,
     dates,
@@ -355,6 +358,60 @@ def _roman_numerals(piece: str, matches: list) -> set:
     return kept
 
 
+def _name_suffix(rest: str, capitals: bool, script: str) -> bool:
+    """True if ``rest``, what follows the last word of a name in a word read
+    in ``script``, is Uzbek suffixes (:data:`~akademtranslit.rules.STEM_SUFFIXES`):
+    in lowercase, or in capitals after a name in capitals (0.8.0)."""
+    if not (rest.islower() or (capitals and rest.isupper())):
+        return False
+    lower = canonicalize_marks(rest.lower())
+    if script == LATIN_2026:
+        lower = latin_2026_word_to_1995(lower)
+    return STEM_SUFFIXES.fullmatch(lower) is not None
+
+
+def _proper_names(piece: str, matches: list, table, source_of) -> dict:
+    """The words of ``piece`` (``matches``, in order) that are a name of
+    ``table`` (:meth:`~akademtranslit.lexicon.Lexicon.name_forms`, 0.8.0):
+    index -> ``(cyrillic, rest)``, the Cyrillic of the word of the name and
+    what follows it in the word, Uzbek suffixes, for the last word only.
+
+    A name is found whole, its words read as Latin, as the table writes them
+    -- first letters capital -- or all in capitals, with the separators
+    between them; the last word may have Uzbek suffixes after it
+    (``Botsvanada``). The names of more words are tried first, and the
+    words of one name are not looked at again."""
+    found: dict = {}
+    count = len(matches)
+    i = 0
+    while i < count:
+        word = matches[i].group()
+        for words, separators, cyrillic, capitals in table.name_forms(word[:1]):
+            size = len(words)
+            if i + size > count:
+                continue
+            group = [matches[k].group() for k in range(i, i + size)]
+            if group[:-1] != list(words[:-1]) or not group[-1].startswith(words[-1]):
+                continue
+            if any(
+                piece[matches[k].end():matches[k + 1].start()] != separators[k - i]
+                for k in range(i, i + size - 1)
+            ):
+                continue
+            if any(source_of(one) == CYRILLIC for one in group):
+                continue
+            rest = group[-1][len(words[-1]):]
+            if rest and not _name_suffix(rest, capitals, source_of(group[-1])):
+                continue
+            for k in range(size):
+                found[i + k] = (apply_case(group[k][:len(words[k])], cyrillic[k]), rest if k == size - 1 else "")
+            i += size
+            break
+        else:
+            i += 1
+    return found
+
+
 def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=True) -> str:
     """Convert ``text`` from one orthography to another.
 
@@ -484,6 +541,8 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
 
     transforms = {script: _steps(script, target, table) for script in SCRIPTS}
     to_cyrillic = target == CYRILLIC
+    # The official names of the table, before its stems and the rules (0.8.0).
+    names = to_cyrillic and table is not None and bool(table.names)
 
     def _word(match, numeral: bool) -> str:
         word = match.group()
@@ -524,9 +583,14 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
         size = last = 0
         matches = list(_words(piece, closing=True))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
+        named = _proper_names(piece, matches, table, source_of) if names else {}
         for index, match in enumerate(matches):
             between = piece[last:match.start()]
-            word = _word(match, index in numerals)
+            if index in named:
+                cyrillic, rest = named[index]
+                word = cyrillic + (map_word(rest, transforms[source_of(match.group())]) if rest else "")
+            else:
+                word = _word(match, index in numerals)
             if (source_of(match.group()) == CYRILLIC) != to_cyrillic:
                 crossed.add(size + len(between))
             out += (between, word)
