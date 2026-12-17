@@ -103,6 +103,7 @@ Two more come from the official spelling dictionary (0.4.0):
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .detection import _is_latin_letter
 from .tables import (
@@ -178,26 +179,79 @@ def _word_span(run: str) -> tuple:
     return start, end
 
 
-def _words(text: str, pos: int = 0, endpos=None):
+#: The marks that open and close a quote around a word (0.8.0): ``'``
+#: U+0027, ``‘`` U+2018, ``’`` U+2019, ``ʻ`` U+02BB, ``ʼ`` U+02BC and the
+#: grave accent U+0060 -- six of
+#: :data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`, not ``´`` U+00B4 or
+#: ``ʹ`` U+02B9.
+QUOTE_MARKS = frozenset("'\u2018\u2019\u02bb\u02bc`")
+
+
+def _closing_quote(text: str, start: int, end: int, pos: int = 0, endpos=None) -> bool:
+    """True if the last character of the word ``text[start:end]`` is a quote
+    that closes, not the mark of ``oʻ`` or ``gʻ`` (0.8.0).
+
+    It is one of :data:`QUOTE_MARKS`, after ``o``, ``O``, ``g`` or ``G``, and
+
+    * after it comes the end of the text, a space, or punctuation (a
+      character of a Unicode category ``P``) that is not one of the
+      apostrophe marks (:data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`);
+    * and the word begins with a quote: the character before the word is one
+      of :data:`QUOTE_MARKS`, and before that comes the start of the text, a
+      space, or an opening bracket (a character of the category ``Ps``).
+
+    The text is ``text[pos:endpos]``: its edges are the start and the end.
+    ``'ma'no'`` is ``'`` + ``ma'no`` + ``'``; ``bog'`` (no quote before it),
+    ``'bog''`` (a mark after it) and ``'yo'q'`` (the mark is not after ``o``
+    or ``g``) are as before.
+    """
+    if endpos is None:
+        endpos = len(text)
+    if end - start < 2 or text[end - 1] not in QUOTE_MARKS or text[end - 2] not in "oOgG":
+        return False
+    if end < endpos:
+        after = text[end]
+        if after in _MARKS or not (after.isspace() or unicodedata.category(after).startswith("P")):
+            return False
+    opening = start - 1
+    if opening < pos or text[opening] not in QUOTE_MARKS:
+        return False
+    if opening == pos:
+        return True
+    before = text[opening - 1]
+    return before.isspace() or unicodedata.category(before) == "Ps"
+
+
+def _words(text: str, pos: int = 0, endpos=None, closing: bool = False):
     """The words of ``text[pos:endpos]``, in order, as match objects whose
     ``group()``, ``start()``, ``end()`` and ``string`` are those of the word:
     each run of :data:`_WORD_RE` without the quote marks around it (see
-    :func:`_word_span`)."""
-    for run in _WORD_RE.finditer(text, pos, len(text) if endpos is None else endpos):
+    :func:`_word_span`). With ``closing``, a quote that closes the word
+    after ``o`` or ``g`` is not part of it either (:func:`_closing_quote`,
+    0.8.0): ``'ma'no'`` is ``ma'no``."""
+    stop = len(text) if endpos is None else endpos
+    for run in _WORD_RE.finditer(text, pos, stop):
         start, end = _word_span(run.group())
-        if start == 0 and end == run.end() - run.start():
+        start += run.start()
+        end += run.start()
+        if closing and _closing_quote(text, start, end, pos, stop):
+            end -= 1
+        if start == run.start() and end == run.end():
             yield run
         else:
-            yield _SPAN_RE.match(text, run.start() + start, run.start() + end)
+            yield _SPAN_RE.match(text, start, end)
 
 
-def _sub_words(text: str, func, quotes: bool = True) -> str:
+def _sub_words(text: str, func, quotes: bool = True, closing: bool = False) -> str:
     """``text`` with each word (see :func:`_words`) replaced by ``func(word)``;
-    the quote marks around it are kept, or dropped with ``quotes=False``."""
+    the quote marks around it are kept, or dropped with ``quotes=False``.
+    ``closing`` is as for :func:`_words`."""
 
     def one(run) -> str:
         whole = run.group()
         start, end = _word_span(whole)
+        if closing and _closing_quote(text, run.start() + start, run.start() + end):
+            end -= 1
         word = func(whole[start:end])
         return whole[:start] + word + whole[end:] if quotes else word
 

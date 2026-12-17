@@ -1340,6 +1340,30 @@ gives `ʼYerʼ`, while `jamʼ` keeps its tutuq belgisi, and two marks after `o`
 or `g` are `oʻ` and the tutuq belgisi in one word (`mo''jiza` → `moʻʼjiza`;
 both since 0.6.1).
 
+After `o` or `g` at the end of a word, one mark closes a quote, and is not
+the turned comma of `oʻ` or `gʻ`, when the word begins with a quote (since
+0.8.0). The mark is one of six -- `'`, `‘`, `’`, `ʻ`, `ʼ` and `` ` `` --
+and after it comes the end of the text, a space, or punctuation other than
+a mark; before the word comes one of the six, after the start of the text,
+a space or an opening bracket. `'ma'no'` gives `'маъно'`, and the closing
+mark comes out as it went in. `convert` (from either Latin orthography),
+`to_latin`, `to_cyrillic`, `normalize_apostrophes`, `validate`,
+`migration_report` and the spelling suggestions read it; `sort_key`,
+`script_spans`, the homoglyph functions and `normalize` read the word as
+before. Two marks after the letter, no quote before the word, or a quote
+that opens elsewhere in the sentence leave `oʻ` and `gʻ` as they were:
+
+```python
+>>> from akademtranslit import convert, normalize_apostrophes
+>>> convert("'ma'no'", "latin_1995", "cyrillic")
+"'маъно'"
+>>> normalize_apostrophes("‘ma’no’")
+'‘maʼno’'
+>>> convert("'bog'' va (to'g'ri') bog'. Bu 'yo'q' degani", "latin_1995", "cyrillic")
+"'боғ' ва (тўғри') боғ. Бу 'йўқ' дегани"
+
+```
+
 Input accepts eight characters for either mark: `ʻ` U+02BB, `ʼ` U+02BC, `’`
 U+2019, `‘` U+2018, `´` U+00B4, `ʹ` U+02B9, `'` U+0027 and `` ` `` U+0060.
 Conversion always emits the canonical two, which makes it idempotent and its
@@ -1477,10 +1501,11 @@ Each is a choice, not an accident; the tests hold the library to it.
   `latin_1995`. Run `fold_homoglyphs` on typed text before converting it
   (see "Detect what you were handed").
 - **A mark at the end of a word.** After `o` or `g`, a mark at the end of a
-  word is read as the letter `oʻ` or `gʻ`, so a quote that closes there
-  becomes one: `'ma'no'` gives `'маънў` in Cyrillic. Only `ʼ` and `ʻ`
-  close a quote that the same mark opens (since 0.6.1; see "The two
-  modifier marks").
+  word is a closing quote only when the word itself begins with a quote
+  (since 0.8.0; see "The two modifier marks"): `'ma'no'` gives `'маъно'`,
+  but `'bog'` gives `'бог'` too, though it may be `bogʻ` with its closing
+  quote missing. A quote that opens elsewhere in the sentence does not
+  count: in `'Bu bog'` the mark is `gʻ`.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words,
   not names: `Botsvana` gives `Боцвана`, where the official Cyrillic is

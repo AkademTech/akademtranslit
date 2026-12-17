@@ -321,7 +321,7 @@ def _words(text: str, protect):
     for a, b, kind in _spans(text, settings):
         if kind is not None:
             continue
-        for match in _word_matches(text, a, b):
+        for match in _word_matches(text, a, b, closing=True):
             start, end = match.start(), match.end()
             word = match.group()
             if text[start - 1:start].isdigit() or text[end:end + 1].isdigit():

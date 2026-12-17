@@ -212,7 +212,7 @@ def _auto_sources(pieces: list, target: str) -> dict:
         (CYRILLIC_WORD, LATIN_2026_WORD, LATIN_1995_WORD, O_FORM_WORD, SH_CH_WORD, PLAIN_WORD), 0
     )
     for piece in pieces:
-        for match in _words(piece):
+        for match in _words(piece, closing=True):
             word = match.group()
             kind = classes.get(word)
             if kind is None:
@@ -522,7 +522,7 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
         out = []
         crossed = set()
         size = last = 0
-        matches = list(_words(piece))
+        matches = list(_words(piece, closing=True))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         for index, match in enumerate(matches):
             between = piece[last:match.start()]

@@ -226,7 +226,7 @@ def test_two_marks_after_o_or_g_are_one_word():
     [
         ("IgЕ", C, L95, "IgYe"),  # a Latin word with a Cyrillic Е
         ("Оʼзбек", C, L95, "Oʼzbek"),  # a Cyrillic О and the tutuq belgisi
-        ("'ma'no'", L95, C, "'маънў"),  # an ASCII closing quote after o
+        ("'ma'no'", L95, C, "'маъно'"),  # an ASCII closing quote after o: 'маънў until 0.8.0
         ("Botsvana", L95, C, "Боцвана"),
         ("Prinsipi", L95, C, "Принципи"),
     ],

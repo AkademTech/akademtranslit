@@ -137,7 +137,7 @@ function findings(text, orthography, settings, lexicon) {
       found.push([a + match.index, a + match.index + match[0].length, INVISIBLE, ""]);
     }
     for (const [i, j, composed] of decomposed(piece)) found.push([a + i, a + j, DECOMPOSED, composed]);
-    for (const match of wordMatches(piece)) {
+    for (const match of wordMatches(piece, true)) {
       const finding = checkWord(match[0], orthography, lexicon);
       if (finding !== null) found.push([a + match.index, a + match.index + match[0].length, ...finding]);
     }
@@ -242,7 +242,7 @@ export function migrationReport(text, options = undefined) {
       protectedSpans += 1;
       continue;
     }
-    for (const match of wordMatches(text.slice(a, b))) {
+    for (const match of wordMatches(text.slice(a, b), true)) {
       const word = match[0];
       if (onlyMarks(word)) continue;
       words += 1;

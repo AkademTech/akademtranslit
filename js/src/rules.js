@@ -19,7 +19,17 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isLatinLetter, isUpper, typeName } from "./unicode.js";
+import {
+  LETTER,
+  cpLength,
+  escapeRegExp,
+  hasCase,
+  isAlpha,
+  isLatinLetter,
+  isSpace,
+  isUpper,
+  typeName,
+} from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -64,14 +74,54 @@ function wordSpan(run) {
   return [start, end];
 }
 
+/** The marks that open and close a quote around a word (0.8.0): ' ‘ ’ ʻ ʼ and the grave accent; not ´ or ʹ. */
+export const QUOTE_MARKS = new Set(["'", "\u{2018}", "\u{2019}", "\u{2BB}", "\u{2BC}", "`"]);
+
+const PUNCTUATION_RE = /^\p{P}$/u;
+const OPENING_RE = /^\p{Ps}$/u;
+
+/** The code point that ends at the UTF-16 offset ``end`` of ``text`` (end > 0). */
+function codePointBefore(text, end) {
+  const low = text.charCodeAt(end - 1);
+  if (low >= 0xdc00 && low <= 0xdfff && end >= 2) {
+    const high = text.charCodeAt(end - 2);
+    if (high >= 0xd800 && high <= 0xdbff) return text.slice(end - 2, end);
+  }
+  return text[end - 1];
+}
+
+/**
+ * True if the last character of the word text.slice(start, end) is a quote
+ * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote,
+ * 0.8.0): one of QUOTE_MARKS after o or g, before the end of the text, a
+ * space or punctuation that is not a mark, in a word that a quote mark
+ * opens after the start of the text, a space or an opening bracket (Ps).
+ * The text is text.slice(pos, endpos); offsets are UTF-16, the marks one
+ * unit each.
+ */
+export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
+  if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
+  if (end < endpos) {
+    const after = String.fromCodePoint(text.codePointAt(end));
+    if (MARKS.has(after) || !(isSpace(after) || PUNCTUATION_RE.test(after))) return false;
+  }
+  const opening = start - 1;
+  if (opening < pos || !QUOTE_MARKS.has(text[opening])) return false;
+  if (opening === pos) return true;
+  const before = codePointBefore(text, opening);
+  return isSpace(before) || OPENING_RE.test(before);
+}
+
 /**
  * The words of ``text``, in order, as matchAll() gives matches: [word] with
- * ``index`` (see rules.py, _words).
+ * ``index`` (see rules.py, _words). With ``closing``, a quote that closes the
+ * word after o or g is not part of it either (closingQuote, 0.8.0).
  */
-export function words(text) {
+export function words(text, closing = false) {
   const out = [];
   for (const run of text.matchAll(WORD_RE)) {
-    const [start, end] = wordSpan(run[0]);
+    let [start, end] = wordSpan(run[0]);
+    if (closing && closingQuote(text, run.index + start, run.index + end)) end -= 1;
     if (start === 0 && end === run[0].length) {
       out.push(run);
     } else {
@@ -86,10 +136,12 @@ export function words(text) {
 /**
  * ``text`` with each word replaced by ``func(word)``; the quote marks around
  * it are kept, or dropped with ``quotes`` false (see rules.py, _sub_words).
+ * ``closing`` is as for words().
  */
-export function replaceWords(text, func, quotes = true) {
-  return text.replace(WORD_RE, (run) => {
-    const [start, end] = wordSpan(run);
+export function replaceWords(text, func, quotes = true, closing = false) {
+  return text.replace(WORD_RE, (run, offset) => {
+    let [start, end] = wordSpan(run);
+    if (closing && closingQuote(text, offset + start, offset + end)) end -= 1;
     const word = func(run.slice(start, end));
     return quotes ? run.slice(0, start) + word + run.slice(end) : word;
   });

@@ -251,7 +251,7 @@ def _validate(text: str, orthography: str, protect, lexicon, codes) -> list:
         for match in _INVISIBLE_RUN_RE.finditer(piece):
             found.append((a + match.start(), a + match.end(), INVISIBLE, ""))
         found.extend((a + i, a + j, DECOMPOSED, composed) for i, j, composed in _decomposed(piece))
-        for match in _words(piece):
+        for match in _words(piece, closing=True):
             finding = _check_word(match.group(), orthography, lexicon)
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)
@@ -329,7 +329,7 @@ def migration_report(text: str, *, protect=True) -> dict:
         if kind is not None:
             protected += 1
             continue
-        for match in _words(text[a:b]):
+        for match in _words(text[a:b], closing=True):
             word = match.group()
             if _only_marks(word):
                 continue

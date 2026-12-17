@@ -82,7 +82,7 @@ function autoSources(pieces, target) {
     [PLAIN_WORD]: 0,
   };
   for (const piece of pieces) {
-    for (const match of words(piece)) {
+    for (const match of words(piece, true)) {
       const word = match[0];
       let kind = classes.get(word);
       if (kind === undefined) {
@@ -288,7 +288,7 @@ export function convertText(text, source, target, settings, table, keepForeign) 
     let converted = "";
     const crossed = new Set();
     let last = 0;
-    const matches = words(piece);
+    const matches = words(piece, true);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
     for (const [index, match] of matches.entries()) {
       const between = piece.slice(last, match.index);
