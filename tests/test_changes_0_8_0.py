@@ -131,7 +131,9 @@ def test_the_six_marks_and_what_may_follow():
         # Each mark closes a quote that ' opens, and opens one that ' closes.
         for after in ("", " ", ",", ".", "!", "?", ")", "»", ":", "\n", "\u00a0"):
             text = "'bog" + mark + after
-            assert convert(text, LATIN_1995, CYRILLIC) == "'бог" + mark + after, repr(text)
+            # 0.9.0: in Cyrillic a closing ʻ or ʼ after ' is ' (test_changes_0_9_0.py).
+            closing = "'" if mark in "ʻʼ" else mark
+            assert convert(text, LATIN_1995, CYRILLIC) == "'бог" + closing + after, repr(text)
             text = mark + "bog'" + after
             assert convert(text, LATIN_1995, CYRILLIC) == mark + "бог'" + after, repr(text)
         for after in APOSTROPHE_VARIANTS + ("5", "+", "x"):

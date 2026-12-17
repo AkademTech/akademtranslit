@@ -221,7 +221,10 @@ characters.
    `ma'no`. `convert` (from a Latin orthography or `auto`, not from
    `cyrillic`), `normalize_apostrophes`, `validate` (in the Latin
    orthographies), `migration_report` and the spelling suggestions pass it;
-   `sort_key`, `script_spans` and the homoglyph functions do not.
+   `sort_key`, `script_spans` and the homoglyph functions do not. Since
+   0.9.0 `convert` to Cyrillic writes such a closing `ʻ` or `ʼ` by the mark
+   that opens the word (`cyrillic_closing_mark`, `CYRILLIC_CLOSING_MARKS`):
+   `'bogʻ` -> `'бог'`, `‘maʼnoʻ` -> `‘маъно’`.
 2. `_case_mask` gives each character its case: capital, lowercase, or none
    (`ʻ`, `ʼ`). An `h` after a capital `S` or `C` is a capital when the word
    has another capital, since `Sh` and `Ch` are one letter: `MChJ` and `AQSh`

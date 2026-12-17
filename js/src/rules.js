@@ -115,6 +115,27 @@ export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
   return isSpace(before) || OPENING_RE.test(before);
 }
 
+// How Cyrillic writes a quote that closes a word when it is ʻ U+02BB or ʼ
+// U+02BC: by the mark that opens the word; after ʻ or ʼ it stays (0.9.0; see
+// rules.py, CYRILLIC_CLOSING_MARKS).
+export const CYRILLIC_CLOSING_MARKS = new Map([
+  ["'", "'"],
+  ["`", "`"],
+  ["\u{2018}", "\u{2019}"],
+  ["\u{2019}", "\u{2019}"],
+]);
+const LETTER_MARKS = new Set(["\u{2BB}", "\u{2BC}"]);
+
+/**
+ * The quote ``closing``, which closingQuote() read as closing a word that
+ * ``opening`` opens, as Cyrillic writes it (0.9.0): 'bogʻ -> 'бог', ‘maʼnoʻ
+ * -> ‘маъно’ (see rules.py, cyrillic_closing_mark).
+ */
+export function cyrillicClosingMark(opening, closing) {
+  if (!LETTER_MARKS.has(closing)) return closing;
+  return CYRILLIC_CLOSING_MARKS.get(opening) ?? closing;
+}
+
 /**
  * The words of ``text``, in order, as matchAll() gives matches: [word] with
  * ``index`` (see rules.py, _words). With ``closing``, a quote that closes the

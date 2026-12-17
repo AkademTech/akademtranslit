@@ -14,6 +14,15 @@ A. Official foreign names: ``evaluation/places-2026-12/proper-names.tsv``
    as before. ``classifier-check.tsv``: 245 of 249 rows the official
    Cyrillic (225 at 0.8.0).
 
+B. The closing quote in Cyrillic: converting to Cyrillic, a quote that
+   closes a word after ``o`` or ``g`` (the rule of 0.8.0), when it is ``ʻ``
+   or ``ʼ``, is written by the mark that opens the word: ``'`` and `````
+   as themselves, ``‘`` and ``’`` as ``’``; after ``ʻ`` or ``ʼ`` it stays
+   (``'bogʻ dedi`` -> ``'бог' деди``, 0.8.0 ``'богʻ деди``). The other
+   closing marks, the Latin targets and ``normalize_apostrophes`` are as
+   0.8.0 has them. ``convert_detailed``: the record keeps ``closing-quote``,
+   its result and the other forms end in the new mark.
+
 ``js/test/changes-0.9.0.test.js`` has the same tables for the JavaScript
 port.
 """
@@ -24,8 +33,19 @@ from pathlib import Path
 
 import pytest
 
-from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert, to_cyrillic
+from akademtranslit import (
+    CYRILLIC,
+    LATIN_1995,
+    LATIN_2026,
+    convert,
+    convert_detailed,
+    normalize_apostrophes,
+    to_cyrillic,
+    to_latin,
+    validate,
+)
 from akademtranslit.lexicon import Lexicon, builtin
+from akademtranslit.rules import CYRILLIC_CLOSING_MARKS, cyrillic_closing_mark
 
 REPO = Path(__file__).resolve().parent.parent
 PLACES = REPO / "evaluation" / "places-2026-12"
@@ -201,3 +221,89 @@ def test_the_classifier_check():
             assert got == row["cyrillic_0_7_0"], row
         same += got.upper() == row["cyrillic_official"].upper()
     assert (taken, same) == (24, 245)
+
+
+# --- B: the closing quote in Cyrillic ----------------------------------------------------------
+
+# (text, source, 0.9.0, 0.8.0), to Cyrillic.
+CLOSING = [
+    ("'bogʻ dedi", LATIN_1995, "'бог' деди", "'богʻ деди"),
+    ("'bogʻ dedi", LATIN_2026, "'бог' деди", "'богʻ деди"),
+    ("'bogʻ dedi", "auto", "'бог' деди", "'богʻ деди"),
+    ("‘maʼnoʻ", LATIN_1995, "‘маъно’", "‘маъноʻ"),
+    ("`togʻ", LATIN_1995, "`тог`", "`тогʻ"),
+    ("’togʻ", LATIN_1995, "’тог’", "’тогʻ"),
+    ("'bogʼ", LATIN_1995, "'бог'", "'богʼ"),
+    ("'bogʻ, 'togʻ", LATIN_1995, "'бог', 'тог'", "'богʻ, 'тогʻ"),
+    ("('bogʻ)", LATIN_1995, "('бог')", "('богʻ)"),
+    ("U ‘BOGʻ!", "auto", "У ‘БОГ’!", "У ‘БОГʻ!"),
+]
+
+# (text, source, output): to Cyrillic, as 0.8.0 gives them.
+CLOSING_UNCHANGED = [
+    ("ʻbogʻ", LATIN_1995, "ʻбогʻ"),  # opened by ʻ: 0.6.1 and 0.8.0
+    ("ʼbogʻ", LATIN_1995, "ʼбогʻ"),
+    ("bogʻ", LATIN_1995, "боғ"),  # no quote opens the word: gʻ
+    ("'bogʻ5", LATIN_1995, "'боғ5"),
+    ("'bog'", LATIN_1995, "'бог'"),  # the other closing marks as they are
+    ("‘ma’no’", LATIN_1995, "‘маъно’"),
+    ("`bog`", LATIN_1995, "`бог`"),
+    ("'bog’", LATIN_1995, "'бог’"),
+    ("'Тоғ'", "auto", "'Тоғ'"),  # Cyrillic: no o or g of Latin
+    ("'Тоғʻ", "auto", "'Тоғʼ"),  # the mark of a Cyrillic word, as 0.8.0 writes it
+]
+
+
+@pytest.mark.parametrize("text, source, new, old", CLOSING)
+def test_a_closing_mark_in_cyrillic_follows_the_opening_one(text, source, new, old):
+    assert convert(text, source, CYRILLIC) == new != old
+    assert convert(text, source, CYRILLIC, lexicon=False) == new
+
+
+@pytest.mark.parametrize("text, source, expected", CLOSING_UNCHANGED)
+def test_the_other_closing_marks_in_cyrillic(text, source, expected):
+    assert convert(text, source, CYRILLIC) == expected
+
+
+def test_the_closing_marks():
+    assert CYRILLIC_CLOSING_MARKS == {"'": "'", "`": "`", "‘": "’", "’": "’"}
+    for opening in "'`‘’ʻʼ":
+        for closing in "'`‘’ʻʼ":
+            got = cyrillic_closing_mark(opening, closing)
+            if closing in "ʻʼ" and opening in CYRILLIC_CLOSING_MARKS:
+                assert got == CYRILLIC_CLOSING_MARKS[opening]
+            else:
+                assert got == closing
+
+
+def test_to_cyrillic_too_and_the_latin_targets_as_before():
+    assert to_cyrillic("'bogʻ dedi") == "'бог' деди"
+    assert to_cyrillic("‘maʼnoʻ", lexicon=False) == "‘маъно’"
+    for target in (LATIN_1995, LATIN_2026):
+        assert convert("'bogʻ dedi", LATIN_1995, target) == "'bogʻ dedi"
+        assert to_latin("‘maʼnoʻ", target) == "‘maʼnoʻ"
+    assert normalize_apostrophes("'bogʻ dedi") == "'bogʻ dedi"
+    assert normalize_apostrophes("‘maʼnoʻ", "ascii") == "‘ma'noʻ"
+    assert validate("'bogʻ dedi", LATIN_1995) == []
+    assert convert("'бог' деди", CYRILLIC, LATIN_1995) == "'bog' dedi"
+
+
+def test_convert_detailed_the_record_of_the_word():
+    words = convert_detailed("'bogʻ dedi", LATIN_1995, CYRILLIC)
+    assert "".join(w.result for w in words) == "'бог' деди"
+    word = words[1]
+    assert (word.start, word.end, word.source, word.result) == (1, 5, "bogʻ", "бог'")
+    assert (word.confidence, word.reasons, word.alternatives) == ("ambiguous", ("closing-quote",), ("боғ",))
+    word = convert_detailed("'Tsiklogʻ", LATIN_1995, CYRILLIC, lexicon=False)[1]
+    assert (word.result, word.reasons, word.alternatives) == (
+        "Циклог'", ("closing-quote", "ts-split"), ("Циклоғ", "Тсиклог'")
+    )
+    word = convert_detailed("‘maʼnoʻ", LATIN_1995, CYRILLIC)[1]
+    assert (word.source, word.result, word.alternatives) == ("maʼnoʻ", "маъно’", ("маънў",))
+    word = convert_detailed("'Tsiklogʻ", LATIN_1995, LATIN_2026)[1]
+    assert (word.result, word.alternatives) == ("Tsiklogʻ", ("Tsikloğ",))
+    for text in [case[0] for case in CLOSING + CLOSING_UNCHANGED]:
+        for source in (LATIN_1995, "auto"):
+            words = convert_detailed(text, source, CYRILLIC)
+            assert "".join(w.result for w in words) == convert(text, source, CYRILLIC)
+            assert all(w.result not in w.alternatives for w in words)

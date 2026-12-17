@@ -1473,7 +1473,11 @@ the turned comma of `oʻ` or `gʻ`, when the word begins with a quote (since
 and after it comes the end of the text, a space, or punctuation other than
 a mark; before the word comes one of the six, after the start of the text,
 a space or an opening bracket. `'ma'no'` gives `'маъно'`, and the closing
-mark comes out as it went in. `convert` (from either Latin orthography),
+mark comes out as it went in -- except in Cyrillic, which has no letter
+that `ʻ` or `ʼ` marks: there a closing `ʻ` or `ʼ` is written by the mark
+that opens the word, `'` and `` ` `` as themselves, `‘` and `’` as `’`
+(since 0.9.0: `'bogʻ dedi` gives `'бог' деди`); after `ʻ` or `ʼ` it stays
+as it is. `convert` (from either Latin orthography),
 `to_latin`, `to_cyrillic`, `normalize_apostrophes`, `validate`,
 `migration_report` and the spelling suggestions read it; `sort_key`,
 `script_spans`, the homoglyph functions and `normalize` read the word as
@@ -1484,6 +1488,8 @@ that opens elsewhere in the sentence leave `oʻ` and `gʻ` as they were:
 >>> from akademtranslit import convert, normalize_apostrophes
 >>> convert("'ma'no'", "latin_1995", "cyrillic")
 "'маъно'"
+>>> convert("'bogʻ dedi, ‘maʼnoʻ", "latin_1995", "cyrillic"), convert("'bogʻ dedi", "latin_1995", "latin_2026")
+("'бог' деди, ‘маъно’", "'bogʻ dedi")
 >>> normalize_apostrophes("‘ma’no’")
 '‘maʼno’'
 >>> convert("'bog'' va (to'g'ri') bog'. Bu 'yo'q' degani", "latin_1995", "cyrillic")

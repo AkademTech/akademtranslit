@@ -17,7 +17,9 @@ import {
   SH_CH_WORD,
   applyCase,
   canonicalizeMarks,
+  closingQuote,
   convertCyrillicWord,
+  cyrillicClosingMark,
   dates,
   ePrefix,
   foreignWord,
@@ -364,16 +366,26 @@ export function convertText(text, source, target, settings, table, keepForeign, 
   // the separator after the number of a year or a day of the month, before a
   // word read in the other script; crossed holds where those words start in
   // the converted piece (UTF-16 offsets, as dates() reads them).
+  // A quote that closes a word after o or g, from Latin and auto (0.8.0); to
+  // Cyrillic, a closing ʻ or ʼ is written by the mark that opens the word
+  // (0.9.0): mark is the closing quote of the word before as Cyrillic writes
+  // it, the first character of the text after it.
+  const closing = source !== CYRILLIC;
+  const closingMarks = closing && toCyrillic;
   const convertPiece = (piece) => {
     let converted = "";
     const crossed = new Set();
     let last = 0;
-    // A quote that closes a word after o or g, from Latin and auto (0.8.0).
-    const matches = words(piece, source !== CYRILLIC);
+    let mark = null;
+    const matches = words(piece, closing);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
     const named = names ? properNames(piece, matches, table, sourceOf) : new Map();
     for (const [index, match] of matches.entries()) {
-      const between = piece.slice(last, match.index);
+      let between = piece.slice(last, match.index);
+      if (mark !== null) {
+        between = mark + between.slice(1);
+        mark = null;
+      }
       if ((sourceOf(match[0]) === CYRILLIC) !== toCyrillic) crossed.add(converted.length + between.length);
       let word;
       if (named.has(index)) {
@@ -384,8 +396,13 @@ export function convertText(text, source, target, settings, table, keepForeign, 
       }
       converted += between + word;
       last = match.index + match[0].length;
+      if (closingMarks && last < piece.length && closingQuote(piece, match.index, last + 1)) {
+        mark = cyrillicClosingMark(piece[match.index - 1], piece[last]);
+      }
     }
-    converted += piece.slice(last);
+    let tail = piece.slice(last);
+    if (mark !== null) tail = mark + tail.slice(1);
+    converted += tail;
     return dates(converted, target, crossed);
   };
   let out = "";

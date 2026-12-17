@@ -222,6 +222,30 @@ def _closing_quote(text: str, start: int, end: int, pos: int = 0, endpos=None) -
     return before.isspace() or unicodedata.category(before) == "Ps"
 
 
+#: How Cyrillic writes a quote that closes a word (0.9.0), when it is ``ʻ``
+#: U+02BB or ``ʼ`` U+02BC, which are no letter's marks in Cyrillic: by the
+#: mark that opens the word. After ``ʻ`` or ``ʼ`` it stays as it is (the
+#: same mark around a word is a quote since 0.6.1).
+CYRILLIC_CLOSING_MARKS = {
+    "'": "'",
+    "`": "`",
+    "\u2018": "\u2019",
+    "\u2019": "\u2019",
+}
+_LETTER_MARKS = frozenset("\u02bb\u02bc")
+
+
+def cyrillic_closing_mark(opening: str, closing: str) -> str:
+    """The quote ``closing``, which :func:`_closing_quote` read as closing a
+    word that ``opening`` opens, as Cyrillic writes it (0.9.0): ``'bogʻ``
+    -> ``'бог'``, ``‘maʼnoʻ`` -> ``‘маъно’``. A ``closing`` other than
+    ``ʻ`` and ``ʼ`` stays as it is, and so does one after ``ʻ`` or ``ʼ``
+    (:data:`CYRILLIC_CLOSING_MARKS`)."""
+    if closing not in _LETTER_MARKS:
+        return closing
+    return CYRILLIC_CLOSING_MARKS.get(opening, closing)
+
+
 def _words(text: str, pos: int = 0, endpos=None, closing: bool = False):
     """The words of ``text[pos:endpos]``, in order, as match objects whose
     ``group()``, ``start()``, ``end()`` and ``string`` are those of the word:

@@ -33,7 +33,7 @@ Every number below is the output of a test in this directory, run on Node
 | the fixes of 0.6.1 (the quote marks around a word; two marks after `o` or `g` in one word; the capital of an initial-capital word at its first letter with case), with the tables of `tests/test_changes_0_6_1.py` (`test/changes-0.6.1.test.js`) | all equal |
 | the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on the 1,276 golden inputs of 0.7.0 against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
 | the changes of 0.8.0 (the quote that closes a word after `o` or `g`; the official names of the table; the option `fold`), with the tables of `tests/test_changes_0_8_0.py`, and the classifier check of `evaluation/places-2026-12/` (`test/changes-0.8.0.test.js`) | all equal |
-| the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
+| the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them; in Cyrillic, a closing `ʻ` or `ʼ` written by the mark that opens the word), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`

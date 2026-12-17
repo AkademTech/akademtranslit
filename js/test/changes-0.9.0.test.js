@@ -6,14 +6,26 @@
 //    found as 0.8.0 finds them; a word read as latin_2026 is compared with
 //    the name as latin_2026 writes it (Polşa). men and Men alone, malta and
 //    polsha are as before. classifier-check.tsv: 245 same (225 at 0.8.0).
+// B. The closing quote in Cyrillic: to Cyrillic, a closing ʻ or ʼ (the rule
+//    of 0.8.0) is written by the mark that opens the word: ' and ` as
+//    themselves, ‘ and ’ as ’; after ʻ or ʼ it stays. 'bogʻ dedi -> 'бог' деди.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { CYRILLIC, LATIN_1995, LATIN_2026, convert, toCyrillic } from "../src/index.js";
+import {
+  CYRILLIC,
+  LATIN_1995,
+  LATIN_2026,
+  convert,
+  normalizeApostrophes,
+  toCyrillic,
+  toLatin,
+  validate,
+} from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
-import { Lexicon } from "../src/rules.js";
+import { CYRILLIC_CLOSING_MARKS, Lexicon, cyrillicClosingMark } from "../src/rules.js";
 
 const PLACES = new URL("../../evaluation/places-2026-12/", import.meta.url);
 
@@ -161,4 +173,68 @@ test("A: the classifier check, 225 -> 245 same", () => {
     if (got.toUpperCase() === row.cyrillic_official.toUpperCase()) same++;
   }
   assert.deepEqual([taken, same], [24, 245]);
+});
+
+// --- B: the closing quote in Cyrillic ----------------------------------------------------------
+
+// [text, source, 0.9.0, 0.8.0], to Cyrillic.
+const CLOSING = [
+  ["'bogʻ dedi", LATIN_1995, "'бог' деди", "'богʻ деди"],
+  ["'bogʻ dedi", LATIN_2026, "'бог' деди", "'богʻ деди"],
+  ["'bogʻ dedi", "auto", "'бог' деди", "'богʻ деди"],
+  ["‘maʼnoʻ", LATIN_1995, "‘маъно’", "‘маъноʻ"],
+  ["`togʻ", LATIN_1995, "`тог`", "`тогʻ"],
+  ["’togʻ", LATIN_1995, "’тог’", "’тогʻ"],
+  ["'bogʼ", LATIN_1995, "'бог'", "'богʼ"],
+  ["'bogʻ, 'togʻ", LATIN_1995, "'бог', 'тог'", "'богʻ, 'тогʻ"],
+  ["('bogʻ)", LATIN_1995, "('бог')", "('богʻ)"],
+  ["U ‘BOGʻ!", "auto", "У ‘БОГ’!", "У ‘БОГʻ!"],
+];
+
+// [text, source, output]: to Cyrillic, as 0.8.0 gives them.
+const CLOSING_UNCHANGED = [
+  ["ʻbogʻ", LATIN_1995, "ʻбогʻ"],
+  ["ʼbogʻ", LATIN_1995, "ʼбогʻ"],
+  ["bogʻ", LATIN_1995, "боғ"],
+  ["'bogʻ5", LATIN_1995, "'боғ5"],
+  ["'bog'", LATIN_1995, "'бог'"],
+  ["‘ma’no’", LATIN_1995, "‘маъно’"],
+  ["`bog`", LATIN_1995, "`бог`"],
+  ["'bog’", LATIN_1995, "'бог’"],
+  ["'Тоғ'", "auto", "'Тоғ'"],
+  ["'Тоғʻ", "auto", "'Тоғʼ"],
+];
+
+test("B: a closing mark in Cyrillic follows the opening one", () => {
+  for (const [text, source, neu, old] of CLOSING) {
+    assert.equal(convert(text, source, CYRILLIC, { lexicon }), neu, text);
+    assert.equal(convert(text, source, CYRILLIC), neu, text);
+    assert.notEqual(neu, old);
+  }
+  for (const [text, source, expected] of CLOSING_UNCHANGED) {
+    assert.equal(convert(text, source, CYRILLIC, { lexicon }), expected, text);
+  }
+});
+
+test("B: the closing marks", () => {
+  assert.deepEqual([...CYRILLIC_CLOSING_MARKS], [["'", "'"], ["`", "`"], ["‘", "’"], ["’", "’"]]);
+  for (const opening of "'`‘’ʻʼ") {
+    for (const closing of "'`‘’ʻʼ") {
+      const expected = "ʻʼ".includes(closing) && CYRILLIC_CLOSING_MARKS.has(opening) ? CYRILLIC_CLOSING_MARKS.get(opening) : closing;
+      assert.equal(cyrillicClosingMark(opening, closing), expected, opening + closing);
+    }
+  }
+});
+
+test("B: toCyrillic too, and the Latin targets as before", () => {
+  assert.equal(toCyrillic("'bogʻ dedi", { lexicon }), "'бог' деди");
+  assert.equal(toCyrillic("‘maʼnoʻ"), "‘маъно’");
+  for (const target of [LATIN_1995, LATIN_2026]) {
+    assert.equal(convert("'bogʻ dedi", LATIN_1995, target), "'bogʻ dedi");
+    assert.equal(toLatin("‘maʼnoʻ", target), "‘maʼnoʻ");
+  }
+  assert.equal(normalizeApostrophes("'bogʻ dedi"), "'bogʻ dedi");
+  assert.equal(normalizeApostrophes("‘maʼnoʻ", "ascii"), "‘ma'noʻ");
+  assert.deepEqual(validate("'bogʻ dedi", LATIN_1995), []);
+  assert.equal(convert("'бог' деди", CYRILLIC, LATIN_1995), "'bog' dedi");
 });

@@ -102,7 +102,9 @@ test("B: the six marks and what may follow", () => {
   for (const mark of QUOTE_MARKS) assert.ok(APOSTROPHE_VARIANTS.includes(mark));
   for (const mark of QUOTE_MARKS) {
     for (const after of ["", " ", ",", ".", "!", "?", ")", "»", ":", "\n", "\u{A0}"]) {
-      assert.equal(convert(`'bog${mark}${after}`, LATIN_1995, CYRILLIC), `'бог${mark}${after}`);
+      // 0.9.0: in Cyrillic a closing ʻ or ʼ after ' is ' (changes-0.9.0.test.js).
+      const closing = "ʻʼ".includes(mark) ? "'" : mark;
+      assert.equal(convert(`'bog${mark}${after}`, LATIN_1995, CYRILLIC), `'бог${closing}${after}`);
       assert.equal(convert(`${mark}bog'${after}`, LATIN_1995, CYRILLIC), `${mark}бог'${after}`);
     }
     for (const after of [...APOSTROPHE_VARIANTS, "5", "+", "x"]) {

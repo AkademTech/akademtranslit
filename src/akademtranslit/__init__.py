@@ -48,6 +48,7 @@ from .rules import (
     E_PREFIX_TO_LATIN,
     _closing_quote,
     _names_a_letter,
+    cyrillic_closing_mark,
     _roman_series_member,
     _words,
     apply_case,
@@ -718,8 +719,11 @@ def _convert_text(
     to_cyrillic = target == CYRILLIC
     # The official names of the table, before its stems and the rules (0.8.0).
     names = to_cyrillic and table is not None and bool(table.names)
-    # A quote that closes a word after o or g, from Latin and auto (0.8.0).
+    # A quote that closes a word after o or g, from Latin and auto (0.8.0);
+    # to Cyrillic, a closing ʻ or ʼ is written by the mark that opens the
+    # word (0.9.0).
     closing = source != CYRILLIC
+    closing_marks = closing and to_cyrillic
 
     def _word(match, numeral: bool) -> tuple:
         """``(output, ruled)``: the word converted, and whether the rules
@@ -759,14 +763,19 @@ def _convert_text(
         # or a day of the month, as the target writes it, before a word read
         # in the other script; crossed holds where those words start in out.
         # segments, a list or None, gets each word for convert_detailed.
+        # mark, if not None, is the closing quote of the word before as
+        # Cyrillic writes it: the first character of the text after it.
         out = []
         crossed = set()
         size = last = 0
+        mark = None
         matches = list(_words(piece, closing=closing))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         named = _proper_names(piece, matches, table, source_of) if names else {}
         for index, match in enumerate(matches):
             between = piece[last:match.start()]
+            if mark is not None:
+                between, mark = mark + between[1:], None
             ruled = False
             if index in named:
                 cyrillic, rest = named[index]
@@ -780,7 +789,12 @@ def _convert_text(
             last = match.end()
             if segments is not None:
                 segments.append((match, word, index in named, ruled))
-        out.append(piece[last:])
+            if closing_marks and last < len(piece) and _closing_quote(piece, match.start(), last + 1):
+                mark = cyrillic_closing_mark(piece[match.start() - 1], piece[last])
+        tail = piece[last:]
+        if mark is not None:
+            tail = mark + tail[1:]
+        out.append(tail)
         return dates("".join(out), target, crossed)
 
     if records is None:
@@ -836,11 +850,13 @@ def _convert_text(
             last = end
             if closing and end < len(piece) and _closing_quote(piece, start, end + 1):
                 # The closing mark goes with the word: its other reading is oʻ or gʻ.
+                # The other forms end in the mark as the result writes it (to
+                # Cyrillic, by the mark that opens the word; 0.9.0).
                 mark = piece[end]
                 record = local[-1]
                 record[1] += 1
                 record[2] += converted[size]
-                record[4] = [other + mark for other in record[4]]
+                record[4] = [other + converted[size] for other in record[4]]
                 record[4].insert(0, _other_reading(match.group() + mark, source_of(match.group())))
                 record[3].add(_detailed.CLOSING_QUOTE)
                 size += 1
