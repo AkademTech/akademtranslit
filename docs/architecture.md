@@ -453,7 +453,10 @@ other marks, and in `cyrillic` every mark, are not counted. The key is
   or a letter without a pair, leaves the word as it is. In a Latin word it
   also writes s with comma below as `ş`. `homoglyph_spans` gives
   `(start, stop, word)` for each word it changes, and `fold_homoglyphs`
-  splices them in.
+  splices them in. `convert(..., fold=True)` (0.8.0; `to_latin`,
+  `to_cyrillic`, the command line's `convert --fold`) runs it on each piece
+  between the protected spans after NFC (`_unprotected`), before the words
+  are read; it changes one letter for one, so the pieces keep their length.
 
 Every function takes Cyrillic to be U+0400–U+052F, the Cyrillic and
 Cyrillic Supplement blocks: `CYRILLIC_FIRST` and `CYRILLIC_LAST` in

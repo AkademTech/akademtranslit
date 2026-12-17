@@ -412,7 +412,24 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     return found
 
 
-def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=True) -> str:
+def _unprotected(piece: str, fold: bool) -> str:
+    """A piece of text between the protected spans as :func:`convert` reads
+    it: in NFC, and with ``fold`` through :func:`fold_homoglyphs`."""
+    piece = unicodedata.normalize("NFC", piece)
+    return fold_homoglyphs(piece) if fold else piece
+
+
+def _fold(fold) -> bool:
+    """The ``fold`` argument of :func:`convert`, :func:`to_latin` and
+    :func:`to_cyrillic` (0.8.0): ``True`` or ``False``."""
+    if fold is True or fold is False:
+        return fold
+    raise TypeError(f"fold must be True or False, not {fold!r}")
+
+
+def convert(
+    text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=True, fold=False
+) -> str:
     """Convert ``text`` from one orthography to another.
 
     ``source`` may be ``"auto"`` (the default) to read each word in the
@@ -496,6 +513,18 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
 
     >>> to_cyrillic("O" + chr(0x0308) + "zbekiston")  # O, U+0308 COMBINING DIAERESIS
     'Ўзбекистон'
+
+    A word typed with letters of both alphabets has a Cyrillic letter, so it
+    is read as Cyrillic. ``fold=True`` (0.8.0) runs
+    :func:`~akademtranslit.fold_homoglyphs` on the text outside the
+    protected spans first, after NFC, so such a word is read in the alphabet
+    most of its letters are in; the protected spans are not touched. The
+    default, ``False``, converts as before:
+
+    >>> convert("Ig" + chr(0x0415), target="latin_1995")  # U+0415 is Cyrillic
+    'IgYe'
+    >>> convert("Ig" + chr(0x0415), target="latin_1995", fold=True)
+    'IgE'
     """
     if source not in SCRIPTS and source != "auto":
         source = _orthography(
@@ -509,26 +538,30 @@ def convert(text: str, source: str = "auto", target: str = LATIN_2026, *, protec
         )
     settings = _settings(protect)
     table = _lexicon(lexicon)
-    return _convert_text(text, source, target, settings, table, True)
+    return _convert_text(text, source, target, settings, table, True, _fold(fold))
 
 
-def _convert_text(text: str, source: str, target: str, settings, table, keep_foreign: bool) -> str:
+def _convert_text(
+    text: str, source: str, target: str, settings, table, keep_foreign: bool, fold: bool = False
+) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
     :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
     or ``None``. ``keep_foreign`` keeps a word with a letter that Uzbek Latin
     does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
     ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
-    ``False``, and so suggests what it suggested before."""
+    ``False``, and so suggests what it suggested before. ``fold`` runs
+    :func:`fold_homoglyphs` on the text between the protected spans (0.8.0)."""
     if not text:
         return text
 
     # Protected spans are cut out first and put back unchanged; only the text
     # between them is converted, and only it decides the orthography. It is
     # composed (NFC) first, so a letter typed as a base and a combining mark
-    # (O and U+0308) is read as the one letter (Ö).
+    # (O and U+0308) is read as the one letter (Ö); with fold, a word of both
+    # alphabets is then written in one (0.8.0).
     pieces = [
-        (text[a:b], kind) if kind is not None else (unicodedata.normalize("NFC", text[a:b]), None)
+        (text[a:b], kind) if kind is not None else (_unprotected(text[a:b], fold), None)
         for a, b, kind in _spans(text, settings)
     ]
     if source == "auto":
@@ -602,12 +635,13 @@ def _convert_text(text: str, source: str, target: str, settings, table, keep_for
     return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
 
 
-def to_latin(text: str, variant: str = LATIN_2026, *, protect=True) -> str:
+def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False) -> str:
     """Convert ``text`` to Latin, in ``variant`` (default: the 2026 alphabet).
 
     Accepts Cyrillic or either Latin orthography as input, so it doubles as the
     1995 -> 2026 migration function. ``variant`` may also be a language tag
-    for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``).
+    for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``). ``protect``
+    and ``fold`` (0.8.0) are as for :func:`convert`.
 
     >>> to_latin("Мирзо Улуғбек")
     'Mirzo Uluğbek'
@@ -627,14 +661,15 @@ def to_latin(text: str, variant: str = LATIN_2026, *, protect=True) -> str:
                 f"expected {LATIN_1995!r} or {LATIN_2026!r}, or a tag for one of them"
             )
         variant = script
-    return convert(text, source="auto", target=variant, protect=protect)
+    return convert(text, source="auto", target=variant, protect=protect, fold=fold)
 
 
-def to_cyrillic(text: str, *, protect=True, lexicon=True) -> str:
+def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:
     """Convert ``text`` to Cyrillic from either Latin orthography.
 
     ``lexicon`` is as for :func:`convert`: ``True`` (the default) uses the
     table of stems the letters cannot tell, ``False`` the rules alone.
+    ``protect`` and ``fold`` (0.8.0) are as for :func:`convert` too.
 
     >>> to_cyrillic("Abu Rayhon Beruniy")
     'Абу Райҳон Беруний'
@@ -643,7 +678,7 @@ def to_cyrillic(text: str, *, protect=True, lexicon=True) -> str:
     >>> to_cyrillic("kompyuterlar"), to_cyrillic("kompyuterlar", lexicon=False)
     ('компьютерлар', 'компютерлар')
     """
-    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon)
+    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon, fold=fold)
 
 
 _NO_MARKS = str.maketrans("", "", "".join(APOSTROPHE_VARIANTS))

@@ -18,6 +18,12 @@ C. Official foreign names (``evaluation/places-2026-12/proper-names.tsv``):
    (``lexicon=True``): ``Botsvana`` -> ``Ботсвана``. ``prinsipi`` and
    ``Prinsipi`` alone are as before.
 
+D. ``fold``: ``convert``, ``to_latin`` and ``to_cyrillic`` take
+   ``fold=False``; ``True`` runs ``fold_homoglyphs`` on the text outside the
+   protected spans, after NFC, before it is read: ``IgЕ`` (a Cyrillic ``Е``)
+   -> ``IgE`` in ``latin_1995``, ``IgYe`` without it, as 0.7.0 gives. The
+   command line has ``convert --fold`` (test_cli.py).
+
 ``js/test/changes-0.8.0.test.js`` has the same tables for the JavaScript
 port.
 """
@@ -277,6 +283,51 @@ def test_build_lexicon_step_9(tmp_path):
         path.write_text(head + row, encoding="utf-8")
         with pytest.raises(ValueError):
             bl.read_names(path, table)
+
+
+# --- D: fold -------------------------------------------------------------------------------
+
+CYR_E, CYR_O, LAT_E = chr(0x0415), chr(0x043E), "e"
+
+# (text, source, target, fold=True, fold=False).
+FOLD = [
+    ("Ig" + CYR_E, "auto", LATIN_1995, "IgE", "IgYe"),
+    ("Ig" + CYR_E, "auto", LATIN_2026, "IgE", "IgYe"),
+    ("Ig" + CYR_E, "auto", CYRILLIC, "ИгЭ", "Ig" + CYR_E),  # Ig|E: two letter units
+    ("Тошк" + LAT_E + "нт", "auto", LATIN_1995, "Toshkent", "Toshkent"),
+    ("Тошк" + LAT_E + "нт", CYRILLIC, LATIN_2026, "Toşkent", "Toşkent"),
+    ("Toshk" + chr(0x0435) + "nt", LATIN_1995, CYRILLIC, "Тошкент", "Тошкент"),
+    ("T" + CYR_O + "shkent", "auto", CYRILLIC, "Тошкент", "T" + CYR_O + "shkent"),  # read as Cyrillic: kept
+    ("Тошкент " + "IgE", "auto", LATIN_1995, "Toshkent IgE", "Toshkent IgE"),
+    ("Ta" + chr(0x0219) + "kent", LATIN_2026, LATIN_1995, "Tashkent", "Tashkent"),
+]
+
+
+@pytest.mark.parametrize("text, source, target, folded, plain", FOLD)
+def test_fold(text, source, target, folded, plain):
+    assert convert(text, source, target, fold=True) == folded
+    assert convert(text, source, target) == convert(text, source, target, fold=False) == plain
+
+
+def test_fold_leaves_the_protected_spans():
+    url = "https://t" + CYR_O + "shkent.uz/Ig" + CYR_E
+    text = "Ig" + CYR_E + " " + url + " " + "{Ig" + CYR_E + "}"
+    assert convert(text, target=LATIN_1995, fold=True) == "IgE " + url + " {Ig" + CYR_E + "}"
+    assert convert(text, target=LATIN_1995, fold=True, protect=False).startswith("IgE https://toshkent.uz/IgE")
+
+
+def test_fold_in_to_latin_and_to_cyrillic():
+    assert to_latin("Ig" + CYR_E, "latin_1995", fold=True) == "IgE"
+    assert to_latin("Ig" + CYR_E, "latin_1995") == "IgYe"
+    assert to_cyrillic("T" + CYR_O + "shkent", fold=True) == "Тошкент"
+    assert to_cyrillic("T" + CYR_O + "shkent", fold=True, lexicon=False) == "Тошкент"
+    for bad in (None, 1, "yes"):
+        with pytest.raises(TypeError):
+            convert("a", fold=bad)
+        with pytest.raises(TypeError):
+            to_latin("a", fold=bad)
+        with pytest.raises(TypeError):
+            to_cyrillic("a", fold=bad)
 
 
 def test_the_classifier_check():

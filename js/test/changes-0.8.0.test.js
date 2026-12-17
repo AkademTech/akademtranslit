@@ -12,6 +12,9 @@
 //    whole, as the table writes them or in capitals, the last word with
 //    Uzbek suffixes or none, before the stems and the rules, with the table
 //    (the option lexicon): Botsvana -> Ботсвана.
+// D. The option fold of convert, toLatin and toCyrillic (default false):
+//    true runs foldHomoglyphs on the text outside the protected spans, after
+//    NFC, before it is read: IgЕ (a Cyrillic Е) -> IgE in latin_1995.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -248,6 +251,51 @@ test("C: the classifier check, 221 -> 225 same", () => {
     if (got.toUpperCase() === row.cyrillic_official.toUpperCase()) same++;
   }
   assert.equal(same, 225);
+});
+
+// --- D: fold -------------------------------------------------------------------------------
+
+const CYR_E = "\u{415}";
+const CYR_O = "\u{43E}";
+
+// [text, source, target, fold true, fold false].
+const FOLD = [
+  [`Ig${CYR_E}`, "auto", LATIN_1995, "IgE", "IgYe"],
+  [`Ig${CYR_E}`, "auto", LATIN_2026, "IgE", "IgYe"],
+  [`Ig${CYR_E}`, "auto", CYRILLIC, "ИгЭ", `Ig${CYR_E}`],
+  ["Тошк\u{65}нт", "auto", LATIN_1995, "Toshkent", "Toshkent"], // a Latin e
+  ["Тошк\u{65}нт", CYRILLIC, LATIN_2026, "Toşkent", "Toşkent"],
+  ["Toshk\u{435}nt", LATIN_1995, CYRILLIC, "Тошкент", "Тошкент"],
+  [`T${CYR_O}shkent`, "auto", CYRILLIC, "Тошкент", `T${CYR_O}shkent`],
+  ["Тошкент IgE", "auto", LATIN_1995, "Toshkent IgE", "Toshkent IgE"],
+  ["Ta\u{219}kent", LATIN_2026, LATIN_1995, "Tashkent", "Tashkent"],
+];
+
+test("D: fold", () => {
+  for (const [text, source, target, folded, plain] of FOLD) {
+    assert.equal(convert(text, source, target, { lexicon, fold: true }), folded, text);
+    assert.equal(convert(text, source, target, { lexicon }), plain, text);
+    assert.equal(convert(text, source, target, { lexicon, fold: false }), plain, text);
+  }
+});
+
+test("D: fold leaves the protected spans", () => {
+  const url = `https://t${CYR_O}shkent.uz/Ig${CYR_E}`;
+  const text = `Ig${CYR_E} ${url} {Ig${CYR_E}}`;
+  assert.equal(convert(text, "auto", LATIN_1995, { fold: true }), `IgE ${url} {Ig${CYR_E}}`);
+  assert.ok(convert(text, "auto", LATIN_1995, { fold: true, protect: false }).startsWith("IgE https://toshkent.uz/IgE"));
+});
+
+test("D: fold in toLatin and toCyrillic, and what it takes", () => {
+  assert.equal(toLatin(`Ig${CYR_E}`, LATIN_1995, { fold: true }), "IgE");
+  assert.equal(toLatin(`Ig${CYR_E}`, LATIN_1995), "IgYe");
+  assert.equal(toCyrillic(`T${CYR_O}shkent`, { fold: true, lexicon }), "Тошкент");
+  assert.equal(toCyrillic(`T${CYR_O}shkent`, { fold: true }), "Тошкент");
+  for (const bad of [null, 1, "yes"]) {
+    assert.throws(() => convert("a", "auto", LATIN_2026, { fold: bad }), TypeError);
+    assert.throws(() => toLatin("a", LATIN_2026, { fold: bad }), TypeError);
+    assert.throws(() => toCyrillic("a", { fold: bad }), TypeError);
+  }
 });
 
 test("C: str.islower() and str.isupper() of Python", () => {

@@ -81,6 +81,13 @@ def test_convert_no_lexicon(run):
     assert run(["convert", "--to", "latin_2026", "--no-lexicon"], "объект".encode("utf-8"))[1] == "obyekt"
 
 
+def test_convert_fold(run):
+    url = "https://t" + chr(0x043E) + "shkent.uz"  # a Cyrillic о: protected, as it is
+    text = ("Ig" + chr(0x0415) + " " + url).encode("utf-8")  # a Cyrillic Е
+    assert run(["convert", "--to", "latin_1995"], text)[1] == "IgYe " + url
+    assert run(["convert", "--to", "latin_1995", "--fold"], text)[1] == "IgE " + url
+
+
 def test_a_library_warning_goes_to_standard_error(run):
     code, out, err = run(["convert", "--to", "uz"], "Тошкент".encode("utf-8"))
     assert (code, out) == (0, "Toshkent")

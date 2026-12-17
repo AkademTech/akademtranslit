@@ -120,9 +120,9 @@ One default differs: Python's `lexicon=True` is the table itself here, and
 leaving it out is Python's `lexicon=False` (see "The table of stems"):
 
 ```js
-convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon } = {})
-toLatin(text, variant = "latin_2026", { protect })
-toCyrillic(text, { protect, lexicon })
+convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon, fold = false } = {})
+toLatin(text, variant = "latin_2026", { protect, fold })
+toCyrillic(text, { protect, lexicon, fold })
 normalizeApostrophes(text, style = "unicode", { stripInvisible = false, stripStress = false })
 validate(text, orthography, { protect, lexicon, codes })
 validateCounts(text, orthography, { protect, lexicon, codes })

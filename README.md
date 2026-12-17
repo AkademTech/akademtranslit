@@ -584,6 +584,20 @@ True
 
 ```
 
+Since 0.8.0 `convert`, `to_latin` and `to_cyrillic` do this themselves with
+`fold=True`: they run `fold_homoglyphs` on the text outside the protected
+spans, after composing it, and leave the protected spans as they are. The
+default is `fold=False`, the output of before; on the command line it is
+`convert --fold`:
+
+```python
+>>> to_cyrillic(text, fold=True)
+'Тошкент шаҳри'
+>>> to_latin("Ig" + chr(0x0415), "latin_1995"), to_latin("Ig" + chr(0x0415), "latin_1995", fold=True)
+('IgYe', 'IgE')
+
+```
+
 ### Check a text
 
 `validate(text, orthography)` lists what in a text does not belong to the
@@ -751,7 +765,7 @@ runs the same tool.
 
 ```text
 akademtranslit [--version] COMMAND ...
-akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon]
+akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
@@ -764,7 +778,7 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 `latin_2026` or a language tag for one of them.
 
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
-  to `auto` and `--to` to `latin_2026`.
+  to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -1523,8 +1537,11 @@ Each is a choice, not an accident; the tests hold the library to it.
 - **A word in two scripts.** A word typed with letters of both alphabets --
   a Cyrillic `Е` (U+0415) in `IgE`, a Latin `e` in `Тошкeнт` -- has a
   Cyrillic letter, so it is read as Cyrillic: `IgЕ` gives `IgYe` in
-  `latin_1995`. Run `fold_homoglyphs` on typed text before converting it
-  (see "Detect what you were handed").
+  `latin_1995`. Pass `fold=True` (since 0.8.0), or run `fold_homoglyphs`
+  first, to read it in the alphabet most of its letters are in (see "Detect
+  what you were handed"). It is not the default: a word with as many
+  letters of each, or with a letter that has no look-alike, cannot be told,
+  and `fold` leaves it as it is.
 - **A mark at the end of a word.** After `o` or `g`, a mark at the end of a
   word is a closing quote only when the word itself begins with a quote
   (since 0.8.0; see "The two modifier marks"): `'ma'no'` gives `'маъно'`,

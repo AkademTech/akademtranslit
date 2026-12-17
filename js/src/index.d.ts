@@ -134,6 +134,14 @@ export interface LexiconOption extends ProtectOption {
   lexicon?: Lexicon | null | false;
 }
 
+/**
+ * The options of convert(), toLatin() and toCyrillic() (0.8.0): fold, true to
+ * run foldHomoglyphs on the text outside the protected spans first (default false).
+ */
+export interface FoldOption {
+  fold?: boolean;
+}
+
 /** The options of validate() and validateCounts(). */
 export interface ValidateOptions extends LexiconOption {
   /**
@@ -186,23 +194,23 @@ export declare const LATIN_2026_ALPHABET: readonly string[];
  * Convert text from one orthography to another; to Cyrillic with the table
  * of stems when options.lexicon is given.
  * @throws {RangeError} an unknown source or target, or a bad protect.
- * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table).
+ * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold is not a boolean.
  */
 export declare function convert(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: LexiconOption,
+  options?: LexiconOption & FoldOption,
 ): string;
 
 /**
  * Convert text to Latin, in variant (default latin_2026, or a tag for a Latin orthography).
  * @throws {RangeError} variant is not a Latin orthography.
  */
-export declare function toLatin(text: string, variant?: Orthography, options?: ProtectOption): string;
+export declare function toLatin(text: string, variant?: Orthography, options?: ProtectOption & FoldOption): string;
 
-/** Convert text to Cyrillic from either Latin orthography (options.lexicon as for convert()). */
-export declare function toCyrillic(text: string, options?: LexiconOption): string;
+/** Convert text to Cyrillic from either Latin orthography (options.lexicon and fold as for convert()). */
+export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption): string;
 
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;

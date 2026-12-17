@@ -4,6 +4,7 @@
 
 import { orthography, SCRIPTS_REPR } from "./tags.js";
 import { settingsFor, spans } from "./protect.js";
+import { foldHomoglyphs } from "./scripts.js";
 import {
   CYRILLIC_CLASS,
   CYRILLIC_WORD,
@@ -277,7 +278,7 @@ function properNames(piece, matches, table, sourceOf) {
  */
 export function convert(text, source = "auto", target = LATIN_2026, options = undefined) {
   requireString(text, "text", "convert");
-  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "convert");
+  const { protect = true, lexicon, fold = false } = readOptions(options, ["protect", "lexicon", "fold"], "convert");
   if (!SCRIPTS.includes(source) && source !== "auto") {
     source = orthography(source, `unknown source script: ${repr(source)}; expected one of ${SCRIPTS_REPR} or 'auto'`);
   }
@@ -286,7 +287,19 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
   }
   const settings = settingsFor(protect);
   const table = resolveLexicon(lexicon, "convert");
-  return convertText(text, source, target, settings, table, true);
+  return convertText(text, source, target, settings, table, true, readFold(fold));
+}
+
+/** The fold option (0.8.0): true or false, as Python's fold=True or False. */
+function readFold(fold) {
+  if (fold === true || fold === false) return fold;
+  throw new TypeError(`fold must be true or false, not ${repr(fold)}`);
+}
+
+/** A piece between the protected spans as convert() reads it: NFC, then foldHomoglyphs with ``fold``. */
+function unprotected(piece, fold) {
+  piece = piece.normalize("NFC");
+  return fold ? foldHomoglyphs(piece) : piece;
 }
 
 /**
@@ -294,15 +307,17 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
  * "auto" or one of SCRIPTS, ``target`` one of them, ``settings`` a Protect,
  * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
  * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
- * (0.5.0); validate() passes false.
+ * (0.5.0); validate() passes false. ``fold`` runs foldHomoglyphs on the text
+ * between the protected spans (0.8.0).
  */
-export function convertText(text, source, target, settings, table, keepForeign) {
+export function convertText(text, source, target, settings, table, keepForeign, fold = false) {
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
-  // (NFC) and converted, and only it decides the orthography.
+  // (NFC), with fold written in one alphabet a word at a time, and converted,
+  // and only it decides the orthography.
   const pieces = spans(text, settings).map(([a, b, kind]) =>
-    kind !== null ? [text.slice(a, b), kind] : [text.slice(a, b).normalize("NFC"), null],
+    kind !== null ? [text.slice(a, b), kind] : [unprotected(text.slice(a, b), fold), null],
   );
   let sourceOf;
   if (source === "auto") {
@@ -378,7 +393,7 @@ export function convertText(text, source, target, settings, table, keepForeign) 
 /** Convert ``text`` to Latin, in ``variant`` (default latin_2026, or a tag for one). */
 export function toLatin(text, variant = LATIN_2026, options = undefined) {
   requireString(text, "text", "toLatin");
-  const { protect = true } = readOptions(options, ["protect"], "toLatin");
+  const { protect = true, fold = false } = readOptions(options, ["protect", "fold"], "toLatin");
   if (variant !== LATIN_1995 && variant !== LATIN_2026) {
     const unknown = `unknown Latin variant: ${repr(variant)}; expected 'latin_1995' or 'latin_2026'`;
     if (SCRIPTS.includes(variant)) throw new RangeError(unknown);
@@ -391,14 +406,14 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
     }
     variant = script;
   }
-  return convert(text, "auto", variant, { protect });
+  return convert(text, "auto", variant, { protect, fold });
 }
 
-/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon as for convert()). */
+/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon and fold as for convert()). */
 export function toCyrillic(text, options = undefined) {
   requireString(text, "text", "toCyrillic");
-  const { protect = true, lexicon } = readOptions(options, ["protect", "lexicon"], "toCyrillic");
-  return convert(text, "auto", CYRILLIC, { protect, lexicon: resolveLexicon(lexicon, "toCyrillic") });
+  const { protect = true, lexicon, fold = false } = readOptions(options, ["protect", "lexicon", "fold"], "toCyrillic");
+  return convert(text, "auto", CYRILLIC, { protect, lexicon: resolveLexicon(lexicon, "toCyrillic"), fold });
 }
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");
