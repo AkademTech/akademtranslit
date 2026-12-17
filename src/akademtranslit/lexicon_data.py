@@ -25,13 +25,34 @@ PREFIXES = (
     "topo", "trans", "ultra", "video",
 )
 
-#: Official foreign names whose Cyrillic writes тс or с where the rules write
-#: ц, as ``(latin_1995, cyrillic)`` (0.8.0).
+#: Official foreign names whose official Cyrillic no rule gives back, as
+#: ``(latin_1995, cyrillic)``: тс or с for ц (0.8.0); ь, э, й, and ц for a
+#: Latin s (0.9.0).
 PROPER_NAMES = (
+    ("Angilya", "Ангилья"),
+    ("Belarus", "Беларусь"),
+    ("Belgiya", "Бельгия"),
     ("Botsvana", "Ботсвана"),
+    ("Fransiya", "Франция"),
+    ("Maldiv", "Мальдив"),
+    ("Malta", "Мальта"),
+    ("Mayotta", "Майотта"),
+    ("Men oroli", "Мэн ороли"),
     ("Montserrat", "Монтсеррат"),
+    ("Myanma", "Мьянма"),
+    ("Pitkern", "Питкэрн"),
+    ("Polsha", "Польша"),
+    ("Reyunon", "Реюньон"),
+    ("Salvador", "Сальвадор"),
     ("San-Tome va Prinsipi", "Сан-Томе ва Принсипи"),
+    ("Sen-Pyer va Mikelon", "Сен-Пьер ва Микелон"),
     ("Sent-Kits va Nevis", "Сент-Китс ва Невис"),
+    ("Shpitsbergen va Yan-Mayen", "Шпицберген ва Ян-Майен"),
+    ("Shveysariya", "Швейцария"),
+    ("Syerra-Leone", "Сьерра-Леоне"),
+    ("Tayvan", "Тайвань"),
+    ("Vyetnam", "Вьетнам"),
+    ("Xerd va Makdonald", "Херд ва Макдональд"),
 )
 
 ENTRIES = """\

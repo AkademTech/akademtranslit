@@ -234,6 +234,10 @@ NOT_NAMES = [
 ]
 
 
+#: The names of proper-names.tsv at 0.8.0; 0.9.0 has 20 more.
+NAMES_0_8_0 = ("Botsvana", "Montserrat", "San-Tome va Prinsipi", "Sent-Kits va Nevis")
+
+
 def _without_names() -> Lexicon:
     """The table of 0.7.0: the stems and prefixes of lexicon=True, no names."""
     from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
@@ -264,7 +268,9 @@ def test_the_table_of_names():
         tuple(line.split("\t")[:2])
         for line in (PLACES / "proper-names.tsv").read_text(encoding="utf-8").splitlines()[2:]
     ]
-    assert builtin().names == tuple(rows) and len(rows) == 4
+    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py).
+    assert builtin().names == tuple(rows) and len(rows) == 24
+    assert set(NAMES_0_8_0) <= {latin for latin, _ in rows}
     table = Lexicon("", "test", (), [("Botsvana", "Ботсвана")])
     assert table.names == (("Botsvana", "Ботсвана"),) and len(table) == 0
     assert convert("Botsvanada", LATIN_1995, CYRILLIC, lexicon=table) == "Ботсванада"
@@ -722,7 +728,11 @@ def test_the_new_golden_fields():
 
 def test_the_classifier_check():
     """classifier-check.tsv: the four ts-or-s rows are now the official
-    Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same."""
+    Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same.
+    The 20 rows of the names that 0.9.0 adds, none of them the same at
+    0.8.0, are left to test_changes_0_9_0.py (245 same)."""
+    later = {latin.upper() for latin, _ in builtin().names} - {latin.upper() for latin in NAMES_0_8_0}
+    assert len(later) == 20
     header, same = None, 0
     for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
@@ -732,6 +742,8 @@ def test_the_classifier_check():
             header = fields
             continue
         row = dict(zip(header, fields))
+        if row["latin"].upper() in later:
+            continue
         got = convert(row["latin"], LATIN_1995, CYRILLIC)
         if row["class"] == "ts-or-s":
             assert got == row["cyrillic_official"].upper() == got.upper(), row

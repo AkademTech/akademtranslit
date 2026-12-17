@@ -33,6 +33,7 @@ Every number below is the output of a test in this directory, run on Node
 | the fixes of 0.6.1 (the quote marks around a word; two marks after `o` or `g` in one word; the capital of an initial-capital word at its first letter with case), with the tables of `tests/test_changes_0_6_1.py` (`test/changes-0.6.1.test.js`) | all equal |
 | the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on the 1,276 golden inputs of 0.7.0 against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
 | the changes of 0.8.0 (the quote that closes a word after `o` or `g`; the official names of the table; the option `fold`), with the tables of `tests/test_changes_0_8_0.py`, and the classifier check of `evaluation/places-2026-12/` (`test/changes-0.8.0.test.js`) | all equal |
+| the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -75,7 +76,8 @@ module script or a module Worker (see "Browsers" below).
 The Python library writes Cyrillic with a table of 1,082 stems that the
 letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль), with
 the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,
-since 0.8.0, with 4 official foreign names (`Botsvana` → Ботсвана; see
+since 0.8.0, with official foreign names, 24 since 0.9.0 (`Botsvana` →
+Ботсвана, `Polsha` → Польша; see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
 `package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,

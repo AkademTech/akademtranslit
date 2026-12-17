@@ -9,7 +9,9 @@ import {
   CYRILLIC_LAST,
   CYRILLIC_TO_LATIN_1995,
   CYRILLIC_VOWELS,
+  LATIN_1995,
   LATIN_1995_TO_2026_STEPS,
+  LATIN_2026,
   LATIN_1995_TO_CYRILLIC,
   LATIN_2026_ALPHABET,
   LATIN_2026_INPUT_ALIASES,
@@ -649,7 +651,8 @@ function nameParts(name, what) {
 /**
  * The names argument of Lexicon as frozen [latin, cyrillic] pairs, and the
  * forms of nameForms() by their first UTF-16 unit, the names of more words
- * first (see lexicon.py, _read_names).
+ * first: as the names are written, and as latin_2026 writes them (0.9.0; see
+ * lexicon.py, _read_names).
  */
 function readNames(names) {
   if (typeof names === "string" || names === null || typeof names?.[Symbol.iterator] !== "function") {
@@ -657,6 +660,7 @@ function readNames(names) {
   }
   const pairs = [];
   const forms = new Map();
+  const forms2026 = new Map();
   for (const pair of names) {
     if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((s) => typeof s === "string")) {
       throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], not ${repr(pair)}`);
@@ -668,17 +672,26 @@ function readNames(names) {
       throw new RangeError(`${repr(cyrillic)} must have the words and separators of ${repr(latin)}`);
     }
     pairs.push(Object.freeze([latin, cyrillic]));
-    for (const capitals of [false, true]) {
-      const form = capitals
-        ? [words.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
-        : [words, separators, cyrillicWords, false];
-      const first = form[0][0][0];
-      if (!forms.has(first)) forms.set(first, []);
-      forms.get(first).push(Object.freeze(form));
+    // The words as latin_2026 writes them, Polsha -> Polşa (0.9.0).
+    const words2026 = words.map((word) => mapWord(word, latin1995WordTo2026));
+    for (const [spelled, byFirst] of [
+      [words, forms],
+      [words2026, forms2026],
+    ]) {
+      for (const capitals of [false, true]) {
+        const form = capitals
+          ? [spelled.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
+          : [spelled, separators, cyrillicWords, false];
+        const first = form[0][0][0];
+        if (!byFirst.has(first)) byFirst.set(first, []);
+        byFirst.get(first).push(Object.freeze(form));
+      }
     }
   }
-  for (const group of forms.values()) group.sort((a, b) => b[0].length - a[0].length);
-  return [Object.freeze(pairs), forms];
+  for (const byFirst of [forms, forms2026]) {
+    for (const group of byFirst.values()) group.sort((a, b) => b[0].length - a[0].length);
+  }
+  return [Object.freeze(pairs), forms, forms2026];
 }
 
 /**
@@ -693,7 +706,8 @@ function readNames(names) {
  * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
  * found whole, as written or in capitals, before the stems (Botsvana ->
  * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
- * ./lexicon.js, with 49 prefixes and 4 names, which index.js does not import.
+ * ./lexicon.js, with 49 prefixes and 24 names (4 in 0.8.0), which index.js
+ * does not import.
  */
 export class Lexicon {
   #stems;
@@ -704,6 +718,7 @@ export class Lexicon {
   #byStart;
   #names;
   #nameForms;
+  #nameForms2026;
 
   constructor(entries, source = "", prefixes = [], names = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
@@ -740,7 +755,7 @@ export class Lexicon {
       byStart.get(prefix[0]).push(prefix);
     }
     this.#byStart = byStart;
-    [this.#names, this.#nameForms] = readNames(names);
+    [this.#names, this.#nameForms, this.#nameForms2026] = readNames(names);
     Object.freeze(this);
   }
 
@@ -758,9 +773,13 @@ export class Lexicon {
    * The forms of the names that begin with ``first`` (one UTF-16 unit), the
    * names of more words first: [words, separators, cyrillic, capitals], for
    * each name as it is written and in capitals (see lexicon.py, name_forms; 0.8.0).
+   * ``script`` (0.9.0) is "latin_1995", the default, or "latin_2026" for the
+   * names as latin_2026 writes them (Polşa, ŞVEYSARIYA).
    */
-  nameForms(first) {
-    return this.#nameForms.get(first) ?? [];
+  nameForms(first, script = LATIN_1995) {
+    if (script === LATIN_2026) return this.#nameForms2026.get(first) ?? [];
+    if (script === LATIN_1995) return this.#nameForms.get(first) ?? [];
+    throw new RangeError(`script must be 'latin_1995' or 'latin_2026', not ${repr(script)}`);
   }
 
   /** The first parts of compound words, as given (0.5.0); frozen. */

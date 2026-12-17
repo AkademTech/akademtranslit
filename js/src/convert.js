@@ -234,7 +234,8 @@ function nameSuffix(rest, capitals, script) {
  * (Lexicon.nameForms, 0.8.0): a Map index -> [cyrillic, rest], the Cyrillic of
  * the word of the name and the suffixes after it, for the last word only (see
  * __init__.py, _proper_names). A name is found whole, its words read as Latin,
- * as the table writes it or in capitals, with its separators; the names of
+ * as the table writes it or in capitals, with its separators; as latin_2026
+ * writes it when its first word is read as latin_2026 (0.9.0); the names of
  * more words are tried first.
  */
 function properNames(piece, matches, table, sourceOf) {
@@ -244,7 +245,8 @@ function properNames(piece, matches, table, sourceOf) {
   let i = 0;
   while (i < count) {
     let size = 0;
-    for (const [words, separators, cyrillic, capitals] of table.nameForms(matches[i][0][0])) {
+    const script = sourceOf(matches[i][0]) === LATIN_2026 ? LATIN_2026 : LATIN_1995;
+    for (const [words, separators, cyrillic, capitals] of table.nameForms(matches[i][0][0], script)) {
       const n = words.length;
       if (i + n > count) continue;
       const group = matches.slice(i, i + n).map((match) => match[0]);

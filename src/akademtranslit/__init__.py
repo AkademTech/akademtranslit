@@ -387,14 +387,17 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     A name is found whole, its words read as Latin, as the table writes them
     -- first letters capital -- or all in capitals, with the separators
     between them; the last word may have Uzbek suffixes after it
-    (``Botsvanada``). The names of more words are tried first, and the
-    words of one name are not looked at again."""
+    (``Botsvanada``). When its first word is read as ``latin_2026``, the
+    name is found as ``latin_2026`` writes it (0.9.0): ``Polşa``, not
+    ``Polsha``, whose ``sh`` is then s and h. The names of more words are
+    tried first, and the words of one name are not looked at again."""
     found: dict = {}
     count = len(matches)
     i = 0
     while i < count:
         word = matches[i].group()
-        for words, separators, cyrillic, capitals in table.name_forms(word[:1]):
+        script = LATIN_2026 if source_of(word) == LATIN_2026 else LATIN_1995
+        for words, separators, cyrillic, capitals in table.name_forms(word[:1], script):
             size = len(words)
             if i + size > count:
                 continue

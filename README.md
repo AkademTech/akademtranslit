@@ -1181,27 +1181,34 @@ A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
 
 Since 0.8.0 the table also has official foreign names
-(`evaluation/places-2026-12/`): the four names of the classifier of the
+(`evaluation/places-2026-12/`): 24 names of the classifier of the
 countries of the world (State Customs Committee, 2016) whose official
-Cyrillic writes `тс` or `с` where the rules write `ц`. A name is found
+Cyrillic no rule gives back -- four since 0.8.0, with `тс` or `с` where the
+rules write `ц`, and 20 since 0.9.0, with a `ь`, `э` or `й` that the Latin
+does not show, or `ц` for a Latin `s` (`Polsha` → `Польша`, `Pitkern` →
+`Питкэрн`, `Fransiya` → `Франция`). A name is found
 whole -- all its words, with the space or hyphen between each two -- as the
 table writes it, first letters capital, or all in capitals, and its last word
-may have Uzbek suffixes after it. It comes before the stems and the rules; a
-word of a name on its own, or a name in another case, is converted as
-before:
+may have Uzbek suffixes after it. Read as `latin_2026`, it is found as
+`latin_2026` writes it (`Polşa`; since 0.9.0). It comes before the stems and
+the rules; a word of a name on its own, or a name in another case, is
+converted as before:
 
 ```python
 >>> to_cyrillic("Botsvana, SAN-TOME VA PRINSIPI, Montserratdagi, Sent-Kits va Nevisga")
 'Ботсвана, САН-ТОМЕ ВА ПРИНСИПИ, Монтсерратдаги, Сент-Китс ва Невисга'
->>> to_cyrillic("Prinsipi, botsvana")
-'Принципи, боцвана'
+>>> to_cyrillic("Polshada, Vyetnamga, Fransiyaning, SHVEYSARIYA, Men oroli")
+'Польшада, Вьетнамга, Франциянинг, ШВЕЙЦАРИЯ, Мэн ороли'
+>>> to_cyrillic("Prinsipi, botsvana, malta, Men keldim")
+'Принципи, боцвана, малта, Мен келдим'
 
 ```
 
-Of the other 245 short names of the classifier, the rules write 221 as the
-classifier does; 24 have a `ь`, `э` or `йо` that the Latin does not show,
-or another form in the other script, and stay with the rules on purpose
-(see `evaluation/places-2026-12/README.md` and "Known limitations").
+Of the other 225 short names of the classifier, the rules write 221 as the
+classifier does; four have another form in the other script, a Russian
+word or an apostrophe, and stay with the rules on purpose (see
+`evaluation/places-2026-12/README.md`). Any other foreign name is written
+by the rules: keep one as it is written with `Protect(terms=...)`.
 `lexicon=False` leaves the names out too. A `Lexicon` of your own has none
 unless you give them: `Lexicon(entries, source, prefixes, names)`.
 
@@ -1632,19 +1639,27 @@ Each is a choice, not an accident; the tests hold the library to it.
   word `closing-quote`, with the other reading.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words.
-  Of names it has four only, since 0.8.0: the official names of countries
-  and territories whose Cyrillic has `тс` or `с` there (`Botsvana` →
-  `Ботсвана`; see "Words the letters cannot tell"). Any other name is
+  Of names it has 24 only: the official names of countries and territories
+  whose official Cyrillic no rule gives back, four since 0.8.0 with `тс`
+  or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0 (see the next
+  item and "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
   `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
   for `ts` as `ts-split`, with the form with `тс`.
 - **`ь`, `э` and `йо` that the Latin does not show.** The 1995 Latin
   alphabet has no letter for `ь`, for `э` inside a word, or for `йо` apart
   from `yo`; where a Latin word gives no sign of them, they are not put back
-  (`Belgiya` → `Белгия`, `Pitkern` → `Питкерн`, `Mayotta` → `Маётта`; the
-  official Cyrillic is `Бельгия`, `Питкэрн`, `Майотта`). This is on
+  (`Olga` → `Олга`, `Igor` → `Игор`, for Ольга, Игорь). This is on
   purpose: the library writes the Cyrillic of the 1995 rules, and the table
-  of stems restores these letters only in the words lex.uz writes them in.
+  restores these letters only in the words lex.uz writes them in and, since
+  0.9.0, in the 20 official names of the classifier that have them
+  (`Belgiya` → `Бельгия`, `Pitkern` → `Питкэрн`, `Mayotta` → `Майотта`;
+  0.8.0 wrote `Белгия`, `Питкерн`, `Маётта`). A name of the table keeps
+  its Cyrillic before a suffix as it is: `Belarusda` → `Беларусьда`,
+  `Tayvanga` → `Тайваньга`; whether official Cyrillic writes the `ь` there
+  is an open question. `Men oroli` with its suffixes is the name (`Men
+  orolida` → `Мэн оролида`), even in a sentence that begins with the
+  pronoun `Men` and goes on with `oroli...`.
 - **Russian passages.** Cyrillic text is converted as Uzbek, Russian
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
   mappings"). `skip_russian=True` (since 0.8.0, Python only) keeps the

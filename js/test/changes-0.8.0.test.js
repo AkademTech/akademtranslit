@@ -195,6 +195,9 @@ const NOT_NAMES = [
   ["Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"],
 ];
 
+// The names of proper-names.tsv at 0.8.0; 0.9.0 has 20 more.
+const NAMES_0_8_0 = ["Botsvana", "Montserrat", "San-Tome va Prinsipi", "Sent-Kits va Nevis"];
+
 /** The table of 0.7.0: the stems and prefixes of ./lexicon.js, no names. */
 function withoutNames() {
   const entries = lexicon
@@ -227,7 +230,9 @@ test("C: the table of names", () => {
     .filter(Boolean)
     .map((line) => line.split("\t").slice(0, 2));
   assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
-  assert.equal(rows.length, 4);
+  // 0.9.0: 24 names, the four of 0.8.0 among them (changes-0.9.0.test.js).
+  assert.equal(rows.length, 24);
+  for (const name of NAMES_0_8_0) assert.ok(rows.some(([latin]) => latin === name), name);
   const table = new Lexicon("", "test", [], [["Botsvana", "Ботсвана"]]);
   assert.deepEqual(table.names.map((pair) => [...pair]), [["Botsvana", "Ботсвана"]]);
   assert.equal(table.size, 0);
@@ -242,6 +247,11 @@ test("C: the table of names", () => {
 });
 
 test("C: the classifier check, 221 -> 225 same", () => {
+  // The 20 rows of the names that 0.9.0 adds, none of them the same at 0.8.0,
+  // are left to changes-0.9.0.test.js (245 same).
+  const earlier = new Set(NAMES_0_8_0.map((name) => name.toUpperCase()));
+  const later = new Set(lexicon.names.map(([latin]) => latin.toUpperCase()).filter((name) => !earlier.has(name)));
+  assert.equal(later.size, 20);
   let header = null;
   let same = 0;
   for (const line of readFileSync(new URL("classifier-check.tsv", PLACES), "utf8").split("\n")) {
@@ -252,6 +262,7 @@ test("C: the classifier check, 221 -> 225 same", () => {
       continue;
     }
     const row = Object.fromEntries(header.map((name, i) => [name, fields[i]]));
+    if (later.has(row.latin.toUpperCase())) continue;
     const got = convert(row.latin, LATIN_1995, CYRILLIC, { lexicon });
     if (row.class === "ts-or-s") assert.equal(got, row.cyrillic_official.toUpperCase(), row.latin);
     else assert.equal(got, row.cyrillic_0_7_0, row.latin);
