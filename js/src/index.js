@@ -17,7 +17,7 @@
 // passed to convert(), toCyrillic(), validate() and validateCounts() as
 // options.lexicon.
 
-export const VERSION = "0.8.0";
+export const VERSION = "0.9.0";
 
 export {
   CYRILLIC,

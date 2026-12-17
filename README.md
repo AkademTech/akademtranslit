@@ -920,7 +920,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.5
+rules: uz-2026-alphabet+project-2026.12.6
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1698,12 +1698,23 @@ Each is a choice, not an accident; the tests hold the library to it.
   is an open question. `Men oroli` with its suffixes is the name (`Men
   orolida` → `Мэн оролида`), even in a sentence that begins with the
   pronoun `Men` and goes on with `oroli...`.
+- **An abbreviation or a name, then an apostrophe and a suffix.** `PDF'ga`
+  and `Botsvanaʼga` are read by the rules for now, as one word with the
+  tutuq belgisi in it: `ПДФЪга`, `Боцванаъга` (a name of the table is not
+  found with a mark after it). How the Cyrillic text should write such a
+  word -- the abbreviation kept in Latin or written in Cyrillic, the mark
+  kept or dropped -- is an open question; until it is settled, keep such a
+  word as it is written with `Protect(terms=...)`.
+- **`e-` and a hyphen.** `e-pochta` and `e-hukumat` give `е-почта` and
+  `е-ҳукумат`: the prefix is the Cyrillic `е` with its hyphen, as official
+  texts write it. This is on purpose.
 - **Russian passages.** Cyrillic text is converted as Uzbek, Russian
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
-  mappings"). `skip_russian=True` (since 0.8.0; in JavaScript since 0.9.0) keeps the
-  passages `russian_spans` finds, but that is a heuristic: it finds 24 of
-  40 Russian passages of its test set, and marks 1 of 60 Uzbek sentences
-  (see "Russian passages"). A short Russian sentence, or one without `щ`,
+  mappings"). `skip_russian=True` (since 0.8.0; in JavaScript since
+  0.9.0) keeps the passages `russian_spans` finds, but that is a
+  heuristic: it finds 24 of 40 Russian passages of its test set, and marks
+  1 of 60 Uzbek sentences (see "Russian passages"). A short Russian
+  sentence, or one without `щ`,
   `ы` and two function words, is converted; an Uzbek sentence of three
   words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
   and `от` is kept.
@@ -1721,7 +1732,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.5'
+'uz-2026-alphabet+project-2026.12.6'
 
 ```
 
@@ -1732,9 +1743,10 @@ last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
 number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
-0.6.1, with the quote marks around a word, `2026.12.4`, and 0.8.0, with the
-quote that closes a word after `o` or `g` and the official names, is
-`2026.12.5`. A release that changes none of
+0.6.1, with the quote marks around a word, `2026.12.4`, 0.8.0, with the
+quote that closes a word after `o` or `g` and the official names,
+`2026.12.5`, and 0.9.0, with 20 more official names and the closing mark
+in Cyrillic, is `2026.12.6`. A release that changes none of
 their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does. The table is part of the rules: a new table is
@@ -1755,7 +1767,8 @@ converted text to know which rules produced it.
   of `script_for_tag` and `tag_for_script` on every tag, and, from 0.3.0,
   `RULES_VERSION`; from 0.8.0 also `convert` with `fold=True`,
   `russian_spans`, and `convert_detailed` in short (the result of each
-  record, and the confidence and reasons of those with a reason).
+  record, and the confidence and reasons of those with a reason); from
+  0.9.0 also `convert` with `dates=False`.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

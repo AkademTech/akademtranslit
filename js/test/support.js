@@ -64,6 +64,10 @@ export const FIELDS = {
   ...Object.fromEntries(
     ORTHOGRAPHIES.map((t) => [`convert_detailed_to_${t}`, (text) => short(lib.convertDetailed(text, "auto", t, { lexicon }))]),
   ),
+  // 0.9.0: convert without the separators of dates.
+  ...Object.fromEntries(
+    ORTHOGRAPHIES.map((t) => [`convert_nodates_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, dates: false })]),
+  ),
 };
 
 /**

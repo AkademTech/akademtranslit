@@ -685,7 +685,8 @@ def _golden(name: str) -> dict:
 
 def test_the_new_golden_inputs():
     cases = _golden("inputs.json")["cases"]
-    new = [case for case in cases if int(case["id"][1:]) > 1276]
+    # The inputs of 0.8.0, c1277-c1300; 0.9.0 adds more after them (test_changes_0_9_0.py).
+    new = [case for case in cases if 1276 < int(case["id"][1:]) <= 1300]
     assert [case["id"] for case in new] == [f"c{n}" for n in range(1277, 1301)]
     assert {tag: sum(tag in case["tags"] for case in new) for tag in NEW_GOLDEN_TAGS} == NEW_GOLDEN_TAGS
 

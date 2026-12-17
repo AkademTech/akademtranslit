@@ -1,5 +1,121 @@
 # Changelog
 
+## 0.9.0 — 2026-12-18
+
+20 more official foreign names are written as their official Cyrillic, a
+quote that closes a word is written as a quote in Cyrillic, `dates` keeps
+the separator of a date as the source has it, and the JavaScript port has
+`russianSpans`, `skipRussian` and `convertDetailed`. The default output of
+`convert` and `to_cyrillic` changes on such text, so `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.6`.
+
+### Added
+
+- **`dates`.** `convert(..., dates=True)`, `to_latin(..., dates=True)`,
+  `to_cyrillic(..., dates=True)` and `convert_detailed(..., dates=True)`:
+  with `dates=False`, the separator after the number of a year or a day of
+  the month stays as the source has it, for a letter-for-letter conversion
+  of an official text: `2017 йил 25 декабрдаги` gives `2017 yil 25
+  dekabrdagi` in `latin_1995` (`2017-yil 25-dekabrdagi` by default), and
+  `1991-yil 1-sentabr` gives `1991-йил 1-сентябрь` in Cyrillic (`1991 йил
+  1 сентябрь`). `True` or `False`, a `TypeError` otherwise. Command line:
+  `convert --no-dates`. JavaScript: the option `dates`.
+- **JavaScript: `russianSpans`, `skipRussian`, `convertDetailed`, `Word`,
+  `REASONS`** -- the port of Python's `russian_spans`, `skip_russian`
+  (`convert`, `toLatin`, `convertDetailed`) and `convert_detailed` of
+  0.8.0, with the same rules, records, reasons and other forms; `start` and
+  `end` of a `Word`, and the pairs of `russianSpans`, count code points, as
+  Python's do. `Word` is a frozen class with the fields of Python's named
+  tuple. `index.d.ts` declares them.
+- **`evaluation/places-2026-12/proper-names.tsv`**: 24 names, 20 more (the
+  `soft-sign` and `e-or-yo` rows of `classifier-check.tsv`, and `Fransiya`
+  and `Shveysariya`, whose official Cyrillic writes `ц` for the Latin `s`).
+
+### Changed
+
+- **20 more official names.** Converting to Cyrillic with the table
+  (`lexicon=True`), `Angilya`, `Belarus`, `Belgiya`, `Fransiya`, `Maldiv`,
+  `Malta`, `Mayotta`, `Men oroli`, `Myanma`, `Pitkern`, `Polsha`,
+  `Reyunon`, `Salvador`, `Sen-Pyer va Mikelon`, `Shpitsbergen va
+  Yan-Mayen`, `Shveysariya`, `Syerra-Leone`, `Tayvan`, `Vyetnam` and `Xerd
+  va Makdonald` are their official Cyrillic: `Polshada` → `Польшада`
+  (0.8.0: `Полшада`), `Vyetnamga` → `Вьетнамга`, `Fransiyaning` →
+  `Франциянинг`, `Sen-Pyer va Mikelonda` → `Сен-Пьер ва Микелонда`,
+  `SHVEYSARIYA` → `ШВЕЙЦАРИЯ`. The mechanism of 0.8.0: whole, as written
+  or in capitals, the last word with Uzbek suffixes or none, before the
+  stems and the rules. One addition: a name whose first word is read as
+  `latin_2026` is found as `latin_2026` writes it (`Polşa` → `Польша`;
+  `Polsha` read as `latin_2026` is s and h, as before), with
+  `Lexicon.name_forms(first, "latin_2026")`. `men`, `Men` alone, `Men
+  oroldan`, `malta` and `polsha` are as before. On the classifier's 249
+  short names, `same` 225 → 245; the four other `other` rows are as
+  before. `tools/build_lexicon.py` step 9 asks that a name come back from
+  its `latin_2026` spelling, where 0.8.0 asked for the same spelling.
+- **A closing quote in Cyrillic.** Converting to Cyrillic, a quote that
+  closes a word after `o` or `g` (the rule of 0.8.0), when it is `ʻ` or
+  `ʼ`, is written by the mark that opens the word: after `'` as `'`, after
+  `` ` `` as `` ` ``, after `‘` or `’` as `’`; after `ʻ` or `ʼ` it stays.
+  `'bogʻ dedi` → `'бог' деди` (0.8.0: `'богʻ деди`), `‘maʼnoʻ` →
+  `‘маъно’`. `convert_detailed` keeps `closing-quote` on the word; its
+  result and other forms end in the new mark.
+- **Golden diff 0.8.0 → 0.9.0: none on the 1300 inputs of 0.8.0**, in all
+  37 fields; `tags` 0 / 57, `scripts` 0 / 6. 10 inputs added, c1301-c1310
+  (the names, the closing quote, dates); on them 0.9.0 differs from 0.8.0
+  on 7 inputs (c1301-c1304, c1306-c1308), in the conversions from Latin to
+  Cyrillic (`to_cyrillic`, `convert_from_latin_*_to_cyrillic`,
+  `convert_fold_to_cyrillic`, `convert_detailed_to_cyrillic`), and on 1 in
+  `validate_cyrillic` (c1304: the suggestion for `Polşa` is `Польша`).
+  Three fields added: `convert_nodates_to_*`.
+- `RULES_VERSION`: `uz-2026-alphabet+project-2026.12.6`.
+
+### Unchanged
+
+- The rest of the conversion: every other text converts as in 0.8.0;
+  `dates=True`, the default, gives it. The Latin targets,
+  `normalize_apostrophes`, `validate` in the Latin orthographies,
+  `migration_report`, `normalize`, `sort_key`, `script_spans`, the
+  homoglyph functions and the tag functions are as in 0.8.0; so are
+  `russian_spans` and `convert_detailed` in Python.
+- The CLDR data (`cldr/`): not changed, and its check not run with the
+  0.9.0 golden vectors in this release (PyICU).
+
+### JavaScript
+
+- The 24 names (in `src/lexicon.js`; `Lexicon.nameForms(first, script)`),
+  the closing mark in Cyrillic and the option `dates`, as in Python; and
+  `russianSpans`, `skipRussian`, `convertDetailed`, `Word` and `REASONS`
+  (Added). The golden test reads every field, the four Python-only ones
+  of 0.8.0 too.
+- `src/unicode.js`: `isAlnum` (`str.isalnum`) and `isCombining`
+  (`unicodedata.combining`, a table of 192 ranges), checked on every code
+  point against Python.
+
+### Development
+
+- `tests/test_changes_0_9_0.py` and `js/test/changes-0.9.0.test.js`, with
+  the same tables, and the tables of `tests/test_changes_0_8_0.py` for the
+  ported parts; in JavaScript, on every golden and trap input, in 12
+  directions and with seven sets of options, the records of
+  `convertDetailed` join to `convert` (44,760 calls).
+- `js/tools/make-fixtures.py`: `convert_detailed` in full (`start`, `end`,
+  `alternatives`) and `skip_russian` on every golden and trap input; four
+  trap inputs (Russian passages and closing quotes after astral
+  characters, line ends, decomposed letters); the Russian words and
+  `REASONS` in the tables fixture; `isalnum` and `combining` in the
+  unicode fixture; a new fixture, `russian-<version>.json`, the 100
+  sentences of `evaluation/russian-2026-12/`. `tools/golden.py` writes the
+  keys of the short `convert_detailed` in sorted order (the golden files
+  are the same).
+- The golden files of 0.1.1 to 0.8.0 are made again from their tags
+  (`tools/golden.py --src`) with the 10 new inputs; their results on the
+  1300 are unchanged. JS fixtures under their 0.9.0 names (`git mv`);
+  `.gitleaks.toml` allows the trap fixture under that name.
+- The 0.8.0 tests that counted four names, read every row of the
+  classifier as 0.7.0 wrote it, expected a closing `ʻ` after `'` to come
+  out as it went in to Cyrillic, or read "every" golden input after c1276,
+  now count 24, leave the 20 rows to the 0.9.0 tests, expect `'`, or read
+  c1277-c1300.
+
 ## 0.8.0 — 2026-12-17
 
 A quote that closes a word after `o` or `g` is a quote, four official

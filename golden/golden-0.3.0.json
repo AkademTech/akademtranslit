@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
+ "inputs_sha256": "da709cb34fc5bbcf09138d0c129c9ee96575c2a2892eefc5fcf8aa13d2b2767f",
  "library_version": "0.3.0",
  "results": {
   "c0001": {
@@ -108400,6 +108400,2195 @@
      "boğ"
     ]
    ]
+  },
+  "c1301": {
+   "convert_from_cyrillic_to_cyrillic": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "convert_from_cyrillic_to_latin_1995": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "convert_from_cyrillic_to_latin_2026": "Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA",
+   "convert_from_latin_1995_to_cyrillic": "Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ",
+   "convert_from_latin_1995_to_latin_1995": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "convert_from_latin_1995_to_latin_2026": "Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA",
+   "convert_from_latin_2026_to_cyrillic": "Полсҳада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, СҲВЕЙСАРИЯ",
+   "convert_from_latin_2026_to_latin_1995": "Polsʼhada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SʼHVEYSARIYA",
+   "convert_from_latin_2026_to_latin_2026": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "fold_homoglyphs": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "is_cyrillic": false,
+   "normalize": "polshada vyetnamga fransiyaning sen pyer va mikelonda shveysariya",
+   "normalize_apostrophes_ascii": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "normalize_apostrophes_unicode": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Polshada",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Vyetnamga",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Fransiyaning",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Sen",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Pyer",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Mikelonda",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SHVEYSARIYA",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1111,
+    1108,
+    1115,
+    1104,
+    1097,
+    1100,
+    1097,
+    0,
+    1118,
+    1121,
+    1101,
+    1116,
+    1110,
+    1097,
+    1109,
+    1103,
+    1097,
+    0,
+    1102,
+    1114,
+    1097,
+    1110,
+    1115,
+    1105,
+    1121,
+    1097,
+    1110,
+    1105,
+    1110,
+    1103,
+    0,
+    1115,
+    1101,
+    1110,
+    1112,
+    1121,
+    1101,
+    1114,
+    0,
+    1118,
+    1097,
+    0,
+    1109,
+    1105,
+    1107,
+    1101,
+    1108,
+    1111,
+    1110,
+    1100,
+    1097,
+    0,
+    1115,
+    1104,
+    1118,
+    1101,
+    1121,
+    1115,
+    1097,
+    1114,
+    1105,
+    1121,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    25,
+    24,
+    21,
+    37,
+    11,
+    13,
+    11,
+    0,
+    31,
+    33,
+    14,
+    29,
+    23,
+    11,
+    22,
+    16,
+    11,
+    0,
+    15,
+    27,
+    11,
+    23,
+    28,
+    18,
+    33,
+    11,
+    23,
+    18,
+    23,
+    16,
+    0,
+    28,
+    14,
+    23,
+    25,
+    33,
+    14,
+    27,
+    0,
+    31,
+    11,
+    0,
+    22,
+    18,
+    20,
+    14,
+    21,
+    24,
+    23,
+    13,
+    11,
+    0,
+    37,
+    31,
+    14,
+    33,
+    28,
+    11,
+    27,
+    18,
+    33,
+    11
+   ],
+   "sort_key_latin_2026": [
+    27,
+    25,
+    22,
+    30,
+    18,
+    11,
+    13,
+    11,
+    0,
+    35,
+    37,
+    14,
+    33,
+    24,
+    11,
+    23,
+    16,
+    11,
+    0,
+    15,
+    29,
+    11,
+    24,
+    30,
+    19,
+    37,
+    11,
+    24,
+    19,
+    24,
+    16,
+    0,
+    30,
+    14,
+    24,
+    27,
+    37,
+    14,
+    29,
+    0,
+    35,
+    11,
+    0,
+    23,
+    19,
+    21,
+    14,
+    22,
+    25,
+    24,
+    13,
+    11,
+    0,
+    30,
+    18,
+    35,
+    14,
+    37,
+    30,
+    11,
+    29,
+    19,
+    37,
+    11
+   ],
+   "to_ascii": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "to_cyrillic": "Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ",
+   "to_latin_1995": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "to_latin_2026": "Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     0,
+     8,
+     "digraph",
+     "Polşada"
+    ],
+    [
+     58,
+     69,
+     "digraph",
+     "ŞVEYSARIYA"
+    ]
+   ]
+  },
+  "c1302": {
+   "convert_from_cyrillic_to_cyrillic": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_cyrillic_to_latin_1995": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_cyrillic_to_latin_2026": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_latin_1995_to_cyrillic": "Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван",
+   "convert_from_latin_1995_to_latin_1995": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_latin_1995_to_latin_2026": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_latin_2026_to_cyrillic": "Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван",
+   "convert_from_latin_2026_to_latin_1995": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "convert_from_latin_2026_to_latin_2026": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "fold_homoglyphs": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "is_cyrillic": false,
+   "normalize": "angilya belarus belgiya maldiv malta mayotta myanma pitkern reyunon salvador syerra leone tayvan",
+   "normalize_apostrophes_ascii": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "normalize_apostrophes_unicode": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Angilya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Belarus",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Belgiya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Maldiv",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Malta",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Mayotta",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Myanma",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Pitkern",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Reyunon",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Salvador",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Syerra",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Leone",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Tayvan",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1097,
+    1110,
+    1103,
+    1105,
+    1108,
+    1121,
+    1097,
+    0,
+    1098,
+    1101,
+    1108,
+    1097,
+    1114,
+    1117,
+    1115,
+    0,
+    1098,
+    1101,
+    1108,
+    1103,
+    1105,
+    1121,
+    1097,
+    0,
+    1109,
+    1097,
+    1108,
+    1100,
+    1105,
+    1118,
+    0,
+    1109,
+    1097,
+    1108,
+    1116,
+    1097,
+    0,
+    1109,
+    1097,
+    1121,
+    1111,
+    1116,
+    1116,
+    1097,
+    0,
+    1109,
+    1121,
+    1097,
+    1110,
+    1109,
+    1097,
+    0,
+    1112,
+    1105,
+    1116,
+    1107,
+    1101,
+    1114,
+    1110,
+    0,
+    1114,
+    1101,
+    1121,
+    1117,
+    1110,
+    1111,
+    1110,
+    0,
+    1115,
+    1097,
+    1108,
+    1118,
+    1097,
+    1100,
+    1111,
+    1114,
+    0,
+    1115,
+    1121,
+    1101,
+    1114,
+    1114,
+    1097,
+    1108,
+    1101,
+    1111,
+    1110,
+    1101,
+    0,
+    1116,
+    1097,
+    1121,
+    1118,
+    1097,
+    1110
+   ],
+   "sort_key_latin_1995": [
+    11,
+    23,
+    16,
+    18,
+    21,
+    33,
+    11,
+    0,
+    12,
+    14,
+    21,
+    11,
+    27,
+    30,
+    28,
+    0,
+    12,
+    14,
+    21,
+    16,
+    18,
+    33,
+    11,
+    0,
+    22,
+    11,
+    21,
+    13,
+    18,
+    31,
+    0,
+    22,
+    11,
+    21,
+    29,
+    11,
+    0,
+    22,
+    11,
+    33,
+    24,
+    29,
+    29,
+    11,
+    0,
+    22,
+    33,
+    11,
+    23,
+    22,
+    11,
+    0,
+    25,
+    18,
+    29,
+    20,
+    14,
+    27,
+    23,
+    0,
+    27,
+    14,
+    33,
+    30,
+    23,
+    24,
+    23,
+    0,
+    28,
+    11,
+    21,
+    31,
+    11,
+    13,
+    24,
+    27,
+    0,
+    28,
+    33,
+    14,
+    27,
+    27,
+    11,
+    21,
+    14,
+    24,
+    23,
+    14,
+    0,
+    29,
+    11,
+    33,
+    31,
+    11,
+    23
+   ],
+   "sort_key_latin_2026": [
+    11,
+    24,
+    16,
+    19,
+    22,
+    37,
+    11,
+    0,
+    12,
+    14,
+    22,
+    11,
+    29,
+    34,
+    30,
+    0,
+    12,
+    14,
+    22,
+    16,
+    19,
+    37,
+    11,
+    0,
+    23,
+    11,
+    22,
+    13,
+    19,
+    35,
+    0,
+    23,
+    11,
+    22,
+    33,
+    11,
+    0,
+    23,
+    11,
+    37,
+    25,
+    33,
+    33,
+    11,
+    0,
+    23,
+    37,
+    11,
+    24,
+    23,
+    11,
+    0,
+    27,
+    19,
+    33,
+    21,
+    14,
+    29,
+    24,
+    0,
+    29,
+    14,
+    37,
+    34,
+    24,
+    25,
+    24,
+    0,
+    30,
+    11,
+    22,
+    35,
+    11,
+    13,
+    25,
+    29,
+    0,
+    30,
+    37,
+    14,
+    29,
+    29,
+    11,
+    22,
+    14,
+    25,
+    24,
+    14,
+    0,
+    33,
+    11,
+    37,
+    35,
+    11,
+    24
+   ],
+   "to_ascii": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "to_cyrillic": "Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван",
+   "to_latin_1995": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "to_latin_2026": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1303": {
+   "convert_from_cyrillic_to_cyrillic": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_cyrillic_to_latin_1995": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_cyrillic_to_latin_2026": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_latin_1995_to_cyrillic": "Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.",
+   "convert_from_latin_1995_to_latin_1995": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_latin_1995_to_latin_2026": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_latin_2026_to_cyrillic": "Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.",
+   "convert_from_latin_2026_to_latin_1995": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "convert_from_latin_2026_to_latin_2026": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "fold_homoglyphs": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "is_cyrillic": false,
+   "normalize": "men oroli men oroli men orolida men oroldan qaytdim men ham",
+   "normalize_apostrophes_ascii": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "normalize_apostrophes_unicode": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Men",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oroli",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "MEN",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "OROLI",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Men",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "orolida",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Men",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oroldan",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "qaytdim",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "men",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ham",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1101,
+    1110,
+    0,
+    1111,
+    1114,
+    1111,
+    1108,
+    1105,
+    0,
+    1109,
+    1101,
+    1110,
+    0,
+    1111,
+    1114,
+    1111,
+    1108,
+    1105,
+    0,
+    1109,
+    1101,
+    1110,
+    0,
+    1111,
+    1114,
+    1111,
+    1108,
+    1105,
+    1100,
+    1097,
+    0,
+    1109,
+    1101,
+    1110,
+    0,
+    1111,
+    1114,
+    1111,
+    1108,
+    1100,
+    1097,
+    1110,
+    0,
+    1113,
+    1097,
+    1121,
+    1116,
+    1100,
+    1105,
+    1109,
+    0,
+    1109,
+    1101,
+    1110,
+    0,
+    1104,
+    1097,
+    1109
+   ],
+   "sort_key_latin_1995": [
+    22,
+    14,
+    23,
+    0,
+    24,
+    27,
+    24,
+    21,
+    18,
+    0,
+    22,
+    14,
+    23,
+    0,
+    24,
+    27,
+    24,
+    21,
+    18,
+    0,
+    22,
+    14,
+    23,
+    0,
+    24,
+    27,
+    24,
+    21,
+    18,
+    13,
+    11,
+    0,
+    22,
+    14,
+    23,
+    0,
+    24,
+    27,
+    24,
+    21,
+    13,
+    11,
+    23,
+    0,
+    26,
+    11,
+    33,
+    29,
+    13,
+    18,
+    22,
+    0,
+    22,
+    14,
+    23,
+    0,
+    17,
+    11,
+    22
+   ],
+   "sort_key_latin_2026": [
+    23,
+    14,
+    24,
+    0,
+    25,
+    29,
+    25,
+    22,
+    19,
+    0,
+    23,
+    14,
+    24,
+    0,
+    25,
+    29,
+    25,
+    22,
+    19,
+    0,
+    23,
+    14,
+    24,
+    0,
+    25,
+    29,
+    25,
+    22,
+    19,
+    13,
+    11,
+    0,
+    23,
+    14,
+    24,
+    0,
+    25,
+    29,
+    25,
+    22,
+    13,
+    11,
+    24,
+    0,
+    28,
+    11,
+    37,
+    33,
+    13,
+    19,
+    23,
+    0,
+    23,
+    14,
+    24,
+    0,
+    18,
+    11,
+    23
+   ],
+   "to_ascii": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "to_cyrillic": "Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.",
+   "to_latin_1995": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "to_latin_2026": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1304": {
+   "convert_from_cyrillic_to_cyrillic": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_cyrillic_to_latin_1995": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_cyrillic_to_latin_2026": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_latin_1995_to_cyrillic": "Полşа, Şвейсарияда, Şпицберген ва Ян-Маен, Херд ва Макдоналдга",
+   "convert_from_latin_1995_to_latin_1995": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_latin_1995_to_latin_2026": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_latin_2026_to_cyrillic": "Полша, Швейсарияда, Шпицберген ва Ян-Маен, Херд ва Макдоналдга",
+   "convert_from_latin_2026_to_latin_1995": "Polsha, Shveysariyada, Shpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "convert_from_latin_2026_to_latin_2026": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "fold_homoglyphs": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "is_cyrillic": false,
+   "normalize": "polsha shveysariyada shpitsbergen va yan mayen xerd va makdonaldga",
+   "normalize_apostrophes_ascii": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "normalize_apostrophes_unicode": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Polşa",
+     "latin_2026"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Şveysariyada",
+     "latin_2026"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Şpitsbergen",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Yan",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Mayen",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Xerd",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Makdonaldga",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1111,
+    1108,
+    1351,
+    1097,
+    0,
+    1351,
+    1118,
+    1101,
+    1121,
+    1115,
+    1097,
+    1114,
+    1105,
+    1121,
+    1097,
+    1100,
+    1097,
+    0,
+    1351,
+    1112,
+    1105,
+    1116,
+    1115,
+    1098,
+    1101,
+    1114,
+    1103,
+    1101,
+    1110,
+    0,
+    1118,
+    1097,
+    0,
+    1121,
+    1097,
+    1110,
+    1109,
+    1097,
+    1121,
+    1101,
+    1110,
+    0,
+    1120,
+    1101,
+    1114,
+    1100,
+    0,
+    1118,
+    1097,
+    0,
+    1109,
+    1097,
+    1107,
+    1100,
+    1111,
+    1110,
+    1097,
+    1108,
+    1100,
+    1103,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    25,
+    24,
+    21,
+    1351,
+    11,
+    0,
+    1351,
+    31,
+    14,
+    33,
+    28,
+    11,
+    27,
+    18,
+    33,
+    11,
+    13,
+    11,
+    0,
+    1351,
+    25,
+    18,
+    29,
+    28,
+    12,
+    14,
+    27,
+    16,
+    14,
+    23,
+    0,
+    31,
+    11,
+    0,
+    33,
+    11,
+    23,
+    22,
+    11,
+    33,
+    14,
+    23,
+    0,
+    32,
+    14,
+    27,
+    13,
+    0,
+    31,
+    11,
+    0,
+    22,
+    11,
+    20,
+    13,
+    24,
+    23,
+    11,
+    21,
+    13,
+    16,
+    11
+   ],
+   "sort_key_latin_2026": [
+    27,
+    25,
+    22,
+    31,
+    11,
+    0,
+    31,
+    35,
+    14,
+    37,
+    30,
+    11,
+    29,
+    19,
+    37,
+    11,
+    13,
+    11,
+    0,
+    31,
+    27,
+    19,
+    33,
+    30,
+    12,
+    14,
+    29,
+    16,
+    14,
+    24,
+    0,
+    35,
+    11,
+    0,
+    37,
+    11,
+    24,
+    23,
+    11,
+    37,
+    14,
+    24,
+    0,
+    36,
+    14,
+    29,
+    13,
+    0,
+    35,
+    11,
+    0,
+    23,
+    11,
+    21,
+    13,
+    25,
+    24,
+    11,
+    22,
+    13,
+    16,
+    11
+   ],
+   "to_ascii": "Polsha, Shveysariyada, Shpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "to_cyrillic": "Полша, Швейсарияда, Шпицберген ва Ян-Маен, Херд ва Макдоналдга",
+   "to_latin_1995": "Polsha, Shveysariyada, Shpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "to_latin_2026": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "validate_cyrillic": [
+    [
+     0,
+     5,
+     "latin-2026-word",
+     "Полша"
+    ],
+    [
+     7,
+     19,
+     "latin-2026-word",
+     "Швейсарияда"
+    ],
+    [
+     21,
+     32,
+     "latin-2026-word",
+     "Шпицберген"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "latin-2026-word",
+     "Polsha"
+    ],
+    [
+     7,
+     19,
+     "latin-2026-word",
+     "Shveysariyada"
+    ],
+    [
+     21,
+     32,
+     "latin-2026-word",
+     "Shpitsbergen"
+    ]
+   ],
+   "validate_latin_2026": []
+  },
+  "c1305": {
+   "convert_from_cyrillic_to_cyrillic": "malta va polsha, Polshax",
+   "convert_from_cyrillic_to_latin_1995": "malta va polsha, Polshax",
+   "convert_from_cyrillic_to_latin_2026": "malta va polşa, Polşax",
+   "convert_from_latin_1995_to_cyrillic": "малта ва полша, Полшах",
+   "convert_from_latin_1995_to_latin_1995": "malta va polsha, Polshax",
+   "convert_from_latin_1995_to_latin_2026": "malta va polşa, Polşax",
+   "convert_from_latin_2026_to_cyrillic": "малта ва полсҳа, Полсҳах",
+   "convert_from_latin_2026_to_latin_1995": "malta va polsʼha, Polsʼhax",
+   "convert_from_latin_2026_to_latin_2026": "malta va polsha, Polshax",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "malta va polsha, Polshax",
+   "fold_homoglyphs": "malta va polsha, Polshax",
+   "is_cyrillic": false,
+   "normalize": "malta va polsha polshax",
+   "normalize_apostrophes_ascii": "malta va polsha, Polshax",
+   "normalize_apostrophes_unicode": "malta va polsha, Polshax",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "malta",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "polsha",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Polshax",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "malta va polsha, Polshax",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1108,
+    1116,
+    1097,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1111,
+    1108,
+    1115,
+    1104,
+    1097,
+    0,
+    1112,
+    1111,
+    1108,
+    1115,
+    1104,
+    1097,
+    1120
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    21,
+    29,
+    11,
+    0,
+    31,
+    11,
+    0,
+    25,
+    24,
+    21,
+    37,
+    11,
+    0,
+    25,
+    24,
+    21,
+    37,
+    11,
+    32
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    22,
+    33,
+    11,
+    0,
+    35,
+    11,
+    0,
+    27,
+    25,
+    22,
+    30,
+    18,
+    11,
+    0,
+    27,
+    25,
+    22,
+    30,
+    18,
+    11,
+    36
+   ],
+   "to_ascii": "malta va polsha, Polshax",
+   "to_cyrillic": "малта ва полша, Полшах",
+   "to_latin_1995": "malta va polsha, Polshax",
+   "to_latin_2026": "malta va polşa, Polşax",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     9,
+     15,
+     "digraph",
+     "polşa"
+    ],
+    [
+     17,
+     24,
+     "digraph",
+     "Polşax"
+    ]
+   ]
+  },
+  "c1306": {
+   "convert_from_cyrillic_to_cyrillic": "'bogʻ dedi",
+   "convert_from_cyrillic_to_latin_1995": "'bogʻ dedi",
+   "convert_from_cyrillic_to_latin_2026": "'boğ dedi",
+   "convert_from_latin_1995_to_cyrillic": "'боғ деди",
+   "convert_from_latin_1995_to_latin_1995": "'bogʻ dedi",
+   "convert_from_latin_1995_to_latin_2026": "'boğ dedi",
+   "convert_from_latin_2026_to_cyrillic": "'боғ деди",
+   "convert_from_latin_2026_to_latin_1995": "'bogʻ dedi",
+   "convert_from_latin_2026_to_latin_2026": "'bogʻ dedi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'bogʻ dedi",
+   "fold_homoglyphs": "'bogʻ dedi",
+   "is_cyrillic": false,
+   "normalize": "bog dedi",
+   "normalize_apostrophes_ascii": "'bog' dedi",
+   "normalize_apostrophes_unicode": "'bogʻ dedi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "bogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "'bogʻ dedi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "bog dedi",
+   "to_cyrillic": "'боғ деди",
+   "to_latin_1995": "'bogʻ dedi",
+   "to_latin_2026": "'boğ dedi",
+   "validate_cyrillic": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "boğ"
+    ]
+   ]
+  },
+  "c1307": {
+   "convert_from_cyrillic_to_cyrillic": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "convert_from_cyrillic_to_latin_1995": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "convert_from_cyrillic_to_latin_2026": "‘maʼnö, ’toğ va `toğ",
+   "convert_from_latin_1995_to_cyrillic": "‘маънў, ’тоғ ва `тоғ",
+   "convert_from_latin_1995_to_latin_1995": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "convert_from_latin_1995_to_latin_2026": "‘maʼnö, ’toğ va `toğ",
+   "convert_from_latin_2026_to_cyrillic": "‘маънў, ’тоғ ва `тоғ",
+   "convert_from_latin_2026_to_latin_1995": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "convert_from_latin_2026_to_latin_2026": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "fold_homoglyphs": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "is_cyrillic": false,
+   "normalize": "mano tog va tog",
+   "normalize_apostrophes_ascii": "‘ma'no', ’tog' va `tog'",
+   "normalize_apostrophes_unicode": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "‘",
+     null
+    ],
+    [
+     "maʼnoʻ",
+     "latin_1995"
+    ],
+    [
+     ", ’",
+     null
+    ],
+    [
+     "togʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " `",
+     null
+    ],
+    [
+     "togʻ",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "‘maʼnoʻ, ’togʻ va `togʻ",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1110,
+    1111,
+    0,
+    1116,
+    1111,
+    1103,
+    0,
+    1118,
+    1097,
+    0,
+    1116,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    23,
+    35,
+    0,
+    29,
+    24,
+    36,
+    0,
+    31,
+    11,
+    0,
+    29,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    24,
+    25,
+    0,
+    33,
+    25,
+    16,
+    0,
+    35,
+    11,
+    0,
+    33,
+    25,
+    16
+   ],
+   "to_ascii": "mano, tog va tog",
+   "to_cyrillic": "‘маънў, ’тоғ ва `тоғ",
+   "to_latin_1995": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "to_latin_2026": "‘maʼnö, ’toğ va `toğ",
+   "validate_cyrillic": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "маънў"
+    ],
+    [
+     10,
+     14,
+     "latin-1995-word",
+     "тоғ"
+    ],
+    [
+     19,
+     23,
+     "latin-1995-word",
+     "тоғ"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "maʼnö"
+    ],
+    [
+     10,
+     14,
+     "latin-1995-word",
+     "toğ"
+    ],
+    [
+     19,
+     23,
+     "latin-1995-word",
+     "toğ"
+    ]
+   ]
+  },
+  "c1308": {
+   "convert_from_cyrillic_to_cyrillic": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "convert_from_cyrillic_to_latin_1995": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "convert_from_cyrillic_to_latin_2026": "ʼboğ, boğ va 'boğ.",
+   "convert_from_latin_1995_to_cyrillic": "ъбоғ, боғ ва 'боғ.",
+   "convert_from_latin_1995_to_latin_1995": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "convert_from_latin_1995_to_latin_2026": "ʼboğ, boğ va 'boğ.",
+   "convert_from_latin_2026_to_cyrillic": "ъбоғ, боғ ва 'боғ.",
+   "convert_from_latin_2026_to_latin_1995": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "convert_from_latin_2026_to_latin_2026": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ʻbogʻ, bogʻ va 'bogʼ.",
+   "fold_homoglyphs": "ʻbogʻ, bogʻ va 'bogʼ.",
+   "is_cyrillic": false,
+   "normalize": "bog bog va bog",
+   "normalize_apostrophes_ascii": "ʻbog', bog' va 'bog'.",
+   "normalize_apostrophes_unicode": "ʻbogʻ, bogʻ va 'bogʻ.",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ʻbogʻ",
+     "latin_1995"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "bogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "bogʼ",
+     "latin_1995"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "ʻbogʻ, bogʻ va 'bogʼ.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1118,
+    1097,
+    0,
+    1098,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    12,
+    24,
+    36,
+    0,
+    31,
+    11,
+    0,
+    12,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    12,
+    25,
+    16,
+    0,
+    35,
+    11,
+    0,
+    12,
+    25,
+    16
+   ],
+   "to_ascii": "bog, bog va bog.",
+   "to_cyrillic": "ъбоғ, боғ ва 'боғ.",
+   "to_latin_1995": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "to_latin_2026": "ʼboğ, boğ va 'boğ.",
+   "validate_cyrillic": [
+    [
+     0,
+     5,
+     "latin-1995-word",
+     "ъбоғ"
+    ],
+    [
+     7,
+     11,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     16,
+     20,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "wrong-mark",
+     "ʼbogʻ"
+    ],
+    [
+     16,
+     20,
+     "wrong-mark",
+     "bogʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "latin-1995-word",
+     "ʼboğ"
+    ],
+    [
+     7,
+     11,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     16,
+     20,
+     "latin-1995-word",
+     "boğ"
+    ]
+   ]
+  },
+  "c1309": {
+   "convert_from_cyrillic_to_cyrillic": "2017 йил 25 декабрдаги",
+   "convert_from_cyrillic_to_latin_1995": "2017 yil 25 dekabrdagi",
+   "convert_from_cyrillic_to_latin_2026": "2017 yil 25 dekabrdagi",
+   "convert_from_latin_1995_to_cyrillic": "2017 йил 25 декабрдаги",
+   "convert_from_latin_1995_to_latin_1995": "2017 йил 25 декабрдаги",
+   "convert_from_latin_1995_to_latin_2026": "2017 йил 25 декабрдаги",
+   "convert_from_latin_2026_to_cyrillic": "2017 йил 25 декабрдаги",
+   "convert_from_latin_2026_to_latin_1995": "2017 йил 25 декабрдаги",
+   "convert_from_latin_2026_to_latin_2026": "2017 йил 25 декабрдаги",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "2017 yil 25 dekabrdagi",
+   "fold_homoglyphs": "2017 йил 25 декабрдаги",
+   "is_cyrillic": true,
+   "normalize": "2017 yil 25 dekabrdagi",
+   "normalize_apostrophes_ascii": "2017 йил 25 декабрдаги",
+   "normalize_apostrophes_unicode": "2017 йил 25 декабрдаги",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "2017 ",
+     null
+    ],
+    [
+     "йил",
+     "cyrillic"
+    ],
+    [
+     " 25 ",
+     null
+    ],
+    [
+     "декабрдаги",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "2017 йил 25 декабрдаги",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    3,
+    1,
+    2,
+    8,
+    0,
+    21,
+    20,
+    23,
+    0,
+    3,
+    6,
+    0,
+    15,
+    16,
+    22,
+    11,
+    12,
+    28,
+    15,
+    11,
+    14,
+    20
+   ],
+   "sort_key_latin_1995": [
+    3,
+    1,
+    2,
+    8,
+    0,
+    2081,
+    2080,
+    2083,
+    0,
+    3,
+    6,
+    0,
+    2076,
+    2077,
+    2082,
+    2072,
+    2073,
+    2088,
+    2076,
+    2072,
+    2075,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    3,
+    1,
+    2,
+    8,
+    0,
+    2081,
+    2080,
+    2083,
+    0,
+    3,
+    6,
+    0,
+    2076,
+    2077,
+    2082,
+    2072,
+    2073,
+    2088,
+    2076,
+    2072,
+    2075,
+    2080
+   ],
+   "to_ascii": "2017 yil 25 dekabrdagi",
+   "to_cyrillic": "2017 йил 25 декабрдаги",
+   "to_latin_1995": "2017 yil 25 dekabrdagi",
+   "to_latin_2026": "2017 yil 25 dekabrdagi",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     5,
+     8,
+     "cyrillic-word",
+     "yil"
+    ],
+    [
+     12,
+     22,
+     "cyrillic-word",
+     "dekabrdagi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     5,
+     8,
+     "cyrillic-word",
+     "yil"
+    ],
+    [
+     12,
+     22,
+     "cyrillic-word",
+     "dekabrdagi"
+    ]
+   ]
+  },
+  "c1310": {
+   "convert_from_cyrillic_to_cyrillic": "1991-yil 1-sentabr",
+   "convert_from_cyrillic_to_latin_1995": "1991-yil 1-sentabr",
+   "convert_from_cyrillic_to_latin_2026": "1991-yil 1-sentabr",
+   "convert_from_latin_1995_to_cyrillic": "1991-йил 1-сентабр",
+   "convert_from_latin_1995_to_latin_1995": "1991-yil 1-sentabr",
+   "convert_from_latin_1995_to_latin_2026": "1991-yil 1-sentabr",
+   "convert_from_latin_2026_to_cyrillic": "1991-йил 1-сентабр",
+   "convert_from_latin_2026_to_latin_1995": "1991-yil 1-sentabr",
+   "convert_from_latin_2026_to_latin_2026": "1991-yil 1-sentabr",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "1991-yil 1-sentabr",
+   "fold_homoglyphs": "1991-yil 1-sentabr",
+   "is_cyrillic": false,
+   "normalize": "1991 yil 1 sentabr",
+   "normalize_apostrophes_ascii": "1991-yil 1-sentabr",
+   "normalize_apostrophes_unicode": "1991-yil 1-sentabr",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "1991-",
+     null
+    ],
+    [
+     "yil",
+     "latin"
+    ],
+    [
+     " 1-",
+     null
+    ],
+    [
+     "sentabr",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "1991-yil 1-sentabr",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    2,
+    10,
+    10,
+    2,
+    1121,
+    1105,
+    1108,
+    0,
+    2,
+    1115,
+    1101,
+    1110,
+    1116,
+    1097,
+    1098,
+    1114
+   ],
+   "sort_key_latin_1995": [
+    2,
+    10,
+    10,
+    2,
+    33,
+    18,
+    21,
+    0,
+    2,
+    28,
+    14,
+    23,
+    29,
+    11,
+    12,
+    27
+   ],
+   "sort_key_latin_2026": [
+    2,
+    10,
+    10,
+    2,
+    37,
+    19,
+    22,
+    0,
+    2,
+    30,
+    14,
+    24,
+    33,
+    11,
+    12,
+    29
+   ],
+   "to_ascii": "1991-yil 1-sentabr",
+   "to_cyrillic": "1991-йил 1-сентабр",
+   "to_latin_1995": "1991-yil 1-sentabr",
+   "to_latin_2026": "1991-yil 1-sentabr",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.11",

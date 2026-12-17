@@ -31,6 +31,14 @@ C. ``dates``: ``convert``, ``to_latin``, ``to_cyrillic`` and
    ``True`` or ``False`` (``TypeError``). The command line has ``convert
    --no-dates`` (test_cli.py).
 
+D. The JavaScript port has ``russian_spans``, ``skip_russian`` and
+   ``convert_detailed`` (``js/test/changes-0.9.0.test.js``); the Python
+   library is as 0.8.0 has them.
+
+E. The golden file: 10 new inputs (c1301-c1310, tagged ``names-0.9.0``,
+   ``closing-quote-0.9.0``, ``dates-0.9.0``) and the fields
+   ``convert_nodates_to_*``; on the 1300 inputs of 0.8.0, no field differs.
+
 ``js/test/changes-0.9.0.test.js`` has the same tables for the JavaScript
 port.
 """
@@ -378,3 +386,80 @@ def test_dates_takes_true_or_false(value):
             call()
     with pytest.raises(TypeError):
         convert("", dates=value)  # checked before the text is looked at
+
+
+# --- E: the golden file ------------------------------------------------------------------------
+
+NEW_GOLDEN_TAGS = {"names-0.9.0": 5, "closing-quote-0.9.0": 3, "dates-0.9.0": 2}
+
+#: The fields that 0.9.0 adds.
+NODATES_FIELDS = {"convert_nodates_to_cyrillic", "convert_nodates_to_latin_1995", "convert_nodates_to_latin_2026"}
+
+
+def _golden(name: str) -> dict:
+    import json
+
+    return json.loads((REPO / "golden" / name).read_bytes().decode("utf-8"))
+
+
+def test_the_new_golden_inputs():
+    cases = _golden("inputs.json")["cases"]
+    new = [case for case in cases if int(case["id"][1:]) > 1300]
+    assert [case["id"] for case in new] == [f"c{n}" for n in range(1301, 1311)]
+    assert {tag: sum(tag in case["tags"] for case in new) for tag in NEW_GOLDEN_TAGS} == NEW_GOLDEN_TAGS
+    assert all(len(case["tags"]) == 2 for case in new)
+
+
+def test_golden_0_9_0_is_0_8_0_on_the_old_inputs():
+    """The 37 fields of 0.8.0 on c0001-c1300: no change (A, B and C touch
+    none of them); the 10 new inputs and the 3 new fields are where 0.9.0
+    differs."""
+    old, new = _golden("golden-0.8.0.json"), _golden("golden-0.9.0.json")
+    assert (old["rules_version"], new["rules_version"]) == (
+        "uz-2026-alphabet+project-2026.12.5", "uz-2026-alphabet+project-2026.12.6"
+    )
+    for n in range(1, 1301):
+        case_id = f"c{n:04d}"
+        row = new["results"][case_id]
+        assert {field: row[field] for field in old["results"][case_id]} == old["results"][case_id], case_id
+    fields = set(next(iter(new["results"].values())))
+    assert fields - set(next(iter(old["results"].values()))) == NODATES_FIELDS
+
+
+def test_the_new_inputs_differ_from_0_8_0_where_a_and_b_say():
+    """On c1301-c1310, 0.9.0 differs from 0.8.0 only in what is written in
+    Cyrillic from Latin, and in the Cyrillic suggestion of validate for a
+    name in latin_2026 (c1304: Polşa); the homographs (c1305) and the dates
+    (c1309, c1310, C changes no default) not at all."""
+    old, new = _golden("golden-0.8.0.json"), _golden("golden-0.9.0.json")
+    changed = {}
+    for n in range(1301, 1311):
+        case_id = f"c{n:04d}"
+        a, b = old["results"][case_id], new["results"][case_id]
+        fields = sorted(field for field in a if a[field] != b[field])
+        if fields:
+            changed[case_id] = fields
+    cyrillic = [
+        "convert_detailed_to_cyrillic", "convert_fold_to_cyrillic", "convert_from_latin_1995_to_cyrillic",
+        "convert_from_latin_2026_to_cyrillic", "to_cyrillic",
+    ]
+    assert changed == {
+        "c1301": cyrillic, "c1302": cyrillic, "c1303": cyrillic, "c1304": sorted(cyrillic + ["validate_cyrillic"]),
+        "c1306": cyrillic, "c1307": cyrillic, "c1308": cyrillic,
+    }
+
+
+def test_the_new_golden_fields():
+    results = _golden("golden-0.9.0.json")["results"]
+    assert results["c1309"]["convert_nodates_to_latin_1995"] == "2017 yil 25 dekabrdagi"
+    assert results["c1309"]["to_latin_1995"] == "2017-yil 25-dekabrdagi"
+    assert results["c1310"]["convert_nodates_to_cyrillic"] == "1991-йил 1-сентябрь"
+    assert results["c1310"]["to_cyrillic"] == "1991 йил 1 сентябрь"
+    assert results["c1306"]["to_cyrillic"] == "'бог' деди"
+    assert results["c1301"]["to_cyrillic"] == "Польшада, Вьетнамга, Франциянинг, Сен-Пьер ва Микелонда, ШВЕЙЦАРИЯ"
+    # dates=False changes only inputs with a date that changes script.
+    for case_id, row in results.items():
+        for target in ("cyrillic", "latin_1995", "latin_2026"):
+            same = "to_cyrillic" if target == CYRILLIC else f"to_{target}"
+            if row[f"convert_nodates_to_{target}"] != row[same]:
+                assert any(ch.isdigit() for ch in row[same]), case_id

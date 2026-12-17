@@ -28,7 +28,9 @@ inputs. A library with ``convert_detailed`` (0.8.0 on) also gets
 ``convert_fold_to_*`` (``convert(text, target=..., fold=True)``),
 ``russian_spans`` (``[[start, end], ...]``) and ``convert_detailed_to_*``
 (``convert_detailed(text, target=...)`` in short, :func:`detailed`), still
-schema 2. Any other library gets schema 1 with
+schema 2. A library whose ``convert`` takes ``dates`` (0.9.0 on) also gets
+``convert_nodates_to_*`` (``convert(text, target=..., dates=False)``).
+Any other library gets schema 1 with
 the fields it always had, so ``--src`` with an older release's ``src/``
 rewrites that release's file byte for byte when an input is added.
 
@@ -161,7 +163,20 @@ def fields() -> dict:
                 out[f"{DETAILED_FIELD_PREFIX}{target}"] = (
                     lambda text, t=target: detailed(lib.convert_detailed(text, target=t))
                 )
+        if _takes(lib.convert, "dates"):
+            # 0.9.0: convert without the separators of dates.
+            for target in ORTHOGRAPHIES:
+                out[f"convert_nodates_to_{target}"] = (
+                    lambda text, t=target: lib.convert(text, target=t, dates=False)
+                )
     return out
+
+
+def _takes(func, name: str) -> bool:
+    """True if ``func`` has a parameter ``name`` (0.9.0: ``convert``'s ``dates``)."""
+    import inspect
+
+    return name in inspect.signature(func).parameters
 
 
 def detailed(words: list) -> dict:
