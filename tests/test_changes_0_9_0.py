@@ -23,6 +23,14 @@ B. The closing quote in Cyrillic: converting to Cyrillic, a quote that
    0.8.0 has them. ``convert_detailed``: the record keeps ``closing-quote``,
    its result and the other forms end in the new mark.
 
+C. ``dates``: ``convert``, ``to_latin``, ``to_cyrillic`` and
+   ``convert_detailed`` take ``dates=True``; ``False`` does not run
+   ``rules.dates``, so the separator after the number of a year or a day
+   of the month stays as the source has it (``2017 йил 25 декабрдаги`` ->
+   ``2017 yil 25 dekabrdagi``, not ``2017-yil 25-dekabrdagi``). Only
+   ``True`` or ``False`` (``TypeError``). The command line has ``convert
+   --no-dates`` (test_cli.py).
+
 ``js/test/changes-0.9.0.test.js`` has the same tables for the JavaScript
 port.
 """
@@ -307,3 +315,66 @@ def test_convert_detailed_the_record_of_the_word():
             words = convert_detailed(text, source, CYRILLIC)
             assert "".join(w.result for w in words) == convert(text, source, CYRILLIC)
             assert all(w.result not in w.alternatives for w in words)
+
+
+# --- C: dates ---------------------------------------------------------------------------------
+
+# (text, source, target, dates=True, dates=False).
+DATES = [
+    ("2017 йил 25 декабрдаги", CYRILLIC, LATIN_1995, "2017-yil 25-dekabrdagi", "2017 yil 25 dekabrdagi"),
+    ("2017 йил 25 декабрдаги", "auto", LATIN_2026, "2017-yil 25-dekabrdagi", "2017 yil 25 dekabrdagi"),
+    ("1991-yil 1-sentabr", LATIN_1995, CYRILLIC, "1991 йил 1 сентябрь", "1991-йил 1-сентябрь"),
+    ("1991-yil 1-sentabr", "auto", CYRILLIC, "1991 йил 1 сентябрь", "1991-йил 1-сентябрь"),
+    ("1991-yilning 1-sentabri", LATIN_2026, CYRILLIC, "1991 йилнинг 1 сентябри", "1991-йилнинг 1-сентябри"),
+    ("1956\N{NO-BREAK SPACE}йил 22\N{NO-BREAK SPACE}сентябрь", CYRILLIC, LATIN_1995,
+     "1956\N{NON-BREAKING HYPHEN}yil 22\N{NON-BREAKING HYPHEN}sentabr",
+     "1956\N{NO-BREAK SPACE}yil 22\N{NO-BREAK SPACE}sentabr"),
+    # A known limitation of the rule (README): a year that is no date's.
+    ("2000 йил давомида", CYRILLIC, LATIN_1995, "2000-yil davomida", "2000 yil davomida"),
+]
+
+# (text, source, target): no date, or one that does not change script: the same either way.
+NO_DATES = [
+    ("Ilmiy jurnal, 12-son", "auto", LATIN_2026),
+    ("2026 yil", LATIN_1995, LATIN_2026),
+    ("Тошкент шаҳри", CYRILLIC, LATIN_1995),
+    ("Oʻzbekiston Respublikasi", LATIN_1995, CYRILLIC),
+    ("Davomida 2000 kishi", LATIN_1995, CYRILLIC),
+]
+
+
+@pytest.mark.parametrize("text, source, target, with_dates, without", DATES)
+def test_dates(text, source, target, with_dates, without):
+    assert convert(text, source, target) == with_dates
+    assert convert(text, source, target, dates=True) == with_dates
+    assert convert(text, source, target, dates=False) == without
+    for dates in (True, False):
+        words = convert_detailed(text, source, target, dates=dates)
+        assert "".join(w.result for w in words) == convert(text, source, target, dates=dates)
+
+
+@pytest.mark.parametrize("text, source, target", NO_DATES)
+def test_no_date_no_difference(text, source, target):
+    assert convert(text, source, target, dates=False) == convert(text, source, target)
+
+
+def test_dates_in_to_latin_and_to_cyrillic():
+    assert to_latin("2017 йил 25 декабрдаги", LATIN_1995) == "2017-yil 25-dekabrdagi"
+    assert to_latin("2017 йил 25 декабрдаги", LATIN_1995, dates=False) == "2017 yil 25 dekabrdagi"
+    assert to_latin("2017 йил 25 декабрдаги", dates=False) == "2017 yil 25 dekabrdagi"
+    assert to_cyrillic("1991-yil 1-sentabr", dates=False) == "1991-йил 1-сентябрь"
+    assert to_cyrillic("1991-yil 1-sentabr", lexicon=False, dates=False) == "1991-йил 1-сентябрь"
+
+
+@pytest.mark.parametrize("value", [None, 0, 1, "False", [], "yes"])
+def test_dates_takes_true_or_false(value):
+    for call in (
+        lambda: convert("1991-yil", target=CYRILLIC, dates=value),
+        lambda: convert_detailed("1991-yil", target=CYRILLIC, dates=value),
+        lambda: to_latin("1991 йил", dates=value),
+        lambda: to_cyrillic("1991-yil", dates=value),
+    ):
+        with pytest.raises(TypeError, match="dates must be True or False"):
+            call()
+    with pytest.raises(TypeError):
+        convert("", dates=value)  # checked before the text is looked at

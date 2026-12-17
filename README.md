@@ -847,6 +847,7 @@ runs the same tool.
 ```text
 akademtranslit [--version] COMMAND ...
 akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
+                         [--no-dates]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
@@ -859,7 +860,8 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 `latin_2026` or a language tag for one of them.
 
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
-  to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`.
+  to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`,
+  `--no-dates` (0.9.0) is `dates=False`.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -1306,6 +1308,20 @@ digit comes before it, exactly one hyphen or space comes after it, and then
 
 U+2011 NON-BREAKING HYPHEN becomes U+00A0 NO-BREAK SPACE and back, so the
 date stays on one line. Protected spans keep their text.
+
+`dates=False` (since 0.9.0; `convert`, `to_latin`, `to_cyrillic`,
+`convert_detailed`; `{ dates: false }` in JavaScript, `--no-dates` on the
+command line) leaves the separator as the source has it, for a
+letter-for-letter conversion of an official text. The default, `True`, is
+the rule above:
+
+```python
+>>> to_latin("2017 йил 25 декабрдаги", "latin_1995"), to_latin("2017 йил 25 декабрдаги", "latin_1995", dates=False)
+('2017-yil 25-dekabrdagi', '2017 yil 25 dekabrdagi')
+>>> to_cyrillic("1991-yil 1-sentabr", dates=False)
+'1991-йил 1-сентябрь'
+
+```
 
 Month names are written as the «Oʻzbek tilining katta imlo lugʻati» writes
 them: `сентябр` and `октябр`, with any suffix, are `sentabr` and `oktabr`,

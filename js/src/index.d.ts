@@ -142,6 +142,15 @@ export interface FoldOption {
   fold?: boolean;
 }
 
+/**
+ * The options of convert(), toLatin() and toCyrillic() (0.9.0): dates, false
+ * to keep the separator after the number of a year or a day of the month as
+ * the source has it (default true: as the target writes it).
+ */
+export interface DatesOption {
+  dates?: boolean;
+}
+
 /** The options of validate() and validateCounts(). */
 export interface ValidateOptions extends LexiconOption {
   /**
@@ -194,23 +203,27 @@ export declare const LATIN_2026_ALPHABET: readonly string[];
  * Convert text from one orthography to another; to Cyrillic with the table
  * of stems when options.lexicon is given.
  * @throws {RangeError} an unknown source or target, or a bad protect.
- * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold is not a boolean.
+ * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold or dates is not a boolean.
  */
 export declare function convert(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: LexiconOption & FoldOption,
+  options?: LexiconOption & FoldOption & DatesOption,
 ): string;
 
 /**
  * Convert text to Latin, in variant (default latin_2026, or a tag for a Latin orthography).
  * @throws {RangeError} variant is not a Latin orthography.
  */
-export declare function toLatin(text: string, variant?: Orthography, options?: ProtectOption & FoldOption): string;
+export declare function toLatin(
+  text: string,
+  variant?: Orthography,
+  options?: ProtectOption & FoldOption & DatesOption,
+): string;
 
-/** Convert text to Cyrillic from either Latin orthography (options.lexicon and fold as for convert()). */
-export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption): string;
+/** Convert text to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
+export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption & DatesOption): string;
 
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;

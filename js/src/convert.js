@@ -278,11 +278,18 @@ function properNames(piece, matches, table, sourceOf) {
  * true (the default), false or a Protect. options.lexicon is the table of
  * stems for Latin -> Cyrillic, ``lexicon`` from "akademtranslit/lexicon"
  * (Python's default, lexicon=True), or undefined, null or false for the
- * rules alone (the default here, Python's lexicon=False).
+ * rules alone (the default here, Python's lexicon=False). options.fold
+ * (0.8.0) and options.dates (0.9.0; true, the default, or false to keep the
+ * separator of a date as the source has it) are as Python's fold and dates.
  */
 export function convert(text, source = "auto", target = LATIN_2026, options = undefined) {
   requireString(text, "text", "convert");
-  const { protect = true, lexicon, fold = false } = readOptions(options, ["protect", "lexicon", "fold"], "convert");
+  const {
+    protect = true,
+    lexicon,
+    fold = false,
+    dates: writeDates = true,
+  } = readOptions(options, ["protect", "lexicon", "fold", "dates"], "convert");
   if (!SCRIPTS.includes(source) && source !== "auto") {
     source = orthography(source, `unknown source script: ${repr(source)}; expected one of ${SCRIPTS_REPR} or 'auto'`);
   }
@@ -291,13 +298,19 @@ export function convert(text, source = "auto", target = LATIN_2026, options = un
   }
   const settings = settingsFor(protect);
   const table = resolveLexicon(lexicon, "convert");
-  return convertText(text, source, target, settings, table, true, readFold(fold));
+  return convertText(text, source, target, settings, table, true, readFold(fold), readDates(writeDates));
 }
 
 /** The fold option (0.8.0): true or false, as Python's fold=True or False. */
 function readFold(fold) {
   if (fold === true || fold === false) return fold;
   throw new TypeError(`fold must be true or false, not ${repr(fold)}`);
+}
+
+/** The dates option (0.9.0): true or false, as Python's dates=True or False. */
+function readDates(writeDates) {
+  if (writeDates === true || writeDates === false) return writeDates;
+  throw new TypeError(`dates must be true or false, not ${repr(writeDates)}`);
 }
 
 /** A piece between the protected spans as convert() reads it: NFC, then foldHomoglyphs with ``fold``. */
@@ -312,9 +325,10 @@ function unprotected(piece, fold) {
  * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
  * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
  * (0.5.0); validate() passes false. ``fold`` runs foldHomoglyphs on the text
- * between the protected spans (0.8.0).
+ * between the protected spans (0.8.0). ``writeDates``, the option dates,
+ * runs dates() on each converted piece (0.9.0: false does not).
  */
-export function convertText(text, source, target, settings, table, keepForeign, fold = false) {
+export function convertText(text, source, target, settings, table, keepForeign, fold = false, writeDates = true) {
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
@@ -403,7 +417,7 @@ export function convertText(text, source, target, settings, table, keepForeign, 
     let tail = piece.slice(last);
     if (mark !== null) tail = mark + tail.slice(1);
     converted += tail;
-    return dates(converted, target, crossed);
+    return writeDates ? dates(converted, target, crossed) : converted;
   };
   let out = "";
   for (const [piece, kind] of pieces) out += kind !== null ? piece : convertPiece(piece);
@@ -413,7 +427,11 @@ export function convertText(text, source, target, settings, table, keepForeign, 
 /** Convert ``text`` to Latin, in ``variant`` (default latin_2026, or a tag for one). */
 export function toLatin(text, variant = LATIN_2026, options = undefined) {
   requireString(text, "text", "toLatin");
-  const { protect = true, fold = false } = readOptions(options, ["protect", "fold"], "toLatin");
+  const { protect = true, fold = false, dates: writeDates = true } = readOptions(
+    options,
+    ["protect", "fold", "dates"],
+    "toLatin",
+  );
   if (variant !== LATIN_1995 && variant !== LATIN_2026) {
     const unknown = `unknown Latin variant: ${repr(variant)}; expected 'latin_1995' or 'latin_2026'`;
     if (SCRIPTS.includes(variant)) throw new RangeError(unknown);
@@ -426,14 +444,24 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
     }
     variant = script;
   }
-  return convert(text, "auto", variant, { protect, fold });
+  return convert(text, "auto", variant, { protect, fold, dates: writeDates });
 }
 
-/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon and fold as for convert()). */
+/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
 export function toCyrillic(text, options = undefined) {
   requireString(text, "text", "toCyrillic");
-  const { protect = true, lexicon, fold = false } = readOptions(options, ["protect", "lexicon", "fold"], "toCyrillic");
-  return convert(text, "auto", CYRILLIC, { protect, lexicon: resolveLexicon(lexicon, "toCyrillic"), fold });
+  const {
+    protect = true,
+    lexicon,
+    fold = false,
+    dates: writeDates = true,
+  } = readOptions(options, ["protect", "lexicon", "fold", "dates"], "toCyrillic");
+  return convert(text, "auto", CYRILLIC, {
+    protect,
+    lexicon: resolveLexicon(lexicon, "toCyrillic"),
+    fold,
+    dates: writeDates,
+  });
 }
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");

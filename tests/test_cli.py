@@ -88,6 +88,14 @@ def test_convert_fold(run):
     assert run(["convert", "--to", "latin_1995", "--fold"], text)[1] == "IgE " + url
 
 
+def test_convert_no_dates(run):
+    text = "2017 йил 25 декабрдаги".encode("utf-8")
+    assert run(["convert", "--to", "latin_1995"], text)[1] == "2017-yil 25-dekabrdagi"
+    assert run(["convert", "--to", "latin_1995", "--no-dates"], text)[1] == "2017 yil 25 dekabrdagi"
+    text = "1991-yil 1-sentabr".encode("utf-8")
+    assert run(["convert", "--to", "cyrillic", "--no-dates"], text)[1] == "1991-йил 1-сентябрь"
+
+
 def test_a_library_warning_goes_to_standard_error(run):
     code, out, err = run(["convert", "--to", "uz"], "Тошкент".encode("utf-8"))
     assert (code, out) == (0, "Toshkent")

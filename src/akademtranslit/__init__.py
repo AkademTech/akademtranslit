@@ -468,6 +468,14 @@ def _fold(fold) -> bool:
     raise TypeError(f"fold must be True or False, not {fold!r}")
 
 
+def _dates(write_dates) -> bool:
+    """The ``dates`` argument of :func:`convert`, :func:`convert_detailed`,
+    :func:`to_latin` and :func:`to_cyrillic` (0.9.0): ``True`` or ``False``."""
+    if write_dates is True or write_dates is False:
+        return write_dates
+    raise TypeError(f"dates must be True or False, not {write_dates!r}")
+
+
 def convert(
     text: str,
     source: str = "auto",
@@ -477,6 +485,7 @@ def convert(
     lexicon=True,
     fold=False,
     skip_russian=False,
+    dates=True,
 ) -> str:
     """Convert ``text`` from one orthography to another.
 
@@ -506,6 +515,13 @@ def convert(
 
     >>> convert("2026 yil", source="latin_1995", target="latin_2026")
     '2026 yil'
+
+    ``dates=False`` (0.9.0) keeps the separator as the source has it in the
+    other script too, for a letter-for-letter conversion of an official
+    text; the default, ``True``, writes it as above:
+
+    >>> convert("2017 йил 25 декабрдаги", target="latin_1995", dates=False)
+    '2017 yil 25 dekabrdagi'
 
     URLs, e-mail addresses, DOIs, placeholders, markup, file paths and tokens
     such as ``pH`` and ``SpO2`` come out byte for byte (see
@@ -586,16 +602,18 @@ def convert(
     >>> convert(text, target="latin_2026", skip_russian=True)
     'Yiğiliş böldi. Мы ещё не закончили работу.'
     """
-    source, target, settings, table, fold, skip_russian = _arguments(
-        source, target, protect, lexicon, fold, skip_russian
+    source, target, settings, table, fold, skip_russian, write_dates = _arguments(
+        source, target, protect, lexicon, fold, skip_russian, dates
     )
-    return _convert_text(text, source, target, settings, table, True, fold, skip_russian)
+    return _convert_text(
+        text, source, target, settings, table, True, fold, skip_russian, write_dates=write_dates
+    )
 
 
-def _arguments(source, target, protect, lexicon, fold, skip_russian) -> tuple:
+def _arguments(source, target, protect, lexicon, fold, skip_russian, write_dates) -> tuple:
     """The arguments of :func:`convert` and :func:`convert_detailed`, read:
-    ``(source, target, settings, table, fold, skip_russian)``. Called by
-    them alone, so that a warning points at the line that called them."""
+    ``(source, target, settings, table, fold, skip_russian, dates)``. Called
+    by them alone, so that a warning points at the line that called them."""
     if source not in SCRIPTS and source != "auto":
         source = _orthography(
             source,
@@ -606,7 +624,10 @@ def _arguments(source, target, protect, lexicon, fold, skip_russian) -> tuple:
         target = _orthography(
             target, f"unknown target script: {target!r}; expected one of {SCRIPTS}", stacklevel=3
         )
-    return source, target, _settings(protect), _lexicon(lexicon), _fold(fold), _skip_russian(skip_russian)
+    return (
+        source, target, _settings(protect), _lexicon(lexicon), _fold(fold), _skip_russian(skip_russian),
+        _dates(write_dates),
+    )
 
 
 def convert_detailed(
@@ -618,6 +639,7 @@ def convert_detailed(
     lexicon=True,
     fold=False,
     skip_russian=False,
+    dates=True,
 ) -> list:
     """:func:`convert`, a piece at a time, with how sure each piece is (0.8.0).
 
@@ -652,11 +674,11 @@ def convert_detailed(
     >>> word.source, word.result, word.reasons, word.alternatives
     ("bog'", "бог'", ('closing-quote',), ('боғ',))
     """
-    source, target, settings, table, fold, skip_russian = _arguments(
-        source, target, protect, lexicon, fold, skip_russian
+    source, target, settings, table, fold, skip_russian, write_dates = _arguments(
+        source, target, protect, lexicon, fold, skip_russian, dates
     )
     records: list = []
-    _convert_text(text, source, target, settings, table, True, fold, skip_russian, records)
+    _convert_text(text, source, target, settings, table, True, fold, skip_russian, records, write_dates)
     return records
 
 
@@ -678,6 +700,7 @@ def _convert_text(
     fold: bool = False,
     skip_russian: bool = False,
     records=None,
+    write_dates: bool = True,
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
@@ -690,7 +713,10 @@ def _convert_text(
     ``skip_russian`` keeps the passages of :func:`russian_spans` as they are
     when ``source`` is Cyrillic or ``"auto"`` (both 0.8.0). ``records``, a
     list or ``None``, gets the :class:`Word` records of
-    :func:`convert_detailed`, whose results join to the output (0.8.0)."""
+    :func:`convert_detailed`, whose results join to the output (0.8.0).
+    ``write_dates``, the ``dates`` argument of :func:`convert`, runs
+    :func:`~akademtranslit.rules.dates` on each converted piece (0.9.0:
+    ``False`` does not)."""
     if not text:
         return text
 
@@ -795,7 +821,7 @@ def _convert_text(
         if mark is not None:
             tail = mark + tail[1:]
         out.append(tail)
-        return dates("".join(out), target, crossed)
+        return dates("".join(out), target, crossed) if write_dates else "".join(out)
 
     if records is None:
         return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
@@ -878,13 +904,16 @@ def _convert_text(
     return "".join(out)
 
 
-def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False) -> str:
+def to_latin(
+    text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False, dates=True
+) -> str:
     """Convert ``text`` to Latin, in ``variant`` (default: the 2026 alphabet).
 
     Accepts Cyrillic or either Latin orthography as input, so it doubles as the
     1995 -> 2026 migration function. ``variant`` may also be a language tag
     for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``). ``protect``,
-    ``fold`` and ``skip_russian`` (both 0.8.0) are as for :func:`convert`.
+    ``fold`` and ``skip_russian`` (both 0.8.0) and ``dates`` (0.9.0) are as
+    for :func:`convert`.
 
     >>> to_latin("Мирзо Улуғбек")
     'Mirzo Uluğbek'
@@ -904,15 +933,18 @@ def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, 
                 f"expected {LATIN_1995!r} or {LATIN_2026!r}, or a tag for one of them"
             )
         variant = script
-    return convert(text, source="auto", target=variant, protect=protect, fold=fold, skip_russian=skip_russian)
+    return convert(
+        text, source="auto", target=variant, protect=protect, fold=fold, skip_russian=skip_russian, dates=dates
+    )
 
 
-def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:
+def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False, dates=True) -> str:
     """Convert ``text`` to Cyrillic from either Latin orthography.
 
     ``lexicon`` is as for :func:`convert`: ``True`` (the default) uses the
     table of stems the letters cannot tell, ``False`` the rules alone.
-    ``protect`` and ``fold`` (0.8.0) are as for :func:`convert` too.
+    ``protect``, ``fold`` (0.8.0) and ``dates`` (0.9.0) are as for
+    :func:`convert` too.
 
     >>> to_cyrillic("Abu Rayhon Beruniy")
     'Абу Райҳон Беруний'
@@ -921,7 +953,7 @@ def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:
     >>> to_cyrillic("kompyuterlar"), to_cyrillic("kompyuterlar", lexicon=False)
     ('компьютерлар', 'компютерлар')
     """
-    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon, fold=fold)
+    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon, fold=fold, dates=dates)
 
 
 _NO_MARKS = str.maketrans("", "", "".join(APOSTROPHE_VARIANTS))

@@ -9,6 +9,9 @@
 // B. The closing quote in Cyrillic: to Cyrillic, a closing ʻ or ʼ (the rule
 //    of 0.8.0) is written by the mark that opens the word: ' and ` as
 //    themselves, ‘ and ’ as ’; after ʻ or ʼ it stays. 'bogʻ dedi -> 'бог' деди.
+// C. The option dates of convert, toLatin and toCyrillic (default true):
+//    false does not run dates(), so the separator of a date stays as the
+//    source has it: 2017 йил 25 декабрдаги -> 2017 yil 25 dekabrdagi.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -237,4 +240,60 @@ test("B: toCyrillic too, and the Latin targets as before", () => {
   assert.equal(normalizeApostrophes("‘maʼnoʻ", "ascii"), "‘ma'noʻ");
   assert.deepEqual(validate("'bogʻ dedi", LATIN_1995), []);
   assert.equal(convert("'бог' деди", CYRILLIC, LATIN_1995), "'bog' dedi");
+});
+
+// --- C: dates ---------------------------------------------------------------------------------
+
+// [text, source, target, dates true, dates false].
+const DATES = [
+  ["2017 йил 25 декабрдаги", CYRILLIC, LATIN_1995, "2017-yil 25-dekabrdagi", "2017 yil 25 dekabrdagi"],
+  ["2017 йил 25 декабрдаги", "auto", LATIN_2026, "2017-yil 25-dekabrdagi", "2017 yil 25 dekabrdagi"],
+  ["1991-yil 1-sentabr", LATIN_1995, CYRILLIC, "1991 йил 1 сентябрь", "1991-йил 1-сентябрь"],
+  ["1991-yil 1-sentabr", "auto", CYRILLIC, "1991 йил 1 сентябрь", "1991-йил 1-сентябрь"],
+  ["1991-yilning 1-sentabri", LATIN_2026, CYRILLIC, "1991 йилнинг 1 сентябри", "1991-йилнинг 1-сентябри"],
+  [
+    "1956\u{A0}йил 22\u{A0}сентябрь",
+    CYRILLIC,
+    LATIN_1995,
+    "1956\u{2011}yil 22\u{2011}sentabr",
+    "1956\u{A0}yil 22\u{A0}sentabr",
+  ],
+  ["2000 йил давомида", CYRILLIC, LATIN_1995, "2000-yil davomida", "2000 yil davomida"],
+];
+
+// [text, source, target]: the same either way.
+const NO_DATES = [
+  ["Ilmiy jurnal, 12-son", "auto", LATIN_2026],
+  ["2026 yil", LATIN_1995, LATIN_2026],
+  ["Тошкент шаҳри", CYRILLIC, LATIN_1995],
+  ["Oʻzbekiston Respublikasi", LATIN_1995, CYRILLIC],
+  ["Davomida 2000 kishi", LATIN_1995, CYRILLIC],
+];
+
+test("C: dates", () => {
+  for (const [text, source, target, withDates, without] of DATES) {
+    assert.equal(convert(text, source, target, { lexicon }), withDates, text);
+    assert.equal(convert(text, source, target, { lexicon, dates: true }), withDates, text);
+    assert.equal(convert(text, source, target, { lexicon, dates: false }), without, text);
+  }
+  for (const [text, source, target] of NO_DATES) {
+    assert.equal(convert(text, source, target, { lexicon, dates: false }), convert(text, source, target, { lexicon }), text);
+  }
+});
+
+test("C: dates in toLatin and toCyrillic", () => {
+  assert.equal(toLatin("2017 йил 25 декабрдаги", LATIN_1995), "2017-yil 25-dekabrdagi");
+  assert.equal(toLatin("2017 йил 25 декабрдаги", LATIN_1995, { dates: false }), "2017 yil 25 dekabrdagi");
+  assert.equal(toLatin("2017 йил 25 декабрдаги", undefined, { dates: false }), "2017 yil 25 dekabrdagi");
+  assert.equal(toCyrillic("1991-yil 1-sentabr", { lexicon, dates: false }), "1991-йил 1-сентябрь");
+  assert.equal(toCyrillic("1991-yil 1-sentabr", { dates: false }), "1991-йил 1-сентябрь");
+});
+
+test("C: dates takes true or false", () => {
+  for (const value of [null, 0, 1, "false", [], "yes"]) {
+    assert.throws(() => convert("1991-yil", "auto", CYRILLIC, { dates: value }), TypeError);
+    assert.throws(() => toLatin("1991 йил", LATIN_2026, { dates: value }), TypeError);
+    assert.throws(() => toCyrillic("1991-yil", { dates: value }), TypeError);
+    assert.throws(() => convert("", "auto", LATIN_2026, { dates: value }), TypeError);
+  }
 });
