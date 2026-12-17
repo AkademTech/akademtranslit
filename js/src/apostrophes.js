@@ -70,7 +70,7 @@ export function normalizeApostrophes(text, style = "unicode", options = undefine
       changed = true;
     }
     return changed ? chars.join("") : word;
-  });
+  }, true, true);
 }
 
 export { APOS_CLASS };

@@ -584,6 +584,50 @@ True
 
 ```
 
+Since 0.8.0 `convert`, `to_latin` and `to_cyrillic` do this themselves with
+`fold=True`: they run `fold_homoglyphs` on the text outside the protected
+spans, after composing it, and leave the protected spans as they are. The
+default is `fold=False`, the output of before; on the command line it is
+`convert --fold`:
+
+```python
+>>> to_cyrillic(text, fold=True)
+'Тошкент шаҳри'
+>>> to_latin("Ig" + chr(0x0415), "latin_1995"), to_latin("Ig" + chr(0x0415), "latin_1995", fold=True)
+('IgYe', 'IgE')
+
+```
+
+### Russian passages (Python only)
+
+Cyrillic text is converted as Uzbek, Russian sentences and quotes in it
+included. `russian_spans(text)` (0.8.0) finds the passages that look
+Russian, and `convert(..., skip_russian=True)` and `to_latin(...,
+skip_russian=True)` keep them as they are -- byte for byte, as the protected
+spans, and with `source="auto"` they do not count when the rest is read --
+when the source is Cyrillic or `auto`; from Latin it changes nothing:
+
+```python
+>>> from akademtranslit import russian_spans
+>>> text = "Йиғилиш бўлди. Мы ещё не закончили работу."
+>>> [text[a:b] for a, b in russian_spans(text)]
+['Мы ещё не закончили работу.']
+>>> to_latin(text), to_latin(text, skip_russian=True)
+('Yiğiliş böldi. Mi yeşyo ne zakonçili rabotu.', 'Yiğiliş böldi. Мы ещё не закончили работу.')
+
+```
+
+A passage is a sentence, or the inside of a quote (`«…»`, `"…"`, `„…“`) in
+a sentence; it is Russian when it has three Cyrillic words or more, none of
+`ў қ ғ ҳ`, and `щ` or `ы` or two different Russian function words (`в`,
+`на`, `и`, `не`, `что`, `это`, `он`, `мы` and 20 others). It is a heuristic,
+not language identification. On `evaluation/russian-2026-12/`, 100 short
+sentences written for it, it finds 24 of 40 Russian passages (18 of 30
+sentences, 6 of 10 quotes in Uzbek sentences) and marks 1 of 60 Uzbek
+sentences, one with `музыка` written the Russian way; no Uzbek input of the
+golden vectors has a passage. It is off by default. The JavaScript port has
+it from 0.9.0.
+
 ### Check a text
 
 `validate(text, orthography)` lists what in a text does not belong to the
@@ -672,6 +716,57 @@ validate("Oʻzbekiston va Toshkent shahri", "latin_2026", {"codes": ["digraph"]}
 validateCounts("Oʻzbekiston va Toshkent shahri", "latin_2026"); // {"latin-1995-word": 1, "digraph": 2}
 ```
 
+### See how sure a conversion is (Python only)
+
+`validate` checks a text against one orthography; `convert_detailed`
+(0.8.0) converts it and says, word by word, what the letters could not
+tell. It takes the arguments of `convert` and returns a list of `Word`,
+named tuples `(start, end, source, result, confidence, reasons,
+alternatives)`: one for each word, each protected span and each piece of
+text between them, so that the results join to what `convert` returns:
+
+```python
+>>> from akademtranslit import convert_detailed
+>>> words = convert_detailed("Obyekt, Botsvana, 'bog' va funksiya", "latin_1995", "cyrillic", lexicon=False)
+>>> "".join(word.result for word in words)
+"Обект, Боцвана, 'бог' ва функсия"
+>>> for word in words:
+...     if word.confidence == "ambiguous":
+...         print(word.source, "->", word.result, word.reasons, word.alternatives)
+Obyekt -> Обект ('ye-after-consonant',) ('Объект', 'Обьект')
+Botsvana -> Боцвана ('ts-split',) ('Ботсвана',)
+bog' -> бог' ('closing-quote',) ('боғ',)
+funksiya -> функсия ('siya-tsiya',) ('функция',)
+>>> [(word.result, word.reasons) for word in convert_detailed("Obyekt, Botsvana", "latin_1995", "cyrillic")]
+[('Объект', ('lexicon',)), (', ', ()), ('Ботсвана', ('proper-name',))]
+
+```
+
+`confidence` is `ambiguous` when one of the reasons is, `certain`
+otherwise, and `alternatives` are the other forms the result may have,
+without the result. The reasons, `REASONS`, in their order:
+
+| Reason | Confidence | When | Alternatives |
+| --- | --- | --- | --- |
+| `lexicon` | certain | a stem of the table of stems was used (to Cyrillic) | |
+| `proper-name` | certain | an official name of the table (to Cyrillic) | |
+| `protected` | certain | a protected span, as it is | |
+| `russian-skipped` | certain | a word of a passage that `skip_russian=True` keeps | |
+| `homoglyph-folded` | certain | `fold=True` wrote the word in one alphabet | |
+| `closing-quote` | ambiguous | the mark after `o` or `g` at its end closes a quote | the mark read as `oʻ` or `gʻ` |
+| `ts-split` | ambiguous | to Cyrillic: the rules wrote `ц` for `ts`, which the table does not have there | with `тс` |
+| `siya-tsiya` | ambiguous | to Cyrillic: the rules wrote `-сия` for `siya` after a consonant | with `-ция` |
+| `ye-after-consonant` | ambiguous | to Cyrillic: the rules wrote `е` for `ye` after a consonant | with `ъе`, with `ье` |
+| `foreign-letter-c-w` | ambiguous | a word read as Latin has `c` (not of `ch`) or `w`, and is kept as it is | |
+| `soft-sign-lost` | certain | to Latin: a `ь` that Latin does not write (not the one before `о`) | |
+
+A word may have several reasons. An ambiguous word is not a wrong one:
+`operatsiya` is `операция`, and still `ts-split`, since the letters do not
+show it. The text between words is `certain`, with no reasons; where NFC
+changes the text (a letter typed with a combining mark), a record may hold
+more than one word, so that each starts and ends where the input can be
+cut. The JavaScript port has it from 0.9.0.
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell
@@ -751,7 +846,7 @@ runs the same tool.
 
 ```text
 akademtranslit [--version] COMMAND ...
-akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon]
+akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
@@ -764,7 +859,7 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 `latin_2026` or a language tag for one of them.
 
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
-  to `auto` and `--to` to `latin_2026`.
+  to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -807,7 +902,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12
+rules: uz-2026-alphabet+project-2026.12.5
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1085,6 +1180,31 @@ stem of the table, and `transport` has no stem of the table after `trans`.
 A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
 
+Since 0.8.0 the table also has official foreign names
+(`evaluation/places-2026-12/`): the four names of the classifier of the
+countries of the world (State Customs Committee, 2016) whose official
+Cyrillic writes `тс` or `с` where the rules write `ц`. A name is found
+whole -- all its words, with the space or hyphen between each two -- as the
+table writes it, first letters capital, or all in capitals, and its last word
+may have Uzbek suffixes after it. It comes before the stems and the rules; a
+word of a name on its own, or a name in another case, is converted as
+before:
+
+```python
+>>> to_cyrillic("Botsvana, SAN-TOME VA PRINSIPI, Montserratdagi, Sent-Kits va Nevisga")
+'Ботсвана, САН-ТОМЕ ВА ПРИНСИПИ, Монтсерратдаги, Сент-Китс ва Невисга'
+>>> to_cyrillic("Prinsipi, botsvana")
+'Принципи, боцвана'
+
+```
+
+Of the other 245 short names of the classifier, the rules write 221 as the
+classifier does; 24 have a `ь`, `э` or `йо` that the Latin does not show,
+or another form in the other script, and stay with the rules on purpose
+(see `evaluation/places-2026-12/README.md` and "Known limitations").
+`lexicon=False` leaves the names out too. A `Lexicon` of your own has none
+unless you give them: `Lexicon(entries, source, prefixes, names)`.
+
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
 the whole data, from which the table was made:
@@ -1340,6 +1460,30 @@ gives `ʼYerʼ`, while `jamʼ` keeps its tutuq belgisi, and two marks after `o`
 or `g` are `oʻ` and the tutuq belgisi in one word (`mo''jiza` → `moʻʼjiza`;
 both since 0.6.1).
 
+After `o` or `g` at the end of a word, one mark closes a quote, and is not
+the turned comma of `oʻ` or `gʻ`, when the word begins with a quote (since
+0.8.0). The mark is one of six -- `'`, `‘`, `’`, `ʻ`, `ʼ` and `` ` `` --
+and after it comes the end of the text, a space, or punctuation other than
+a mark; before the word comes one of the six, after the start of the text,
+a space or an opening bracket. `'ma'no'` gives `'маъно'`, and the closing
+mark comes out as it went in. `convert` (from either Latin orthography),
+`to_latin`, `to_cyrillic`, `normalize_apostrophes`, `validate`,
+`migration_report` and the spelling suggestions read it; `sort_key`,
+`script_spans`, the homoglyph functions and `normalize` read the word as
+before. Two marks after the letter, no quote before the word, or a quote
+that opens elsewhere in the sentence leave `oʻ` and `gʻ` as they were:
+
+```python
+>>> from akademtranslit import convert, normalize_apostrophes
+>>> convert("'ma'no'", "latin_1995", "cyrillic")
+"'маъно'"
+>>> normalize_apostrophes("‘ma’no’")
+'‘maʼno’'
+>>> convert("'bog'' va (to'g'ri') bog'. Bu 'yo'q' degani", "latin_1995", "cyrillic")
+"'боғ' ва (тўғри') боғ. Бу 'йўқ' дегани"
+
+```
+
 Input accepts eight characters for either mark: `ʻ` U+02BB, `ʼ` U+02BC, `’`
 U+2019, `‘` U+2018, `´` U+00B4, `ʹ` U+02B9, `'` U+0027 and `` ` `` U+0060.
 Conversion always emits the canonical two, which makes it idempotent and its
@@ -1466,6 +1610,51 @@ never appear in 2026 output. `detect_script` counts them as 2026 letters, and
 
 ```
 
+## Known limitations
+
+What the letters of a text do not tell, and what the library does then.
+Each is a choice, not an accident; the tests hold the library to it.
+
+- **A word in two scripts.** A word typed with letters of both alphabets --
+  a Cyrillic `Е` (U+0415) in `IgE`, a Latin `e` in `Тошкeнт` -- has a
+  Cyrillic letter, so it is read as Cyrillic: `IgЕ` gives `IgYe` in
+  `latin_1995`. Pass `fold=True` (since 0.8.0), or run `fold_homoglyphs`
+  first, to read it in the alphabet most of its letters are in (see "Detect
+  what you were handed"). It is not the default: a word with as many
+  letters of each, or with a letter that has no look-alike, cannot be told,
+  and `fold` leaves it as it is.
+- **A mark at the end of a word.** After `o` or `g`, a mark at the end of a
+  word is a closing quote only when the word itself begins with a quote
+  (since 0.8.0; see "The two modifier marks"): `'ma'no'` gives `'маъно'`,
+  but `'bog'` gives `'бог'` too, though it may be `bogʻ` with its closing
+  quote missing. A quote that opens elsewhere in the sentence does not
+  count: in `'Bu bog'` the mark is `gʻ`. `convert_detailed` marks such a
+  word `closing-quote`, with the other reading.
+- **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
+  (see "Context-dependent rules"), and the table of stems has common words.
+  Of names it has four only, since 0.8.0: the official names of countries
+  and territories whose Cyrillic has `тс` or `с` there (`Botsvana` →
+  `Ботсвана`; see "Words the letters cannot tell"). Any other name is
+  written by the rules; keep one as it is written with
+  `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
+  for `ts` as `ts-split`, with the form with `тс`.
+- **`ь`, `э` and `йо` that the Latin does not show.** The 1995 Latin
+  alphabet has no letter for `ь`, for `э` inside a word, or for `йо` apart
+  from `yo`; where a Latin word gives no sign of them, they are not put back
+  (`Belgiya` → `Белгия`, `Pitkern` → `Питкерн`, `Mayotta` → `Маётта`; the
+  official Cyrillic is `Бельгия`, `Питкэрн`, `Майотта`). This is on
+  purpose: the library writes the Cyrillic of the 1995 rules, and the table
+  of stems restores these letters only in the words lex.uz writes them in.
+- **Russian passages.** Cyrillic text is converted as Uzbek, Russian
+  passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
+  mappings"). `skip_russian=True` (since 0.8.0, Python only) keeps the
+  passages `russian_spans` finds, but that is a heuristic: it finds 24 of
+  40 Russian passages of its test set, and marks 1 of 60 Uzbek sentences
+  (see "Russian passages"). A short Russian sentence, or one without `щ`,
+  `ы` and two function words, is converted; an Uzbek sentence of three
+  words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
+  and `от` is kept.
+
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
 Detailed spelling rules for it have not been adopted yet (November 2026). Until
 they are, the library applies the 1995 rules with the four letters replaced,
@@ -1479,7 +1668,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.4'
+'uz-2026-alphabet+project-2026.12.5'
 
 ```
 
@@ -1490,8 +1679,9 @@ last changed the output of `convert`, `to_latin` or `to_cyrillic`. When that
 release is the second or a later one in its month to change the output, its
 number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
-and 0.6.1, with the quote marks around a word, is `2026.12.4`. A release
-that changes none of
+0.6.1, with the quote marks around a word, `2026.12.4`, and 0.8.0, with the
+quote that closes a word after `o` or `g` and the official names, is
+`2026.12.5`. A release that changes none of
 their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does. The table is part of the rules: a new table is
@@ -1510,7 +1700,9 @@ converted text to know which rules produced it.
 - `golden-<version>.json` — for that release: the output of each public text
   function on every input (`convert` for all nine source and target pairs),
   of `script_for_tag` and `tag_for_script` on every tag, and, from 0.3.0,
-  `RULES_VERSION`.
+  `RULES_VERSION`; from 0.8.0 also `convert` with `fold=True`,
+  `russian_spans`, and `convert_detailed` in short (the result of each
+  record, and the confidence and reasons of those with a reason).
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

@@ -24,7 +24,11 @@ records ``rules_version`` and ``tag_inputs_sha256``, the fields add
 ``fold_homoglyphs`` and ``validate`` in each orthography (as
 ``[[start, end, code, suggestion or null], ...]``), and ``tags`` and
 ``scripts`` hold ``script_for_tag`` and ``tag_for_script`` on the tag
-inputs. Any other library gets schema 1 with
+inputs. A library with ``convert_detailed`` (0.8.0 on) also gets
+``convert_fold_to_*`` (``convert(text, target=..., fold=True)``),
+``russian_spans`` (``[[start, end], ...]``) and ``convert_detailed_to_*``
+(``convert_detailed(text, target=...)`` in short, :func:`detailed`), still
+schema 2. Any other library gets schema 1 with
 the fields it always had, so ``--src`` with an older release's ``src/``
 rewrites that release's file byte for byte when an input is added.
 
@@ -59,9 +63,11 @@ ORTHOGRAPHIES = ("cyrillic", "latin_1995", "latin_2026")
 lib = None
 
 # The fields that hold the output of convert, to_latin and to_cyrillic: the
-# ones RULES_VERSION answers for.
+# ones RULES_VERSION answers for. convert_detailed_* (0.8.0) holds the
+# reasons too, which are not output: it is not one of them.
 CONVERSION_FIELDS = ("to_cyrillic", "to_latin_1995", "to_latin_2026")
 CONVERSION_FIELD_PREFIX = "convert_"
+DETAILED_FIELD_PREFIX = "convert_detailed_to_"
 
 SCHEMA_1 = "akademtranslit-golden/1"
 SCHEMA_2 = "akademtranslit-golden/2"
@@ -144,7 +150,29 @@ def fields() -> dict:
                 out["validate_" + orthography] = (
                     lambda text, o=orthography: [list(finding) for finding in lib.validate(text, o)]
                 )
+        if hasattr(lib, "convert_detailed"):
+            # 0.8.0: fold, the Russian passages and convert_detailed.
+            for target in ORTHOGRAPHIES:
+                out[f"convert_fold_to_{target}"] = (
+                    lambda text, t=target: lib.convert(text, target=t, fold=True)
+                )
+            out["russian_spans"] = lambda text: [list(span) for span in lib.russian_spans(text)]
+            for target in ORTHOGRAPHIES:
+                out[f"{DETAILED_FIELD_PREFIX}{target}"] = (
+                    lambda text, t=target: detailed(lib.convert_detailed(text, target=t))
+                )
     return out
+
+
+def detailed(words: list) -> dict:
+    """``convert_detailed`` as the golden file holds it, in short: ``results``,
+    the result of each record, and ``reasons``, ``[index, confidence,
+    reasons]`` for each record with a reason; a record without one is
+    ``certain``."""
+    return {
+        "results": [word.result for word in words],
+        "reasons": [[i, word.confidence, list(word.reasons)] for i, word in enumerate(words) if word.reasons],
+    }
 
 
 def load_inputs() -> tuple:
@@ -231,6 +259,8 @@ def write() -> int:
 
 
 def _is_conversion_field(name: str) -> bool:
+    if name.startswith(DETAILED_FIELD_PREFIX):
+        return False
     return name in CONVERSION_FIELDS or name.startswith(CONVERSION_FIELD_PREFIX)
 
 

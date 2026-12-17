@@ -54,7 +54,20 @@ export const FIELDS = {
   script_spans: (text) => lib.scriptSpans(text),
   fold_homoglyphs: (text) => lib.foldHomoglyphs(text),
   ...Object.fromEntries(ORTHOGRAPHIES.map((o) => [`validate_${o}`, (text) => lib.validate(text, o, { lexicon })])),
+  // 0.8.0: convert with fold.
+  ...Object.fromEntries(
+    ORTHOGRAPHIES.map((t) => [`convert_fold_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, fold: true })]),
+  ),
 };
+
+/**
+ * The golden fields of 0.8.0 that the port does not have yet (0.9.0):
+ * russian_spans and convert_detailed, Python only.
+ */
+export const PYTHON_ONLY_FIELDS = new Set([
+  "russian_spans",
+  ...ORTHOGRAPHIES.map((t) => `convert_detailed_to_${t}`),
+]);
 
 /**
  * make-fixtures.py's SHOWN_CODES (0.7.0): every code of validate() but the

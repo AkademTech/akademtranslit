@@ -61,8 +61,20 @@ const NAMES = {
 };
 
 // The names of Python's __all__ that the port does not have: the spelling
-// suggestions of 0.5.0 (akademtranslit.spelling) are Python only.
-const PYTHON_ONLY = new Set(["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]);
+// suggestions of 0.5.0 (akademtranslit.spelling), and russian_spans and
+// convert_detailed with Word and REASONS of 0.8.0, are Python only (the
+// port: 0.9.0).
+const PYTHON_ONLY = new Set([
+  "Change",
+  "REASONS",
+  "Suggestion",
+  "Word",
+  "WordList",
+  "apply_spelling",
+  "convert_detailed",
+  "russian_spans",
+  "suggest_spelling",
+]);
 
 test("the exports are Python's __all__, mapped, and nothing else", () => {
   assert.deepEqual(Object.keys(NAMES).sort(), tableFixture.all.filter((name) => !PYTHON_ONLY.has(name)).sort());

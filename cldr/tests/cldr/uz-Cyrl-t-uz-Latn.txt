@@ -641,3 +641,18 @@ mo''jiza	мў'жиза
 mo‘’jiza	мў’жиза
 Mo''tabar	Мў'табар
 mo''tadil	мў'тадил
+'ma'no'	'ма'нў
+‘ma’no’	‘ма’нў
+U 'tog' dedi va 'bog'!	У 'тоғ деди ва 'боғ!
+('bog') ['Tog'] {'o'}	('боғ) ['Тоғ] {'ў}
+ʼbogʻ, `bog`, 'BOG'.	ъбоғ, `боғ, 'БОҒ.
+'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani	'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани
+bog' tog'. 'Bu bog'	боғ тоғ. 'Бу боғ
+x 'bog´ x 'bogʹ "'bog'"	х 'боғ х 'боғ "'боғ"
+Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи
+BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ
+Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA	Боцванада, Монцерратдаги, Сан-Томе ва Принсипининг, БОЦВАНАДА
+prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis	принсипи, Принсипи, боцвана, Сан-Томе Ва Принсипи, Сент Киц ва Невис
+Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Операция, функсия, декомпрессия, конверсия, сертификация
+syezd, myelin, obyektiv, Facebook	сезд, мелин, обектив, Фаcебоок
+Obyekt, Botsvana, 'bog' va funksiya	Обект, Боцвана, 'боғ ва функсия

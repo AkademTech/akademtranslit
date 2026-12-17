@@ -25,7 +25,9 @@ the check explains it as before, and one fewer input has э where the library
 writes е (139). With 0.6.1 the library reads `ʼ` and `ʻ` before a word as
 quotes and two marks after `o` or `g` as one word; a character transform reads
 each mark by itself, so the check explains such inputs by these rules (below)
-and leaves words in quotes out of the collation word lists.
+and leaves words in quotes out of the collation word lists. With 0.8.0 the
+library also reads a mark after `o` or `g` that closes a quote opened before
+the same word as a quote; the check explains such inputs by that rule (below).
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)
@@ -159,31 +161,31 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.6.1 and its golden vectors
-(1276 inputs; plus 681 inputs in the 2026 orthography: the golden ones and the
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.8.0 and its golden vectors
+(1300 inputs; plus 702 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
 tokens such as pH), and its Cyrillic with `lexicon=False`, since a transform
 has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
-to 0.6.0 the numbers were the same, apart from the inputs of 0.4.1, 0.5.0,
-0.5.1 and 0.6.1 above and the collation rows. With 0.3.1 (1188 inputs) the kinds of difference
+to 0.7.0 the numbers were the same, apart from the inputs of 0.4.1, 0.5.0,
+0.5.1, 0.6.1 and 0.8.0 above and the collation rows. With 0.3.1 (1188 inputs) the kinds of difference
 were the same, apart from the rules of the library that are new in 0.3.2
 (below).
 
 | Check | Result |
 | --- | --- |
-| 1995 → 2026, against the library | 672 inputs; 2 differ, explained: a lone mark; a word with c or w |
-| 2026 → 1995, against the library | 681 inputs; 2 differ, explained: a text with ō and a word with sh, which the library reads word by word; a word with c or w |
-| Cyrillic → 2026 = existing `uz_Cyrl-uz_Latn` then 1995 → 2026 | 466 inputs; 15 differ, all intended: с + ҳ (4), ь before о (6), a single capital Е Ё Ю Я Ц (5) |
-| Cyrillic → 2026 → Cyrillic | 372 of 466 come back unchanged; the existing Cyrillic → 1995 → Cyrillic: 296 |
-| 2026 → 1995 → 2026 | 669 of 681 unchanged; 11 are ō ǒ ș, which come back as ö ş; 1 has an apostrophe written ' in a word with c or w, which comes back as ʼ |
-| Collation, `uz` `standard` | 2026 words: 628, same order as the library (`latin_2026`) |
-| Collation, `uz` `traditional` | 1995 words: 628, same order as the library (`latin_1995`) |
-| Collation, `uz_Cyrl` | 599 words, same order as the library |
-| Ticket 1, Cyrillic → 1995, proposed against existing | 466 inputs; 18 differ, all one of the defects: с + ҳ (4), ь before о (6), a capital written with two letters (8) |
-| Ticket 1, 1995 → Cyrillic, proposed against existing | 648 inputs with letters; 216 differ, all one of the defects: e after a consonant (123), an apostrophe after o or g (81), y before oʻ (7), s + ʼ + h (5) |
-| Ticket 1, э where the library writes е | existing 141 of 648, proposed 0 of 648 |
-| Ticket 1, Cyrillic → 1995 → Cyrillic | existing 296 of 466 come back unchanged, proposed 369 of 466 |
+| 1995 → 2026, against the library | 687 inputs; 8 differ, explained: a mark after o or g that closes a quote (5); a word in quotes (1); a lone mark; a word with c or w |
+| 2026 → 1995, against the library | 702 inputs; 8 differ, explained: a mark after o or g that closes a quote (5); a word in quotes (1); a text with ō and a word with sh, which the library reads word by word; a word with c or w |
+| Cyrillic → 2026 = existing `uz_Cyrl-uz_Latn` then 1995 → 2026 | 472 inputs; 16 differ, all intended: с + ҳ (4), ь before о (7), a single capital Е Ё Ю Я Ц (5) |
+| Cyrillic → 2026 → Cyrillic | 374 of 472 come back unchanged; the existing Cyrillic → 1995 → Cyrillic: 296 |
+| 2026 → 1995 → 2026 | 684 of 702 unchanged; 11 are ō ǒ ș, which come back as ö ş; 1 has an apostrophe written ' in a word with c or w, which comes back as ʼ; 6 have a mark after o or g that closes a quote, which comes back as ö ğ |
+| Collation, `uz` `standard` | 2026 words: 673, same order as the library (`latin_2026`) |
+| Collation, `uz` `traditional` | 1995 words: 673, same order as the library (`latin_1995`) |
+| Collation, `uz_Cyrl` | 641 words, same order as the library |
+| Ticket 1, Cyrillic → 1995, proposed against existing | 472 inputs; 19 differ, all one of the defects: с + ҳ (4), ь before о (7), a capital written with two letters (8) |
+| Ticket 1, 1995 → Cyrillic, proposed against existing | 663 inputs with letters; 231 differ, all one of the defects: e after a consonant (129), an apostrophe after o or g (90), y before oʻ (7), s + ʼ + h (5) |
+| Ticket 1, э where the library writes е | existing 148 of 663, proposed 0 of 663 |
+| Ticket 1, Cyrillic → 1995 → Cyrillic | existing 296 of 472 come back unchanged, proposed 371 of 472 |
 
 The test files in `tests/` are the output of the proposed rules under ICU. The
 check regenerates them and fails if they change.
@@ -193,8 +195,8 @@ check regenerates them and fails if they change.
 Since 0.3.2 the library applies three rules that look at whole words and the
 text around them. A character transform cannot apply them, and they are not
 part of this proposal. The check counts a difference as explained when these
-rules are all of it: 7 of 466 Cyrillic inputs and 44 of 681 2026 inputs
-converted to Cyrillic (one of the 44 also has a word with c or w, below).
+rules are all of it: 8 of 472 Cyrillic inputs and 45 of 702 2026 inputs
+converted to Cyrillic (one of the 45 also has a word with c or w, below).
 
 - Dates. Cyrillic writes no hyphen after the number of a year or of a day of
   the month (`1956 йил 22 сентябрь`), Latin writes one (`1956-yil
@@ -216,7 +218,9 @@ From 0.4.0 the library also writes some words from Latin in Cyrillic by a
 table of stems made from the Cyrillic and Latin texts of lex.uz (`albom` →
 `альбом`, `sirk` → `цирк`): their Cyrillic spelling cannot be read from the
 Latin letters. A transform has no word list, so the check takes the library's
-Cyrillic with `lexicon=False`, and the table does not count.
+Cyrillic with `lexicon=False`, and the table does not count. The official
+foreign names of 0.8.0 (`Botsvana` → `Ботсвана`) are part of the same table
+and do not count either.
 
 From 0.5.0 the library leaves a word with c or w (a c not before h) as it is
 written, from Latin to Cyrillic and between the Latin orthographies
@@ -225,17 +229,25 @@ the other letters would mix two scripts in one word. The transforms convert
 such a word letter by letter. The check takes the transform's output for each
 such word, puts the word back as it is written and counts the difference as
 explained when nothing else is left: 1 input each way between 1995 and 2026
-and 11 of 681 2026 inputs converted to Cyrillic.
+and 12 of 702 2026 inputs converted to Cyrillic.
 
 From 0.6.1 the library reads `ʼ` and `ʻ` before a word as quotes, not letters
 of it (`ʼYerʼ` → `ʼЕрʼ`; a transform gives `ЪЕръ`), and two marks after `o`
 or `g` before a letter as one word, the turned comma and the tutuq belgisi
 (`mo''jiza` → `мўъжиза`). A character transform reads each mark by itself.
 The check counts a difference as explained by these rules when the input has
-a mark before a word or two marks after `o` or `g`: 8 of 681 2026 inputs
-converted to Cyrillic and 1 Cyrillic input. A word in quotes is not an entry
+a mark before a word or two marks after `o` or `g`: 1 input each way between
+1995 and 2026, 9 of 702 2026 inputs converted to Cyrillic and 1 Cyrillic input. A word in quotes is not an entry
 of a sorted word list, so the collation check leaves out the words that begin
 with `ʼ` or `ʻ`; the library's `sort_key` reads them without the quotes.
+
+From 0.8.0 the library reads a mark after `o` or `g` as a quote when it closes
+a quote opened before the same word and a space, a punctuation mark or the
+end of the text follows it (`'ma'no'` → `'maʼno'` in 2026, `'маъно'`; a
+transform gives `'maʼnö`). The check counts a difference as explained by this
+rule when the input has such a mark: 5 inputs each way between 1995 and 2026,
+and 6 of 702 2026 inputs in the round trip 2026 → 1995 → 2026, where the mark
+comes back as the ö or ğ of the letter before it.
 
 ## Left as in the existing transform
 
@@ -296,7 +308,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.6.1     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.8.0     # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```

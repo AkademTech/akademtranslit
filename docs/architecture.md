@@ -64,6 +64,33 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
 - `scripts.py` has `script_spans`, `homoglyph_spans` and `fold_homoglyphs`.
   It uses `rules` (`_WORD_RE`, `word_class`), `detection` (which letters are
   Latin and which Cyrillic) and `tables` (`HOMOGLYPHS`).
+- `russian.py` (0.8.0, Python only) has `russian_spans`: it splits each
+  line into sentences (at `. ! ? …` before a character that is not a
+  letter or digit, but not inside a quote) and quotes (`« »`, `„ “`,
+  `" "`, opened and closed on the line), reads a sentence without its
+  quotes and each quote on its own (`_russian`: the Cyrillic words of
+  `rules._words`, `detection._UZBEK_LETTERS` and `_RUSSIAN_LETTERS`,
+  `RUSSIAN_FUNCTION_WORDS`), and gives the Russian ones without the spaces
+  around them. `convert(..., skip_russian=True)` cuts them out of the
+  unprotected pieces (`_without_russian`, kind `russian`) when the source
+  is Cyrillic or `auto`; such a piece comes out as it is, as a protected
+  one, and is not read by `_auto_sources`. A module of its own because
+  `rules.py` imports `detection.py`.
+- `detailed.py` (0.8.0, Python only) has `Word`, a tuple with the fields of
+  a named tuple written out (the library imports neither `collections` nor
+  `typing`), `REASONS`, and what finds them. `convert_detailed` runs
+  `_convert_text` with a `records` list: `_piece` hands each word, with
+  whether `map_word` wrote it (`_word` returns that too), to
+  `_piece_records`, which cuts the converted piece (after `dates`, which
+  changes one character for one) into a record per word and per text
+  between words, keeps a closing quote with its word, and asks `detailed`
+  for the reasons: `to_cyrillic_notes` reads each letter unit through
+  `rules._lexicon_parts` (what the table wrote, then each letter the rules
+  wrote and where it begins; `lexicon_word_to_cyrillic` is the join of it)
+  and writes each other form with `map_word`. `nfc_bounds` and `joined`
+  join the records where NFC changed the input, so that each is cut where
+  the input can be. The results join to `convert`'s output by
+  construction; the tests check it on every golden input.
 - `checks.py` has `validate`, `validate_counts`, `migration_report` and
   `CODES`, the codes of `validate`. It uses `apostrophes` (`_INVISIBLE_RE`),
   `detection`, `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
@@ -186,7 +213,15 @@ characters.
    takes the quote marks off a run, which `ʼ` and `ʻ` (letters to Unicode)
    left on: the marks before its first letter, and as many of the same at
    its end; two marks after `o` or `g` join a run (`mo''jiza`); and
-   `normalize` keeps the runs of 0.6.0 (`_map_runs`).
+   `normalize` keeps the runs of 0.6.0 (`_map_runs`). Since 0.8.0
+   `_words(..., closing=True)` and `_sub_words(..., closing=True)` also
+   leave out a quote that closes the word after `o` or `g`
+   (`_closing_quote`: one of `QUOTE_MARKS` before the end of the text, a
+   space or punctuation, in a word that a quote mark opens): `'ma'no'` is
+   `ma'no`. `convert` (from a Latin orthography or `auto`, not from
+   `cyrillic`), `normalize_apostrophes`, `validate` (in the Latin
+   orthographies), `migration_report` and the spelling suggestions pass it;
+   `sort_key`, `script_spans` and the homoglyph functions do not.
 2. `_case_mask` gives each character its case: capital, lowercase, or none
    (`ʻ`, `ʼ`). An `h` after a capital `S` or `C` is a capital when the word
    has another capital, since `Sh` and `Ch` are one letter: `MChJ` and `AQSh`
@@ -314,6 +349,16 @@ stems:
   restored by `map_word`, as for any other step. `convert` and
   `to_cyrillic` use the table by default, `validate` for its Cyrillic
   suggestions; nothing else does.
+- The names of the table (0.8.0): `Lexicon(entries, source, prefixes,
+  names)` keeps `(latin, cyrillic)` pairs and, by first character, each
+  name as written and in capitals (`Lexicon.name_forms`). Before the words
+  of a piece are converted to Cyrillic, `_proper_names` (in `__init__.py`)
+  finds the names in them: all the words of one, with its separators, read
+  as Latin, the last one with `STEM_SUFFIXES` after it or nothing
+  (`_name_suffix`); the names of more words first. Such a word is the
+  name's Cyrillic word (`apply_case`) and its suffix as `map_word` writes
+  it; the other per-word rules do not see it. `tools/build_lexicon.py` step
+  9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
@@ -436,7 +481,10 @@ other marks, and in `cyrillic` every mark, are not counted. The key is
   or a letter without a pair, leaves the word as it is. In a Latin word it
   also writes s with comma below as `ş`. `homoglyph_spans` gives
   `(start, stop, word)` for each word it changes, and `fold_homoglyphs`
-  splices them in.
+  splices them in. `convert(..., fold=True)` (0.8.0; `to_latin`,
+  `to_cyrillic`, the command line's `convert --fold`) runs it on each piece
+  between the protected spans after NFC (`_unprotected`), before the words
+  are read; it changes one letter for one, so the pieces keep their length.
 
 Every function takes Cyrillic to be U+0400–U+052F, the Cyrillic and
 Cyrillic Supplement blocks: `CYRILLIC_FIRST` and `CYRILLIC_LAST` in
@@ -508,9 +556,9 @@ line and column are counted from the `\n` characters before each finding.
 
 ## Stability and compatibility
 
-- The public API is the 39 names in `__all__` in `__init__.py`, and the
+- The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1276 fixed inputs,
+- `golden/` holds the output of the public functions on 1300 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
@@ -520,7 +568,9 @@ line and column are counted from the `\n` characters before each finding.
   `SHA256SUMS`. From 0.3.0 the files have schema 2: 30 fields (listed in
   `fields()` in `tools/golden.py`; `convert` for all nine pairs, `segments`,
   `to_ascii`, `script_spans`, `fold_homoglyphs` and `validate` in the three
-  orthographies among them),
+  orthographies among them), from 0.8.0 37 (`convert_fold_to_*`,
+  `russian_spans` and `convert_detailed_to_*`, which `--check` does not
+  count as conversion output, since it holds the reasons too),
   the tag results and `RULES_VERSION`. `tools/golden.py` writes them
   (`--write`, from another `src/` with `--src`), checks them against `src/`
   and checks that a change to conversion output comes with a new rules

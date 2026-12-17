@@ -3,9 +3,9 @@
 ::
 
     akademtranslit [--version] COMMAND ...
-    akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect]
+    akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
     akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
-                             [--no-protect] [--json]
+                             [--no-protect] [--no-lexicon] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
 
@@ -15,7 +15,8 @@ went in. Nothing else is read or written. ``SCRIPT`` is one of
 :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 
 * ``convert`` writes :func:`~akademtranslit.convert` of the text (``--from``
-  is ``auto`` and ``--to`` is ``latin_2026`` unless given).
+  is ``auto`` and ``--to`` is ``latin_2026`` unless given); ``--fold``
+  (0.8.0) is its ``fold=True``.
 * ``validate`` writes one line per finding of
   :func:`~akademtranslit.validate`, ``NAME:LINE:COLUMN: CODE: FOUND``, with
   ``-> SUGGESTION`` when there is one; lines and columns count from 1,
@@ -104,6 +105,10 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_argument(
         "--no-lexicon", action="store_true", help="write Cyrillic by the rules alone, without the table of stems"
     )
+    sub.add_argument(
+        "--fold", action="store_true",
+        help="write a word of both alphabets in one first, as fold_homoglyphs does (0.8.0)",
+    )
 
     sub = command("validate", _validate, "check a text against one orthography")
     sub.add_argument(
@@ -159,7 +164,9 @@ def _convert(parser, args, caught) -> int:
         target = _script(args.target, "--to")
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
-        result = convert(text, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon)
+        result = convert(
+            text, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon, fold=args.fold
+        )
     _write(result)
     return 0
 

@@ -70,7 +70,9 @@ def normalize_apostrophes(
     :data:`~akademtranslit.tables.APOSTROPHE_VARIANTS` is read as a mark.
     Everything else is left as it is: letters and their case, quotes around a
     word (``'salom'``, and ``ʼsalomʼ`` since 0.6.1), digits, punctuation, and
-    every word that contains a Cyrillic letter.
+    every word that contains a Cyrillic letter. A mark after ``o`` or ``g``
+    that closes a quote around the word is a quote too, as for
+    :func:`~akademtranslit.convert` (0.8.0): ``‘ma’no’`` -> ``‘maʼno’``.
 
     >>> normalize_apostrophes("O'zbekiston, ma’no, bog`")
     'Oʻzbekiston, maʼno, bogʻ'
@@ -78,6 +80,8 @@ def normalize_apostrophes(
     "O'zbekiston, ma'no"
     >>> normalize_apostrophes("'salom'")
     "'salom'"
+    >>> normalize_apostrophes("‘ma’no’")
+    '‘maʼno’'
 
     Idempotent in both styles. Unlike :func:`~akademtranslit.convert`, it does
     not touch anything but the marks, so it is safe on text whose orthography
@@ -134,4 +138,4 @@ def normalize_apostrophes(
                 out[i] = TURNED_COMMA if prev in _TURNED_COMMA_AFTER else TUTUQ
         return "".join(out)
 
-    return _sub_words(text, _one)
+    return _sub_words(text, _one, closing=True)

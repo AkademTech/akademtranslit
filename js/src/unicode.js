@@ -72,6 +72,35 @@ export function isUpper(ch) {
   return UPPER_RE.test(ch);
 }
 
+const LOWER_RE = /^\p{Lowercase}$/u;
+const TITLE_RE = /^\p{Lt}$/u;
+
+/**
+ * str.islower() for a string: no character Uppercase or titlecase (Lt), and
+ * at least one Lowercase (0.8.0).
+ */
+export function isLowerText(text) {
+  let cased = false;
+  for (const ch of text) {
+    if (UPPER_RE.test(ch) || TITLE_RE.test(ch)) return false;
+    if (LOWER_RE.test(ch)) cased = true;
+  }
+  return cased;
+}
+
+/**
+ * str.isupper() for a string: no character Lowercase or titlecase (Lt), and
+ * at least one Uppercase (0.8.0).
+ */
+export function isUpperText(text) {
+  let cased = false;
+  for (const ch of text) {
+    if (LOWER_RE.test(ch) || TITLE_RE.test(ch)) return false;
+    if (UPPER_RE.test(ch)) cased = true;
+  }
+  return cased;
+}
+
 /** unicodedata.category(ch).startswith("M") for one character. */
 export function isMark(ch) {
   return MARK_RE.test(ch);

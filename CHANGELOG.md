@@ -1,5 +1,121 @@
 # Changelog
 
+## 0.8.0 — 2026-12-17
+
+A quote that closes a word after `o` or `g` is a quote, four official
+foreign names are written as their official Cyrillic, and four additions:
+`fold`, `russian_spans` with `skip_russian`, and `convert_detailed`. The
+output of `convert`, `to_latin` and `to_cyrillic` changes on such text, so
+`RULES_VERSION` is `uz-2026-alphabet+project-2026.12.5`.
+
+### Added
+
+- **`fold`.** `convert(..., fold=False)`, `to_latin(..., fold=False)` and
+  `to_cyrillic(..., fold=False)`: with `fold=True`, the text outside the
+  protected spans goes through `fold_homoglyphs` after NFC, before it is
+  read, so a word with letters of both alphabets is read in the alphabet
+  most of its letters are in: `IgЕ` (a Cyrillic `Е`) gives `IgE` in
+  `latin_1995`, `IgYe` without it. The protected spans are not touched.
+  `True` or `False`, a `TypeError` otherwise. Command line: `convert
+  --fold`. JavaScript: the option `fold`.
+- **`russian_spans(text)`** (Python only): the sentences, and the quotes in
+  a sentence, that look Russian -- at least three Cyrillic words, none of
+  `ў қ ғ ҳ`, and `щ` or `ы` or two different Russian function words (28,
+  `akademtranslit.russian.RUSSIAN_FUNCTION_WORDS`) -- as `(start, end)`
+  pairs. A heuristic, not language identification.
+- **`skip_russian`.** `convert(..., skip_russian=False)` and `to_latin(...,
+  skip_russian=False)` (Python only): with `True`, when the source is
+  `cyrillic` or `auto`, the passages of `russian_spans` come out byte for
+  byte, as the protected spans, and do not count when `auto` reads the
+  rest. From Latin it changes nothing.
+- **`convert_detailed(text, source, target, *, protect, lexicon, fold,
+  skip_russian)`** (Python only): `convert`, a record at a time -- each
+  word, each protected span and each piece of text between them -- as
+  `Word`, a named tuple `(start, end, source, result, confidence, reasons,
+  alternatives)`. The results join to `convert` with the same arguments.
+  `REASONS`: `lexicon`, `proper-name`, `protected`, `russian-skipped`,
+  `homoglyph-folded`, `soft-sign-lost` (certain); `closing-quote`,
+  `ts-split`, `siya-tsiya`, `ye-after-consonant`, `foreign-letter-c-w`
+  (ambiguous, with the other forms of the result where there are some).
+  `Word`, `REASONS` and `convert_detailed` are in `__all__` (43 names).
+- **The official foreign names** (`evaluation/places-2026-12/`): the short
+  names of the classifier of the countries of the world (State Customs
+  Committee, 2016) with what 0.7.0 writes for them, and the four whose
+  official Cyrillic writes `тс` or `с` where the rules write `ц`, in
+  `proper-names.tsv`. `Lexicon(entries, source, prefixes, names)`;
+  `tools/build_lexicon.py` step 9 writes them as `PROPER_NAMES`.
+- **`evaluation/russian-2026-12/`**: 100 short sentences written for
+  `russian_spans`, and `tools/evaluate_russian.py`: it finds 24 of 40
+  Russian passages (18 of 30 sentences, 6 of 10 quotes in Uzbek
+  sentences) and marks 1 of 60 Uzbek sentences (`музыка` with `ы`).
+- **README:** "Known limitations", "Russian passages (Python only)", "See
+  how sure a conversion is (Python only)".
+
+### Changed
+
+- **A quote that closes a word after `o` or `g`.** In Latin text, one of
+  `'` `‘` `’` `ʻ` `ʼ` and the grave accent after `o`, `O`, `g` or `G` at
+  the end of a word is a closing quote, not the mark of `oʻ` or `gʻ`, when
+  the end of the text, a space or punctuation (not a mark) follows it and
+  the word begins with one of the six after the start of the text, a space
+  or an opening bracket: `'ma'no'` gives `'маъно'` (0.7.0: `'маънў`), and
+  `normalize_apostrophes("‘ma’no’")` gives `‘maʼno’`. Read by `convert`
+  from Latin and `auto`, `to_latin`, `to_cyrillic`, `to_ascii`,
+  `normalize_apostrophes`, `validate` in the Latin orthographies,
+  `migration_report` and the spelling suggestions; not by `sort_key`,
+  `script_spans`, the homoglyph functions or `normalize`. `'bog''`, `Bu
+  'yo'q' degani`, `(to'g'ri')`, `bog'` and `tog'.` are as before.
+- **Official names before the stems and the rules.** Converting to
+  Cyrillic with the table (`lexicon=True`), `Botsvana`, `Montserrat`,
+  `Sent-Kits va Nevis` and `San-Tome va Prinsipi`, found whole as written
+  or in capitals, their last word with Uzbek suffixes or none, are
+  `Ботсвана`, `Монтсеррат`, `Сент-Китс ва Невис`, `Сан-Томе ва Принсипи`
+  (0.7.0: `Боцвана`, `Монцеррат`, `Сент-Киц ва Невис`, `Сан-Томе ва
+  Принципи`). `prinsipi` and `Prinsipi` alone are as before. On the
+  classifier's 249 short names, `same` 221 → 225.
+- **Golden diff 0.7.0 → 0.8.0: none on the 1276 inputs of 0.7.0**, in all
+  30 fields; `tags` 0 / 57, `scripts` 0 / 6. 24 inputs added, c1277-c1300
+  (the closing quote, the names, `fold`, Russian passages, Uzbek
+  loanwords, `convert_detailed`); on them 0.8.0 differs from 0.7.0 in the
+  conversions from Latin, `to_*`, `validate` in the Latin orthographies and
+  `normalize_apostrophes`. Seven fields added: `convert_fold_to_*`,
+  `russian_spans`, `convert_detailed_to_*`.
+- `RULES_VERSION`: `uz-2026-alphabet+project-2026.12.5`.
+- **CLDR data (`cldr/`):** `tools/check_cldr.py` names the closing quote
+  as a reason a character transform differs; `SHA256SUMS`. The check was
+  not run with the 0.8.0 golden vectors in this release (PyICU).
+
+### Unchanged
+
+- The rest of the conversion: every other text converts as in 0.7.0, and
+  `fold=False` and `skip_russian=False`, the defaults, give it.
+  `normalize`, `sort_key`, `script_spans`, `fold_homoglyphs`,
+  `segments` and the tag functions are as in 0.7.0.
+
+### JavaScript
+
+- The closing quote, the official names (in `src/lexicon.js`, the fourth
+  argument of `Lexicon`; `Lexicon.names`), and the option `fold` of
+  `convert`, `toLatin` and `toCyrillic`, as in Python.
+  `russian_spans`, `skip_russian` and `convert_detailed` come in 0.9.0; the
+  golden test leaves out their four fields.
+
+### Development
+
+- `tests/test_changes_0_8_0.py` and `js/test/changes-0.8.0.test.js`, with
+  the same tables but for the Python-only parts; on every golden input,
+  in 12 directions and with the options, the records of
+  `convert_detailed` join to `convert`; no golden input but the ones tagged
+  `russian-0.8.0` has a Russian passage. `tests/test_readme.py`: the
+  `rules:` line of the README is `RULES_VERSION`.
+- The golden files of 0.1.1 to 0.7.0 are made again from their tags
+  (`tools/golden.py --src`) with the 24 new inputs; their results on the
+  1276 are unchanged. JS fixtures under their 0.8.0 names (`git mv`);
+  `.gitleaks.toml` allows the trap fixture under that name.
+- The 0.6.1 and 0.7.0 tests that pinned `'ma'no'` and `Botsvana` as out of
+  scope, or that read "every" golden input, now say 0.8.0 or read the
+  1276 of 0.7.0.
+
 ## 0.7.0 — 2026-12-14
 
 `validate` takes `codes`, to return the findings of some codes only, and

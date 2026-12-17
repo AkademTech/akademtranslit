@@ -103,6 +103,7 @@ Two more come from the official spelling dictionary (0.4.0):
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .detection import _is_latin_letter
 from .tables import (
@@ -178,26 +179,79 @@ def _word_span(run: str) -> tuple:
     return start, end
 
 
-def _words(text: str, pos: int = 0, endpos=None):
+#: The marks that open and close a quote around a word (0.8.0): ``'``
+#: U+0027, ``‘`` U+2018, ``’`` U+2019, ``ʻ`` U+02BB, ``ʼ`` U+02BC and the
+#: grave accent U+0060 -- six of
+#: :data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`, not ``´`` U+00B4 or
+#: ``ʹ`` U+02B9.
+QUOTE_MARKS = frozenset("'\u2018\u2019\u02bb\u02bc`")
+
+
+def _closing_quote(text: str, start: int, end: int, pos: int = 0, endpos=None) -> bool:
+    """True if the last character of the word ``text[start:end]`` is a quote
+    that closes, not the mark of ``oʻ`` or ``gʻ`` (0.8.0).
+
+    It is one of :data:`QUOTE_MARKS`, after ``o``, ``O``, ``g`` or ``G``, and
+
+    * after it comes the end of the text, a space, or punctuation (a
+      character of a Unicode category ``P``) that is not one of the
+      apostrophe marks (:data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`);
+    * and the word begins with a quote: the character before the word is one
+      of :data:`QUOTE_MARKS`, and before that comes the start of the text, a
+      space, or an opening bracket (a character of the category ``Ps``).
+
+    The text is ``text[pos:endpos]``: its edges are the start and the end.
+    ``'ma'no'`` is ``'`` + ``ma'no`` + ``'``; ``bog'`` (no quote before it),
+    ``'bog''`` (a mark after it) and ``'yo'q'`` (the mark is not after ``o``
+    or ``g``) are as before.
+    """
+    if endpos is None:
+        endpos = len(text)
+    if end - start < 2 or text[end - 1] not in QUOTE_MARKS or text[end - 2] not in "oOgG":
+        return False
+    if end < endpos:
+        after = text[end]
+        if after in _MARKS or not (after.isspace() or unicodedata.category(after).startswith("P")):
+            return False
+    opening = start - 1
+    if opening < pos or text[opening] not in QUOTE_MARKS:
+        return False
+    if opening == pos:
+        return True
+    before = text[opening - 1]
+    return before.isspace() or unicodedata.category(before) == "Ps"
+
+
+def _words(text: str, pos: int = 0, endpos=None, closing: bool = False):
     """The words of ``text[pos:endpos]``, in order, as match objects whose
     ``group()``, ``start()``, ``end()`` and ``string`` are those of the word:
     each run of :data:`_WORD_RE` without the quote marks around it (see
-    :func:`_word_span`)."""
-    for run in _WORD_RE.finditer(text, pos, len(text) if endpos is None else endpos):
+    :func:`_word_span`). With ``closing``, a quote that closes the word
+    after ``o`` or ``g`` is not part of it either (:func:`_closing_quote`,
+    0.8.0): ``'ma'no'`` is ``ma'no``."""
+    stop = len(text) if endpos is None else endpos
+    for run in _WORD_RE.finditer(text, pos, stop):
         start, end = _word_span(run.group())
-        if start == 0 and end == run.end() - run.start():
+        start += run.start()
+        end += run.start()
+        if closing and _closing_quote(text, start, end, pos, stop):
+            end -= 1
+        if start == run.start() and end == run.end():
             yield run
         else:
-            yield _SPAN_RE.match(text, run.start() + start, run.start() + end)
+            yield _SPAN_RE.match(text, start, end)
 
 
-def _sub_words(text: str, func, quotes: bool = True) -> str:
+def _sub_words(text: str, func, quotes: bool = True, closing: bool = False) -> str:
     """``text`` with each word (see :func:`_words`) replaced by ``func(word)``;
-    the quote marks around it are kept, or dropped with ``quotes=False``."""
+    the quote marks around it are kept, or dropped with ``quotes=False``.
+    ``closing`` is as for :func:`_words`."""
 
     def one(run) -> str:
         whole = run.group()
         start, end = _word_span(whole)
+        if closing and _closing_quote(text, run.start() + start, run.start() + end):
+            end -= 1
         word = func(whole[start:end])
         return whole[:start] + word + whole[end:] if quotes else word
 
@@ -741,17 +795,33 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     letters) and ``avtomobil`` (a longer stem of the table) are written as
     before.
     """
+    head, letters, _, _ = _lexicon_parts(word, lexicon)
+    return head + "".join(letters)
+
+
+def _lexicon_parts(word: str, lexicon) -> tuple:
+    """How :func:`lexicon_word_to_cyrillic` writes ``word``, a lowercase
+    ``latin_1995`` word, with ``lexicon`` (or with none, as
+    :func:`latin_1995_word_to_cyrillic` does): ``(head, letters, starts,
+    used)``. ``head`` is what the table writes, the stem or a compound's
+    prefix and stem, or ``""``; ``letters`` the Cyrillic of each letter the
+    rules write after it, ``starts`` the index in ``word`` where each of
+    those letters begins, and ``used`` whether a stem of the table was used.
+    ``head + "".join(letters)`` is the word in Cyrillic (0.8.0, for
+    :func:`~akademtranslit.convert_detailed`)."""
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
+    if lexicon is None:
+        return "", out, starts, False
     found = lexicon.find(word, starts)
     if lexicon.prefixes:
-        compound = _compound_to_cyrillic(word, starts, found, lexicon)
+        compound = _compound_parts(word, starts, found, lexicon)
         if compound is not None:
             return compound
     if found is None:
-        return "".join(out)
+        return "", out, starts, False
     letters, stem = found
-    return stem + "".join(out[letters:])
+    return stem, out[letters:], starts[letters:], True
 
 
 #: The letters that the rest of a compound must have after its prefix (0.5.0).
@@ -762,6 +832,15 @@ def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
     """``word`` as a prefix of ``lexicon`` and a rest that begins with one of
     its stems, in Cyrillic, or ``None`` (see :func:`lexicon_word_to_cyrillic`).
     ``starts`` and ``found`` are what the word gave without the prefix."""
+    parts = _compound_parts(word, starts, found, lexicon)
+    return None if parts is None else parts[0] + "".join(parts[1])
+
+
+def _compound_parts(word: str, starts: list, found, lexicon):
+    """:func:`_compound_to_cyrillic` as :func:`_lexicon_parts` gives it:
+    ``(head, letters, starts, True)``, the prefix and the stem, then the
+    rest's letters by the rules and where each begins in ``word``; or
+    ``None``."""
     longest = 0 if found is None else (starts[found[0]] if found[0] < len(starts) else len(word))
     for prefix in lexicon.prefixes_of(word):
         end = len(prefix)
@@ -780,7 +859,7 @@ def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
         entry = lexicon.get(prefix)
         head = entry[0] if entry is not None else latin_1995_word_to_cyrillic(prefix)
         letters, stem = rest_found
-        return head + stem + "".join(rest_out[letters:])
+        return head + stem, rest_out[letters:], [end + start for start in rest_starts[letters:]], True
     return None
 
 

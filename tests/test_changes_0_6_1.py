@@ -226,9 +226,9 @@ def test_two_marks_after_o_or_g_are_one_word():
     [
         ("IgЕ", C, L95, "IgYe"),  # a Latin word with a Cyrillic Е
         ("Оʼзбек", C, L95, "Oʼzbek"),  # a Cyrillic О and the tutuq belgisi
-        ("'ma'no'", L95, C, "'маънў"),  # an ASCII closing quote after o
-        ("Botsvana", L95, C, "Боцвана"),
-        ("Prinsipi", L95, C, "Принципи"),
+        ("'ma'no'", L95, C, "'маъно'"),  # an ASCII closing quote after o: 'маънў until 0.8.0
+        ("Botsvana", L95, C, "Ботсвана"),  # Боцвана until 0.8.0, the table of official names
+        ("Prinsipi", L95, C, "Принципи"),  # alone, not the name San-Tome va Prinsipi
     ],
 )
 def test_out_of_scope_rows_are_as_they_were(text, source, target, expected):
@@ -353,7 +353,9 @@ NEW_INPUTS = {
 def test_the_new_inputs_are_golden_inputs():
     doc = json.loads(GOLDEN_INPUTS.read_bytes().decode("utf-8"))
     cases = {case["id"]: case for case in doc["cases"]}
-    assert [case["id"] for case in doc["cases"]][-len(NEW_INPUTS):] == list(NEW_INPUTS)
+    ids = [case["id"] for case in doc["cases"]]
+    start = ids.index(next(iter(NEW_INPUTS)))  # in a row; 0.8.0 adds more after them
+    assert ids[start:start + len(NEW_INPUTS)] == list(NEW_INPUTS)
     assert {i: (cases[i]["text"], cases[i]["tags"]) for i in NEW_INPUTS} == {
         i: (text, tags) for i, (text, tags, _) in NEW_INPUTS.items()
     }

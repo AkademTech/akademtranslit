@@ -5,7 +5,8 @@ Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz``,
 ``evaluation/medical-2026-12/stems.tsv`` and
 ``evaluation/lexicon-review-2026-12/review.tsv``, with the prefixes of
-``evaluation/lexicon-review-2026-12/prefixes.tsv``: do not edit, run
+``evaluation/lexicon-review-2026-12/prefixes.tsv`` and the names of
+``evaluation/places-2026-12/proper-names.tsv``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
 alone and, if it differs, before a suffix; ``+`` after a stem that takes
@@ -22,6 +23,15 @@ PREFIXES = (
     "mikro", "mini", "mono", "multi", "nano", "neo", "neyro", "onko", "pato",
     "poli", "post", "psevdo", "psixo", "radio", "stereo", "super", "tele", "termo",
     "topo", "trans", "ultra", "video",
+)
+
+#: Official foreign names whose Cyrillic writes тс or с where the rules write
+#: ц, as ``(latin_1995, cyrillic)`` (0.8.0).
+PROPER_NAMES = (
+    ("Botsvana", "Ботсвана"),
+    ("Montserrat", "Монтсеррат"),
+    ("San-Tome va Prinsipi", "Сан-Томе ва Принсипи"),
+    ("Sent-Kits va Nevis", "Сент-Китс ва Невис"),
 )
 
 ENTRIES = """\

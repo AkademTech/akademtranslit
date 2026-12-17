@@ -19,7 +19,18 @@ import {
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
-import { LETTER, cpLength, escapeRegExp, hasCase, isAlpha, isLatinLetter, isUpper, typeName } from "./unicode.js";
+import {
+  LETTER,
+  cpLength,
+  escapeRegExp,
+  hasCase,
+  isAlpha,
+  isLatinLetter,
+  isSpace,
+  isUpper,
+  repr,
+  typeName,
+} from "./unicode.js";
 
 // --- tokenisation ------------------------------------------------------------
 
@@ -64,14 +75,54 @@ function wordSpan(run) {
   return [start, end];
 }
 
+/** The marks that open and close a quote around a word (0.8.0): ' ‘ ’ ʻ ʼ and the grave accent; not ´ or ʹ. */
+export const QUOTE_MARKS = new Set(["'", "\u{2018}", "\u{2019}", "\u{2BB}", "\u{2BC}", "`"]);
+
+const PUNCTUATION_RE = /^\p{P}$/u;
+const OPENING_RE = /^\p{Ps}$/u;
+
+/** The code point that ends at the UTF-16 offset ``end`` of ``text`` (end > 0). */
+function codePointBefore(text, end) {
+  const low = text.charCodeAt(end - 1);
+  if (low >= 0xdc00 && low <= 0xdfff && end >= 2) {
+    const high = text.charCodeAt(end - 2);
+    if (high >= 0xd800 && high <= 0xdbff) return text.slice(end - 2, end);
+  }
+  return text[end - 1];
+}
+
+/**
+ * True if the last character of the word text.slice(start, end) is a quote
+ * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote,
+ * 0.8.0): one of QUOTE_MARKS after o or g, before the end of the text, a
+ * space or punctuation that is not a mark, in a word that a quote mark
+ * opens after the start of the text, a space or an opening bracket (Ps).
+ * The text is text.slice(pos, endpos); offsets are UTF-16, the marks one
+ * unit each.
+ */
+export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
+  if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
+  if (end < endpos) {
+    const after = String.fromCodePoint(text.codePointAt(end));
+    if (MARKS.has(after) || !(isSpace(after) || PUNCTUATION_RE.test(after))) return false;
+  }
+  const opening = start - 1;
+  if (opening < pos || !QUOTE_MARKS.has(text[opening])) return false;
+  if (opening === pos) return true;
+  const before = codePointBefore(text, opening);
+  return isSpace(before) || OPENING_RE.test(before);
+}
+
 /**
  * The words of ``text``, in order, as matchAll() gives matches: [word] with
- * ``index`` (see rules.py, _words).
+ * ``index`` (see rules.py, _words). With ``closing``, a quote that closes the
+ * word after o or g is not part of it either (closingQuote, 0.8.0).
  */
-export function words(text) {
+export function words(text, closing = false) {
   const out = [];
   for (const run of text.matchAll(WORD_RE)) {
-    const [start, end] = wordSpan(run[0]);
+    let [start, end] = wordSpan(run[0]);
+    if (closing && closingQuote(text, run.index + start, run.index + end)) end -= 1;
     if (start === 0 && end === run[0].length) {
       out.push(run);
     } else {
@@ -86,10 +137,12 @@ export function words(text) {
 /**
  * ``text`` with each word replaced by ``func(word)``; the quote marks around
  * it are kept, or dropped with ``quotes`` false (see rules.py, _sub_words).
+ * ``closing`` is as for words().
  */
-export function replaceWords(text, func, quotes = true) {
-  return text.replace(WORD_RE, (run) => {
-    const [start, end] = wordSpan(run);
+export function replaceWords(text, func, quotes = true, closing = false) {
+  return text.replace(WORD_RE, (run, offset) => {
+    let [start, end] = wordSpan(run);
+    if (closing && closingQuote(text, offset + start, offset + end)) end -= 1;
     const word = func(run.slice(start, end));
     return quotes ? run.slice(0, start) + word + run.slice(end) : word;
   });
@@ -576,6 +629,58 @@ function latin1995Letters(word, starts = null) {
   return out;
 }
 
+// The words of a name and what separates them: one space or one hyphen (0.8.0).
+const NAME_PARTS_RE = /([ -])/u;
+const NAME_WORD_RE = new RegExp(`^${LETTER}+$`, "u");
+
+/** [words, separators] of a name (see lexicon.py, _name_parts). */
+function nameParts(name, what) {
+  const parts = name.split(NAME_PARTS_RE);
+  const words = parts.filter((_, i) => i % 2 === 0);
+  const separators = parts.filter((_, i) => i % 2 === 1);
+  if (!words.every((word) => NAME_WORD_RE.test(word))) {
+    throw new RangeError(
+      `a name's ${what} must be words of letters joined by one space or hyphen, not ${repr(name)}`,
+    );
+  }
+  return [words, separators];
+}
+
+/**
+ * The names argument of Lexicon as frozen [latin, cyrillic] pairs, and the
+ * forms of nameForms() by their first UTF-16 unit, the names of more words
+ * first (see lexicon.py, _read_names).
+ */
+function readNames(names) {
+  if (typeof names === "string" || names === null || typeof names?.[Symbol.iterator] !== "function") {
+    throw new TypeError("names takes a sequence of [latin, cyrillic] pairs, not one string");
+  }
+  const pairs = [];
+  const forms = new Map();
+  for (const pair of names) {
+    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((s) => typeof s === "string")) {
+      throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], not ${repr(pair)}`);
+    }
+    const [latin, cyrillic] = pair;
+    const [words, separators] = nameParts(latin, "Latin");
+    const [cyrillicWords, cyrillicSeparators] = nameParts(cyrillic, "Cyrillic");
+    if (cyrillicSeparators.length !== separators.length || cyrillicSeparators.some((s, i) => s !== separators[i])) {
+      throw new RangeError(`${repr(cyrillic)} must have the words and separators of ${repr(latin)}`);
+    }
+    pairs.push(Object.freeze([latin, cyrillic]));
+    for (const capitals of [false, true]) {
+      const form = capitals
+        ? [words.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
+        : [words, separators, cyrillicWords, false];
+      const first = form[0][0][0];
+      if (!forms.has(first)) forms.set(first, []);
+      forms.get(first).push(Object.freeze(form));
+    }
+  }
+  for (const group of forms.values()) group.sort((a, b) => b[0].length - a[0].length);
+  return [Object.freeze(pairs), forms];
+}
+
 /**
  * A table of latin_1995 stems and their Cyrillic: the exceptions table for
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
@@ -585,8 +690,10 @@ function latin1995Letters(word, starts = null) {
  * ``prefixes`` (0.5.0), an array of lowercase latin_1995 strings, are the
  * first parts of compound words, after which a stem of the table is found
  * too (fotoobyektiv -> фото + объектив; see lexiconWordToCyrillic()); none
- * by default. The one made from lex.uz is ``lexicon`` in ./lexicon.js, with
- * 49 prefixes, which index.js does not import.
+ * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
+ * found whole, as written or in capitals, before the stems (Botsvana ->
+ * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
+ * ./lexicon.js, with 49 prefixes and 4 names, which index.js does not import.
  */
 export class Lexicon {
   #stems;
@@ -595,8 +702,10 @@ export class Lexicon {
   #longest;
   #prefixes;
   #byStart;
+  #names;
+  #nameForms;
 
-  constructor(entries, source = "", prefixes = []) {
+  constructor(entries, source = "", prefixes = [], names = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
     if (typeof prefixes === "string" || prefixes === null || typeof prefixes[Symbol.iterator] !== "function") {
       throw new TypeError("Lexicon prefixes must be an array of strings");
@@ -631,12 +740,27 @@ export class Lexicon {
       byStart.get(prefix[0]).push(prefix);
     }
     this.#byStart = byStart;
+    [this.#names, this.#nameForms] = readNames(names);
     Object.freeze(this);
   }
 
   /** The number of stems. */
   get size() {
     return this.#stems.size;
+  }
+
+  /** The proper names, as given: frozen [latin, cyrillic] pairs (0.8.0). */
+  get names() {
+    return this.#names;
+  }
+
+  /**
+   * The forms of the names that begin with ``first`` (one UTF-16 unit), the
+   * names of more words first: [words, separators, cyrillic, capitals], for
+   * each name as it is written and in capitals (see lexicon.py, name_forms; 0.8.0).
+   */
+  nameForms(first) {
+    return this.#nameForms.get(first) ?? [];
   }
 
   /** The first parts of compound words, as given (0.5.0); frozen. */
