@@ -33,6 +33,8 @@ from .detection import cyrillic_language, script_class
 from .lexicon import resolve as _lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
+from . import detailed as _detailed
+from .detailed import REASONS, Word
 from .russian import russian_spans
 from .rules import (
     CYRILLIC_WORD,
@@ -44,6 +46,7 @@ from .rules import (
     STEM_SUFFIXES,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
+    _closing_quote,
     _names_a_letter,
     _roman_series_member,
     _words,
@@ -98,16 +101,19 @@ __all__ = [
     "LATIN_2026",
     "LATIN_2026_ALPHABET",
     "Protect",
+    "REASONS",
     "REFORM_PAIRS",
     "RULES_VERSION",
     "SCRIPTS",
     "Suggestion",
     "TURNED_COMMA",
     "TUTUQ",
+    "Word",
     "WordList",
     "__version__",
     "apply_spelling",
     "convert",
+    "convert_detailed",
     "cyrillic_language",
     "detect_script",
     "fold_cyrillic",
@@ -576,21 +582,78 @@ def convert(
     >>> convert(text, target="latin_2026", skip_russian=True)
     'Yiğiliş böldi. Мы ещё не закончили работу.'
     """
+    source, target, settings, table, fold, skip_russian = _arguments(
+        source, target, protect, lexicon, fold, skip_russian
+    )
+    return _convert_text(text, source, target, settings, table, True, fold, skip_russian)
+
+
+def _arguments(source, target, protect, lexicon, fold, skip_russian) -> tuple:
+    """The arguments of :func:`convert` and :func:`convert_detailed`, read:
+    ``(source, target, settings, table, fold, skip_russian)``. Called by
+    them alone, so that a warning points at the line that called them."""
     if source not in SCRIPTS and source != "auto":
         source = _orthography(
             source,
             f"unknown source script: {source!r}; expected one of {SCRIPTS} or 'auto'",
-            stacklevel=2,
+            stacklevel=3,
         )
     if target not in SCRIPTS:
         target = _orthography(
-            target, f"unknown target script: {target!r}; expected one of {SCRIPTS}", stacklevel=2
+            target, f"unknown target script: {target!r}; expected one of {SCRIPTS}", stacklevel=3
         )
-    settings = _settings(protect)
-    table = _lexicon(lexicon)
-    fold = _fold(fold)
-    skip_russian = _skip_russian(skip_russian)
-    return _convert_text(text, source, target, settings, table, True, fold, skip_russian)
+    return source, target, _settings(protect), _lexicon(lexicon), _fold(fold), _skip_russian(skip_russian)
+
+
+def convert_detailed(
+    text: str,
+    source: str = "auto",
+    target: str = LATIN_2026,
+    *,
+    protect=True,
+    lexicon=True,
+    fold=False,
+    skip_russian=False,
+) -> list:
+    """:func:`convert`, a piece at a time, with how sure each piece is (0.8.0).
+
+    The arguments are those of :func:`convert`. Returns a list of
+    :class:`~akademtranslit.detailed.Word`, named tuples ``(start, end,
+    source, result, confidence, reasons, alternatives)``, in order: each
+    word, each protected span, and the text between them, so that the
+    sources join to ``text`` and the results to ``convert(text, ...)`` with
+    the same arguments. Empty text gives ``[]``.
+
+    ``reasons`` are of :data:`~akademtranslit.detailed.REASONS`, in that
+    order; ``confidence`` is ``"ambiguous"`` when one of them is
+    (``closing-quote``, ``ts-split``, ``siya-tsiya``,
+    ``ye-after-consonant``, ``foreign-letter-c-w``) and ``"certain"``
+    otherwise; ``alternatives`` are the other forms ``result`` may have.
+    The text between words is ``certain``, with no reasons. A word that the
+    letters cannot tell is ambiguous even when it is right: the record says
+    what the rules guessed, not that they guessed wrong.
+
+    >>> words = convert_detailed("Obyekt va Botsvana", "latin_1995", "cyrillic")
+    >>> [(w.source, w.result, w.confidence, w.reasons) for w in words]  # doctest: +NORMALIZE_WHITESPACE
+    [('Obyekt', 'Объект', 'certain', ('lexicon',)), (' ', ' ', 'certain', ()),
+     ('va', 'ва', 'certain', ()), (' ', ' ', 'certain', ()),
+     ('Botsvana', 'Ботсвана', 'certain', ('proper-name',))]
+    >>> "".join(w.result for w in words)
+    'Объект ва Ботсвана'
+    >>> [(w.result, w.reasons, w.alternatives) for w in convert_detailed("Obyektiv", "latin_1995", "cyrillic")]
+    [('Объектив', ('lexicon',), ())]
+    >>> convert_detailed("Operatsiya", "latin_1995", "cyrillic", lexicon=False)[0].alternatives
+    ('Оператсия',)
+    >>> word = convert_detailed("'bog'", "latin_1995", "cyrillic")[1]
+    >>> word.source, word.result, word.reasons, word.alternatives
+    ("bog'", "бог'", ('closing-quote',), ('боғ',))
+    """
+    source, target, settings, table, fold, skip_russian = _arguments(
+        source, target, protect, lexicon, fold, skip_russian
+    )
+    records: list = []
+    _convert_text(text, source, target, settings, table, True, fold, skip_russian, records)
+    return records
 
 
 def _skip_russian(skip_russian) -> bool:
@@ -610,6 +673,7 @@ def _convert_text(
     keep_foreign: bool,
     fold: bool = False,
     skip_russian: bool = False,
+    records=None,
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
@@ -620,7 +684,9 @@ def _convert_text(
     ``False``, and so suggests what it suggested before. ``fold`` runs
     :func:`fold_homoglyphs` on the text between the protected spans, and
     ``skip_russian`` keeps the passages of :func:`russian_spans` as they are
-    when ``source`` is Cyrillic or ``"auto"`` (both 0.8.0)."""
+    when ``source`` is Cyrillic or ``"auto"`` (both 0.8.0). ``records``, a
+    list or ``None``, gets the :class:`Word` records of
+    :func:`convert_detailed`, whose results join to the output (0.8.0)."""
     if not text:
         return text
 
@@ -650,14 +716,17 @@ def _convert_text(
     # The official names of the table, before its stems and the rules (0.8.0).
     names = to_cyrillic and table is not None and bool(table.names)
 
-    def _word(match, numeral: bool) -> str:
+    def _word(match, numeral: bool) -> tuple:
+        """``(output, ruled)``: the word converted, and whether the rules
+        and the table wrote it (map_word), not one of the rules for whole
+        words."""
         word = match.group()
         script = source_of(word)
         if (script == CYRILLIC) != to_cyrillic:
             # The e of е-илова, e-ilova, read in the other script (0.4.0).
             lone_e = (E_PREFIX_TO_LATIN if script == CYRILLIC else E_PREFIX_TO_CYRILLIC).get(word)
             if lone_e is not None and e_prefix(match.string, match.end()):
-                return lone_e
+                return lone_e, False
         if to_cyrillic and script != CYRILLIC:
             # The rules that need the whole word as it stands, and the text
             # around it: a Roman numeral (numeral, from _roman_numerals,
@@ -665,25 +734,26 @@ def _convert_text(
             # two letters or more, I, V and X only, before a suffix, which is
             # converted (0.5.0).
             if numeral:
-                return word
+                return word, False
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
-                return suffixed[0] + map_word(suffixed[1], transforms[script])
+                return suffixed[0] + map_word(suffixed[1], transforms[script]), False
             if keep_foreign and foreign_word(word):
-                return word
-            return month_soft_sign(word, map_word(word, transforms[script]))
+                return word, False
+            return month_soft_sign(word, map_word(word, transforms[script])), True
         if keep_foreign and script != CYRILLIC and foreign_word(word):
             # A word with c, w or another letter Uzbek does not have, read
             # as Latin, is not Uzbek (0.5.0).
-            return word
-        return map_word(word, transforms[script])
+            return word, False
+        return map_word(word, transforms[script]), True
 
-    def _piece(piece: str) -> str:
+    def _piece(piece: str, segments=None) -> str:
         # map_word canonicalises the marks even when there are no steps, which
         # is what makes a same-script conversion a normalising pass rather
         # than a no-op. Then dates: the separator after the number of a year
         # or a day of the month, as the target writes it, before a word read
         # in the other script; crossed holds where those words start in out.
+        # segments, a list or None, gets each word for convert_detailed.
         out = []
         crossed = set()
         size = last = 0
@@ -692,20 +762,99 @@ def _convert_text(
         named = _proper_names(piece, matches, table, source_of) if names else {}
         for index, match in enumerate(matches):
             between = piece[last:match.start()]
+            ruled = False
             if index in named:
                 cyrillic, rest = named[index]
                 word = cyrillic + (map_word(rest, transforms[source_of(match.group())]) if rest else "")
             else:
-                word = _word(match, index in numerals)
+                word, ruled = _word(match, index in numerals)
             if (source_of(match.group()) == CYRILLIC) != to_cyrillic:
                 crossed.add(size + len(between))
             out += (between, word)
             size += len(between) + len(word)
             last = match.end()
+            if segments is not None:
+                segments.append((match, word, index in named, ruled))
         out.append(piece[last:])
         return dates("".join(out), target, crossed)
 
-    return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
+    if records is None:
+        return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
+
+    # convert_detailed (0.8.0): the same conversion, a record for each word
+    # and for the text between words, cut from the converted text.
+
+    def _other_reading(word: str, script: str) -> str:
+        """``word`` converted as one word read in ``script``, as _word's
+        rules and table convert it: the reading of a closing quote as oʻ."""
+        if script != CYRILLIC and keep_foreign and foreign_word(word):
+            return word
+        converted = map_word(word, transforms[script])
+        return month_soft_sign(word, converted) if to_cyrillic and script != CYRILLIC else converted
+
+    def _notes(match, named_: bool, ruled: bool, composed: str) -> tuple:
+        """The reasons and the other forms of one word (see REASONS)."""
+        word = match.group()
+        script = source_of(word)
+        reasons, alternatives = set(), []
+        if fold and composed[match.start():match.end()] != word:
+            reasons.add(_detailed.HOMOGLYPH_FOLDED)
+        if named_:
+            reasons.add(_detailed.PROPER_NAME)
+        elif script != CYRILLIC:
+            if _detailed.foreign_letter(word):
+                reasons.add(_detailed.FOREIGN_LETTER_C_W)
+            if to_cyrillic and ruled:
+                more, alternatives = _detailed.to_cyrillic_notes(word, script, table)
+                reasons |= more
+        elif not to_cyrillic and _detailed.soft_sign_lost(word):
+            reasons.add(_detailed.SOFT_SIGN_LOST)
+        return reasons, alternatives
+
+    def _piece_records(a: int, b: int, piece: str, converted: str, segments: list) -> list:
+        """The records of the piece ``text[a:b]``, read as ``piece`` (NFC,
+        folded) and converted to ``converted``, with ``segments`` from
+        _piece: ``[start, end, result, reasons, alternatives]`` in ``piece``,
+        then joined where NFC changed the text so that each starts and ends
+        where ``text`` can be cut."""
+        composed = unicodedata.normalize("NFC", text[a:b]) if fold else piece
+        local = []
+        last = size = 0
+        for match, word, named_, ruled in segments:
+            start, end = match.start(), match.end()
+            if start > last:
+                local.append([last, start, converted[size:size + start - last], set(), []])
+                size += start - last
+            reasons, alternatives = _notes(match, named_, ruled, composed)
+            local.append([start, end, converted[size:size + len(word)], reasons, alternatives])
+            size += len(word)
+            last = end
+            if end < len(piece) and _closing_quote(piece, start, end + 1):
+                # The closing mark goes with the word: its other reading is oʻ or gʻ.
+                mark = piece[end]
+                record = local[-1]
+                record[1] += 1
+                record[2] += converted[size]
+                record[4] = [other + mark for other in record[4]]
+                record[4].insert(0, _other_reading(match.group() + mark, source_of(match.group())))
+                record[3].add(_detailed.CLOSING_QUOTE)
+                size += 1
+                last = end + 1
+        if last < len(piece):
+            local.append([last, len(piece), converted[size:], set(), []])
+        return _detailed.joined(local, _detailed.nfc_bounds(text[a:b], piece), text, a)
+
+    out = []
+    for (a, b, kind), (piece, _) in zip(spans, pieces):
+        if kind is None:
+            segments: list = []
+            converted = _piece(piece, segments)
+            records += _piece_records(a, b, piece, converted, segments)
+        else:
+            converted = piece
+            records += _detailed.kept(text, a, b, kind == RUSSIAN)
+        out.append(converted)
+    return "".join(out)
 
 
 def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False) -> str:

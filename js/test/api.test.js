@@ -61,13 +61,17 @@ const NAMES = {
 };
 
 // The names of Python's __all__ that the port does not have: the spelling
-// suggestions of 0.5.0 (akademtranslit.spelling) and russian_spans of 0.8.0
-// are Python only (the port: 0.9.0).
+// suggestions of 0.5.0 (akademtranslit.spelling), and russian_spans and
+// convert_detailed with Word and REASONS of 0.8.0, are Python only (the
+// port: 0.9.0).
 const PYTHON_ONLY = new Set([
   "Change",
+  "REASONS",
   "Suggestion",
+  "Word",
   "WordList",
   "apply_spelling",
+  "convert_detailed",
   "russian_spans",
   "suggest_spelling",
 ]);

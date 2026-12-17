@@ -716,6 +716,57 @@ validate("Oʻzbekiston va Toshkent shahri", "latin_2026", {"codes": ["digraph"]}
 validateCounts("Oʻzbekiston va Toshkent shahri", "latin_2026"); // {"latin-1995-word": 1, "digraph": 2}
 ```
 
+### See how sure a conversion is (Python only)
+
+`validate` checks a text against one orthography; `convert_detailed`
+(0.8.0) converts it and says, word by word, what the letters could not
+tell. It takes the arguments of `convert` and returns a list of `Word`,
+named tuples `(start, end, source, result, confidence, reasons,
+alternatives)`: one for each word, each protected span and each piece of
+text between them, so that the results join to what `convert` returns:
+
+```python
+>>> from akademtranslit import convert_detailed
+>>> words = convert_detailed("Obyekt, Botsvana, 'bog' va funksiya", "latin_1995", "cyrillic", lexicon=False)
+>>> "".join(word.result for word in words)
+"Обект, Боцвана, 'бог' ва функсия"
+>>> for word in words:
+...     if word.confidence == "ambiguous":
+...         print(word.source, "->", word.result, word.reasons, word.alternatives)
+Obyekt -> Обект ('ye-after-consonant',) ('Объект', 'Обьект')
+Botsvana -> Боцвана ('ts-split',) ('Ботсвана',)
+bog' -> бог' ('closing-quote',) ('боғ',)
+funksiya -> функсия ('siya-tsiya',) ('функция',)
+>>> [(word.result, word.reasons) for word in convert_detailed("Obyekt, Botsvana", "latin_1995", "cyrillic")]
+[('Объект', ('lexicon',)), (', ', ()), ('Ботсвана', ('proper-name',))]
+
+```
+
+`confidence` is `ambiguous` when one of the reasons is, `certain`
+otherwise, and `alternatives` are the other forms the result may have,
+without the result. The reasons, `REASONS`, in their order:
+
+| Reason | Confidence | When | Alternatives |
+| --- | --- | --- | --- |
+| `lexicon` | certain | a stem of the table of stems was used (to Cyrillic) | |
+| `proper-name` | certain | an official name of the table (to Cyrillic) | |
+| `protected` | certain | a protected span, as it is | |
+| `russian-skipped` | certain | a word of a passage that `skip_russian=True` keeps | |
+| `homoglyph-folded` | certain | `fold=True` wrote the word in one alphabet | |
+| `closing-quote` | ambiguous | the mark after `o` or `g` at its end closes a quote | the mark read as `oʻ` or `gʻ` |
+| `ts-split` | ambiguous | to Cyrillic: the rules wrote `ц` for `ts`, which the table does not have there | with `тс` |
+| `siya-tsiya` | ambiguous | to Cyrillic: the rules wrote `-сия` for `siya` after a consonant | with `-ция` |
+| `ye-after-consonant` | ambiguous | to Cyrillic: the rules wrote `е` for `ye` after a consonant | with `ъе`, with `ье` |
+| `foreign-letter-c-w` | ambiguous | a word read as Latin has `c` (not of `ch`) or `w`, and is kept as it is | |
+| `soft-sign-lost` | certain | to Latin: a `ь` that Latin does not write (not the one before `о`) | |
+
+A word may have several reasons. An ambiguous word is not a wrong one:
+`operatsiya` is `операция`, and still `ts-split`, since the letters do not
+show it. The text between words is `certain`, with no reasons; where NFC
+changes the text (a letter typed with a combining mark), a record may hold
+more than one word, so that each starts and ends where the input can be
+cut. The JavaScript port has it from 0.9.0.
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell
@@ -1577,14 +1628,16 @@ Each is a choice, not an accident; the tests hold the library to it.
   (since 0.8.0; see "The two modifier marks"): `'ma'no'` gives `'маъно'`,
   but `'bog'` gives `'бог'` too, though it may be `bogʻ` with its closing
   quote missing. A quote that opens elsewhere in the sentence does not
-  count: in `'Bu bog'` the mark is `gʻ`.
+  count: in `'Bu bog'` the mark is `gʻ`. `convert_detailed` marks such a
+  word `closing-quote`, with the other reading.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words.
   Of names it has four only, since 0.8.0: the official names of countries
   and territories whose Cyrillic has `тс` or `с` there (`Botsvana` →
   `Ботсвана`; see "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
-  `Protect(terms=...)`.
+  `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
+  for `ts` as `ts-split`, with the form with `тс`.
 - **`ь`, `э` and `йо` that the Latin does not show.** The 1995 Latin
   alphabet has no letter for `ь`, for `э` inside a word, or for `йо` apart
   from `yo`; where a Latin word gives no sign of them, they are not put back

@@ -76,6 +76,21 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
   `rules.py` imports `detection.py`.
+- `detailed.py` (0.8.0, Python only) has `Word`, a tuple with the fields of
+  a named tuple written out (the library imports neither `collections` nor
+  `typing`), `REASONS`, and what finds them. `convert_detailed` runs
+  `_convert_text` with a `records` list: `_piece` hands each word, with
+  whether `map_word` wrote it (`_word` returns that too), to
+  `_piece_records`, which cuts the converted piece (after `dates`, which
+  changes one character for one) into a record per word and per text
+  between words, keeps a closing quote with its word, and asks `detailed`
+  for the reasons: `to_cyrillic_notes` reads each letter unit through
+  `rules._lexicon_parts` (what the table wrote, then each letter the rules
+  wrote and where it begins; `lexicon_word_to_cyrillic` is the join of it)
+  and writes each other form with `map_word`. `nfc_bounds` and `joined`
+  join the records where NFC changed the input, so that each is cut where
+  the input can be. The results join to `convert`'s output by
+  construction; the tests check it on every golden input.
 - `checks.py` has `validate`, `validate_counts`, `migration_report` and
   `CODES`, the codes of `validate`. It uses `apostrophes` (`_INVISIBLE_RE`),
   `detection`, `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
@@ -540,7 +555,7 @@ line and column are counted from the `\n` characters before each finding.
 
 ## Stability and compatibility
 
-- The public API is the 40 names in `__all__` in `__init__.py`, and the
+- The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
 - `golden/` holds the output of the public functions on 1276 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,

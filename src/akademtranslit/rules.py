@@ -795,17 +795,33 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     letters) and ``avtomobil`` (a longer stem of the table) are written as
     before.
     """
+    head, letters, _, _ = _lexicon_parts(word, lexicon)
+    return head + "".join(letters)
+
+
+def _lexicon_parts(word: str, lexicon) -> tuple:
+    """How :func:`lexicon_word_to_cyrillic` writes ``word``, a lowercase
+    ``latin_1995`` word, with ``lexicon`` (or with none, as
+    :func:`latin_1995_word_to_cyrillic` does): ``(head, letters, starts,
+    used)``. ``head`` is what the table writes, the stem or a compound's
+    prefix and stem, or ``""``; ``letters`` the Cyrillic of each letter the
+    rules write after it, ``starts`` the index in ``word`` where each of
+    those letters begins, and ``used`` whether a stem of the table was used.
+    ``head + "".join(letters)`` is the word in Cyrillic (0.8.0, for
+    :func:`~akademtranslit.convert_detailed`)."""
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
+    if lexicon is None:
+        return "", out, starts, False
     found = lexicon.find(word, starts)
     if lexicon.prefixes:
-        compound = _compound_to_cyrillic(word, starts, found, lexicon)
+        compound = _compound_parts(word, starts, found, lexicon)
         if compound is not None:
             return compound
     if found is None:
-        return "".join(out)
+        return "", out, starts, False
     letters, stem = found
-    return stem + "".join(out[letters:])
+    return stem, out[letters:], starts[letters:], True
 
 
 #: The letters that the rest of a compound must have after its prefix (0.5.0).
@@ -816,6 +832,15 @@ def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
     """``word`` as a prefix of ``lexicon`` and a rest that begins with one of
     its stems, in Cyrillic, or ``None`` (see :func:`lexicon_word_to_cyrillic`).
     ``starts`` and ``found`` are what the word gave without the prefix."""
+    parts = _compound_parts(word, starts, found, lexicon)
+    return None if parts is None else parts[0] + "".join(parts[1])
+
+
+def _compound_parts(word: str, starts: list, found, lexicon):
+    """:func:`_compound_to_cyrillic` as :func:`_lexicon_parts` gives it:
+    ``(head, letters, starts, True)``, the prefix and the stem, then the
+    rest's letters by the rules and where each begins in ``word``; or
+    ``None``."""
     longest = 0 if found is None else (starts[found[0]] if found[0] < len(starts) else len(word))
     for prefix in lexicon.prefixes_of(word):
         end = len(prefix)
@@ -834,7 +859,7 @@ def _compound_to_cyrillic(word: str, starts: list, found, lexicon):
         entry = lexicon.get(prefix)
         head = entry[0] if entry is not None else latin_1995_word_to_cyrillic(prefix)
         letters, stem = rest_found
-        return head + stem + "".join(rest_out[letters:])
+        return head + stem, rest_out[letters:], [end + start for start in rest_starts[letters:]], True
     return None
 
 

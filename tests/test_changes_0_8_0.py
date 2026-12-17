@@ -32,8 +32,14 @@ E. Russian passages: ``russian_spans(text)``, the sentences and the quotes
    ``auto``. Python only (the port: 0.9.0). No golden input but those
    tagged ``russian-0.8.0`` has one.
 
+F. ``convert_detailed``: ``convert`` a piece at a time, a ``Word`` (a named
+   tuple: start, end, source, result, confidence, reasons, alternatives) for
+   each word, protected span and text between them; the results join to
+   ``convert`` on every golden input, in every direction, with the options.
+   ``REASONS``: an example of each. Python only (the port: 0.9.0).
+
 ``js/test/changes-0.8.0.test.js`` has the same tables for the JavaScript
-port, but for E.
+port, but for E and F.
 """
 
 from __future__ import annotations
@@ -59,7 +65,7 @@ from akademtranslit import (
     to_latin,
     validate,
 )
-from akademtranslit import russian_spans
+from akademtranslit import REASONS, SCRIPTS, Word, convert_detailed, russian_spans
 from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import QUOTE_MARKS, _closing_quote, _words
 from akademtranslit.tables import APOSTROPHE_VARIANTS
@@ -475,6 +481,174 @@ def test_the_evaluation_set():
         out = convert(row["text"], target=LATIN_2026, skip_russian=True)
         for a, b in spans:
             assert row["text"][a:b] in out
+
+
+# --- F: convert_detailed ----------------------------------------------------------------------
+
+
+def test_the_reasons():
+    assert REASONS == (
+        "lexicon", "proper-name", "protected", "russian-skipped", "homoglyph-folded", "closing-quote",
+        "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w", "soft-sign-lost",
+    )
+
+
+def _word(text, source, target, **options):
+    """The first record of ``convert_detailed`` with a reason; the only one
+    but for a Russian passage, whose every word has one."""
+    found = [w for w in convert_detailed(text, source, target, **options) if w.reasons]
+    assert len(found) == 1 or {w.reasons for w in found} == {("russian-skipped",)}, found
+    return found[0]
+
+
+# (text, source, target, options, the word's source, result, confidence, reasons, alternatives).
+EXAMPLES = [
+    ("obyekt", LATIN_1995, CYRILLIC, {}, "obyekt", "объект", "certain", ("lexicon",), ()),
+    ("Botsvanada", LATIN_1995, CYRILLIC, {}, "Botsvanada", "Ботсванада", "certain", ("proper-name",), ()),
+    ("https://shahar.uz", "auto", CYRILLIC, {}, "https://shahar.uz", "https://shahar.uz", "certain",
+     ("protected",), ()),
+    ("Тошкент. Мы ещё не закончили.", "auto", LATIN_2026, {"skip_russian": True}, "Мы", "Мы", "certain",
+     ("russian-skipped",), ()),
+    ("Toshk" + chr(0x0435) + "nt", "auto", LATIN_2026, {"fold": True}, "Toshk" + chr(0x0435) + "nt",
+     "Toşkent", "certain", ("homoglyph-folded",), ()),
+    ("'bog'", LATIN_1995, CYRILLIC, {}, "bog'", "бог'", "ambiguous", ("closing-quote",), ("боғ",)),
+    ("'Tog'", LATIN_1995, LATIN_2026, {}, "Tog'", "Tog'", "ambiguous", ("closing-quote",), ("Toğ",)),
+    ("Botsvana", LATIN_1995, CYRILLIC, {"lexicon": False}, "Botsvana", "Боцвана", "ambiguous",
+     ("ts-split",), ("Ботсвана",)),
+    ("funksiya", LATIN_1995, CYRILLIC, {"lexicon": False}, "funksiya", "функсия", "ambiguous",
+     ("siya-tsiya",), ("функция",)),
+    ("OBYEKT", LATIN_1995, CYRILLIC, {"lexicon": False}, "OBYEKT", "ОБЕКТ", "ambiguous",
+     ("ye-after-consonant",), ("ОБЪЕКТ", "ОБЬЕКТ")),
+    ("Facebook", LATIN_1995, CYRILLIC, {}, "Facebook", "Facebook", "ambiguous", ("foreign-letter-c-w",), ()),
+    ("show", LATIN_1995, LATIN_2026, {}, "show", "show", "ambiguous", ("foreign-letter-c-w",), ()),
+    ("альбом", CYRILLIC, LATIN_1995, {}, "альбом", "albom", "certain", ("soft-sign-lost",), ()),
+    ("Сентябрь", CYRILLIC, LATIN_2026, {}, "Сентябрь", "Sentabr", "certain", ("soft-sign-lost",), ()),
+]
+
+
+@pytest.mark.parametrize(
+    "text, source, target, options, word, result, confidence, reasons, alternatives", EXAMPLES
+)
+def test_an_example_of_each_reason(text, source, target, options, word, result, confidence, reasons, alternatives):
+    found = _word(text, source, target, **options)
+    assert (found.source, found.result, found.confidence, found.reasons, found.alternatives) == (
+        word, result, confidence, reasons, alternatives
+    )
+    assert text[found.start:found.end] == found.source
+
+
+def test_what_has_no_reason():
+    for text, source, target in [
+        ("бульон", CYRILLIC, LATIN_1995),  # ь before о is y
+        ("Toshkent shahri", LATIN_1995, CYRILLIC),
+        ("poyezd", LATIN_1995, CYRILLIC),  # ye after a vowel
+        ("Chilonzor", LATIN_1995, CYRILLIC),  # the c of ch
+        ("versiya", LATIN_1995, LATIN_2026),  # siya only to Cyrillic
+        ("1991-yil", LATIN_1995, CYRILLIC),
+    ]:
+        assert [w for w in convert_detailed(text, source, target) if w.reasons] == [], text
+
+
+def test_several_reasons_and_the_alternatives_of_each():
+    word = _word("syezdi va", LATIN_1995, CYRILLIC, lexicon=False)
+    assert (word.result, word.reasons, word.alternatives) == (
+        "сезди", ("ye-after-consonant",), ("съезди", "сьезди")
+    )
+    # A quote after a, not after o or g: no closing-quote.
+    word = _word("'Botsvana'", LATIN_1995, CYRILLIC, lexicon=False)
+    assert (word.source, word.reasons, word.alternatives) == ("Botsvana", ("ts-split",), ("Ботсвана",))
+    # Two reasons: the other form of each, the closing mark kept with the word.
+    word = _word("'Tsiklog'", LATIN_1995, CYRILLIC, lexicon=False)
+    assert (word.source, word.result, word.confidence) == ("Tsiklog'", "Циклог'", "ambiguous")
+    assert word.reasons == ("closing-quote", "ts-split") and word.alternatives == ("Циклоғ", "Тсиклог'")
+    # Suffixes after the rules' letters, capitals, and latin_2026.
+    found = [(w.result, w.reasons, w.alternatives)
+             for w in convert_detailed("Funksiya OBYEKTI", LATIN_1995, CYRILLIC, lexicon=False) if w.reasons]
+    assert found == [
+        ("Функсия", ("siya-tsiya",), ("Функция",)),
+        ("ОБЕКТИ", ("ye-after-consonant",), ("ОБЪЕКТИ", "ОБЬЕКТИ")),
+    ]
+    word = _word("Funksiyaçi", LATIN_2026, CYRILLIC, lexicon=False)
+    assert (word.result, word.alternatives) == ("Функсиячи", ("Функциячи",))
+    # With the table the stems have no reason of the rules; a month keeps its ь.
+    assert [w for w in convert_detailed("Funksiya OBYEKTI Sentabr", LATIN_1995, CYRILLIC) if w.reasons] == [
+        (0, 8, "Funksiya", "Функция", "certain", ("lexicon",), ()),
+        (9, 16, "OBYEKTI", "ОБЪЕКТИ", "certain", ("lexicon",), ()),
+    ]
+
+
+def test_the_records_join_to_convert_on_every_golden_input():
+    import json
+
+    cases = json.loads((REPO / "golden" / "inputs.json").read_bytes().decode("utf-8"))["cases"]
+    runs = [(source, target, {}) for source in ("auto",) + SCRIPTS for target in SCRIPTS]
+    runs += [
+        ("auto", target, options)
+        for target in SCRIPTS
+        for options in ({"protect": False}, {"lexicon": False}, {"fold": True}, {"skip_russian": True})
+    ]
+    for case in cases:
+        text = case["text"]
+        for source, target, options in runs:
+            words = convert_detailed(text, source, target, **options)
+            assert "".join(w.result for w in words) == convert(text, source, target, **options), (case["id"], source,
+                                                                                                    target, options)
+            assert "".join(w.source for w in words) == text
+            assert all(w.start < w.end and text[w.start:w.end] == w.source for w in words)
+            assert all(a.end == b.start for a, b in zip(words, words[1:]))
+            assert all(w.result not in w.alternatives for w in words)
+
+
+def test_decomposed_text_is_cut_where_it_can_be():
+    text = "O" + chr(0x0308) + "zbek va x" + chr(0x0301) + "y"  # Ö decomposed; x́ does not compose
+    words = convert_detailed(text, "auto", CYRILLIC)
+    assert "".join(w.source for w in words) == text
+    assert "".join(w.result for w in words) == convert(text, "auto", CYRILLIC)
+    assert words[0].source == "O" + chr(0x0308) + "zbek" and words[0].result == "Ўзбек"
+
+
+def test_empty_text_and_the_word_record():
+    assert convert_detailed("") == []
+    word = convert_detailed("ma'no", LATIN_1995, CYRILLIC)[0]
+    assert word == (0, 5, "ma'no", "маъно", "certain", (), ())
+    assert isinstance(word, tuple) and isinstance(word, Word) and len(word) == 7
+    assert word._fields == ("start", "end", "source", "result", "confidence", "reasons", "alternatives")
+    assert (word.start, word.end, word.source, word.result) == (0, 5, "ma'no", "маъно")
+    assert word._asdict()["result"] == "маъно" and list(word._asdict()) == list(word._fields)
+    assert word._replace(result="x").result == "x" and word.result == "маъно"
+    assert Word._make(tuple(word)) == word
+    assert repr(word) == ("Word(start=0, end=5, source=\"ma'no\", result='маъно', confidence='certain', "
+                          "reasons=(), alternatives=())")
+    import copy
+    import pickle
+
+    assert pickle.loads(pickle.dumps(word)) == word and type(pickle.loads(pickle.dumps(word))) is Word
+    assert copy.copy(word) == word
+    start, end, *_ = word
+    assert (start, end) == (0, 5)
+    with pytest.raises(AttributeError):
+        word.result = "x"
+    with pytest.raises(ValueError):
+        word._replace(colour="x")
+    with pytest.raises(TypeError):
+        Word._make((1, 2))
+
+
+def test_convert_detailed_takes_the_arguments_of_convert():
+    with pytest.raises(ValueError):
+        convert_detailed("a", "klingon")
+    with pytest.raises(TypeError):
+        convert_detailed("a", fold=1)
+    with pytest.raises(TypeError):
+        convert_detailed("a", skip_russian=None)
+    with pytest.raises(TypeError):
+        convert_detailed("a", lexicon="yes")
+    import warnings
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        convert_detailed("Тошкент", target="uz")
+    assert caught and caught[0].filename == __file__
 
 
 def test_the_classifier_check():
