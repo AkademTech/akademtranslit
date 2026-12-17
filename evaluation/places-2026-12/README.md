@@ -27,18 +27,31 @@ capitals are kept so in `classifier-check.tsv`.
 
 The counts at 0.7.0: `same` 221, `soft-sign` 14, `e-or-yo` 4, `ts-or-s` 4,
 `other` 6 (another form of the name in the other script, an elision
-apostrophe, a Russian word, ц for Latin s).
+apostrophe, a Russian word, ц for Latin s). With the table of
+`proper-names.tsv` the library writes the official Cyrillic of 225 (0.8.0)
+and 245 (0.9.0) of the 249.
 
 ## proper-names.tsv
 
-Only the `ts-or-s` rows: the Latin name writes `ts` or `s` for the letters
-тс or с, and the rules write ц, which no rule can tell apart. The other
-classes stay with the rules on purpose: the Latin name carries no sign of a
-soft sign, э or йо, and the converter writes the Uzbek Cyrillic of the
-1995 rules for it.
+The names the Latin → Cyrillic table takes from `classifier-check.tsv`:
+the classifier's official Cyrillic, which no rule of the 1995 Latin can
+give back.
+
+- 0.8.0 — the `ts-or-s` rows (4): the Latin name writes `ts` or `s` for the
+  letters тс or с, and the rules write ц.
+- 0.9.0 — the `soft-sign` rows (14) and the `e-or-yo` rows (4): the official
+  Cyrillic writes ь, э or й where the Latin name carries no sign of it
+  (`Polsha` → `Польша`, `Pitkern` → `Питкэрн`); and two `other` rows,
+  `Fransiya` and `Shveysariya`, whose official Cyrillic writes ц for the
+  Latin s (`Франция`, `Швейцария`).
+
+The four other `other` rows stay with the rules: the official name is
+another form of it (`БРУНЕЙ-ДОРУССАЛОМ`, `СЕНТ-ВИНСЕНТ ВА ГРЕНАДИН`), has a
+Russian word (`И`), or an apostrophe whose Cyrillic the classifier writes
+as `'` (`КОТ Д'ИВУАР`).
 
 | Column | Content |
 | --- | --- |
-| `latin_1995` | the name as one writes it in a sentence, first letters capital |
+| `latin_1995` | the name as one writes it in a sentence, first letters capital (`va`, `oroli` small) |
 | `cyrillic` | its Cyrillic, the classifier's letters in the same case |
 | `source` | `classifier-2016` |
