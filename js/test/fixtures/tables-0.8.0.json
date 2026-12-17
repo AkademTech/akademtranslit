@@ -1,8 +1,8 @@
 {
  "schema": "akademtranslit-js-fixture-tables/1",
- "library_version": "0.7.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.4",
- "inputs_sha256": "84b2a9412dbff5baa6746398285beaef3e5adb4572bd30ba3f7dc281d19a0414",
+ "library_version": "0.8.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.5",
+ "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [
@@ -635,7 +635,7 @@
     "ö"
    ]
   ],
-  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.4",
+  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.5",
   "SCRIPTS": [
    "cyrillic",
    "latin_1995",

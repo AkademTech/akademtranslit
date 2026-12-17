@@ -17,6 +17,7 @@ import { LATIN_LETTER_RANGES, isLatinLetter } from "../src/detection.js";
 import { LETTER, S, W_BODY, hasCase, isAlpha, isMark, isSpace, isUpper } from "../src/unicode.js";
 import {
   FIELDS,
+  PYTHON_ONLY_FIELDS,
   differences,
   extraFields,
   readFixture,
@@ -39,7 +40,8 @@ test("trap fixture: header and fields", () => {
     "[" + traps.cases.map(({ id, text }) => `[${JSON.stringify(id)}, ${JSON.stringify(text)}]`).join(", ") + "]";
   assert.equal(sha256(Buffer.from(inputs, "utf8")), traps.inputs_sha256);
   const extras = extraFields(traps.terms);
-  for (const field of traps.fields) assert.ok(field in FIELDS || field in extras, field);
+  // The golden fields of 0.8.0 that are Python only (russian_spans, convert_detailed) are not ported.
+  for (const field of traps.fields) assert.ok(field in FIELDS || field in extras || PYTHON_ONLY_FIELDS.has(field), field);
   assert.ok(traps.cases.some(({ text }) => /[\u{10000}-\u{10FFFF}]/u.test(text)), "astral inputs");
 });
 

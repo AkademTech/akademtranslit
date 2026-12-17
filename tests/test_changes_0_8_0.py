@@ -661,6 +661,65 @@ def test_convert_detailed_takes_the_arguments_of_convert():
     assert caught and caught[0].filename == __file__
 
 
+# --- G: the golden file ------------------------------------------------------------------------
+
+NEW_GOLDEN_TAGS = {
+    "closing-quote-0.8.0": 8, "names-0.8.0": 4, "fold-0.8.0": 3, "russian-0.8.0": 4, "loanwords-0.8.0": 1,
+    "detailed-0.8.0": 4,
+}
+
+
+def _golden(name: str) -> dict:
+    import json
+
+    return json.loads((REPO / "golden" / name).read_bytes().decode("utf-8"))
+
+
+def test_the_new_golden_inputs():
+    cases = _golden("inputs.json")["cases"]
+    new = [case for case in cases if int(case["id"][1:]) > 1276]
+    assert [case["id"] for case in new] == [f"c{n}" for n in range(1277, 1301)]
+    assert {tag: sum(tag in case["tags"] for case in new) for tag in NEW_GOLDEN_TAGS} == NEW_GOLDEN_TAGS
+
+
+def test_golden_0_8_0_is_0_7_0_on_the_old_inputs():
+    """The 30 fields of 0.7.0 on c0001-c1276: no change (rules B and C touch
+    none of them); the 24 new inputs and the 7 new fields are where 0.8.0
+    differs."""
+    old, new = _golden("golden-0.7.0.json"), _golden("golden-0.8.0.json")
+    assert (old["rules_version"], new["rules_version"]) == (
+        "uz-2026-alphabet+project-2026.12.4", "uz-2026-alphabet+project-2026.12.5"
+    )
+    for n in range(1, 1277):
+        case_id = f"c{n:04d}"
+        row = new["results"][case_id]
+        assert {field: row[field] for field in old["results"][case_id]} == old["results"][case_id], case_id
+    fields = set(next(iter(new["results"].values())))
+    assert fields - set(next(iter(old["results"].values()))) == {
+        "convert_fold_to_cyrillic", "convert_fold_to_latin_1995", "convert_fold_to_latin_2026", "russian_spans",
+        "convert_detailed_to_cyrillic", "convert_detailed_to_latin_1995", "convert_detailed_to_latin_2026",
+    }
+
+
+def test_the_new_golden_fields():
+    cases = {case["id"]: case for case in _golden("inputs.json")["cases"]}
+    results = _golden("golden-0.8.0.json")["results"]
+    for case_id, row in results.items():
+        russian = "russian-0.8.0" in cases[case_id]["tags"]
+        assert bool(row["russian_spans"]) == russian, case_id
+        for target in SCRIPTS:
+            short = row[f"convert_detailed_to_{target}"]
+            field = "to_cyrillic" if target == CYRILLIC else f"to_{target}"
+            assert "".join(short["results"]) == row[field], (case_id, target)
+            for index, confidence, reasons in short["reasons"]:
+                assert reasons and all(reason in REASONS for reason in reasons)
+                assert confidence == ("ambiguous" if any(
+                    reason in ("closing-quote", "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w")
+                    for reason in reasons) else "certain")
+    assert results["c1289"]["convert_fold_to_latin_1995"] == "IgE"
+    assert results["c1289"]["to_latin_1995"] == "IgYe"
+
+
 def test_the_classifier_check():
     """classifier-check.tsv: the four ts-or-s rows are now the official
     Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same."""

@@ -5,9 +5,9 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.7.0, the same as the Python library, without its spelling
-suggestions (Python only). Not on npm: `"private": true` until a decision to
-publish.
+Version 0.8.0, the same as the Python library, without its spelling
+suggestions and, until 0.9.0, its `russian_spans` and `convert_detailed`
+(Python only). Not on npm: `"private": true` until a decision to publish.
 
 ## What is measured
 
@@ -16,11 +16,11 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.7.0.json`, every input and field, with the table of stems (`test/golden.test.js`) | 38,280 / 38,280 values (30 fields x 1,276 inputs) |
+| `golden/golden-0.8.0.json`, every input and every field but the four Python-only ones of 0.8.0 (`russian_spans`, `convert_detailed_to_*`), with the table of stems (`test/golden.test.js`) | 42,900 / 42,900 values (33 fields x 1,300 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,552 / 2,552 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, and `validateCounts` and `validate` with `codes`) on every golden input | 29,348 / 29,348 |
-| the table of stems (`src/lexicon.js`): the entries and the prefixes of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,600 / 2,600 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, and `validateCounts` and `validate` with `codes`) on every golden input | 29,900 / 29,900 |
+| the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
 | 61 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `re`'s `\w`, `\d`, `\s`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
@@ -31,7 +31,8 @@ Every number below is the output of a test in this directory, run on Node
 | the fixes of 0.5.1 (a term does not start after a letter and a mark; with `caseInsensitive` a suffix follows a term only in its own case), with the tables of `tests/test_changes_0_5_1.py` (`test/changes-0.5.1.test.js`) | all equal |
 | the change of 0.6.0 (`sortKey`: the tutuq belgisi after the last letter in both Latin orthographies), with the tables of `tests/test_changes_0_6_0.py` (`test/changes-0.6.0.test.js`) | all equal |
 | the fixes of 0.6.1 (the quote marks around a word; two marks after `o` or `g` in one word; the capital of an initial-capital word at its first letter with case), with the tables of `tests/test_changes_0_6_1.py` (`test/changes-0.6.1.test.js`) | all equal |
-| the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on every golden input against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
+| the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on the 1,276 golden inputs of 0.7.0 against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
+| the changes of 0.8.0 (the quote that closes a word after `o` or `g`; the official names of the table; the option `fold`), with the tables of `tests/test_changes_0_8_0.py`, and the classifier check of `evaluation/places-2026-12/` (`test/changes-0.8.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`

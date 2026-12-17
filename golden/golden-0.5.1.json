@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "84b2a9412dbff5baa6746398285beaef3e5adb4572bd30ba3f7dc281d19a0414",
+ "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
  "library_version": "0.5.1",
  "results": {
   "c0001": {
@@ -103375,6 +103375,5029 @@
      3,
      "latin-1995-word",
      "mö"
+    ]
+   ]
+  },
+  "c1277": {
+   "convert_from_cyrillic_to_cyrillic": "'maʼnoʻ",
+   "convert_from_cyrillic_to_latin_1995": "'maʼnoʻ",
+   "convert_from_cyrillic_to_latin_2026": "'maʼnö",
+   "convert_from_latin_1995_to_cyrillic": "'маънў",
+   "convert_from_latin_1995_to_latin_1995": "'maʼnoʻ",
+   "convert_from_latin_1995_to_latin_2026": "'maʼnö",
+   "convert_from_latin_2026_to_cyrillic": "'маънў",
+   "convert_from_latin_2026_to_latin_1995": "'maʼnoʻ",
+   "convert_from_latin_2026_to_latin_2026": "'maʼnoʻ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'ma'no'",
+   "fold_homoglyphs": "'ma'no'",
+   "is_cyrillic": false,
+   "normalize": "mano",
+   "normalize_apostrophes_ascii": "'ma'no'",
+   "normalize_apostrophes_unicode": "'maʼnoʻ",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "ma'no'",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "'ma'no'",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1110,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    23,
+    35
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    24,
+    25
+   ],
+   "to_ascii": "mano",
+   "to_cyrillic": "'маънў",
+   "to_latin_1995": "'maʼnoʻ",
+   "to_latin_2026": "'maʼnö",
+   "validate_cyrillic": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "маънў"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     1,
+     7,
+     "mark-form",
+     "maʼnoʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "maʼnö"
+    ]
+   ]
+  },
+  "c1278": {
+   "convert_from_cyrillic_to_cyrillic": "‘maʼnoʻ",
+   "convert_from_cyrillic_to_latin_1995": "‘maʼnoʻ",
+   "convert_from_cyrillic_to_latin_2026": "‘maʼnö",
+   "convert_from_latin_1995_to_cyrillic": "‘маънў",
+   "convert_from_latin_1995_to_latin_1995": "‘maʼnoʻ",
+   "convert_from_latin_1995_to_latin_2026": "‘maʼnö",
+   "convert_from_latin_2026_to_cyrillic": "‘маънў",
+   "convert_from_latin_2026_to_latin_1995": "‘maʼnoʻ",
+   "convert_from_latin_2026_to_latin_2026": "‘maʼnoʻ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "‘ma’no’",
+   "fold_homoglyphs": "‘ma’no’",
+   "is_cyrillic": false,
+   "normalize": "mano",
+   "normalize_apostrophes_ascii": "‘ma'no'",
+   "normalize_apostrophes_unicode": "‘maʼnoʻ",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "‘",
+     null
+    ],
+    [
+     "ma’no’",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "‘ma’no’",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1110,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    23,
+    35
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    24,
+    25
+   ],
+   "to_ascii": "mano",
+   "to_cyrillic": "‘маънў",
+   "to_latin_1995": "‘maʼnoʻ",
+   "to_latin_2026": "‘maʼnö",
+   "validate_cyrillic": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "маънў"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     1,
+     7,
+     "mark-form",
+     "maʼnoʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     7,
+     "latin-1995-word",
+     "maʼnö"
+    ]
+   ]
+  },
+  "c1279": {
+   "convert_from_cyrillic_to_cyrillic": "U 'togʻ dedi va 'bogʻ!",
+   "convert_from_cyrillic_to_latin_1995": "U 'togʻ dedi va 'bogʻ!",
+   "convert_from_cyrillic_to_latin_2026": "U 'toğ dedi va 'boğ!",
+   "convert_from_latin_1995_to_cyrillic": "У 'тоғ деди ва 'боғ!",
+   "convert_from_latin_1995_to_latin_1995": "U 'togʻ dedi va 'bogʻ!",
+   "convert_from_latin_1995_to_latin_2026": "U 'toğ dedi va 'boğ!",
+   "convert_from_latin_2026_to_cyrillic": "У 'тоғ деди ва 'боғ!",
+   "convert_from_latin_2026_to_latin_1995": "U 'togʻ dedi va 'bogʻ!",
+   "convert_from_latin_2026_to_latin_2026": "U 'togʻ dedi va 'bogʻ!",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "U 'tog' dedi va 'bog'!",
+   "fold_homoglyphs": "U 'tog' dedi va 'bog'!",
+   "is_cyrillic": false,
+   "normalize": "u tog dedi va bog",
+   "normalize_apostrophes_ascii": "U 'tog' dedi va 'bog'!",
+   "normalize_apostrophes_unicode": "U 'togʻ dedi va 'bogʻ!",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "U",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "tog'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     "!",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "U 'tog' dedi va 'bog'!",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1117,
+    0,
+    1116,
+    1111,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105,
+    0,
+    1118,
+    1097,
+    0,
+    1098,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    30,
+    0,
+    29,
+    24,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18,
+    0,
+    31,
+    11,
+    0,
+    12,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    34,
+    0,
+    33,
+    25,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19,
+    0,
+    35,
+    11,
+    0,
+    12,
+    25,
+    16
+   ],
+   "to_ascii": "U tog dedi va bog!",
+   "to_cyrillic": "У 'тоғ деди ва 'боғ!",
+   "to_latin_1995": "U 'togʻ dedi va 'bogʻ!",
+   "to_latin_2026": "U 'toğ dedi va 'boğ!",
+   "validate_cyrillic": [
+    [
+     3,
+     7,
+     "latin-1995-word",
+     "тоғ"
+    ],
+    [
+     17,
+     21,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     3,
+     7,
+     "mark-form",
+     "togʻ"
+    ],
+    [
+     17,
+     21,
+     "mark-form",
+     "bogʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     3,
+     7,
+     "latin-1995-word",
+     "toğ"
+    ],
+    [
+     17,
+     21,
+     "latin-1995-word",
+     "boğ"
+    ]
+   ]
+  },
+  "c1280": {
+   "convert_from_cyrillic_to_cyrillic": "('bogʻ) ['Togʻ] {'oʻ}",
+   "convert_from_cyrillic_to_latin_1995": "('bogʻ) ['Togʻ] {'oʻ}",
+   "convert_from_cyrillic_to_latin_2026": "('boğ) ['Toğ] {'ö}",
+   "convert_from_latin_1995_to_cyrillic": "('боғ) ['Тоғ] {'ў}",
+   "convert_from_latin_1995_to_latin_1995": "('bogʻ) ['Togʻ] {'oʻ}",
+   "convert_from_latin_1995_to_latin_2026": "('boğ) ['Toğ] {'ö}",
+   "convert_from_latin_2026_to_cyrillic": "('боғ) ['Тоғ] {'ў}",
+   "convert_from_latin_2026_to_latin_1995": "('bogʻ) ['Togʻ] {'oʻ}",
+   "convert_from_latin_2026_to_latin_2026": "('bogʻ) ['Togʻ] {'oʻ}",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "('bog') ['Tog'] {'o'}",
+   "fold_homoglyphs": "('bog') ['Tog'] {'o'}",
+   "is_cyrillic": false,
+   "normalize": "bog tog o",
+   "normalize_apostrophes_ascii": "('bog') ['Tog'] {'o'}",
+   "normalize_apostrophes_unicode": "('bogʻ) ['Togʻ] {'oʻ}",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "('",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     ") ['",
+     null
+    ],
+    [
+     "Tog'",
+     "latin_1995"
+    ],
+    [
+     "] {'",
+     null
+    ],
+    [
+     "o'",
+     "latin_1995"
+    ],
+    [
+     "}",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "('bog') ['Tog'] {'o'}",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1116,
+    1111,
+    1103,
+    0,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    29,
+    24,
+    36,
+    0,
+    35
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    33,
+    25,
+    16,
+    0,
+    25
+   ],
+   "to_ascii": "(bog) [Tog] {o}",
+   "to_cyrillic": "('боғ) ['Тоғ] {'ў}",
+   "to_latin_1995": "('bogʻ) ['Togʻ] {'oʻ}",
+   "to_latin_2026": "('boğ) ['Toğ] {'ö}",
+   "validate_cyrillic": [
+    [
+     2,
+     6,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     10,
+     14,
+     "latin-1995-word",
+     "Тоғ"
+    ],
+    [
+     18,
+     20,
+     "latin-1995-word",
+     "ў"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     2,
+     6,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     10,
+     14,
+     "mark-form",
+     "Togʻ"
+    ],
+    [
+     18,
+     20,
+     "mark-form",
+     "oʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     2,
+     6,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     10,
+     14,
+     "latin-1995-word",
+     "Toğ"
+    ],
+    [
+     18,
+     20,
+     "latin-1995-word",
+     "ö"
+    ]
+   ]
+  },
+  "c1281": {
+   "convert_from_cyrillic_to_cyrillic": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "convert_from_cyrillic_to_latin_1995": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "convert_from_cyrillic_to_latin_2026": "ʼboğ, `boğ, 'BOĞ.",
+   "convert_from_latin_1995_to_cyrillic": "ъбоғ, `боғ, 'БОҒ.",
+   "convert_from_latin_1995_to_latin_1995": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "convert_from_latin_1995_to_latin_2026": "ʼboğ, `boğ, 'BOĞ.",
+   "convert_from_latin_2026_to_cyrillic": "ъбоғ, `боғ, 'БОҒ.",
+   "convert_from_latin_2026_to_latin_1995": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "convert_from_latin_2026_to_latin_2026": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ʼbogʻ, `bog`, 'BOG'.",
+   "fold_homoglyphs": "ʼbogʻ, `bog`, 'BOG'.",
+   "is_cyrillic": false,
+   "normalize": "bog bog bog",
+   "normalize_apostrophes_ascii": "ʼbog', `bog', 'BOG'.",
+   "normalize_apostrophes_unicode": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ʼbogʻ",
+     "latin_1995"
+    ],
+    [
+     ", `",
+     null
+    ],
+    [
+     "bog`",
+     "latin_1995"
+    ],
+    [
+     ", '",
+     null
+    ],
+    [
+     "BOG'",
+     "latin_1995"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "ʼbogʻ, `bog`, 'BOG'.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    12,
+    24,
+    36,
+    0,
+    12,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    12,
+    25,
+    16,
+    0,
+    12,
+    25,
+    16
+   ],
+   "to_ascii": "bog, bog, BOG.",
+   "to_cyrillic": "ъбоғ, `боғ, 'БОҒ.",
+   "to_latin_1995": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "to_latin_2026": "ʼboğ, `boğ, 'BOĞ.",
+   "validate_cyrillic": [
+    [
+     0,
+     5,
+     "latin-1995-word",
+     "ъбоғ"
+    ],
+    [
+     8,
+     12,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     15,
+     19,
+     "latin-1995-word",
+     "БОҒ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     8,
+     12,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     15,
+     19,
+     "mark-form",
+     "BOGʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "latin-1995-word",
+     "ʼboğ"
+    ],
+    [
+     8,
+     12,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     15,
+     19,
+     "latin-1995-word",
+     "BOĞ"
+    ]
+   ]
+  },
+  "c1282": {
+   "convert_from_cyrillic_to_cyrillic": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "convert_from_cyrillic_to_latin_1995": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "convert_from_cyrillic_to_latin_2026": "'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani",
+   "convert_from_latin_1995_to_cyrillic": "'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани",
+   "convert_from_latin_1995_to_latin_1995": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "convert_from_latin_1995_to_latin_2026": "'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani",
+   "convert_from_latin_2026_to_cyrillic": "'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани",
+   "convert_from_latin_2026_to_latin_1995": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "convert_from_latin_2026_to_latin_2026": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani",
+   "fold_homoglyphs": "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani",
+   "is_cyrillic": false,
+   "normalize": "bog va bog5 togri bu yoq degani",
+   "normalize_apostrophes_ascii": "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani",
+   "normalize_apostrophes_unicode": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     "' ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     "5, (",
+     null
+    ],
+    [
+     "to'g'ri",
+     "latin_1995"
+    ],
+    [
+     "'), ",
+     null
+    ],
+    [
+     "Bu",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "yo'q",
+     "latin_1995"
+    ],
+    [
+     "' ",
+     null
+    ],
+    [
+     "degani",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1118,
+    1097,
+    0,
+    1098,
+    1111,
+    1103,
+    6,
+    0,
+    1116,
+    1111,
+    1103,
+    1114,
+    1105,
+    0,
+    1098,
+    1117,
+    0,
+    1121,
+    1111,
+    1113,
+    0,
+    1100,
+    1101,
+    1103,
+    1097,
+    1110,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    31,
+    11,
+    0,
+    12,
+    24,
+    36,
+    6,
+    0,
+    29,
+    35,
+    36,
+    27,
+    18,
+    0,
+    12,
+    30,
+    0,
+    33,
+    35,
+    26,
+    0,
+    13,
+    14,
+    16,
+    11,
+    23,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    35,
+    11,
+    0,
+    12,
+    25,
+    16,
+    6,
+    0,
+    33,
+    25,
+    16,
+    29,
+    19,
+    0,
+    12,
+    34,
+    0,
+    37,
+    25,
+    28,
+    0,
+    13,
+    14,
+    16,
+    11,
+    24,
+    19
+   ],
+   "to_ascii": "bog va bog5, (togri), Bu yoq degani",
+   "to_cyrillic": "'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани",
+   "to_latin_1995": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "to_latin_2026": "'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani",
+   "validate_cyrillic": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     11,
+     15,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     19,
+     26,
+     "latin-1995-word",
+     "тўғри"
+    ],
+    [
+     34,
+     38,
+     "latin-1995-word",
+     "йўқ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     1,
+     5,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     11,
+     15,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     19,
+     26,
+     "mark-form",
+     "toʻgʻri"
+    ],
+    [
+     34,
+     38,
+     "mark-form",
+     "yoʻq"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     11,
+     15,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     19,
+     26,
+     "latin-1995-word",
+     "töğri"
+    ],
+    [
+     34,
+     38,
+     "latin-1995-word",
+     "yöq"
+    ]
+   ]
+  },
+  "c1283": {
+   "convert_from_cyrillic_to_cyrillic": "bogʻ togʻ. 'Bu bogʻ",
+   "convert_from_cyrillic_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
+   "convert_from_cyrillic_to_latin_2026": "boğ toğ. 'Bu boğ",
+   "convert_from_latin_1995_to_cyrillic": "боғ тоғ. 'Бу боғ",
+   "convert_from_latin_1995_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
+   "convert_from_latin_1995_to_latin_2026": "boğ toğ. 'Bu boğ",
+   "convert_from_latin_2026_to_cyrillic": "боғ тоғ. 'Бу боғ",
+   "convert_from_latin_2026_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
+   "convert_from_latin_2026_to_latin_2026": "bogʻ togʻ. 'Bu bogʻ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "bog' tog'. 'Bu bog'",
+   "fold_homoglyphs": "bog' tog'. 'Bu bog'",
+   "is_cyrillic": false,
+   "normalize": "bog tog bu bog",
+   "normalize_apostrophes_ascii": "bog' tog'. 'Bu bog'",
+   "normalize_apostrophes_unicode": "bogʻ togʻ. 'Bu bogʻ",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "tog'",
+     "latin_1995"
+    ],
+    [
+     ". '",
+     null
+    ],
+    [
+     "Bu",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "bog' tog'. 'Bu bog'",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1103,
+    0,
+    1116,
+    1111,
+    1103,
+    0,
+    1098,
+    1117,
+    0,
+    1098,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    36,
+    0,
+    29,
+    24,
+    36,
+    0,
+    12,
+    30,
+    0,
+    12,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    16,
+    0,
+    33,
+    25,
+    16,
+    0,
+    12,
+    34,
+    0,
+    12,
+    25,
+    16
+   ],
+   "to_ascii": "bog tog. Bu bog",
+   "to_cyrillic": "боғ тоғ. 'Бу боғ",
+   "to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
+   "to_latin_2026": "boğ toğ. 'Bu boğ",
+   "validate_cyrillic": [
+    [
+     0,
+     4,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     5,
+     9,
+     "latin-1995-word",
+     "тоғ"
+    ],
+    [
+     15,
+     19,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     5,
+     9,
+     "mark-form",
+     "togʻ"
+    ],
+    [
+     15,
+     19,
+     "mark-form",
+     "bogʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     5,
+     9,
+     "latin-1995-word",
+     "toğ"
+    ],
+    [
+     15,
+     19,
+     "latin-1995-word",
+     "boğ"
+    ]
+   ]
+  },
+  "c1284": {
+   "convert_from_cyrillic_to_cyrillic": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "convert_from_cyrillic_to_latin_1995": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "convert_from_cyrillic_to_latin_2026": "x 'boğ x 'boğ \"'boğ\"",
+   "convert_from_latin_1995_to_cyrillic": "х 'боғ х 'боғ \"'боғ\"",
+   "convert_from_latin_1995_to_latin_1995": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "convert_from_latin_1995_to_latin_2026": "x 'boğ x 'boğ \"'boğ\"",
+   "convert_from_latin_2026_to_cyrillic": "х 'боғ х 'боғ \"'боғ\"",
+   "convert_from_latin_2026_to_latin_1995": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "convert_from_latin_2026_to_latin_2026": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "x 'bog´ x 'bogʹ \"'bog'\"",
+   "fold_homoglyphs": "x 'bog´ x 'bogʹ \"'bog'\"",
+   "is_cyrillic": false,
+   "normalize": "x bog x bog bog",
+   "normalize_apostrophes_ascii": "x 'bog' x 'bog' \"'bog'\"",
+   "normalize_apostrophes_unicode": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "x",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "bog´",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "x",
+     "latin"
+    ],
+    [
+     " '",
+     null
+    ],
+    [
+     "bogʹ",
+     "latin_1995"
+    ],
+    [
+     " \"'",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     "\"",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "x 'bog´ x 'bogʹ \"'bog'\"",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1120,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1120,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    32,
+    0,
+    12,
+    24,
+    36,
+    0,
+    32,
+    0,
+    12,
+    24,
+    36,
+    0,
+    12,
+    24,
+    36
+   ],
+   "sort_key_latin_2026": [
+    36,
+    0,
+    12,
+    25,
+    16,
+    0,
+    36,
+    0,
+    12,
+    25,
+    16,
+    0,
+    12,
+    25,
+    16
+   ],
+   "to_ascii": "x bog x bog \"bog\"",
+   "to_cyrillic": "х 'боғ х 'боғ \"'боғ\"",
+   "to_latin_1995": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "to_latin_2026": "x 'boğ x 'boğ \"'boğ\"",
+   "validate_cyrillic": [
+    [
+     3,
+     7,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     11,
+     15,
+     "latin-1995-word",
+     "боғ"
+    ],
+    [
+     18,
+     22,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     3,
+     7,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     11,
+     15,
+     "mark-form",
+     "bogʻ"
+    ],
+    [
+     18,
+     22,
+     "mark-form",
+     "bogʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     3,
+     7,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     11,
+     15,
+     "latin-1995-word",
+     "boğ"
+    ],
+    [
+     18,
+     22,
+     "latin-1995-word",
+     "boğ"
+    ]
+   ]
+  },
+  "c1285": {
+   "convert_from_cyrillic_to_cyrillic": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_cyrillic_to_latin_1995": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_cyrillic_to_latin_2026": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_latin_1995_to_cyrillic": "Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принципи",
+   "convert_from_latin_1995_to_latin_1995": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_latin_1995_to_latin_2026": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_latin_2026_to_cyrillic": "Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принципи",
+   "convert_from_latin_2026_to_latin_1995": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "convert_from_latin_2026_to_latin_2026": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "fold_homoglyphs": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "is_cyrillic": false,
+   "normalize": "botsvana montserrat sent kits va nevis san tome va prinsipi",
+   "normalize_apostrophes_ascii": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "normalize_apostrophes_unicode": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Botsvana",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Montserrat",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Sent",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Kits",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Nevis",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "San",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Tome",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Prinsipi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    0,
+    1109,
+    1111,
+    1110,
+    1116,
+    1115,
+    1101,
+    1114,
+    1114,
+    1097,
+    1116,
+    0,
+    1115,
+    1101,
+    1110,
+    1116,
+    1107,
+    1105,
+    1116,
+    1115,
+    0,
+    1118,
+    1097,
+    0,
+    1110,
+    1101,
+    1118,
+    1105,
+    1115,
+    0,
+    1115,
+    1097,
+    1110,
+    1116,
+    1111,
+    1109,
+    1101,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    0,
+    22,
+    24,
+    23,
+    29,
+    28,
+    14,
+    27,
+    27,
+    11,
+    29,
+    0,
+    28,
+    14,
+    23,
+    29,
+    20,
+    18,
+    29,
+    28,
+    0,
+    31,
+    11,
+    0,
+    23,
+    14,
+    31,
+    18,
+    28,
+    0,
+    28,
+    11,
+    23,
+    29,
+    24,
+    22,
+    14,
+    0,
+    31,
+    11,
+    0,
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    0,
+    23,
+    25,
+    24,
+    33,
+    30,
+    14,
+    29,
+    29,
+    11,
+    33,
+    0,
+    30,
+    14,
+    24,
+    33,
+    21,
+    19,
+    33,
+    30,
+    0,
+    35,
+    11,
+    0,
+    24,
+    14,
+    35,
+    19,
+    30,
+    0,
+    30,
+    11,
+    24,
+    33,
+    25,
+    23,
+    14,
+    0,
+    35,
+    11,
+    0,
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19
+   ],
+   "to_ascii": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "to_cyrillic": "Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принципи",
+   "to_latin_1995": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "to_latin_2026": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1286": {
+   "convert_from_cyrillic_to_cyrillic": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_cyrillic_to_latin_1995": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_cyrillic_to_latin_2026": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_latin_1995_to_cyrillic": "БОЦВАНА, САН-ТОМЕ ВА ПРИНЦИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ",
+   "convert_from_latin_1995_to_latin_1995": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_latin_1995_to_latin_2026": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_latin_2026_to_cyrillic": "БОЦВАНА, САН-ТОМЕ ВА ПРИНЦИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ",
+   "convert_from_latin_2026_to_latin_1995": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "convert_from_latin_2026_to_latin_2026": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "fold_homoglyphs": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "is_cyrillic": false,
+   "normalize": "botsvana san tome va prinsipi sent kits va nevis montserrat",
+   "normalize_apostrophes_ascii": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "normalize_apostrophes_unicode": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "BOTSVANA",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SAN",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "TOME",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "VA",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "PRINSIPI",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SENT",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "KITS",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "VA",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "NEVIS",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "MONTSERRAT",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    0,
+    1115,
+    1097,
+    1110,
+    1116,
+    1111,
+    1109,
+    1101,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105,
+    0,
+    1115,
+    1101,
+    1110,
+    1116,
+    1107,
+    1105,
+    1116,
+    1115,
+    0,
+    1118,
+    1097,
+    0,
+    1110,
+    1101,
+    1118,
+    1105,
+    1115,
+    0,
+    1109,
+    1111,
+    1110,
+    1116,
+    1115,
+    1101,
+    1114,
+    1114,
+    1097,
+    1116
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    0,
+    28,
+    11,
+    23,
+    29,
+    24,
+    22,
+    14,
+    0,
+    31,
+    11,
+    0,
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18,
+    0,
+    28,
+    14,
+    23,
+    29,
+    20,
+    18,
+    29,
+    28,
+    0,
+    31,
+    11,
+    0,
+    23,
+    14,
+    31,
+    18,
+    28,
+    0,
+    22,
+    24,
+    23,
+    29,
+    28,
+    14,
+    27,
+    27,
+    11,
+    29
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    0,
+    30,
+    11,
+    24,
+    33,
+    25,
+    23,
+    14,
+    0,
+    35,
+    11,
+    0,
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19,
+    0,
+    30,
+    14,
+    24,
+    33,
+    21,
+    19,
+    33,
+    30,
+    0,
+    35,
+    11,
+    0,
+    24,
+    14,
+    35,
+    19,
+    30,
+    0,
+    23,
+    25,
+    24,
+    33,
+    30,
+    14,
+    29,
+    29,
+    11,
+    33
+   ],
+   "to_ascii": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "to_cyrillic": "БОЦВАНА, САН-ТОМЕ ВА ПРИНЦИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ",
+   "to_latin_1995": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "to_latin_2026": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1287": {
+   "convert_from_cyrillic_to_cyrillic": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_cyrillic_to_latin_1995": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_cyrillic_to_latin_2026": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_latin_1995_to_cyrillic": "Боцванада, Монцерратдаги, Сан-Томе ва Принципининг, БОЦВАНАДА",
+   "convert_from_latin_1995_to_latin_1995": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_latin_1995_to_latin_2026": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_latin_2026_to_cyrillic": "Боцванада, Монцерратдаги, Сан-Томе ва Принципининг, БОЦВАНАДА",
+   "convert_from_latin_2026_to_latin_1995": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "convert_from_latin_2026_to_latin_2026": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "fold_homoglyphs": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "is_cyrillic": false,
+   "normalize": "botsvanada montserratdagi san tome va prinsipining botsvanada",
+   "normalize_apostrophes_ascii": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "normalize_apostrophes_unicode": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Botsvanada",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Montserratdagi",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "San",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Tome",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Prinsipining",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "BOTSVANADA",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    1100,
+    1097,
+    0,
+    1109,
+    1111,
+    1110,
+    1116,
+    1115,
+    1101,
+    1114,
+    1114,
+    1097,
+    1116,
+    1100,
+    1097,
+    1103,
+    1105,
+    0,
+    1115,
+    1097,
+    1110,
+    1116,
+    1111,
+    1109,
+    1101,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105,
+    1110,
+    1105,
+    1110,
+    1103,
+    0,
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    1100,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    13,
+    11,
+    0,
+    22,
+    24,
+    23,
+    29,
+    28,
+    14,
+    27,
+    27,
+    11,
+    29,
+    13,
+    11,
+    16,
+    18,
+    0,
+    28,
+    11,
+    23,
+    29,
+    24,
+    22,
+    14,
+    0,
+    31,
+    11,
+    0,
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18,
+    23,
+    18,
+    23,
+    16,
+    0,
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    13,
+    11
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    13,
+    11,
+    0,
+    23,
+    25,
+    24,
+    33,
+    30,
+    14,
+    29,
+    29,
+    11,
+    33,
+    13,
+    11,
+    16,
+    19,
+    0,
+    30,
+    11,
+    24,
+    33,
+    25,
+    23,
+    14,
+    0,
+    35,
+    11,
+    0,
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19,
+    24,
+    19,
+    24,
+    16,
+    0,
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    13,
+    11
+   ],
+   "to_ascii": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "to_cyrillic": "Боцванада, Монцерратдаги, Сан-Томе ва Принципининг, БОЦВАНАДА",
+   "to_latin_1995": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "to_latin_2026": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1288": {
+   "convert_from_cyrillic_to_cyrillic": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_cyrillic_to_latin_1995": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_cyrillic_to_latin_2026": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_latin_1995_to_cyrillic": "принципи, Принципи, боцвана, Сан-Томе Ва Принципи, Сент Киц ва Невис",
+   "convert_from_latin_1995_to_latin_1995": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_latin_1995_to_latin_2026": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_latin_2026_to_cyrillic": "принципи, Принципи, боцвана, Сан-Томе Ва Принципи, Сент Киц ва Невис",
+   "convert_from_latin_2026_to_latin_1995": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "convert_from_latin_2026_to_latin_2026": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "fold_homoglyphs": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "is_cyrillic": false,
+   "normalize": "prinsipi prinsipi botsvana san tome va prinsipi sent kits va nevis",
+   "normalize_apostrophes_ascii": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "normalize_apostrophes_unicode": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "prinsipi",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Prinsipi",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "botsvana",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "San",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Tome",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Prinsipi",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Sent",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Kits",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Nevis",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105,
+    0,
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105,
+    0,
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    0,
+    1115,
+    1097,
+    1110,
+    1116,
+    1111,
+    1109,
+    1101,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1114,
+    1105,
+    1110,
+    1115,
+    1105,
+    1112,
+    1105,
+    0,
+    1115,
+    1101,
+    1110,
+    1116,
+    0,
+    1107,
+    1105,
+    1116,
+    1115,
+    0,
+    1118,
+    1097,
+    0,
+    1110,
+    1101,
+    1118,
+    1105,
+    1115
+   ],
+   "sort_key_latin_1995": [
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18,
+    0,
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18,
+    0,
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    0,
+    28,
+    11,
+    23,
+    29,
+    24,
+    22,
+    14,
+    0,
+    31,
+    11,
+    0,
+    25,
+    27,
+    18,
+    23,
+    28,
+    18,
+    25,
+    18,
+    0,
+    28,
+    14,
+    23,
+    29,
+    0,
+    20,
+    18,
+    29,
+    28,
+    0,
+    31,
+    11,
+    0,
+    23,
+    14,
+    31,
+    18,
+    28
+   ],
+   "sort_key_latin_2026": [
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19,
+    0,
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19,
+    0,
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    0,
+    30,
+    11,
+    24,
+    33,
+    25,
+    23,
+    14,
+    0,
+    35,
+    11,
+    0,
+    27,
+    29,
+    19,
+    24,
+    30,
+    19,
+    27,
+    19,
+    0,
+    30,
+    14,
+    24,
+    33,
+    0,
+    21,
+    19,
+    33,
+    30,
+    0,
+    35,
+    11,
+    0,
+    24,
+    14,
+    35,
+    19,
+    30
+   ],
+   "to_ascii": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "to_cyrillic": "принципи, Принципи, боцвана, Сан-Томе Ва Принципи, Сент Киц ва Невис",
+   "to_latin_1995": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "to_latin_2026": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1289": {
+   "convert_from_cyrillic_to_cyrillic": "IgЕ",
+   "convert_from_cyrillic_to_latin_1995": "IgYe",
+   "convert_from_cyrillic_to_latin_2026": "IgYe",
+   "convert_from_latin_1995_to_cyrillic": "ИгЕ",
+   "convert_from_latin_1995_to_latin_1995": "IgЕ",
+   "convert_from_latin_1995_to_latin_2026": "IgЕ",
+   "convert_from_latin_2026_to_cyrillic": "ИгЕ",
+   "convert_from_latin_2026_to_latin_1995": "IgЕ",
+   "convert_from_latin_2026_to_latin_2026": "IgЕ",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "Ig",
+   "fold_homoglyphs": "IgE",
+   "is_cyrillic": true,
+   "normalize": "ige",
+   "normalize_apostrophes_ascii": "IgЕ",
+   "normalize_apostrophes_unicode": "IgЕ",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "IgЕ",
+     "mixed"
+    ]
+   ],
+   "segments": [
+    [
+     "IgЕ",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1105,
+    1103,
+    16
+   ],
+   "sort_key_latin_1995": [
+    18,
+    16,
+    2077
+   ],
+   "sort_key_latin_2026": [
+    19,
+    16,
+    2077
+   ],
+   "to_ascii": "IgYe",
+   "to_cyrillic": "IgЕ",
+   "to_latin_1995": "IgYe",
+   "to_latin_2026": "IgYe",
+   "validate_cyrillic": [
+    [
+     0,
+     3,
+     "mixed-script",
+     "IgE"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     3,
+     "mixed-script",
+     "IgE"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     3,
+     "mixed-script",
+     "IgE"
+    ]
+   ]
+  },
+  "c1290": {
+   "convert_from_cyrillic_to_cyrillic": "Тошкeнт",
+   "convert_from_cyrillic_to_latin_1995": "Toshkent",
+   "convert_from_cyrillic_to_latin_2026": "Toşkent",
+   "convert_from_latin_1995_to_cyrillic": "Тошкент",
+   "convert_from_latin_1995_to_latin_1995": "Тошкeнт",
+   "convert_from_latin_1995_to_latin_2026": "Тошкeнт",
+   "convert_from_latin_2026_to_cyrillic": "Тошкент",
+   "convert_from_latin_2026_to_latin_1995": "Тошкeнт",
+   "convert_from_latin_2026_to_latin_2026": "Тошкeнт",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "oshkent",
+   "fold_homoglyphs": "Тошкент",
+   "is_cyrillic": true,
+   "normalize": "toshkent",
+   "normalize_apostrophes_ascii": "Тошкeнт",
+   "normalize_apostrophes_unicode": "Тошкeнт",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "Тошкeнт",
+     "mixed"
+    ]
+   ],
+   "segments": [
+    [
+     "Тошкeнт",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    30,
+    26,
+    36,
+    22,
+    1101,
+    25,
+    30
+   ],
+   "sort_key_latin_1995": [
+    2090,
+    2086,
+    2096,
+    2082,
+    14,
+    2085,
+    2090
+   ],
+   "sort_key_latin_2026": [
+    2090,
+    2086,
+    2096,
+    2082,
+    14,
+    2085,
+    2090
+   ],
+   "to_ascii": "Toshkent",
+   "to_cyrillic": "Тошкeнт",
+   "to_latin_1995": "Toshkent",
+   "to_latin_2026": "Toşkent",
+   "validate_cyrillic": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "Тошкент"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "Тошкент"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "Тошкент"
+    ]
+   ]
+  },
+  "c1291": {
+   "convert_from_cyrillic_to_cyrillic": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "convert_from_cyrillic_to_latin_1995": "https://tоshkent.uz/IgЕ va Toshkent",
+   "convert_from_cyrillic_to_latin_2026": "https://tоshkent.uz/IgЕ va Toşkent",
+   "convert_from_latin_1995_to_cyrillic": "https://tоshkent.uz/IgЕ ва Тошкент",
+   "convert_from_latin_1995_to_latin_1995": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "convert_from_latin_1995_to_latin_2026": "https://tоshkent.uz/IgЕ va Tоşkent",
+   "convert_from_latin_2026_to_cyrillic": "https://tоshkent.uz/IgЕ ва Тосҳкент",
+   "convert_from_latin_2026_to_latin_1995": "https://tоshkent.uz/IgЕ va Tоsʼhkent",
+   "convert_from_latin_2026_to_latin_2026": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "https://toshkent.uz/Ig va Toshkent",
+   "fold_homoglyphs": "https://toshkent.uz/IgE va Toshkent",
+   "is_cyrillic": true,
+   "normalize": "https toshkent uz ige va toshkent",
+   "normalize_apostrophes_ascii": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "normalize_apostrophes_unicode": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "https",
+     "latin"
+    ],
+    [
+     "://",
+     null
+    ],
+    [
+     "tоshkent",
+     "mixed"
+    ],
+    [
+     ".",
+     null
+    ],
+    [
+     "uz",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "IgЕ",
+     "mixed"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Tоshkent",
+     "mixed"
+    ]
+   ],
+   "segments": [
+    [
+     "https://tоshkent.uz/IgЕ",
+     "url"
+    ],
+    [
+     " va Tоshkent",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1104,
+    1116,
+    1116,
+    1112,
+    1115,
+    1116,
+    26,
+    1115,
+    1104,
+    1107,
+    1101,
+    1110,
+    1116,
+    1117,
+    1122,
+    1105,
+    1103,
+    16,
+    0,
+    1118,
+    1097,
+    0,
+    1116,
+    26,
+    1115,
+    1104,
+    1107,
+    1101,
+    1110,
+    1116
+   ],
+   "sort_key_latin_1995": [
+    17,
+    29,
+    29,
+    25,
+    28,
+    29,
+    2086,
+    37,
+    20,
+    14,
+    23,
+    29,
+    30,
+    34,
+    18,
+    16,
+    2077,
+    0,
+    31,
+    11,
+    0,
+    29,
+    2086,
+    37,
+    20,
+    14,
+    23,
+    29
+   ],
+   "sort_key_latin_2026": [
+    18,
+    33,
+    33,
+    27,
+    30,
+    33,
+    2086,
+    30,
+    18,
+    21,
+    14,
+    24,
+    33,
+    34,
+    38,
+    19,
+    16,
+    2077,
+    0,
+    35,
+    11,
+    0,
+    33,
+    2086,
+    30,
+    18,
+    21,
+    14,
+    24,
+    33
+   ],
+   "to_ascii": "https://tshkent.uz/Ig va Toshkent",
+   "to_cyrillic": "https://tоshkent.uz/IgЕ va Tоshkent",
+   "to_latin_1995": "https://tоshkent.uz/IgЕ va Toshkent",
+   "to_latin_2026": "https://tоshkent.uz/IgЕ va Toşkent",
+   "validate_cyrillic": [
+    [
+     27,
+     35,
+     "mixed-script",
+     "Toshkent"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     27,
+     35,
+     "mixed-script",
+     "Toshkent"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     27,
+     35,
+     "mixed-script",
+     "Toshkent"
+    ]
+   ]
+  },
+  "c1292": {
+   "convert_from_cyrillic_to_cyrillic": "Мы ещё не закончили работу.",
+   "convert_from_cyrillic_to_latin_1995": "Mi yeshyo ne zakonchili rabotu.",
+   "convert_from_cyrillic_to_latin_2026": "Mi yeşyo ne zakonçili rabotu.",
+   "convert_from_latin_1995_to_cyrillic": "Мы ещё не закончили работу.",
+   "convert_from_latin_1995_to_latin_1995": "Мы ещё не закончили работу.",
+   "convert_from_latin_1995_to_latin_2026": "Мы ещё не закончили работу.",
+   "convert_from_latin_2026_to_cyrillic": "Мы ещё не закончили работу.",
+   "convert_from_latin_2026_to_latin_1995": "Мы ещё не закончили работу.",
+   "convert_from_latin_2026_to_latin_2026": "Мы ещё не закончили работу.",
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "i eshyo ne zakonchili rabotu.",
+   "fold_homoglyphs": "Мы ещё не закончили работу.",
+   "is_cyrillic": true,
+   "normalize": "mi yeshyo ne zakonchili rabotu",
+   "normalize_apostrophes_ascii": "Мы ещё не закончили работу.",
+   "normalize_apostrophes_unicode": "Мы ещё не закончили работу.",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Мы",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ещё",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "не",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "закончили",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "работу",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Мы ещё не закончили работу.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    24,
+    2099,
+    0,
+    16,
+    2097,
+    17,
+    0,
+    25,
+    16,
+    0,
+    19,
+    11,
+    22,
+    26,
+    25,
+    35,
+    20,
+    23,
+    20,
+    0,
+    28,
+    11,
+    12,
+    26,
+    30,
+    31
+   ],
+   "sort_key_latin_1995": [
+    2084,
+    2099,
+    0,
+    2077,
+    2097,
+    2105,
+    0,
+    2085,
+    2077,
+    0,
+    2079,
+    2072,
+    2082,
+    2086,
+    2085,
+    2095,
+    2080,
+    2083,
+    2080,
+    0,
+    2088,
+    2072,
+    2073,
+    2086,
+    2090,
+    2091
+   ],
+   "sort_key_latin_2026": [
+    2084,
+    2099,
+    0,
+    2077,
+    2097,
+    2105,
+    0,
+    2085,
+    2077,
+    0,
+    2079,
+    2072,
+    2082,
+    2086,
+    2085,
+    2095,
+    2080,
+    2083,
+    2080,
+    0,
+    2088,
+    2072,
+    2073,
+    2086,
+    2090,
+    2091
+   ],
+   "to_ascii": "Mi yeshyo ne zakonchili rabotu.",
+   "to_cyrillic": "Мы ещё не закончили работу.",
+   "to_latin_1995": "Mi yeshyo ne zakonchili rabotu.",
+   "to_latin_2026": "Mi yeşyo ne zakonçili rabotu.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     2,
+     "cyrillic-word",
+     "Mi"
+    ],
+    [
+     3,
+     6,
+     "cyrillic-word",
+     "yeshyo"
+    ],
+    [
+     7,
+     9,
+     "cyrillic-word",
+     "ne"
+    ],
+    [
+     10,
+     19,
+     "cyrillic-word",
+     "zakonchili"
+    ],
+    [
+     20,
+     26,
+     "cyrillic-word",
+     "rabotu"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     2,
+     "cyrillic-word",
+     "Mi"
+    ],
+    [
+     3,
+     6,
+     "cyrillic-word",
+     "yeşyo"
+    ],
+    [
+     7,
+     9,
+     "cyrillic-word",
+     "ne"
+    ],
+    [
+     10,
+     19,
+     "cyrillic-word",
+     "zakonçili"
+    ],
+    [
+     20,
+     26,
+     "cyrillic-word",
+     "rabotu"
+    ]
+   ]
+  },
+  "c1293": {
+   "convert_from_cyrillic_to_cyrillic": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_cyrillic_to_latin_1995": "Yigʻilish boʻldi. Vi poluchili nashe pismo?",
+   "convert_from_cyrillic_to_latin_2026": "Yiğiliş böldi. Vi poluçili naşe pismo?",
+   "convert_from_latin_1995_to_cyrillic": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_latin_1995_to_latin_1995": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_latin_1995_to_latin_2026": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_latin_2026_to_cyrillic": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_latin_2026_to_latin_1995": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "convert_from_latin_2026_to_latin_2026": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "cyrillic_language": "mixed",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "igilish boldi. i poluchili nashe pismo?",
+   "fold_homoglyphs": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "is_cyrillic": true,
+   "normalize": "yigilish boldi vi poluchili nashe pismo",
+   "normalize_apostrophes_ascii": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "normalize_apostrophes_unicode": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Йиғилиш",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "бўлди",
+     "cyrillic"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Вы",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "получили",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "наше",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "письмо",
+     "cyrillic"
+    ],
+    [
+     "?",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Йиғилиш бўлди. Вы получили наше письмо?",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    21,
+    20,
+    44,
+    20,
+    23,
+    20,
+    36,
+    0,
+    12,
+    42,
+    23,
+    15,
+    20,
+    0,
+    13,
+    2099,
+    0,
+    27,
+    26,
+    23,
+    31,
+    35,
+    20,
+    23,
+    20,
+    0,
+    25,
+    11,
+    36,
+    16,
+    0,
+    27,
+    20,
+    29,
+    38,
+    24,
+    26
+   ],
+   "sort_key_latin_1995": [
+    2081,
+    2080,
+    2171,
+    2080,
+    2083,
+    2080,
+    2096,
+    0,
+    2073,
+    2118,
+    2083,
+    2076,
+    2080,
+    0,
+    2074,
+    2099,
+    0,
+    2087,
+    2086,
+    2083,
+    2091,
+    2095,
+    2080,
+    2083,
+    2080,
+    0,
+    2085,
+    2072,
+    2096,
+    2077,
+    0,
+    2087,
+    2080,
+    2089,
+    2100,
+    2084,
+    2086
+   ],
+   "sort_key_latin_2026": [
+    2081,
+    2080,
+    2171,
+    2080,
+    2083,
+    2080,
+    2096,
+    0,
+    2073,
+    2118,
+    2083,
+    2076,
+    2080,
+    0,
+    2074,
+    2099,
+    0,
+    2087,
+    2086,
+    2083,
+    2091,
+    2095,
+    2080,
+    2083,
+    2080,
+    0,
+    2085,
+    2072,
+    2096,
+    2077,
+    0,
+    2087,
+    2080,
+    2089,
+    2100,
+    2084,
+    2086
+   ],
+   "to_ascii": "Yigilish boldi. Vi poluchili nashe pismo?",
+   "to_cyrillic": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "to_latin_1995": "Yigʻilish boʻldi. Vi poluchili nashe pismo?",
+   "to_latin_2026": "Yiğiliş böldi. Vi poluçili naşe pismo?",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Yigʻilish"
+    ],
+    [
+     8,
+     13,
+     "cyrillic-word",
+     "boʻldi"
+    ],
+    [
+     15,
+     17,
+     "cyrillic-word",
+     "Vi"
+    ],
+    [
+     18,
+     26,
+     "cyrillic-word",
+     "poluchili"
+    ],
+    [
+     27,
+     31,
+     "cyrillic-word",
+     "nashe"
+    ],
+    [
+     32,
+     38,
+     "cyrillic-word",
+     "pismo"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Yiğiliş"
+    ],
+    [
+     8,
+     13,
+     "cyrillic-word",
+     "böldi"
+    ],
+    [
+     15,
+     17,
+     "cyrillic-word",
+     "Vi"
+    ],
+    [
+     18,
+     26,
+     "cyrillic-word",
+     "poluçili"
+    ],
+    [
+     27,
+     31,
+     "cyrillic-word",
+     "naşe"
+    ],
+    [
+     32,
+     38,
+     "cyrillic-word",
+     "pismo"
+    ]
+   ]
+  },
+  "c1294": {
+   "convert_from_cyrillic_to_cyrillic": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_cyrillic_to_latin_1995": "Direktor «Mi doljni zakonchit proyekt» dedi.",
+   "convert_from_cyrillic_to_latin_2026": "Direktor «Mi doljni zakonçit proyekt» dedi.",
+   "convert_from_latin_1995_to_cyrillic": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_latin_1995_to_latin_1995": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_latin_1995_to_latin_2026": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_latin_2026_to_cyrillic": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_latin_2026_to_latin_1995": "Директор «Мы должны закончить проект» деди.",
+   "convert_from_latin_2026_to_latin_2026": "Директор «Мы должны закончить проект» деди.",
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "irektor «i doljni zakonchit proekt» dedi.",
+   "fold_homoglyphs": "Директор «Мы должны закончить проект» деди.",
+   "is_cyrillic": true,
+   "normalize": "direktor mi doljni zakonchit proyekt dedi",
+   "normalize_apostrophes_ascii": "Директор «Мы должны закончить проект» деди.",
+   "normalize_apostrophes_unicode": "Директор «Мы должны закончить проект» деди.",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Директор",
+     "cyrillic"
+    ],
+    [
+     " «",
+     null
+    ],
+    [
+     "Мы",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "должны",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "закончить",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "проект",
+     "cyrillic"
+    ],
+    [
+     "» ",
+     null
+    ],
+    [
+     "деди",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Директор «Мы должны закончить проект» деди.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    15,
+    20,
+    28,
+    16,
+    22,
+    30,
+    26,
+    28,
+    0,
+    24,
+    2099,
+    0,
+    15,
+    26,
+    23,
+    18,
+    25,
+    2099,
+    0,
+    19,
+    11,
+    22,
+    26,
+    25,
+    35,
+    20,
+    30,
+    38,
+    0,
+    27,
+    28,
+    26,
+    16,
+    22,
+    30,
+    0,
+    15,
+    16,
+    15,
+    20
+   ],
+   "sort_key_latin_1995": [
+    2076,
+    2080,
+    2088,
+    2077,
+    2082,
+    2090,
+    2086,
+    2088,
+    0,
+    2084,
+    2099,
+    0,
+    2076,
+    2086,
+    2083,
+    2078,
+    2085,
+    2099,
+    0,
+    2079,
+    2072,
+    2082,
+    2086,
+    2085,
+    2095,
+    2080,
+    2090,
+    2100,
+    0,
+    2087,
+    2088,
+    2086,
+    2077,
+    2082,
+    2090,
+    0,
+    2076,
+    2077,
+    2076,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    2076,
+    2080,
+    2088,
+    2077,
+    2082,
+    2090,
+    2086,
+    2088,
+    0,
+    2084,
+    2099,
+    0,
+    2076,
+    2086,
+    2083,
+    2078,
+    2085,
+    2099,
+    0,
+    2079,
+    2072,
+    2082,
+    2086,
+    2085,
+    2095,
+    2080,
+    2090,
+    2100,
+    0,
+    2087,
+    2088,
+    2086,
+    2077,
+    2082,
+    2090,
+    0,
+    2076,
+    2077,
+    2076,
+    2080
+   ],
+   "to_ascii": "Direktor Mi doljni zakonchit proyekt dedi.",
+   "to_cyrillic": "Директор «Мы должны закончить проект» деди.",
+   "to_latin_1995": "Direktor «Mi doljni zakonchit proyekt» dedi.",
+   "to_latin_2026": "Direktor «Mi doljni zakonçit proyekt» dedi.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     8,
+     "cyrillic-word",
+     "Direktor"
+    ],
+    [
+     10,
+     12,
+     "cyrillic-word",
+     "Mi"
+    ],
+    [
+     13,
+     19,
+     "cyrillic-word",
+     "doljni"
+    ],
+    [
+     20,
+     29,
+     "cyrillic-word",
+     "zakonchit"
+    ],
+    [
+     30,
+     36,
+     "cyrillic-word",
+     "proyekt"
+    ],
+    [
+     38,
+     42,
+     "cyrillic-word",
+     "dedi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     8,
+     "cyrillic-word",
+     "Direktor"
+    ],
+    [
+     10,
+     12,
+     "cyrillic-word",
+     "Mi"
+    ],
+    [
+     13,
+     19,
+     "cyrillic-word",
+     "doljni"
+    ],
+    [
+     20,
+     29,
+     "cyrillic-word",
+     "zakonçit"
+    ],
+    [
+     30,
+     36,
+     "cyrillic-word",
+     "proyekt"
+    ],
+    [
+     38,
+     42,
+     "cyrillic-word",
+     "dedi"
+    ]
+   ]
+  },
+  "c1295": {
+   "convert_from_cyrillic_to_cyrillic": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_cyrillic_to_latin_1995": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "convert_from_cyrillic_to_latin_2026": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "convert_from_latin_1995_to_cyrillic": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_latin_1995_to_latin_1995": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_latin_1995_to_latin_2026": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_latin_2026_to_cyrillic": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_latin_2026_to_latin_1995": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "convert_from_latin_2026_to_latin_2026": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "cyrillic_language": "mixed",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "oda v reke bila xolodnoy.\naryo suvi sovuq edi.",
+   "fold_homoglyphs": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "is_cyrillic": true,
+   "normalize": "voda v reke bila xolodnoy daryo suvi sovuq edi",
+   "normalize_apostrophes_ascii": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "normalize_apostrophes_unicode": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Вода",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "в",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "реке",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "была",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "холодной",
+     "cyrillic"
+    ],
+    [
+     ".\n",
+     null
+    ],
+    [
+     "Дарё",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "суви",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "совуқ",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "эди",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Вода в реке была холодной.\nДарё суви совуқ эди.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    13,
+    26,
+    15,
+    11,
+    0,
+    13,
+    0,
+    28,
+    16,
+    22,
+    16,
+    0,
+    12,
+    2099,
+    23,
+    11,
+    0,
+    33,
+    26,
+    23,
+    26,
+    15,
+    25,
+    26,
+    21,
+    0,
+    15,
+    11,
+    28,
+    17,
+    0,
+    29,
+    31,
+    13,
+    20,
+    0,
+    29,
+    26,
+    13,
+    31,
+    43,
+    0,
+    39,
+    15,
+    20
+   ],
+   "sort_key_latin_1995": [
+    2074,
+    2086,
+    2076,
+    2072,
+    0,
+    2074,
+    0,
+    2088,
+    2077,
+    2082,
+    2077,
+    0,
+    2073,
+    2099,
+    2083,
+    2072,
+    0,
+    2093,
+    2086,
+    2083,
+    2086,
+    2076,
+    2085,
+    2086,
+    2081,
+    0,
+    2076,
+    2072,
+    2088,
+    2105,
+    0,
+    2089,
+    2091,
+    2074,
+    2080,
+    0,
+    2089,
+    2086,
+    2074,
+    2091,
+    2179,
+    0,
+    2101,
+    2076,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    2074,
+    2086,
+    2076,
+    2072,
+    0,
+    2074,
+    0,
+    2088,
+    2077,
+    2082,
+    2077,
+    0,
+    2073,
+    2099,
+    2083,
+    2072,
+    0,
+    2093,
+    2086,
+    2083,
+    2086,
+    2076,
+    2085,
+    2086,
+    2081,
+    0,
+    2076,
+    2072,
+    2088,
+    2105,
+    0,
+    2089,
+    2091,
+    2074,
+    2080,
+    0,
+    2089,
+    2086,
+    2074,
+    2091,
+    2179,
+    0,
+    2101,
+    2076,
+    2080
+   ],
+   "to_ascii": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "to_cyrillic": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "to_latin_1995": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "to_latin_2026": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "cyrillic-word",
+     "Voda"
+    ],
+    [
+     5,
+     6,
+     "cyrillic-word",
+     "v"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "reke"
+    ],
+    [
+     12,
+     16,
+     "cyrillic-word",
+     "bila"
+    ],
+    [
+     17,
+     25,
+     "cyrillic-word",
+     "xolodnoy"
+    ],
+    [
+     27,
+     31,
+     "cyrillic-word",
+     "Daryo"
+    ],
+    [
+     32,
+     36,
+     "cyrillic-word",
+     "suvi"
+    ],
+    [
+     37,
+     42,
+     "cyrillic-word",
+     "sovuq"
+    ],
+    [
+     43,
+     46,
+     "cyrillic-word",
+     "edi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "cyrillic-word",
+     "Voda"
+    ],
+    [
+     5,
+     6,
+     "cyrillic-word",
+     "v"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "reke"
+    ],
+    [
+     12,
+     16,
+     "cyrillic-word",
+     "bila"
+    ],
+    [
+     17,
+     25,
+     "cyrillic-word",
+     "xolodnoy"
+    ],
+    [
+     27,
+     31,
+     "cyrillic-word",
+     "Daryo"
+    ],
+    [
+     32,
+     36,
+     "cyrillic-word",
+     "suvi"
+    ],
+    [
+     37,
+     42,
+     "cyrillic-word",
+     "sovuq"
+    ],
+    [
+     43,
+     46,
+     "cyrillic-word",
+     "edi"
+    ]
+   ]
+  },
+  "c1296": {
+   "convert_from_cyrillic_to_cyrillic": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_cyrillic_to_latin_1995": "Avtomobil, kompyuter, obyekt, syezd va konsert.",
+   "convert_from_cyrillic_to_latin_2026": "Avtomobil, kompyuter, obyekt, syezd va konsert.",
+   "convert_from_latin_1995_to_cyrillic": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_latin_1995_to_latin_1995": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_latin_1995_to_latin_2026": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_latin_2026_to_cyrillic": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_latin_2026_to_latin_1995": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "convert_from_latin_2026_to_latin_2026": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "vtomobil, kompyuter, obekt, sezd va kontsert.",
+   "fold_homoglyphs": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "is_cyrillic": true,
+   "normalize": "avtomobil kompyuter obyekt syezd va konsert",
+   "normalize_apostrophes_ascii": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "normalize_apostrophes_unicode": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Автомобиль",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "компьютер",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "объект",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "съезд",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ва",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "концерт",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Автомобиль, компьютер, объект, съезд ва концерт.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    11,
+    13,
+    30,
+    26,
+    24,
+    26,
+    12,
+    20,
+    23,
+    38,
+    0,
+    22,
+    26,
+    24,
+    27,
+    38,
+    40,
+    30,
+    16,
+    28,
+    0,
+    26,
+    12,
+    37,
+    16,
+    22,
+    30,
+    0,
+    29,
+    37,
+    16,
+    19,
+    15,
+    0,
+    13,
+    11,
+    0,
+    22,
+    26,
+    25,
+    34,
+    16,
+    28,
+    30
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2074,
+    2090,
+    2086,
+    2084,
+    2086,
+    2073,
+    2080,
+    2083,
+    2100,
+    0,
+    2082,
+    2086,
+    2084,
+    2087,
+    2100,
+    2102,
+    2090,
+    2077,
+    2088,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2089,
+    2098,
+    2077,
+    2079,
+    2076,
+    0,
+    2074,
+    2072,
+    0,
+    2082,
+    2086,
+    2085,
+    2094,
+    2077,
+    2088,
+    2090
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2074,
+    2090,
+    2086,
+    2084,
+    2086,
+    2073,
+    2080,
+    2083,
+    2100,
+    0,
+    2082,
+    2086,
+    2084,
+    2087,
+    2100,
+    2102,
+    2090,
+    2077,
+    2088,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2089,
+    2098,
+    2077,
+    2079,
+    2076,
+    0,
+    2074,
+    2072,
+    0,
+    2082,
+    2086,
+    2085,
+    2094,
+    2077,
+    2088,
+    2090
+   ],
+   "to_ascii": "Avtomobil, kompyuter, obyekt, syezd va konsert.",
+   "to_cyrillic": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "to_latin_1995": "Avtomobil, kompyuter, obyekt, syezd va konsert.",
+   "to_latin_2026": "Avtomobil, kompyuter, obyekt, syezd va konsert.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     10,
+     "cyrillic-word",
+     "Avtomobil"
+    ],
+    [
+     12,
+     21,
+     "cyrillic-word",
+     "kompyuter"
+    ],
+    [
+     23,
+     29,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     31,
+     36,
+     "cyrillic-word",
+     "syezd"
+    ],
+    [
+     37,
+     39,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     40,
+     47,
+     "cyrillic-word",
+     "konsert"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     10,
+     "cyrillic-word",
+     "Avtomobil"
+    ],
+    [
+     12,
+     21,
+     "cyrillic-word",
+     "kompyuter"
+    ],
+    [
+     23,
+     29,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     31,
+     36,
+     "cyrillic-word",
+     "syezd"
+    ],
+    [
+     37,
+     39,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     40,
+     47,
+     "cyrillic-word",
+     "konsert"
+    ]
+   ]
+  },
+  "c1297": {
+   "convert_from_cyrillic_to_cyrillic": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_cyrillic_to_latin_1995": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_cyrillic_to_latin_2026": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_latin_1995_to_cyrillic": "Операция, функция, декомпрессия, конверсия, сертификация",
+   "convert_from_latin_1995_to_latin_1995": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_latin_1995_to_latin_2026": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_latin_2026_to_cyrillic": "Операция, функция, декомпрессия, конверсия, сертификация",
+   "convert_from_latin_2026_to_latin_1995": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "convert_from_latin_2026_to_latin_2026": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "fold_homoglyphs": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "is_cyrillic": false,
+   "normalize": "operatsiya funksiya dekompressiya konversiya sertifikatsiya",
+   "normalize_apostrophes_ascii": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "normalize_apostrophes_unicode": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Operatsiya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "funksiya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "dekompressiya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "konversiya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "sertifikatsiya",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1111,
+    1112,
+    1101,
+    1114,
+    1097,
+    1116,
+    1115,
+    1105,
+    1121,
+    1097,
+    0,
+    1102,
+    1117,
+    1110,
+    1107,
+    1115,
+    1105,
+    1121,
+    1097,
+    0,
+    1100,
+    1101,
+    1107,
+    1111,
+    1109,
+    1112,
+    1114,
+    1101,
+    1115,
+    1115,
+    1105,
+    1121,
+    1097,
+    0,
+    1107,
+    1111,
+    1110,
+    1118,
+    1101,
+    1114,
+    1115,
+    1105,
+    1121,
+    1097,
+    0,
+    1115,
+    1101,
+    1114,
+    1116,
+    1105,
+    1102,
+    1105,
+    1107,
+    1097,
+    1116,
+    1115,
+    1105,
+    1121,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    24,
+    25,
+    14,
+    27,
+    11,
+    29,
+    28,
+    18,
+    33,
+    11,
+    0,
+    15,
+    30,
+    23,
+    20,
+    28,
+    18,
+    33,
+    11,
+    0,
+    13,
+    14,
+    20,
+    24,
+    22,
+    25,
+    27,
+    14,
+    28,
+    28,
+    18,
+    33,
+    11,
+    0,
+    20,
+    24,
+    23,
+    31,
+    14,
+    27,
+    28,
+    18,
+    33,
+    11,
+    0,
+    28,
+    14,
+    27,
+    29,
+    18,
+    15,
+    18,
+    20,
+    11,
+    29,
+    28,
+    18,
+    33,
+    11
+   ],
+   "sort_key_latin_2026": [
+    25,
+    27,
+    14,
+    29,
+    11,
+    33,
+    30,
+    19,
+    37,
+    11,
+    0,
+    15,
+    34,
+    24,
+    21,
+    30,
+    19,
+    37,
+    11,
+    0,
+    13,
+    14,
+    21,
+    25,
+    23,
+    27,
+    29,
+    14,
+    30,
+    30,
+    19,
+    37,
+    11,
+    0,
+    21,
+    25,
+    24,
+    35,
+    14,
+    29,
+    30,
+    19,
+    37,
+    11,
+    0,
+    30,
+    14,
+    29,
+    33,
+    19,
+    15,
+    19,
+    21,
+    11,
+    33,
+    30,
+    19,
+    37,
+    11
+   ],
+   "to_ascii": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "to_cyrillic": "Операция, функция, декомпрессия, конверсия, сертификация",
+   "to_latin_1995": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "to_latin_2026": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1298": {
+   "convert_from_cyrillic_to_cyrillic": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_cyrillic_to_latin_1995": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_cyrillic_to_latin_2026": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_latin_1995_to_cyrillic": "съезд, мелин, объектив, Facebook",
+   "convert_from_latin_1995_to_latin_1995": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_latin_1995_to_latin_2026": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_latin_2026_to_cyrillic": "съезд, мелин, объектив, Facebook",
+   "convert_from_latin_2026_to_latin_1995": "syezd, myelin, obyektiv, Facebook",
+   "convert_from_latin_2026_to_latin_2026": "syezd, myelin, obyektiv, Facebook",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "syezd, myelin, obyektiv, Facebook",
+   "fold_homoglyphs": "syezd, myelin, obyektiv, Facebook",
+   "is_cyrillic": false,
+   "normalize": "syezd myelin obyektiv facebook",
+   "normalize_apostrophes_ascii": "syezd, myelin, obyektiv, Facebook",
+   "normalize_apostrophes_unicode": "syezd, myelin, obyektiv, Facebook",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "syezd",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "myelin",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "obyektiv",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Facebook",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "syezd, myelin, obyektiv, Facebook",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1121,
+    1101,
+    1122,
+    1100,
+    0,
+    1109,
+    1121,
+    1101,
+    1108,
+    1105,
+    1110,
+    0,
+    1111,
+    1098,
+    1121,
+    1101,
+    1107,
+    1116,
+    1105,
+    1118,
+    0,
+    1102,
+    1097,
+    1099,
+    1101,
+    1098,
+    1111,
+    1111,
+    1107
+   ],
+   "sort_key_latin_1995": [
+    28,
+    33,
+    14,
+    34,
+    13,
+    0,
+    22,
+    33,
+    14,
+    21,
+    18,
+    23,
+    0,
+    24,
+    12,
+    33,
+    14,
+    20,
+    29,
+    18,
+    31,
+    0,
+    15,
+    11,
+    1099,
+    14,
+    12,
+    24,
+    24,
+    20
+   ],
+   "sort_key_latin_2026": [
+    30,
+    37,
+    14,
+    38,
+    13,
+    0,
+    23,
+    37,
+    14,
+    22,
+    19,
+    24,
+    0,
+    25,
+    12,
+    37,
+    14,
+    21,
+    33,
+    19,
+    35,
+    0,
+    15,
+    11,
+    1099,
+    14,
+    12,
+    25,
+    25,
+    21
+   ],
+   "to_ascii": "syezd, myelin, obyektiv, Facebook",
+   "to_cyrillic": "съезд, мелин, объектив, Facebook",
+   "to_latin_1995": "syezd, myelin, obyektiv, Facebook",
+   "to_latin_2026": "syezd, myelin, obyektiv, Facebook",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1299": {
+   "convert_from_cyrillic_to_cyrillic": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_cyrillic_to_latin_1995": "Albom, sentabr, bulyon, mebel",
+   "convert_from_cyrillic_to_latin_2026": "Albom, sentabr, bulyon, mebel",
+   "convert_from_latin_1995_to_cyrillic": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_latin_1995_to_latin_1995": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_latin_1995_to_latin_2026": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_latin_2026_to_cyrillic": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_latin_2026_to_latin_1995": "Альбом, сентябрь, бульон, мебель",
+   "convert_from_latin_2026_to_latin_2026": "Альбом, сентябрь, бульон, мебель",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "lbom, sentyabr, bulon, mebel",
+   "fold_homoglyphs": "Альбом, сентябрь, бульон, мебель",
+   "is_cyrillic": true,
+   "normalize": "albom sentyabr bulyon mebel",
+   "normalize_apostrophes_ascii": "Альбом, сентябрь, бульон, мебель",
+   "normalize_apostrophes_unicode": "Альбом, сентябрь, бульон, мебель",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Альбом",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "сентябрь",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "бульон",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "мебель",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Альбом, сентябрь, бульон, мебель",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    11,
+    23,
+    38,
+    12,
+    26,
+    24,
+    0,
+    29,
+    16,
+    25,
+    30,
+    41,
+    12,
+    28,
+    38,
+    0,
+    12,
+    31,
+    23,
+    38,
+    26,
+    25,
+    0,
+    24,
+    16,
+    12,
+    16,
+    23,
+    38
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2083,
+    2100,
+    2073,
+    2086,
+    2084,
+    0,
+    2089,
+    2077,
+    2085,
+    2090,
+    2103,
+    2073,
+    2088,
+    2100,
+    0,
+    2073,
+    2091,
+    2083,
+    2100,
+    2086,
+    2085,
+    0,
+    2084,
+    2077,
+    2073,
+    2077,
+    2083,
+    2100
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2083,
+    2100,
+    2073,
+    2086,
+    2084,
+    0,
+    2089,
+    2077,
+    2085,
+    2090,
+    2103,
+    2073,
+    2088,
+    2100,
+    0,
+    2073,
+    2091,
+    2083,
+    2100,
+    2086,
+    2085,
+    0,
+    2084,
+    2077,
+    2073,
+    2077,
+    2083,
+    2100
+   ],
+   "to_ascii": "Albom, sentabr, bulyon, mebel",
+   "to_cyrillic": "Альбом, сентябрь, бульон, мебель",
+   "to_latin_1995": "Albom, sentabr, bulyon, mebel",
+   "to_latin_2026": "Albom, sentabr, bulyon, mebel",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "Albom"
+    ],
+    [
+     8,
+     16,
+     "cyrillic-word",
+     "sentabr"
+    ],
+    [
+     18,
+     24,
+     "cyrillic-word",
+     "bulyon"
+    ],
+    [
+     26,
+     32,
+     "cyrillic-word",
+     "mebel"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "Albom"
+    ],
+    [
+     8,
+     16,
+     "cyrillic-word",
+     "sentabr"
+    ],
+    [
+     18,
+     24,
+     "cyrillic-word",
+     "bulyon"
+    ],
+    [
+     26,
+     32,
+     "cyrillic-word",
+     "mebel"
+    ]
+   ]
+  },
+  "c1300": {
+   "convert_from_cyrillic_to_cyrillic": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "convert_from_cyrillic_to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "convert_from_cyrillic_to_latin_2026": "Obyekt, Botsvana, 'boğ va funksiya",
+   "convert_from_latin_1995_to_cyrillic": "Объект, Боцвана, 'боғ ва функция",
+   "convert_from_latin_1995_to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "convert_from_latin_1995_to_latin_2026": "Obyekt, Botsvana, 'boğ va funksiya",
+   "convert_from_latin_2026_to_cyrillic": "Объект, Боцвана, 'боғ ва функция",
+   "convert_from_latin_2026_to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "convert_from_latin_2026_to_latin_2026": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Obyekt, Botsvana, 'bog' va funksiya",
+   "fold_homoglyphs": "Obyekt, Botsvana, 'bog' va funksiya",
+   "is_cyrillic": false,
+   "normalize": "obyekt botsvana bog va funksiya",
+   "normalize_apostrophes_ascii": "Obyekt, Botsvana, 'bog' va funksiya",
+   "normalize_apostrophes_unicode": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Obyekt",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Botsvana",
+     "latin"
+    ],
+    [
+     ", '",
+     null
+    ],
+    [
+     "bog'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "funksiya",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Obyekt, Botsvana, 'bog' va funksiya",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1111,
+    1098,
+    1121,
+    1101,
+    1107,
+    1116,
+    0,
+    1098,
+    1111,
+    1116,
+    1115,
+    1118,
+    1097,
+    1110,
+    1097,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1118,
+    1097,
+    0,
+    1102,
+    1117,
+    1110,
+    1107,
+    1115,
+    1105,
+    1121,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    24,
+    12,
+    33,
+    14,
+    20,
+    29,
+    0,
+    12,
+    24,
+    29,
+    28,
+    31,
+    11,
+    23,
+    11,
+    0,
+    12,
+    24,
+    36,
+    0,
+    31,
+    11,
+    0,
+    15,
+    30,
+    23,
+    20,
+    28,
+    18,
+    33,
+    11
+   ],
+   "sort_key_latin_2026": [
+    25,
+    12,
+    37,
+    14,
+    21,
+    33,
+    0,
+    12,
+    25,
+    33,
+    30,
+    35,
+    11,
+    24,
+    11,
+    0,
+    12,
+    25,
+    16,
+    0,
+    35,
+    11,
+    0,
+    15,
+    34,
+    24,
+    21,
+    30,
+    19,
+    37,
+    11
+   ],
+   "to_ascii": "Obyekt, Botsvana, bog va funksiya",
+   "to_cyrillic": "Объект, Боцвана, 'боғ ва функция",
+   "to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "to_latin_2026": "Obyekt, Botsvana, 'boğ va funksiya",
+   "validate_cyrillic": [
+    [
+     19,
+     23,
+     "latin-1995-word",
+     "боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     19,
+     23,
+     "mark-form",
+     "bogʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     19,
+     23,
+     "latin-1995-word",
+     "boğ"
     ]
    ]
   }

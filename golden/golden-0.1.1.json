@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "84b2a9412dbff5baa6746398285beaef3e5adb4572bd30ba3f7dc281d19a0414",
+ "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -8933,6 +8933,174 @@
    "to_cyrillic": "мў'тадил",
    "to_latin_1995": "moʻ'tadil",
    "to_latin_2026": "mö'tadil"
+  },
+  "c1277": {
+   "detect_script": "latin_1995",
+   "normalize": "mano",
+   "to_cyrillic": "'маънў",
+   "to_latin_1995": "'maʼnoʻ",
+   "to_latin_2026": "'maʼnö"
+  },
+  "c1278": {
+   "detect_script": "latin_1995",
+   "normalize": "mano",
+   "to_cyrillic": "‘маънў",
+   "to_latin_1995": "‘maʼnoʻ",
+   "to_latin_2026": "‘maʼnö"
+  },
+  "c1279": {
+   "detect_script": "latin_1995",
+   "normalize": "u tog dedi va bog",
+   "to_cyrillic": "У 'тоғ деди ва 'боғ!",
+   "to_latin_1995": "U 'togʻ dedi va 'bogʻ!",
+   "to_latin_2026": "U 'toğ dedi va 'boğ!"
+  },
+  "c1280": {
+   "detect_script": "latin_1995",
+   "normalize": "bog tog o",
+   "to_cyrillic": "('боғ) ['Тоғ] {'ў}",
+   "to_latin_1995": "('bogʻ) ['Togʻ] {'oʻ}",
+   "to_latin_2026": "('boğ) ['Toğ] {'ö}"
+  },
+  "c1281": {
+   "detect_script": "latin_1995",
+   "normalize": "bog bog bog",
+   "to_cyrillic": "ъбоғ, `боғ, 'БОҒ.",
+   "to_latin_1995": "ʼbogʻ, `bogʻ, 'BOGʻ.",
+   "to_latin_2026": "ʼboğ, `boğ, 'BOĞ."
+  },
+  "c1282": {
+   "detect_script": "latin_1995",
+   "normalize": "bog va bog5 togri bu yoq degani",
+   "to_cyrillic": "'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани",
+   "to_latin_1995": "'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani",
+   "to_latin_2026": "'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani"
+  },
+  "c1283": {
+   "detect_script": "latin_1995",
+   "normalize": "bog tog bu bog",
+   "to_cyrillic": "боғ тоғ. 'Бу боғ",
+   "to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
+   "to_latin_2026": "boğ toğ. 'Bu boğ"
+  },
+  "c1284": {
+   "detect_script": "latin_1995",
+   "normalize": "x bog x bog bog",
+   "to_cyrillic": "х 'боғ х 'боғ \"'боғ\"",
+   "to_latin_1995": "x 'bogʻ x 'bogʻ \"'bogʻ\"",
+   "to_latin_2026": "x 'boğ x 'boğ \"'boğ\""
+  },
+  "c1285": {
+   "detect_script": "latin_1995",
+   "normalize": "botsvana montserrat sent kits va nevis san tome va prinsipi",
+   "to_cyrillic": "Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи",
+   "to_latin_1995": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi",
+   "to_latin_2026": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi"
+  },
+  "c1286": {
+   "detect_script": "latin_1995",
+   "normalize": "botsvana san tome va prinsipi sent kits va nevis montserrat",
+   "to_cyrillic": "БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ",
+   "to_latin_1995": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT",
+   "to_latin_2026": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT"
+  },
+  "c1287": {
+   "detect_script": "latin_1995",
+   "normalize": "botsvanada montserratdagi san tome va prinsipining botsvanada",
+   "to_cyrillic": "Боцванада, Монцерратдаги, Сан-Томе ва Принсипининг, БОЦВАНАДА",
+   "to_latin_1995": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA",
+   "to_latin_2026": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA"
+  },
+  "c1288": {
+   "detect_script": "latin_1995",
+   "normalize": "prinsipi prinsipi botsvana san tome va prinsipi sent kits va nevis",
+   "to_cyrillic": "принсипи, Принсипи, боцвана, Сан-Томе Ва Принсипи, Сент Киц ва Невис",
+   "to_latin_1995": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis",
+   "to_latin_2026": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis"
+  },
+  "c1289": {
+   "detect_script": "cyrillic",
+   "normalize": "ige",
+   "to_cyrillic": "Igе",
+   "to_latin_1995": "Ige",
+   "to_latin_2026": "Ige"
+  },
+  "c1290": {
+   "detect_script": "cyrillic",
+   "normalize": "toshkent",
+   "to_cyrillic": "Тошкeнт",
+   "to_latin_1995": "Toshkent",
+   "to_latin_2026": "Toşkent"
+  },
+  "c1291": {
+   "detect_script": "cyrillic",
+   "normalize": "https toshkent uz ige va toshkent",
+   "to_cyrillic": "https://tоshkent.uz/Igе va Tоshkent",
+   "to_latin_1995": "https://toshkent.uz/Ige va Toshkent",
+   "to_latin_2026": "https://toşkent.uz/Ige va Toşkent"
+  },
+  "c1292": {
+   "detect_script": "cyrillic",
+   "normalize": "mi yeshyo ne zakonchili rabotu",
+   "to_cyrillic": "Мы ещё не закончили работу.",
+   "to_latin_1995": "Mi yeshyo ne zakonchili rabotu.",
+   "to_latin_2026": "Mi yeşyo ne zakonçili rabotu."
+  },
+  "c1293": {
+   "detect_script": "cyrillic",
+   "normalize": "yigilish boldi vi poluchili nashe pismo",
+   "to_cyrillic": "Йиғилиш бўлди. Вы получили наше письмо?",
+   "to_latin_1995": "Yigʻilish boʻldi. Vi poluchili nashe pismo?",
+   "to_latin_2026": "Yiğiliş böldi. Vi poluçili naşe pismo?"
+  },
+  "c1294": {
+   "detect_script": "cyrillic",
+   "normalize": "direktor mi doljni zakonchit proyekt dedi",
+   "to_cyrillic": "Директор «Мы должны закончить проект» деди.",
+   "to_latin_1995": "Direktor «Mi doljni zakonchit proyekt» dedi.",
+   "to_latin_2026": "Direktor «Mi doljni zakonçit proyekt» dedi."
+  },
+  "c1295": {
+   "detect_script": "cyrillic",
+   "normalize": "voda v reke bila xolodnoy daryo suvi sovuq edi",
+   "to_cyrillic": "Вода в реке была холодной.\nДарё суви совуқ эди.",
+   "to_latin_1995": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi.",
+   "to_latin_2026": "Voda v reke bila xolodnoy.\nDaryo suvi sovuq edi."
+  },
+  "c1296": {
+   "detect_script": "cyrillic",
+   "normalize": "avtomobil kompyuter obyekt syezd va konsert",
+   "to_cyrillic": "Автомобиль, компьютер, объект, съезд ва концерт.",
+   "to_latin_1995": "Avtomobil, kompyuter, obʼyekt, sʼyezd va konsert.",
+   "to_latin_2026": "Avtomobil, kompyuter, obʼyekt, sʼyezd va konsert."
+  },
+  "c1297": {
+   "detect_script": "latin_1995",
+   "normalize": "operatsiya funksiya dekompressiya konversiya sertifikatsiya",
+   "to_cyrillic": "Операция, функсия, декомпрессия, конверсия, сертификация",
+   "to_latin_1995": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya",
+   "to_latin_2026": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya"
+  },
+  "c1298": {
+   "detect_script": "latin_1995",
+   "normalize": "syezd myelin obyektiv facebook",
+   "to_cyrillic": "сезд, мелин, обектив, Фаcебоок",
+   "to_latin_1995": "syezd, myelin, obyektiv, Facebook",
+   "to_latin_2026": "syezd, myelin, obyektiv, Facebook"
+  },
+  "c1299": {
+   "detect_script": "cyrillic",
+   "normalize": "albom sentyabr bulon mebel",
+   "to_cyrillic": "Альбом, сентябрь, бульон, мебель",
+   "to_latin_1995": "Albom, sentyabr, bulon, mebel",
+   "to_latin_2026": "Albom, sentyabr, bulon, mebel"
+  },
+  "c1300": {
+   "detect_script": "latin_1995",
+   "normalize": "obyekt botsvana bog va funksiya",
+   "to_cyrillic": "Обект, Боцвана, 'боғ ва функсия",
+   "to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
+   "to_latin_2026": "Obyekt, Botsvana, 'boğ va funksiya"
   }
  },
  "schema": "akademtranslit-golden/1"

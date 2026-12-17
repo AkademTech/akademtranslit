@@ -9654,6 +9654,198 @@
     "latin_1995"
    ],
    "text": "mo''tadil"
+  },
+  {
+   "id": "c1277",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "'ma'no'"
+  },
+  {
+   "id": "c1278",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "‘ma’no’"
+  },
+  {
+   "id": "c1279",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "U 'tog' dedi va 'bog'!"
+  },
+  {
+   "id": "c1280",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "('bog') ['Tog'] {'o'}"
+  },
+  {
+   "id": "c1281",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "ʼbogʻ, `bog`, 'BOG'."
+  },
+  {
+   "id": "c1282",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "'bog'' va 'bog'5, (to'g'ri'), Bu 'yo'q' degani"
+  },
+  {
+   "id": "c1283",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "bog' tog'. 'Bu bog'"
+  },
+  {
+   "id": "c1284",
+   "tags": [
+    "closing-quote-0.8.0",
+    "latin_1995"
+   ],
+   "text": "x 'bog´ x 'bogʹ \"'bog'\""
+  },
+  {
+   "id": "c1285",
+   "tags": [
+    "names-0.8.0",
+    "latin_1995"
+   ],
+   "text": "Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi"
+  },
+  {
+   "id": "c1286",
+   "tags": [
+    "names-0.8.0",
+    "latin_1995"
+   ],
+   "text": "BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT"
+  },
+  {
+   "id": "c1287",
+   "tags": [
+    "names-0.8.0",
+    "latin_1995"
+   ],
+   "text": "Botsvanada, Montserratdagi, San-Tome va Prinsipining, BOTSVANADA"
+  },
+  {
+   "id": "c1288",
+   "tags": [
+    "names-0.8.0",
+    "latin_1995"
+   ],
+   "text": "prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis"
+  },
+  {
+   "id": "c1289",
+   "tags": [
+    "fold-0.8.0",
+    "mixed"
+   ],
+   "text": "IgЕ"
+  },
+  {
+   "id": "c1290",
+   "tags": [
+    "fold-0.8.0",
+    "mixed"
+   ],
+   "text": "Тошкeнт"
+  },
+  {
+   "id": "c1291",
+   "tags": [
+    "fold-0.8.0",
+    "mixed"
+   ],
+   "text": "https://tоshkent.uz/IgЕ va Tоshkent"
+  },
+  {
+   "id": "c1292",
+   "tags": [
+    "russian-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Мы ещё не закончили работу."
+  },
+  {
+   "id": "c1293",
+   "tags": [
+    "russian-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Йиғилиш бўлди. Вы получили наше письмо?"
+  },
+  {
+   "id": "c1294",
+   "tags": [
+    "russian-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Директор «Мы должны закончить проект» деди."
+  },
+  {
+   "id": "c1295",
+   "tags": [
+    "russian-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Вода в реке была холодной.\nДарё суви совуқ эди."
+  },
+  {
+   "id": "c1296",
+   "tags": [
+    "loanwords-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Автомобиль, компьютер, объект, съезд ва концерт."
+  },
+  {
+   "id": "c1297",
+   "tags": [
+    "detailed-0.8.0",
+    "latin_1995"
+   ],
+   "text": "Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya"
+  },
+  {
+   "id": "c1298",
+   "tags": [
+    "detailed-0.8.0",
+    "latin_1995"
+   ],
+   "text": "syezd, myelin, obyektiv, Facebook"
+  },
+  {
+   "id": "c1299",
+   "tags": [
+    "detailed-0.8.0",
+    "cyrillic"
+   ],
+   "text": "Альбом, сентябрь, бульон, мебель"
+  },
+  {
+   "id": "c1300",
+   "tags": [
+    "detailed-0.8.0",
+    "latin_1995"
+   ],
+   "text": "Obyekt, Botsvana, 'bog' va funksiya"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

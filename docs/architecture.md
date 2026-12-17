@@ -558,7 +558,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1276 fixed inputs,
+- `golden/` holds the output of the public functions on 1300 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
@@ -568,7 +568,9 @@ line and column are counted from the `\n` characters before each finding.
   `SHA256SUMS`. From 0.3.0 the files have schema 2: 30 fields (listed in
   `fields()` in `tools/golden.py`; `convert` for all nine pairs, `segments`,
   `to_ascii`, `script_spans`, `fold_homoglyphs` and `validate` in the three
-  orthographies among them),
+  orthographies among them), from 0.8.0 37 (`convert_fold_to_*`,
+  `russian_spans` and `convert_detailed_to_*`, which `--check` does not
+  count as conversion output, since it holds the reasons too),
   the tag results and `RULES_VERSION`. `tools/golden.py` writes them
   (`--write`, from another `src/` with `--src`), checks them against `src/`
   and checks that a change to conversion output comes with a new rules
