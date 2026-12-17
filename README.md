@@ -807,7 +807,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12
+rules: uz-2026-alphabet+project-2026.12.4
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1465,6 +1465,38 @@ never appear in 2026 output. `detect_script` counts them as 2026 letters, and
 'Toşkent'
 
 ```
+
+## Known limitations
+
+What the letters of a text do not tell, and what the library does then.
+Each is a choice, not an accident; the tests hold the library to it.
+
+- **A word in two scripts.** A word typed with letters of both alphabets --
+  a Cyrillic `Е` (U+0415) in `IgE`, a Latin `e` in `Тошкeнт` -- has a
+  Cyrillic letter, so it is read as Cyrillic: `IgЕ` gives `IgYe` in
+  `latin_1995`. Run `fold_homoglyphs` on typed text before converting it
+  (see "Detect what you were handed").
+- **A mark at the end of a word.** After `o` or `g`, a mark at the end of a
+  word is read as the letter `oʻ` or `gʻ`, so a quote that closes there
+  becomes one: `'ma'no'` gives `'маънў` in Cyrillic. Only `ʼ` and `ʻ`
+  close a quote that the same mark opens (since 0.6.1; see "The two
+  modifier marks").
+- **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
+  (see "Context-dependent rules"), and the table of stems has common words,
+  not names: `Botsvana` gives `Боцвана`, where the official Cyrillic is
+  `Ботсвана`. Keep such a name as it is written with
+  `Protect(terms=...)`.
+- **`ь`, `э` and `йо` that the Latin does not show.** The 1995 Latin
+  alphabet has no letter for `ь`, for `э` inside a word, or for `йо` apart
+  from `yo`; where a Latin word gives no sign of them, they are not put back
+  (`Belgiya` → `Белгия`, `Pitkern` → `Питкерн`, `Mayotta` → `Маётта`; the
+  official Cyrillic is `Бельгия`, `Питкэрн`, `Майотта`). This is on
+  purpose: the library writes the Cyrillic of the 1995 rules, and the table
+  of stems restores these letters only in the words lex.uz writes them in.
+- **Russian passages.** Cyrillic text is converted as Uzbek, Russian
+  passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
+  mappings"). `cyrillic_language` tells Uzbek from Russian by their letters
+  only, for a whole text.
 
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
 Detailed spelling rules for it have not been adopted yet (November 2026). Until

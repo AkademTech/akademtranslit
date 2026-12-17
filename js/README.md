@@ -166,6 +166,11 @@ keyword argument), and for a missing required argument. The same table is in
 - Indices (`validate`, `homoglyphSpans`, `migrationReport().check`) count
   code points, as Python's do: in `"😀 Toshkent"` the word starts at 2, not 3.
 
+### Known limitations
+
+The port has the library's: see "Known limitations" in the
+[library's README](../README.md#known-limitations).
+
 ## Unicode versions
 
 Python 3.12 uses Unicode 15.0; Node 24.16 uses Unicode 17.0 (ICU 78.3). The
