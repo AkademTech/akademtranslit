@@ -24,8 +24,16 @@ D. ``fold``: ``convert``, ``to_latin`` and ``to_cyrillic`` take
    -> ``IgE`` in ``latin_1995``, ``IgYe`` without it, as 0.7.0 gives. The
    command line has ``convert --fold`` (test_cli.py).
 
+E. Russian passages: ``russian_spans(text)``, the sentences and the quotes
+   in a sentence that look Russian (3 Cyrillic words or more, none of
+   ``ў қ ғ ҳ``, and ``щ`` or ``ы`` or two different Russian function
+   words); ``convert(..., skip_russian=True)`` and ``to_latin`` keep them
+   as they are, as protected spans, when the source is Cyrillic or
+   ``auto``. Python only (the port: 0.9.0). No golden input but those
+   tagged ``russian-0.8.0`` has one.
+
 ``js/test/changes-0.8.0.test.js`` has the same tables for the JavaScript
-port.
+port, but for E.
 """
 
 from __future__ import annotations
@@ -51,6 +59,7 @@ from akademtranslit import (
     to_latin,
     validate,
 )
+from akademtranslit import russian_spans
 from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import QUOTE_MARKS, _closing_quote, _words
 from akademtranslit.tables import APOSTROPHE_VARIANTS
@@ -328,6 +337,144 @@ def test_fold_in_to_latin_and_to_cyrillic():
             to_latin("a", fold=bad)
         with pytest.raises(TypeError):
             to_cyrillic("a", fold=bad)
+
+
+# --- E: Russian passages --------------------------------------------------------------------
+
+
+def _found(text: str) -> list:
+    return [text[a:b] for a, b in russian_spans(text)]
+
+
+# (text, the passages found).
+RUSSIAN = [
+    ("", []),
+    ("Мы ещё не закончили работу.", ["Мы ещё не закончили работу."]),
+    ("  Мы ещё не закончили работу.  ", ["Мы ещё не закончили работу."]),
+    ("Ҳисобот тайёр. Мы ещё не закончили работу.", ["Мы ещё не закончили работу."]),
+    ("Мы ещё не закончили работу. Ҳисобот тайёр.", ["Мы ещё не закончили работу."]),
+    ("Мы ещё не закончили работу\nҲисобот тайёр", ["Мы ещё не закончили работу"]),
+    ("Это решение было принято единогласно!!! Йўқ.", ["Это решение было принято единогласно!!!"]),
+    ("Вы получили наше письмо?", ["Вы получили наше письмо?"]),  # вы, ы
+    ("Она не знала, что сказать…", ["Она не знала, что сказать…"]),  # она, не, что
+    ("Мы здесь", []),  # two words
+    ("Вода в реке была холодной.", ["Вода в реке была холодной."]),  # ы
+    ("Погода сегодня тёплая и солнечная.", []),  # one function word, no щ or ы
+    ("И он и он.", ["И он и он."]),  # four words, two different function words
+    ("Он сказал он.", []),  # one function word, twice
+    ("Мы ещё здесь, shahar.uz или 3.5 раз.", ["Мы ещё здесь, shahar.uz или 3.5 раз."]),
+    ("Мы ещё здесь, см. сайт.", ["Мы ещё здесь, см."]),  # a known limit: the dot of an abbreviation
+    ("Мы шўх бўлдик ва ещё.", []),  # ў: not Russian
+    ("ЭТО РЕШЕНИЕ НЕ ПРИНЯТО.", ["ЭТО РЕШЕНИЕ НЕ ПРИНЯТО."]),  # any case
+    ("У менга «Как дела у вас, что нового?» деб ёзди.", ["Как дела у вас, что нового?"]),
+    ('Газетада "Новый мост откроют в сентябре" деб ёзилган.', ["Новый мост откроют в сентябре"]),
+    ("У „Не забудь взять документы“ деди.", ["Не забудь взять документы"]),
+    ("У «Как дела? Что нового?» деди.", ["Как дела? Что нового?"]),  # ? in a quote ends no sentence
+    # A quote that does not close is no quote: the sentence is read whole.
+    ("У «Как дела у вас, что нового деди.", ["У «Как дела у вас, что нового деди."]),
+    ("Он сказал «Ўзбекистон» и мы ушли.", ["Он сказал «", "» и мы ушли."]),  # an Uzbek quote is left out
+    ("Он сказал «правда» и мы ушли.", ["Он сказал «правда» и мы ушли."]),
+    ("Ҳайдовчи «Мы приедем через полчаса» деб хабар берди.", ["Мы приедем через полчаса"]),
+    ("Toshkent shahri. Мы ещё здесь.", ["Мы ещё здесь."]),
+    ("Тошкент шаҳри", []),
+]
+
+
+@pytest.mark.parametrize("text, expected", RUSSIAN)
+def test_russian_spans(text, expected):
+    assert _found(text) == expected
+    spans = russian_spans(text)
+    assert spans == sorted(spans) and all(a < b for a, b in spans)
+    assert all(b <= c for (_, b), (c, _) in zip(spans, spans[1:]))
+
+
+def test_the_words_it_counts():
+    from akademtranslit.russian import MIN_FUNCTION_WORDS, MIN_WORDS, RUSSIAN_FUNCTION_WORDS
+
+    assert (MIN_WORDS, MIN_FUNCTION_WORDS) == (3, 2)
+    assert RUSSIAN_FUNCTION_WORDS == frozenset(
+        "в во на и с со по для от из что как это не к о об при или но же бы ли его её их он она они мы вы я".split()
+    )
+
+
+SKIP = "Йиғилиш бўлди. Мы ещё не закончили работу. Ҳисобот тайёр."
+
+
+def test_skip_russian():
+    assert convert(SKIP, target=LATIN_2026) == "Yiğiliş böldi. Mi yeşyo ne zakonçili rabotu. Hisobot tayyor."
+    assert convert(SKIP, target=LATIN_2026, skip_russian=True) == (
+        "Yiğiliş böldi. Мы ещё не закончили работу. Hisobot tayyor."
+    )
+    assert convert(SKIP, CYRILLIC, LATIN_1995, skip_russian=True) == (
+        "Yigʻilish boʻldi. Мы ещё не закончили работу. Hisobot tayyor."
+    )
+    assert to_latin(SKIP, skip_russian=True) == convert(SKIP, target=LATIN_2026, skip_russian=True)
+    assert to_latin(SKIP, LATIN_1995, skip_russian=True) == convert(SKIP, CYRILLIC, LATIN_1995, skip_russian=True)
+
+
+def test_skip_russian_keeps_the_passages_byte_for_byte():
+    text = "Ҳисобот. Мы ещ" + "е" + chr(0x0308) + " не закончили работу."  # е and U+0308, not ё
+    out = convert(text, target=LATIN_2026, skip_russian=True)
+    assert out.endswith("Мы ещ" + "е" + chr(0x0308) + " не закончили работу.")
+    url = "Мы ещё не открыли https://shahar.uz сайт."
+    assert convert(url, target=LATIN_2026, skip_russian=True) == url
+
+
+def test_skip_russian_from_latin_changes_nothing():
+    for text in (SKIP, "Toshkent. Мы ещё не закончили работу."):
+        for source in (LATIN_1995, LATIN_2026):
+            for target in (CYRILLIC, LATIN_1995, LATIN_2026):
+                assert convert(text, source, target, skip_russian=True) == convert(text, source, target)
+
+
+def test_the_passages_do_not_count_for_auto():
+    """As protected spans: with source auto, the words of a skipped passage
+    are not counted when the rest is read."""
+    text = "Мы ещё не закончили работу. Google Kanal"
+    assert convert(text, target=CYRILLIC) == text  # mostly Cyrillic: the Latin words stay
+    assert convert(text, target=CYRILLIC, skip_russian=True) == "Мы ещё не закончили работу. Гоогле Канал"
+
+
+def test_skip_russian_takes_true_or_false():
+    for bad in (None, 1, "yes"):
+        with pytest.raises(TypeError):
+            convert("a", skip_russian=bad)
+        with pytest.raises(TypeError):
+            to_latin("a", skip_russian=bad)
+
+
+def test_no_golden_input_but_the_russian_ones_has_a_passage():
+    import json
+
+    cases = json.loads((REPO / "golden" / "inputs.json").read_bytes().decode("utf-8"))["cases"]
+    uzbek = [case for case in cases if "russian-0.8.0" not in case["tags"]]
+    assert len(uzbek) >= 1276
+    assert [case["id"] for case in uzbek if russian_spans(case["text"])] == []
+
+
+def test_the_evaluation_set():
+    """tools/evaluate_russian.py on evaluation/russian-2026-12: the counts
+    of the README there."""
+    import importlib.util
+
+    import akademtranslit
+
+    tool = REPO / "tools" / "evaluate_russian.py"
+    if not tool.is_file():
+        pytest.skip("tools/ is not here")
+    spec = importlib.util.spec_from_file_location("evaluate_russian", tool)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.lib = akademtranslit
+    result = module.measure(module.read_rows())
+    assert result["counts"] == {"ru": 30, "ru-quote": 10, "uz": 60}
+    assert result["found"] == {"ru": 18, "ru-quote": 6}
+    assert result["false"] == {"uz": 1, "ru-quote": 0}
+    # Each passage found is kept as it is by skip_russian.
+    for row, spans, found, _ in result["rows"]:
+        out = convert(row["text"], target=LATIN_2026, skip_russian=True)
+        for a, b in spans:
+            assert row["text"][a:b] in out
 
 
 def test_the_classifier_check():

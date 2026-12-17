@@ -598,6 +598,36 @@ default is `fold=False`, the output of before; on the command line it is
 
 ```
 
+### Russian passages (Python only)
+
+Cyrillic text is converted as Uzbek, Russian sentences and quotes in it
+included. `russian_spans(text)` (0.8.0) finds the passages that look
+Russian, and `convert(..., skip_russian=True)` and `to_latin(...,
+skip_russian=True)` keep them as they are -- byte for byte, as the protected
+spans, and with `source="auto"` they do not count when the rest is read --
+when the source is Cyrillic or `auto`; from Latin it changes nothing:
+
+```python
+>>> from akademtranslit import russian_spans
+>>> text = "Йиғилиш бўлди. Мы ещё не закончили работу."
+>>> [text[a:b] for a, b in russian_spans(text)]
+['Мы ещё не закончили работу.']
+>>> to_latin(text), to_latin(text, skip_russian=True)
+('Yiğiliş böldi. Mi yeşyo ne zakonçili rabotu.', 'Yiğiliş böldi. Мы ещё не закончили работу.')
+
+```
+
+A passage is a sentence, or the inside of a quote (`«…»`, `"…"`, `„…“`) in
+a sentence; it is Russian when it has three Cyrillic words or more, none of
+`ў қ ғ ҳ`, and `щ` or `ы` or two different Russian function words (`в`,
+`на`, `и`, `не`, `что`, `это`, `он`, `мы` and 20 others). It is a heuristic,
+not language identification. On `evaluation/russian-2026-12/`, 100 short
+sentences written for it, it finds 24 of 40 Russian passages (18 of 30
+sentences, 6 of 10 quotes in Uzbek sentences) and marks 1 of 60 Uzbek
+sentences, one with `музыка` written the Russian way; no Uzbek input of the
+golden vectors has a passage. It is off by default. The JavaScript port has
+it from 0.9.0.
+
 ### Check a text
 
 `validate(text, orthography)` lists what in a text does not belong to the
@@ -1564,8 +1594,13 @@ Each is a choice, not an accident; the tests hold the library to it.
   of stems restores these letters only in the words lex.uz writes them in.
 - **Russian passages.** Cyrillic text is converted as Uzbek, Russian
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
-  mappings"). `cyrillic_language` tells Uzbek from Russian by their letters
-  only, for a whole text.
+  mappings"). `skip_russian=True` (since 0.8.0, Python only) keeps the
+  passages `russian_spans` finds, but that is a heuristic: it finds 24 of
+  40 Russian passages of its test set, and marks 1 of 60 Uzbek sentences
+  (see "Russian passages"). A short Russian sentence, or one without `щ`,
+  `ы` and two function words, is converted; an Uzbek sentence of three
+  words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
+  and `от` is kept.
 
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
 Detailed spelling rules for it have not been adopted yet (November 2026). Until

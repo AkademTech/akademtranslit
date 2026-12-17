@@ -33,6 +33,7 @@ from .detection import cyrillic_language, script_class
 from .lexicon import resolve as _lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
+from .russian import russian_spans
 from .rules import (
     CYRILLIC_WORD,
     LATIN_1995_WORD,
@@ -116,6 +117,7 @@ __all__ = [
     "migration_report",
     "normalize",
     "normalize_apostrophes",
+    "russian_spans",
     "script_class",
     "script_for_tag",
     "script_spans",
@@ -412,6 +414,35 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     return found
 
 
+#: The kind of a span of :func:`russian_spans` that ``skip_russian=True``
+#: keeps as it is (0.8.0).
+RUSSIAN = "russian"
+
+
+def _without_russian(spans: list, russian: list) -> list:
+    """``spans``, the pieces of :func:`~akademtranslit.protect._spans`, with
+    each passage of ``russian`` (``(start, end)`` pairs, in order) cut out of
+    the unprotected ones as a piece of the kind :data:`RUSSIAN` (0.8.0)."""
+    if not russian:
+        return spans
+    out = []
+    for a, b, kind in spans:
+        if kind is not None:
+            out.append((a, b, kind))
+            continue
+        for start, end in russian:
+            start, end = max(start, a), min(end, b)
+            if start >= end:
+                continue
+            if a < start:
+                out.append((a, start, None))
+            out.append((start, end, RUSSIAN))
+            a = end
+        if a < b:
+            out.append((a, b, None))
+    return out
+
+
 def _unprotected(piece: str, fold: bool) -> str:
     """A piece of text between the protected spans as :func:`convert` reads
     it: in NFC, and with ``fold`` through :func:`fold_homoglyphs`."""
@@ -428,7 +459,14 @@ def _fold(fold) -> bool:
 
 
 def convert(
-    text: str, source: str = "auto", target: str = LATIN_2026, *, protect=True, lexicon=True, fold=False
+    text: str,
+    source: str = "auto",
+    target: str = LATIN_2026,
+    *,
+    protect=True,
+    lexicon=True,
+    fold=False,
+    skip_russian=False,
 ) -> str:
     """Convert ``text`` from one orthography to another.
 
@@ -525,6 +563,18 @@ def convert(
     'IgYe'
     >>> convert("Ig" + chr(0x0415), target="latin_1995", fold=True)
     'IgE'
+
+    Russian passages in Cyrillic are converted as Uzbek. With
+    ``skip_russian=True`` (0.8.0) the passages that
+    :func:`~akademtranslit.russian_spans` finds come out as they are, as the
+    protected spans do: byte for byte, and with ``source="auto"`` they do
+    not count when the rest is read. It does so when ``source`` is
+    ``cyrillic`` or ``"auto"``; from Latin it changes nothing. A heuristic,
+    not language identification (see :func:`russian_spans`):
+
+    >>> text = "Йиғилиш бўлди. Мы ещё не закончили работу."
+    >>> convert(text, target="latin_2026", skip_russian=True)
+    'Yiğiliş böldi. Мы ещё не закончили работу.'
     """
     if source not in SCRIPTS and source != "auto":
         source = _orthography(
@@ -538,11 +588,28 @@ def convert(
         )
     settings = _settings(protect)
     table = _lexicon(lexicon)
-    return _convert_text(text, source, target, settings, table, True, _fold(fold))
+    fold = _fold(fold)
+    skip_russian = _skip_russian(skip_russian)
+    return _convert_text(text, source, target, settings, table, True, fold, skip_russian)
+
+
+def _skip_russian(skip_russian) -> bool:
+    """The ``skip_russian`` argument of :func:`convert` and :func:`to_latin`
+    (0.8.0): ``True`` or ``False``."""
+    if skip_russian is True or skip_russian is False:
+        return skip_russian
+    raise TypeError(f"skip_russian must be True or False, not {skip_russian!r}")
 
 
 def _convert_text(
-    text: str, source: str, target: str, settings, table, keep_foreign: bool, fold: bool = False
+    text: str,
+    source: str,
+    target: str,
+    settings,
+    table,
+    keep_foreign: bool,
+    fold: bool = False,
+    skip_russian: bool = False,
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
@@ -551,7 +618,9 @@ def _convert_text(
     does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
     ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
     ``False``, and so suggests what it suggested before. ``fold`` runs
-    :func:`fold_homoglyphs` on the text between the protected spans (0.8.0)."""
+    :func:`fold_homoglyphs` on the text between the protected spans, and
+    ``skip_russian`` keeps the passages of :func:`russian_spans` as they are
+    when ``source`` is Cyrillic or ``"auto"`` (both 0.8.0)."""
     if not text:
         return text
 
@@ -559,10 +628,14 @@ def _convert_text(
     # between them is converted, and only it decides the orthography. It is
     # composed (NFC) first, so a letter typed as a base and a combining mark
     # (O and U+0308) is read as the one letter (Ö); with fold, a word of both
-    # alphabets is then written in one (0.8.0).
+    # alphabets is then written in one (0.8.0). Russian passages are cut out
+    # like protected spans with skip_russian (0.8.0).
+    spans = _spans(text, settings)
+    if skip_russian and source in (CYRILLIC, "auto"):
+        spans = _without_russian(spans, russian_spans(text))
     pieces = [
         (text[a:b], kind) if kind is not None else (_unprotected(text[a:b], fold), None)
-        for a, b, kind in _spans(text, settings)
+        for a, b, kind in spans
     ]
     if source == "auto":
         sources = _auto_sources([piece for piece, kind in pieces if kind is None], target)
@@ -635,13 +708,13 @@ def _convert_text(
     return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
 
 
-def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False) -> str:
+def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False) -> str:
     """Convert ``text`` to Latin, in ``variant`` (default: the 2026 alphabet).
 
     Accepts Cyrillic or either Latin orthography as input, so it doubles as the
     1995 -> 2026 migration function. ``variant`` may also be a language tag
-    for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``). ``protect``
-    and ``fold`` (0.8.0) are as for :func:`convert`.
+    for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``). ``protect``,
+    ``fold`` and ``skip_russian`` (both 0.8.0) are as for :func:`convert`.
 
     >>> to_latin("Мирзо Улуғбек")
     'Mirzo Uluğbek'
@@ -661,7 +734,7 @@ def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False) 
                 f"expected {LATIN_1995!r} or {LATIN_2026!r}, or a tag for one of them"
             )
         variant = script
-    return convert(text, source="auto", target=variant, protect=protect, fold=fold)
+    return convert(text, source="auto", target=variant, protect=protect, fold=fold, skip_russian=skip_russian)
 
 
 def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:

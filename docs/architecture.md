@@ -64,6 +64,18 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
 - `scripts.py` has `script_spans`, `homoglyph_spans` and `fold_homoglyphs`.
   It uses `rules` (`_WORD_RE`, `word_class`), `detection` (which letters are
   Latin and which Cyrillic) and `tables` (`HOMOGLYPHS`).
+- `russian.py` (0.8.0, Python only) has `russian_spans`: it splits each
+  line into sentences (at `. ! ? …` before a character that is not a
+  letter or digit, but not inside a quote) and quotes (`« »`, `„ “`,
+  `" "`, opened and closed on the line), reads a sentence without its
+  quotes and each quote on its own (`_russian`: the Cyrillic words of
+  `rules._words`, `detection._UZBEK_LETTERS` and `_RUSSIAN_LETTERS`,
+  `RUSSIAN_FUNCTION_WORDS`), and gives the Russian ones without the spaces
+  around them. `convert(..., skip_russian=True)` cuts them out of the
+  unprotected pieces (`_without_russian`, kind `russian`) when the source
+  is Cyrillic or `auto`; such a piece comes out as it is, as a protected
+  one, and is not read by `_auto_sources`. A module of its own because
+  `rules.py` imports `detection.py`.
 - `checks.py` has `validate`, `validate_counts`, `migration_report` and
   `CODES`, the codes of `validate`. It uses `apostrophes` (`_INVISIBLE_RE`),
   `detection`, `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
@@ -528,7 +540,7 @@ line and column are counted from the `\n` characters before each finding.
 
 ## Stability and compatibility
 
-- The public API is the 39 names in `__all__` in `__init__.py`, and the
+- The public API is the 40 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
 - `golden/` holds the output of the public functions on 1276 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,

@@ -899,6 +899,7 @@
   "migration_report",
   "normalize",
   "normalize_apostrophes",
+  "russian_spans",
   "script_class",
   "script_for_tag",
   "script_spans",
