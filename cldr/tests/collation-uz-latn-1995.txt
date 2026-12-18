@@ -32,6 +32,7 @@ alisher
 amaliy
 amikatsin
 amp
+angilya
 aprel
 aprelda
 aql
@@ -68,6 +69,8 @@ batafsil
 baxt
 bashqa
 bekat
+belarus
+belgiya
 beruniy
 bila
 bilan
@@ -80,10 +83,12 @@ bob
 boblar
 bobur
 bog
+bogʼ
 bola
 bolnitsa
 bor
 borsh
+botoshani
 botsman
 botsvana
 botsvanada
@@ -97,8 +102,10 @@ bulvar
 bulyon
 buxoro
 boʻg
+boʻl
 boʻldi
 boʻlim
+boʻling
 boʻriyev
 boʻyoq
 d
@@ -112,6 +119,7 @@ dedi
 degani
 dekabr
 dekabrda
+dekabrdagi
 dekabrgacha
 dekompressiya
 detsibel
@@ -148,6 +156,7 @@ faylini
 fevral
 fevralda
 film
+fransiyaning
 funksiya
 g
 ga
@@ -164,6 +173,7 @@ guruhida
 goʻdel
 h
 ha
+ham
 harfi
 harflari
 havo
@@ -181,6 +191,7 @@ href
 https
 i
 ia
+iashi
 id
 igye
 ii
@@ -259,11 +270,13 @@ kurs
 kutsangiz
 kvars
 kvartal
+koʻln
 koʻrsatsin
 koʻz
 l
 la
 lagan
+leone
 levofloksatsin
 levofloksatsinni
 leykotsit
@@ -274,7 +287,10 @@ litsey
 lotin
 m
 ma
+makdonaldga
 makon
+maldiv
+malta
 manzilida
 maqola
 maqolasi
@@ -286,10 +302,13 @@ martda
 may
 mayda
 maydon
+mayen
 mayer
 mayi
+mayotta
 maʼmur
 maʼno
+maʼnoʻ
 maʼyus
 mebel
 medalyon
@@ -298,9 +317,11 @@ mehnatsevar
 mehnatsiz
 mehnatsizligi
 mehnatsizroq
+men
 meva
 mg
 mi
+mikelonda
 militsiya
 milliy
 mirzo
@@ -312,6 +333,7 @@ montserrat
 montserratdagi
 muallif
 muhammad
+myanma
 myelin
 moʻjiza
 moʻtabar
@@ -348,6 +370,7 @@ obyektiv
 odam
 ofloksatsin
 oila
+okrugi
 oksitotsin
 oksitotsinni
 oktabr
@@ -358,6 +381,9 @@ omad
 one
 operatsiya
 org
+oroldan
+oroli
+orolida
 ota
 other
 otsiz
@@ -375,6 +401,7 @@ paxta
 ph
 phd
 pismo
+pitkern
 pitssa
 platsdarm
 platsenta
@@ -383,6 +410,9 @@ podyezd
 poema
 poeziya
 poluchili
+polsha
+polshada
+polshax
 poyezd
 pochtalyonlar
 premyer
@@ -393,6 +423,7 @@ proyekt
 proyektsiz
 puls
 pulsi
+pyer
 pyesa
 pyotr
 q
@@ -400,6 +431,7 @@ qa
 qalam
 qator
 qatʼiy
+qaytdim
 qaytsa
 qashqadaryo
 qovun
@@ -421,6 +453,7 @@ reemigratsiya
 reke
 respublikasi
 revolyutsiya
+reyunon
 rifampitsin
 rifampitsinga
 s
@@ -428,6 +461,7 @@ sa
 sabr
 safar
 salom
+salvador
 samarqand
 samdu
 samduda
@@ -439,6 +473,7 @@ sar
 saytida
 sement
 semestr
+sen
 sening
 sent
 sentabr
@@ -465,6 +500,7 @@ soni
 sotsial
 sotsiologiya
 sovuq
+sogʻ
 spetsifik
 spo
 stansiya
@@ -473,6 +509,7 @@ streptomitsin
 subyektiv
 surxondaryo
 suvi
+syerra
 syezd
 syomka
 syujet
@@ -487,6 +524,7 @@ tadqiqot
 talabalari
 talabasi
 tanitsa
+tayvan
 tashkent
 taʼsir
 teatr
@@ -505,6 +543,7 @@ toifalar
 tojiyev
 tome
 tortsa
+tosʼhkent
 togʻ
 tosh
 toshdu
@@ -550,10 +589,12 @@ vi
 viloyati
 vitamini
 voda
+vyetnamga
 x
 xa
 xabar
 xalqaro
+xerd
 xii
 xix
 xixda
@@ -567,10 +608,12 @@ y
 ya
 yaa
 yalpiz
+yan
 yanvar
 yanvarda
 yaratsin
 yarmi
+yaxshi
 yashaydi
 yashil
 ye
@@ -652,11 +695,14 @@ shi
 shox
 shoshimov
 shoshimova
+shpitsbergen
 shpris
 shprisdagi
 shprisni
 shpritsi
 shu
+shveysariya
+shveysariyada
 ch
 cha
 chaqmoq

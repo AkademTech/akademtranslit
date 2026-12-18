@@ -1,8 +1,8 @@
 {
  "schema": "akademtranslit-js-fixture-tables/1",
- "library_version": "0.8.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.5",
- "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
+ "library_version": "0.9.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.6",
+ "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [
@@ -635,7 +635,7 @@
     "ö"
    ]
   ],
-  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.5",
+  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.6",
   "SCRIPTS": [
    "cyrillic",
    "latin_1995",
@@ -724,7 +724,140 @@
    "ю",
    "я",
    "ё"
+  ],
+  "QUOTE_MARKS": [
+   "'",
+   "`",
+   "ʻ",
+   "ʼ",
+   "‘",
+   "’"
+  ],
+  "QUOTE_PAIRS": {
+   "'": "'’",
+   "‘": "’'",
+   "’": "’",
+   "`": "`'",
+   "ʻ": "ʻ",
+   "ʼ": "ʼ"
+  },
+  "CYRILLIC_CLOSING_MARKS": {
+   "'": "'",
+   "`": "`",
+   "‘": "’",
+   "’": "’"
+  },
+  "NOT_LATIN_1995_LETTERS": [
+   "Ç",
+   "Ö",
+   "ç",
+   "ö",
+   "Ğ",
+   "ğ",
+   "Ō",
+   "ō",
+   "Ş",
+   "ş",
+   "Ǒ",
+   "ǒ",
+   "Ș",
+   "ș"
   ]
+ },
+ "russian": {
+  "RUSSIAN_FUNCTION_WORDS": [
+   "бы",
+   "в",
+   "во",
+   "вы",
+   "для",
+   "его",
+   "её",
+   "же",
+   "и",
+   "из",
+   "или",
+   "их",
+   "к",
+   "как",
+   "ли",
+   "мы",
+   "на",
+   "не",
+   "но",
+   "о",
+   "об",
+   "он",
+   "она",
+   "они",
+   "от",
+   "по",
+   "при",
+   "с",
+   "со",
+   "что",
+   "это",
+   "я"
+  ],
+  "MIN_WORDS": 3,
+  "MIN_FUNCTION_WORDS": 2,
+  "_SENTENCE_ENDS": [
+   "!",
+   ".",
+   "?",
+   "…"
+  ],
+  "_LINE_ENDS": [
+   "\n",
+   "\u000b",
+   "\f",
+   "\r",
+   "\u001c",
+   "\u001d",
+   "\u001e",
+   "",
+   " ",
+   " "
+  ],
+  "_QUOTE_PAIRS": {
+   "«": "»",
+   "„": "“",
+   "\"": "\""
+  }
+ },
+ "detailed": {
+  "REASONS": [
+   "lexicon",
+   "proper-name",
+   "protected",
+   "russian-skipped",
+   "homoglyph-folded",
+   "closing-quote",
+   "ts-split",
+   "siya-tsiya",
+   "ye-after-consonant",
+   "foreign-letter-c-w",
+   "soft-sign-lost"
+  ],
+  "AMBIGUOUS_REASONS": [
+   "closing-quote",
+   "foreign-letter-c-w",
+   "siya-tsiya",
+   "ts-split",
+   "ye-after-consonant"
+  ],
+  "_OTHER_LETTERS": {
+   "ts-split": [
+    "тс"
+   ],
+   "siya-tsiya": [
+    "ц"
+   ],
+   "ye-after-consonant": [
+    "ъе",
+    "ье"
+   ]
+  }
  },
  "normalize": {
   "_CYRILLIC_FOLD": {

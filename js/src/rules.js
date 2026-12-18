@@ -9,7 +9,10 @@ import {
   CYRILLIC_LAST,
   CYRILLIC_TO_LATIN_1995,
   CYRILLIC_VOWELS,
+  LATIN_1995,
+  LATIN_1995_ALPHABET,
   LATIN_1995_TO_2026_STEPS,
+  LATIN_2026,
   LATIN_1995_TO_CYRILLIC,
   LATIN_2026_ALPHABET,
   LATIN_2026_INPUT_ALIASES,
@@ -79,7 +82,6 @@ function wordSpan(run) {
 export const QUOTE_MARKS = new Set(["'", "\u{2018}", "\u{2019}", "\u{2BB}", "\u{2BC}", "`"]);
 
 const PUNCTUATION_RE = /^\p{P}$/u;
-const OPENING_RE = /^\p{Ps}$/u;
 
 /** The code point that ends at the UTF-16 offset ``end`` of ``text`` (end > 0). */
 function codePointBefore(text, end) {
@@ -92,25 +94,180 @@ function codePointBefore(text, end) {
 }
 
 /**
+ * The quotes that close a quote each of QUOTE_MARKS opens (0.9.0; see
+ * rules.py, QUOTE_PAIRS): ' by ' or ’, ‘ by ’ or ', ’ by ’, ` by ` or ',
+ * ʻ by ʻ and ʼ by ʼ.
+ */
+export const QUOTE_PAIRS = new Map([
+  ["'", "'\u{2019}"],
+  ["\u{2018}", "\u{2019}'"],
+  ["\u{2019}", "\u{2019}"],
+  ["`", "`'"],
+  ["\u{2BB}", "\u{2BB}"],
+  ["\u{2BC}", "\u{2BC}"],
+]);
+
+// What may come before a quote that opens, besides a space: an opening
+// bracket (Ps) or an opening quotation mark (Pi, 0.9.0).
+const OPENING_QUOTE_RE = /^[\p{Ps}\p{Pi}]$/u;
+
+/** The code point that begins at the UTF-16 offset ``i`` of ``text``. */
+function codePointAt(text, i) {
+  return String.fromCodePoint(text.codePointAt(i));
+}
+
+/**
  * True if the last character of the word text.slice(start, end) is a quote
- * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote,
- * 0.8.0): one of QUOTE_MARKS after o or g, before the end of the text, a
- * space or punctuation that is not a mark, in a word that a quote mark
- * opens after the start of the text, a space or an opening bracket (Ps).
+ * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote;
+ * 0.8.0, paired on its line since 0.9.0): one of QUOTE_MARKS after o or g,
+ * before the end of the line, a space or punctuation that is not a mark,
+ * that closes the quote a quote mark opens before it on its line (closers).
  * The text is text.slice(pos, endpos); offsets are UTF-16, the marks one
- * unit each.
+ * unit each. To ask about many words of one text, closingQuotes() pairs
+ * its quotes once.
  */
 export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
-  if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
-  if (end < endpos) {
-    const after = String.fromCodePoint(text.codePointAt(end));
-    if (MARKS.has(after) || !(isSpace(after) || PUNCTUATION_RE.test(after))) return false;
+  return closingQuotes(text, pos, endpos)(start, end);
+}
+
+/**
+ * closingQuote() for the words of text.slice(pos, endpos): a function of
+ * (start, end). The quotes are paired the first time a word may end in one,
+ * and once (see rules.py, _closing_quotes).
+ */
+export function closingQuotes(text, pos = 0, endpos = text.length) {
+  let found = null;
+  return (start, end) => {
+    if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
+    if (found === null) found = closers(text, pos, endpos);
+    return found.has(end - 1);
+  };
+}
+
+/** A letter that is not one of the apostrophe marks (rules.py, _is_letter). */
+function isWordLetter(ch) {
+  return isAlpha(ch) && !MARKS.has(ch);
+}
+
+/**
+ * True if what follows the quote mark at ``mark`` lets it close a quote
+ * (0.8.0): ``end``, the end of its line, a space, or punctuation that is not
+ * one of the apostrophe marks (rules.py, _can_close).
+ */
+function canClose(text, mark, end) {
+  if (mark + 1 >= end) return true;
+  const after = codePointAt(text, mark + 1);
+  return !MARKS.has(after) && (isSpace(after) || PUNCTUATION_RE.test(after));
+}
+
+/**
+ * The UTF-16 offsets of the quotes that close a quote in
+ * text.slice(pos, endpos) after o or g, each line on its own (\n and the
+ * edges of the text end one), as a Set (see rules.py, _closers, 0.9.0).
+ */
+function closers(text, pos, endpos) {
+  const found = new Set();
+  const marks = [];
+  for (let k = pos; k < endpos; k++) if (QUOTE_MARKS.has(text[k])) marks.push(k);
+  let i = 0;
+  while (i < marks.length) {
+    const start = Math.max(pos, text.lastIndexOf("\n", marks[i] - 1) + 1);
+    let end = text.indexOf("\n", marks[i]);
+    if (end < 0 || end > endpos) end = endpos;
+    let j = i;
+    while (j < marks.length && marks[j] < end) j++;
+    const line = marks.slice(i, j);
+    const starts = line.filter(
+      (k) =>
+        k + 1 < end &&
+        isWordLetter(codePointAt(text, k + 1)) &&
+        (k === start || !isWordLetter(codePointBefore(text, k))),
+    );
+    for (const [n, opening] of starts.entries()) {
+      if (opening > start) {
+        const before = codePointBefore(text, opening);
+        // No quote opens here, but the quote before ends at it.
+        if (!(isSpace(before) || OPENING_QUOTE_RE.test(before))) continue;
+      }
+      const stop = n + 1 < starts.length ? starts[n + 1] : end;
+      const closer = closerOf(text, opening, stop, end, line);
+      if (closer !== null) found.add(closer);
+    }
+    i = j;
   }
-  const opening = start - 1;
-  if (opening < pos || !QUOTE_MARKS.has(text[opening])) return false;
-  if (opening === pos) return true;
-  const before = codePointBefore(text, opening);
-  return isSpace(before) || OPENING_RE.test(before);
+  return found;
+}
+
+/**
+ * The offset of the quote after o or g that closes the quote opened at
+ * ``opening``, looked for in text.slice(opening, stop) on a line that ends
+ * at ``end``, or null; ``marks`` are the offsets of the quote marks of the
+ * line, in order (see rules.py, _closer, for the rule).
+ */
+function closerOf(text, opening, stop, end, marks) {
+  // The end of the first word: letters, and one mark between two letters.
+  let k = opening + 1;
+  while (k < stop) {
+    const ch = codePointAt(text, k);
+    if (isWordLetter(ch)) {
+      k += ch.length;
+    } else if (MARKS.has(ch) && k + 1 < stop && isWordLetter(codePointAt(text, k + 1))) {
+      k += 1;
+    } else {
+      break;
+    }
+  }
+  const firstEnd = k;
+  const pairs = QUOTE_PAIRS.get(text[opening]);
+  const either = [];
+  for (let index = firstAbove(marks, opening + 1); index < marks.length && marks[index] < stop; index++) {
+    const mark = marks[index];
+    if (isSpace(codePointBefore(text, mark)) || !canClose(text, mark, end)) continue;
+    if ("oOgG".includes(text[mark - 1])) {
+      // The same ʻ or ʼ around a word closes it as 0.6.1 reads it (wordSpan).
+      if (mark === firstEnd && text[mark] === text[opening] && LETTER_MARKS.has(text[mark])) return mark;
+      either.push(mark);
+    } else if (pairs.includes(text[mark])) {
+      return null;
+    }
+  }
+  const paired = either.filter((mark) => pairs.includes(text[mark]));
+  if (paired.length > 0) return paired.at(-1);
+  if (either.length > 0 && either[0] === firstEnd) return either[0];
+  return null;
+}
+
+/** The index of the first of ``sorted``, numbers in order, greater than ``value``. */
+function firstAbove(sorted, value) {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid] <= value) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+// How Cyrillic writes a quote that closes a word when it is ʻ U+02BB or ʼ
+// U+02BC: by the mark that opens the word; after ʻ or ʼ it stays (0.9.0; see
+// rules.py, CYRILLIC_CLOSING_MARKS).
+export const CYRILLIC_CLOSING_MARKS = new Map([
+  ["'", "'"],
+  ["`", "`"],
+  ["\u{2018}", "\u{2019}"],
+  ["\u{2019}", "\u{2019}"],
+]);
+const LETTER_MARKS = new Set(["\u{2BB}", "\u{2BC}"]);
+
+/**
+ * The quote ``closing``, which closingQuote() read as closing a word that
+ * ``opening`` opens, as Cyrillic writes it (0.9.0): 'bogʻ -> 'бог', ‘maʼnoʻ
+ * -> ‘маъно’ (see rules.py, cyrillic_closing_mark).
+ */
+export function cyrillicClosingMark(opening, closing) {
+  if (!LETTER_MARKS.has(closing)) return closing;
+  return CYRILLIC_CLOSING_MARKS.get(opening) ?? closing;
 }
 
 /**
@@ -120,9 +277,10 @@ export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
  */
 export function words(text, closing = false) {
   const out = [];
+  const closes = closing ? closingQuotes(text) : null;
   for (const run of text.matchAll(WORD_RE)) {
     let [start, end] = wordSpan(run[0]);
-    if (closing && closingQuote(text, run.index + start, run.index + end)) end -= 1;
+    if (closing && closes(run.index + start, run.index + end)) end -= 1;
     if (start === 0 && end === run[0].length) {
       out.push(run);
     } else {
@@ -140,9 +298,10 @@ export function words(text, closing = false) {
  * ``closing`` is as for words().
  */
 export function replaceWords(text, func, quotes = true, closing = false) {
+  const closes = closing ? closingQuotes(text) : null;
   return text.replace(WORD_RE, (run, offset) => {
     let [start, end] = wordSpan(run);
-    if (closing && closingQuote(text, offset + start, offset + end)) end -= 1;
+    if (closing && closes(offset + start, offset + end)) end -= 1;
     const word = func(run.slice(start, end));
     return quotes ? run.slice(0, start) + word + run.slice(end) : word;
   });
@@ -175,7 +334,7 @@ const NO_CASE = "-";
  * string of U, L and - (no case). An h after a capital S or C is a capital if
  * the word has another capital: Sh and Ch are one letter in latin_1995.
  */
-function caseMask(chars) {
+export function caseMask(chars) {
   const mask = [];
   let capitals = 0;
   for (const ch of chars) {
@@ -197,7 +356,7 @@ function caseMask(chars) {
 }
 
 /** Where the letter units of a word start, as code point indices. */
-function unitStarts(mask) {
+export function unitStarts(mask) {
   const starts = [0];
   let previous = NO_CASE;
   let capitals = 0;
@@ -523,16 +682,31 @@ export function latin1995WordToCyrillic(word) {
  * word (see rules.py, lexicon_word_to_cyrillic).
  */
 export function lexiconWordToCyrillic(word, lexicon) {
+  const [head, letters] = lexiconParts(word, lexicon);
+  return head + letters.join("");
+}
+
+/**
+ * How lexiconWordToCyrillic() writes ``word``, a lowercase latin_1995 word,
+ * with ``lexicon`` (or null, as latin1995WordToCyrillic() does): [head,
+ * letters, starts, used]. ``head`` is what the table writes (the stem, or a
+ * compound's prefix and stem) or ""; ``letters`` the Cyrillic of each letter
+ * the rules write after it; ``starts`` where each of those letters begins in
+ * ``word`` (UTF-16 units); ``used`` whether a stem of the table was used
+ * (0.9.0, for convertDetailed; see rules.py, _lexicon_parts).
+ */
+export function lexiconParts(word, lexicon) {
   const starts = [];
   const out = latin1995Letters(word, starts);
+  if (lexicon === null) return ["", out, starts, false];
   const found = lexicon.find(word, starts);
   if (lexicon.prefixes.length) {
-    const compound = compoundToCyrillic(word, starts, found, lexicon);
+    const compound = compoundParts(word, starts, found, lexicon);
     if (compound !== null) return compound;
   }
-  if (found === null) return out.join("");
+  if (found === null) return ["", out, starts, false];
   const [letters, stem] = found;
-  return stem + out.slice(letters).join("");
+  return [stem, out.slice(letters), starts.slice(letters), true];
 }
 
 // The letters that the rest of a compound must have after its prefix (0.5.0).
@@ -547,9 +721,12 @@ const MARKS_NOT_LETTERS = new Set([TURNED_COMMA, TUTUQ]);
  * the longest prefix that the word begins with, ending where a letter ends,
  * when no longer stem of the table begins the word and the rest, of four
  * letters or more, begins with a stem of the table. The prefix is the
- * table's (alone) if it is a stem of the table, the rules' otherwise.
+ * table's (alone) if it is a stem of the table, the rules' otherwise. As
+ * lexiconParts() gives it: [head, letters, starts, true], the prefix and the
+ * stem, then the rest's letters by the rules and where each begins in
+ * ``word`` (see rules.py, _compound_parts).
  */
-function compoundToCyrillic(word, starts, found, lexicon) {
+function compoundParts(word, starts, found, lexicon) {
   const longest = found === null ? 0 : found[0] < starts.length ? starts[found[0]] : word.length;
   for (const prefix of lexicon.prefixesOf(word)) {
     const end = prefix.length;
@@ -565,7 +742,12 @@ function compoundToCyrillic(word, starts, found, lexicon) {
     if (restFound === null) continue;
     const entry = lexicon.get(prefix);
     const head = entry !== null ? entry[0] : latin1995WordToCyrillic(prefix);
-    return head + restFound[1] + restOut.slice(restFound[0]).join("");
+    return [
+      head + restFound[1],
+      restOut.slice(restFound[0]),
+      restStarts.slice(restFound[0]).map((start) => end + start),
+      true,
+    ];
   }
   return null;
 }
@@ -649,7 +831,8 @@ function nameParts(name, what) {
 /**
  * The names argument of Lexicon as frozen [latin, cyrillic] pairs, and the
  * forms of nameForms() by their first UTF-16 unit, the names of more words
- * first (see lexicon.py, _read_names).
+ * first: as the names are written, and as latin_2026 writes them (0.9.0; see
+ * lexicon.py, _read_names).
  */
 function readNames(names) {
   if (typeof names === "string" || names === null || typeof names?.[Symbol.iterator] !== "function") {
@@ -657,6 +840,7 @@ function readNames(names) {
   }
   const pairs = [];
   const forms = new Map();
+  const forms2026 = new Map();
   for (const pair of names) {
     if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((s) => typeof s === "string")) {
       throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], not ${repr(pair)}`);
@@ -668,17 +852,26 @@ function readNames(names) {
       throw new RangeError(`${repr(cyrillic)} must have the words and separators of ${repr(latin)}`);
     }
     pairs.push(Object.freeze([latin, cyrillic]));
-    for (const capitals of [false, true]) {
-      const form = capitals
-        ? [words.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
-        : [words, separators, cyrillicWords, false];
-      const first = form[0][0][0];
-      if (!forms.has(first)) forms.set(first, []);
-      forms.get(first).push(Object.freeze(form));
+    // The words as latin_2026 writes them, Polsha -> Polşa (0.9.0).
+    const words2026 = words.map((word) => mapWord(word, latin1995WordTo2026));
+    for (const [spelled, byFirst] of [
+      [words, forms],
+      [words2026, forms2026],
+    ]) {
+      for (const capitals of [false, true]) {
+        const form = capitals
+          ? [spelled.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
+          : [spelled, separators, cyrillicWords, false];
+        const first = form[0][0][0];
+        if (!byFirst.has(first)) byFirst.set(first, []);
+        byFirst.get(first).push(Object.freeze(form));
+      }
     }
   }
-  for (const group of forms.values()) group.sort((a, b) => b[0].length - a[0].length);
-  return [Object.freeze(pairs), forms];
+  for (const byFirst of [forms, forms2026]) {
+    for (const group of byFirst.values()) group.sort((a, b) => b[0].length - a[0].length);
+  }
+  return [Object.freeze(pairs), forms, forms2026];
 }
 
 /**
@@ -693,7 +886,8 @@ function readNames(names) {
  * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
  * found whole, as written or in capitals, before the stems (Botsvana ->
  * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
- * ./lexicon.js, with 49 prefixes and 4 names, which index.js does not import.
+ * ./lexicon.js, with 49 prefixes and 24 names (4 in 0.8.0), which index.js
+ * does not import.
  */
 export class Lexicon {
   #stems;
@@ -704,6 +898,7 @@ export class Lexicon {
   #byStart;
   #names;
   #nameForms;
+  #nameForms2026;
 
   constructor(entries, source = "", prefixes = [], names = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
@@ -740,7 +935,7 @@ export class Lexicon {
       byStart.get(prefix[0]).push(prefix);
     }
     this.#byStart = byStart;
-    [this.#names, this.#nameForms] = readNames(names);
+    [this.#names, this.#nameForms, this.#nameForms2026] = readNames(names);
     Object.freeze(this);
   }
 
@@ -758,9 +953,13 @@ export class Lexicon {
    * The forms of the names that begin with ``first`` (one UTF-16 unit), the
    * names of more words first: [words, separators, cyrillic, capitals], for
    * each name as it is written and in capitals (see lexicon.py, name_forms; 0.8.0).
+   * ``script`` (0.9.0) is "latin_1995", the default, or "latin_2026" for the
+   * names as latin_2026 writes them (Polşa, ŞVEYSARIYA).
    */
-  nameForms(first) {
-    return this.#nameForms.get(first) ?? [];
+  nameForms(first, script = LATIN_1995) {
+    if (script === LATIN_2026) return this.#nameForms2026.get(first) ?? [];
+    if (script === LATIN_1995) return this.#nameForms.get(first) ?? [];
+    throw new RangeError(`script must be 'latin_1995' or 'latin_2026', not ${repr(script)}`);
   }
 
   /** The first parts of compound words, as given (0.5.0); frozen. */
@@ -928,7 +1127,7 @@ export function isRomanNumeral(word, after = "", previous = "", following = "") 
 }
 
 // A letter that Uzbek Latin does not have among a-z: w, and c that is not the c of ch.
-const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
+export const FOREIGN_LETTER_RE = /[wW]|[cC](?![hH])/u;
 const ASCII_ONLY_RE = /^[\u0000-\u007f]*$/u;
 
 const bothCases = (letters) => [...letters].flatMap((letter) => [letter, letter.toUpperCase()]);
@@ -957,6 +1156,29 @@ export function foreignWord(word) {
   if (FOREIGN_LETTER_RE.test(word)) return true;
   if (ASCII_ONLY_RE.test(word)) return false;
   for (const ch of word) if (!UZBEK_LATIN_LETTERS.has(ch) && isLatinLetter(ch)) return true;
+  return false;
+}
+
+/**
+ * The letters of UZBEK_LATIN_LETTERS that the 1995 Latin alphabet has not
+ * (0.9.0): the 2026 letters ö ğ ş ç and their other input forms, in both cases.
+ * As rules.py's NOT_LATIN_1995_LETTERS.
+ */
+export const NOT_LATIN_1995_LETTERS = Object.freeze(
+  new Set([
+    ...bothCases(LATIN_2026_ALPHABET.filter((letter) => !LATIN_1995_ALPHABET.includes(letter))),
+    ...bothCases(LATIN_2026_INPUT_ALIASES.map(([alias]) => alias)),
+  ]),
+);
+
+/**
+ * True if ``word`` has a letter of NOT_LATIN_1995_LETTERS. Read from
+ * latin_1995 (not "auto"), such a word is foreign and comes out of convert()
+ * as it is, whatever the target (0.9.0): Iași, Şiret, Tōkyō, Köln. See
+ * rules.py, foreign_in_latin_1995.
+ */
+export function foreignInLatin1995(word) {
+  for (const ch of word) if (NOT_LATIN_1995_LETTERS.has(ch)) return true;
   return false;
 }
 

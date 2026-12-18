@@ -77,6 +77,10 @@ Toșkent	Toshkent
 XXI asr Toşkentda	XXI asr Toshkentda
 Toşkentda 2026-yil 1-sentabr	Toshkentda 2026-yil 1-sentabr
 V–VI asrlar, I bölim, I çorak	V–VI asrlar, I boʻlim, I chorak
+Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga	Polsha, Shveysariyada, Shpitsbergen va Yan-Mayen, Xerd va Makdonaldga
+Iași	Iashi
+Botoșani okrugi	Botoshani okrugi
+Köln va Toshkent	Koʻln va Tosʼhkent
 a	a
 A	A
 baxt	baxt
@@ -681,7 +685,7 @@ U 'tog' dedi va 'bog'!	U 'togʻ dedi va 'bogʻ!
 ('bog') ['Tog'] {'o'}	('bogʻ) ['Togʻ] {'oʻ}
 ʼbogʻ, `bog`, 'BOG'.	ʼbogʻ, `bogʻ, 'BOGʻ.
 'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani	'bogʻ' va 'bogʻ5, (toʻgʻri'), Bu 'yoʻq' degani
-boğ toğ. 'Bu boğ	bogʻ togʻ. 'Bu bogʻ
+boğ toğ. 'Bu bog'	bogʻ togʻ. 'Bu bogʻ
 x 'boğ x 'boğ "'boğ"	x 'bogʻ x 'bogʻ "'bogʻ"
 Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi
 BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT
@@ -695,3 +699,16 @@ Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Operatsiya, funk
 syezd, myelin, obyektiv, Facebook	syezd, myelin, obyektiv, Facebook
 Albom, sentabr, bulyon, mebel	Albom, sentabr, bulyon, mebel
 Obyekt, Botsvana, 'bog' va funksiya	Obyekt, Botsvana, 'bogʻ va funksiya
+Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA	Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA
+Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan	Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan
+Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.	Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.
+malta va polşa, Polşax	malta va polsha, Polshax
+'bogʻ dedi	'bogʻ dedi
+‘maʼnoʻ, ’togʻ va `togʻ	‘maʼnoʻ, ’togʻ va `togʻ
+ʻbogʻ, boğ va 'bogʼ.	ʻbogʻ, bogʻ va 'bogʻ.
+2017-yil 25-dekabrdagi	2017-yil 25-dekabrdagi
+1991-yil 1-sentabr	1991-yil 1-sentabr
+'Soğ böl' dedi	'Sogʻ boʻl' dedi
+'Yaxşi böling' dedi	'Yaxshi boʻlingʻ dedi
+‘Soğ böling’ dedi	‘Sogʻ boʻlingʻ dedi
+«'Soğ böling' dedi»	«'Sogʻ boʻlingʻ dedi»

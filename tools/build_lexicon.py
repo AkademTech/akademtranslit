@@ -76,14 +76,17 @@ How the table is made:
 
 9. The official foreign names come apart from the stems (0.8.0,
    :func:`read_names`): ``evaluation/places-2026-12/proper-names.tsv``,
-   the names whose official Cyrillic writes тс or с where the rules write
-   ц (``Botsvana`` Ботсвана, ``San-Tome va Prinsipi`` Сан-Томе ва
-   Принсипи). A row is taken as it is, when its Latin is words of letters
-   joined by one space or hyphen, written the same in ``latin_2026``, its
-   Cyrillic has the same words and separators, and the rules and the
-   table of steps 1-8 write the Latin otherwise. The files hold them as
-   ``PROPER_NAMES``, the fourth argument of the ``Lexicon``; they take no
-   part in the steps.
+   the names whose official Cyrillic no rule gives back: тс or с where the
+   rules write ц (0.8.0: ``Botsvana`` Ботсвана, ``San-Tome va Prinsipi``
+   Сан-Томе ва Принсипи); ь, э or й that the Latin does not show, and ц for
+   a Latin s (0.9.0: ``Polsha`` Польша, ``Pitkern`` Питкэрн, ``Fransiya``
+   Франция). A row is taken as it is, when its Latin is words of letters
+   joined by one space or hyphen, read back from its ``latin_2026``
+   spelling (0.9.0; 0.8.0 asked for the same spelling, which ``Polsha``,
+   ``Polşa`` in ``latin_2026``, does not have), its Cyrillic has the same
+   words and separators, and the rules and the table of steps 1-8 write the
+   Latin otherwise. The files hold them as ``PROPER_NAMES``, the fourth
+   argument of the ``Lexicon``; they take no part in the steps.
 
 The files also hold the first parts of compound loanwords,
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` (0.5.0), as ``PREFIXES``:
@@ -257,11 +260,12 @@ def read_names(path: Path = NAMES, table=None) -> list:
     """Step 9 (0.8.0): the names at ``path``, after its ``#`` lines and
     header, as ``(latin, cyrillic)`` pairs in the order of the file, sorted
     and without repeats. Each must be words of letters joined by one space
-    or hyphen and written the same in ``latin_2026``; its Cyrillic must have
-    the same words and separators (:class:`akademtranslit.lexicon.Lexicon`
-    checks that); and the rules, with ``table`` (the table of steps 1-8) if
-    it is given, must write the Latin otherwise -- or the name need not be
-    in the table."""
+    or hyphen, and its ``latin_2026`` spelling must convert back to it
+    (0.9.0: the table finds ``Polşa`` in ``latin_2026``; 0.8.0 asked for the
+    same spelling in both); its Cyrillic must have the same words and
+    separators (:class:`akademtranslit.lexicon.Lexicon` checks that); and
+    the rules, with ``table`` (the table of steps 1-8) if it is given, must
+    write the Latin otherwise -- or the name need not be in the table."""
     names = []
     with open(path, encoding="utf-8", newline="\n") as f:
         header = None
@@ -277,8 +281,9 @@ def read_names(path: Path = NAMES, table=None) -> list:
             latin, cyrillic, _source = fields
             if not _NAME_RE.fullmatch(latin) or not _NAME_RE.fullmatch(cyrillic):
                 raise ValueError(f"{path.name}: not words joined by one space or hyphen: {latin!r}, {cyrillic!r}")
-            if lib.convert(latin, "latin_1995", "latin_2026", protect=False) != latin:
-                raise ValueError(f"{path.name}: {latin!r} is not written the same in latin_2026")
+            spelled_2026 = lib.convert(latin, "latin_1995", "latin_2026", protect=False)
+            if lib.convert(spelled_2026, "latin_2026", "latin_1995", protect=False) != latin:
+                raise ValueError(f"{path.name}: {latin!r} does not come back from latin_2026 {spelled_2026!r}")
             rules = lib.convert(latin, "latin_1995", "cyrillic", protect=False, lexicon=table or False)
             if rules == cyrillic:
                 raise ValueError(f"{path.name}: the rules write {latin!r} as {cyrillic!r} already")
@@ -752,8 +757,9 @@ SOURCE = "{source}"
 PREFIXES = (
 {prefix_lines})
 
-#: Official foreign names whose Cyrillic writes тс or с where the rules write
-#: ц, as ``(latin_1995, cyrillic)`` (0.8.0).
+#: Official foreign names whose official Cyrillic no rule gives back, as
+#: ``(latin_1995, cyrillic)``: тс or с for ц (0.8.0); ь, э, й, and ц for a
+#: Latin s (0.9.0).
 PROPER_NAMES = (
 {name_lines})
 
@@ -773,7 +779,8 @@ _JS_HEAD = """\
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
 // Then the source, the first parts of compound words, after which a stem of
-// the table is found, and official foreign names with their Cyrillic (0.8.0).
+// the table is found, and official foreign names with their Cyrillic (0.8.0;
+// 24 since 0.9.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),

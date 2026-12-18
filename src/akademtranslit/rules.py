@@ -113,6 +113,7 @@ from .tables import (
     CYRILLIC_LAST,
     CYRILLIC_TO_LATIN_1995,
     CYRILLIC_VOWELS,
+    LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
     LATIN_2026_ALPHABET,
@@ -186,40 +187,206 @@ def _word_span(run: str) -> tuple:
 #: ``ʹ`` U+02B9.
 QUOTE_MARKS = frozenset("'\u2018\u2019\u02bb\u02bc`")
 
+#: The quotes that close a quote each of :data:`QUOTE_MARKS` opens (0.9.0):
+#: ``'`` by ``'`` or ``’``, ``‘`` by ``’`` or ``'``, ``’`` by ``’``, the
+#: grave accent by itself or ``'``, ``ʻ`` by ``ʻ`` and ``ʼ`` by ``ʼ``.
+QUOTE_PAIRS = {
+    "'": "'\u2019",
+    "\u2018": "\u2019'",
+    "\u2019": "\u2019",
+    "`": "`'",
+    "\u02bb": "\u02bb",
+    "\u02bc": "\u02bc",
+}
+
+# A quote mark, as a pattern; the categories of what may come before a quote
+# that opens, besides a space: an opening bracket (Ps) and an opening
+# quotation mark (Pi, 0.9.0: «'Sogʻ boʻling' dedi»).
+_QUOTE_MARK_RE = re.compile("[" + re.escape("".join(sorted(QUOTE_MARKS))) + "]")
+_OPENING_CATEGORIES = frozenset(("Ps", "Pi"))
+
 
 def _closing_quote(text: str, start: int, end: int, pos: int = 0, endpos=None) -> bool:
     """True if the last character of the word ``text[start:end]`` is a quote
-    that closes, not the mark of ``oʻ`` or ``gʻ`` (0.8.0).
+    that closes, not the mark of ``oʻ`` or ``gʻ`` (0.8.0; paired on its line
+    since 0.9.0).
 
-    It is one of :data:`QUOTE_MARKS`, after ``o``, ``O``, ``g`` or ``G``, and
+    It is one of :data:`QUOTE_MARKS`, after ``o``, ``O``, ``g`` or ``G``;
+    after it comes the end of the line, a space, or punctuation (a character
+    of a Unicode category ``P``) that is not one of the apostrophe marks
+    (:data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`); and it closes the
+    quote that a quote mark opens before it on its line, as
+    :func:`_closers` pairs them: ``'Yaxshi boʻling' dedi`` is ``'`` +
+    ``Yaxshi boʻling`` + ``'``, while in ``'Sogʻ boʻl' dedi`` the ``'``
+    after ``l`` closes the quote, and ``Sogʻ`` keeps its ``gʻ``.
 
-    * after it comes the end of the text, a space, or punctuation (a
-      character of a Unicode category ``P``) that is not one of the
-      apostrophe marks (:data:`~akademtranslit.tables.APOSTROPHE_VARIANTS`);
-    * and the word begins with a quote: the character before the word is one
-      of :data:`QUOTE_MARKS`, and before that comes the start of the text, a
-      space, or an opening bracket (a character of the category ``Ps``).
-
-    The text is ``text[pos:endpos]``: its edges are the start and the end.
-    ``'ma'no'`` is ``'`` + ``ma'no`` + ``'``; ``bog'`` (no quote before it),
-    ``'bog''`` (a mark after it) and ``'yo'q'`` (the mark is not after ``o``
-    or ``g``) are as before.
+    The text is ``text[pos:endpos]``: its edges are the start and the end of
+    a line, as ``\\n`` is. ``'ma'no'`` is ``'`` + ``ma'no`` + ``'``; ``bog'``
+    (no quote before it), ``'bog''`` (a mark after it) and ``'yo'q'`` (the
+    mark is not after ``o`` or ``g``) are as before. To ask about many words
+    of one text, :func:`_closing_quotes` pairs its quotes once.
     """
+    return _closing_quotes(text, pos, endpos)(start, end)
+
+
+def _closing_quotes(text: str, pos: int = 0, endpos=None):
+    """:func:`_closing_quote` for the words of ``text[pos:endpos]``: a
+    function of ``(start, end)``. The quotes of the text are paired the first
+    time a word may end in one, and once (0.9.0)."""
     if endpos is None:
         endpos = len(text)
-    if end - start < 2 or text[end - 1] not in QUOTE_MARKS or text[end - 2] not in "oOgG":
-        return False
-    if end < endpos:
-        after = text[end]
-        if after in _MARKS or not (after.isspace() or unicodedata.category(after).startswith("P")):
+    found = None
+
+    def closes(start: int, end: int) -> bool:
+        nonlocal found
+        if end - start < 2 or text[end - 1] not in QUOTE_MARKS or text[end - 2] not in "oOgG":
             return False
-    opening = start - 1
-    if opening < pos or text[opening] not in QUOTE_MARKS:
-        return False
-    if opening == pos:
+        if found is None:
+            found = _closers(text, pos, endpos)
+        return end - 1 in found
+
+    return closes
+
+
+def _is_letter(ch: str) -> bool:
+    """A letter that is not one of the apostrophe marks (``ʻ``, ``ʼ`` and
+    ``ʹ`` are letters to Unicode)."""
+    return ch.isalpha() and ch not in _MARKS
+
+
+def _can_close(text: str, mark: int, end: int) -> bool:
+    """True if what follows the quote mark at ``mark`` lets it close a quote
+    (0.8.0): ``end``, the end of its line, a space, or punctuation that is
+    not one of the apostrophe marks."""
+    if mark + 1 >= end:
         return True
-    before = text[opening - 1]
-    return before.isspace() or unicodedata.category(before) == "Ps"
+    after = text[mark + 1]
+    return after not in _MARKS and (after.isspace() or unicodedata.category(after).startswith("P"))
+
+
+def _closers(text: str, pos: int, endpos: int) -> set:
+    """The offsets of the quotes that close a quote in ``text[pos:endpos]``
+    after ``o`` or ``g`` (0.9.0), each line on its own: a line ends at
+    ``\\n`` and at the edges of the text. Linear in its length.
+
+    A quote mark of :data:`QUOTE_MARKS` that a letter follows, and no letter
+    comes before, is at the start of a word; it opens a quote when the start
+    of the line, a space, an opening bracket (``Ps``) or an opening quotation
+    mark (``Pi``) comes before it. The quote is looked for up to the next
+    mark at the start of a word, or the end of the line (:func:`_closer`)."""
+    found = set()
+    marks = [match.start() for match in _QUOTE_MARK_RE.finditer(text, pos, endpos)]
+    count = len(marks)
+    i = 0
+    while i < count:
+        start = max(pos, text.rfind("\n", pos, marks[i]) + 1)
+        end = text.find("\n", marks[i], endpos)
+        if end < 0:
+            end = endpos
+        j = i
+        while j < count and marks[j] < end:
+            j += 1
+        line = marks[i:j]
+        starts = [
+            k for k in line
+            if k + 1 < end and _is_letter(text[k + 1]) and (k == start or not _is_letter(text[k - 1]))
+        ]
+        for n, opening in enumerate(starts):
+            if opening > start:
+                before = text[opening - 1]
+                if not (before.isspace() or unicodedata.category(before) in _OPENING_CATEGORIES):
+                    continue  # no quote opens here, but the quote before ends at it
+            stop = starts[n + 1] if n + 1 < len(starts) else end
+            closer = _closer(text, opening, stop, end, line)
+            if closer is not None:
+                found.add(closer)
+        i = j
+    return found
+
+
+def _closer(text: str, opening: int, stop: int, end: int, marks: list):
+    """The offset of the quote after ``o`` or ``g`` that closes the quote
+    opened at ``opening``, looked for in ``text[opening:stop]`` on a line
+    that ends at ``end``, or ``None``; ``marks`` are the offsets of the
+    quote marks of the line (0.9.0).
+
+    A mark at least one character after the opening one, after no space,
+    and that may close (:func:`_can_close`) is
+
+    * after ``o``, ``O``, ``g`` or ``G``, a letter's mark or a closing quote
+      -- except that the same ``ʻ`` or ``ʼ`` as opens the quote, at the end
+      of its first word, is the quote that closes it, as 0.6.1 reads it
+      (:func:`_word_span`: ``ʻbogʻ`` is ``ʻ`` + ``bog`` + ``ʻ``), and the
+      search ends;
+    * after anything else, a closing quote when it pairs with the opening
+      one (:data:`QUOTE_PAIRS`): it closes the quote, and the marks after
+      ``o`` or ``g`` before it are letters'.
+
+    With no such closing quote, the last of those after ``o`` or ``g`` that
+    pairs with the opening mark closes it, and the others are letters'; with
+    none that pairs, the one at the end of the first word closes it,
+    whichever mark it is (0.8.0: ``'bogʻ dedi``); otherwise none does.
+    """
+    k = opening + 1
+    while k < stop and (_is_letter(text[k]) or (text[k] in _MARKS and k + 1 < stop and _is_letter(text[k + 1]))):
+        k += 1
+    first_end = k
+    pairs = QUOTE_PAIRS[text[opening]]
+    either = []
+    index = _first_above(marks, opening + 1)
+    while index < len(marks) and marks[index] < stop:
+        mark = marks[index]
+        index += 1
+        if text[mark - 1].isspace() or not _can_close(text, mark, end):
+            continue
+        if text[mark - 1] in "oOgG":
+            if mark == first_end and text[mark] == text[opening] and text[mark] in _LETTER_MARKS:
+                return mark
+            either.append(mark)
+        elif text[mark] in pairs:
+            return None
+    paired = [mark for mark in either if text[mark] in pairs]
+    if paired:
+        return paired[-1]
+    if either and either[0] == first_end:
+        return either[0]
+    return None
+
+
+def _first_above(numbers: list, value: int) -> int:
+    """The index of the first of ``numbers``, in order, greater than ``value``."""
+    low, high = 0, len(numbers)
+    while low < high:
+        middle = (low + high) // 2
+        if numbers[middle] <= value:
+            low = middle + 1
+        else:
+            high = middle
+    return low
+
+
+#: How Cyrillic writes a quote that closes a word (0.9.0), when it is ``ʻ``
+#: U+02BB or ``ʼ`` U+02BC, which are no letter's marks in Cyrillic: by the
+#: mark that opens the word. After ``ʻ`` or ``ʼ`` it stays as it is (the
+#: same mark around a word is a quote since 0.6.1).
+CYRILLIC_CLOSING_MARKS = {
+    "'": "'",
+    "`": "`",
+    "\u2018": "\u2019",
+    "\u2019": "\u2019",
+}
+_LETTER_MARKS = frozenset("\u02bb\u02bc")
+
+
+def cyrillic_closing_mark(opening: str, closing: str) -> str:
+    """The quote ``closing``, which :func:`_closing_quote` read as closing a
+    word that ``opening`` opens, as Cyrillic writes it (0.9.0): ``'bogʻ``
+    -> ``'бог'``, ``‘maʼnoʻ`` -> ``‘маъно’``. A ``closing`` other than
+    ``ʻ`` and ``ʼ`` stays as it is, and so does one after ``ʻ`` or ``ʼ``
+    (:data:`CYRILLIC_CLOSING_MARKS`)."""
+    if closing not in _LETTER_MARKS:
+        return closing
+    return CYRILLIC_CLOSING_MARKS.get(opening, closing)
 
 
 def _words(text: str, pos: int = 0, endpos=None, closing: bool = False):
@@ -230,11 +397,12 @@ def _words(text: str, pos: int = 0, endpos=None, closing: bool = False):
     after ``o`` or ``g`` is not part of it either (:func:`_closing_quote`,
     0.8.0): ``'ma'no'`` is ``ma'no``."""
     stop = len(text) if endpos is None else endpos
+    closes = _closing_quotes(text, pos, stop) if closing else None
     for run in _WORD_RE.finditer(text, pos, stop):
         start, end = _word_span(run.group())
         start += run.start()
         end += run.start()
-        if closing and _closing_quote(text, start, end, pos, stop):
+        if closing and closes(start, end):
             end -= 1
         if start == run.start() and end == run.end():
             yield run
@@ -246,11 +414,12 @@ def _sub_words(text: str, func, quotes: bool = True, closing: bool = False) -> s
     """``text`` with each word (see :func:`_words`) replaced by ``func(word)``;
     the quote marks around it are kept, or dropped with ``quotes=False``.
     ``closing`` is as for :func:`_words`."""
+    closes = _closing_quotes(text) if closing else None
 
     def one(run) -> str:
         whole = run.group()
         start, end = _word_span(whole)
-        if closing and _closing_quote(text, run.start() + start, run.start() + end):
+        if closing and closes(run.start() + start, run.start() + end):
             end -= 1
         word = func(whole[start:end])
         return whole[:start] + word + whole[end:] if quotes else word
@@ -1132,6 +1301,32 @@ def foreign_word(word: str) -> bool:
     if word.isascii():
         return False
     return any(ch not in UZBEK_LATIN_LETTERS and _is_latin_letter(ch) for ch in word)
+
+
+#: The letters of :data:`UZBEK_LATIN_LETTERS` that the 1995 Latin alphabet
+#: has not (0.9.0): the 2026 letters ``ö ğ ş ç`` and their other input forms
+#: (:data:`~akademtranslit.tables.LATIN_2026_INPUT_ALIASES`: o with macron,
+#: o with caron, s with comma below), in both cases.
+NOT_LATIN_1995_LETTERS = frozenset(
+    _both_cases(set(LATIN_2026_ALPHABET) - set(LATIN_1995_ALPHABET))
+    | _both_cases(alias for alias, _ in LATIN_2026_INPUT_ALIASES)
+)
+
+
+def foreign_in_latin_1995(word: str) -> bool:
+    """True if ``word`` has a letter that the 1995 Latin alphabet has not
+    (:data:`NOT_LATIN_1995_LETTERS`: ``ö ğ ş ç``, o with macron, o with caron,
+    s with comma below, in either case).
+
+    Read from ``latin_1995`` -- ``source="latin_1995"``, not ``"auto"`` --
+    such a word is foreign, as a :func:`foreign_word` is, and comes out of
+    :func:`~akademtranslit.convert` as it is, whatever the target (0.9.0):
+    ``Iași``, ``Botoșani``, ``Şiret``, ``Tōkyō``, ``Köln``, as ``Călărași``
+    with ``ă`` did before. ``"auto"`` reads such a word as ``latin_2026``
+    (:func:`word_class`), and ``validate`` and the other functions that
+    classify words do not use it.
+    """
+    return any(ch in NOT_LATIN_1995_LETTERS for ch in word)
 
 
 # A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.

@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "6c68b98f3ad850369510ffcbe56c3500a1f9171e069cdf81d15eda78c0d2ce1d",
+ "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9101,6 +9101,132 @@
    "to_cyrillic": "Обект, Боцвана, 'боғ ва функсия",
    "to_latin_1995": "Obyekt, Botsvana, 'bogʻ va funksiya",
    "to_latin_2026": "Obyekt, Botsvana, 'boğ va funksiya"
+  },
+  "c1301": {
+   "detect_script": "latin_1995",
+   "normalize": "polshada vyetnamga fransiyaning sen pyer va mikelonda shveysariya",
+   "to_cyrillic": "Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ",
+   "to_latin_1995": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA",
+   "to_latin_2026": "Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA"
+  },
+  "c1302": {
+   "detect_script": "latin_1995",
+   "normalize": "angilya belarus belgiya maldiv malta mayotta myanma pitkern reyunon salvador syerra leone tayvan",
+   "to_cyrillic": "Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван",
+   "to_latin_1995": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan",
+   "to_latin_2026": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan"
+  },
+  "c1303": {
+   "detect_script": "latin_1995",
+   "normalize": "men oroli men oroli men orolida men oroldan qaytdim men ham",
+   "to_cyrillic": "Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.",
+   "to_latin_1995": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.",
+   "to_latin_2026": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham."
+  },
+  "c1304": {
+   "detect_script": "latin_2026",
+   "normalize": "polsha shveysariyada shpitsbergen va yan mayen xerd va makdonaldga",
+   "to_cyrillic": "Полша, Швейсарияда, Шпицберген ва Ян-Маен, Херд ва Макдоналдга",
+   "to_latin_1995": "Polsha, Shveysariyada, Shpitsbergen va Yan-Mayen, Xerd va Makdonaldga",
+   "to_latin_2026": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga"
+  },
+  "c1305": {
+   "detect_script": "latin_1995",
+   "normalize": "malta va polsha polshax",
+   "to_cyrillic": "малта ва полша, Полшах",
+   "to_latin_1995": "malta va polsha, Polshax",
+   "to_latin_2026": "malta va polşa, Polşax"
+  },
+  "c1306": {
+   "detect_script": "latin_1995",
+   "normalize": "bog dedi",
+   "to_cyrillic": "'боғ деди",
+   "to_latin_1995": "'bogʻ dedi",
+   "to_latin_2026": "'boğ dedi"
+  },
+  "c1307": {
+   "detect_script": "latin_1995",
+   "normalize": "mano tog va tog",
+   "to_cyrillic": "‘маънў, ’тоғ ва `тоғ",
+   "to_latin_1995": "‘maʼnoʻ, ’togʻ va `togʻ",
+   "to_latin_2026": "‘maʼnö, ’toğ va `toğ"
+  },
+  "c1308": {
+   "detect_script": "latin_1995",
+   "normalize": "bog bog va bog",
+   "to_cyrillic": "ъбоғ, боғ ва 'боғ.",
+   "to_latin_1995": "ʼbogʻ, bogʻ va 'bogʻ.",
+   "to_latin_2026": "ʼboğ, boğ va 'boğ."
+  },
+  "c1309": {
+   "detect_script": "cyrillic",
+   "normalize": "2017 yil 25 dekabrdagi",
+   "to_cyrillic": "2017 йил 25 декабрдаги",
+   "to_latin_1995": "2017 yil 25 dekabrdagi",
+   "to_latin_2026": "2017 yil 25 dekabrdagi"
+  },
+  "c1310": {
+   "detect_script": "latin_1995",
+   "normalize": "1991 yil 1 sentabr",
+   "to_cyrillic": "1991-йил 1-сентабр",
+   "to_latin_1995": "1991-yil 1-sentabr",
+   "to_latin_2026": "1991-yil 1-sentabr"
+  },
+  "c1311": {
+   "detect_script": "latin_1995",
+   "normalize": "sog bol dedi",
+   "to_cyrillic": "'Соғ бўл' деди",
+   "to_latin_1995": "'Sogʻ boʻl' dedi",
+   "to_latin_2026": "'Soğ böl' dedi"
+  },
+  "c1312": {
+   "detect_script": "latin_1995",
+   "normalize": "yaxshi boling dedi",
+   "to_cyrillic": "'Яхши бўлинғ деди",
+   "to_latin_1995": "'Yaxshi boʻlingʻ dedi",
+   "to_latin_2026": "'Yaxşi bölinğ dedi"
+  },
+  "c1313": {
+   "detect_script": "latin_1995",
+   "normalize": "sog boling dedi",
+   "to_cyrillic": "‘Соғ бўлинғ деди",
+   "to_latin_1995": "‘Sogʻ boʻlingʻ dedi",
+   "to_latin_2026": "‘Soğ bölinğ dedi"
+  },
+  "c1314": {
+   "detect_script": "latin_1995",
+   "normalize": "sog boling dedi",
+   "to_cyrillic": "«'Соғ бўлинғ деди»",
+   "to_latin_1995": "«'Sogʻ boʻlingʻ dedi»",
+   "to_latin_2026": "«'Soğ bölinğ dedi»"
+  },
+  "c1315": {
+   "detect_script": "latin_1995",
+   "normalize": "sog boling dedi bog dedi",
+   "to_cyrillic": "'Соғ бўлинғ деди.\n'Боғ' деди",
+   "to_latin_1995": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "to_latin_2026": "'Soğ bölinğ dedi.\n'Boğ' dedi"
+  },
+  "c1316": {
+   "detect_script": "latin_1995",
+   "normalize": "ia i",
+   "to_cyrillic": "Иаșи",
+   "to_latin_1995": "Iași",
+   "to_latin_2026": "Iași"
+  },
+  "c1317": {
+   "detect_script": "latin_1995",
+   "normalize": "boto ani okrugi",
+   "to_cyrillic": "Ботоșани округи",
+   "to_latin_1995": "Botoșani okrugi",
+   "to_latin_2026": "Botoșani okrugi"
+  },
+  "c1318": {
+   "detect_script": "latin_2026",
+   "normalize": "koln va toshkent",
+   "to_cyrillic": "Кўлн ва Тосҳкент",
+   "to_latin_1995": "Koʻln va Tosʼhkent",
+   "to_latin_2026": "Köln va Toshkent"
   }
  },
  "schema": "akademtranslit-golden/1"

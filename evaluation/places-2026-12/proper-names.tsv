@@ -1,6 +1,26 @@
-# Official foreign place names whose Cyrillic writes тс or с where the 1995 rules write ц (classifier-check.tsv, class ts-or-s)
+# Official foreign place names whose classifier Cyrillic no 1995 rule gives back: тс or с for ц (0.8.0); ь, э, й, and ц for Latin s (0.9.0) — classifier-check.tsv
 latin_1995	cyrillic	source
+Angilya	Ангилья	classifier-2016
+Belarus	Беларусь	classifier-2016
+Belgiya	Бельгия	classifier-2016
 Botsvana	Ботсвана	classifier-2016
+Fransiya	Франция	classifier-2016
+Maldiv	Мальдив	classifier-2016
+Malta	Мальта	classifier-2016
+Mayotta	Майотта	classifier-2016
+Men oroli	Мэн ороли	classifier-2016
 Montserrat	Монтсеррат	classifier-2016
+Myanma	Мьянма	classifier-2016
+Pitkern	Питкэрн	classifier-2016
+Polsha	Польша	classifier-2016
+Reyunon	Реюньон	classifier-2016
+Salvador	Сальвадор	classifier-2016
 San-Tome va Prinsipi	Сан-Томе ва Принсипи	classifier-2016
+Sen-Pyer va Mikelon	Сен-Пьер ва Микелон	classifier-2016
 Sent-Kits va Nevis	Сент-Китс ва Невис	classifier-2016
+Shpitsbergen va Yan-Mayen	Шпицберген ва Ян-Майен	classifier-2016
+Shveysariya	Швейцария	classifier-2016
+Syerra-Leone	Сьерра-Леоне	classifier-2016
+Tayvan	Тайвань	classifier-2016
+Vyetnam	Вьетнам	classifier-2016
+Xerd va Makdonald	Херд ва Макдональд	classifier-2016

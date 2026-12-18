@@ -30,18 +30,23 @@ prefixes.tsv``), so that a stem is found after them: ``fotoobyektiv`` ->
 ``фото`` + ``объектив``, ``avtoinspeksiya`` -> ``авто`` + ``инспекция``.
 :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` says when.
 
-Since 0.8.0 it also has official foreign names whose Cyrillic writes ``тс``
-or ``с`` where the rules write ``ц`` (``evaluation/places-2026-12/
-proper-names.tsv``): ``Botsvana`` -> ``Ботсвана``, ``San-Tome va Prinsipi``
--> ``Сан-Томе ва Принсипи``. A name is found whole, as it is written or in
-capitals, before the stems and the rules (see :meth:`Lexicon.name_forms`).
+Since 0.8.0 it also has official foreign names whose official Cyrillic no
+rule gives back (``evaluation/places-2026-12/proper-names.tsv``): since
+0.8.0, those whose Cyrillic writes ``тс`` or ``с`` where the rules write
+``ц`` (``Botsvana`` -> ``Ботсвана``, ``San-Tome va Prinsipi`` -> ``Сан-Томе
+ва Принсипи``); since 0.9.0, those with ``ь``, ``э`` or ``й`` that the Latin
+does not show, and ``ц`` for a Latin ``s`` (``Polsha`` -> ``Польша``,
+``Pitkern`` -> ``Питкэрн``, ``Fransiya`` -> ``Франция``). A name is found
+whole, as it is written or in capitals, before the stems and the rules (see
+:meth:`Lexicon.name_forms`).
 """
 
 from __future__ import annotations
 
 import re
 
-from .rules import STEM_SUFFIXES
+from .rules import STEM_SUFFIXES, latin_1995_word_to_2026, map_word
+from .tables import LATIN_1995, LATIN_2026
 
 #: After a stem in the table: the stem is found only alone or before
 #: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
@@ -81,8 +86,8 @@ class Lexicon:
     ``(latin, cyrillic)``: the name in ``latin_1995``, its words of letters
     joined by one space or one hyphen, first letters capital as one writes
     it in a sentence, and its Cyrillic with the same words and separators.
-    None by default; the table that ``lexicon=True`` names has the four of
-    ``evaluation/places-2026-12/proper-names.tsv``.
+    None by default; the table that ``lexicon=True`` names has the 24 of
+    ``evaluation/places-2026-12/proper-names.tsv`` (four in 0.8.0).
 
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
@@ -92,7 +97,7 @@ class Lexicon:
 
     __slots__ = (
         "_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start",
-        "names", "_names",
+        "names", "_names", "_names_2026",
     )
 
     def __init__(self, entries: str, source: str = "", prefixes=(), names=()) -> None:
@@ -125,16 +130,25 @@ class Lexicon:
         for prefix in sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)):
             by_start.setdefault(prefix[0], []).append(prefix)
         self._by_start = {start: tuple(group) for start, group in by_start.items()}
-        self.names, self._names = _read_names(names)
+        self.names, self._names, self._names_2026 = _read_names(names)
 
-    def name_forms(self, first: str) -> tuple:
+    def name_forms(self, first: str, script: str = LATIN_1995) -> tuple:
         """The forms of the names that begin with the character ``first``
         (0.8.0), the names of more words first: ``(words, separators,
         cyrillic, capitals)``, for each name as it is written and in
         capitals. ``words`` and ``cyrillic`` are the words of the name and
         of its Cyrillic, ``separators`` the space or hyphen between each two
-        words; ``capitals`` is true for the form in capitals."""
-        return self._names.get(first, ())
+        words; ``capitals`` is true for the form in capitals.
+
+        ``script`` (0.9.0) is ``"latin_1995"``, the default, for the names
+        as the table writes them, or ``"latin_2026"`` for the names as
+        ``latin_2026`` writes them: the same but for the words with ``sh``,
+        ``ch``, ``oʻ`` or ``gʻ`` (``Polşa``, ``ŞVEYSARIYA``)."""
+        if script == LATIN_2026:
+            return self._names_2026.get(first, ())
+        if script == LATIN_1995:
+            return self._names.get(first, ())
+        raise ValueError(f"script must be {LATIN_1995!r} or {LATIN_2026!r}, not {script!r}")
 
     def __len__(self) -> int:
         return len(self._stems)
@@ -189,11 +203,13 @@ class Lexicon:
 
 def _read_names(names) -> tuple:
     """``names``, the argument of :class:`Lexicon`, as a tuple of pairs, and
-    the forms of :meth:`Lexicon.name_forms` by their first character."""
+    the forms of :meth:`Lexicon.name_forms` by their first character: as the
+    names are written, and as ``latin_2026`` writes them (0.9.0)."""
     if isinstance(names, str):
         raise TypeError("names takes a sequence of (latin, cyrillic) pairs, not one str")
     pairs = []
     forms: dict = {}
+    forms_2026: dict = {}
     for pair in names:
         if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(isinstance(s, str) for s in pair):
             raise TypeError(f"a name must be a pair of str, (latin, cyrillic), not {pair!r}")
@@ -203,17 +219,25 @@ def _read_names(names) -> tuple:
         if cyrillic_separators != separators:
             raise ValueError(f"{cyrillic!r} must have the words and separators of {latin!r}")
         pairs.append((latin, cyrillic))
-        for capitals in (False, True):
-            if capitals:
-                form = (tuple(w.upper() for w in words), separators, tuple(w.upper() for w in cyrillic_words), True)
-            else:
-                form = (words, separators, cyrillic_words, False)
-            forms.setdefault(form[0][0][0], []).append(form)
-    by_first = {
-        first: tuple(sorted(group, key=lambda form: -len(form[0])))
-        for first, group in forms.items()
-    }
-    return tuple(pairs), by_first
+        # The words as latin_2026 writes them, Polsha -> Polşa (0.9.0).
+        words_2026 = tuple(map_word(word, latin_1995_word_to_2026) for word in words)
+        for spelled, by_first in ((words, forms), (words_2026, forms_2026)):
+            for capitals in (False, True):
+                if capitals:
+                    form = (
+                        tuple(w.upper() for w in spelled), separators, tuple(w.upper() for w in cyrillic_words), True
+                    )
+                else:
+                    form = (spelled, separators, cyrillic_words, False)
+                by_first.setdefault(form[0][0][0], []).append(form)
+
+    def _sorted(forms: dict) -> dict:
+        return {
+            first: tuple(sorted(group, key=lambda form: -len(form[0])))
+            for first, group in forms.items()
+        }
+
+    return tuple(pairs), _sorted(forms), _sorted(forms_2026)
 
 
 _BUILTIN = None

@@ -131,7 +131,9 @@ def test_the_six_marks_and_what_may_follow():
         # Each mark closes a quote that ' opens, and opens one that ' closes.
         for after in ("", " ", ",", ".", "!", "?", ")", "»", ":", "\n", "\u00a0"):
             text = "'bog" + mark + after
-            assert convert(text, LATIN_1995, CYRILLIC) == "'бог" + mark + after, repr(text)
+            # 0.9.0: in Cyrillic a closing ʻ or ʼ after ' is ' (test_changes_0_9_0.py).
+            closing = "'" if mark in "ʻʼ" else mark
+            assert convert(text, LATIN_1995, CYRILLIC) == "'бог" + closing + after, repr(text)
             text = mark + "bog'" + after
             assert convert(text, LATIN_1995, CYRILLIC) == mark + "бог'" + after, repr(text)
         for after in APOSTROPHE_VARIANTS + ("5", "+", "x"):
@@ -147,14 +149,16 @@ def test_the_closing_quote_helper():
     assert not _closing_quote("x'bog' y", 2, 6)  # a letter before the opening mark
     assert not _closing_quote("'bog'y", 1, 5)  # a letter after the mark
     assert _closing_quote("'bog'y", 1, 5, 0, 5)  # the text ends at the mark
-    assert [m.group() for m in _words("'ma'no' va bog'", closing=True)] == ["ma'no", "va", "bog'"]
+    # 0.9.0: the quote pairs with its closing mark on its line; of the marks after o or
+    # g that pair with it, the last closes it (0.8.0: ["ma'no", "va", "bog'"]).
+    assert [m.group() for m in _words("'ma'no' va bog'", closing=True)] == ["ma'no'", "va", "bog"]
     assert [m.group() for m in _words("'ma'no' va bog'")] == ["ma'no'", "va", "bog'"]
 
 
 def test_normalize_apostrophes_keeps_a_closing_quote():
     assert normalize_apostrophes("‘ma’no’") == "‘maʼno’"
     assert normalize_apostrophes("'ma'no'", "ascii") == "'ma'no'"
-    assert normalize_apostrophes("'bog' va bog'") == "'bog' va bogʻ"
+    assert normalize_apostrophes("'bog' va bog'") == "'bogʻ va bog'"  # 0.9.0 (0.8.0: "'bog' va bogʻ")
     assert normalize_apostrophes("'bog''") == "'bogʻ'"
     assert normalize_apostrophes("(to'g'ri')") == "(toʻgʻri')"
 
@@ -179,7 +183,7 @@ def test_from_cyrillic_the_rule_is_not_read():
 
 def test_migration_report_and_apply_spelling():
     report = migration_report("'bog' va bog'")
-    assert report["result"] == "'bog' va boğ"
+    assert report["result"] == "'boğ va bog'"  # 0.9.0: the last mark closes (0.8.0: "'bog' va boğ")
     assert (report["words"], report["changed"]) == (3, 1)
     words = WordList(["aʼzo"])
     assert apply_spelling("'azo'", words, tutuq_min_length=3)[0] == "'aʼzo'"
@@ -234,6 +238,10 @@ NOT_NAMES = [
 ]
 
 
+#: The names of proper-names.tsv at 0.8.0; 0.9.0 has 20 more.
+NAMES_0_8_0 = ("Botsvana", "Montserrat", "San-Tome va Prinsipi", "Sent-Kits va Nevis")
+
+
 def _without_names() -> Lexicon:
     """The table of 0.7.0: the stems and prefixes of lexicon=True, no names."""
     from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
@@ -264,7 +272,9 @@ def test_the_table_of_names():
         tuple(line.split("\t")[:2])
         for line in (PLACES / "proper-names.tsv").read_text(encoding="utf-8").splitlines()[2:]
     ]
-    assert builtin().names == tuple(rows) and len(rows) == 4
+    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py).
+    assert builtin().names == tuple(rows) and len(rows) == 24
+    assert set(NAMES_0_8_0) <= {latin for latin, _ in rows}
     table = Lexicon("", "test", (), [("Botsvana", "Ботсвана")])
     assert table.names == (("Botsvana", "Ботсвана"),) and len(table) == 0
     assert convert("Botsvanada", LATIN_1995, CYRILLIC, lexicon=table) == "Ботсванада"
@@ -677,7 +687,8 @@ def _golden(name: str) -> dict:
 
 def test_the_new_golden_inputs():
     cases = _golden("inputs.json")["cases"]
-    new = [case for case in cases if int(case["id"][1:]) > 1276]
+    # The inputs of 0.8.0, c1277-c1300; 0.9.0 adds more after them (test_changes_0_9_0.py).
+    new = [case for case in cases if 1276 < int(case["id"][1:]) <= 1300]
     assert [case["id"] for case in new] == [f"c{n}" for n in range(1277, 1301)]
     assert {tag: sum(tag in case["tags"] for case in new) for tag in NEW_GOLDEN_TAGS} == NEW_GOLDEN_TAGS
 
@@ -722,7 +733,11 @@ def test_the_new_golden_fields():
 
 def test_the_classifier_check():
     """classifier-check.tsv: the four ts-or-s rows are now the official
-    Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same."""
+    Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same.
+    The 20 rows of the names that 0.9.0 adds, none of them the same at
+    0.8.0, are left to test_changes_0_9_0.py (245 same)."""
+    later = {latin.upper() for latin, _ in builtin().names} - {latin.upper() for latin in NAMES_0_8_0}
+    assert len(later) == 20
     header, same = None, 0
     for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
@@ -732,6 +747,8 @@ def test_the_classifier_check():
             header = fields
             continue
         row = dict(zip(header, fields))
+        if row["latin"].upper() in later:
+            continue
         got = convert(row["latin"], LATIN_1995, CYRILLIC)
         if row["class"] == "ts-or-s":
             assert got == row["cyrillic_official"].upper() == got.upper(), row

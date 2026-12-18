@@ -102,7 +102,9 @@ test("B: the six marks and what may follow", () => {
   for (const mark of QUOTE_MARKS) assert.ok(APOSTROPHE_VARIANTS.includes(mark));
   for (const mark of QUOTE_MARKS) {
     for (const after of ["", " ", ",", ".", "!", "?", ")", "»", ":", "\n", "\u{A0}"]) {
-      assert.equal(convert(`'bog${mark}${after}`, LATIN_1995, CYRILLIC), `'бог${mark}${after}`);
+      // 0.9.0: in Cyrillic a closing ʻ or ʼ after ' is ' (changes-0.9.0.test.js).
+      const closing = "ʻʼ".includes(mark) ? "'" : mark;
+      assert.equal(convert(`'bog${mark}${after}`, LATIN_1995, CYRILLIC), `'бог${closing}${after}`);
       assert.equal(convert(`${mark}bog'${after}`, LATIN_1995, CYRILLIC), `${mark}бог'${after}`);
     }
     for (const after of [...APOSTROPHE_VARIANTS, "5", "+", "x"]) {
@@ -122,14 +124,16 @@ test("B: the closing quote helper", () => {
   // Code points beside the marks: an astral space-like letter is not a space.
   assert.ok(!closingQuote("\u{1D400}'bog' y", 3, 7));
   assert.ok(closingQuote("'bog'\u{1F600}".slice(0, 5), 1, 5));
-  assert.deepEqual(words("'ma'no' va bog'", true).map((m) => m[0]), ["ma'no", "va", "bog'"]);
+  // 0.9.0: the quote pairs with its closing mark on its line; of the marks after o or g
+  // that pair with it, the last closes it (0.8.0: ["ma'no", "va", "bog'"]).
+  assert.deepEqual(words("'ma'no' va bog'", true).map((m) => m[0]), ["ma'no'", "va", "bog"]);
   assert.deepEqual(words("'ma'no' va bog'").map((m) => m[0]), ["ma'no'", "va", "bog'"]);
 });
 
 test("B: normalizeApostrophes keeps a closing quote", () => {
   assert.equal(normalizeApostrophes("‘ma’no’"), "‘maʼno’");
   assert.equal(normalizeApostrophes("'ma'no'", "ascii"), "'ma'no'");
-  assert.equal(normalizeApostrophes("'bog' va bog'"), "'bog' va bogʻ");
+  assert.equal(normalizeApostrophes("'bog' va bog'"), "'bogʻ va bog'"); // 0.9.0 (0.8.0: "'bog' va bogʻ")
   assert.equal(normalizeApostrophes("'bog''"), "'bogʻ'");
   assert.equal(normalizeApostrophes("(to'g'ri')"), "(toʻgʻri')");
 });
@@ -151,7 +155,7 @@ test("B: from Cyrillic the rule is not read", () => {
 
 test("B: migrationReport, toLatin, toCyrillic and toAscii", () => {
   const report = migrationReport("'bog' va bog'");
-  assert.equal(report.result, "'bog' va boğ");
+  assert.equal(report.result, "'boğ va bog'"); // 0.9.0: the last mark closes (0.8.0: "'bog' va boğ")
   assert.deepEqual([report.words, report.changed], [3, 1]);
   assert.equal(toCyrillic("'bog'"), "'бог'");
   assert.equal(toLatin("'bog'"), "'bog'");
@@ -195,6 +199,9 @@ const NOT_NAMES = [
   ["Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"],
 ];
 
+// The names of proper-names.tsv at 0.8.0; 0.9.0 has 20 more.
+const NAMES_0_8_0 = ["Botsvana", "Montserrat", "San-Tome va Prinsipi", "Sent-Kits va Nevis"];
+
 /** The table of 0.7.0: the stems and prefixes of ./lexicon.js, no names. */
 function withoutNames() {
   const entries = lexicon
@@ -227,7 +234,9 @@ test("C: the table of names", () => {
     .filter(Boolean)
     .map((line) => line.split("\t").slice(0, 2));
   assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
-  assert.equal(rows.length, 4);
+  // 0.9.0: 24 names, the four of 0.8.0 among them (changes-0.9.0.test.js).
+  assert.equal(rows.length, 24);
+  for (const name of NAMES_0_8_0) assert.ok(rows.some(([latin]) => latin === name), name);
   const table = new Lexicon("", "test", [], [["Botsvana", "Ботсвана"]]);
   assert.deepEqual(table.names.map((pair) => [...pair]), [["Botsvana", "Ботсвана"]]);
   assert.equal(table.size, 0);
@@ -242,6 +251,11 @@ test("C: the table of names", () => {
 });
 
 test("C: the classifier check, 221 -> 225 same", () => {
+  // The 20 rows of the names that 0.9.0 adds, none of them the same at 0.8.0,
+  // are left to changes-0.9.0.test.js (245 same).
+  const earlier = new Set(NAMES_0_8_0.map((name) => name.toUpperCase()));
+  const later = new Set(lexicon.names.map(([latin]) => latin.toUpperCase()).filter((name) => !earlier.has(name)));
+  assert.equal(later.size, 20);
   let header = null;
   let same = 0;
   for (const line of readFileSync(new URL("classifier-check.tsv", PLACES), "utf8").split("\n")) {
@@ -252,6 +266,7 @@ test("C: the classifier check, 221 -> 225 same", () => {
       continue;
     }
     const row = Object.fromEntries(header.map((name, i) => [name, fields[i]]));
+    if (later.has(row.latin.toUpperCase())) continue;
     const got = convert(row.latin, LATIN_1995, CYRILLIC, { lexicon });
     if (row.class === "ts-or-s") assert.equal(got, row.cyrillic_official.toUpperCase(), row.latin);
     else assert.equal(got, row.cyrillic_0_7_0, row.latin);

@@ -78,6 +78,10 @@ c1187	Toșkent	Тошкент
 c1196	XXI asr Toşkentda	ХХИ аср Тошкентда
 c1221	Toşkentda 2026-yil 1-sentabr	Тошкентда 2026-йил 1-сентабр
 c1250	V–VI asrlar, I bölim, I çorak	В–ВИ асрлар, И бўлим, И чорак
+c1304	Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga	Полша, Швейсарияда, Шпицберген ва Ян-Маен, Херд ва Макдоналдга
+c1316	Iași	Иаши
+c1317	Botoșani okrugi	Ботошани округи
+c1318	Köln va Toshkent	Кўлн ва Тосҳкент
 dc0001	a	а
 dc0002	A	А
 dc0003	baxt	бахт
@@ -686,7 +690,7 @@ dc1279	U 'tog' dedi va 'bog'!	У 'тог' деди ва 'бог'!
 dc1280	('bog') ['Tog'] {'o'}	('бог') ['Тог'] {'о'}
 dc1281	ʼbogʻ, `bog`, 'BOG'.	ъбогʻ, `бог`, 'БОГ'.
 dc1282	'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani	'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани
-dc1283	boğ toğ. 'Bu boğ	боғ тоғ. 'Бу боғ
+dc1283	boğ toğ. 'Bu bog'	боғ тоғ. 'Бу бог'
 dc1284	x 'boğ x 'boğ "'boğ"	х 'боғ х 'боғ "'боғ"
 dc1285	Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи
 dc1286	BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ
@@ -701,3 +705,17 @@ dc1297	Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Опер�
 dc1298	syezd, myelin, obyektiv, Facebook	сезд, мелин, обектив, Фаcебоок
 dc1299	Albom, sentabr, bulyon, mebel	Албом, сентабр, булён, мебел
 dc1300	Obyekt, Botsvana, 'bog' va funksiya	Обект, Боцвана, 'бог' ва функсия
+dc1301	Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA	Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ
+dc1302	Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan	Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван
+dc1303	Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.	Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.
+dc1305	malta va polşa, Polşax	малта ва полша, Полшах
+dc1306	'bogʻ dedi	'богʻ деди
+dc1307	‘maʼnoʻ, ’togʻ va `togʻ	‘маъноʻ, ’тогʻ ва `тогʻ
+dc1308	ʻbogʻ, boğ va 'bogʼ.	ʻбогʻ, боғ ва 'богъ.
+dc1309	2017-yil 25-dekabrdagi	2017-йил 25-декабрдаги
+dc1310	1991-yil 1-sentabr	1991-йил 1-сентабр
+dc1311	'Soğ böl' dedi	'Соғ бўл' деди
+dc1312	'Yaxşi böling' dedi	'Яхши бўлинг' деди
+dc1313	‘Soğ böling’ dedi	‘Соғ бўлинг’ деди
+dc1314	«'Soğ böling' dedi»	«'Соғ бўлинг' деди»
+dc1315	'Soğ böling' dedi.\n'Boğ' dedi	'Соғ бўлинг' деди.\n'Боғ' деди

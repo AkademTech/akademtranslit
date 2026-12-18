@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 import pickle
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -800,10 +801,25 @@ CHANGED_BY_0_5_0 = [
     "c0872", "c0949", "c0950", "c0951", "c0952", "c0980", "c0991", "c1031", "c1032", "c1033",
 ]
 
+# The golden inputs among c0001-c1139 whose conversion 0.9.0 changes
+# (tests/test_changes_0_9_0.py, G): read from latin_1995, a word with a
+# letter that the 1995 alphabet has not -- ö ğ ş ç, and ō ǒ, also typed as o
+# and U+0308 -- comes out as it is. c1139 is in CHANGED_BY_WORD_LEVEL_AUTO
+# too, and so are both of CHANGED_BY_NFC.
+CHANGED_BY_0_9_0 = [
+    "c0257", "c0258", "c0261", "c0262", "c0265", "c0266", "c0269", "c0270", "c0273", "c0274",
+    "c0275", "c0279", "c0280", "c0283", "c0292", "c0299", "c0302", "c0313", "c0324", "c0328",
+    "c0336", "c0453", "c0466", "c0580", "c0581", "c0636", "c0652", "c0653", "c0719", "c0722",
+    "c0723", "c0726", "c0729", "c0733", "c0737", "c0739", "c0740", "c0742", "c0743", "c0871",
+    "c1069", "c1070", "c1071", "c1072", "c1073", "c1074", "c1075", "c1076", "c1077", "c1078",
+    "c1079", "c1080", "c1081", "c1082", "c1083", "c1084", "c1086", "c1087", "c1088", "c1089",
+    "c1090", "c1091", "c1092", "c1103", "c1139",
+]
+
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
 # CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES,
-# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1 and CHANGED_BY_0_5_0, from
+# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1, CHANGED_BY_0_5_0 and CHANGED_BY_0_9_0, from
 # golden-0.3.0.json at that commit, as {id: {field: output}} in the golden
 # files' canonical JSON. (0.3.0 to 0.4.1 give the same on these inputs with
 # protect=False; that is how the value was taken when
@@ -811,19 +827,19 @@ CHANGED_BY_0_5_0 = [
 # alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
 # added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
 # 0.4.1, when CHANGED_BY_0_5_0 was, and when it took the four words with
-# other Latin letters.)
-BEFORE_PROTECTION_SHA256 = "c3f3c2367ee7a64f68326dcde5232dcdaacadf96d4219070e00d4bfdb85b552b"
+# other Latin letters, and again, from 0.8.0, when CHANGED_BY_0_9_0 was.)
+BEFORE_PROTECTION_SHA256 = "dbc991c56abbce0c31ddd3a5c41a44ba2a78b8e6be82833ddbe46e73a2bb3487"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
 # but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
 # value was taken from 0.4.1 on the other five when 0.5.0 changed them.
 CASE_UNITS_SHA256 = "848ff4cb3855b4d7e30e1f65aed877dd13375d6967b6f0eac025d30cbfd581c0"
 
-# The same on CHANGED_BY_WORD_LEVEL_AUTO, after word-level auto.
-WORD_LEVEL_AUTO_SHA256 = "4fff68422384a9821c039e91ccb5c6c98aa32cdec7f6855545d2ba50f073ddce"
-
-# The same on CHANGED_BY_NFC, after the text is composed.
-NFC_SHA256 = "dc141f9ede1bf9346033c6f3cdde36e07d017f62e89ee2ac6872ad2c45acc09b"
+# The same on CHANGED_BY_WORD_LEVEL_AUTO, after word-level auto, but for c1139,
+# which CHANGED_BY_0_9_0 changes again: the value was taken from 0.8.0 on the
+# other two when 0.9.0 changed it. (CHANGED_BY_0_9_0 changes both of
+# CHANGED_BY_NFC again; their output, composed, is in CHANGES_0_9_0_SHA256.)
+WORD_LEVEL_AUTO_SHA256 = "a38d12db33be4a908e26034c5089bd359a52cb125d5050d16707342051a168f0"
 
 # The same on CHANGED_BY_0_3_2_RULES, after the rules of 0.3.2.
 RULES_0_3_2_SHA256 = "31be906dc1f93bb2077945e249cd6433988b99c375bf648517e0a86067361d79"
@@ -836,6 +852,9 @@ CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0
 
 # The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0.
 CHANGES_0_5_0_SHA256 = "bb709e36cc4e709d0a20a75f13a40c5bde6871350f03d6b0579062f73cc732c4"
+
+# The same on CHANGED_BY_0_9_0, with the rules of 0.9.0.
+CHANGES_0_9_0_SHA256 = "8db56bab87aad20d48f116adc7bb860b75516c9b44a0f4c94440262c429d8ae5"
 
 
 def _golden_cases_before_protection():
@@ -855,7 +874,7 @@ def _protect_false_sha256(cases):
 def test_protect_false_gives_the_output_from_before_protection():
     changed = (
         CHANGED_BY_CASE_UNITS + CHANGED_BY_WORD_LEVEL_AUTO + CHANGED_BY_NFC + CHANGED_BY_0_3_2_RULES
-        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0
+        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0 + CHANGED_BY_0_9_0
     )
     cases = [case for case in _golden_cases_before_protection() if case["id"] not in changed]
     assert _protect_false_sha256(cases) == BEFORE_PROTECTION_SHA256
@@ -869,15 +888,22 @@ def test_protect_false_on_the_inputs_whose_case_units_changed():
 
 
 def test_protect_false_on_the_inputs_that_word_level_auto_changed():
-    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_WORD_LEVEL_AUTO]
-    assert [case["id"] for case in cases] == CHANGED_BY_WORD_LEVEL_AUTO
+    ids = [case_id for case_id in CHANGED_BY_WORD_LEVEL_AUTO if case_id not in CHANGED_BY_0_9_0]
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in ids]
+    assert [case["id"] for case in cases] == ids == ["c0338", "c1037"]
     assert _protect_false_sha256(cases) == WORD_LEVEL_AUTO_SHA256
 
 
 def test_protect_false_on_the_inputs_that_nfc_changed():
-    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_NFC]
-    assert [case["id"] for case in cases] == CHANGED_BY_NFC
-    assert _protect_false_sha256(cases) == NFC_SHA256
+    """Both are read composed, and 0.9.0 changes both again (o and U+0308 are ö,
+    foreign when read from latin_1995): CHANGES_0_9_0_SHA256 has their output."""
+    assert set(CHANGED_BY_NFC) <= set(CHANGED_BY_0_9_0)
+    for case in _golden_cases_before_protection():
+        if case["id"] in CHANGED_BY_NFC:
+            composed = unicodedata.normalize("NFC", case["text"])
+            assert composed != case["text"]
+            for func in CONVERSION_FIELDS.values():
+                assert func(case["text"], protect=False) == func(composed, protect=False)
 
 
 def test_protect_false_on_the_inputs_that_the_rules_of_0_3_2_changed():
@@ -902,6 +928,12 @@ def test_protect_false_on_the_inputs_that_0_5_0_changed():
     cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_5_0]
     assert [case["id"] for case in cases] == CHANGED_BY_0_5_0
     assert _protect_false_sha256(cases) == CHANGES_0_5_0_SHA256
+
+
+def test_protect_false_on_the_inputs_that_0_9_0_changed():
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_9_0]
+    assert [case["id"] for case in cases] == CHANGED_BY_0_9_0
+    assert _protect_false_sha256(cases) == CHANGES_0_9_0_SHA256
 
 
 def test_protection_changes_only_the_inputs_with_a_protected_span():

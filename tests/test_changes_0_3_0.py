@@ -117,10 +117,12 @@ def test_latin_2026_to_latin_2026_writes_the_draft_glyphs_as_o_umlaut(text, expe
     assert convert(text, source=LATIN_2026, target=LATIN_2026) == expected
 
 
-def test_latin_1995_to_latin_2026_writes_the_draft_glyphs_as_o_umlaut():
-    """The source is given as latin_1995, but the text has a draft glyph."""
-    assert convert(O_MACRON + "zbek", source=LATIN_1995, target=LATIN_2026) == "özbek"
-    assert convert(O_CARON + "zbek", source=LATIN_1995, target=LATIN_2026) == "özbek"
+def test_latin_1995_to_latin_2026_keeps_a_word_with_a_draft_glyph():
+    """The source is given as latin_1995, but the text has a draft glyph: since
+    0.9.0 the 1995 alphabet has not that letter, so the word is foreign and
+    comes out as it is (0.3.0 to 0.8.0 wrote özbek)."""
+    assert convert(O_MACRON + "zbek", source=LATIN_1995, target=LATIN_2026) == O_MACRON + "zbek"
+    assert convert(O_CARON + "zbek", source=LATIN_1995, target=LATIN_2026) == O_CARON + "zbek"
 
 
 @pytest.mark.parametrize("text,expected", DRAFT_GLYPH_CASES)
@@ -144,10 +146,12 @@ def test_a_given_latin_1995_source_is_kept_when_the_target_is_not_2026():
     """Neither side is latin_2026, so the glyph is not read as ö.
 
     The caller said the text is latin_1995, and in latin_1995 ō is not a letter;
-    the source they give wins over what the text looks like.
+    the source they give wins over what the text looks like. Since 0.9.0 the
+    whole word is foreign, and comes out as it is to Cyrillic too (0.3.0 to
+    0.8.0: ō + збек, two alphabets in one word).
     """
     assert convert(O_MACRON + "zbek", source=LATIN_1995, target=LATIN_1995) == O_MACRON + "zbek"
-    assert convert(O_MACRON + "zbek", source=LATIN_1995, target=CYRILLIC) == O_MACRON + "збек"
+    assert convert(O_MACRON + "zbek", source=LATIN_1995, target=CYRILLIC) == O_MACRON + "zbek"
 
 
 # --- one Cyrillic range: U+0400-U+052F everywhere ------------------------------

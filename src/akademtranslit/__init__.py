@@ -46,8 +46,9 @@ from .rules import (
     STEM_SUFFIXES,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
-    _closing_quote,
+    _closing_quotes,
     _names_a_letter,
+    cyrillic_closing_mark,
     _roman_series_member,
     _words,
     apply_case,
@@ -56,6 +57,7 @@ from .rules import (
     cyrillic_word_to_latin_1995,
     dates,
     e_prefix,
+    foreign_in_latin_1995,
     foreign_word,
     is_roman_numeral,
     latin_1995_word_to_2026,
@@ -90,7 +92,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "CYRILLIC",
@@ -387,14 +389,17 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     A name is found whole, its words read as Latin, as the table writes them
     -- first letters capital -- or all in capitals, with the separators
     between them; the last word may have Uzbek suffixes after it
-    (``Botsvanada``). The names of more words are tried first, and the
-    words of one name are not looked at again."""
+    (``Botsvanada``). When its first word is read as ``latin_2026``, the
+    name is found as ``latin_2026`` writes it (0.9.0): ``Polşa``, not
+    ``Polsha``, whose ``sh`` is then s and h. The names of more words are
+    tried first, and the words of one name are not looked at again."""
     found: dict = {}
     count = len(matches)
     i = 0
     while i < count:
         word = matches[i].group()
-        for words, separators, cyrillic, capitals in table.name_forms(word[:1]):
+        script = LATIN_2026 if source_of(word) == LATIN_2026 else LATIN_1995
+        for words, separators, cyrillic, capitals in table.name_forms(word[:1], script):
             size = len(words)
             if i + size > count:
                 continue
@@ -464,6 +469,14 @@ def _fold(fold) -> bool:
     raise TypeError(f"fold must be True or False, not {fold!r}")
 
 
+def _dates(write_dates) -> bool:
+    """The ``dates`` argument of :func:`convert`, :func:`convert_detailed`,
+    :func:`to_latin` and :func:`to_cyrillic` (0.9.0): ``True`` or ``False``."""
+    if write_dates is True or write_dates is False:
+        return write_dates
+    raise TypeError(f"dates must be True or False, not {write_dates!r}")
+
+
 def convert(
     text: str,
     source: str = "auto",
@@ -473,6 +486,7 @@ def convert(
     lexicon=True,
     fold=False,
     skip_russian=False,
+    dates=True,
 ) -> str:
     """Convert ``text`` from one orthography to another.
 
@@ -502,6 +516,13 @@ def convert(
 
     >>> convert("2026 yil", source="latin_1995", target="latin_2026")
     '2026 yil'
+
+    ``dates=False`` (0.9.0) keeps the separator as the source has it in the
+    other script too, for a letter-for-letter conversion of an official
+    text; the default, ``True``, writes it as above:
+
+    >>> convert("2017 йил 25 декабрдаги", target="latin_1995", dates=False)
+    '2017 yil 25 dekabrdagi'
 
     URLs, e-mail addresses, DOIs, placeholders, markup, file paths and tokens
     such as ``pH`` and ``SpO2`` come out byte for byte (see
@@ -545,6 +566,15 @@ def convert(
     show its orthography (``Google``) stays as it is. :func:`detect_script`
     still reads the text as a whole.
 
+    A word with a Latin letter that Uzbek does not have (``w``, ``c`` outside
+    ``ch``, ``ó``, ``ă``...) is foreign and comes out as it is (0.5.0); so
+    does, read from ``latin_1995`` and not ``"auto"``, a word with a letter
+    that the 1995 alphabet does not have: ``ö ğ ş ç``, o with macron or
+    caron, s with comma below (0.9.0):
+
+    >>> convert("Köln va Toshkent", source="latin_1995", target="cyrillic")
+    'Köln ва Тошкент'
+
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
     all come out as ``oʻzbek``. That makes the function idempotent and makes its
@@ -582,16 +612,18 @@ def convert(
     >>> convert(text, target="latin_2026", skip_russian=True)
     'Yiğiliş böldi. Мы ещё не закончили работу.'
     """
-    source, target, settings, table, fold, skip_russian = _arguments(
-        source, target, protect, lexicon, fold, skip_russian
+    source, target, settings, table, fold, skip_russian, write_dates = _arguments(
+        source, target, protect, lexicon, fold, skip_russian, dates
     )
-    return _convert_text(text, source, target, settings, table, True, fold, skip_russian)
+    return _convert_text(
+        text, source, target, settings, table, True, fold, skip_russian, write_dates=write_dates
+    )
 
 
-def _arguments(source, target, protect, lexicon, fold, skip_russian) -> tuple:
+def _arguments(source, target, protect, lexicon, fold, skip_russian, write_dates) -> tuple:
     """The arguments of :func:`convert` and :func:`convert_detailed`, read:
-    ``(source, target, settings, table, fold, skip_russian)``. Called by
-    them alone, so that a warning points at the line that called them."""
+    ``(source, target, settings, table, fold, skip_russian, dates)``. Called
+    by them alone, so that a warning points at the line that called them."""
     if source not in SCRIPTS and source != "auto":
         source = _orthography(
             source,
@@ -602,7 +634,10 @@ def _arguments(source, target, protect, lexicon, fold, skip_russian) -> tuple:
         target = _orthography(
             target, f"unknown target script: {target!r}; expected one of {SCRIPTS}", stacklevel=3
         )
-    return source, target, _settings(protect), _lexicon(lexicon), _fold(fold), _skip_russian(skip_russian)
+    return (
+        source, target, _settings(protect), _lexicon(lexicon), _fold(fold), _skip_russian(skip_russian),
+        _dates(write_dates),
+    )
 
 
 def convert_detailed(
@@ -614,6 +649,7 @@ def convert_detailed(
     lexicon=True,
     fold=False,
     skip_russian=False,
+    dates=True,
 ) -> list:
     """:func:`convert`, a piece at a time, with how sure each piece is (0.8.0).
 
@@ -648,11 +684,11 @@ def convert_detailed(
     >>> word.source, word.result, word.reasons, word.alternatives
     ("bog'", "бог'", ('closing-quote',), ('боғ',))
     """
-    source, target, settings, table, fold, skip_russian = _arguments(
-        source, target, protect, lexicon, fold, skip_russian
+    source, target, settings, table, fold, skip_russian, write_dates = _arguments(
+        source, target, protect, lexicon, fold, skip_russian, dates
     )
     records: list = []
-    _convert_text(text, source, target, settings, table, True, fold, skip_russian, records)
+    _convert_text(text, source, target, settings, table, True, fold, skip_russian, records, write_dates)
     return records
 
 
@@ -674,19 +710,26 @@ def _convert_text(
     fold: bool = False,
     skip_russian: bool = False,
     records=None,
+    write_dates: bool = True,
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
     :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
     or ``None``. ``keep_foreign`` keeps a word with a letter that Uzbek Latin
     does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
-    ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
+    ``ó``...), read as Latin, as it is (0.5.0), and, when ``source`` is
+    ``latin_1995``, a word with a letter the 1995 alphabet has not
+    (:func:`~akademtranslit.rules.foreign_in_latin_1995`: ``ö ğ ş ç``, o with
+    macron, o with caron, s with comma below; 0.9.0); :func:`validate` passes
     ``False``, and so suggests what it suggested before. ``fold`` runs
     :func:`fold_homoglyphs` on the text between the protected spans, and
     ``skip_russian`` keeps the passages of :func:`russian_spans` as they are
     when ``source`` is Cyrillic or ``"auto"`` (both 0.8.0). ``records``, a
     list or ``None``, gets the :class:`Word` records of
-    :func:`convert_detailed`, whose results join to the output (0.8.0)."""
+    :func:`convert_detailed`, whose results join to the output (0.8.0).
+    ``write_dates``, the ``dates`` argument of :func:`convert`, runs
+    :func:`~akademtranslit.rules.dates` on each converted piece (0.9.0:
+    ``False`` does not)."""
     if not text:
         return text
 
@@ -715,8 +758,21 @@ def _convert_text(
     to_cyrillic = target == CYRILLIC
     # The official names of the table, before its stems and the rules (0.8.0).
     names = to_cyrillic and table is not None and bool(table.names)
-    # A quote that closes a word after o or g, from Latin and auto (0.8.0).
+    # A quote that closes a word after o or g, from Latin and auto (0.8.0);
+    # to Cyrillic, a closing ʻ or ʼ is written by the mark that opens the
+    # word (0.9.0).
     closing = source != CYRILLIC
+    closing_marks = closing and to_cyrillic
+    # Read from latin_1995 (not auto), a word with a letter the 1995 alphabet has
+    # not -- ö ğ ş ç and their other forms -- is foreign too (0.9.0).
+    not_1995 = source == LATIN_1995
+
+    def _foreign(word: str, script: str) -> bool:
+        """True if ``word``, read in ``script``, comes out as it is: it is
+        read as Latin and is foreign (keep_foreign)."""
+        if not keep_foreign or script == CYRILLIC:
+            return False
+        return foreign_word(word) or (not_1995 and foreign_in_latin_1995(word))
 
     def _word(match, numeral: bool) -> tuple:
         """``(output, ruled)``: the word converted, and whether the rules
@@ -740,12 +796,13 @@ def _convert_text(
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
                 return suffixed[0] + map_word(suffixed[1], transforms[script]), False
-            if keep_foreign and foreign_word(word):
+            if _foreign(word, script):
                 return word, False
             return month_soft_sign(word, map_word(word, transforms[script])), True
-        if keep_foreign and script != CYRILLIC and foreign_word(word):
+        if _foreign(word, script):
             # A word with c, w or another letter Uzbek does not have, read
-            # as Latin, is not Uzbek (0.5.0).
+            # as Latin, is not Uzbek (0.5.0); nor, read from latin_1995, one
+            # with a letter the 1995 alphabet has not (0.9.0).
             return word, False
         return map_word(word, transforms[script]), True
 
@@ -756,14 +813,20 @@ def _convert_text(
         # or a day of the month, as the target writes it, before a word read
         # in the other script; crossed holds where those words start in out.
         # segments, a list or None, gets each word for convert_detailed.
+        # mark, if not None, is the closing quote of the word before as
+        # Cyrillic writes it: the first character of the text after it.
         out = []
         crossed = set()
         size = last = 0
+        mark = None
+        closes = _closing_quotes(piece)
         matches = list(_words(piece, closing=closing))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         named = _proper_names(piece, matches, table, source_of) if names else {}
         for index, match in enumerate(matches):
             between = piece[last:match.start()]
+            if mark is not None:
+                between, mark = mark + between[1:], None
             ruled = False
             if index in named:
                 cyrillic, rest = named[index]
@@ -777,8 +840,16 @@ def _convert_text(
             last = match.end()
             if segments is not None:
                 segments.append((match, word, index in named, ruled))
-        out.append(piece[last:])
-        return dates("".join(out), target, crossed)
+            if closing_marks and last < len(piece) and closes(match.start(), last + 1):
+                # The character before the word is the opening mark of a quote of one
+                # word; a closing ʻ or ʼ of several words pairs only with the same ʻ or
+                # ʼ (rules.QUOTE_PAIRS), which stays, as it does here (0.9.0).
+                mark = cyrillic_closing_mark(piece[match.start() - 1], piece[last])
+        tail = piece[last:]
+        if mark is not None:
+            tail = mark + tail[1:]
+        out.append(tail)
+        return dates("".join(out), target, crossed) if write_dates else "".join(out)
 
     if records is None:
         return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
@@ -789,7 +860,7 @@ def _convert_text(
     def _other_reading(word: str, script: str) -> str:
         """``word`` converted as one word read in ``script``, as _word's
         rules and table convert it: the reading of a closing quote as oʻ."""
-        if script != CYRILLIC and keep_foreign and foreign_word(word):
+        if _foreign(word, script):
             return word
         converted = map_word(word, transforms[script])
         return month_soft_sign(word, converted) if to_cyrillic and script != CYRILLIC else converted
@@ -820,6 +891,7 @@ def _convert_text(
         then joined where NFC changed the text so that each starts and ends
         where ``text`` can be cut."""
         composed = unicodedata.normalize("NFC", text[a:b]) if fold else piece
+        closes = _closing_quotes(piece)
         local = []
         last = size = 0
         for match, word, named_, ruled in segments:
@@ -831,13 +903,15 @@ def _convert_text(
             local.append([start, end, converted[size:size + len(word)], reasons, alternatives])
             size += len(word)
             last = end
-            if closing and end < len(piece) and _closing_quote(piece, start, end + 1):
+            if closing and end < len(piece) and closes(start, end + 1):
                 # The closing mark goes with the word: its other reading is oʻ or gʻ.
+                # The other forms end in the mark as the result writes it (to
+                # Cyrillic, by the mark that opens the word; 0.9.0).
                 mark = piece[end]
                 record = local[-1]
                 record[1] += 1
                 record[2] += converted[size]
-                record[4] = [other + mark for other in record[4]]
+                record[4] = [other + converted[size] for other in record[4]]
                 record[4].insert(0, _other_reading(match.group() + mark, source_of(match.group())))
                 record[3].add(_detailed.CLOSING_QUOTE)
                 size += 1
@@ -859,13 +933,16 @@ def _convert_text(
     return "".join(out)
 
 
-def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False) -> str:
+def to_latin(
+    text: str, variant: str = LATIN_2026, *, protect=True, fold=False, skip_russian=False, dates=True
+) -> str:
     """Convert ``text`` to Latin, in ``variant`` (default: the 2026 alphabet).
 
     Accepts Cyrillic or either Latin orthography as input, so it doubles as the
     1995 -> 2026 migration function. ``variant`` may also be a language tag
     for a Latin orthography (``uz-Latn-1995``, ``uz-Latn-2026``). ``protect``,
-    ``fold`` and ``skip_russian`` (both 0.8.0) are as for :func:`convert`.
+    ``fold`` and ``skip_russian`` (both 0.8.0) and ``dates`` (0.9.0) are as
+    for :func:`convert`.
 
     >>> to_latin("Мирзо Улуғбек")
     'Mirzo Uluğbek'
@@ -885,15 +962,18 @@ def to_latin(text: str, variant: str = LATIN_2026, *, protect=True, fold=False, 
                 f"expected {LATIN_1995!r} or {LATIN_2026!r}, or a tag for one of them"
             )
         variant = script
-    return convert(text, source="auto", target=variant, protect=protect, fold=fold, skip_russian=skip_russian)
+    return convert(
+        text, source="auto", target=variant, protect=protect, fold=fold, skip_russian=skip_russian, dates=dates
+    )
 
 
-def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:
+def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False, dates=True) -> str:
     """Convert ``text`` to Cyrillic from either Latin orthography.
 
     ``lexicon`` is as for :func:`convert`: ``True`` (the default) uses the
     table of stems the letters cannot tell, ``False`` the rules alone.
-    ``protect`` and ``fold`` (0.8.0) are as for :func:`convert` too.
+    ``protect``, ``fold`` (0.8.0) and ``dates`` (0.9.0) are as for
+    :func:`convert` too.
 
     >>> to_cyrillic("Abu Rayhon Beruniy")
     'Абу Райҳон Беруний'
@@ -902,7 +982,7 @@ def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False) -> str:
     >>> to_cyrillic("kompyuterlar"), to_cyrillic("kompyuterlar", lexicon=False)
     ('компьютерлар', 'компютерлар')
     """
-    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon, fold=fold)
+    return convert(text, source="auto", target=CYRILLIC, protect=protect, lexicon=lexicon, fold=fold, dates=dates)
 
 
 _NO_MARKS = str.maketrans("", "", "".join(APOSTROPHE_VARIANTS))

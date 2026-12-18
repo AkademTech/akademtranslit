@@ -656,3 +656,15 @@ prinsipi, Prinsipi, botsvana, San-Tome Va Prinsipi, Sent Kits va Nevis	прин�
 Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Операция, функсия, декомпрессия, конверсия, сертификация
 syezd, myelin, obyektiv, Facebook	сезд, мелин, обектив, Фаcебоок
 Obyekt, Botsvana, 'bog' va funksiya	Обект, Боцвана, 'боғ ва функсия
+Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA	Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ
+Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan	Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван
+Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.	Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.
+malta va polsha, Polshax	малта ва полша, Полшах
+'bogʻ dedi	'боғ деди
+‘maʼnoʻ, ’togʻ va `togʻ	‘маънў, ’тоғ ва `тоғ
+ʻbogʻ, bogʻ va 'bogʼ.	ʻбоғ, боғ ва 'боғ.
+1991-yil 1-sentabr	1991-йил 1-сентабр
+'Sogʻ boʻl' dedi	'Соғ бўл' деди
+'Yaxshi boʻling' dedi	'Яхши бўлинғ деди
+‘Sogʻ boʻling’ dedi	‘Соғ бўлинғ деди
+«'Sogʻ boʻling' dedi»	«'Соғ бўлинғ деди»

@@ -31,13 +31,16 @@ const NAMES = {
   LATIN_2026: "LATIN_2026",
   LATIN_2026_ALPHABET: "LATIN_2026_ALPHABET",
   Protect: "Protect",
+  REASONS: "REASONS",
   REFORM_PAIRS: "REFORM_PAIRS",
   RULES_VERSION: "RULES_VERSION",
   SCRIPTS: "SCRIPTS",
   TURNED_COMMA: "TURNED_COMMA",
   TUTUQ: "TUTUQ",
+  Word: "Word",
   __version__: "VERSION",
   convert: "convert",
+  convert_detailed: "convertDetailed",
   cyrillic_language: "cyrillicLanguage",
   detect_script: "detectScript",
   fold_cyrillic: "foldCyrillic",
@@ -47,6 +50,7 @@ const NAMES = {
   migration_report: "migrationReport",
   normalize: "normalize",
   normalize_apostrophes: "normalizeApostrophes",
+  russian_spans: "russianSpans",
   script_class: "scriptClass",
   script_for_tag: "scriptForTag",
   script_spans: "scriptSpans",
@@ -61,20 +65,9 @@ const NAMES = {
 };
 
 // The names of Python's __all__ that the port does not have: the spelling
-// suggestions of 0.5.0 (akademtranslit.spelling), and russian_spans and
-// convert_detailed with Word and REASONS of 0.8.0, are Python only (the
-// port: 0.9.0).
-const PYTHON_ONLY = new Set([
-  "Change",
-  "REASONS",
-  "Suggestion",
-  "Word",
-  "WordList",
-  "apply_spelling",
-  "convert_detailed",
-  "russian_spans",
-  "suggest_spelling",
-]);
+// suggestions of 0.5.0 (akademtranslit.spelling) are Python only. Since 0.9.0
+// the port has russian_spans and convert_detailed with Word and REASONS (0.8.0).
+const PYTHON_ONLY = new Set(["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]);
 
 test("the exports are Python's __all__, mapped, and nothing else", () => {
   assert.deepEqual(Object.keys(NAMES).sort(), tableFixture.all.filter((name) => !PYTHON_ONLY.has(name)).sort());

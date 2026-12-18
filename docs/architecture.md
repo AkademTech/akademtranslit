@@ -64,7 +64,7 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
 - `scripts.py` has `script_spans`, `homoglyph_spans` and `fold_homoglyphs`.
   It uses `rules` (`_WORD_RE`, `word_class`), `detection` (which letters are
   Latin and which Cyrillic) and `tables` (`HOMOGLYPHS`).
-- `russian.py` (0.8.0, Python only) has `russian_spans`: it splits each
+- `russian.py` (0.8.0; in JavaScript `js/src/russian.js` since 0.9.0) has `russian_spans`: it splits each
   line into sentences (at `. ! ? …` before a character that is not a
   letter or digit, but not inside a quote) and quotes (`« »`, `„ “`,
   `" "`, opened and closed on the line), reads a sentence without its
@@ -76,7 +76,7 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
   `rules.py` imports `detection.py`.
-- `detailed.py` (0.8.0, Python only) has `Word`, a tuple with the fields of
+- `detailed.py` (0.8.0; in JavaScript `js/src/detailed.js` since 0.9.0) has `Word`, a tuple with the fields of
   a named tuple written out (the library imports neither `collections` nor
   `typing`), `REASONS`, and what finds them. `convert_detailed` runs
   `_convert_text` with a `records` list: `_piece` hands each word, with
@@ -215,13 +215,20 @@ characters.
    its end; two marks after `o` or `g` join a run (`mo''jiza`); and
    `normalize` keeps the runs of 0.6.0 (`_map_runs`). Since 0.8.0
    `_words(..., closing=True)` and `_sub_words(..., closing=True)` also
-   leave out a quote that closes the word after `o` or `g`
-   (`_closing_quote`: one of `QUOTE_MARKS` before the end of the text, a
-   space or punctuation, in a word that a quote mark opens): `'ma'no'` is
-   `ma'no`. `convert` (from a Latin orthography or `auto`, not from
+   leave out a quote that closes after `o` or `g` (`_closing_quote`): one
+   of `QUOTE_MARKS` before the end of the line, a space or punctuation,
+   that closes a quote opened before it on its line (0.9.0; 0.8.0 asked
+   that a quote mark open the word itself): `'ma'no'` is `ma'no`. Each
+   line, `\n` to `\n`, is paired once (`_closers`, `_closer`,
+   `QUOTE_PAIRS`), in time linear in its length, when a word of the text
+   first may end in such a mark (`_closing_quotes`, one for each text, and
+   each piece that `convert` writes). `convert` (from a Latin orthography or `auto`, not from
    `cyrillic`), `normalize_apostrophes`, `validate` (in the Latin
    orthographies), `migration_report` and the spelling suggestions pass it;
-   `sort_key`, `script_spans` and the homoglyph functions do not.
+   `sort_key`, `script_spans` and the homoglyph functions do not. Since
+   0.9.0 `convert` to Cyrillic writes such a closing `ʻ` or `ʼ` by the mark
+   that opens the word (`cyrillic_closing_mark`, `CYRILLIC_CLOSING_MARKS`):
+   `'bogʻ` -> `'бог'`, `‘maʼnoʻ` -> `‘маъно’`.
 2. `_case_mask` gives each character its case: capital, lowercase, or none
    (`ʻ`, `ʼ`). An `h` after a capital `S` or `C` is a capital when the word
    has another capital, since `Sh` and `Ch` are one letter: `MChJ` and `AQSh`
@@ -351,14 +358,18 @@ stems:
   suggestions; nothing else does.
 - The names of the table (0.8.0): `Lexicon(entries, source, prefixes,
   names)` keeps `(latin, cyrillic)` pairs and, by first character, each
-  name as written and in capitals (`Lexicon.name_forms`). Before the words
+  name as written and in capitals (`Lexicon.name_forms`), and, since
+  0.9.0, the same as `latin_2026` writes them (`name_forms(first,
+  "latin_2026")`: `Polşa` for `Polsha`). Before the words
   of a piece are converted to Cyrillic, `_proper_names` (in `__init__.py`)
   finds the names in them: all the words of one, with its separators, read
   as Latin, the last one with `STEM_SUFFIXES` after it or nothing
-  (`_name_suffix`); the names of more words first. Such a word is the
+  (`_name_suffix`); the names of more words first; the `latin_2026` forms
+  when the first word is read as `latin_2026`. Such a word is the
   name's Cyrillic word (`apply_case`) and its suffix as `map_word` writes
   it; the other per-word rules do not see it. `tools/build_lexicon.py` step
-  9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`.
+  9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`
+  (24 names since 0.9.0).
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
@@ -403,7 +414,10 @@ In 0.5.0:
   from a Latin orthography with `w`, a `c` not before `h`, or another Latin
   letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
   input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
-  is, to every target. The body of
+  is, to every target. Since 0.9.0, read from `latin_1995` (not `auto`), so
+  does a word with a letter that the 1995 alphabet has not, `ö ğ ş ç` and
+  the input aliases (`rules.foreign_in_latin_1995`,
+  `NOT_LATIN_1995_LETTERS`). The body of
   `convert` is `_convert_text`, whose `keep_foreign` is `False` for
   `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
   and `True` for `migration_report`.
@@ -558,7 +572,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1300 fixed inputs,
+- `golden/` holds the output of the public functions on 1318 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
@@ -570,7 +584,8 @@ line and column are counted from the `\n` characters before each finding.
   `to_ascii`, `script_spans`, `fold_homoglyphs` and `validate` in the three
   orthographies among them), from 0.8.0 37 (`convert_fold_to_*`,
   `russian_spans` and `convert_detailed_to_*`, which `--check` does not
-  count as conversion output, since it holds the reasons too),
+  count as conversion output, since it holds the reasons too), from 0.9.0
+  40 (`convert_nodates_to_*`, `dates=False`),
   the tag results and `RULES_VERSION`. `tools/golden.py` writes them
   (`--write`, from another `src/` with `--src`), checks them against `src/`
   and checks that a change to conversion output comes with a new rules
@@ -669,3 +684,15 @@ by default; `options-<version>.json` holds Python's `lexicon=False` output,
 which the port gives without it. The spelling suggestions of 0.5.0
 (`spelling.py`) are not ported: `js/test/api.test.js` lists their names as
 Python only.
+
+Since 0.9.0 the port has `russianSpans`, `skipRussian` and
+`convertDetailed` (`js/src/russian.js`, `js/src/detailed.js`). They work in
+UTF-16 offsets, as `convertText` cuts the text, and give code points, as
+Python does (`codePointIndexer`): a `Word` of the port has Python's `start`
+and `end`. What JavaScript lacks is in `js/src/unicode.js`: `isAlnum`
+(`str.isalnum`, a sentence end) and `isCombining`, a table of the code
+points whose canonical combining class is not 0 (`nfc_bounds`), both
+checked on every code point against `unicode-<version>.json`. The fixtures
+hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
+golden file leaves out) on every golden and trap input, and the 100
+sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).

@@ -9846,6 +9846,150 @@
     "latin_1995"
    ],
    "text": "Obyekt, Botsvana, 'bog' va funksiya"
+  },
+  {
+   "id": "c1301",
+   "tags": [
+    "names-0.9.0",
+    "latin_1995"
+   ],
+   "text": "Polshada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, SHVEYSARIYA"
+  },
+  {
+   "id": "c1302",
+   "tags": [
+    "names-0.9.0",
+    "latin_1995"
+   ],
+   "text": "Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan"
+  },
+  {
+   "id": "c1303",
+   "tags": [
+    "names-0.9.0",
+    "latin_1995"
+   ],
+   "text": "Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham."
+  },
+  {
+   "id": "c1304",
+   "tags": [
+    "names-0.9.0",
+    "latin_2026"
+   ],
+   "text": "Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga"
+  },
+  {
+   "id": "c1305",
+   "tags": [
+    "names-0.9.0",
+    "latin_1995"
+   ],
+   "text": "malta va polsha, Polshax"
+  },
+  {
+   "id": "c1306",
+   "tags": [
+    "closing-quote-0.9.0",
+    "latin_1995"
+   ],
+   "text": "'bogʻ dedi"
+  },
+  {
+   "id": "c1307",
+   "tags": [
+    "closing-quote-0.9.0",
+    "latin_1995"
+   ],
+   "text": "‘maʼnoʻ, ’togʻ va `togʻ"
+  },
+  {
+   "id": "c1308",
+   "tags": [
+    "closing-quote-0.9.0",
+    "latin_1995"
+   ],
+   "text": "ʻbogʻ, bogʻ va 'bogʼ."
+  },
+  {
+   "id": "c1309",
+   "tags": [
+    "dates-0.9.0",
+    "cyrillic"
+   ],
+   "text": "2017 йил 25 декабрдаги"
+  },
+  {
+   "id": "c1310",
+   "tags": [
+    "dates-0.9.0",
+    "latin_1995"
+   ],
+   "text": "1991-yil 1-sentabr"
+  },
+  {
+   "id": "c1311",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Sogʻ boʻl' dedi"
+  },
+  {
+   "id": "c1312",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Yaxshi boʻling' dedi"
+  },
+  {
+   "id": "c1313",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "‘Sogʻ boʻling’ dedi"
+  },
+  {
+   "id": "c1314",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "«'Sogʻ boʻling' dedi»"
+  },
+  {
+   "id": "c1315",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Sogʻ boʻling' dedi.\n'Bogʻ' dedi"
+  },
+  {
+   "id": "c1316",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Iași"
+  },
+  {
+   "id": "c1317",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Botoșani okrugi"
+  },
+  {
+   "id": "c1318",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Köln va Toshkent"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

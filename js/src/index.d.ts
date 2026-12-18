@@ -142,6 +142,69 @@ export interface FoldOption {
   fold?: boolean;
 }
 
+/**
+ * The options of convert(), toLatin() and toCyrillic() (0.9.0): dates, false
+ * to keep the separator after the number of a year or a day of the month as
+ * the source has it (default true: as the target writes it).
+ */
+export interface DatesOption {
+  dates?: boolean;
+}
+
+/**
+ * The option of convert(), convertDetailed() and toLatin() (0.9.0; Python's
+ * skip_russian, 0.8.0): skipRussian, true to keep the Russian passages of
+ * russianSpans() as they are when the source is Cyrillic or "auto" (default
+ * false).
+ */
+export interface SkipRussianOption {
+  skipRussian?: boolean;
+}
+
+/** A reason of a Word (0.9.0; Python 0.8.0), in the order of REASONS. */
+export type Reason =
+  | "lexicon"
+  | "proper-name"
+  | "protected"
+  | "russian-skipped"
+  | "homoglyph-folded"
+  | "closing-quote"
+  | "ts-split"
+  | "siya-tsiya"
+  | "ye-after-consonant"
+  | "foreign-letter-c-w"
+  | "soft-sign-lost";
+
+/** The reasons a Word may give, in the order it gives them (0.9.0). */
+export declare const REASONS: readonly Reason[];
+
+/**
+ * One piece of the text that convertDetailed() gives (0.9.0; Python's Word,
+ * a named tuple): a word, a protected span or the text between them. start
+ * and end count code points, as Python's do; source is that part of the
+ * text; result what convert() writes for it.
+ */
+export declare class Word {
+  constructor(
+    start: number,
+    end: number,
+    source: string,
+    result: string,
+    confidence: "certain" | "ambiguous",
+    reasons: readonly Reason[],
+    alternatives: readonly string[],
+  );
+  readonly start: number;
+  readonly end: number;
+  readonly source: string;
+  readonly result: string;
+  /** "ambiguous" when one of the reasons is (closing-quote, ts-split, siya-tsiya, ye-after-consonant, foreign-letter-c-w). */
+  readonly confidence: "certain" | "ambiguous";
+  readonly reasons: readonly Reason[];
+  /** The other forms result may have, without result. */
+  readonly alternatives: readonly string[];
+}
+
 /** The options of validate() and validateCounts(). */
 export interface ValidateOptions extends LexiconOption {
   /**
@@ -194,23 +257,48 @@ export declare const LATIN_2026_ALPHABET: readonly string[];
  * Convert text from one orthography to another; to Cyrillic with the table
  * of stems when options.lexicon is given.
  * @throws {RangeError} an unknown source or target, or a bad protect.
- * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold is not a boolean.
+ * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold, skipRussian or dates is not a boolean.
  */
 export declare function convert(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: LexiconOption & FoldOption,
+  options?: LexiconOption & FoldOption & SkipRussianOption & DatesOption,
 ): string;
+
+/**
+ * convert() a piece at a time, with how sure each piece is (0.9.0; Python's
+ * convert_detailed): the results of the Words join to convert() with the same
+ * arguments. Empty text gives [].
+ * @throws {RangeError} an unknown source or target, or a bad protect.
+ * @throws {TypeError} as convert().
+ */
+export declare function convertDetailed(
+  text: string,
+  source?: Source,
+  target?: Orthography,
+  options?: LexiconOption & FoldOption & SkipRussianOption & DatesOption,
+): Word[];
+
+/**
+ * The passages of text that look Russian (0.9.0; Python's russian_spans), as
+ * [start, end] pairs in code points, in order. A heuristic, not language
+ * identification.
+ */
+export declare function russianSpans(text: string): [start: number, end: number][];
 
 /**
  * Convert text to Latin, in variant (default latin_2026, or a tag for a Latin orthography).
  * @throws {RangeError} variant is not a Latin orthography.
  */
-export declare function toLatin(text: string, variant?: Orthography, options?: ProtectOption & FoldOption): string;
+export declare function toLatin(
+  text: string,
+  variant?: Orthography,
+  options?: ProtectOption & FoldOption & SkipRussianOption & DatesOption,
+): string;
 
-/** Convert text to Cyrillic from either Latin orthography (options.lexicon and fold as for convert()). */
-export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption): string;
+/** Convert text to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
+export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption & DatesOption): string;
 
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;
