@@ -1,8 +1,8 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.9.0",
+ "library_version": "0.10.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "018181994c83dcae20c9c718cd6b15b5c514d8908b858a330fe8c25a9848fb08",
+ "inputs_sha256": "c7c2b307c66c95addff7677e489dd7a908d4193577b6cebdd0361a33ddcc0bb2",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -6217,7 +6217,7 @@
    "text": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
    "results": {
     "detect_script": "latin_2026",
-    "normalize": "ozbek abc",
+    "normalize": "ozbek a abc",
     "to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
@@ -6833,7 +6833,7 @@
    "text": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "sayt kun uz kun i nfo shahar uz https x uz a www kun uz i nfo uz",
+    "normalize": "sayt kun uz kun info shahar uz https x uz a www kun uz info uz",
     "to_cyrillic": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "to_latin_1995": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "to_latin_2026": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
@@ -7611,42 +7611,18 @@
     "validate_cyrillic_protect_false": [],
     "validate_latin_1995_protect_false": [
      [
-      18,
-      22,
-      "decomposed",
-      "İNFO"
-     ],
-     [
       55,
       58,
       "decomposed",
       "Kun"
-     ],
-     [
-      63,
-      67,
-      "decomposed",
-      "İnfo"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      18,
-      22,
-      "decomposed",
-      "İNFO"
-     ],
-     [
       55,
       58,
       "decomposed",
       "Kun"
-     ],
-     [
-      63,
-      67,
-      "decomposed",
-      "İnfo"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -8851,22 +8827,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       18,
-       22,
-       "decomposed",
-       "İNFO"
-      ],
-      [
        55,
        58,
        "decomposed",
        "Kun"
-      ],
-      [
-       63,
-       67,
-       "decomposed",
-       "İnfo"
       ]
      ],
      "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
@@ -8881,7 +8845,7 @@
    "text": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "fayl zi p rasm png hujjat dock mailto a b uz doi 10 1234 abc doi 10 12345 x y",
+    "normalize": "fayl zip rasm png hujjat dock mailto a b uz doi 10 1234 abc doi 10 12345 x y",
     "to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
@@ -9650,42 +9614,18 @@
     "validate_cyrillic_protect_false": [],
     "validate_latin_1995_protect_false": [
      [
-      5,
-      8,
-      "decomposed",
-      "ZİP"
-     ],
-     [
       27,
       31,
       "decomposed",
       "docK"
-     ],
-     [
-      47,
-      50,
-      "decomposed",
-      "DOİ"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      5,
-      8,
-      "decomposed",
-      "ZİP"
-     ],
-     [
       27,
       31,
       "decomposed",
       "docK"
-     ],
-     [
-      47,
-      50,
-      "decomposed",
-      "DOİ"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -10917,22 +10857,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       5,
-       8,
-       "decomposed",
-       "ZİP"
-      ],
-      [
        27,
        31,
        "decomposed",
        "docK"
-      ],
-      [
-       47,
-       50,
-       "decomposed",
-       "DOİ"
       ]
      ],
      "result": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y."
@@ -15555,7 +15483,7 @@
    "text": "STRASSE Straße ǅemal İstanbul ŉ İSH",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "strasse stra e d emal i stanbul n i sh",
+    "normalize": "strasse strasse dzemal istanbul n ish",
     "to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
@@ -15745,18 +15673,6 @@
       20,
       "decomposed",
       "ǆemal"
-     ],
-     [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
-      32,
-      35,
-      "decomposed",
-      "İSH"
      ]
     ],
     "validate_latin_2026": [
@@ -15767,16 +15683,10 @@
       "ǆemal"
      ],
      [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "convert_fold_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
@@ -15885,18 +15795,6 @@
       20,
       "decomposed",
       "ǆemal"
-     ],
-     [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
-      32,
-      35,
-      "decomposed",
-      "İSH"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -15907,16 +15805,10 @@
       "ǆemal"
      ],
      [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -15969,11 +15861,11 @@
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 3
+     "decomposed": 1
     },
     "validate_latin_1995_codes_shown": [],
     "validate_counts_latin_2026": {
-     "decomposed": 2,
+     "decomposed": 1,
      "digraph": 1
     },
     "validate_latin_2026_codes_shown": [
@@ -15981,7 +15873,7 @@
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "convert_detailed_full_to_cyrillic": [
@@ -16540,18 +16432,6 @@
        20,
        "decomposed",
        "ǆemal"
-      ],
-      [
-       21,
-       29,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
-       32,
-       35,
-       "decomposed",
-       "İSH"
       ]
      ],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
@@ -16568,18 +16448,6 @@
        20,
        "decomposed",
        "ǆemal"
-      ],
-      [
-       21,
-       29,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
-       32,
-       35,
-       "decomposed",
-       "İSH"
       ]
      ],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
@@ -17322,7 +17190,7 @@
    "text": "ǅamol ǄAMOL ǆamol",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "d amol d amol d amol",
+    "normalize": "dzamol dzamol dzamol",
     "to_cyrillic": "ǅamol ǄAMOL ǆamol",
     "to_latin_1995": "ǅamol ǄAMOL ǆamol",
     "to_latin_2026": "ǅamol ǄAMOL ǆamol",
@@ -38590,7 +38458,7 @@
    "text": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "zbek zbek g ul zbek ayrat",
+    "normalize": "ozbek ozbek gul ozbek gayrat",
     "to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -39677,7 +39545,7 @@
    "text": "İstanbulı ışık",
    "results": {
     "detect_script": "latin_2026",
-    "normalize": "i stanbul sh k",
+    "normalize": "istanbuli ishik",
     "to_cyrillic": "İstanbulı ışık",
     "to_latin_1995": "İstanbulı ışık",
     "to_latin_2026": "İstanbulı ışık",
@@ -39776,26 +39644,13 @@
     ],
     "validate_latin_1995": [
      [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ],
-     [
       10,
       14,
       "latin-2026-word",
       "ıshık"
      ]
     ],
-    "validate_latin_2026": [
-     [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ]
-    ],
+    "validate_latin_2026": [],
     "convert_fold_to_cyrillic": "İstanbulı ışık",
     "convert_fold_to_latin_1995": "İstanbulı ışık",
     "convert_fold_to_latin_2026": "İstanbulı ışık",
@@ -39881,26 +39736,13 @@
     ],
     "validate_latin_1995_protect_false": [
      [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ],
-     [
       10,
       14,
       "latin-2026-word",
       "ıshık"
      ]
     ],
-    "validate_latin_2026_protect_false": [
-     [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ]
-    ],
+    "validate_latin_2026_protect_false": [],
     "validate_tag_cyrillic": [
      [
       10,
@@ -39946,13 +39788,10 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 1,
      "latin-2026-word": 1
     },
     "validate_latin_1995_codes_shown": [],
-    "validate_counts_latin_2026": {
-     "decomposed": 1
-    },
+    "validate_counts_latin_2026": {},
     "validate_latin_2026_codes_shown": [],
     "convert_detailed_full_to_cyrillic": [
      [
@@ -40122,12 +39961,6 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       0,
-       9,
-       "decomposed",
-       "İstanbulı"
-      ],
-      [
        10,
        14,
        "latin-2026-word",
@@ -40143,12 +39976,6 @@
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
-      [
-       0,
-       9,
-       "decomposed",
-       "İstanbulı"
-      ],
       [
        10,
        14,
@@ -44784,7 +44611,7 @@
    "text": "Şóh ğó oʻ",
    "results": {
     "detect_script": "latin_2026",
-    "normalize": "sh h g o",
+    "normalize": "shoh go o",
     "to_cyrillic": "Şóh ğó ў",
     "to_latin_1995": "Şóh ğó oʻ",
     "to_latin_2026": "Şóh ğó ö",
@@ -47474,7 +47301,7 @@
    "text": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "1 i yun 1 i yul 2026 yi l 1 iyu i yun",
+    "normalize": "1 iyun 1 iyul 2026 yil 1 iyun iyun",
     "to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -47649,66 +47476,18 @@
     ],
     "validate_latin_1995": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_latin_2026": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "convert_fold_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -47817,66 +47596,18 @@
     ],
     "validate_latin_1995_protect_false": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -47940,11 +47671,11 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 5
+     "decomposed": 1
     },
     "validate_latin_1995_codes_shown": [],
     "validate_counts_latin_2026": {
-     "decomposed": 5
+     "decomposed": 1
     },
     "validate_latin_2026_codes_shown": [],
     "convert_detailed_full_to_cyrillic": [
@@ -48451,34 +48182,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       2,
-       6,
-       "decomposed",
-       "İYUN"
-      ],
-      [
-       10,
-       14,
-       "decomposed",
-       "İyul"
-      ],
-      [
-       21,
-       24,
-       "decomposed",
-       "YİL"
-      ],
-      [
        31,
        33,
        "decomposed",
        "ṅ"
-      ],
-      [
-       35,
-       39,
-       "decomposed",
-       "İYUN"
       ]
      ],
      "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
@@ -48491,34 +48198,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       2,
-       6,
-       "decomposed",
-       "İYUN"
-      ],
-      [
-       10,
-       14,
-       "decomposed",
-       "İyul"
-      ],
-      [
-       21,
-       24,
-       "decomposed",
-       "YİL"
-      ],
-      [
        31,
        33,
        "decomposed",
        "ṅ"
-      ],
-      [
-       35,
-       39,
-       "decomposed",
-       "İYUN"
       ]
      ],
      "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
@@ -49560,7 +49243,7 @@
    "text": "марганец́ шприц𝐀 ненец̆лар ц😀",
    "results": {
     "detect_script": "cyrillic",
-    "normalize": "marganets shpritsa nenets lar s",
+    "normalize": "marganets shpritsa nenetslar s",
     "to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "to_latin_1995": "marganeś shprits𝐀 nenes̆lar s😀",
     "to_latin_2026": "marganeś şprits𝐀 nenes̆lar s😀",
@@ -53471,7 +53154,7 @@
    "text": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
    "results": {
     "detect_script": "latin_1995",
-    "normalize": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2da phi 3di b12da covid19ga chatgptda phdga phda iphonena spo2d",
+    "normalize": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2da phi 3di b12da covid19ga chatgptda phdga phda iphonena spo2da",
     "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFida iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -65768,7 +65451,7 @@
    "text": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
    "results": {
     "detect_script": "cyrillic",
-    "normalize": "aslmatnda aslmatnning aslmatnx ozbekga ozbekning toshdu toshduni bi li m b l m bilimlar kitobga kitob ishtir i shtir sinov sinovda abc",
+    "normalize": "aslmatnda aslmatnning aslmatnx ozbekga ozbekning toshdu toshduni bilim bilim bilimlar kitobga kitob ishtir ishtir sinov sinovda abc",
     "to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
@@ -66348,12 +66031,6 @@
       "OʻZBEKning"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66375,7 +66052,7 @@
       106,
       111,
       "latin-2026-word",
-      "İshtir"
+      "İshtir"
      ]
     ],
     "validate_latin_2026": [
@@ -66404,12 +66081,6 @@
       "TOŞDUni"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66420,12 +66091,6 @@
       99,
       "decomposed",
       "KITOB"
-     ],
-     [
-      106,
-      111,
-      "decomposed",
-      "İştir"
      ]
     ],
     "convert_fold_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
@@ -66701,12 +66366,6 @@
       "OʻZBEKning"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66728,7 +66387,7 @@
       106,
       111,
       "latin-2026-word",
-      "İshtir"
+      "İshtir"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -66757,12 +66416,6 @@
       "TOŞDUni"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66773,12 +66426,6 @@
       99,
       "decomposed",
       "KITOB"
-     ],
-     [
-      106,
-      111,
-      "decomposed",
-      "İştir"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -66953,7 +66600,7 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 3,
+     "decomposed": 2,
      "cyrillic-word": 2,
      "latin-2026-word": 2
     },
@@ -66972,7 +66619,7 @@
      ]
     ],
     "validate_counts_latin_2026": {
-     "decomposed": 4,
+     "decomposed": 2,
      "cyrillic-word": 2,
      "digraph": 2
     },
@@ -68634,12 +68281,6 @@
        "OʻZBEKning"
       ],
       [
-       65,
-       70,
-       "decomposed",
-       "BİLİM"
-      ],
-      [
        86,
        93,
        "decomposed",
@@ -68661,7 +68302,7 @@
        106,
        111,
        "latin-2026-word",
-       "İshtir"
+       "İshtir"
       ]
      ],
      "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
@@ -68686,12 +68327,6 @@
        "OʻZBEKning"
       ],
       [
-       65,
-       70,
-       "decomposed",
-       "BİLİM"
-      ],
-      [
        86,
        93,
        "decomposed",
@@ -68713,7 +68348,7 @@
        106,
        111,
        "latin-2026-word",
-       "İshtir"
+       "İshtir"
       ]
      ],
      "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
@@ -74568,7 +74203,7 @@
    "text": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
    "results": {
     "detect_script": "latin_2026",
-    "normalize": "n kis ke y qo r n kisda k she stra e i stanbul zbekiston n kis shahar ozbek toshkent orta n kis",
+    "normalize": "nokis ake uy qonir nokisda koshe strasse istanbul ozbekiston nokis shahar ozbek toshkent orta nokis",
     "to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
     "to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
@@ -75059,12 +74694,6 @@
       "Koʻshe"
      ],
      [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       49,
       59,
       "look-alike",
@@ -75119,12 +74748,6 @@
       32,
       "look-alike",
       "Köşe"
-     ],
-     [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
      ],
      [
       49,
@@ -75368,12 +74991,6 @@
       "Koʻshe"
      ],
      [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       49,
       59,
       "look-alike",
@@ -75428,12 +75045,6 @@
       32,
       "look-alike",
       "Köşe"
-     ],
-     [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
      ],
      [
       49,
@@ -75648,7 +75259,7 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 2,
+     "decomposed": 1,
      "look-alike": 5,
      "letter-form": 3
     },
@@ -75703,7 +75314,7 @@
      ]
     ],
     "validate_counts_latin_2026": {
-     "decomposed": 2,
+     "decomposed": 1,
      "look-alike": 5,
      "letter-form": 3,
      "digraph": 1
@@ -77204,12 +76815,6 @@
        "Koʻshe"
       ],
       [
-       40,
-       48,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
        49,
        59,
        "look-alike",
@@ -77274,12 +76879,6 @@
        "Koʻshe"
       ],
       [
-       40,
-       48,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
        49,
        59,
        "look-alike",
@@ -77328,7 +76927,7 @@
    "text": "boʻAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʻʻAslMatn oʻЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
    "results": {
     "detect_script": "cyrillic",
-    "normalize": "boaslmatn taaslmatnda 2aslmatn aslmatnga aslmatn aslmatn oozbek aabc xtoshdu bilim obi li m",
+    "normalize": "boaslmatn taaslmatnda 2aslmatn aslmatnga aslmatn aslmatn oozbek aabc xtoshdu bilim obilim",
     "to_cyrillic": "бўАслМатн taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ъъAslMatn oʻЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻбилим oʼBİLİM",
     "to_latin_1995": "boʻAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn oʻOʻzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
     "to_latin_2026": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn öÖzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
@@ -77806,7 +77405,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_latin_2026": [
@@ -77832,7 +77431,7 @@
       96,
       103,
       "latin-1995-word",
-      "öBİLİM"
+      "öBİLİM"
      ]
     ],
     "convert_fold_to_cyrillic": "бўАслМатн taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ъъAslMatn оʼЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻбилим oʼBİLİM",
@@ -78318,7 +77917,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -78356,7 +77955,7 @@
       96,
       103,
       "latin-1995-word",
-      "öBİLİM"
+      "öBİLİM"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -78541,7 +78140,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_counts_latin_2026": {
@@ -79688,7 +79287,7 @@
        96,
        103,
        "wrong-mark",
-       "oʻBİLİM"
+       "oʻBİLİM"
       ]
      ],
      "result": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn öЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM"
@@ -79728,7 +79327,7 @@
        96,
        103,
        "wrong-mark",
-       "oʻBİLİM"
+       "oʻBİLİM"
       ]
      ],
      "result": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatnʼga 'AslMatn' ʻʻAslMatn öЎзбек 𝐀ʻ𝐀𝐁C xʼToşDU ʻbilim oʼBİLİM"
@@ -94380,6 +93979,3551 @@
     },
     "str_lower": "«'sogʻ boʻling' dedi» “'toshkent bogʻ” (‘yaxshi boʻling’) ʻyaxshi boʻlingʻ dedi",
     "str_upper": "«'SOGʻ BOʻLING' DEDI» “'TOSHKENT BOGʻ” (‘YAXSHI BOʻLING’) ʻYAXSHI BOʻLINGʻ DEDI"
+   }
+  },
+  {
+   "id": "j069",
+   "about": "marks that do not compose (stress, the dot of İ, U+034F), letters NFKC writes as two, the fold tables",
+   "text": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+   "results": {
+    "detect_script": "cyrillic",
+    "normalize": "toshkent litsa e izmir a b xy quran ss l a na o ab ake ljub ozbek a a z",
+    "to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "sort_key_cyrillic": [
+     30,
+     26,
+     36,
+     22,
+     16,
+     25,
+     30,
+     0,
+     23,
+     20,
+     34,
+     11,
+     0,
+     2104,
+     0,
+     1105,
+     1122,
+     1109,
+     1105,
+     1114,
+     0,
+     1097,
+     1098,
+     0,
+     1120,
+     1121,
+     0,
+     1113,
+     1117,
+     1114,
+     1702,
+     1257,
+     1110,
+     0,
+     1223,
+     0,
+     1320,
+     1097,
+     0,
+     1329,
+     1097,
+     0,
+     1511,
+     0,
+     120808,
+     1098,
+     0,
+     2241,
+     22,
+     16,
+     0,
+     2113,
+     31,
+     12,
+     0,
+     2255,
+     1122,
+     1098,
+     1101,
+     1107,
+     0,
+     2131,
+     1097,
+     0,
+     2231,
+     1097,
+     0,
+     1122
+    ],
+    "sort_key_latin_1995": [
+     2090,
+     2086,
+     2096,
+     2082,
+     2077,
+     2085,
+     2090,
+     0,
+     2083,
+     2080,
+     2094,
+     2072,
+     0,
+     2104,
+     0,
+     18,
+     34,
+     22,
+     18,
+     27,
+     0,
+     11,
+     12,
+     0,
+     32,
+     33,
+     0,
+     26,
+     30,
+     27,
+     1702,
+     1257,
+     23,
+     0,
+     1223,
+     0,
+     1320,
+     11,
+     0,
+     1329,
+     11,
+     0,
+     1511,
+     0,
+     120808,
+     12,
+     0,
+     2241,
+     2082,
+     2077,
+     0,
+     2113,
+     2091,
+     2073,
+     0,
+     2255,
+     34,
+     12,
+     14,
+     20,
+     0,
+     2131,
+     11,
+     0,
+     2231,
+     11,
+     0,
+     34
+    ],
+    "sort_key_latin_2026": [
+     2090,
+     2086,
+     2096,
+     2082,
+     2077,
+     2085,
+     2090,
+     0,
+     2083,
+     2080,
+     2094,
+     2072,
+     0,
+     2104,
+     0,
+     19,
+     38,
+     23,
+     19,
+     29,
+     0,
+     11,
+     12,
+     0,
+     36,
+     37,
+     0,
+     28,
+     34,
+     29,
+     1702,
+     1257,
+     24,
+     0,
+     1223,
+     0,
+     1320,
+     11,
+     0,
+     1329,
+     11,
+     0,
+     1511,
+     0,
+     120808,
+     12,
+     0,
+     2241,
+     2082,
+     2077,
+     0,
+     2113,
+     2091,
+     2073,
+     0,
+     2255,
+     38,
+     12,
+     14,
+     21,
+     0,
+     2131,
+     11,
+     0,
+     2231,
+     11,
+     0,
+     38
+    ],
+    "normalize_apostrophes_unicode": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "normalize_apostrophes_ascii": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "script_class": "mixed",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān SS ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_cyrillic_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān SS ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_cyrillic_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān SS ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_latin_1995_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "convert_from_latin_1995_to_latin_1995": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_latin_1995_to_latin_2026": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_latin_2026_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "convert_from_latin_2026_to_latin_1995": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "convert_from_latin_2026_to_latin_2026": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "fold_cyrillic": "tóshkent lítsa è İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b ke ub zbek a a 😀̈z",
+    "is_cyrillic": true,
+    "segments": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "to_ascii": "toshkent lisa  Izmir ab xy Quran  la na  Ab ke ub zbek a a z",
+    "script_spans": [
+     [
+      "то",
+      "cyrillic"
+     ],
+     [
+      "́",
+      null
+     ],
+     [
+      "шкент",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ли",
+      "cyrillic"
+     ],
+     [
+      "́",
+      null
+     ],
+     [
+      "ца",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "е",
+      "cyrillic"
+     ],
+     [
+      "̀ ",
+      null
+     ],
+     [
+      "İzmir",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "a",
+      "latin"
+     ],
+     [
+      "͏",
+      null
+     ],
+     [
+      "b",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "x",
+      "latin"
+     ],
+     [
+      "̄",
+      null
+     ],
+     [
+      "y",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Qurʾa",
+      "latin"
+     ],
+     [
+      "̄",
+      null
+     ],
+     [
+      "n",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ẞ",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ŀa",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ŉa",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ǿ",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "𝐀",
+      "latin"
+     ],
+     [
+      "́",
+      null
+     ],
+     [
+      "b",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Әке",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Љуб",
+      "cyrillic"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Ӧzbek",
+      "mixed"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ѫa",
+      "mixed"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ӏa",
+      "mixed"
+     ],
+     [
+      " 😀̈",
+      null
+     ],
+     [
+      "z",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Özbek ѫa ӏa 😀̈z",
+    "validate_cyrillic": [
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_latin_1995": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "shkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      40,
+      41,
+      "decomposed",
+      "SS"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_latin_2026": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "şkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      40,
+      41,
+      "decomposed",
+      "SS"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "convert_fold_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ўзбек ѫa ӏa 😀̈з",
+    "convert_fold_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Oʻzbek ѫa ӏa 😀̈z",
+    "convert_fold_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Özbek ѫa ӏa 😀̈z",
+    "russian_spans": [],
+    "convert_detailed_to_cyrillic": {
+     "reasons": [],
+     "results": [
+      "то́",
+      "шкент",
+      " ",
+      "ли́",
+      "ца",
+      " ",
+      "ѐ",
+      " ",
+      "İzmir",
+      " ",
+      "а",
+      "͏",
+      "б",
+      " ",
+      "х̄",
+      "й",
+      " ",
+      "Qurʾān",
+      " ",
+      "ẞ",
+      " ",
+      "ŀa",
+      " ",
+      "ŉa",
+      " ",
+      "ǿ",
+      " ",
+      "𝐀́",
+      "б",
+      " ",
+      "Әке",
+      " ",
+      "Љуб",
+      " ",
+      "Ӧzbek",
+      " ",
+      "ѫa",
+      " ",
+      "ӏa",
+      " 😀̈",
+      "з"
+     ]
+    },
+    "convert_detailed_to_latin_1995": {
+     "reasons": [],
+     "results": [
+      "tó",
+      "shkent",
+      " ",
+      "lí",
+      "sa",
+      " ",
+      "ѐ",
+      " ",
+      "İzmir",
+      " ",
+      "a",
+      "͏",
+      "b",
+      " ",
+      "x̄",
+      "y",
+      " ",
+      "Qurʾān",
+      " ",
+      "ẞ",
+      " ",
+      "ŀa",
+      " ",
+      "ŉa",
+      " ",
+      "ǿ",
+      " ",
+      "𝐀́",
+      "b",
+      " ",
+      "Әke",
+      " ",
+      "Љub",
+      " ",
+      "Ӧzbek",
+      " ",
+      "ѫa",
+      " ",
+      "ӏa",
+      " 😀̈",
+      "z"
+     ]
+    },
+    "convert_detailed_to_latin_2026": {
+     "reasons": [],
+     "results": [
+      "tó",
+      "şkent",
+      " ",
+      "lí",
+      "sa",
+      " ",
+      "ѐ",
+      " ",
+      "İzmir",
+      " ",
+      "a",
+      "͏",
+      "b",
+      " ",
+      "x̄",
+      "y",
+      " ",
+      "Qurʾān",
+      " ",
+      "ẞ",
+      " ",
+      "ŀa",
+      " ",
+      "ŉa",
+      " ",
+      "ǿ",
+      " ",
+      "𝐀́",
+      "b",
+      " ",
+      "Әke",
+      " ",
+      "Љub",
+      " ",
+      "Ӧzbek",
+      " ",
+      "ѫa",
+      " ",
+      "ӏa",
+      " 😀̈",
+      "z"
+     ]
+    },
+    "convert_nodates_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_nodates_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_nodates_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_auto_to_cyrillic_protect_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_auto_to_latin_1995_protect_false": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_auto_to_latin_2026_protect_false": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_terms_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_tags_latin_1995_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "to_latin_tag_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "to_cyrillic_protect_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "segments_protect_false": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "segments_terms_ci": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_latin_1995_protect_false": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "shkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      40,
+      41,
+      "decomposed",
+      "SS"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "şkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      40,
+      41,
+      "decomposed",
+      "SS"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     2090,
+     2086,
+     2096,
+     2082,
+     2077,
+     2085,
+     2090,
+     0,
+     2083,
+     2080,
+     2094,
+     2072,
+     0,
+     2104,
+     0,
+     19,
+     38,
+     23,
+     19,
+     29,
+     0,
+     11,
+     12,
+     0,
+     36,
+     37,
+     0,
+     28,
+     34,
+     29,
+     1702,
+     1257,
+     24,
+     0,
+     1223,
+     0,
+     1320,
+     11,
+     0,
+     1329,
+     11,
+     0,
+     1511,
+     0,
+     120808,
+     12,
+     0,
+     2241,
+     2082,
+     2077,
+     0,
+     2113,
+     2091,
+     2073,
+     0,
+     2255,
+     38,
+     12,
+     14,
+     21,
+     0,
+     2131,
+     11,
+     0,
+     2231,
+     11,
+     0,
+     38
+    ],
+    "sort_key_text_latin_1995": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "normalize_apostrophes_unicode_strip_both": "тошкент лица ѐ İzmir ab x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "normalize_apostrophes_ascii_strip_invisible": "то́шкент ли́ца ѐ İzmir ab x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "normalize_apostrophes_unicode_strip_stress": "тошкент лица ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀b Әке Љуб Ӧzbek ѫa ӏa 😀̈z",
+    "homoglyph_spans": [
+     [
+      62,
+      67,
+      "Özbek"
+     ]
+    ],
+    "to_cyrillic_lexicon_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_auto_to_cyrillic_lexicon_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "validate_cyrillic_lexicon_false": [
+     [
+      15,
+      17,
+      "decomposed",
+      "ѐ"
+     ],
+     [
+      25,
+      26,
+      "invisible",
+      ""
+     ],
+     [
+      36,
+      38,
+      "decomposed",
+      "ā"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "invisible": 1,
+     "decomposed": 2,
+     "mixed-script": 3
+    },
+    "validate_cyrillic_codes_shown": [
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_counts_latin_1995": {
+     "invisible": 1,
+     "decomposed": 3,
+     "mixed-script": 3,
+     "cyrillic-word": 7
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "shkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "invisible": 1,
+     "decomposed": 3,
+     "mixed-script": 3,
+     "cyrillic-word": 7
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      0,
+      2,
+      "cyrillic-word",
+      "to"
+     ],
+     [
+      3,
+      8,
+      "cyrillic-word",
+      "şkent"
+     ],
+     [
+      9,
+      11,
+      "cyrillic-word",
+      "li"
+     ],
+     [
+      12,
+      14,
+      "cyrillic-word",
+      "sa"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "ye"
+     ],
+     [
+      54,
+      57,
+      "cyrillic-word",
+      "Әke"
+     ],
+     [
+      58,
+      61,
+      "cyrillic-word",
+      "Љub"
+     ],
+     [
+      62,
+      67,
+      "mixed-script",
+      "Özbek"
+     ],
+     [
+      68,
+      70,
+      "mixed-script",
+      null
+     ],
+     [
+      71,
+      73,
+      "mixed-script",
+      null
+     ]
+    ],
+    "convert_detailed_full_to_cyrillic": [
+     [
+      0,
+      3,
+      "то́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "шкент",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "ли́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "ца",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "а",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "б",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "х̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "й",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "б",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әке",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љуб",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Ӧzbek",
+      "certain",
+      [],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "з",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_cyrillic": [
+     [
+      0,
+      3,
+      "то́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "шкент",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "ли́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "ца",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "а",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "б",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "х̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "й",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "б",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әке",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љуб",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Ўзбек",
+      "certain",
+      [
+       "homoglyph-folded"
+      ],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "з",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_detailed_full_to_latin_1995": [
+     [
+      0,
+      3,
+      "tó",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "shkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "lí",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "sa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "a",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "x̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "y",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әke",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љub",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Ӧzbek",
+      "certain",
+      [],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "z",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_1995": [
+     [
+      0,
+      3,
+      "tó",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "shkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "lí",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "sa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "a",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "x̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "y",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әke",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љub",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Oʻzbek",
+      "certain",
+      [
+       "homoglyph-folded"
+      ],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "z",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_detailed_full_to_latin_2026": [
+     [
+      0,
+      3,
+      "tó",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "şkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "lí",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "sa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "a",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "x̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "y",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әke",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љub",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Ӧzbek",
+      "certain",
+      [],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "z",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_2026": [
+     [
+      0,
+      3,
+      "tó",
+      "certain",
+      [],
+      []
+     ],
+     [
+      3,
+      8,
+      "şkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      8,
+      9,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      9,
+      12,
+      "lí",
+      "certain",
+      [],
+      []
+     ],
+     [
+      12,
+      14,
+      "sa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      14,
+      15,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      17,
+      "ѐ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      18,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      18,
+      23,
+      "İzmir",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      24,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      "a",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "͏",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      27,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      28,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      30,
+      "x̄",
+      "certain",
+      [],
+      []
+     ],
+     [
+      30,
+      31,
+      "y",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      32,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      39,
+      "Qurʾān",
+      "certain",
+      [],
+      []
+     ],
+     [
+      39,
+      40,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      40,
+      41,
+      "ẞ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      44,
+      "ŀa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      45,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      45,
+      47,
+      "ŉa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      49,
+      "ǿ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      49,
+      50,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      50,
+      52,
+      "𝐀́",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      "b",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      54,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      54,
+      57,
+      "Әke",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      58,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      "Љub",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      62,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      62,
+      67,
+      "Özbek",
+      "certain",
+      [
+       "homoglyph-folded"
+      ],
+      []
+     ],
+     [
+      67,
+      68,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      68,
+      70,
+      "ѫa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      70,
+      71,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      71,
+      73,
+      "ӏa",
+      "certain",
+      [],
+      []
+     ],
+     [
+      73,
+      76,
+      " 😀̈",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      77,
+      "z",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "to_latin_skip_russian_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "migration_report": {
+     "words": 24,
+     "changed": 0,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [
+      [
+       0,
+       2,
+       "cyrillic-word",
+       "to"
+      ],
+      [
+       3,
+       8,
+       "cyrillic-word",
+       "shkent"
+      ],
+      [
+       9,
+       11,
+       "cyrillic-word",
+       "li"
+      ],
+      [
+       12,
+       14,
+       "cyrillic-word",
+       "sa"
+      ],
+      [
+       15,
+       16,
+       "cyrillic-word",
+       "ye"
+      ],
+      [
+       15,
+       17,
+       "decomposed",
+       "ѐ"
+      ],
+      [
+       25,
+       26,
+       "invisible",
+       ""
+      ],
+      [
+       36,
+       38,
+       "decomposed",
+       "ā"
+      ],
+      [
+       40,
+       41,
+       "decomposed",
+       "SS"
+      ],
+      [
+       54,
+       57,
+       "cyrillic-word",
+       "Әke"
+      ],
+      [
+       58,
+       61,
+       "cyrillic-word",
+       "Љub"
+      ],
+      [
+       62,
+       67,
+       "mixed-script",
+       "Özbek"
+      ],
+      [
+       68,
+       70,
+       "mixed-script",
+       null
+      ],
+      [
+       71,
+       73,
+       "mixed-script",
+       null
+      ]
+     ],
+     "result": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z"
+    },
+    "migration_report_protect_false": {
+     "words": 24,
+     "changed": 0,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [
+      [
+       0,
+       2,
+       "cyrillic-word",
+       "to"
+      ],
+      [
+       3,
+       8,
+       "cyrillic-word",
+       "shkent"
+      ],
+      [
+       9,
+       11,
+       "cyrillic-word",
+       "li"
+      ],
+      [
+       12,
+       14,
+       "cyrillic-word",
+       "sa"
+      ],
+      [
+       15,
+       16,
+       "cyrillic-word",
+       "ye"
+      ],
+      [
+       15,
+       17,
+       "decomposed",
+       "ѐ"
+      ],
+      [
+       25,
+       26,
+       "invisible",
+       ""
+      ],
+      [
+       36,
+       38,
+       "decomposed",
+       "ā"
+      ],
+      [
+       40,
+       41,
+       "decomposed",
+       "SS"
+      ],
+      [
+       54,
+       57,
+       "cyrillic-word",
+       "Әke"
+      ],
+      [
+       58,
+       61,
+       "cyrillic-word",
+       "Љub"
+      ],
+      [
+       62,
+       67,
+       "mixed-script",
+       "Özbek"
+      ],
+      [
+       68,
+       70,
+       "mixed-script",
+       null
+      ],
+      [
+       71,
+       73,
+       "mixed-script",
+       null
+      ]
+     ],
+     "result": "то́шкент ли́ца ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әке Љуб Ӧzbek ѫa ӏa 😀̈z"
+    },
+    "str_lower": "то́шкент ли́ца ѐ i̇zmir a͏b x̄y qurʾān ß ŀa ŉa ǿ 𝐀́b әке љуб ӧzbek ѫa ӏa 😀̈z",
+    "str_upper": "ТО́ШКЕНТ ЛИ́ЦА Ѐ İZMIR A͏B X̄Y QURʾĀN ẞ ĿA ʼNA Ǿ 𝐀́B ӘКЕ ЉУБ ӦZBEK ѪA ӀA 😀̈Z"
    }
   }
  ],

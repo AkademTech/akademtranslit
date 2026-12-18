@@ -312,6 +312,9 @@ function checkWord(word, orthography, lexicon = null) {
   } else {
     suggestion = convertWord(fixed, LATIN_1995, LATIN_1995);
   }
+  // İ in lower case is i and a combining dot, so it comes out of the
+  // conversion of a word as I and the dot: İ again in NFC (0.10.0).
+  suggestion = suggestion.normalize("NFC");
   const low = canonicalizeMarks(word.toLowerCase());
 
   if (orthography === LATIN_2026 && (kind === LATIN_1995_WORD || low.includes(S_TUTUQ_H))) {

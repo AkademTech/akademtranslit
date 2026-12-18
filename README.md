@@ -478,11 +478,82 @@ and `ASCII_CAPITALS` in `tables.py`, change only in a major release.
 apostrophe style in use: all eight accepted marks (see below) give the same
 key, so `o'zbek`, `o’zbek`, `o´zbek` and `oʻzbek` all match.
 
-Its output does not change in a patch release (see Versioning), so in 0.3.2
-it reads Cyrillic as 0.3.1 did. The word-final `ц` and the month names of
-0.3.2 are conversion rules only: `normalize("Марганец")` is still
-`marganets` and `normalize("Сентябрь")` `sentyabr`, while `to_latin` now
-writes `Marganes` and `Sentabr`, whose keys are `marganes` and `sentabr`.
+**Letters Uzbek does not have** (0.10.0). Such a letter, in a foreign name or
+in a word of another language, becomes the ASCII letter nearest to it. A Latin
+letter loses its diacritics (`é` → `e`, `ń` → `n`, `ż` → `z`), and the letters that
+are not a base letter and a mark are in a table (`ı` → `i`, `ø` → `o`, `æ` →
+`ae`, `œ` → `oe`, `ß` → `ss`, `đ` and `ð` → `d`, `þ` → `th`, `ł` → `l`, `ə` →
+`a`, and others, such as the African `ɓ` → `b`, `ɛ` → `e`, `ɔ` → `o`). So does
+a Cyrillic letter of any living alphabet: one that is a letter and a mark is
+that letter (Chuvash `ӑ` → `a`, Altai `ӧ` → `o`), and the others are in a
+table (`ә` → `a`, `ө` → `o`, `ү` → `u`, `ң` → `n`, `җ` → `j`, `љ` → `lj`, Yakut
+`ҕ` → `g`, Ossetian `ӕ` → `ae`, Abkhaz `ҵ` → `ts`). Before 0.10.0 such a
+letter left a gap or split the word: `Kraków` gave `krak w`, `Нөкис` `nkis`.
+A Karakalpak word now has one key in the Latin alphabet of 2016, in the one
+of 1995, written with apostrophes, and in Cyrillic:
+
+```python
+>>> normalize("Nókis"), normalize("No'kis"), normalize("Нөкис")
+('nokis', 'nokis', 'nokis')
+>>> normalize("Tiykarǵı"), normalize("Tiykarg'i'"), normalize("Тийкарғы")
+('tiykargi', 'tiykargi', 'tiykargi')
+>>> normalize("José"), normalize("Łódź"), normalize("Zürich")
+('jose', 'lodz', 'zurich')
+>>> normalize("чӑваш"), normalize("Дзӕуджыхъӕу"), normalize("bɔgɔlanfini")
+('chavash', 'dzaeudjixaeu', 'bogolanfini')
+>>> normalize("Qurʾān"), normalize("ʿAlī"), normalize("Pʹyer")
+('quran', 'ali', 'pyer')
+>>> normalize("Qurʔān"), normalize("Saʕīd"), normalize("ob″yekt")
+('quran', 'said', 'obyekt')
+
+```
+
+- The signs of romanization and of stress go as the apostrophes do, and do
+  not split the word: hamza and ayn, written `ʾ ʿ`, `ʽ`, `ˀ ˁ` or `ʔ ʕ`, the
+  letter `Ɂ ɂ` of the glottal stop, the primes `ʹ ʺ` and `′ ″ ‴`, and the
+  stress lines `ˈ ˌ`. So `5′10″` is `510`, as `5'10` is. So does the palochka
+  `ӏ` of Chechen, Avar and other languages of the Caucasus (`ГӀала` gives
+  `gala`). This is the key only: the conversion reads `ʹ` as an apostrophe,
+  and leaves the other signs as they are.
+- Cyrillic is read by the Uzbek rules in any text, since the key does not
+  know its language. So a Karakalpak word has another key in Cyrillic where
+  those rules differ: `ў` is `o`, where Karakalpak writes `w` in Latin
+  (`жазыў` gives `jazio`, `jazıw` gives `jaziw`), and `е` at the start of a
+  word or after a vowel is `ye`, where it writes `e` (`еки` gives `yeki`,
+  `eki` stays `eki`).
+- The key is wider than the word: `José` and `Jose` have one key, and so do
+  `Łódź` and `Lodz`. This is on purpose: the key is for matching. Compare the
+  texts themselves where the difference counts.
+- The letters of the 2026 alphabet are read as Uzbek in any word, as before:
+  `ş` is `sh`, `ç` `ch`, `ğ` `g` and `ö` `o`, so `Işık` gives `ishik` and
+  `Çelik` gives `chelik`.
+- A mark typed after a letter that has no form with it (the stress of
+  `то́шкент`) does not split the word: `toshkent`.
+- A look-alike letter is read as the letter it is: a Cyrillic `ѕ` typed for a
+  Latin `s` is the Macedonian letter, `dz`. Run `fold_homoglyphs` first on
+  text that may have such letters.
+- Historic Cyrillic letters (`ѣ`, `ѫ`) are dropped, and any other letter -- of
+  another script, or a Latin one with no one ASCII letter near it, such as
+  the clicks `ǀ ǁ` or `ɯ` -- is a space, as before. `fold_cyrillic` does not
+  change.
+
+```python
+>>> normalize("José") == normalize("Jose"), normalize("Işık")
+(True, 'ishik')
+>>> normalize("жазыў"), normalize("еки")
+('jazio', 'yeki')
+
+```
+
+Keys stored by an earlier version differ for text with such letters: compute
+them again.
+
+The output of `normalize` does not change in a patch release (see
+Versioning), so in 0.3.2 it reads Cyrillic as 0.3.1 did. The word-final `ц`
+and the month names of 0.3.2 are conversion rules only:
+`normalize("Марганец")` is still `marganets` and `normalize("Сентябрь")`
+`sentyabr`, while `to_latin` now writes `Marganes` and `Sentabr`, whose keys
+are `marganes` and `sentabr`.
 
 ```python
 >>> normalize("Сентябрь"), normalize(to_latin("Сентябрь"))
@@ -1261,6 +1332,11 @@ the whole data, from which the table was made:
 | 0.4.1 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,268 / 105,832 (98.52 %) | 99.677 % |
 | 0.5.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.5.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+| 0.10.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+
+The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
+next one (0.9.0 was measured).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1283,6 +1359,8 @@ the table does to words it has not seen:
 | 0.4.1, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,733 / 21,518 (96.35 %) | 99.148 % |
 | 0.5.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.5.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
+| 0.10.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.10.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -1794,9 +1872,9 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, is `2026.12.6`. A release that changes none of
 their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
-as 0.6.0 does. The table is part of the rules: a new table is
-a new value. Store it next to
-converted text to know which rules produced it.
+as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
+part of the rules: a new table is a new value. Store it next to converted
+text to know which rules produced it.
 
 ## Golden vectors
 

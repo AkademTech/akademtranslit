@@ -10,7 +10,7 @@ import { test } from "node:test";
 
 import * as lib from "../src/index.js";
 import * as tables from "../src/tables.js";
-import { CYRILLIC_FOLD, LATIN_2026_FOLD } from "../src/normalize.js";
+import { CYRILLIC_FOLD, CYRILLIC_LETTERS, LATIN_2026_FOLD, LATIN_LETTERS, SIGNS } from "../src/normalize.js";
 import { STYLES } from "../src/apostrophes.js";
 import { KINDS } from "../src/protect.js";
 import { CODES, ROUND_TRIP, SEPARATOR } from "../src/checks.js";
@@ -105,6 +105,9 @@ test("the tables are Python's", () => {
   }
   assert.deepEqual(asJson(CYRILLIC_FOLD), tableFixture.normalize._CYRILLIC_FOLD);
   assert.deepEqual(asJson(LATIN_2026_FOLD), tableFixture.normalize._LATIN_2026_FOLD);
+  assert.deepEqual(asJson(CYRILLIC_LETTERS), tableFixture.normalize._CYRILLIC_LETTERS);
+  assert.deepEqual(asJson(LATIN_LETTERS), tableFixture.normalize._LATIN_LETTERS);
+  assert.deepEqual(asJson(SIGNS), tableFixture.normalize._SIGNS);
   assert.deepEqual([...STYLES], tableFixture.apostrophes.STYLES);
   assert.deepEqual([...KINDS], tableFixture.protect.KINDS);
   assert.deepEqual([...CODES], tableFixture.checks.CODES);
