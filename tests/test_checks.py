@@ -227,9 +227,7 @@ def test_on_the_golden_inputs_no_word_is_decomposed(orthography):
     # The codes cover every Latin word that its suggestion changes, and a
     # word comes to decomposed only when nothing but NFC changes it. On the
     # golden inputs no word does: each decomposed finding there is a
-    # character and the combining marks after it. The one exception is İzmir
-    # (c1337, a golden input since 0.10.0): İ in lower case is i and a
-    # combining dot, so the suggestion has I and the dot, as in every release.
+    # character and the combining marks after it.
     letters, words = [], []
     for case in _golden_cases():
         for start, end, code, _ in validate(case["text"], orthography):
@@ -240,7 +238,7 @@ def test_on_the_golden_inputs_no_word_is_decomposed(orthography):
                 else:
                     words.append((case["id"], run))
     assert letters
-    assert words == ([] if orthography == CYRILLIC else [("c1337", "İzmir")])
+    assert words == []
 
 
 # --- migration_report -------------------------------------------------------------

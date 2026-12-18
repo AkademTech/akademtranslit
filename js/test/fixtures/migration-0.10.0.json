@@ -38527,14 +38527,7 @@
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
-    "check": [
-     [
-      0,
-      5,
-      "decomposed",
-      "İzmir"
-     ]
-    ],
+    "check": [],
     "result": "İzmir"
    },
    "no_protect": {
@@ -38543,14 +38536,7 @@
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
-    "check": [
-     [
-      0,
-      5,
-      "decomposed",
-      "İzmir"
-     ]
-    ],
+    "check": [],
     "result": "İzmir"
    }
   },

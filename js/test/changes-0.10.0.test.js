@@ -9,14 +9,25 @@
 //    The historic letters are dropped as before, ў is the Uzbek letter, and
 //    foldCyrillic() is as it was. The signs ʾ ʿ ʹ ʺ ˈ ˌ go as the apostrophes
 //    do (SIGNS).
-// B. The key of every letter of eight blocks, alone in a word, is Python's
-//    (the tables fixture, normalize.keys). The golden field normalize is
-//    checked in golden.test.js.
+// B. validate(): a word with İ (U+0130) is not decomposed. İ in lower case is
+//    i and a combining dot, so the suggestion came out as I and the dot.
+// C. The key of every letter of eight blocks, alone in a word, is Python's
+//    (the tables fixture, normalize.keys). The golden fields normalize and
+//    validate_* are checked in golden.test.js.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { VERSION, convert, foldCyrillic, normalize, normalizeApostrophes } from "../src/index.js";
+import {
+  VERSION,
+  convert,
+  foldCyrillic,
+  migrationReport,
+  normalize,
+  normalizeApostrophes,
+  validate,
+  validateCounts,
+} from "../src/index.js";
 import { CYRILLIC_FOLD, CYRILLIC_LETTERS, LATIN_2026_FOLD, LATIN_LETTERS, SIGNS } from "../src/normalize.js";
 import { APOSTROPHE_VARIANTS } from "../src/tables.js";
 import { isCombining } from "../src/unicode.js";
@@ -286,7 +297,26 @@ test("the tables hold what nothing else folds", () => {
   assert.equal(normalize("aѫb"), "ab"); // historic, as before (golden c0327)
 });
 
-// --- B: Python's keys -------------------------------------------------------------------
+// --- B: validate and İ ------------------------------------------------------------------
+
+test("a word with a dotted capital I is not decomposed", () => {
+  for (const orthography of ["latin_1995", "latin_2026"]) {
+    for (const text of ["İzmir", "İ", "İSTANBUL", "İZMİR", "Antalya va İzmir", "TiKİ", "İsmaʼil"]) {
+      assert.deepEqual(validate(text, orthography), [], text);
+      assert.deepEqual(validateCounts(text, orthography), {}, text);
+    }
+  }
+  // Its other findings stay, with a suggestion in NFC.
+  assert.deepEqual(validate("I\u0307zmir", "latin_2026"), [[0, 2, "decomposed", "İ"]]);
+  assert.deepEqual(validate("İsmo'il", "latin_1995"), [[0, 7, "mark-form", "İsmoʻil"]]);
+  assert.deepEqual(validate("İsma'il", "latin_1995"), [[0, 7, "mark-form", "İsmaʼil"]]);
+  assert.deepEqual(validate("İshoq", "latin_2026"), [[0, 5, "digraph", "İşoq"]]);
+  assert.deepEqual(validate("İşoq", "latin_1995"), [[0, 4, "latin-2026-word", "İshoq"]]);
+  assert.deepEqual(validate("\u212AİLO", "latin_2026"), [[0, 4, "decomposed", "KİLO"]]);
+  assert.deepEqual(migrationReport("İzmir").check, []);
+});
+
+// --- C: Python's keys -------------------------------------------------------------------
 
 test("the key of every letter is Python's", () => {
   const keys = Object.entries(fixture.normalize.keys);

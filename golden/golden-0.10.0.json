@@ -153867,22 +153867,8 @@
    "to_latin_1995": "İzmir",
    "to_latin_2026": "İzmir",
    "validate_cyrillic": [],
-   "validate_latin_1995": [
-    [
-     0,
-     5,
-     "decomposed",
-     "İzmir"
-    ]
-   ],
-   "validate_latin_2026": [
-    [
-     0,
-     5,
-     "decomposed",
-     "İzmir"
-    ]
-   ]
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
   },
   "c1338": {
    "convert_detailed_to_cyrillic": {

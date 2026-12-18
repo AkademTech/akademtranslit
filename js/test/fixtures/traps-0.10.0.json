@@ -7611,42 +7611,18 @@
     "validate_cyrillic_protect_false": [],
     "validate_latin_1995_protect_false": [
      [
-      18,
-      22,
-      "decomposed",
-      "İNFO"
-     ],
-     [
       55,
       58,
       "decomposed",
       "Kun"
-     ],
-     [
-      63,
-      67,
-      "decomposed",
-      "İnfo"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      18,
-      22,
-      "decomposed",
-      "İNFO"
-     ],
-     [
       55,
       58,
       "decomposed",
       "Kun"
-     ],
-     [
-      63,
-      67,
-      "decomposed",
-      "İnfo"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -8851,22 +8827,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       18,
-       22,
-       "decomposed",
-       "İNFO"
-      ],
-      [
        55,
        58,
        "decomposed",
        "Kun"
-      ],
-      [
-       63,
-       67,
-       "decomposed",
-       "İnfo"
       ]
      ],
      "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
@@ -9650,42 +9614,18 @@
     "validate_cyrillic_protect_false": [],
     "validate_latin_1995_protect_false": [
      [
-      5,
-      8,
-      "decomposed",
-      "ZİP"
-     ],
-     [
       27,
       31,
       "decomposed",
       "docK"
-     ],
-     [
-      47,
-      50,
-      "decomposed",
-      "DOİ"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      5,
-      8,
-      "decomposed",
-      "ZİP"
-     ],
-     [
       27,
       31,
       "decomposed",
       "docK"
-     ],
-     [
-      47,
-      50,
-      "decomposed",
-      "DOİ"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -10917,22 +10857,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       5,
-       8,
-       "decomposed",
-       "ZİP"
-      ],
-      [
        27,
        31,
        "decomposed",
        "docK"
-      ],
-      [
-       47,
-       50,
-       "decomposed",
-       "DOİ"
       ]
      ],
      "result": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y."
@@ -15745,18 +15673,6 @@
       20,
       "decomposed",
       "ǆemal"
-     ],
-     [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
-      32,
-      35,
-      "decomposed",
-      "İSH"
      ]
     ],
     "validate_latin_2026": [
@@ -15767,16 +15683,10 @@
       "ǆemal"
      ],
      [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "convert_fold_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
@@ -15885,18 +15795,6 @@
       20,
       "decomposed",
       "ǆemal"
-     ],
-     [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
-      32,
-      35,
-      "decomposed",
-      "İSH"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -15907,16 +15805,10 @@
       "ǆemal"
      ],
      [
-      21,
-      29,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -15969,11 +15861,11 @@
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 3
+     "decomposed": 1
     },
     "validate_latin_1995_codes_shown": [],
     "validate_counts_latin_2026": {
-     "decomposed": 2,
+     "decomposed": 1,
      "digraph": 1
     },
     "validate_latin_2026_codes_shown": [
@@ -15981,7 +15873,7 @@
       32,
       35,
       "digraph",
-      "İŞ"
+      "İŞ"
      ]
     ],
     "convert_detailed_full_to_cyrillic": [
@@ -16540,18 +16432,6 @@
        20,
        "decomposed",
        "ǆemal"
-      ],
-      [
-       21,
-       29,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
-       32,
-       35,
-       "decomposed",
-       "İSH"
       ]
      ],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
@@ -16568,18 +16448,6 @@
        20,
        "decomposed",
        "ǆemal"
-      ],
-      [
-       21,
-       29,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
-       32,
-       35,
-       "decomposed",
-       "İSH"
       ]
      ],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
@@ -39776,26 +39644,13 @@
     ],
     "validate_latin_1995": [
      [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ],
-     [
       10,
       14,
       "latin-2026-word",
       "ıshık"
      ]
     ],
-    "validate_latin_2026": [
-     [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ]
-    ],
+    "validate_latin_2026": [],
     "convert_fold_to_cyrillic": "İstanbulı ışık",
     "convert_fold_to_latin_1995": "İstanbulı ışık",
     "convert_fold_to_latin_2026": "İstanbulı ışık",
@@ -39881,26 +39736,13 @@
     ],
     "validate_latin_1995_protect_false": [
      [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ],
-     [
       10,
       14,
       "latin-2026-word",
       "ıshık"
      ]
     ],
-    "validate_latin_2026_protect_false": [
-     [
-      0,
-      9,
-      "decomposed",
-      "İstanbulı"
-     ]
-    ],
+    "validate_latin_2026_protect_false": [],
     "validate_tag_cyrillic": [
      [
       10,
@@ -39946,13 +39788,10 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 1,
      "latin-2026-word": 1
     },
     "validate_latin_1995_codes_shown": [],
-    "validate_counts_latin_2026": {
-     "decomposed": 1
-    },
+    "validate_counts_latin_2026": {},
     "validate_latin_2026_codes_shown": [],
     "convert_detailed_full_to_cyrillic": [
      [
@@ -40122,12 +39961,6 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       0,
-       9,
-       "decomposed",
-       "İstanbulı"
-      ],
-      [
        10,
        14,
        "latin-2026-word",
@@ -40143,12 +39976,6 @@
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
-      [
-       0,
-       9,
-       "decomposed",
-       "İstanbulı"
-      ],
       [
        10,
        14,
@@ -47649,66 +47476,18 @@
     ],
     "validate_latin_1995": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_latin_2026": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "convert_fold_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -47817,66 +47596,18 @@
     ],
     "validate_latin_1995_protect_false": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_latin_2026_protect_false": [
      [
-      2,
-      6,
-      "decomposed",
-      "İYUN"
-     ],
-     [
-      10,
-      14,
-      "decomposed",
-      "İyul"
-     ],
-     [
-      21,
-      24,
-      "decomposed",
-      "YİL"
-     ],
-     [
       31,
       33,
       "decomposed",
       "ṅ"
-     ],
-     [
-      35,
-      39,
-      "decomposed",
-      "İYUN"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -47940,11 +47671,11 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 5
+     "decomposed": 1
     },
     "validate_latin_1995_codes_shown": [],
     "validate_counts_latin_2026": {
-     "decomposed": 5
+     "decomposed": 1
     },
     "validate_latin_2026_codes_shown": [],
     "convert_detailed_full_to_cyrillic": [
@@ -48451,34 +48182,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       2,
-       6,
-       "decomposed",
-       "İYUN"
-      ],
-      [
-       10,
-       14,
-       "decomposed",
-       "İyul"
-      ],
-      [
-       21,
-       24,
-       "decomposed",
-       "YİL"
-      ],
-      [
        31,
        33,
        "decomposed",
        "ṅ"
-      ],
-      [
-       35,
-       39,
-       "decomposed",
-       "İYUN"
       ]
      ],
      "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
@@ -48491,34 +48198,10 @@
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
      "check": [
       [
-       2,
-       6,
-       "decomposed",
-       "İYUN"
-      ],
-      [
-       10,
-       14,
-       "decomposed",
-       "İyul"
-      ],
-      [
-       21,
-       24,
-       "decomposed",
-       "YİL"
-      ],
-      [
        31,
        33,
        "decomposed",
        "ṅ"
-      ],
-      [
-       35,
-       39,
-       "decomposed",
-       "İYUN"
       ]
      ],
      "result": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN"
@@ -66348,12 +66031,6 @@
       "OʻZBEKning"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66375,7 +66052,7 @@
       106,
       111,
       "latin-2026-word",
-      "İshtir"
+      "İshtir"
      ]
     ],
     "validate_latin_2026": [
@@ -66404,12 +66081,6 @@
       "TOŞDUni"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66420,12 +66091,6 @@
       99,
       "decomposed",
       "KITOB"
-     ],
-     [
-      106,
-      111,
-      "decomposed",
-      "İştir"
      ]
     ],
     "convert_fold_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
@@ -66701,12 +66366,6 @@
       "OʻZBEKning"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66728,7 +66387,7 @@
       106,
       111,
       "latin-2026-word",
-      "İshtir"
+      "İshtir"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -66757,12 +66416,6 @@
       "TOŞDUni"
      ],
      [
-      65,
-      70,
-      "decomposed",
-      "BİLİM"
-     ],
-     [
       86,
       93,
       "decomposed",
@@ -66773,12 +66426,6 @@
       99,
       "decomposed",
       "KITOB"
-     ],
-     [
-      106,
-      111,
-      "decomposed",
-      "İştir"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -66953,7 +66600,7 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 3,
+     "decomposed": 2,
      "cyrillic-word": 2,
      "latin-2026-word": 2
     },
@@ -66972,7 +66619,7 @@
      ]
     ],
     "validate_counts_latin_2026": {
-     "decomposed": 4,
+     "decomposed": 2,
      "cyrillic-word": 2,
      "digraph": 2
     },
@@ -68634,12 +68281,6 @@
        "OʻZBEKning"
       ],
       [
-       65,
-       70,
-       "decomposed",
-       "BİLİM"
-      ],
-      [
        86,
        93,
        "decomposed",
@@ -68661,7 +68302,7 @@
        106,
        111,
        "latin-2026-word",
-       "İshtir"
+       "İshtir"
       ]
      ],
      "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
@@ -68686,12 +68327,6 @@
        "OʻZBEKning"
       ],
       [
-       65,
-       70,
-       "decomposed",
-       "BİLİM"
-      ],
-      [
        86,
        93,
        "decomposed",
@@ -68713,7 +68348,7 @@
        106,
        111,
        "latin-2026-word",
-       "İshtir"
+       "İshtir"
       ]
      ],
      "result": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c"
@@ -75059,12 +74694,6 @@
       "Koʻshe"
      ],
      [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       49,
       59,
       "look-alike",
@@ -75119,12 +74748,6 @@
       32,
       "look-alike",
       "Köşe"
-     ],
-     [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
      ],
      [
       49,
@@ -75368,12 +74991,6 @@
       "Koʻshe"
      ],
      [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
-     ],
-     [
       49,
       59,
       "look-alike",
@@ -75428,12 +75045,6 @@
       32,
       "look-alike",
       "Köşe"
-     ],
-     [
-      40,
-      48,
-      "decomposed",
-      "İstanbul"
      ],
      [
       49,
@@ -75648,7 +75259,7 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 2,
+     "decomposed": 1,
      "look-alike": 5,
      "letter-form": 3
     },
@@ -75703,7 +75314,7 @@
      ]
     ],
     "validate_counts_latin_2026": {
-     "decomposed": 2,
+     "decomposed": 1,
      "look-alike": 5,
      "letter-form": 3,
      "digraph": 1
@@ -77204,12 +76815,6 @@
        "Koʻshe"
       ],
       [
-       40,
-       48,
-       "decomposed",
-       "İstanbul"
-      ],
-      [
        49,
        59,
        "look-alike",
@@ -77272,12 +76877,6 @@
        32,
        "look-alike",
        "Koʻshe"
-      ],
-      [
-       40,
-       48,
-       "decomposed",
-       "İstanbul"
       ],
       [
        49,
@@ -77806,7 +77405,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_latin_2026": [
@@ -77832,7 +77431,7 @@
       96,
       103,
       "latin-1995-word",
-      "öBİLİM"
+      "öBİLİM"
      ]
     ],
     "convert_fold_to_cyrillic": "бўАслМатн taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ъъAslMatn оʼЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻбилим oʼBİLİM",
@@ -78318,7 +77917,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_latin_2026_protect_false": [
@@ -78356,7 +77955,7 @@
       96,
       103,
       "latin-1995-word",
-      "öBİLİM"
+      "öBİLİM"
      ]
     ],
     "validate_tag_cyrillic": [
@@ -78541,7 +78140,7 @@
       96,
       103,
       "wrong-mark",
-      "oʻBİLİM"
+      "oʻBİLİM"
      ]
     ],
     "validate_counts_latin_2026": {
@@ -79688,7 +79287,7 @@
        96,
        103,
        "wrong-mark",
-       "oʻBİLİM"
+       "oʻBİLİM"
       ]
      ],
      "result": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn öЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM"
@@ -79728,7 +79327,7 @@
        96,
        103,
        "wrong-mark",
-       "oʻBİLİM"
+       "oʻBİLİM"
       ]
      ],
      "result": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatnʼga 'AslMatn' ʻʻAslMatn öЎзбек 𝐀ʻ𝐀𝐁C xʼToşDU ʻbilim oʼBİLİM"
@@ -94891,12 +94490,6 @@
       "ѐ"
      ],
      [
-      18,
-      23,
-      "decomposed",
-      "İzmir"
-     ],
-     [
       25,
       26,
       "invisible",
@@ -94981,12 +94574,6 @@
       17,
       "decomposed",
       "ѐ"
-     ],
-     [
-      18,
-      23,
-      "decomposed",
-      "İzmir"
      ],
      [
       25,
@@ -95302,12 +94889,6 @@
       "ѐ"
      ],
      [
-      18,
-      23,
-      "decomposed",
-      "İzmir"
-     ],
-     [
       25,
       26,
       "invisible",
@@ -95392,12 +94973,6 @@
       17,
       "decomposed",
       "ѐ"
-     ],
-     [
-      18,
-      23,
-      "decomposed",
-      "İzmir"
      ],
      [
       25,
@@ -95635,7 +95210,7 @@
     ],
     "validate_counts_latin_1995": {
      "invisible": 1,
-     "decomposed": 4,
+     "decomposed": 3,
      "mixed-script": 3,
      "cyrillic-word": 7
     },
@@ -95703,7 +95278,7 @@
     ],
     "validate_counts_latin_2026": {
      "invisible": 1,
-     "decomposed": 4,
+     "decomposed": 3,
      "mixed-script": 3,
      "cyrillic-word": 7
     },
@@ -97803,12 +97378,6 @@
        "ѐ"
       ],
       [
-       18,
-       23,
-       "decomposed",
-       "İzmir"
-      ],
-      [
        25,
        26,
        "invisible",
@@ -97901,12 +97470,6 @@
        17,
        "decomposed",
        "ѐ"
-      ],
-      [
-       18,
-       23,
-       "decomposed",
-       "İzmir"
       ],
       [
        25,

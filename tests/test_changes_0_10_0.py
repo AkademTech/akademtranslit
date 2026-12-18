@@ -23,7 +23,11 @@ A. ``normalize``: a letter that Uzbek does not have becomes the ASCII letter
    1995 (with apostrophes) and in Cyrillic. ``fold_cyrillic`` and every other
    function are as they were, and so are the keys of Uzbek words.
 
-B. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
+B. ``validate``: a word with ``İ`` (U+0130) is not ``decomposed``. ``İ`` in
+   lower case is ``i`` and a combining dot, so the suggestion came out as
+   ``I`` and the dot, and differed from the word, which is in NFC.
+
+C. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
    ``normalize`` only, and only on 18 inputs: the 17 Karakalpak ones,
    c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 33 new inputs, c1319-c1351,
    tagged ``normalize-letters``: Karakalpak words in the three alphabets,
@@ -42,7 +46,15 @@ from pathlib import Path
 
 import pytest
 
-from akademtranslit import convert, fold_cyrillic, normalize, normalize_apostrophes
+from akademtranslit import (
+    convert,
+    fold_cyrillic,
+    migration_report,
+    normalize,
+    normalize_apostrophes,
+    validate,
+    validate_counts,
+)
 from akademtranslit.tables import APOSTROPHE_VARIANTS
 
 # By module name: the package's normalize() hides the module of that name.
@@ -397,7 +409,38 @@ def test_fold_cyrillic_is_as_it_was():
     assert fold_cyrillic("нөкис") == "nkis"
 
 
-# --- B: the golden file -----------------------------------------------------------------------
+# --- B: validate and İ ------------------------------------------------------------------------
+
+DOT = "\u0307"  # COMBINING DOT ABOVE
+
+
+@pytest.mark.parametrize("orthography", ["latin_1995", "latin_2026"])
+def test_a_word_with_a_dotted_capital_i_is_not_decomposed(orthography):
+    for text in ("İzmir", "İ", "İSTANBUL", "İZMİR", "Antalya va İzmir", "TiKİ"):
+        assert unicodedata.normalize("NFC", text) == text
+        assert validate(text, orthography) == [], text
+        assert validate_counts(text, orthography) == {}, text
+    # The tutuq belgisi of such a word is right: it was a wrong-mark.
+    assert validate("İsmaʼil", orthography) == []
+
+
+def test_a_word_with_a_dotted_capital_i_keeps_its_other_findings():
+    """Their suggestion is in NFC too: it had I and the dot."""
+    assert validate("I" + DOT + "zmir", "latin_2026") == [(0, 2, "decomposed", "İ")]
+    assert validate("İsmo'il", "latin_1995") == [(0, 7, "mark-form", "İsmoʻil")]
+    assert validate("İsma'il", "latin_1995") == [(0, 7, "mark-form", "İsmaʼil")]
+    assert validate("İshoq", "latin_2026") == [(0, 5, "digraph", "İşoq")]
+    assert validate("İşoq", "latin_1995") == [(0, 4, "latin-2026-word", "İshoq")]
+    # KELVIN SIGN: NFC does change this word.
+    assert validate(chr(0x212A) + "İLO", "latin_2026") == [(0, 4, "decomposed", "KİLO")]
+
+
+def test_the_migration_report_of_a_dotted_capital_i():
+    report = migration_report("İzmir")
+    assert (report["check"], report["changed"], report["round_trip"], report["result"]) == ([], 0, True, "İzmir")
+
+
+# --- C: the golden file -----------------------------------------------------------------------
 
 #: The inputs of 0.9.0 whose key changes: (key at 0.9.0, key at 0.10.0).
 OLD_INPUTS_CHANGED = {
@@ -467,13 +510,18 @@ def test_the_new_golden_inputs():
     assert all(len(case["tags"]) == 2 and case["tags"][0] == "normalize-letters" for case in cases)
 
 
-def test_the_new_inputs_differ_from_0_9_0_in_normalize_only():
+def test_the_new_inputs_differ_from_0_9_0_in_normalize_and_validate_only():
+    """validate on İzmir (c1337) only, and there the finding is gone."""
     old, new = _golden("golden-0.9.0.json")["results"], _golden("golden-0.10.0.json")["results"]
     same = set()
     for n, (text, key) in enumerate(NEW_INPUTS, start=1319):
         a, b = old[f"c{n}"], new[f"c{n}"]
         assert b["normalize"] == key, text
-        assert {field for field in a if a[field] != b[field]} <= {"normalize"}, text
+        others = {field: (a[field], b[field]) for field in a if a[field] != b[field] and field != "normalize"}
+        assert others == ({
+            "validate_latin_1995": ([[0, 5, "decomposed", "I" + DOT + "zmir"]], []),
+            "validate_latin_2026": ([[0, 5, "decomposed", "I" + DOT + "zmir"]], []),
+        } if text == "İzmir" else {}), text
         if a["normalize"] == key:
             same.add(text)
     assert same == SAME_AT_0_9_0

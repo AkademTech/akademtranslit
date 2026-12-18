@@ -403,6 +403,9 @@ def _check_word(word: str, orthography: str, lexicon=False):
         suggestion = _convert(_convert(fixed, LATIN_1995, LATIN_2026), LATIN_2026, LATIN_1995)
     else:
         suggestion = _convert(fixed, LATIN_1995, LATIN_1995)
+    # İ in lower case is two characters, i and a combining dot, so it comes out
+    # of the conversion of a word as I and the dot: İ again in NFC (0.10.0).
+    suggestion = unicodedata.normalize("NFC", suggestion)
     low = canonicalize_marks(word.lower())
 
     if orthography == LATIN_2026 and (kind == LATIN_1995_WORD or _S_TUTUQ_H in low):
