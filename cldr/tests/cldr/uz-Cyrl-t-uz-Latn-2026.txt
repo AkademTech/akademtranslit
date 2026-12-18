@@ -77,6 +77,10 @@ Toșkent	Тошкент
 XXI asr Toşkentda	ХХИ аср Тошкентда
 Toşkentda 2026-yil 1-sentabr	Тошкентда 2026-йил 1-сентабр
 V–VI asrlar, I bölim, I çorak	В–ВИ асрлар, И бўлим, И чорак
+Polşa, Şveysariyada, Şpitsbergen va Yan-Mayen, Xerd va Makdonaldga	Полша, Швейсарияда, Шпицберген ва Ян-Маен, Херд ва Макдоналдга
+Iași	Иаши
+Botoșani okrugi	Ботошани округи
+Köln va Toshkent	Кўлн ва Тосҳкент
 a	а
 A	А
 baxt	бахт
@@ -681,7 +685,7 @@ U 'tog' dedi va 'bog'!	У 'тог' деди ва 'бог'!
 ('bog') ['Tog'] {'o'}	('бог') ['Тог'] {'о'}
 ʼbogʻ, `bog`, 'BOG'.	ъбогʻ, `бог`, 'БОГ'.
 'boğ' va 'boğ5, (töğri'), Bu 'yöq' degani	'боғ' ва 'боғ5, (тўғри'), Бу 'йўқ' дегани
-boğ toğ. 'Bu boğ	боғ тоғ. 'Бу боғ
+boğ toğ. 'Bu bog'	боғ тоғ. 'Бу бог'
 x 'boğ x 'boğ "'boğ"	х 'боғ х 'боғ "'боғ"
 Botsvana, Montserrat, Sent-Kits va Nevis, San-Tome va Prinsipi	Боцвана, Монцеррат, Сент-Киц ва Невис, Сан-Томе ва Принсипи
 BOTSVANA, SAN-TOME VA PRINSIPI, SENT-KITS VA NEVIS, MONTSERRAT	БОЦВАНА, САН-ТОМЕ ВА ПРИНСИПИ, СЕНТ-КИЦ ВА НЕВИС, МОНЦЕРРАТ
@@ -695,3 +699,16 @@ Operatsiya, funksiya, dekompressiya, konversiya, sertifikatsiya	Операция
 syezd, myelin, obyektiv, Facebook	сезд, мелин, обектив, Фаcебоок
 Albom, sentabr, bulyon, mebel	Албом, сентабр, булён, мебел
 Obyekt, Botsvana, 'bog' va funksiya	Обект, Боцвана, 'бог' ва функсия
+Polşada, Vyetnamga, Fransiyaning, Sen-Pyer va Mikelonda, ŞVEYSARIYA	Полшада, Ветнамга, Франсиянинг, Сен-Пер ва Микелонда, ШВЕЙСАРИЯ
+Angilya, Belarus, Belgiya, Maldiv, Malta, Mayotta, Myanma, Pitkern, Reyunon, Salvador, Syerra-Leone, Tayvan	Ангиля, Беларус, Белгия, Малдив, Малта, Маётта, Мянма, Питкерн, Реюнон, Салвадор, Серра-Леоне, Тайван
+Men oroli, MEN OROLI, Men orolida. Men oroldan qaytdim, men ham.	Мен ороли, МЕН ОРОЛИ, Мен оролида. Мен оролдан қайтдим, мен ҳам.
+malta va polşa, Polşax	малта ва полша, Полшах
+'bogʻ dedi	'богʻ деди
+‘maʼnoʻ, ’togʻ va `togʻ	‘маъноʻ, ’тогʻ ва `тогʻ
+ʻbogʻ, boğ va 'bogʼ.	ʻбогʻ, боғ ва 'богъ.
+2017-yil 25-dekabrdagi	2017-йил 25-декабрдаги
+1991-yil 1-sentabr	1991-йил 1-сентабр
+'Soğ böl' dedi	'Соғ бўл' деди
+'Yaxşi böling' dedi	'Яхши бўлинг' деди
+‘Soğ böling’ dedi	‘Соғ бўлинг’ деди
+«'Soğ böling' dedi»	«'Соғ бўлинг' деди»

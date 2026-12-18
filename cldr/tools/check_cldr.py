@@ -97,33 +97,24 @@ _TWO_MARKS_RE = re.compile(r"[oOgGоОгГўЎғҒ][ʻʼ‘’'`´][ʻʼ‘’'`
 # akademtranslit 0.8.0: one of six marks after o or g at the end of a word
 # closes a quote when a quote mark opens the word (after the start, a space or
 # an opening bracket) and the end, a space or punctuation that is not a mark
-# follows it. A character transform reads it as the turned comma.
-_CLOSING = ("a mark after o or g that closes a quote around the word: a quote in the "
-            "library (0.8.0), the turned comma of oʻ gʻ to a character transform")
+# follows it. 0.9.0 pairs the quotes of a line: the mark closes the quote that
+# opens before it on its line, in the same word or a later one ('Yaxshi
+# boʻling' dedi), and an earlier mark after o or g is a letter's ('Sogʻ boʻl'
+# dedi). A character transform reads each of them as the turned comma.
+_CLOSING = ("a mark after o or g that closes a quote: a quote in the library (0.8.0; "
+            "paired on its line, 0.9.0), the turned comma of oʻ gʻ to a character transform")
 _QUOTE_MARKS = "'‘’ʻʼ`"
 _APOSTROPHES = "ʻʼ’‘´ʹ'`"
-_O_G_MARK_RE = re.compile("[oOgG][" + re.escape(_QUOTE_MARKS) + "]")
 
 
 def closing_quote(text: str) -> bool:
-    """True if ``text`` has a mark that akademtranslit 0.8.0 reads as a
-    quote that closes a word after o or g."""
-    for match in _O_G_MARK_RE.finditer(text):
-        after = text[match.end():match.end() + 1]
-        if after and (after in _APOSTROPHES
-                      or not (after.isspace() or unicodedata.category(after).startswith("P"))):
-            continue
-        start = match.start()
-        while start > 0 and (text[start - 1].isalpha() or text[start - 1] in _APOSTROPHES):
-            start -= 1
-        first = start
-        while first < match.start() and text[first] in _APOSTROPHES:
-            first += 1
-        if first - start != 1 or text[start] not in _QUOTE_MARKS:
-            continue
-        if start == 0 or text[start - 1].isspace() or unicodedata.category(text[start - 1]) == "Ps":
-            return True
-    return False
+    """True if ``text`` has a mark after o or g that akademtranslit reads as a
+    quote that closes, as the library pairs the quotes of each line (0.9.0:
+    ``rules._closers``, the rule itself, so that this check explains a
+    difference by the rule the library has)."""
+    from akademtranslit import rules
+
+    return bool(rules._closers(text, 0, len(text)))
 
 
 def explain_marks(text: str) -> str | None:
