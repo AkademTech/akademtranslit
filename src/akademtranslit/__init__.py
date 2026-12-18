@@ -46,7 +46,7 @@ from .rules import (
     STEM_SUFFIXES,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
-    _closing_quote,
+    _closing_quotes,
     _names_a_letter,
     cyrillic_closing_mark,
     _roman_series_member,
@@ -795,6 +795,7 @@ def _convert_text(
         crossed = set()
         size = last = 0
         mark = None
+        closes = _closing_quotes(piece)
         matches = list(_words(piece, closing=closing))
         numerals = _roman_numerals(piece, matches) if to_cyrillic else set()
         named = _proper_names(piece, matches, table, source_of) if names else {}
@@ -815,7 +816,10 @@ def _convert_text(
             last = match.end()
             if segments is not None:
                 segments.append((match, word, index in named, ruled))
-            if closing_marks and last < len(piece) and _closing_quote(piece, match.start(), last + 1):
+            if closing_marks and last < len(piece) and closes(match.start(), last + 1):
+                # The character before the word is the opening mark of a quote of one
+                # word; a closing ʻ or ʼ of several words pairs only with the same ʻ or
+                # ʼ (rules.QUOTE_PAIRS), which stays, as it does here (0.9.0).
                 mark = cyrillic_closing_mark(piece[match.start() - 1], piece[last])
         tail = piece[last:]
         if mark is not None:
@@ -863,6 +867,7 @@ def _convert_text(
         then joined where NFC changed the text so that each starts and ends
         where ``text`` can be cut."""
         composed = unicodedata.normalize("NFC", text[a:b]) if fold else piece
+        closes = _closing_quotes(piece)
         local = []
         last = size = 0
         for match, word, named_, ruled in segments:
@@ -874,7 +879,7 @@ def _convert_text(
             local.append([start, end, converted[size:size + len(word)], reasons, alternatives])
             size += len(word)
             last = end
-            if closing and end < len(piece) and _closing_quote(piece, start, end + 1):
+            if closing and end < len(piece) and closes(start, end + 1):
                 # The closing mark goes with the word: its other reading is oʻ or gʻ.
                 # The other forms end in the mark as the result writes it (to
                 # Cyrillic, by the mark that opens the word; 0.9.0).

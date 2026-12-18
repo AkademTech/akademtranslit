@@ -124,14 +124,16 @@ test("B: the closing quote helper", () => {
   // Code points beside the marks: an astral space-like letter is not a space.
   assert.ok(!closingQuote("\u{1D400}'bog' y", 3, 7));
   assert.ok(closingQuote("'bog'\u{1F600}".slice(0, 5), 1, 5));
-  assert.deepEqual(words("'ma'no' va bog'", true).map((m) => m[0]), ["ma'no", "va", "bog'"]);
+  // 0.9.0: the quote pairs with its closing mark on its line; of the marks after o or g
+  // that pair with it, the last closes it (0.8.0: ["ma'no", "va", "bog'"]).
+  assert.deepEqual(words("'ma'no' va bog'", true).map((m) => m[0]), ["ma'no'", "va", "bog"]);
   assert.deepEqual(words("'ma'no' va bog'").map((m) => m[0]), ["ma'no'", "va", "bog'"]);
 });
 
 test("B: normalizeApostrophes keeps a closing quote", () => {
   assert.equal(normalizeApostrophes("‘ma’no’"), "‘maʼno’");
   assert.equal(normalizeApostrophes("'ma'no'", "ascii"), "'ma'no'");
-  assert.equal(normalizeApostrophes("'bog' va bog'"), "'bog' va bogʻ");
+  assert.equal(normalizeApostrophes("'bog' va bog'"), "'bogʻ va bog'"); // 0.9.0 (0.8.0: "'bog' va bogʻ")
   assert.equal(normalizeApostrophes("'bog''"), "'bogʻ'");
   assert.equal(normalizeApostrophes("(to'g'ri')"), "(toʻgʻri')");
 });
@@ -153,7 +155,7 @@ test("B: from Cyrillic the rule is not read", () => {
 
 test("B: migrationReport, toLatin, toCyrillic and toAscii", () => {
   const report = migrationReport("'bog' va bog'");
-  assert.equal(report.result, "'bog' va boğ");
+  assert.equal(report.result, "'boğ va bog'"); // 0.9.0: the last mark closes (0.8.0: "'bog' va boğ")
   assert.deepEqual([report.words, report.changed], [3, 1]);
   assert.equal(toCyrillic("'bog'"), "'бог'");
   assert.equal(toLatin("'bog'"), "'bog'");

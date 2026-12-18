@@ -20,6 +20,10 @@
 //    convertDetailed in full on every golden input (options fixture) and the
 //    trap inputs (traps fixture), and the 100 sentences of
 //    evaluation/russian-2026-12 (russian fixture) are Python's.
+// F. A quote pairs with its closing mark on its line (rules.js, closers;
+//    QUOTE_PAIRS): 'Sogʻ boʻl' dedi -> 'Соғ бўл' деди, 'Yaxshi boʻling'
+//    dedi -> 'Яхши бўлинг' деди. B as it was: a closing ʻ or ʼ of several
+//    words pairs only with the same mark, and stays. Golden: c1283.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -34,6 +38,7 @@ import {
   Word,
   convert,
   convertDetailed,
+  migrationReport,
   normalizeApostrophes,
   russianSpans,
   toCyrillic,
@@ -42,7 +47,15 @@ import {
 } from "../src/index.js";
 import { AMBIGUOUS_REASONS } from "../src/detailed.js";
 import { lexicon } from "../src/lexicon.js";
-import { CYRILLIC_CLOSING_MARKS, Lexicon, QUOTE_MARKS, cyrillicClosingMark } from "../src/rules.js";
+import {
+  CYRILLIC_CLOSING_MARKS,
+  Lexicon,
+  QUOTE_MARKS,
+  QUOTE_PAIRS,
+  closingQuote,
+  cyrillicClosingMark,
+  words as wordsOf,
+} from "../src/rules.js";
 import { MIN_FUNCTION_WORDS, MIN_WORDS, RUSSIAN_FUNCTION_WORDS } from "../src/russian.js";
 import { readFixture, readGolden, sha256 } from "./support.js";
 
@@ -627,4 +640,123 @@ test("D: the records join to convert, on every golden input and trap input", (t)
     }
   }
   t.diagnostic(`invariant: ${calls} calls`);
+});
+
+// --- F: a quote pairs with its closing mark on its line ---------------------------------------
+
+// [text, Cyrillic, latin_2026], from latin_1995 (as tests/test_changes_0_9_0.py, PAIRED).
+const PAIRED = [
+  ["'Sogʻ boʻling' dedi", "'Соғ бўлинг' деди", "'Soğ böling' dedi"],
+  ["'Sogʻ boʻl' dedi", "'Соғ бўл' деди", "'Soğ böl' dedi"],
+  ["‘Sogʻ boʻling’ dedi", "‘Соғ бўлинг’ деди", "‘Soğ böling’ dedi"],
+  ["'Yaxshi boʻling' dedi", "'Яхши бўлинг' деди", "'Yaxşi böling' dedi"],
+  ["'Bor, keling' - dedi", "'Бор, келинг' - деди", "'Bor, keling' - dedi"],
+  ["'Toʻgʻ boʻl' dedi", "'Тўғ бўл' деди", "'Töğ böl' dedi"],
+  ["«'Sogʻ boʻling' dedi»", "«'Соғ бўлинг' деди»", "«'Soğ böling' dedi»"],
+  ["'Sogʻ boʻling', dedi u, 'yaxshi boʻling'.", "'Соғ бўлинг', деди у, 'яхши бўлинг'.",
+    "'Soğ böling', dedi u, 'yaxşi böling'."],
+  ["'Sogʻ boʻling' dedi.\n'Bogʻ' dedi", "'Соғ бўлинг' деди.\n'Боғ' деди", "'Soğ böling' dedi.\n'Boğ' dedi"],
+];
+
+// [text, Cyrillic], from latin_1995: as before the pairing (PAIRED_UNCHANGED).
+const PAIRED_UNCHANGED = [
+  ["'Keling' dedi", "'Келинг' деди"],
+  ["'bogʻ dedi", "'бог' деди"],
+  ["‘maʼnoʻ", "‘маъно’"],
+  ["U 'bogʻ' dedi, keyin 'tog' dedi.", "У 'боғ' деди, кейин 'тог' деди."],
+  ["'Sogʻ' dedi, keyin bog'.", "'Соғ' деди, кейин боғ."],
+  ["'bogʻ dedi, jamʼ bor", "'бог' деди, жамъ бор"],
+  ["(\"Sog' bo'ling\")", "(\"Соғ бўлинг\")"],
+  // A closing ʻ of several words pairs only with the same opening ʻ: here none does
+  // (README, Known limitations).
+  ["'Sogʻ boʻlingʻ dedi", "'Сог' бўлинғ деди"],
+];
+
+// [text, Cyrillic], from latin_1995: B as it was (PAIRED_CLOSING_MARKS).
+const PAIRED_CLOSING_MARKS = [
+  ["ʻYaxshi boʻlingʻ dedi", "ʻЯхши бўлингʻ деди"],
+  ["ʼYaxshi boʻlingʼ dedi", "ʼЯхши бўлингʼ деди"],
+  ["'Yaxshi boʻlingʻ dedi", "'Яхши бўлинғ деди"],
+  ["'bogʻ dedi", "'бог' деди"],
+  ["‘Sogʻ boʻling’ va ‘bogʻ dedi", "‘Соғ бўлинг’ ва ‘бог’ деди"],
+];
+
+test("F: a quote pairs with its closing mark", () => {
+  for (const [text, cyrillic, latin2026] of PAIRED) {
+    assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic, text);
+    assert.equal(convert(text, LATIN_1995, LATIN_2026), latin2026, text);
+    assert.equal(convert(text, LATIN_1995, CYRILLIC), cyrillic, text);
+    assert.equal(toCyrillic(text, { lexicon }), cyrillic, text);
+    assert.equal(toLatin(text), latin2026, text);
+    assert.equal(convert(text, LATIN_1995, LATIN_1995), text, text);
+  }
+});
+
+test("F: what the pairing leaves as it was", () => {
+  for (const [text, cyrillic] of [...PAIRED_UNCHANGED, ...PAIRED_CLOSING_MARKS]) {
+    assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic, text);
+  }
+});
+
+test("F: the pairs", () => {
+  assert.deepEqual(new Set(QUOTE_PAIRS.keys()), QUOTE_MARKS);
+  assert.deepEqual(Object.fromEntries(QUOTE_PAIRS), { "'": "'’", "‘": "’'", "’": "’", "`": "`'", "ʻ": "ʻ", "ʼ": "ʼ" });
+});
+
+test("F: the closing quote helper pairs on a line", () => {
+  assert.ok(!closingQuote("'Sogʻ boʻl' dedi", 1, 5));
+  assert.ok(closingQuote("'Yaxshi boʻling' dedi", 8, 16));
+  assert.ok(closingQuote("«'Sogʻ boʻling' dedi»", 7, 15));
+  assert.ok(!closingQuote("x'Sogʻ boʻling' dedi", 7, 15));
+  assert.ok(closingQuote("'Sogʻ\nboʻling' dedi", 1, 5));
+  assert.ok(!closingQuote("'Sogʻ\nboʻling' dedi", 6, 14));
+  assert.ok(closingQuote("x 'Yaxshi boʻling' dedi", 10, 18, 2));
+  assert.ok(!closingQuote("x 'Yaxshi boʻling' dedi", 10, 18, 3));
+  assert.deepEqual(wordsOf("'Sog' bo'l\n'bog' dedi", true).map((m) => m[0]), ["Sog", "bo'l", "bog", "dedi"]);
+  // UTF-16: an astral letter in the first word, and before the opening mark.
+  assert.ok(!closingQuote("'Sa\u{1D400}gʻ boʻl' dedi", 1, 7));
+  assert.ok(!closingQuote("\u{1D400}'Yaxshi boʻling' dedi", 10, 18));
+});
+
+test("F: the functions that read the words pair the quote", () => {
+  assert.deepEqual(validate("'Yaxshi bo'ling' dedi", LATIN_1995), [[8, 15, "mark-form", "boʻling"]]);
+  assert.deepEqual(validate("'Sog' bo'l' dedi", LATIN_1995), [[1, 5, "mark-form", "Sogʻ"], [6, 10, "mark-form", "boʻl"]]);
+  assert.equal(normalizeApostrophes("'Yaxshi bo'ling' dedi"), "'Yaxshi boʻling' dedi");
+  assert.equal(normalizeApostrophes("'Sog' bo'l' dedi"), "'Sogʻ boʻl' dedi");
+  assert.equal(migrationReport("'Yaxshi boʻling' dedi").result, "'Yaxşi böling' dedi");
+  const records = convertDetailed("'Yaxshi boʻling' dedi", LATIN_1995, CYRILLIC, { lexicon });
+  assert.deepEqual(
+    records.filter((w) => w.reasons.length).map((w) => [w.source, w.result, w.reasons, w.alternatives]),
+    [["boʻling'", "бўлинг'", ["closing-quote"], ["бўлинғ"]]],
+  );
+  assert.ok(!convertDetailed("'Sogʻ boʻl' dedi", LATIN_1995, CYRILLIC, { lexicon }).some((w) => w.reasons.length));
+  // The same ʻ around a word is a quote as 0.6.1 reads it, and its record as 0.8.0 has it.
+  const word = convertDetailed("ʻbogʻ, dedi", LATIN_1995, CYRILLIC, { lexicon })[1];
+  assert.deepEqual([word.source, word.result, word.reasons, word.alternatives], ["bogʻ", "богʻ", ["closing-quote"], ["боғ"]]);
+  for (const [text] of [...PAIRED, ...PAIRED_UNCHANGED, ...PAIRED_CLOSING_MARKS]) {
+    for (const source of [LATIN_1995, "auto"]) {
+      for (const target of [CYRILLIC, LATIN_2026]) {
+        const all = convertDetailed(text, source, target, { lexicon });
+        assert.equal(all.map((w) => w.result).join(""), convert(text, source, target, { lexicon }), text);
+        assert.ok(all.every((w) => !w.alternatives.includes(w.result)), text);
+      }
+    }
+  }
+});
+
+test("F: the pairing from latin_2026 and auto", () => {
+  assert.equal(convert("'Yaxşi boʻling' dedi", LATIN_2026, CYRILLIC, { lexicon }), "'Яхши бўлинг' деди");
+  assert.equal(toCyrillic("'Sogʻ boʻl' dedi", { lexicon }), "'Соғ бўл' деди");
+  assert.equal(convert("'Sogʻ boʻl' dedi", CYRILLIC, LATIN_1995), "'Sogʻ boʻl' dedi");
+});
+
+test("F: the pairing takes linear time", () => {
+  const texts = [
+    "'bo'g'a ".repeat(40_000) + "'bog'",
+    "'bo" + "gʻ ".repeat(100_000) + "bog'",
+    "'Sogʻ boʻl' dedi\n".repeat(20_000) + "'bog'",
+  ];
+  const start = performance.now();
+  for (const text of texts) assert.ok(closingQuote(text, text.length - 4, text.length));
+  assert.ok(performance.now() - start < 1000);
 });

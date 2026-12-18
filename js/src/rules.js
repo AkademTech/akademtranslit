@@ -81,7 +81,6 @@ function wordSpan(run) {
 export const QUOTE_MARKS = new Set(["'", "\u{2018}", "\u{2019}", "\u{2BB}", "\u{2BC}", "`"]);
 
 const PUNCTUATION_RE = /^\p{P}$/u;
-const OPENING_RE = /^\p{Ps}$/u;
 
 /** The code point that ends at the UTF-16 offset ``end`` of ``text`` (end > 0). */
 function codePointBefore(text, end) {
@@ -94,25 +93,159 @@ function codePointBefore(text, end) {
 }
 
 /**
+ * The quotes that close a quote each of QUOTE_MARKS opens (0.9.0; see
+ * rules.py, QUOTE_PAIRS): ' by ' or ’, ‘ by ’ or ', ’ by ’, ` by ` or ',
+ * ʻ by ʻ and ʼ by ʼ.
+ */
+export const QUOTE_PAIRS = new Map([
+  ["'", "'\u{2019}"],
+  ["\u{2018}", "\u{2019}'"],
+  ["\u{2019}", "\u{2019}"],
+  ["`", "`'"],
+  ["\u{2BB}", "\u{2BB}"],
+  ["\u{2BC}", "\u{2BC}"],
+]);
+
+// What may come before a quote that opens, besides a space: an opening
+// bracket (Ps) or an opening quotation mark (Pi, 0.9.0).
+const OPENING_QUOTE_RE = /^[\p{Ps}\p{Pi}]$/u;
+
+/** The code point that begins at the UTF-16 offset ``i`` of ``text``. */
+function codePointAt(text, i) {
+  return String.fromCodePoint(text.codePointAt(i));
+}
+
+/**
  * True if the last character of the word text.slice(start, end) is a quote
- * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote,
- * 0.8.0): one of QUOTE_MARKS after o or g, before the end of the text, a
- * space or punctuation that is not a mark, in a word that a quote mark
- * opens after the start of the text, a space or an opening bracket (Ps).
+ * that closes, not the mark of oʻ or gʻ (see rules.py, _closing_quote;
+ * 0.8.0, paired on its line since 0.9.0): one of QUOTE_MARKS after o or g,
+ * before the end of the line, a space or punctuation that is not a mark,
+ * that closes the quote a quote mark opens before it on its line (closers).
  * The text is text.slice(pos, endpos); offsets are UTF-16, the marks one
- * unit each.
+ * unit each. To ask about many words of one text, closingQuotes() pairs
+ * its quotes once.
  */
 export function closingQuote(text, start, end, pos = 0, endpos = text.length) {
-  if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
-  if (end < endpos) {
-    const after = String.fromCodePoint(text.codePointAt(end));
-    if (MARKS.has(after) || !(isSpace(after) || PUNCTUATION_RE.test(after))) return false;
+  return closingQuotes(text, pos, endpos)(start, end);
+}
+
+/**
+ * closingQuote() for the words of text.slice(pos, endpos): a function of
+ * (start, end). The quotes are paired the first time a word may end in one,
+ * and once (see rules.py, _closing_quotes).
+ */
+export function closingQuotes(text, pos = 0, endpos = text.length) {
+  let found = null;
+  return (start, end) => {
+    if (end - start < 2 || !QUOTE_MARKS.has(text[end - 1]) || !"oOgG".includes(text[end - 2])) return false;
+    if (found === null) found = closers(text, pos, endpos);
+    return found.has(end - 1);
+  };
+}
+
+/** A letter that is not one of the apostrophe marks (rules.py, _is_letter). */
+function isWordLetter(ch) {
+  return isAlpha(ch) && !MARKS.has(ch);
+}
+
+/**
+ * True if what follows the quote mark at ``mark`` lets it close a quote
+ * (0.8.0): ``end``, the end of its line, a space, or punctuation that is not
+ * one of the apostrophe marks (rules.py, _can_close).
+ */
+function canClose(text, mark, end) {
+  if (mark + 1 >= end) return true;
+  const after = codePointAt(text, mark + 1);
+  return !MARKS.has(after) && (isSpace(after) || PUNCTUATION_RE.test(after));
+}
+
+/**
+ * The UTF-16 offsets of the quotes that close a quote in
+ * text.slice(pos, endpos) after o or g, each line on its own (\n and the
+ * edges of the text end one), as a Set (see rules.py, _closers, 0.9.0).
+ */
+function closers(text, pos, endpos) {
+  const found = new Set();
+  const marks = [];
+  for (let k = pos; k < endpos; k++) if (QUOTE_MARKS.has(text[k])) marks.push(k);
+  let i = 0;
+  while (i < marks.length) {
+    const start = Math.max(pos, text.lastIndexOf("\n", marks[i] - 1) + 1);
+    let end = text.indexOf("\n", marks[i]);
+    if (end < 0 || end > endpos) end = endpos;
+    let j = i;
+    while (j < marks.length && marks[j] < end) j++;
+    const line = marks.slice(i, j);
+    const starts = line.filter(
+      (k) =>
+        k + 1 < end &&
+        isWordLetter(codePointAt(text, k + 1)) &&
+        (k === start || !isWordLetter(codePointBefore(text, k))),
+    );
+    for (const [n, opening] of starts.entries()) {
+      if (opening > start) {
+        const before = codePointBefore(text, opening);
+        // No quote opens here, but the quote before ends at it.
+        if (!(isSpace(before) || OPENING_QUOTE_RE.test(before))) continue;
+      }
+      const stop = n + 1 < starts.length ? starts[n + 1] : end;
+      const closer = closerOf(text, opening, stop, end, line);
+      if (closer !== null) found.add(closer);
+    }
+    i = j;
   }
-  const opening = start - 1;
-  if (opening < pos || !QUOTE_MARKS.has(text[opening])) return false;
-  if (opening === pos) return true;
-  const before = codePointBefore(text, opening);
-  return isSpace(before) || OPENING_RE.test(before);
+  return found;
+}
+
+/**
+ * The offset of the quote after o or g that closes the quote opened at
+ * ``opening``, looked for in text.slice(opening, stop) on a line that ends
+ * at ``end``, or null; ``marks`` are the offsets of the quote marks of the
+ * line, in order (see rules.py, _closer, for the rule).
+ */
+function closerOf(text, opening, stop, end, marks) {
+  // The end of the first word: letters, and one mark between two letters.
+  let k = opening + 1;
+  while (k < stop) {
+    const ch = codePointAt(text, k);
+    if (isWordLetter(ch)) {
+      k += ch.length;
+    } else if (MARKS.has(ch) && k + 1 < stop && isWordLetter(codePointAt(text, k + 1))) {
+      k += 1;
+    } else {
+      break;
+    }
+  }
+  const firstEnd = k;
+  const pairs = QUOTE_PAIRS.get(text[opening]);
+  const either = [];
+  for (let index = firstAbove(marks, opening + 1); index < marks.length && marks[index] < stop; index++) {
+    const mark = marks[index];
+    if (isSpace(codePointBefore(text, mark)) || !canClose(text, mark, end)) continue;
+    if ("oOgG".includes(text[mark - 1])) {
+      // The same ʻ or ʼ around a word closes it as 0.6.1 reads it (wordSpan).
+      if (mark === firstEnd && text[mark] === text[opening] && LETTER_MARKS.has(text[mark])) return mark;
+      either.push(mark);
+    } else if (pairs.includes(text[mark])) {
+      return null;
+    }
+  }
+  const paired = either.filter((mark) => pairs.includes(text[mark]));
+  if (paired.length > 0) return paired.at(-1);
+  if (either.length > 0 && either[0] === firstEnd) return either[0];
+  return null;
+}
+
+/** The index of the first of ``sorted``, numbers in order, greater than ``value``. */
+function firstAbove(sorted, value) {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid] <= value) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 // How Cyrillic writes a quote that closes a word when it is ʻ U+02BB or ʼ
@@ -143,9 +276,10 @@ export function cyrillicClosingMark(opening, closing) {
  */
 export function words(text, closing = false) {
   const out = [];
+  const closes = closing ? closingQuotes(text) : null;
   for (const run of text.matchAll(WORD_RE)) {
     let [start, end] = wordSpan(run[0]);
-    if (closing && closingQuote(text, run.index + start, run.index + end)) end -= 1;
+    if (closing && closes(run.index + start, run.index + end)) end -= 1;
     if (start === 0 && end === run[0].length) {
       out.push(run);
     } else {
@@ -163,9 +297,10 @@ export function words(text, closing = false) {
  * ``closing`` is as for words().
  */
 export function replaceWords(text, func, quotes = true, closing = false) {
+  const closes = closing ? closingQuotes(text) : null;
   return text.replace(WORD_RE, (run, offset) => {
     let [start, end] = wordSpan(run);
-    if (closing && closingQuote(text, offset + start, offset + end)) end -= 1;
+    if (closing && closes(offset + start, offset + end)) end -= 1;
     const word = func(run.slice(start, end));
     return quotes ? run.slice(0, start) + word + run.slice(end) : word;
   });

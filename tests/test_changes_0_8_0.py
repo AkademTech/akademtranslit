@@ -149,14 +149,16 @@ def test_the_closing_quote_helper():
     assert not _closing_quote("x'bog' y", 2, 6)  # a letter before the opening mark
     assert not _closing_quote("'bog'y", 1, 5)  # a letter after the mark
     assert _closing_quote("'bog'y", 1, 5, 0, 5)  # the text ends at the mark
-    assert [m.group() for m in _words("'ma'no' va bog'", closing=True)] == ["ma'no", "va", "bog'"]
+    # 0.9.0: the quote pairs with its closing mark on its line; of the marks after o or
+    # g that pair with it, the last closes it (0.8.0: ["ma'no", "va", "bog'"]).
+    assert [m.group() for m in _words("'ma'no' va bog'", closing=True)] == ["ma'no'", "va", "bog"]
     assert [m.group() for m in _words("'ma'no' va bog'")] == ["ma'no'", "va", "bog'"]
 
 
 def test_normalize_apostrophes_keeps_a_closing_quote():
     assert normalize_apostrophes("‘ma’no’") == "‘maʼno’"
     assert normalize_apostrophes("'ma'no'", "ascii") == "'ma'no'"
-    assert normalize_apostrophes("'bog' va bog'") == "'bog' va bogʻ"
+    assert normalize_apostrophes("'bog' va bog'") == "'bogʻ va bog'"  # 0.9.0 (0.8.0: "'bog' va bogʻ")
     assert normalize_apostrophes("'bog''") == "'bogʻ'"
     assert normalize_apostrophes("(to'g'ri')") == "(toʻgʻri')"
 
@@ -181,7 +183,7 @@ def test_from_cyrillic_the_rule_is_not_read():
 
 def test_migration_report_and_apply_spelling():
     report = migration_report("'bog' va bog'")
-    assert report["result"] == "'bog' va boğ"
+    assert report["result"] == "'boğ va bog'"  # 0.9.0: the last mark closes (0.8.0: "'bog' va boğ")
     assert (report["words"], report["changed"]) == (3, 1)
     words = WordList(["aʼzo"])
     assert apply_spelling("'azo'", words, tutuq_min_length=3)[0] == "'aʼzo'"

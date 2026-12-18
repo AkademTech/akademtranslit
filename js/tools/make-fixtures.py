@@ -383,6 +383,17 @@ TRAPS = [
     ("j065", "O" + chr(0x0308) + "zbek " + chr(0x0438) + chr(0x0306) + "ўл, Toshk" + chr(0x0435) + "nt "
      + "x" + chr(0x0301) + chr(0x0316) + " Мы ещё " + chr(0x0435) + chr(0x0308) + "лка не нашли.",
      "decomposed letters, a homoglyph, combining marks that do not compose, a Russian passage"),
+    # 0.9.0: a quote pairs with its closing mark on its line.
+    ("j066", "'Sa" + chr(0x1D400) + "g" + chr(0x02BB) + " bo" + chr(0x02BB) + "ling' dedi " + chr(0x1D400)
+     + "'bo" + chr(0x02BB) + "l' " + chr(0x1F600) + "'Yaxshi bo" + chr(0x02BB) + "ling' dedi",
+     "quotes paired on a line: an astral letter in the first word, before an opening mark, before a quote"),
+    ("j067", "'Sog" + chr(0x02BB) + " bo" + chr(0x02BB) + "ling'\r\n'Bog" + chr(0x02BB) + "' dedi" + chr(0x2028)
+     + "'Yaxshi bo" + chr(0x02BB) + "ling" + chr(0x2028) + "dedi' " + chr(0x85) + "'tog" + chr(0x02BB) + " bor'",
+     "quotes paired on a line: CR LF, U+2028 and U+0085 do not end a line, LF does"),
+    ("j068", chr(0xAB) + "'Sog" + chr(0x02BB) + " bo" + chr(0x02BB) + "ling' dedi" + chr(0xBB) + " " + chr(0x201C)
+     + "'Toshkent bog" + chr(0x02BB) + chr(0x201D) + " (" + chr(0x2018) + "Yaxshi bo" + chr(0x02BB) + "ling"
+     + chr(0x2019) + ") " + chr(0x02BB) + "Yaxshi bo" + chr(0x02BB) + "ling" + chr(0x02BB) + " dedi",
+     "quotes paired on a line: after Pi and Ps; a closing ʻ after the same opening ʻ, several words"),
 ]
 
 

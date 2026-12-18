@@ -32,7 +32,7 @@ import {
   SH_CH_WORD,
   applyCase,
   canonicalizeMarks,
-  closingQuote,
+  closingQuotes,
   convertCyrillicWord,
   cyrillicClosingMark,
   dates,
@@ -492,6 +492,7 @@ export function convertText(
     const crossed = new Set();
     let last = 0;
     let mark = null;
+    const closes = closingQuotes(piece);
     const matches = words(piece, closing);
     const numerals = toCyrillic ? romanNumerals(piece, matches) : new Set();
     const named = names ? properNames(piece, matches, table, sourceOf) : new Map();
@@ -513,7 +514,10 @@ export function convertText(
       converted += between + word;
       last = match.index + match[0].length;
       if (segments !== null) segments.push([match, word, named.has(index), ruled]);
-      if (closingMarks && last < piece.length && closingQuote(piece, match.index, last + 1)) {
+      if (closingMarks && last < piece.length && closes(match.index, last + 1)) {
+        // The character before the word is the opening mark of a quote of one word; a
+        // closing ʻ or ʼ of several words pairs only with the same ʻ or ʼ (QUOTE_PAIRS),
+        // which stays, as it does here (0.9.0).
         mark = cyrillicClosingMark(piece[match.index - 1], piece[last]);
       }
     }
@@ -566,6 +570,7 @@ export function convertText(
   // converted to ``converted``, with ``segments`` from convertPiece.
   const pieceRecords = (a, b, piece, converted, segments) => {
     const composed = fold ? text.slice(a, b).normalize("NFC") : piece;
+    const closes = closingQuotes(piece);
     const local = [];
     let last = 0;
     let size = 0;
@@ -580,7 +585,7 @@ export function convertText(
       local.push([start, end, converted.slice(size, size + word.length), reasons, alternatives]);
       size += word.length;
       last = end;
-      if (closing && end < piece.length && closingQuote(piece, start, end + 1)) {
+      if (closing && end < piece.length && closes(start, end + 1)) {
         // The closing mark goes with the word: its other reading is oʻ or gʻ.
         // The other forms end in the mark as the result writes it.
         const mark = piece[end];

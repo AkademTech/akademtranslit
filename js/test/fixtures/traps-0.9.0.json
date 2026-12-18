@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-traps/1",
  "library_version": "0.9.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "0320f31ef05fce46e5580bc0a7f6c1c8fa6a7e6c0738c086b4dda8311a5b53c5",
+ "inputs_sha256": "018181994c83dcae20c9c718cd6b15b5c514d8908b858a330fe8c25a9848fb08",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -89463,6 +89463,4923 @@
     },
     "str_lower": "özbek йўл, toshkеnt x̖́ мы ещё ёлка не нашли.",
     "str_upper": "ÖZBEK ЙЎЛ, TOSHKЕNT X̖́ МЫ ЕЩЁ ЁЛКА НЕ НАШЛИ."
+   }
+  },
+  {
+   "id": "j066",
+   "about": "quotes paired on a line: an astral letter in the first word, before an opening mark, before a quote",
+   "text": "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+   "results": {
+    "detect_script": "latin_1995",
+    "normalize": "saag boling dedi abol yaxshi boling dedi",
+    "to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "sort_key_cyrillic": [
+     1115,
+     1097,
+     120808,
+     1103,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105,
+     0,
+     120808,
+     1098,
+     1111,
+     1108,
+     0,
+     1121,
+     1097,
+     1120,
+     1115,
+     1104,
+     1105,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105
+    ],
+    "sort_key_latin_1995": [
+     28,
+     11,
+     120808,
+     36,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     13,
+     14,
+     13,
+     18,
+     0,
+     120808,
+     39,
+     12,
+     35,
+     21,
+     0,
+     33,
+     11,
+     32,
+     37,
+     18,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     13,
+     14,
+     13,
+     18
+    ],
+    "sort_key_latin_2026": [
+     30,
+     11,
+     120808,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     120808,
+     39,
+     12,
+     25,
+     22,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19
+    ],
+    "normalize_apostrophes_unicode": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "normalize_apostrophes_ascii": "'Sa𝐀g' bo'ling' dedi 𝐀'bo'l' 😀'Yaxshi bo'ling' dedi",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_from_cyrillic_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_from_cyrillic_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "convert_from_latin_1995_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_from_latin_1995_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_from_latin_1995_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "convert_from_latin_2026_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхсҳи бўлинғ деди",
+    "convert_from_latin_2026_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxsʼhi boʻlingʻ dedi",
+    "convert_from_latin_2026_to_latin_2026": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "fold_cyrillic": "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "to_ascii": "SaAg boling dedi Abol Yaxshi boling dedi",
+    "script_spans": [
+     [
+      "'",
+      null
+     ],
+     [
+      "Sa𝐀gʻ",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling'",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "𝐀'boʻl",
+      "latin_1995"
+     ],
+     [
+      "' 😀'",
+      null
+     ],
+     [
+      "Yaxshi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling'",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+    "validate_cyrillic": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Са𝐀ғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ъбўл"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_latin_1995": [
+     [
+      7,
+      15,
+      "mark-form",
+      "boʻlingʻ"
+     ],
+     [
+      21,
+      27,
+      "mark-form",
+      "𝐀ʼboʻl"
+     ],
+     [
+      38,
+      46,
+      "mark-form",
+      "boʻlingʻ"
+     ]
+    ],
+    "validate_latin_2026": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Sa𝐀ğ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "bölinğ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ʼböl"
+     ],
+     [
+      31,
+      37,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "bölinğ"
+     ]
+    ],
+    "convert_fold_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_fold_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_fold_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "russian_spans": [],
+    "convert_detailed_to_cyrillic": {
+     "reasons": [],
+     "results": [
+      "'",
+      "Са𝐀ғ",
+      " ",
+      "бўлинғ",
+      " ",
+      "деди",
+      " ",
+      "𝐀ъбўл",
+      "' 😀'",
+      "Яхши",
+      " ",
+      "бўлинғ",
+      " ",
+      "деди"
+     ]
+    },
+    "convert_detailed_to_latin_1995": {
+     "reasons": [],
+     "results": [
+      "'",
+      "Sa𝐀gʻ",
+      " ",
+      "boʻlingʻ",
+      " ",
+      "dedi",
+      " ",
+      "𝐀ʼboʻl",
+      "' 😀'",
+      "Yaxshi",
+      " ",
+      "boʻlingʻ",
+      " ",
+      "dedi"
+     ]
+    },
+    "convert_detailed_to_latin_2026": {
+     "reasons": [],
+     "results": [
+      "'",
+      "Sa𝐀ğ",
+      " ",
+      "bölinğ",
+      " ",
+      "dedi",
+      " ",
+      "𝐀ʼböl",
+      "' 😀'",
+      "Yaxşi",
+      " ",
+      "bölinğ",
+      " ",
+      "dedi"
+     ]
+    },
+    "convert_nodates_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_nodates_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_nodates_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "convert_auto_to_cyrillic_protect_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_auto_to_latin_1995_protect_false": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_auto_to_latin_2026_protect_false": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "convert_terms_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_tags_latin_1995_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "to_latin_tag_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "to_cyrillic_protect_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "segments_protect_false": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "segments_terms_ci": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Са𝐀ғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ъбўл"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [
+     [
+      7,
+      15,
+      "mark-form",
+      "boʻlingʻ"
+     ],
+     [
+      21,
+      27,
+      "mark-form",
+      "𝐀ʼboʻl"
+     ],
+     [
+      38,
+      46,
+      "mark-form",
+      "boʻlingʻ"
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Sa𝐀ğ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "bölinğ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ʼböl"
+     ],
+     [
+      31,
+      37,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "bölinğ"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Са𝐀ғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ъбўл"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     30,
+     11,
+     120808,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     120808,
+     39,
+     12,
+     25,
+     22,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19
+    ],
+    "sort_key_text_latin_1995": "'Sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'Yaxshi boʻling' dedi",
+    "normalize_apostrophes_unicode_strip_both": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "normalize_apostrophes_ascii_strip_invisible": "'Sa𝐀g' bo'ling' dedi 𝐀'bo'l' 😀'Yaxshi bo'ling' dedi",
+    "normalize_apostrophes_unicode_strip_stress": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_auto_to_cyrillic_lexicon_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхсҳи бўлинғ деди",
+    "validate_cyrillic_lexicon_false": [
+     [
+      1,
+      6,
+      "latin-1995-word",
+      "Са𝐀ғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      21,
+      27,
+      "latin-1995-word",
+      "𝐀ъбўл"
+     ],
+     [
+      38,
+      46,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 4
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "mark-form": 3
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      7,
+      15,
+      "mark-form",
+      "boʻlingʻ"
+     ],
+     [
+      21,
+      27,
+      "mark-form",
+      "𝐀ʼboʻl"
+     ],
+     [
+      38,
+      46,
+      "mark-form",
+      "boʻlingʻ"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 4,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      31,
+      37,
+      "digraph",
+      "Yaxşi"
+     ]
+    ],
+    "convert_detailed_full_to_cyrillic": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Са𝐀ғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "бўлинғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ъбўл",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "бўлинғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "деди",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_cyrillic": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Са𝐀ғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "бўлинғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ъбўл",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "бўлинғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "деди",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
+    "convert_detailed_full_to_latin_1995": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Sa𝐀gʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "boʻlingʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ʼboʻl",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "boʻlingʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_1995": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Sa𝐀gʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "boʻlingʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ʼboʻl",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "boʻlingʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "convert_detailed_full_to_latin_2026": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Sa𝐀ğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "bölinğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ʼböl",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "bölinğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_2026": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      6,
+      "Sa𝐀ğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "bölinğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      21,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      27,
+      "𝐀ʼböl",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      31,
+      "' 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      31,
+      37,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      38,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      38,
+      46,
+      "bölinğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      46,
+      47,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      51,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "to_latin_skip_russian_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
+    "migration_report": {
+     "words": 7,
+     "changed": 5,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [
+      [
+       7,
+       15,
+       "mark-form",
+       "boʻlingʻ"
+      ],
+      [
+       21,
+       27,
+       "mark-form",
+       "𝐀ʼboʻl"
+      ],
+      [
+       38,
+       46,
+       "mark-form",
+       "boʻlingʻ"
+      ]
+     ],
+     "result": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi"
+    },
+    "migration_report_protect_false": {
+     "words": 7,
+     "changed": 5,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [
+      [
+       7,
+       15,
+       "mark-form",
+       "boʻlingʻ"
+      ],
+      [
+       21,
+       27,
+       "mark-form",
+       "𝐀ʼboʻl"
+      ],
+      [
+       38,
+       46,
+       "mark-form",
+       "boʻlingʻ"
+      ]
+     ],
+     "result": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi"
+    },
+    "str_lower": "'sa𝐀gʻ boʻling' dedi 𝐀'boʻl' 😀'yaxshi boʻling' dedi",
+    "str_upper": "'SA𝐀Gʻ BOʻLING' DEDI 𝐀'BOʻL' 😀'YAXSHI BOʻLING' DEDI"
+   }
+  },
+  {
+   "id": "j067",
+   "about": "quotes paired on a line: CR LF, U+2028 and U+0085 do not end a line, LF does",
+   "text": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+   "results": {
+    "detect_script": "latin_1995",
+    "normalize": "sog boling bog dedi yaxshi boling dedi tog bor",
+    "to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "sort_key_cyrillic": [
+     1115,
+     1111,
+     1103,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1098,
+     1111,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105,
+     0,
+     1121,
+     1097,
+     1120,
+     1115,
+     1104,
+     1105,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105,
+     0,
+     1116,
+     1111,
+     1103,
+     0,
+     1098,
+     1111,
+     1114
+    ],
+    "sort_key_latin_1995": [
+     28,
+     24,
+     36,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     12,
+     24,
+     36,
+     0,
+     13,
+     14,
+     13,
+     18,
+     0,
+     33,
+     11,
+     32,
+     37,
+     18,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     16,
+     0,
+     13,
+     14,
+     13,
+     18,
+     0,
+     29,
+     24,
+     36,
+     0,
+     12,
+     24,
+     27
+    ],
+    "sort_key_latin_2026": [
+     30,
+     25,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     12,
+     25,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     33,
+     25,
+     16,
+     0,
+     12,
+     25,
+     29
+    ],
+    "normalize_apostrophes_unicode": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "normalize_apostrophes_ascii": "'Sog' bo'ling'\r\n'Bog'' dedi 'Yaxshi bo'ling dedi' 'tog' bor'",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "'Sogʻ boʻlingʻ\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_from_cyrillic_to_latin_1995": "'Sogʻ boʻlingʻ\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_from_cyrillic_to_latin_2026": "'Soğ bölinğ\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "convert_from_latin_1995_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_from_latin_1995_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_from_latin_1995_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "convert_from_latin_2026_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхсҳи бўлинг деди' 'тоғ бор'",
+    "convert_from_latin_2026_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxsʼhi boʻling dedi' 'togʻ bor'",
+    "convert_from_latin_2026_to_latin_2026": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "fold_cyrillic": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "to_ascii": "Sog boling\r\nBog dediYaxshi bolingdedi tog bor",
+    "script_spans": [
+     [
+      "'",
+      null
+     ],
+     [
+      "Sogʻ",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling'",
+      "latin_1995"
+     ],
+     [
+      "\r\n'",
+      null
+     ],
+     [
+      "Bogʻ",
+      "latin_1995"
+     ],
+     [
+      "' ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ],
+     [
+      " '",
+      null
+     ],
+     [
+      "Yaxshi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ],
+     [
+      "' '",
+      null
+     ],
+     [
+      "togʻ",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "bor",
+      "latin"
+     ],
+     [
+      "'",
+      null
+     ]
+    ],
+    "fold_homoglyphs": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "validate_cyrillic": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      6,
+      14,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Боғ"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "бўлинг"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "тоғ"
+     ]
+    ],
+    "validate_latin_1995": [],
+    "validate_latin_2026": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Soğ"
+     ],
+     [
+      6,
+      13,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Boğ"
+     ],
+     [
+      29,
+      35,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "toğ"
+     ]
+    ],
+    "convert_fold_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_fold_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_fold_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "russian_spans": [],
+    "convert_detailed_to_cyrillic": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "'",
+      "Соғ",
+      " ",
+      "бўлинг'",
+      "\r\n'",
+      "Боғ",
+      "' ",
+      "деди",
+      " '",
+      "Яхши",
+      " ",
+      "бўлинг",
+      " ",
+      "деди",
+      "' '",
+      "тоғ",
+      " ",
+      "бор",
+      "'"
+     ]
+    },
+    "convert_detailed_to_latin_1995": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "'",
+      "Sogʻ",
+      " ",
+      "boʻling'",
+      "\r\n'",
+      "Bogʻ",
+      "' ",
+      "dedi",
+      " '",
+      "Yaxshi",
+      " ",
+      "boʻling",
+      " ",
+      "dedi",
+      "' '",
+      "togʻ",
+      " ",
+      "bor",
+      "'"
+     ]
+    },
+    "convert_detailed_to_latin_2026": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "'",
+      "Soğ",
+      " ",
+      "böling'",
+      "\r\n'",
+      "Boğ",
+      "' ",
+      "dedi",
+      " '",
+      "Yaxşi",
+      " ",
+      "böling",
+      " ",
+      "dedi",
+      "' '",
+      "toğ",
+      " ",
+      "bor",
+      "'"
+     ]
+    },
+    "convert_nodates_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_nodates_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_nodates_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "convert_auto_to_cyrillic_protect_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_auto_to_latin_1995_protect_false": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_auto_to_latin_2026_protect_false": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "convert_terms_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_tags_latin_1995_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "to_latin_tag_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "to_cyrillic_protect_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "segments_protect_false": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "segments_terms_ci": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      6,
+      14,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Боғ"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "бўлинг"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "тоғ"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [],
+    "validate_latin_2026_protect_false": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Soğ"
+     ],
+     [
+      6,
+      13,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Boğ"
+     ],
+     [
+      29,
+      35,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "toğ"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      6,
+      14,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Боғ"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "бўлинг"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "тоғ"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     30,
+     25,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     12,
+     25,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     33,
+     25,
+     16,
+     0,
+     12,
+     25,
+     29
+    ],
+    "sort_key_text_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "normalize_apostrophes_unicode_strip_both": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "normalize_apostrophes_ascii_strip_invisible": "'Sog' bo'ling'\r\n'Bog'' dedi 'Yaxshi bo'ling dedi' 'tog' bor'",
+    "normalize_apostrophes_unicode_strip_stress": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_auto_to_cyrillic_lexicon_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхсҳи бўлинг деди' 'тоғ бор'",
+    "validate_cyrillic_lexicon_false": [
+     [
+      1,
+      5,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      6,
+      14,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      17,
+      21,
+      "latin-1995-word",
+      "Боғ"
+     ],
+     [
+      36,
+      43,
+      "latin-1995-word",
+      "бўлинг"
+     ],
+     [
+      52,
+      56,
+      "latin-1995-word",
+      "тоғ"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 5
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 5,
+     "digraph": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      29,
+      35,
+      "digraph",
+      "Yaxşi"
+     ]
+    ],
+    "convert_detailed_full_to_cyrillic": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Соғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "бўлинг'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Боғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "бўлинг",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "тоғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "бор",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_cyrillic": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Соғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "бўлинг'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Боғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "бўлинг",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "тоғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "бор",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
+    "convert_detailed_full_to_latin_1995": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Sogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "boʻling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Bogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "boʻling",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "togʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "bor",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_1995": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Sogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "boʻling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Bogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "boʻling",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "togʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "bor",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "convert_detailed_full_to_latin_2026": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Soğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "böling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Boğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "böling",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "toğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "bor",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_2026": [
+     [
+      0,
+      1,
+      "'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      1,
+      5,
+      "Soğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      5,
+      6,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      14,
+      "böling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      14,
+      17,
+      "\r\n'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      21,
+      "Boğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      21,
+      23,
+      "' ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      23,
+      27,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      27,
+      29,
+      " '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      29,
+      35,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      35,
+      36,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      43,
+      "böling",
+      "certain",
+      [],
+      []
+     ],
+     [
+      43,
+      44,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      44,
+      48,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      52,
+      "' '",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      56,
+      "toğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      56,
+      57,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      57,
+      60,
+      "bor",
+      "certain",
+      [],
+      []
+     ],
+     [
+      60,
+      61,
+      "'",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "to_latin_skip_russian_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
+    "migration_report": {
+     "words": 9,
+     "changed": 6,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [],
+     "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
+    },
+    "migration_report_protect_false": {
+     "words": 9,
+     "changed": 6,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [],
+     "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
+    },
+    "str_lower": "'sogʻ boʻling'\r\n'bogʻ' dedi 'yaxshi boʻling dedi' 'togʻ bor'",
+    "str_upper": "'SOGʻ BOʻLING'\r\n'BOGʻ' DEDI 'YAXSHI BOʻLING DEDI' 'TOGʻ BOR'"
+   }
+  },
+  {
+   "id": "j068",
+   "about": "quotes paired on a line: after Pi and Ps; a closing ʻ after the same opening ʻ, several words",
+   "text": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+   "results": {
+    "detect_script": "latin_1995",
+    "normalize": "sog boling dedi toshkent bog yaxshi boling yaxshi boling dedi",
+    "to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "sort_key_cyrillic": [
+     1115,
+     1111,
+     1103,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105,
+     0,
+     1116,
+     1111,
+     1115,
+     1104,
+     1107,
+     1101,
+     1110,
+     1116,
+     0,
+     1098,
+     1111,
+     1103,
+     0,
+     1121,
+     1097,
+     1120,
+     1115,
+     1104,
+     1105,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1121,
+     1097,
+     1120,
+     1115,
+     1104,
+     1105,
+     0,
+     1098,
+     1111,
+     1108,
+     1105,
+     1110,
+     1103,
+     0,
+     1100,
+     1101,
+     1100,
+     1105
+    ],
+    "sort_key_latin_1995": [
+     28,
+     24,
+     36,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     13,
+     14,
+     13,
+     18,
+     0,
+     29,
+     24,
+     37,
+     20,
+     14,
+     23,
+     29,
+     0,
+     12,
+     24,
+     36,
+     0,
+     33,
+     11,
+     32,
+     37,
+     18,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     33,
+     11,
+     32,
+     37,
+     18,
+     0,
+     12,
+     35,
+     21,
+     18,
+     23,
+     36,
+     0,
+     13,
+     14,
+     13,
+     18
+    ],
+    "sort_key_latin_2026": [
+     30,
+     25,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     33,
+     25,
+     30,
+     18,
+     21,
+     14,
+     24,
+     33,
+     0,
+     12,
+     25,
+     16,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19
+    ],
+    "normalize_apostrophes_unicode": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "normalize_apostrophes_ascii": "«'Sog' bo'ling' dedi» “'Toshkent bog'” (‘Yaxshi bo'ling’) ʻYaxshi bo'lingʻ dedi",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "«'Sogʻ boʻlingʻ dedi» “'Toshkent bogʻ” (‘Yaxshi boʻlingʻ) ʻYaxshi boʻlingʻ dedi",
+    "convert_from_cyrillic_to_latin_1995": "«'Sogʻ boʻlingʻ dedi» “'Toshkent bogʻ” (‘Yaxshi boʻlingʻ) ʻYaxshi boʻlingʻ dedi",
+    "convert_from_cyrillic_to_latin_2026": "«'Soğ bölinğ dedi» “'Toşkent boğ” (‘Yaxşi bölinğ) ʻYaxşi bölinğ dedi",
+    "convert_from_latin_1995_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_from_latin_1995_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "convert_from_latin_1995_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "convert_from_latin_2026_to_cyrillic": "«'Соғ бўлинг' деди» “'Тосҳкент боғ” (‘Яхсҳи бўлинг’) ʻЯхсҳи бўлингʻ деди",
+    "convert_from_latin_2026_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Tosʼhkent bogʻ” (‘Yaxsʼhi boʻling’) ʻYaxsʼhi boʻlingʻ dedi",
+    "convert_from_latin_2026_to_latin_2026": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "fold_cyrillic": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "to_ascii": "Sog boling dedi Toshkent bog (Yaxshi boling) Yaxshi boling dedi",
+    "script_spans": [
+     [
+      "«'",
+      null
+     ],
+     [
+      "Sogʻ",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling'",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ],
+     [
+      "» “'",
+      null
+     ],
+     [
+      "Toshkent",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "bogʻ",
+      "latin_1995"
+     ],
+     [
+      "” (‘",
+      null
+     ],
+     [
+      "Yaxshi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻling’",
+      "latin_1995"
+     ],
+     [
+      ") ʻ",
+      null
+     ],
+     [
+      "Yaxshi",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "boʻlingʻ",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "dedi",
+      "latin"
+     ]
+    ],
+    "fold_homoglyphs": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "validate_cyrillic": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "боғ"
+     ],
+     [
+      48,
+      56,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      66,
+      74,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_latin_1995": [],
+    "validate_latin_2026": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Soğ"
+     ],
+     [
+      7,
+      14,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      24,
+      32,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "boğ"
+     ],
+     [
+      41,
+      47,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      48,
+      55,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      59,
+      65,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      66,
+      73,
+      "latin-1995-word",
+      "böling"
+     ]
+    ],
+    "convert_fold_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_fold_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "convert_fold_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "russian_spans": [],
+    "convert_detailed_to_cyrillic": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       13,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       17,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "«'",
+      "Соғ",
+      " ",
+      "бўлинг'",
+      " ",
+      "деди",
+      "» “'",
+      "Тошкент",
+      " ",
+      "боғ",
+      "” (‘",
+      "Яхши",
+      " ",
+      "бўлинг’",
+      ") ʻ",
+      "Яхши",
+      " ",
+      "бўлингʻ",
+      " ",
+      "деди"
+     ]
+    },
+    "convert_detailed_to_latin_1995": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       13,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       17,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "«'",
+      "Sogʻ",
+      " ",
+      "boʻling'",
+      " ",
+      "dedi",
+      "» “'",
+      "Toshkent",
+      " ",
+      "bogʻ",
+      "” (‘",
+      "Yaxshi",
+      " ",
+      "boʻling’",
+      ") ʻ",
+      "Yaxshi",
+      " ",
+      "boʻlingʻ",
+      " ",
+      "dedi"
+     ]
+    },
+    "convert_detailed_to_latin_2026": {
+     "reasons": [
+      [
+       3,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       13,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ],
+      [
+       17,
+       "ambiguous",
+       [
+        "closing-quote"
+       ]
+      ]
+     ],
+     "results": [
+      "«'",
+      "Soğ",
+      " ",
+      "böling'",
+      " ",
+      "dedi",
+      "» “'",
+      "Toşkent",
+      " ",
+      "boğ",
+      "” (‘",
+      "Yaxşi",
+      " ",
+      "böling’",
+      ") ʻ",
+      "Yaxşi",
+      " ",
+      "bölingʻ",
+      " ",
+      "dedi"
+     ]
+    },
+    "convert_nodates_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_nodates_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "convert_nodates_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "convert_auto_to_cyrillic_protect_false": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_auto_to_latin_1995_protect_false": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "convert_auto_to_latin_2026_protect_false": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "convert_terms_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_tags_latin_1995_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "to_latin_tag_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "to_cyrillic_protect_false": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "segments_protect_false": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "segments_terms_ci": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "боғ"
+     ],
+     [
+      48,
+      56,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      66,
+      74,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [],
+    "validate_latin_2026_protect_false": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Soğ"
+     ],
+     [
+      7,
+      14,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      24,
+      32,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "boğ"
+     ],
+     [
+      41,
+      47,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      48,
+      55,
+      "latin-1995-word",
+      "böling"
+     ],
+     [
+      59,
+      65,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      66,
+      73,
+      "latin-1995-word",
+      "böling"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "боғ"
+     ],
+     [
+      48,
+      56,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      66,
+      74,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     30,
+     25,
+     16,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19,
+     0,
+     33,
+     25,
+     30,
+     18,
+     21,
+     14,
+     24,
+     33,
+     0,
+     12,
+     25,
+     16,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     37,
+     11,
+     36,
+     30,
+     18,
+     19,
+     0,
+     12,
+     25,
+     22,
+     19,
+     24,
+     16,
+     0,
+     13,
+     14,
+     13,
+     19
+    ],
+    "sort_key_text_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "normalize_apostrophes_unicode_strip_both": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "normalize_apostrophes_ascii_strip_invisible": "«'Sog' bo'ling' dedi» “'Toshkent bog'” (‘Yaxshi bo'ling’) ʻYaxshi bo'lingʻ dedi",
+    "normalize_apostrophes_unicode_strip_stress": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_auto_to_cyrillic_lexicon_false": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "«'Соғ бўлинг' деди» “'Тосҳкент боғ” (‘Яхсҳи бўлинг’) ʻЯхсҳи бўлингʻ деди",
+    "validate_cyrillic_lexicon_false": [
+     [
+      2,
+      6,
+      "latin-1995-word",
+      "Соғ"
+     ],
+     [
+      7,
+      15,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      33,
+      37,
+      "latin-1995-word",
+      "боғ"
+     ],
+     [
+      48,
+      56,
+      "latin-1995-word",
+      "бўлинғ"
+     ],
+     [
+      66,
+      74,
+      "latin-1995-word",
+      "бўлинғ"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "latin-1995-word": 5
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {},
+    "validate_latin_1995_codes_shown": [],
+    "validate_counts_latin_2026": {
+     "latin-1995-word": 5,
+     "digraph": 3
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      24,
+      32,
+      "digraph",
+      "Toşkent"
+     ],
+     [
+      41,
+      47,
+      "digraph",
+      "Yaxşi"
+     ],
+     [
+      59,
+      65,
+      "digraph",
+      "Yaxşi"
+     ]
+    ],
+    "convert_detailed_full_to_cyrillic": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Соғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "бўлинг'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Тошкент",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "боғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "бўлинг’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "бўлингʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "деди",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_cyrillic": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Соғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "бўлинг'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "деди",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Тошкент",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "боғ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "бўлинг’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Яхши",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "бўлингʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "бўлинғ"
+      ]
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "деди",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
+    "convert_detailed_full_to_latin_1995": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Sogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "boʻling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Toshkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "bogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "boʻling’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "boʻlingʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      []
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_1995": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Sogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "boʻling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Toshkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "bogʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "boʻling’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "boʻlingʻ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Yaxshi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "boʻlingʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      []
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "convert_detailed_full_to_latin_2026": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Soğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "böling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Toşkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "boğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "böling’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "bölingʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_2026": [
+     [
+      0,
+      2,
+      "«'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      6,
+      "Soğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      6,
+      7,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      15,
+      "böling'",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      15,
+      16,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      16,
+      20,
+      "dedi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      20,
+      24,
+      "» “'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      32,
+      "Toşkent",
+      "certain",
+      [],
+      []
+     ],
+     [
+      32,
+      33,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      37,
+      "boğ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      37,
+      41,
+      "” (‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      47,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      47,
+      48,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      48,
+      56,
+      "böling’",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      56,
+      59,
+      ") ʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      59,
+      65,
+      "Yaxşi",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      74,
+      "bölingʻ",
+      "ambiguous",
+      [
+       "closing-quote"
+      ],
+      [
+       "bölinğ"
+      ]
+     ],
+     [
+      74,
+      75,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      75,
+      79,
+      "dedi",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "to_latin_skip_russian_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
+    "migration_report": {
+     "words": 10,
+     "changed": 8,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [],
+     "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
+    },
+    "migration_report_protect_false": {
+     "words": 10,
+     "changed": 8,
+     "protected": 0,
+     "round_trip": true,
+     "rules_version": "uz-2026-alphabet+project-2026.12.6",
+     "check": [],
+     "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
+    },
+    "str_lower": "«'sogʻ boʻling' dedi» “'toshkent bogʻ” (‘yaxshi boʻling’) ʻyaxshi boʻlingʻ dedi",
+    "str_upper": "«'SOGʻ BOʻLING' DEDI» “'TOSHKENT BOGʻ” (‘YAXSHI BOʻLING’) ʻYAXSHI BOʻLINGʻ DEDI"
    }
   }
  ],

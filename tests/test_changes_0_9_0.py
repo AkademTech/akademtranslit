@@ -37,7 +37,20 @@ D. The JavaScript port has ``russian_spans``, ``skip_russian`` and
 
 E. The golden file: 10 new inputs (c1301-c1310, tagged ``names-0.9.0``,
    ``closing-quote-0.9.0``, ``dates-0.9.0``) and the fields
-   ``convert_nodates_to_*``; on the 1300 inputs of 0.8.0, no field differs.
+   ``convert_nodates_to_*``; on the 1300 inputs of 0.8.0, the fields differ
+   only where F says (``OLD_INPUTS_CHANGED``).
+
+F. A quote pairs with its closing mark on its line: the rule of 0.8.0 for
+   the mark after ``o`` or ``g`` at the end of a word, but instead of "the
+   word begins with a quote", the quote that a mark opens before it on its
+   line -- after the start of the line, a space, ``Ps`` or ``Pi`` -- closes
+   there, as ``rules._closers`` pairs them (``QUOTE_PAIRS``). ``'Sogʻ boʻl'
+   dedi`` -> ``'Соғ бўл' деди`` (0.8.0 and 0.9.0 before it: ``'Сог' бўл'
+   деди``), ``'Yaxshi boʻling' dedi`` -> ``'Яхши бўлинг' деди`` (``'Яхши
+   бўлинғ деди``). B is as it was: a closing ``ʻ`` or ``ʼ`` of several words
+   pairs only with the same mark, and stays. ``validate``,
+   ``normalize_apostrophes``, ``migration_report``, the spelling
+   suggestions and ``convert_detailed`` read the words so too. Golden: c1283.
 
 ``js/test/changes-0.9.0.test.js`` has the same tables for the JavaScript
 port.
@@ -55,13 +68,21 @@ from akademtranslit import (
     LATIN_2026,
     convert,
     convert_detailed,
+    migration_report,
     normalize_apostrophes,
     to_cyrillic,
     to_latin,
     validate,
 )
 from akademtranslit.lexicon import Lexicon, builtin
-from akademtranslit.rules import CYRILLIC_CLOSING_MARKS, cyrillic_closing_mark
+from akademtranslit.rules import (
+    CYRILLIC_CLOSING_MARKS,
+    QUOTE_MARKS,
+    QUOTE_PAIRS,
+    _closing_quote,
+    _words,
+    cyrillic_closing_mark,
+)
 
 REPO = Path(__file__).resolve().parent.parent
 PLACES = REPO / "evaluation" / "places-2026-12"
@@ -410,20 +431,38 @@ def test_the_new_golden_inputs():
     assert all(len(case["tags"]) == 2 for case in new)
 
 
+#: The inputs of 0.8.0 (c0001-c1300) on which 0.9.0 differs from it, each with why.
+OLD_INPUTS_CHANGED = {
+    # F: the quote that opens at 'Bu closes at the mark after bog; bog' tog' have no
+    # quote before them on the line and keep gʻ.
+    "c1283": "F: bog' tog'. 'Bu bog' -- the quote pairs with its closing mark",
+}
+
+
 def test_golden_0_9_0_is_0_8_0_on_the_old_inputs():
-    """The 37 fields of 0.8.0 on c0001-c1300: no change (A, B and C touch
-    none of them); the 10 new inputs and the 3 new fields are where 0.9.0
-    differs."""
+    """The 37 fields of 0.8.0 on c0001-c1300: no change from A, B and C; F and G
+    change the inputs of OLD_INPUTS_CHANGED, and no other. The new inputs and the
+    3 new fields are where 0.9.0 differs otherwise."""
     old, new = _golden("golden-0.8.0.json"), _golden("golden-0.9.0.json")
     assert (old["rules_version"], new["rules_version"]) == (
         "uz-2026-alphabet+project-2026.12.5", "uz-2026-alphabet+project-2026.12.6"
     )
+    changed = []
     for n in range(1, 1301):
         case_id = f"c{n:04d}"
         row = new["results"][case_id]
-        assert {field: row[field] for field in old["results"][case_id]} == old["results"][case_id], case_id
+        if {field: row[field] for field in old["results"][case_id]} != old["results"][case_id]:
+            changed.append(case_id)
+    assert changed == sorted(OLD_INPUTS_CHANGED)
     fields = set(next(iter(new["results"].values())))
     assert fields - set(next(iter(old["results"].values()))) == NODATES_FIELDS
+
+
+def test_the_quote_of_c1283():
+    old, new = _golden("golden-0.8.0.json")["results"]["c1283"], _golden("golden-0.9.0.json")["results"]["c1283"]
+    assert (old["to_cyrillic"], new["to_cyrillic"]) == ("боғ тоғ. 'Бу боғ", "боғ тоғ. 'Бу бог'")
+    assert (old["to_latin_1995"], new["to_latin_1995"]) == ("bogʻ togʻ. 'Bu bogʻ", "bogʻ togʻ. 'Bu bog'")
+    assert new["normalize_apostrophes_unicode"] == "bogʻ togʻ. 'Bu bog'"
 
 
 def test_the_new_inputs_differ_from_0_8_0_where_a_and_b_say():
@@ -463,3 +502,128 @@ def test_the_new_golden_fields():
             same = "to_cyrillic" if target == CYRILLIC else f"to_{target}"
             if row[f"convert_nodates_to_{target}"] != row[same]:
                 assert any(ch.isdigit() for ch in row[same]), case_id
+
+
+# --- F: a quote pairs with its closing mark on its line ---------------------------------------
+
+# (text, Cyrillic, latin_2026), from latin_1995: the quote that opens before the first
+# word closes at the mark that pairs with it, and the words inside keep oʻ and gʻ.
+PAIRED = [
+    ("'Sogʻ boʻling' dedi", "'Соғ бўлинг' деди", "'Soğ böling' dedi"),
+    ("'Sogʻ boʻl' dedi", "'Соғ бўл' деди", "'Soğ böl' dedi"),
+    ("‘Sogʻ boʻling’ dedi", "‘Соғ бўлинг’ деди", "‘Soğ böling’ dedi"),
+    ("'Yaxshi boʻling' dedi", "'Яхши бўлинг' деди", "'Yaxşi böling' dedi"),
+    ("'Bor, keling' - dedi", "'Бор, келинг' - деди", "'Bor, keling' - dedi"),
+    ("'Toʻgʻ boʻl' dedi", "'Тўғ бўл' деди", "'Töğ böl' dedi"),
+    ("«'Sogʻ boʻling' dedi»", "«'Соғ бўлинг' деди»", "«'Soğ böling' dedi»"),
+    ("'Sogʻ boʻling', dedi u, 'yaxshi boʻling'.", "'Соғ бўлинг', деди у, 'яхши бўлинг'.",
+     "'Soğ böling', dedi u, 'yaxşi böling'."),
+    ("'Sogʻ boʻling' dedi.\n'Bogʻ' dedi", "'Соғ бўлинг' деди.\n'Боғ' деди", "'Soğ böling' dedi.\n'Boğ' dedi"),
+]
+
+# (text, Cyrillic), from latin_1995: as before the pairing.
+PAIRED_UNCHANGED = [
+    ("'Keling' dedi", "'Келинг' деди"),
+    ("'bogʻ dedi", "'бог' деди"),
+    ("‘maʼnoʻ", "‘маъно’"),
+    ("U 'bogʻ' dedi, keyin 'tog' dedi.", "У 'боғ' деди, кейин 'тог' деди."),
+    ("'Sogʻ' dedi, keyin bog'.", "'Соғ' деди, кейин боғ."),
+    ("'bogʻ dedi, jamʼ bor", "'бог' деди, жамъ бор"),
+    ('("Sog\' bo\'ling")', '("Соғ бўлинг")'),
+    # A closing ʻ of several words pairs only with the same opening ʻ: here none does,
+    # so the mark at the end of the first word closes the quote (README, Known
+    # limitations).
+    ("'Sogʻ boʻlingʻ dedi", "'Сог' бўлинғ деди"),
+]
+
+# (text, Cyrillic), from latin_1995: B (0.9.0) as it was. A closing ʻ or ʼ is written by
+# the mark that opens the quote; one that closes several words pairs only with the same
+# ʻ or ʼ (QUOTE_PAIRS), so it stays as it is.
+PAIRED_CLOSING_MARKS = [
+    ("ʻYaxshi boʻlingʻ dedi", "ʻЯхши бўлингʻ деди"),
+    ("ʼYaxshi boʻlingʼ dedi", "ʼЯхши бўлингʼ деди"),
+    ("'Yaxshi boʻlingʻ dedi", "'Яхши бўлинғ деди"),  # ʻ does not pair with '
+    ("'bogʻ dedi", "'бог' деди"),  # one word: by the opening mark
+    ("‘Sogʻ boʻling’ va ‘bogʻ dedi", "‘Соғ бўлинг’ ва ‘бог’ деди"),
+]
+
+
+@pytest.mark.parametrize("text, cyrillic, latin_2026", PAIRED)
+def test_a_quote_pairs_with_its_closing_mark(text, cyrillic, latin_2026):
+    assert convert(text, LATIN_1995, CYRILLIC) == cyrillic
+    assert convert(text, LATIN_1995, LATIN_2026) == latin_2026
+    assert convert(text, LATIN_1995, CYRILLIC, lexicon=False) == cyrillic
+    assert to_cyrillic(text) == cyrillic
+    assert to_latin(text) == latin_2026
+    assert convert(text, LATIN_1995, LATIN_1995) == text
+
+
+@pytest.mark.parametrize("text, cyrillic", PAIRED_UNCHANGED + PAIRED_CLOSING_MARKS)
+def test_what_the_pairing_leaves_as_it_was(text, cyrillic):
+    assert convert(text, LATIN_1995, CYRILLIC) == cyrillic
+
+
+def test_the_pairs():
+    assert set(QUOTE_PAIRS) == QUOTE_MARKS
+    assert QUOTE_PAIRS == {"'": "'’", "‘": "’'", "’": "’", "`": "`'", "ʻ": "ʻ", "ʼ": "ʼ"}
+
+
+def test_the_closing_quote_helper_pairs_on_a_line():
+    text = "'Sogʻ boʻl' dedi"
+    assert not _closing_quote(text, 1, 5)  # Sogʻ: the ' after l closes
+    assert _closing_quote("'Yaxshi boʻling' dedi", 8, 16)
+    assert _closing_quote("«'Sogʻ boʻling' dedi»", 7, 15)  # after Pi
+    assert not _closing_quote("x'Sogʻ boʻling' dedi", 7, 15)  # a letter before the mark
+    # A line ends at \n, and the edges of the text are its edges.
+    assert _closing_quote("'Sogʻ\nboʻling' dedi", 1, 5)
+    assert not _closing_quote("'Sogʻ\nboʻling' dedi", 6, 14)
+    assert _closing_quote("x 'Yaxshi boʻling' dedi", 10, 18, 2)
+    assert not _closing_quote("x 'Yaxshi boʻling' dedi", 10, 18, 3)
+    assert [m.group() for m in _words("'Sog' bo'l\n'bog' dedi", closing=True)] == ["Sog", "bo'l", "bog", "dedi"]
+
+
+def test_the_functions_that_read_the_words_pair_the_quote():
+    """validate, normalize_apostrophes, migration_report and convert_detailed read the
+    words with the closing quote (_words(..., closing=True)): they pair it too."""
+    assert validate("'Yaxshi bo'ling' dedi", LATIN_1995) == [(8, 15, "mark-form", "boʻling")]
+    assert validate("'Sog' bo'l' dedi", LATIN_1995) == [(1, 5, "mark-form", "Sogʻ"), (6, 10, "mark-form", "boʻl")]
+    assert normalize_apostrophes("'Yaxshi bo'ling' dedi") == "'Yaxshi boʻling' dedi"
+    assert normalize_apostrophes("'Sog' bo'l' dedi") == "'Sogʻ boʻl' dedi"
+    assert migration_report("'Yaxshi boʻling' dedi")["result"] == "'Yaxşi böling' dedi"
+    words = convert_detailed("'Yaxshi boʻling' dedi", LATIN_1995, CYRILLIC)
+    assert [(w.source, w.result, w.reasons, w.alternatives) for w in words if w.reasons] == [
+        ("boʻling'", "бўлинг'", ("closing-quote",), ("бўлинғ",))
+    ]
+    assert not any(w.reasons for w in convert_detailed("'Sogʻ boʻl' dedi", LATIN_1995, CYRILLIC))
+    # The same ʻ around a word is a quote as 0.6.1 reads it, and its record as 0.8.0 has it.
+    word = convert_detailed("ʻbogʻ, dedi", LATIN_1995, CYRILLIC)[1]
+    assert (word.source, word.result, word.reasons, word.alternatives) == ("bogʻ", "богʻ", ("closing-quote",), ("боғ",))
+    for text in [row[0] for row in PAIRED + PAIRED_UNCHANGED + PAIRED_CLOSING_MARKS]:
+        for source in (LATIN_1995, "auto"):
+            for target in (CYRILLIC, LATIN_2026):
+                words = convert_detailed(text, source, target)
+                assert "".join(w.result for w in words) == convert(text, source, target)
+                assert all(w.result not in w.alternatives for w in words)
+
+
+def test_the_pairing_from_latin_2026_and_auto():
+    assert convert("'Yaxşi boʻling' dedi", LATIN_2026, CYRILLIC) == "'Яхши бўлинг' деди"
+    assert to_cyrillic("'Sogʻ boʻl' dedi") == "'Соғ бўл' деди"
+    assert convert("'Sogʻ boʻl' dedi", CYRILLIC, LATIN_1995) == "'Sogʻ boʻl' dedi"  # Latin in Cyrillic text
+
+
+def test_the_pairing_takes_linear_time():
+    """One line of 40,000 quotes that open, each with marks after it; one quote that
+    opens and 100,000 marks; 20,000 lines: each mark is looked at a fixed number of
+    times."""
+    import time
+
+    texts = (
+        "'bo'g'a " * 40_000 + "'bog'",
+        "'bo" + "gʻ " * 100_000 + "bog'",
+        "'Sogʻ boʻl' dedi\n" * 20_000 + "'bog'",
+    )
+    start = time.perf_counter()
+    for text in texts:
+        assert _closing_quote(text, len(text) - 4, len(text))
+    assert time.perf_counter() - start < 1

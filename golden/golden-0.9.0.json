@@ -141681,7 +141681,15 @@
   },
   "c1283": {
    "convert_detailed_to_cyrillic": {
-    "reasons": [],
+    "reasons": [
+     [
+      6,
+      "ambiguous",
+      [
+       "closing-quote"
+      ]
+     ]
+    ],
     "results": [
      "боғ",
      " ",
@@ -141689,11 +141697,19 @@
      ". '",
      "Бу",
      " ",
-     "боғ"
+     "бог'"
     ]
    },
    "convert_detailed_to_latin_1995": {
-    "reasons": [],
+    "reasons": [
+     [
+      6,
+      "ambiguous",
+      [
+       "closing-quote"
+      ]
+     ]
+    ],
     "results": [
      "bogʻ",
      " ",
@@ -141701,11 +141717,19 @@
      ". '",
      "Bu",
      " ",
-     "bogʻ"
+     "bog'"
     ]
    },
    "convert_detailed_to_latin_2026": {
-    "reasons": [],
+    "reasons": [
+     [
+      6,
+      "ambiguous",
+      [
+       "closing-quote"
+      ]
+     ]
+    ],
     "results": [
      "boğ",
      " ",
@@ -141713,24 +141737,24 @@
      ". '",
      "Bu",
      " ",
-     "boğ"
+     "bog'"
     ]
    },
-   "convert_fold_to_cyrillic": "боғ тоғ. 'Бу боғ",
-   "convert_fold_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
-   "convert_fold_to_latin_2026": "boğ toğ. 'Bu boğ",
+   "convert_fold_to_cyrillic": "боғ тоғ. 'Бу бог'",
+   "convert_fold_to_latin_1995": "bogʻ togʻ. 'Bu bog'",
+   "convert_fold_to_latin_2026": "boğ toğ. 'Bu bog'",
    "convert_from_cyrillic_to_cyrillic": "bogʻ togʻ. 'Bu bogʻ",
    "convert_from_cyrillic_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
    "convert_from_cyrillic_to_latin_2026": "boğ toğ. 'Bu boğ",
-   "convert_from_latin_1995_to_cyrillic": "боғ тоғ. 'Бу боғ",
-   "convert_from_latin_1995_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
-   "convert_from_latin_1995_to_latin_2026": "boğ toğ. 'Bu boğ",
-   "convert_from_latin_2026_to_cyrillic": "боғ тоғ. 'Бу боғ",
-   "convert_from_latin_2026_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
-   "convert_from_latin_2026_to_latin_2026": "bogʻ togʻ. 'Bu bogʻ",
-   "convert_nodates_to_cyrillic": "боғ тоғ. 'Бу боғ",
-   "convert_nodates_to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
-   "convert_nodates_to_latin_2026": "boğ toğ. 'Bu boğ",
+   "convert_from_latin_1995_to_cyrillic": "боғ тоғ. 'Бу бог'",
+   "convert_from_latin_1995_to_latin_1995": "bogʻ togʻ. 'Bu bog'",
+   "convert_from_latin_1995_to_latin_2026": "boğ toğ. 'Bu bog'",
+   "convert_from_latin_2026_to_cyrillic": "боғ тоғ. 'Бу бог'",
+   "convert_from_latin_2026_to_latin_1995": "bogʻ togʻ. 'Bu bog'",
+   "convert_from_latin_2026_to_latin_2026": "bogʻ togʻ. 'Bu bog'",
+   "convert_nodates_to_cyrillic": "боғ тоғ. 'Бу бог'",
+   "convert_nodates_to_latin_1995": "bogʻ togʻ. 'Bu bog'",
+   "convert_nodates_to_latin_2026": "boğ toğ. 'Bu bog'",
    "cyrillic_language": "unknown",
    "detect_script": "latin_1995",
    "fold_cyrillic": "bog' tog'. 'Bu bog'",
@@ -141738,7 +141762,7 @@
    "is_cyrillic": false,
    "normalize": "bog tog bu bog",
    "normalize_apostrophes_ascii": "bog' tog'. 'Bu bog'",
-   "normalize_apostrophes_unicode": "bogʻ togʻ. 'Bu bogʻ",
+   "normalize_apostrophes_unicode": "bogʻ togʻ. 'Bu bog'",
    "russian_spans": [],
    "script_class": "latin",
    "script_spans": [
@@ -141826,9 +141850,9 @@
     16
    ],
    "to_ascii": "bog tog. Bu bog",
-   "to_cyrillic": "боғ тоғ. 'Бу боғ",
-   "to_latin_1995": "bogʻ togʻ. 'Bu bogʻ",
-   "to_latin_2026": "boğ toğ. 'Bu boğ",
+   "to_cyrillic": "боғ тоғ. 'Бу бог'",
+   "to_latin_1995": "bogʻ togʻ. 'Bu bog'",
+   "to_latin_2026": "boğ toğ. 'Bu bog'",
    "validate_cyrillic": [
     [
      0,
@@ -141861,12 +141885,6 @@
      9,
      "mark-form",
      "togʻ"
-    ],
-    [
-     15,
-     19,
-     "mark-form",
-     "bogʻ"
     ]
    ],
    "validate_latin_2026": [
@@ -141881,12 +141899,6 @@
      9,
      "latin-1995-word",
      "toğ"
-    ],
-    [
-     15,
-     19,
-     "latin-1995-word",
-     "boğ"
     ]
    ]
   },

@@ -36593,7 +36593,7 @@
   "c1283": {
    "protect": {
     "words": 4,
-    "changed": 3,
+    "changed": 2,
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -36609,19 +36609,13 @@
       9,
       "mark-form",
       "togʻ"
-     ],
-     [
-      15,
-      19,
-      "mark-form",
-      "bogʻ"
      ]
     ],
-    "result": "boğ toğ. 'Bu boğ"
+    "result": "boğ toğ. 'Bu bog'"
    },
    "no_protect": {
     "words": 4,
-    "changed": 3,
+    "changed": 2,
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -36637,15 +36631,9 @@
       9,
       "mark-form",
       "togʻ"
-     ],
-     [
-      15,
-      19,
-      "mark-form",
-      "bogʻ"
      ]
     ],
-    "result": "boğ toğ. 'Bu boğ"
+    "result": "boğ toğ. 'Bu bog'"
    }
   },
   "c1284": {
