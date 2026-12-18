@@ -448,27 +448,38 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
    `convert_cyrillic_word`'s, so `марганец` and `сентябрь` still give
    `marganets` and `sentyabr` here, while `convert` writes `marganes` and
    `sentabr`.
-5. Every apostrophe variant and both canonical marks are removed.
+5. Every apostrophe variant and both canonical marks are removed, and so are
+   the signs of romanization and of stress, `_SIGNS` (0.10.0): `ʾ ʿ ʺ ˈ ˌ`
+   (`ʹ` is an apostrophe variant). Here and not in step 3, so that they act in
+   a Cyrillic word as an apostrophe does. `_MARKS` is as it was.
 6. `fold_latin_2026`: `ş` → `sh`, `ç` → `ch`, `ğ` → `g`, `ö` → `o`, and the
    other input forms the same way (o with macron and o with caron → `o`, s
    with comma below → `sh`).
-7. `_CYRILLIC_LETTERS` (0.10.0) folds the letters of nine neighbouring
-   alphabets that step 8 would drop: Karakalpak, Kazakh, Kyrgyz, Tatar,
-   Bashkir, Tajik, Ukrainian, Belarusian, Serbian (`ә` → `a`, `ң` → `n`,
-   `љ` → `lj`). It is a table of its own because `fold_cyrillic` is public
-   and keeps its output.
+7. The letters of other living Cyrillic alphabets, which step 8 would drop
+   (0.10.0), in one pass. A letter and a mark becomes the letter, which step 8
+   folds (`_cyrillic_bases`, from NFD: `ӑ` → `а`, `ӧ` → `о`; not `й ё ў ї ѓ
+   ќ`, which `_CYRILLIC_FOLD` reads whole). The others are in
+   `_CYRILLIC_LETTERS` (`ә` → `a`, `ң` → `n`, `љ` → `lj`, `ӕ` → `ae`). It is a
+   table of its own because `fold_cyrillic` is public and keeps its output.
+   After step 4, so the Uzbek rules see these letters as letters they do not
+   know: `ӗ` is `e`, never `ye`.
 8. `fold_cyrillic` maps leftover Cyrillic and drops any other character in
-   U+0400–U+052F: the historic letters, and those of other alphabets.
+   U+0400–U+052F: the signs `ъ ь ӏ ҍ` and the historic letters
+   (`tests/test_changes_0_10_0.py` has the whole list).
 9. NFKD, and the diacritics go (0.10.0): `é` → `e`. After step 8, since NFKD
    would take `й` and `ў` apart, and after step 6, so that `ş ç ğ ö` are
    Uzbek letters. Then `_LATIN_LETTERS` folds the letters NFKD does not take
-   apart (`ı` → `i`, `ł` → `l`, `ß` → `ss`, `ə` → `a`).
+   apart (`ı` → `i`, `ł` → `l`, `ß` → `ss`, `ə` → `a`), and those of Latin
+   Extended-B and IPA Extensions that have a capital, so that some alphabet
+   writes them (`ɓ` → `b`, `ɔ` → `o`). A letter of the two blocks with no one
+   ASCII letter near it (`ɯ`, `ʌ`, the tone letters, the glottal stop) and
+   the letters of phonetic transcription only are in no table, and a space.
 10. Every character other than `a`–`z` and `0`–`9` becomes a space; runs of
     whitespace become one space, and the ends are stripped.
 
-The port has the same two tables (`CYRILLIC_LETTERS` and `LATIN_LETTERS` in
-`js/src/normalize.js`), compared with Python's in `js/test/api.test.js`, and
-the key of each letter of seven blocks is compared with Python's
+The port has the same tables (`CYRILLIC_LETTERS`, `LATIN_LETTERS` and `SIGNS`
+in `js/src/normalize.js`), compared with Python's in `js/test/api.test.js`,
+and the key of each letter of eight blocks is compared with Python's
 (`normalize.keys` in `tables-<version>.json`).
 
 Romanization variants (`kh`/`x`, `zh`/`j`) are not folded; the module
@@ -541,7 +552,10 @@ the pieces of text between the protected spans:
    and `ğ`, the other forms of `ö` and `ş`, `sh`, `ch`, `sʼh`); the
    suggestion is `convert` of the word with `protect=False`. In 1995 text a
    word with a 2026 letter goes to `latin_2026` and back, so that an `sh`
-   beside it stays `sh` (`Qashqadaryö` → `Qashqadaryoʻ`). For a Latin word
+   beside it stays `sh` (`Qashqadaryö` → `Qashqadaryoʻ`). The suggestion for
+   a Latin word is put in NFC (0.10.0): words are converted in lower case,
+   where `İ` is `i` and a combining dot, so it would be `I` and the dot, and
+   `İzmir` would differ from its own suggestion. For a Latin word
    that no earlier row takes but that its suggestion changes, `_check_word`
    compares the word in NFC (which may change its length) with the
    suggestion: it is `wrong-mark` if a changed character is `ʻ` or `ʼ`,
@@ -590,7 +604,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1351 fixed inputs,
+- `golden/` holds the output of the public functions on 1364 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
@@ -649,8 +663,9 @@ run and no install is needed.
   boundaries, the other direction, `source="auto"` and a protected span; the
   golden inputs added for them; and that `normalize` keeps its key), and so
   on for each release; `test_changes_0_10_0.py` (0.10.0: `normalize` on the
-  letters Uzbek does not have, each letter of three Latin blocks and of both
-  tables as a property).
+  letters Uzbek does not have: each letter of four Latin blocks with an ASCII
+  base and of both tables as a property, the letters of 29 Cyrillic
+  alphabets, and the signs; `validate` on `İ`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to

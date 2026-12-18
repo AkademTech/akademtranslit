@@ -1,10 +1,12 @@
 # Changelog
 
-## 0.10.0 — 2026-12-18
+## 0.10.0 — 2026-12-19
 
 `normalize` folds to ASCII the letters that it lost: the Latin letters with
-diacritics of Karakalpak and of foreign names, and the Cyrillic letters of
-nine neighbouring alphabets. The conversion rules are those of 0.9.0:
+diacritics of Karakalpak and of foreign names, the Latin letters of African
+and other alphabets, and the Cyrillic letters of every living alphabet. The
+signs of romanization (`Qurʾān`) do not split a word in it. `validate` does
+not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
 `RULES_VERSION` is still `uz-2026-alphabet+project-2026.12.6`.
 
 ### Changed
@@ -19,28 +21,56 @@ nine neighbouring alphabets. The conversion rules are those of 0.9.0:
   | `Jańalıqlar`, `Жаңалықлар` | `ja al qlar`, `jaaliqlar` | `janaliqlar` |
   | `José`, `Kraków`, `Łódź` | `jos`, `krak w`, `d` | `jose`, `krakow`, `lodz` |
   | `İzmir`, `Straße` | `i zmir`, `stra e` | `izmir`, `strasse` |
+  | `Ɓamako`, `bɔgɔlanfini` | `amako`, `b g lanfini` | `bamako`, `bogolanfini` |
+  | `чӑваш`, `Аԥсны`, `ѕвезда` | `chvash`, `asni`, `vezda` | `chavash`, `apsni`, `dzvezda` |
 
-  Latin letters lose their diacritics (NFKD), and those that NFKD does not
-  take apart are in a table: `ı ø æ œ ß đ ð þ ł ħ ŋ ĸ ŧ ə`. Another table has
-  the Cyrillic letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir, Tajik,
-  Ukrainian, Belarusian and Serbian that were dropped: `ә ө ү ұ ң һ җ ҙ ҫ ҡ ӣ
-  ӯ ҷ ґ ђ љ њ ћ џ`, and `ѐ ѝ`. A Karakalpak word has one key in the Latin
-  alphabet of 2016, in the one of 1995 and in Cyrillic, but where the Uzbek
-  rules read the Cyrillic otherwise: `ў` is `o`, where Karakalpak has `w`, and
-  `е` at the start of a word or after a vowel is `ye`, where it has `e`. The
-  key is wider than before, on purpose: `José` and `Jose` have one. The
-  letters of the 2026 alphabet are read as Uzbek, as before (`Işık` gives
-  `ishik`).
-- **`normalize`: a combining mark that no letter takes does not split the
-  word.** The stress mark of `то́шкент` gave `to shkent`; the key is
-  `toshkent`.
+  - **Latin.** The letters lose their diacritics (NFKD), and those that NFKD
+    does not take apart are in a table: `ı ø æ œ ß đ ð þ ł ħ ŋ ĸ ŧ ə`; the
+    letters of Latin Extended-B and IPA Extensions that some alphabet writes,
+    so that they have a capital (`ɓ ɗ ƙ ƴ ɛ ɔ ʒ ƒ ɲ ʃ ɣ ɨ ʉ ǝ` and others),
+    but those with no one ASCII letter near them (`ɯ`, `ʌ`, the tone letters,
+    the glottal stop); and those of the Turkic Latin alphabets of the 20th
+    century, the old Uzbek one among them (`ƣ ʙ ꞑ ⱨ ⱪ ⱬ`).
+  - **Cyrillic.** A letter and a mark is the letter: Chuvash `ӑ ӗ ӳ`, Altai
+    `ӧ ӱ`, Mari `ӓ ӹ`, Udmurt `ӝ ӟ ӥ ӵ`, Tajik `ӣ ӯ`. The others are in a
+    table: the letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir, Tajik,
+    Ukrainian, Belarusian, Serbian, Macedonian, Mongolian, Buryat, Tuvan,
+    Kalmyk, Yakut, Khakas, Ossetian, Abkhaz, Azerbaijani, Kurdish, Juhuri and
+    the languages of Siberia and the North (`ә ө ү ң һ җ ґ ђ љ ѕ ҕ ҥ ӕ ҟ ҵ`
+    and others). The palochka `ӏ` gives nothing and does not split a word, as
+    before.
+  - A Karakalpak word has one key in the Latin alphabet of 2016, in the one of
+    1995 and in Cyrillic, but where the Uzbek rules read the Cyrillic
+    otherwise: `ў` is `o`, where Karakalpak has `w`, and `е` at the start of a
+    word or after a vowel is `ye`, where it has `e`.
+  - The key is wider than before, on purpose: `José` and `Jose` have one. The
+    letters of the 2026 alphabet are read as Uzbek, as before (`Işık` gives
+    `ishik`).
+- **`normalize`: a mark or a sign does not split the word.** A combining mark
+  that no letter takes goes: the stress mark of `то́шкент` gave `to shkent`,
+  and the key is `toshkent`. The signs of romanization and of stress go as
+  the apostrophes do: the half rings `ʾ ʿ`, the double prime `ʺ`, and `ˈ ˌ`
+  (`Qurʾān` gave `qur n`, and is `quran`; `ʿAlī` is `ali`). `ʹ` was read as
+  an apostrophe before. In `normalize` only.
 - **Stored keys.** If you store keys, compute again those of texts with such
-  letters or marks. The keys of other texts are the same.
-- **Golden diff 0.9.0 → 0.10.0: 17 of the 1318 inputs of 0.9.0**, the
-  Karakalpak letters and words c0936-c0952, in `normalize` only. `tags`
-  0 / 57, `scripts` 0 / 6. 33 inputs added, c1319-c1351 (Karakalpak words in
-  three alphabets, foreign names and words, Cyrillic of other languages);
-  0.10.0 differs from 0.9.0 on 26 of them, in `normalize` only.
+  letters, marks or signs. The keys of other texts are the same.
+- **Golden diff 0.9.0 → 0.10.0: 18 of the 1318 inputs of 0.9.0**, the
+  Karakalpak letters and words c0936-c0952 and c1188 (`Ӧzbekiston` with a
+  Cyrillic `Ӧ`), in `normalize` only. `tags` 0 / 57, `scripts` 0 / 6. 46
+  inputs added, c1319-c1364 (Karakalpak words in three alphabets, foreign
+  names and words, Cyrillic of other languages, signs of romanization);
+  0.10.0 differs from 0.9.0 on 37 of them, in `normalize`, and on one,
+  `İzmir` (c1337), in `validate` too.
+
+### Fixed
+
+- **`validate`: a word with `İ` (U+0130) is not `decomposed`.** In both Latin
+  orthographies `İzmir` gave `(0, 5, "decomposed", ...)`, though it is in NFC,
+  and the right `ʼ` of `İsmaʼil` a `wrong-mark`, in every release since 0.3.0,
+  the first with `validate`. The suggestion is made in lower case, where `İ`
+  is `i` and a combining dot, and came out as `I` and the dot. It is put in
+  NFC now, in the other findings of such a word too. `validate_counts` and
+  the `check` of `migration_report` follow.
 
 ### Unchanged
 
@@ -49,10 +79,9 @@ nine neighbouring alphabets. The conversion rules are those of 0.9.0:
   `normalize` folds them before it), `fold_homoglyphs` and every other
   function.
 - The keys of Uzbek words: the 212,153 word forms of `evaluation/`, in both
-  scripts, have the keys of 0.9.0. Historic Cyrillic letters (`ѣ`, `ѫ`) and
-  those of other alphabets (Chuvash `ӑ`, Altai `ӧ`) are dropped, and any
-  other letter (of another script, or a Latin one in no table, such as `ɓ`)
-  is a space, as before.
+  scripts, have the keys of 0.9.0. Historic Cyrillic letters (`ѣ`, `ѫ`) are
+  dropped, and any other letter (of another script, or a Latin one in no
+  table, such as the clicks `ǀ ǁ`) is a space, as before.
 - The accuracy measured by `tools/evaluate.py` is that of 0.5.0 (README,
   "Words the letters cannot tell").
 - The CLDR data (`cldr/`): not changed, and its check not run with the
@@ -60,27 +89,27 @@ nine neighbouring alphabets. The conversion rules are those of 0.9.0:
 
 ### JavaScript
 
-- `normalize` as in Python, with the same two tables (`CYRILLIC_LETTERS` and
-  `LATIN_LETTERS` in `src/normalize.js`).
+- `normalize` as in Python, with the same tables (`CYRILLIC_LETTERS`,
+  `LATIN_LETTERS` and `SIGNS` in `src/normalize.js`), and `validate` on `İ`.
 
 ### Development
 
 - `tests/test_changes_0_10_0.py` and `js/test/changes-0.10.0.test.js`, with
-  the same tables. As a property: the 415 letters of Latin-1 Supplement,
-  Latin Extended-A and Latin Extended Additional that have a Latin base, and
-  the 35 letters of the two tables, have an ASCII key, the same in both
-  cases.
-- `js/tools/make-fixtures.py`: the two tables and the key of each letter of
-  seven blocks in the tables fixture; one trap input (marks that do not
+  the same tables. As a property: the 510 letters of Latin-1 Supplement,
+  Latin Extended-A, Latin Extended-B and Latin Extended Additional that have
+  a Latin base, and the 128 letters of the two tables, have an ASCII key, the
+  same in both cases, and do not split a word; so do the letters of 29
+  Cyrillic alphabets and the letters with a capital of Latin Extended-B and
+  IPA Extensions, but the 13 named in the test. The test has the whole list
+  of the Cyrillic letters that are still dropped.
+- `js/tools/make-fixtures.py`: the tables and the key of each letter of
+  eight blocks in the tables fixture; one trap input (marks that do not
   compose, letters that NFKC writes as two).
 - The golden files of 0.1.1 to 0.9.0 are made again from their tags
-  (`tools/golden.py --src`) with the 33 new inputs; their results on the
+  (`tools/golden.py --src`) with the 46 new inputs; their results on the
   1318 are unchanged. JS fixtures under their 0.10.0 names (`git mv`);
   `.gitleaks.toml` allows the trap fixture under that name.
 - The 0.9.0 test that read every golden input after c1300 reads c1301-c1318.
-  The test that no golden input has a whole word that `validate` calls
-  `decomposed` names one, the new `İzmir`: `validate` gives this finding for
-  a word with a capital `İ`, as in earlier releases.
 
 ## 0.9.0 — 2026-12-18
 

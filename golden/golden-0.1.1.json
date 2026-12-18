@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
+ "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9458,6 +9458,97 @@
    "to_cyrillic": "ґанок",
    "to_latin_1995": "ґanok",
    "to_latin_2026": "ґanok"
+  },
+  "c1352": {
+   "detect_script": "cyrillic",
+   "normalize": "chvash",
+   "to_cyrillic": "чӑваш",
+   "to_latin_1995": "chӑvash",
+   "to_latin_2026": "çӑvaş"
+  },
+  "c1353": {
+   "detect_script": "cyrillic",
+   "normalize": "jai kl",
+   "to_cyrillic": "јаҥы кӧл",
+   "to_latin_1995": "јaҥi kӧl",
+   "to_latin_2026": "јaҥi kӧl"
+  },
+  "c1354": {
+   "detect_script": "cyrillic",
+   "normalize": "aa doydu",
+   "to_cyrillic": "Аҕа дойду",
+   "to_latin_1995": "Aҕa doydu",
+   "to_latin_2026": "Aҕa doydu"
+  },
+  "c1355": {
+   "detect_script": "cyrillic",
+   "normalize": "dzudjixu",
+   "to_cyrillic": "Дзӕуджыхъӕу",
+   "to_latin_1995": "Dzӕudjixʼӕu",
+   "to_latin_2026": "Dzӕudjixʼӕu"
+  },
+  "c1356": {
+   "detect_script": "cyrillic",
+   "normalize": "a sni",
+   "to_cyrillic": "Аԥсны",
+   "to_latin_1995": "Aԥsni",
+   "to_latin_2026": "Aԥsni"
+  },
+  "c1357": {
+   "detect_script": "cyrillic",
+   "normalize": "vezda",
+   "to_cyrillic": "ѕвезда",
+   "to_latin_1995": "ѕvezda",
+   "to_latin_2026": "ѕvezda"
+  },
+  "c1358": {
+   "detect_script": "cyrillic",
+   "normalize": "solja gala",
+   "to_cyrillic": "Соьлжа-Гӏала",
+   "to_latin_1995": "Solja-Gӏala",
+   "to_latin_2026": "Solja-Gӏala"
+  },
+  "c1359": {
+   "detect_script": "cyrillic",
+   "normalize": "xvsgl",
+   "to_cyrillic": "Хөвсгөл",
+   "to_latin_1995": "Xөvsgөl",
+   "to_latin_2026": "Xөvsgөl"
+  },
+  "c1360": {
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "to_cyrillic": "Қурʾāн",
+   "to_latin_1995": "Qurʾān",
+   "to_latin_2026": "Qurʾān"
+  },
+  "c1361": {
+   "detect_script": "latin_1995",
+   "normalize": "al",
+   "to_cyrillic": "ʿалī",
+   "to_latin_1995": "ʿalī",
+   "to_latin_2026": "ʿalī"
+  },
+  "c1362": {
+   "detect_script": "latin_1995",
+   "normalize": "pyer",
+   "to_cyrillic": "Пъер",
+   "to_latin_1995": "Pʼyer",
+   "to_latin_2026": "Pʼyer"
+  },
+  "c1363": {
+   "detect_script": "latin_1995",
+   "normalize": "amako",
+   "to_cyrillic": "Ɓамако",
+   "to_latin_1995": "Ɓamako",
+   "to_latin_2026": "Ɓamako"
+  },
+  "c1364": {
+   "detect_script": "latin_1995",
+   "normalize": "b g lanfini",
+   "to_cyrillic": "бɔгɔланфини",
+   "to_latin_1995": "bɔgɔlanfini",
+   "to_latin_2026": "bɔgɔlanfini"
   }
  },
  "schema": "akademtranslit-golden/1"

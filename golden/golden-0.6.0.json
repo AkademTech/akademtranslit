@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
+ "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
  "library_version": "0.6.0",
  "results": {
   "c0001": {
@@ -114328,6 +114328,1072 @@
      "ґanok"
     ]
    ]
+  },
+  "c1352": {
+   "convert_from_cyrillic_to_cyrillic": "чӑваш",
+   "convert_from_cyrillic_to_latin_1995": "chӑvash",
+   "convert_from_cyrillic_to_latin_2026": "çӑvaş",
+   "convert_from_latin_1995_to_cyrillic": "чӑваш",
+   "convert_from_latin_1995_to_latin_1995": "чӑваш",
+   "convert_from_latin_1995_to_latin_2026": "чӑваш",
+   "convert_from_latin_2026_to_cyrillic": "чӑваш",
+   "convert_from_latin_2026_to_latin_1995": "чӑваш",
+   "convert_from_latin_2026_to_latin_2026": "чӑваш",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "chvash",
+   "fold_homoglyphs": "чӑваш",
+   "is_cyrillic": true,
+   "normalize": "chvash",
+   "normalize_apostrophes_ascii": "чӑваш",
+   "normalize_apostrophes_unicode": "чӑваш",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "чӑваш",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "чӑваш",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    35,
+    2233,
+    13,
+    11,
+    36
+   ],
+   "sort_key_latin_1995": [
+    2095,
+    2233,
+    2074,
+    2072,
+    2096
+   ],
+   "sort_key_latin_2026": [
+    2095,
+    2233,
+    2074,
+    2072,
+    2096
+   ],
+   "to_ascii": "chvash",
+   "to_cyrillic": "чӑваш",
+   "to_latin_1995": "chӑvash",
+   "to_latin_2026": "çӑvaş",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "chӑvash"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "çӑvaş"
+    ]
+   ]
+  },
+  "c1353": {
+   "convert_from_cyrillic_to_cyrillic": "јаҥы кӧл",
+   "convert_from_cyrillic_to_latin_1995": "јaҥi kӧl",
+   "convert_from_cyrillic_to_latin_2026": "јaҥi kӧl",
+   "convert_from_latin_1995_to_cyrillic": "јаҥы кӧл",
+   "convert_from_latin_1995_to_latin_1995": "јаҥы кӧл",
+   "convert_from_latin_1995_to_latin_2026": "јаҥы кӧл",
+   "convert_from_latin_2026_to_cyrillic": "јаҥы кӧл",
+   "convert_from_latin_2026_to_latin_1995": "јаҥы кӧл",
+   "convert_from_latin_2026_to_latin_2026": "јаҥы кӧл",
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "jai kl",
+   "fold_homoglyphs": "јаҥы кӧл",
+   "is_cyrillic": true,
+   "normalize": "jai kl",
+   "normalize_apostrophes_ascii": "јаҥы кӧл",
+   "normalize_apostrophes_unicode": "јаҥы кӧл",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "јаҥы",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "кӧл",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "јаҥы кӧл",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    2112,
+    11,
+    2189,
+    2099,
+    0,
+    22,
+    2255,
+    23
+   ],
+   "sort_key_latin_1995": [
+    2112,
+    2072,
+    2189,
+    2099,
+    0,
+    2082,
+    2255,
+    2083
+   ],
+   "sort_key_latin_2026": [
+    2112,
+    2072,
+    2189,
+    2099,
+    0,
+    2082,
+    2255,
+    2083
+   ],
+   "to_ascii": "ai kl",
+   "to_cyrillic": "јаҥы кӧл",
+   "to_latin_1995": "јaҥi kӧl",
+   "to_latin_2026": "јaҥi kӧl",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "cyrillic-word",
+     "јaҥi"
+    ],
+    [
+     5,
+     8,
+     "cyrillic-word",
+     "kӧl"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "cyrillic-word",
+     "јaҥi"
+    ],
+    [
+     5,
+     8,
+     "cyrillic-word",
+     "kӧl"
+    ]
+   ]
+  },
+  "c1354": {
+   "convert_from_cyrillic_to_cyrillic": "Аҕа дойду",
+   "convert_from_cyrillic_to_latin_1995": "Aҕa doydu",
+   "convert_from_cyrillic_to_latin_2026": "Aҕa doydu",
+   "convert_from_latin_1995_to_cyrillic": "Аҕа дойду",
+   "convert_from_latin_1995_to_latin_1995": "Аҕа дойду",
+   "convert_from_latin_1995_to_latin_2026": "Аҕа дойду",
+   "convert_from_latin_2026_to_cyrillic": "Аҕа дойду",
+   "convert_from_latin_2026_to_latin_1995": "Аҕа дойду",
+   "convert_from_latin_2026_to_latin_2026": "Аҕа дойду",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "a doydu",
+   "fold_homoglyphs": "Аҕа дойду",
+   "is_cyrillic": true,
+   "normalize": "aa doydu",
+   "normalize_apostrophes_ascii": "Аҕа дойду",
+   "normalize_apostrophes_unicode": "Аҕа дойду",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Аҕа",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "дойду",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Аҕа дойду",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    11,
+    2173,
+    11,
+    0,
+    15,
+    26,
+    21,
+    15,
+    31
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2173,
+    2072,
+    0,
+    2076,
+    2086,
+    2081,
+    2076,
+    2091
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2173,
+    2072,
+    0,
+    2076,
+    2086,
+    2081,
+    2076,
+    2091
+   ],
+   "to_ascii": "Aa doydu",
+   "to_cyrillic": "Аҕа дойду",
+   "to_latin_1995": "Aҕa doydu",
+   "to_latin_2026": "Aҕa doydu",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     3,
+     "cyrillic-word",
+     "Aҕa"
+    ],
+    [
+     4,
+     9,
+     "cyrillic-word",
+     "doydu"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     3,
+     "cyrillic-word",
+     "Aҕa"
+    ],
+    [
+     4,
+     9,
+     "cyrillic-word",
+     "doydu"
+    ]
+   ]
+  },
+  "c1355": {
+   "convert_from_cyrillic_to_cyrillic": "Дзӕуджыхъӕу",
+   "convert_from_cyrillic_to_latin_1995": "Dzӕudjixʼӕu",
+   "convert_from_cyrillic_to_latin_2026": "Dzӕudjixʼӕu",
+   "convert_from_latin_1995_to_cyrillic": "Дзӕуджыхъӕу",
+   "convert_from_latin_1995_to_latin_1995": "Дзӕуджыхъӕу",
+   "convert_from_latin_1995_to_latin_2026": "Дзӕуджыхъӕу",
+   "convert_from_latin_2026_to_cyrillic": "Дзӕуджыхъӕу",
+   "convert_from_latin_2026_to_latin_1995": "Дзӕуджыхъӕу",
+   "convert_from_latin_2026_to_latin_2026": "Дзӕуджыхъӕу",
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "zudjixu",
+   "fold_homoglyphs": "Дзӕуджыхъӕу",
+   "is_cyrillic": true,
+   "normalize": "dzudjixu",
+   "normalize_apostrophes_ascii": "Дзӕуджыхъӕу",
+   "normalize_apostrophes_unicode": "Дзӕуджыхъӕу",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Дзӕуджыхъӕу",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Дзӕуджыхъӕу",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    15,
+    19,
+    2237,
+    31,
+    15,
+    18,
+    2099,
+    33,
+    37,
+    2237,
+    31
+   ],
+   "sort_key_latin_1995": [
+    2076,
+    2079,
+    2237,
+    2091,
+    2076,
+    2078,
+    2099,
+    2093,
+    2098,
+    2237,
+    2091
+   ],
+   "sort_key_latin_2026": [
+    2076,
+    2079,
+    2237,
+    2091,
+    2076,
+    2078,
+    2099,
+    2093,
+    2098,
+    2237,
+    2091
+   ],
+   "to_ascii": "Dzudjixu",
+   "to_cyrillic": "Дзӕуджыхъӕу",
+   "to_latin_1995": "Dzӕudjixʼӕu",
+   "to_latin_2026": "Dzӕudjixʼӕu",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     11,
+     "cyrillic-word",
+     "Dzӕudjixʼӕu"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     11,
+     "cyrillic-word",
+     "Dzӕudjixʼӕu"
+    ]
+   ]
+  },
+  "c1356": {
+   "convert_from_cyrillic_to_cyrillic": "Аԥсны",
+   "convert_from_cyrillic_to_latin_1995": "Aԥsni",
+   "convert_from_cyrillic_to_latin_2026": "Aԥsni",
+   "convert_from_latin_1995_to_cyrillic": "Аԥсны",
+   "convert_from_latin_1995_to_latin_1995": "Аԥсны",
+   "convert_from_latin_1995_to_latin_2026": "Аԥсны",
+   "convert_from_latin_2026_to_cyrillic": "Аԥсны",
+   "convert_from_latin_2026_to_latin_1995": "Аԥсны",
+   "convert_from_latin_2026_to_latin_2026": "Аԥсны",
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "sni",
+   "fold_homoglyphs": "Аԥсны",
+   "is_cyrillic": true,
+   "normalize": "asni",
+   "normalize_apostrophes_ascii": "Аԥсны",
+   "normalize_apostrophes_unicode": "Аԥсны",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Аԥсны",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Аԥсны",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    11,
+    2317,
+    29,
+    25,
+    2099
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2317,
+    2089,
+    2085,
+    2099
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2317,
+    2089,
+    2085,
+    2099
+   ],
+   "to_ascii": "Asni",
+   "to_cyrillic": "Аԥсны",
+   "to_latin_1995": "Aԥsni",
+   "to_latin_2026": "Aԥsni",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "Aԥsni"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "Aԥsni"
+    ]
+   ]
+  },
+  "c1357": {
+   "convert_from_cyrillic_to_cyrillic": "ѕвезда",
+   "convert_from_cyrillic_to_latin_1995": "ѕvezda",
+   "convert_from_cyrillic_to_latin_2026": "ѕvezda",
+   "convert_from_latin_1995_to_cyrillic": "ѕвезда",
+   "convert_from_latin_1995_to_latin_1995": "ѕвезда",
+   "convert_from_latin_1995_to_latin_2026": "ѕвезда",
+   "convert_from_latin_2026_to_cyrillic": "ѕвезда",
+   "convert_from_latin_2026_to_latin_1995": "ѕвезда",
+   "convert_from_latin_2026_to_latin_2026": "ѕвезда",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "vezda",
+   "fold_homoglyphs": "ѕвезда",
+   "is_cyrillic": true,
+   "normalize": "vezda",
+   "normalize_apostrophes_ascii": "ѕвезда",
+   "normalize_apostrophes_unicode": "ѕвезда",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "ѕвезда",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "ѕвезда",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    2109,
+    13,
+    16,
+    19,
+    15,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2109,
+    2074,
+    2077,
+    2079,
+    2076,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2109,
+    2074,
+    2077,
+    2079,
+    2076,
+    2072
+   ],
+   "to_ascii": "vezda",
+   "to_cyrillic": "ѕвезда",
+   "to_latin_1995": "ѕvezda",
+   "to_latin_2026": "ѕvezda",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "ѕvezda"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "ѕvezda"
+    ]
+   ]
+  },
+  "c1358": {
+   "convert_from_cyrillic_to_cyrillic": "Соьлжа-ГӀала",
+   "convert_from_cyrillic_to_latin_1995": "Solja-GӀala",
+   "convert_from_cyrillic_to_latin_2026": "Solja-GӀala",
+   "convert_from_latin_1995_to_cyrillic": "Соьлжа-ГӀала",
+   "convert_from_latin_1995_to_latin_1995": "Соьлжа-ГӀала",
+   "convert_from_latin_1995_to_latin_2026": "Соьлжа-ГӀала",
+   "convert_from_latin_2026_to_cyrillic": "Соьлжа-ГӀала",
+   "convert_from_latin_2026_to_latin_1995": "Соьлжа-ГӀала",
+   "convert_from_latin_2026_to_latin_2026": "Соьлжа-ГӀала",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "olja-ala",
+   "fold_homoglyphs": "Соьлжа-ГӀала",
+   "is_cyrillic": true,
+   "normalize": "solja gala",
+   "normalize_apostrophes_ascii": "Соьлжа-ГӀала",
+   "normalize_apostrophes_unicode": "Соьлжа-ГӀала",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Соьлжа",
+     "cyrillic"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "ГӀала",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Соьлжа-ГӀала",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    29,
+    26,
+    38,
+    23,
+    18,
+    11,
+    14,
+    2231,
+    11,
+    23,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2089,
+    2086,
+    2100,
+    2083,
+    2078,
+    2072,
+    2075,
+    2231,
+    2072,
+    2083,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2089,
+    2086,
+    2100,
+    2083,
+    2078,
+    2072,
+    2075,
+    2231,
+    2072,
+    2083,
+    2072
+   ],
+   "to_ascii": "Solja-Gala",
+   "to_cyrillic": "Соьлжа-ГӀала",
+   "to_latin_1995": "Solja-GӀala",
+   "to_latin_2026": "Solja-GӀala",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "Solja"
+    ],
+    [
+     7,
+     12,
+     "cyrillic-word",
+     "GӀala"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     6,
+     "cyrillic-word",
+     "Solja"
+    ],
+    [
+     7,
+     12,
+     "cyrillic-word",
+     "GӀala"
+    ]
+   ]
+  },
+  "c1359": {
+   "convert_from_cyrillic_to_cyrillic": "Хөвсгөл",
+   "convert_from_cyrillic_to_latin_1995": "Xөvsgөl",
+   "convert_from_cyrillic_to_latin_2026": "Xөvsgөl",
+   "convert_from_latin_1995_to_cyrillic": "Хөвсгөл",
+   "convert_from_latin_1995_to_latin_1995": "Хөвсгөл",
+   "convert_from_latin_1995_to_latin_2026": "Хөвсгөл",
+   "convert_from_latin_2026_to_cyrillic": "Хөвсгөл",
+   "convert_from_latin_2026_to_latin_1995": "Хөвсгөл",
+   "convert_from_latin_2026_to_latin_2026": "Хөвсгөл",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "vsgl",
+   "fold_homoglyphs": "Хөвсгөл",
+   "is_cyrillic": true,
+   "normalize": "xvsgl",
+   "normalize_apostrophes_ascii": "Хөвсгөл",
+   "normalize_apostrophes_unicode": "Хөвсгөл",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Хөвсгөл",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Хөвсгөл",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    33,
+    2257,
+    13,
+    29,
+    14,
+    2257,
+    23
+   ],
+   "sort_key_latin_1995": [
+    2093,
+    2257,
+    2074,
+    2089,
+    2075,
+    2257,
+    2083
+   ],
+   "sort_key_latin_2026": [
+    2093,
+    2257,
+    2074,
+    2089,
+    2075,
+    2257,
+    2083
+   ],
+   "to_ascii": "Xvsgl",
+   "to_cyrillic": "Хөвсгөл",
+   "to_latin_1995": "Xөvsgөl",
+   "to_latin_2026": "Xөvsgөl",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Xөvsgөl"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Xөvsgөl"
+    ]
+   ]
+  },
+  "c1360": {
+   "convert_from_cyrillic_to_cyrillic": "Qurʾān",
+   "convert_from_cyrillic_to_latin_1995": "Qurʾān",
+   "convert_from_cyrillic_to_latin_2026": "Qurʾān",
+   "convert_from_latin_1995_to_cyrillic": "Qurʾān",
+   "convert_from_latin_1995_to_latin_1995": "Qurʾān",
+   "convert_from_latin_1995_to_latin_2026": "Qurʾān",
+   "convert_from_latin_2026_to_cyrillic": "Qurʾān",
+   "convert_from_latin_2026_to_latin_1995": "Qurʾān",
+   "convert_from_latin_2026_to_latin_2026": "Qurʾān",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Qurʾān",
+   "fold_homoglyphs": "Qurʾān",
+   "is_cyrillic": false,
+   "normalize": "qur n",
+   "normalize_apostrophes_ascii": "Qurʾān",
+   "normalize_apostrophes_unicode": "Qurʾān",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Qurʾān",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Qurʾān",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1113,
+    1117,
+    1114,
+    1702,
+    1257,
+    1110
+   ],
+   "sort_key_latin_1995": [
+    26,
+    30,
+    27,
+    1702,
+    1257,
+    23
+   ],
+   "sort_key_latin_2026": [
+    28,
+    34,
+    29,
+    1702,
+    1257,
+    24
+   ],
+   "to_ascii": "Quran",
+   "to_cyrillic": "Qurʾān",
+   "to_latin_1995": "Qurʾān",
+   "to_latin_2026": "Qurʾān",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1361": {
+   "convert_from_cyrillic_to_cyrillic": "ʿalī",
+   "convert_from_cyrillic_to_latin_1995": "ʿalī",
+   "convert_from_cyrillic_to_latin_2026": "ʿalī",
+   "convert_from_latin_1995_to_cyrillic": "ʿAlī",
+   "convert_from_latin_1995_to_latin_1995": "ʿAlī",
+   "convert_from_latin_1995_to_latin_2026": "ʿAlī",
+   "convert_from_latin_2026_to_cyrillic": "ʿAlī",
+   "convert_from_latin_2026_to_latin_1995": "ʿAlī",
+   "convert_from_latin_2026_to_latin_2026": "ʿAlī",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ʿAlī",
+   "fold_homoglyphs": "ʿAlī",
+   "is_cyrillic": false,
+   "normalize": "al",
+   "normalize_apostrophes_ascii": "ʿAlī",
+   "normalize_apostrophes_unicode": "ʿAlī",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ʿAlī",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "ʿAlī",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1703,
+    1097,
+    1108,
+    1299
+   ],
+   "sort_key_latin_1995": [
+    1703,
+    11,
+    21,
+    1299
+   ],
+   "sort_key_latin_2026": [
+    1703,
+    11,
+    22,
+    1299
+   ],
+   "to_ascii": "Ali",
+   "to_cyrillic": "ʿAlī",
+   "to_latin_1995": "ʿAlī",
+   "to_latin_2026": "ʿAlī",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "decomposed",
+     "ʿalī"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "decomposed",
+     "ʿalī"
+    ]
+   ]
+  },
+  "c1362": {
+   "convert_from_cyrillic_to_cyrillic": "Pʼyer",
+   "convert_from_cyrillic_to_latin_1995": "Pʼyer",
+   "convert_from_cyrillic_to_latin_2026": "Pʼyer",
+   "convert_from_latin_1995_to_cyrillic": "Пъер",
+   "convert_from_latin_1995_to_latin_1995": "Pʼyer",
+   "convert_from_latin_1995_to_latin_2026": "Pʼyer",
+   "convert_from_latin_2026_to_cyrillic": "Пъер",
+   "convert_from_latin_2026_to_latin_1995": "Pʼyer",
+   "convert_from_latin_2026_to_latin_2026": "Pʼyer",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Pʹyer",
+   "fold_homoglyphs": "Pʹyer",
+   "is_cyrillic": false,
+   "normalize": "pyer",
+   "normalize_apostrophes_ascii": "P'yer",
+   "normalize_apostrophes_unicode": "Pʼyer",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Pʹyer",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Pʹyer",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1121,
+    1101,
+    1114
+   ],
+   "sort_key_latin_1995": [
+    25,
+    39,
+    33,
+    14,
+    27
+   ],
+   "sort_key_latin_2026": [
+    27,
+    39,
+    37,
+    14,
+    29
+   ],
+   "to_ascii": "Pyer",
+   "to_cyrillic": "Пъер",
+   "to_latin_1995": "Pʼyer",
+   "to_latin_2026": "Pʼyer",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "mark-form",
+     "Pʼyer"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "mark-form",
+     "Pʼyer"
+    ]
+   ]
+  },
+  "c1363": {
+   "convert_from_cyrillic_to_cyrillic": "Ɓamako",
+   "convert_from_cyrillic_to_latin_1995": "Ɓamako",
+   "convert_from_cyrillic_to_latin_2026": "Ɓamako",
+   "convert_from_latin_1995_to_cyrillic": "Ɓamako",
+   "convert_from_latin_1995_to_latin_1995": "Ɓamako",
+   "convert_from_latin_1995_to_latin_2026": "Ɓamako",
+   "convert_from_latin_2026_to_cyrillic": "Ɓamako",
+   "convert_from_latin_2026_to_latin_1995": "Ɓamako",
+   "convert_from_latin_2026_to_latin_2026": "Ɓamako",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Ɓamako",
+   "fold_homoglyphs": "Ɓamako",
+   "is_cyrillic": false,
+   "normalize": "amako",
+   "normalize_apostrophes_ascii": "Ɓamako",
+   "normalize_apostrophes_unicode": "Ɓamako",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Ɓamako",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Ɓamako",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1595,
+    1097,
+    1109,
+    1097,
+    1107,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    1595,
+    11,
+    22,
+    11,
+    20,
+    24
+   ],
+   "sort_key_latin_2026": [
+    1595,
+    11,
+    23,
+    11,
+    21,
+    25
+   ],
+   "to_ascii": "amako",
+   "to_cyrillic": "Ɓamako",
+   "to_latin_1995": "Ɓamako",
+   "to_latin_2026": "Ɓamako",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1364": {
+   "convert_from_cyrillic_to_cyrillic": "bɔgɔlanfini",
+   "convert_from_cyrillic_to_latin_1995": "bɔgɔlanfini",
+   "convert_from_cyrillic_to_latin_2026": "bɔgɔlanfini",
+   "convert_from_latin_1995_to_cyrillic": "bɔgɔlanfini",
+   "convert_from_latin_1995_to_latin_1995": "bɔgɔlanfini",
+   "convert_from_latin_1995_to_latin_2026": "bɔgɔlanfini",
+   "convert_from_latin_2026_to_cyrillic": "bɔgɔlanfini",
+   "convert_from_latin_2026_to_latin_1995": "bɔgɔlanfini",
+   "convert_from_latin_2026_to_latin_2026": "bɔgɔlanfini",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "bɔgɔlanfini",
+   "fold_homoglyphs": "bɔgɔlanfini",
+   "is_cyrillic": false,
+   "normalize": "b g lanfini",
+   "normalize_apostrophes_ascii": "bɔgɔlanfini",
+   "normalize_apostrophes_unicode": "bɔgɔlanfini",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "bɔgɔlanfini",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "bɔgɔlanfini",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1596,
+    1103,
+    1596,
+    1108,
+    1097,
+    1110,
+    1102,
+    1105,
+    1110,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    1596,
+    16,
+    1596,
+    21,
+    11,
+    23,
+    15,
+    18,
+    23,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    1596,
+    16,
+    1596,
+    22,
+    11,
+    24,
+    15,
+    19,
+    24,
+    19
+   ],
+   "to_ascii": "bglanfini",
+   "to_cyrillic": "bɔgɔlanfini",
+   "to_latin_1995": "bɔgɔlanfini",
+   "to_latin_2026": "bɔgɔlanfini",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.12.3",

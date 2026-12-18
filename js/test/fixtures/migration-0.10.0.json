@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.10.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
+ "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -38902,6 +38902,428 @@
      ]
     ],
     "result": "ґанок"
+   }
+  },
+  "c1352": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "chӑvash"
+     ]
+    ],
+    "result": "чӑваш"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "chӑvash"
+     ]
+    ],
+    "result": "чӑваш"
+   }
+  },
+  "c1353": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "cyrillic-word",
+      "јaҥi"
+     ],
+     [
+      5,
+      8,
+      "cyrillic-word",
+      "kӧl"
+     ]
+    ],
+    "result": "јаҥы кӧл"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "cyrillic-word",
+      "јaҥi"
+     ],
+     [
+      5,
+      8,
+      "cyrillic-word",
+      "kӧl"
+     ]
+    ],
+    "result": "јаҥы кӧл"
+   }
+  },
+  "c1354": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      3,
+      "cyrillic-word",
+      "Aҕa"
+     ],
+     [
+      4,
+      9,
+      "cyrillic-word",
+      "doydu"
+     ]
+    ],
+    "result": "Аҕа дойду"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      3,
+      "cyrillic-word",
+      "Aҕa"
+     ],
+     [
+      4,
+      9,
+      "cyrillic-word",
+      "doydu"
+     ]
+    ],
+    "result": "Аҕа дойду"
+   }
+  },
+  "c1355": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      11,
+      "cyrillic-word",
+      "Dzӕudjixʼӕu"
+     ]
+    ],
+    "result": "Дзӕуджыхъӕу"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      11,
+      "cyrillic-word",
+      "Dzӕudjixʼӕu"
+     ]
+    ],
+    "result": "Дзӕуджыхъӕу"
+   }
+  },
+  "c1356": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "Aԥsni"
+     ]
+    ],
+    "result": "Аԥсны"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "Aԥsni"
+     ]
+    ],
+    "result": "Аԥсны"
+   }
+  },
+  "c1357": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "cyrillic-word",
+      "ѕvezda"
+     ]
+    ],
+    "result": "ѕвезда"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "cyrillic-word",
+      "ѕvezda"
+     ]
+    ],
+    "result": "ѕвезда"
+   }
+  },
+  "c1358": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "cyrillic-word",
+      "Solja"
+     ],
+     [
+      7,
+      12,
+      "cyrillic-word",
+      "GӀala"
+     ]
+    ],
+    "result": "Соьлжа-ГӀала"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "cyrillic-word",
+      "Solja"
+     ],
+     [
+      7,
+      12,
+      "cyrillic-word",
+      "GӀala"
+     ]
+    ],
+    "result": "Соьлжа-ГӀала"
+   }
+  },
+  "c1359": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Xөvsgөl"
+     ]
+    ],
+    "result": "Хөвсгөл"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Xөvsgөl"
+     ]
+    ],
+    "result": "Хөвсгөл"
+   }
+  },
+  "c1360": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʾān"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʾān"
+   }
+  },
+  "c1361": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "ʿAlī"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "ʿAlī"
+   }
+  },
+  "c1362": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "mark-form",
+      "Pʼyer"
+     ]
+    ],
+    "result": "Pʼyer"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "mark-form",
+      "Pʼyer"
+     ]
+    ],
+    "result": "Pʼyer"
+   }
+  },
+  "c1363": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ɓamako"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ɓamako"
+   }
+  },
+  "c1364": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "bɔgɔlanfini"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "bɔgɔlanfini"
    }
   }
  }

@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
+ "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
  "library_version": "0.2.0",
  "results": {
   "c0001": {
@@ -56008,6 +56008,506 @@
    "to_cyrillic": "ґанок",
    "to_latin_1995": "ґanok",
    "to_latin_2026": "ґanok"
+  },
+  "c1352": {
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "normalize": "chvash",
+   "normalize_apostrophes_ascii": "чӑваш",
+   "normalize_apostrophes_unicode": "чӑваш",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    35,
+    2233,
+    13,
+    11,
+    36
+   ],
+   "sort_key_latin_1995": [
+    2095,
+    2233,
+    2074,
+    2072,
+    2096
+   ],
+   "sort_key_latin_2026": [
+    2095,
+    2233,
+    2074,
+    2072,
+    2096
+   ],
+   "to_cyrillic": "чӑваш",
+   "to_latin_1995": "chӑvash",
+   "to_latin_2026": "çӑvaş"
+  },
+  "c1353": {
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "normalize": "jai kl",
+   "normalize_apostrophes_ascii": "јаҥы кӧл",
+   "normalize_apostrophes_unicode": "јаҥы кӧл",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    2112,
+    11,
+    2189,
+    2099,
+    0,
+    22,
+    2255,
+    23
+   ],
+   "sort_key_latin_1995": [
+    2112,
+    2072,
+    2189,
+    2099,
+    0,
+    2082,
+    2255,
+    2083
+   ],
+   "sort_key_latin_2026": [
+    2112,
+    2072,
+    2189,
+    2099,
+    0,
+    2082,
+    2255,
+    2083
+   ],
+   "to_cyrillic": "јаҥы кӧл",
+   "to_latin_1995": "јaҥi kӧl",
+   "to_latin_2026": "јaҥi kӧl"
+  },
+  "c1354": {
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "normalize": "aa doydu",
+   "normalize_apostrophes_ascii": "Аҕа дойду",
+   "normalize_apostrophes_unicode": "Аҕа дойду",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    11,
+    2173,
+    11,
+    0,
+    15,
+    26,
+    21,
+    15,
+    31
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2173,
+    2072,
+    0,
+    2076,
+    2086,
+    2081,
+    2076,
+    2091
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2173,
+    2072,
+    0,
+    2076,
+    2086,
+    2081,
+    2076,
+    2091
+   ],
+   "to_cyrillic": "Аҕа дойду",
+   "to_latin_1995": "Aҕa doydu",
+   "to_latin_2026": "Aҕa doydu"
+  },
+  "c1355": {
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "normalize": "dzudjixu",
+   "normalize_apostrophes_ascii": "Дзӕуджыхъӕу",
+   "normalize_apostrophes_unicode": "Дзӕуджыхъӕу",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    15,
+    19,
+    2237,
+    31,
+    15,
+    18,
+    2099,
+    33,
+    37,
+    2237,
+    31
+   ],
+   "sort_key_latin_1995": [
+    2076,
+    2079,
+    2237,
+    2091,
+    2076,
+    2078,
+    2099,
+    2093,
+    2098,
+    2237,
+    2091
+   ],
+   "sort_key_latin_2026": [
+    2076,
+    2079,
+    2237,
+    2091,
+    2076,
+    2078,
+    2099,
+    2093,
+    2098,
+    2237,
+    2091
+   ],
+   "to_cyrillic": "Дзӕуджыхъӕу",
+   "to_latin_1995": "Dzӕudjixʼӕu",
+   "to_latin_2026": "Dzӕudjixʼӕu"
+  },
+  "c1356": {
+   "cyrillic_language": "ru",
+   "detect_script": "cyrillic",
+   "normalize": "a sni",
+   "normalize_apostrophes_ascii": "Аԥсны",
+   "normalize_apostrophes_unicode": "Аԥсны",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    11,
+    2317,
+    29,
+    25,
+    2099
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2317,
+    2089,
+    2085,
+    2099
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2317,
+    2089,
+    2085,
+    2099
+   ],
+   "to_cyrillic": "Аԥсны",
+   "to_latin_1995": "Aԥsni",
+   "to_latin_2026": "Aԥsni"
+  },
+  "c1357": {
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "normalize": "vezda",
+   "normalize_apostrophes_ascii": "ѕвезда",
+   "normalize_apostrophes_unicode": "ѕвезда",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    2109,
+    13,
+    16,
+    19,
+    15,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2109,
+    2074,
+    2077,
+    2079,
+    2076,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2109,
+    2074,
+    2077,
+    2079,
+    2076,
+    2072
+   ],
+   "to_cyrillic": "ѕвезда",
+   "to_latin_1995": "ѕvezda",
+   "to_latin_2026": "ѕvezda"
+  },
+  "c1358": {
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "normalize": "solja gala",
+   "normalize_apostrophes_ascii": "Соьлжа-ГӀала",
+   "normalize_apostrophes_unicode": "Соьлжа-ГӀала",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    29,
+    26,
+    38,
+    23,
+    18,
+    11,
+    14,
+    2231,
+    11,
+    23,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2089,
+    2086,
+    2100,
+    2083,
+    2078,
+    2072,
+    2075,
+    2231,
+    2072,
+    2083,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2089,
+    2086,
+    2100,
+    2083,
+    2078,
+    2072,
+    2075,
+    2231,
+    2072,
+    2083,
+    2072
+   ],
+   "to_cyrillic": "Соьлжа-Гӏала",
+   "to_latin_1995": "Solja-Gӏala",
+   "to_latin_2026": "Solja-Gӏala"
+  },
+  "c1359": {
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "normalize": "xvsgl",
+   "normalize_apostrophes_ascii": "Хөвсгөл",
+   "normalize_apostrophes_unicode": "Хөвсгөл",
+   "script_class": "cyrillic",
+   "sort_key_cyrillic": [
+    33,
+    2257,
+    13,
+    29,
+    14,
+    2257,
+    23
+   ],
+   "sort_key_latin_1995": [
+    2093,
+    2257,
+    2074,
+    2089,
+    2075,
+    2257,
+    2083
+   ],
+   "sort_key_latin_2026": [
+    2093,
+    2257,
+    2074,
+    2089,
+    2075,
+    2257,
+    2083
+   ],
+   "to_cyrillic": "Хөвсгөл",
+   "to_latin_1995": "Xөvsgөl",
+   "to_latin_2026": "Xөvsgөl"
+  },
+  "c1360": {
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "normalize_apostrophes_ascii": "Qurʾān",
+   "normalize_apostrophes_unicode": "Qurʾān",
+   "script_class": "latin",
+   "sort_key_cyrillic": [
+    1113,
+    1117,
+    1114,
+    1702,
+    1257,
+    1110
+   ],
+   "sort_key_latin_1995": [
+    26,
+    30,
+    27,
+    1702,
+    1257,
+    23
+   ],
+   "sort_key_latin_2026": [
+    28,
+    34,
+    29,
+    1702,
+    1257,
+    24
+   ],
+   "to_cyrillic": "Қурʾāн",
+   "to_latin_1995": "Qurʾān",
+   "to_latin_2026": "Qurʾān"
+  },
+  "c1361": {
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "normalize": "al",
+   "normalize_apostrophes_ascii": "ʿAlī",
+   "normalize_apostrophes_unicode": "ʿAlī",
+   "script_class": "latin",
+   "sort_key_cyrillic": [
+    1703,
+    1097,
+    1108,
+    1299
+   ],
+   "sort_key_latin_1995": [
+    1703,
+    11,
+    21,
+    1299
+   ],
+   "sort_key_latin_2026": [
+    1703,
+    11,
+    22,
+    1299
+   ],
+   "to_cyrillic": "ʿалī",
+   "to_latin_1995": "ʿalī",
+   "to_latin_2026": "ʿalī"
+  },
+  "c1362": {
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "normalize": "pyer",
+   "normalize_apostrophes_ascii": "P'yer",
+   "normalize_apostrophes_unicode": "Pʼyer",
+   "script_class": "latin",
+   "sort_key_cyrillic": [
+    1112,
+    1121,
+    1101,
+    1114
+   ],
+   "sort_key_latin_1995": [
+    25,
+    33,
+    14,
+    27
+   ],
+   "sort_key_latin_2026": [
+    27,
+    37,
+    14,
+    29
+   ],
+   "to_cyrillic": "Пъер",
+   "to_latin_1995": "Pʼyer",
+   "to_latin_2026": "Pʼyer"
+  },
+  "c1363": {
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "normalize": "amako",
+   "normalize_apostrophes_ascii": "Ɓamako",
+   "normalize_apostrophes_unicode": "Ɓamako",
+   "script_class": "latin",
+   "sort_key_cyrillic": [
+    1595,
+    1097,
+    1109,
+    1097,
+    1107,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    1595,
+    11,
+    22,
+    11,
+    20,
+    24
+   ],
+   "sort_key_latin_2026": [
+    1595,
+    11,
+    23,
+    11,
+    21,
+    25
+   ],
+   "to_cyrillic": "Ɓамако",
+   "to_latin_1995": "Ɓamako",
+   "to_latin_2026": "Ɓamako"
+  },
+  "c1364": {
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "normalize": "b g lanfini",
+   "normalize_apostrophes_ascii": "bɔgɔlanfini",
+   "normalize_apostrophes_unicode": "bɔgɔlanfini",
+   "script_class": "latin",
+   "sort_key_cyrillic": [
+    1098,
+    1596,
+    1103,
+    1596,
+    1108,
+    1097,
+    1110,
+    1102,
+    1105,
+    1110,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    1596,
+    16,
+    1596,
+    21,
+    11,
+    23,
+    15,
+    18,
+    23,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    1596,
+    16,
+    1596,
+    22,
+    11,
+    24,
+    15,
+    19,
+    24,
+    19
+   ],
+   "to_cyrillic": "бɔгɔланфини",
+   "to_latin_1995": "bɔgɔlanfini",
+   "to_latin_2026": "bɔgɔlanfini"
   }
  },
  "schema": "akademtranslit-golden/1"

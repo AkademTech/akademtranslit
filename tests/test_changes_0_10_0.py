@@ -29,9 +29,10 @@ B. ``validate``: a word with ``İ`` (U+0130) is not ``decomposed``. ``İ`` in
 
 C. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
    ``normalize`` only, and only on 18 inputs: the 17 Karakalpak ones,
-   c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 33 new inputs, c1319-c1351,
+   c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 46 new inputs, c1319-c1364,
    tagged ``normalize-letters``: Karakalpak words in the three alphabets,
-   foreign names and words, Cyrillic of other languages.
+   foreign names and words, Cyrillic of other languages, the signs of
+   romanization.
 
 ``js/test/changes-0.10.0.test.js`` has the same tables for the JavaScript
 port.
@@ -49,6 +50,7 @@ import pytest
 from akademtranslit import (
     convert,
     fold_cyrillic,
+    fold_homoglyphs,
     migration_report,
     normalize,
     normalize_apostrophes,
@@ -201,6 +203,13 @@ def test_no_letter_is_lost(text, key):
 @pytest.mark.parametrize("cyrillic, latin, key", SERBIAN)
 def test_a_serbian_word_has_one_key(cyrillic, latin, key):
     assert normalize(cyrillic) == normalize(latin) == key
+
+
+def test_a_look_alike_is_read_as_the_letter_it_is():
+    """A Cyrillic ѕ typed for s is the Macedonian letter; fold_homoglyphs, run
+    first, writes the s (README)."""
+    assert normalize("To" + chr(0x0455) + "hkent") == "todzhkent"
+    assert normalize(fold_homoglyphs("To" + chr(0x0455) + "hkent")) == "toshkent"
 
 
 def test_the_key_is_wider_than_the_word():
@@ -485,7 +494,7 @@ def test_golden_0_10_0_is_0_9_0_but_for_18_keys():
     assert (old["tags"], old["scripts"]) == (new["tags"], new["scripts"])
 
 
-#: The new inputs, c1319-c1351, with their keys at 0.10.0.
+#: The new inputs, c1319-c1364, with their keys at 0.10.0.
 NEW_INPUTS = [
     ("No'kis", "nokis"), ("qon'i'r", "qonir"),
     ("Jańalıqlar", "janaliqlar"), ("Jan'ali'qlar", "janaliqlar"), ("Жаңалықлар", "janaliqlar"),
@@ -497,15 +506,22 @@ NEW_INPUTS = [
     ("Zürich", "zurich"), ("café", "cafe"), ("Ñandú", "nandu"), ("Øresund", "oresund"), ("Straße", "strasse"),
     ("Ærø", "aero"), ("Đorđević", "dordevic"), ("Þór", "thor"), ("Azərbaycan", "azarbaycan"),
     ("Өскемен", "oskemen"), ("Өзгөн", "ozgon"), ("ґанок", "ganok"),
+    ("чӑваш", "chavash"), ("јаҥы кӧл", "jani kol"), ("Аҕа дойду", "aga doydu"), ("Дзӕуджыхъӕу", "dzaeudjixaeu"),
+    ("Аԥсны", "apsni"), ("ѕвезда", "dzvezda"), ("Соьлжа-ГӀала", "solja gala"), ("Хөвсгөл", "xovsgol"),
+    ("Qurʾān", "quran"), ("ʿAlī", "ali"), ("Pʹyer", "pyer"), ("Ɓamako", "bamako"), ("bɔgɔlanfini", "bogolanfini"),
 ]
 #: The new inputs that 0.9.0 gives the same key: the Karakalpak of 1995, whose
-#: apostrophes it dropped too, and a Cyrillic word of letters Uzbek text has (ы).
-SAME_AT_0_9_0 = {"No'kis", "qon'i'r", "Jan'ali'qlar", "Tiykarg'i'", "Тийкарғы", "Qon'i'rat", "Taxtako'pir"}
+#: apostrophes it dropped too, a Cyrillic word of letters Uzbek text has (ы),
+#: the palochka, which it dropped, and U+02B9, an apostrophe variant.
+SAME_AT_0_9_0 = {
+    "No'kis", "qon'i'r", "Jan'ali'qlar", "Tiykarg'i'", "Тийкарғы", "Qon'i'rat", "Taxtako'pir",
+    "Соьлжа-ГӀала", "Pʹyer",
+}
 
 
 def test_the_new_golden_inputs():
     cases = [case for case in _golden("inputs.json")["cases"] if int(case["id"][1:]) > 1318]
-    assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1352)]
+    assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1365)]
     assert [case["text"] for case in cases] == [text for text, _ in NEW_INPUTS]
     assert all(len(case["tags"]) == 2 and case["tags"][0] == "normalize-letters" for case in cases)
 

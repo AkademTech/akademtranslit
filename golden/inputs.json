@@ -10254,6 +10254,110 @@
     "cyrillic"
    ],
    "text": "ґанок"
+  },
+  {
+   "id": "c1352",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "чӑваш"
+  },
+  {
+   "id": "c1353",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "јаҥы кӧл"
+  },
+  {
+   "id": "c1354",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Аҕа дойду"
+  },
+  {
+   "id": "c1355",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Дзӕуджыхъӕу"
+  },
+  {
+   "id": "c1356",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Аԥсны"
+  },
+  {
+   "id": "c1357",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "ѕвезда"
+  },
+  {
+   "id": "c1358",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Соьлжа-ГӀала"
+  },
+  {
+   "id": "c1359",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Хөвсгөл"
+  },
+  {
+   "id": "c1360",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Qurʾān"
+  },
+  {
+   "id": "c1361",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "ʿAlī"
+  },
+  {
+   "id": "c1362",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Pʹyer"
+  },
+  {
+   "id": "c1363",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Ɓamako"
+  },
+  {
+   "id": "c1364",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "bɔgɔlanfini"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

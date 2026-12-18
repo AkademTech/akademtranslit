@@ -306,7 +306,7 @@ export declare function toAscii(text: string): string;
 /**
  * The cross-script search key: lowercase Latin alphanumerics, single-spaced.
  * Never shown. A letter that Uzbek does not have is the ASCII letter nearest
- * to it (0.10.0).
+ * to it, and the signs of romanization go as the apostrophes do (0.10.0).
  */
 export declare function normalize(text: string): string;
 

@@ -483,9 +483,11 @@ in a word of another language, becomes the ASCII letter nearest to it. A Latin
 letter loses its diacritics (`é` → `e`, `ń` → `n`, `ż` → `z`), and the letters that
 are not a base letter and a mark are in a table (`ı` → `i`, `ø` → `o`, `æ` →
 `ae`, `œ` → `oe`, `ß` → `ss`, `đ` and `ð` → `d`, `þ` → `th`, `ł` → `l`, `ə` →
-`a` and a few more). So are the Cyrillic letters of Karakalpak, Kazakh,
-Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and Serbian (`ә` → `a`,
-`ө` → `o`, `ү` → `u`, `ң` → `n`, `җ` → `j`, `љ` → `lj`). Before 0.10.0 such a
+`a`, and others, such as the African `ɓ` → `b`, `ɛ` → `e`, `ɔ` → `o`). So does
+a Cyrillic letter of any living alphabet: one that is a letter and a mark is
+that letter (Chuvash `ӑ` → `a`, Altai `ӧ` → `o`), and the others are in a
+table (`ә` → `a`, `ө` → `o`, `ү` → `u`, `ң` → `n`, `җ` → `j`, `љ` → `lj`, Yakut
+`ҕ` → `g`, Ossetian `ӕ` → `ae`, Abkhaz `ҵ` → `ts`). Before 0.10.0 such a
 letter left a gap or split the word: `Kraków` gave `krak w`, `Нөкис` `nkis`.
 A Karakalpak word now has one key in the Latin alphabet of 2016, in the one
 of 1995, written with apostrophes, and in Cyrillic:
@@ -497,9 +499,18 @@ of 1995, written with apostrophes, and in Cyrillic:
 ('tiykargi', 'tiykargi', 'tiykargi')
 >>> normalize("José"), normalize("Łódź"), normalize("Zürich")
 ('jose', 'lodz', 'zurich')
+>>> normalize("чӑваш"), normalize("Дзӕуджыхъӕу"), normalize("bɔgɔlanfini")
+('chavash', 'dzaeudjixaeu', 'bogolanfini')
+>>> normalize("Qurʾān"), normalize("ʿAlī"), normalize("Pʹyer")
+('quran', 'ali', 'pyer')
 
 ```
 
+- The signs of romanization and of stress go as the apostrophes do, and do
+  not split the word: the half rings `ʾ` and `ʿ`, the primes `ʹ` and `ʺ`, `ˈ`
+  and `ˌ`. So does the palochka `ӏ` of Chechen, Avar and other languages of
+  the Caucasus (`ГӀала` gives `gala`). This is the key only: the conversion
+  reads `ʹ` as an apostrophe, and leaves the other signs as they are.
 - Cyrillic is read by the Uzbek rules in any text, since the key does not
   know its language. So a Karakalpak word has another key in Cyrillic where
   those rules differ: `ў` is `o`, where Karakalpak writes `w` in Latin
@@ -514,10 +525,13 @@ of 1995, written with apostrophes, and in Cyrillic:
   `Çelik` gives `chelik`.
 - A mark typed after a letter that has no form with it (the stress of
   `то́шкент`) does not split the word: `toshkent`.
-- Historic Cyrillic letters (`ѣ`, `ѫ`) and the letters of other Cyrillic
-  alphabets (Chuvash `ӑ`, Altai `ӧ`) are dropped, and any other letter -- of
-  another script, or a Latin one that is in no table, such as `ɓ` -- is a
-  space, as before. `fold_cyrillic` does not change.
+- A look-alike letter is read as the letter it is: a Cyrillic `ѕ` typed for a
+  Latin `s` is the Macedonian letter, `dz`. Run `fold_homoglyphs` first on
+  text that may have such letters.
+- Historic Cyrillic letters (`ѣ`, `ѫ`) are dropped, and any other letter -- of
+  another script, or a Latin one with no one ASCII letter near it, such as
+  the clicks `ǀ ǁ`, `ʔ` or `ɯ` -- is a space, as before. `fold_cyrillic` does
+  not change.
 
 ```python
 >>> normalize("José") == normalize("Jose"), normalize("Işık")
