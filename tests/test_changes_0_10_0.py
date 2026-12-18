@@ -17,7 +17,8 @@ A. ``normalize``: a letter that Uzbek does not have becomes the ASCII letter
      dropped as before; ``ў`` is the Uzbek letter, ``o``, in any text.
    * A combining mark that no letter takes (the stress of ``то́шкент``, the dot
      that ``İ`` has in lower case) goes, and does not split the word; so do
-     the signs of romanization and of stress (``normalize._SIGNS``: ``Qurʾān``).
+     the signs of romanization and of stress, and the letters of the glottal
+     stop and of ayn (``normalize._SIGNS``: ``Qurʾān``, ``Qurʔān``, ``p′yer``).
 
    A Karakalpak word has one key in the Latin alphabet of 2016, in the one of
    1995 (with apostrophes) and in Cyrillic. ``fold_cyrillic`` and every other
@@ -29,10 +30,10 @@ B. ``validate``: a word with ``İ`` (U+0130) is not ``decomposed``. ``İ`` in
 
 C. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
    ``normalize`` only, and only on 18 inputs: the 17 Karakalpak ones,
-   c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 46 new inputs, c1319-c1364,
-   tagged ``normalize-letters``: Karakalpak words in the three alphabets,
-   foreign names and words, Cyrillic of other languages, the signs of
-   romanization.
+   c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 56 new inputs, c1319-c1374:
+   46 tagged ``normalize-letters`` (Karakalpak words in the three alphabets,
+   foreign names and words, Cyrillic of other languages, four signs of
+   romanization) and 10 tagged ``normalize-signs`` (the other signs).
 
 ``js/test/changes-0.10.0.test.js`` has the same tables for the JavaScript
 port.
@@ -228,13 +229,67 @@ def test_a_mark_of_its_own_does_not_split_a_word():
     assert normalize("a\u034fb") == normalize("a\u00adb") == "a b"
 
 
-#: The half rings, the primes and the stress lines. U+02B9 PRIME is an
+#: The signs that are letters to Unicode: the half rings, the reversed comma,
+#: the glottal stops and the reversed ones, in both cases where they have two,
+#: the modifier primes and the stress lines. U+02B9 MODIFIER LETTER PRIME is an
 #: apostrophe variant, so it went before 0.10.0 too.
-SIGNS = "\u02be\u02bf\u02b9\u02ba\u02c8\u02cc"
+SIGNS = "\u02be\u02bf\u02bd\u02c0\u02c1\u0294\u0295\u0241\u0242\u02b9\u02ba\u02c8\u02cc"
+#: PRIME and DOUBLE PRIME, which are punctuation.
+PRIMES = "\u2032\u2033"
+TRIPLE_PRIME = "\u2034"
+
+# (text, key).
+SIGN_WORDS = [
+    ("Qurʔān", "quran"), ("Qurʽān", "quran"), ("Qurˀān", "quran"), ("Qurˁān", "quran"),
+    ("Saʕīd", "said"),
+    ("p′yer", "pyer"),
+    ("ob″yekt", "obyekt"),
+    ("5′10″", "510"),  # as 5'10 is
+    ("ɂa", "a"), ("aɂa", "aa"), ("Ɂa", "a"), ("AɁA", "aa"),
+    ("ʔalif va ʕayn", "alif va ayn"),
+    ("5′ 10″ va 3‴", "5 10 va 3"),
+]
+
+
+@pytest.mark.parametrize("text, key", SIGN_WORDS)
+def test_a_sign_of_romanization_does_not_split_a_word(text, key):
+    assert normalize(text) == normalize(text.upper()) == normalize(text.lower()) == key
+    assert normalize(key) == key
+
+
+@pytest.mark.parametrize("word, key", [("shahar", "shahar"), ("шаҳар", "shahar"), ("Kitobxon", "kitobxon"), ("КИТОБХОН", "kitobxon")])
+def test_a_sign_at_each_place_of_a_word(word, key):
+    """Before the first letter, between any two and after the last: the word is
+    one, and only the sign is gone."""
+    for sign in SIGNS + PRIMES + TRIPLE_PRIME:
+        for i in range(len(word) + 1):
+            text = word[:i] + sign + word[i:]
+            assert normalize(text) == key, (text, ascii(sign))
+            assert normalize(f"bir {text} bor") == f"bir {key} bor", (text, ascii(sign))
+
+
+def test_the_primes_are_one_sign_each_number_of_times():
+    """NFKC makes ″ two ′, ‴ three and ⁗ four. They are punctuation, so between
+    the letters of a Cyrillic word they act as two ASCII apostrophes do, not as
+    one ʼ: the е after them is read as at the start of a word, ye, which is how
+    a word with ъ or ь there is read."""
+    for place in ("_", "_olim_", "Qur_on", "Қур_он", "_салом_", "_Ер", "ма_ед", "ма_цал", "ис_ҳоқ", "_ _", "об_ект"):
+        keys = {normalize(place.replace("_", prime)) for prime in ("′", "″", "′′", "‴", "′′′", "⁗", "′′′′", "''")}
+        assert len(keys) == 1, (place, keys)
+    assert normalize("об″ект") == normalize("объект") == normalize("ob″yekt") == "obyekt"
+    assert normalize("П′ер") == normalize("Пьер") == normalize("P′yer") == "pyer"
+    assert normalize("ма′ед") == "mayed"
+    assert normalize("маʼед") == normalize("маʔед") == "maed"
+
+
+def test_what_nfkc_makes_a_sign_goes_too():
+    """U+02E4 MODIFIER LETTER SMALL REVERSED GLOTTAL STOP is ʕ in NFKC."""
+    assert unicodedata.normalize("NFKC", "\u02e4") == "\u0295"
+    assert normalize("t\u02e4ab") == "tab"
 
 
 def test_a_sign_goes_as_an_apostrophe_does():
-    assert set(SIGNS) == tables._SIGNS | {"\u02b9"}
+    assert set(SIGNS + PRIMES) == tables._SIGNS | {"\u02b9"}
     assert not tables._SIGNS & tables._MARKS
     assert normalize("Qurʾān") == "quran"
     assert normalize("ʿAlī") == "ali"
@@ -250,8 +305,8 @@ def test_a_sign_goes_as_an_apostrophe_does():
 
 def test_the_signs_are_as_they_were_in_every_other_function():
     """Only U+02B9 is an apostrophe variant: the conversion reads it as ʼ, and
-    leaves the five signs of normalize() as they are."""
-    assert set(SIGNS) & set(APOSTROPHE_VARIANTS) == {"\u02b9"}
+    leaves the signs of normalize() as they are."""
+    assert set(SIGNS + PRIMES) & set(APOSTROPHE_VARIANTS) == {"\u02b9"}
     assert convert("ma\u02b9no", "latin_1995", "latin_1995") == normalize_apostrophes("ma\u02b9no") == "maʼno"
     for sign in tables._SIGNS:
         text = f"ma{sign}no"
@@ -270,10 +325,11 @@ WITH_A_SIGN = "Ŀŀ"
 #: letters with a capital.
 TABLE_BLOCKS = ((0x0180, 0x024F), (0x0250, 0x02AF))
 
-#: But not these, with no one ASCII letter near them: tone letters, the glottal
-#: stop and ezh reversed, hwair, yogh, turned letters. They are a space, as
-#: before. ƛ and ɤ have a capital since Unicode 16 (Python 3.14, Node).
-NO_ASCII_LETTER = "ƅƨƽɂƹƕȝɒɥɯʇʌʞƛɤ"
+#: But not these, with no one ASCII letter near them: tone letters, ezh
+#: reversed, hwair, yogh, turned letters. They are a space, as before. ƛ and ɤ
+#: have a capital since Unicode 16 (Python 3.14, Node). The glottal stop ɂ is a
+#: sign (SIGNS): it gives nothing.
+NO_ASCII_LETTER = "ƅƨƽƹƕȝɒɥɯʇʌʞƛɤ"
 CLICKS = "ǀǁǂǃ"
 
 
@@ -305,11 +361,15 @@ def test_every_letter_has_an_ascii_key_the_same_in_both_cases():
 
 def test_every_letter_that_an_alphabet_writes_is_kept():
     """Latin Extended-B and IPA Extensions: each letter with a capital is one
-    word with the letters beside it, but the ones of NO_ASCII_LETTER."""
+    word with the letters beside it, but the ones of NO_ASCII_LETTER; the
+    glottal stop is one of SIGNS."""
     kept = 0
     for first, last in TABLE_BLOCKS:
         for ch in map(chr, range(first, last + 1)):
             if ch.lower() == ch.upper() or ch.lower() in NO_ASCII_LETTER:
+                continue
+            if ch in SIGNS:
+                assert normalize(f"x{ch}x") == "xx", ch
                 continue
             key = normalize(f"x{ch}x")
             assert key.isascii() and key.isalpha() and len(key) > 2, ch
@@ -494,7 +554,7 @@ def test_golden_0_10_0_is_0_9_0_but_for_18_keys():
     assert (old["tags"], old["scripts"]) == (new["tags"], new["scripts"])
 
 
-#: The new inputs, c1319-c1364, with their keys at 0.10.0.
+#: The new inputs, c1319-c1374, with their keys at 0.10.0.
 NEW_INPUTS = [
     ("No'kis", "nokis"), ("qon'i'r", "qonir"),
     ("Jańalıqlar", "janaliqlar"), ("Jan'ali'qlar", "janaliqlar"), ("Жаңалықлар", "janaliqlar"),
@@ -509,6 +569,9 @@ NEW_INPUTS = [
     ("чӑваш", "chavash"), ("јаҥы кӧл", "jani kol"), ("Аҕа дойду", "aga doydu"), ("Дзӕуджыхъӕу", "dzaeudjixaeu"),
     ("Аԥсны", "apsni"), ("ѕвезда", "dzvezda"), ("Соьлжа-ГӀала", "solja gala"), ("Хөвсгөл", "xovsgol"),
     ("Qurʾān", "quran"), ("ʿAlī", "ali"), ("Pʹyer", "pyer"), ("Ɓamako", "bamako"), ("bɔgɔlanfini", "bogolanfini"),
+    # normalize-signs: each sign in a word.
+    ("Qurʔān", "quran"), ("maʕnā", "mana"), ("Qurʽān", "quran"), ("Qurˀān", "quran"), ("Qurˁān", "quran"),
+    ("p′yer", "pyer"), ("ob″yekt", "obyekt"), ("AɁA", "aa"), ("aɂa", "aa"), ("5′10″", "510"),
 ]
 #: The new inputs that 0.9.0 gives the same key: the Karakalpak of 1995, whose
 #: apostrophes it dropped too, a Cyrillic word of letters Uzbek text has (ы),
@@ -521,9 +584,10 @@ SAME_AT_0_9_0 = {
 
 def test_the_new_golden_inputs():
     cases = [case for case in _golden("inputs.json")["cases"] if int(case["id"][1:]) > 1318]
-    assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1365)]
+    assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1375)]
     assert [case["text"] for case in cases] == [text for text, _ in NEW_INPUTS]
-    assert all(len(case["tags"]) == 2 and case["tags"][0] == "normalize-letters" for case in cases)
+    assert all(len(case["tags"]) == 2 for case in cases)
+    assert [case["tags"][0] for case in cases] == ["normalize-letters"] * 46 + ["normalize-signs"] * 10
 
 
 def test_the_new_inputs_differ_from_0_9_0_in_normalize_and_validate_only():

@@ -125,8 +125,9 @@ def _cyrillic_bases() -> dict:
 # mark (0.10.0); the others need no table. From Latin Extended-B and IPA
 # Extensions, the letters with a capital, so those that some alphabet writes,
 # but not the ones with no one ASCII letter near them: the tone letters
-# (ƅ ƨ ƽ), the glottal stop ɂ, ƹ, ƕ ȝ, and ɒ ɥ ɯ ʇ ʌ ʞ. Those, the letters of
-# phonetic transcription only and the clicks (ǀ ǁ ǂ ǃ) are a space, as before.
+# (ƅ ƨ ƽ), ƹ, ƕ ȝ, and ɒ ɥ ɯ ʇ ʌ ʞ. Those, the letters of phonetic
+# transcription only and the clicks (ǀ ǁ ǂ ǃ) are a space, as before. The
+# glottal stop ɂ is in _SIGNS.
 _LATIN_LETTERS = {
     "ı": "i", "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d", "ð": "d",
     "þ": "th", "ł": "l", "ħ": "h", "ŋ": "n", "ĸ": "k", "ŧ": "t",
@@ -162,14 +163,25 @@ _DIACRITICS_RE = re.compile("[\u0300-\u034e\u0350-\u036f]")
 
 _MARKS = frozenset(APOSTROPHE_VARIANTS) | {TURNED_COMMA, TUTUQ}
 
-# The signs of romanization and of stress that go as the marks do, without a
-# space (0.10.0): Qurʾān, ʿAlī. Here only: the conversion does not read them as
-# a mark. U+02B9 MODIFIER LETTER PRIME (Pʹyer) is an apostrophe variant, so it
-# is in _MARKS.
+# The signs of romanization and of stress, and the letters of the glottal stop
+# and of ayn, that go as the marks do, without a space (0.10.0): Qurʾān, ʿAlī,
+# Qurʔān. Here only: the conversion does not read them as a mark. U+02B9
+# MODIFIER LETTER PRIME (Pʹyer) is an apostrophe variant, so it is in _MARKS.
+# U+2033 and U+0241 are here for the whole list: NFKC makes ″ two ′ (and ‴
+# three), and lower() makes Ɂ ɂ, before the signs go.
 _SIGNS = frozenset((
     "\u02be",  # MODIFIER LETTER RIGHT HALF RING: hamza
     "\u02bf",  # MODIFIER LETTER LEFT HALF RING: ayn
+    "\u02bd",  # MODIFIER LETTER REVERSED COMMA: ayn; Greek, Armenian
+    "\u02c0",  # MODIFIER LETTER GLOTTAL STOP: hamza
+    "\u02c1",  # MODIFIER LETTER REVERSED GLOTTAL STOP: ayn
+    "\u0294",  # LATIN LETTER GLOTTAL STOP: hamza
+    "\u0295",  # LATIN LETTER PHARYNGEAL VOICED FRICATIVE: ayn
+    "\u0241",  # LATIN CAPITAL LETTER GLOTTAL STOP
+    "\u0242",  # LATIN SMALL LETTER GLOTTAL STOP
     "\u02ba",  # MODIFIER LETTER DOUBLE PRIME: ъ
+    "\u2032",  # PRIME: ь
+    "\u2033",  # DOUBLE PRIME: ъ
     "\u02c8",  # MODIFIER LETTER VERTICAL LINE: stress
     "\u02cc",  # MODIFIER LETTER LOW VERTICAL LINE: secondary stress
 ))
@@ -253,11 +265,15 @@ def normalize(text: str) -> str:
     ``chelik``.
 
     The signs of romanization and of stress go as the apostrophes do, and do
-    not split the word (0.10.0): the half rings ``ʾ`` and ``ʿ``, the primes
-    ``ʹ`` and ``ʺ``, ``ˈ`` and ``ˌ``; so does the palochka ``ӏ``.
+    not split the word (0.10.0): hamza and ayn, written ``ʾ ʿ``, ``ʽ``,
+    ``ˀ ˁ`` or ``ʔ ʕ``, the letter ``Ɂ ɂ`` of the glottal stop, the primes
+    ``ʹ ʺ`` and ``′ ″`` (so ``5′10″`` is ``510``, as ``5'10`` is), ``ˈ`` and
+    ``ˌ``; so does the palochka ``ӏ``.
 
     >>> normalize("Qurʾān"), normalize("ʿAlī"), normalize("Pʹyer")
     ('quran', 'ali', 'pyer')
+    >>> normalize("Qurʔān"), normalize("Saʕīd"), normalize("ob″yekt")
+    ('quran', 'said', 'obyekt')
 
     Historic Cyrillic letters (``ѣ``, ``ѫ``) are dropped, and any other letter
     -- of another script, or a Latin one in no table, such as the clicks ``ǀ

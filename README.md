@@ -503,14 +503,18 @@ of 1995, written with apostrophes, and in Cyrillic:
 ('chavash', 'dzaeudjixaeu', 'bogolanfini')
 >>> normalize("Qurʾān"), normalize("ʿAlī"), normalize("Pʹyer")
 ('quran', 'ali', 'pyer')
+>>> normalize("Qurʔān"), normalize("Saʕīd"), normalize("ob″yekt")
+('quran', 'said', 'obyekt')
 
 ```
 
 - The signs of romanization and of stress go as the apostrophes do, and do
-  not split the word: the half rings `ʾ` and `ʿ`, the primes `ʹ` and `ʺ`, `ˈ`
-  and `ˌ`. So does the palochka `ӏ` of Chechen, Avar and other languages of
-  the Caucasus (`ГӀала` gives `gala`). This is the key only: the conversion
-  reads `ʹ` as an apostrophe, and leaves the other signs as they are.
+  not split the word: hamza and ayn, written `ʾ ʿ`, `ʽ`, `ˀ ˁ` or `ʔ ʕ`, the
+  letter `Ɂ ɂ` of the glottal stop, the primes `ʹ ʺ` and `′ ″ ‴`, and the
+  stress lines `ˈ ˌ`. So `5′10″` is `510`, as `5'10` is. So does the palochka
+  `ӏ` of Chechen, Avar and other languages of the Caucasus (`ГӀала` gives
+  `gala`). This is the key only: the conversion reads `ʹ` as an apostrophe,
+  and leaves the other signs as they are.
 - Cyrillic is read by the Uzbek rules in any text, since the key does not
   know its language. So a Karakalpak word has another key in Cyrillic where
   those rules differ: `ў` is `o`, where Karakalpak writes `w` in Latin
@@ -530,8 +534,8 @@ of 1995, written with apostrophes, and in Cyrillic:
   text that may have such letters.
 - Historic Cyrillic letters (`ѣ`, `ѫ`) are dropped, and any other letter -- of
   another script, or a Latin one with no one ASCII letter near it, such as
-  the clicks `ǀ ǁ`, `ʔ` or `ɯ` -- is a space, as before. `fold_cyrillic` does
-  not change.
+  the clicks `ǀ ǁ` or `ɯ` -- is a space, as before. `fold_cyrillic` does not
+  change.
 
 ```python
 >>> normalize("José") == normalize("Jose"), normalize("Işık")

@@ -111,12 +111,26 @@ export const LATIN_LETTERS = new Map([
 const DIACRITICS_RE = /[\u0300-\u034e\u0350-\u036f]/gu;
 
 /**
- * The signs of romanization and of stress that go as the marks do, without a
- * space (0.10.0; see normalize.py, _SIGNS): the right and left half rings, the
- * double prime, the high and low vertical lines. U+02B9 PRIME is an apostrophe
- * variant already.
+ * The signs of romanization and of stress, and the letters of the glottal stop
+ * and of ayn, that go as the marks do, without a space (0.10.0; see
+ * normalize.py, _SIGNS). U+02B9 PRIME is an apostrophe variant already.
  */
-export const SIGNS = new Set(["\u{2BE}", "\u{2BF}", "\u{2BA}", "\u{2C8}", "\u{2CC}"]);
+export const SIGNS = new Set([
+  "\u{2BE}", // right half ring: hamza
+  "\u{2BF}", // left half ring: ayn
+  "\u{2BD}", // reversed comma: ayn; Greek, Armenian
+  "\u{2C0}", // modifier glottal stop: hamza
+  "\u{2C1}", // modifier reversed glottal stop: ayn
+  "\u{294}", // glottal stop: hamza
+  "\u{295}", // pharyngeal voiced fricative: ayn
+  "\u{241}", // capital glottal stop
+  "\u{242}", // small glottal stop
+  "\u{2BA}", // modifier double prime
+  "\u{2032}", // prime
+  "\u{2033}", // double prime
+  "\u{2C8}", // high vertical line: stress
+  "\u{2CC}", // low vertical line: secondary stress
+]);
 
 const NOT_IN_KEY_RE = new RegExp(
   "[" + [...new Set([...APOSTROPHE_VARIANTS, TURNED_COMMA, TUTUQ, ...SIGNS])].join("") + "]",
@@ -148,8 +162,8 @@ export function foldLatin2026(text) {
 /**
  * Return the cross-script match key for ``text``. A letter that Uzbek does not
  * have becomes the ASCII letter nearest to it (0.10.0): José gives jose,
- * Нөкис and Nókis give nokis, чӑваш gives chavash. The signs ʾ ʿ ʹ ʺ ˈ ˌ go as
- * the apostrophes do: Qurʾān gives quran.
+ * Нөкис and Nókis give nokis, чӑваш gives chavash. The signs ʾ ʿ ʽ ˀ ˁ ʔ ʕ Ɂ ɂ
+ * ʹ ʺ ′ ″ ˈ ˌ go as the apostrophes do: Qurʾān and Qurʔān give quran.
  */
 export function normalize(text) {
   requireString(text, "text", "normalize");

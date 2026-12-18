@@ -10358,6 +10358,86 @@
     "latin"
    ],
    "text": "bɔgɔlanfini"
+  },
+  {
+   "id": "c1365",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "Qurʔān"
+  },
+  {
+   "id": "c1366",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "maʕnā"
+  },
+  {
+   "id": "c1367",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "Qurʽān"
+  },
+  {
+   "id": "c1368",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "Qurˀān"
+  },
+  {
+   "id": "c1369",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "Qurˁān"
+  },
+  {
+   "id": "c1370",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "p′yer"
+  },
+  {
+   "id": "c1371",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "ob″yekt"
+  },
+  {
+   "id": "c1372",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "AɁA"
+  },
+  {
+   "id": "c1373",
+   "tags": [
+    "normalize-signs",
+    "latin"
+   ],
+   "text": "aɂa"
+  },
+  {
+   "id": "c1374",
+   "tags": [
+    "normalize-signs",
+    "mixed"
+   ],
+   "text": "5′10″"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

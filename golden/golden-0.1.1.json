@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
+ "inputs_sha256": "1681d8271414ad7028b2bb47d2765f69ca79e8d1ec751a527cea96aa60ae0755",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9549,6 +9549,76 @@
    "to_cyrillic": "бɔгɔланфини",
    "to_latin_1995": "bɔgɔlanfini",
    "to_latin_2026": "bɔgɔlanfini"
+  },
+  "c1365": {
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "to_cyrillic": "Қурʔāн",
+   "to_latin_1995": "Qurʔān",
+   "to_latin_2026": "Qurʔān"
+  },
+  "c1366": {
+   "detect_script": "latin_1995",
+   "normalize": "ma n",
+   "to_cyrillic": "маʕнā",
+   "to_latin_1995": "maʕnā",
+   "to_latin_2026": "maʕnā"
+  },
+  "c1367": {
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "to_cyrillic": "Қурʽāн",
+   "to_latin_1995": "Qurʽān",
+   "to_latin_2026": "Qurʽān"
+  },
+  "c1368": {
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "to_cyrillic": "Қурˀāн",
+   "to_latin_1995": "Qurˀān",
+   "to_latin_2026": "Qurˀān"
+  },
+  "c1369": {
+   "detect_script": "latin_1995",
+   "normalize": "qur n",
+   "to_cyrillic": "Қурˁāн",
+   "to_latin_1995": "Qurˁān",
+   "to_latin_2026": "Qurˁān"
+  },
+  "c1370": {
+   "detect_script": "latin_1995",
+   "normalize": "p yer",
+   "to_cyrillic": "п′ер",
+   "to_latin_1995": "p′yer",
+   "to_latin_2026": "p′yer"
+  },
+  "c1371": {
+   "detect_script": "latin_1995",
+   "normalize": "ob yekt",
+   "to_cyrillic": "об″ект",
+   "to_latin_1995": "ob″yekt",
+   "to_latin_2026": "ob″yekt"
+  },
+  "c1372": {
+   "detect_script": "latin_1995",
+   "normalize": "a a",
+   "to_cyrillic": "АɁА",
+   "to_latin_1995": "AɁA",
+   "to_latin_2026": "AɁA"
+  },
+  "c1373": {
+   "detect_script": "latin_1995",
+   "normalize": "a a",
+   "to_cyrillic": "аɂа",
+   "to_latin_1995": "aɂa",
+   "to_latin_2026": "aɂa"
+  },
+  "c1374": {
+   "detect_script": "latin_1995",
+   "normalize": "5 10",
+   "to_cyrillic": "5′10″",
+   "to_latin_1995": "5′10″",
+   "to_latin_2026": "5′10″"
   }
  },
  "schema": "akademtranslit-golden/1"

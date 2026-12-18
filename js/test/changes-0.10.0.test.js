@@ -7,8 +7,8 @@
 //    LATIN_LETTERS; Cyrillic: the letters of every living alphabet, one that
 //    is a letter and a mark as that letter, the others by CYRILLIC_LETTERS.
 //    The historic letters are dropped as before, ў is the Uzbek letter, and
-//    foldCyrillic() is as it was. The signs ʾ ʿ ʹ ʺ ˈ ˌ go as the apostrophes
-//    do (SIGNS).
+//    foldCyrillic() is as it was. The signs ʾ ʿ ʽ ˀ ˁ ʔ ʕ Ɂ ɂ ʹ ʺ ′ ″ ˈ ˌ go
+//    as the apostrophes do (SIGNS).
 // B. validate(): a word with İ (U+0130) is not decomposed. İ in lower case is
 //    i and a combining dot, so the suggestion came out as I and the dot.
 // C. The key of every letter of eight blocks, alone in a word, is Python's
@@ -187,13 +187,68 @@ test("a mark of its own does not split a word", () => {
   assert.equal(normalize("a\u00ADb"), "a b");
 });
 
+// PRIME and DOUBLE PRIME are punctuation, the other signs letters to Unicode.
+const PRIMES = ["\u2032", "\u2033"];
+
+// [text, key].
+const SIGN_WORDS = [
+  ["Qurʔān", "quran"],
+  ["Qurʽān", "quran"],
+  ["Qurˀān", "quran"],
+  ["Qurˁān", "quran"],
+  ["Saʕīd", "said"],
+  ["p′yer", "pyer"],
+  ["ob″yekt", "obyekt"],
+  ["5′10″", "510"],
+  ["ɂa", "a"],
+  ["aɂa", "aa"],
+  ["Ɂa", "a"],
+  ["AɁA", "aa"],
+  ["ʔalif va ʕayn", "alif va ayn"],
+  ["5′ 10″ va 3‴", "5 10 va 3"],
+  ["t\u02E4ab", "tab"], // NFKC makes U+02E4 ʕ
+];
+
+test("a sign of romanization does not split a word", () => {
+  for (const [text, key] of SIGN_WORDS) {
+    assert.equal(normalize(text), key, text);
+    assert.equal(normalize(text.toUpperCase()), key, text);
+    assert.equal(normalize(text.toLowerCase()), key, text);
+  }
+});
+
+test("a sign at each place of a word: the word is one, and only the sign is gone", () => {
+  for (const [word, key] of [["shahar", "shahar"], ["шаҳар", "shahar"], ["Kitobxon", "kitobxon"], ["КИТОБХОН", "kitobxon"]]) {
+    for (const sign of [...SIGNS, "\u02B9", "\u2034"]) {
+      for (let i = 0; i <= word.length; i++) {
+        const text = word.slice(0, i) + sign + word.slice(i);
+        assert.equal(normalize(text), key, text);
+        assert.equal(normalize(`bir ${text} bor`), `bir ${key} bor`, text);
+      }
+    }
+  }
+});
+
+test("the primes are one sign each number of times: NFKC makes ″ two ′ and ‴ three", () => {
+  for (const place of ["_", "_olim_", "Qur_on", "Қур_он", "_салом_", "_Ер", "ма_ед", "ма_цал", "ис_ҳоқ", "_ _", "об_ект"]) {
+    const primes = ["′", "″", "′′", "‴", "′′′", "⁗", "′′′′", "''"];
+    assert.equal(new Set(primes.map((prime) => normalize(place.replaceAll("_", prime)))).size, 1, place);
+  }
+  // In a Cyrillic word as two ASCII apostrophes, not as one ʼ: е after them is ye.
+  assert.equal(normalize("об″ект"), "obyekt");
+  assert.equal(normalize("объект"), "obyekt");
+  assert.equal(normalize("П′ер"), "pyer");
+  assert.equal(normalize("ма′ед"), "mayed");
+  assert.equal(normalize("маʔед"), "maed");
+});
+
 test("a sign goes as an apostrophe does", () => {
   assert.equal(normalize("Qurʾān"), "quran");
   assert.equal(normalize("ʿAlī"), "ali");
   assert.equal(normalize("Pʹyer"), "pyer");
   assert.equal(normalize("obʺekt"), "obekt");
   assert.equal(normalize("ˈToshˌkent"), "toshkent");
-  for (const sign of [...SIGNS, "\u02B9"]) {
+  for (const sign of [...SIGNS, "\u02B9"].filter((ch) => !PRIMES.includes(ch))) {
     // Alone, at each place of a word, in both scripts: what ʼ gives.
     for (const text of ["_", "_olim_", "Qur_on", "Қур_он", "_салом_", "_Ер", "ма_ед", "ма_цал", "ис_ҳоқ", "_ _"]) {
       assert.equal(normalize(text.replaceAll("_", sign)), normalize(text.replaceAll("_", "ʼ")), text);
@@ -231,8 +286,9 @@ const TABLE_BLOCKS = [
 ];
 
 // But not these, with no one ASCII letter near them (ƛ and ɤ have a capital
-// since Unicode 16, in Node and not in Python 3.12), nor the clicks.
-const NO_ASCII_LETTER = "ƅƨƽɂƹƕȝɒɥɯʇʌʞƛɤ";
+// since Unicode 16, in Node and not in Python 3.12), nor the clicks. The
+// glottal stop ɂ is one of SIGNS: it gives nothing.
+const NO_ASCII_LETTER = "ƅƨƽƹƕȝɒɥɯʇʌʞƛɤ";
 const CLICKS = "ǀǁǂǃ";
 
 // What the key has nothing for: the signs, and the historic letters.
@@ -266,7 +322,7 @@ test("every letter that an alphabet writes is kept", () => {
       const ch = String.fromCodePoint(cp);
       const lower = ch.toLowerCase();
       if (lower === ch.toUpperCase() || NO_ASCII_LETTER.includes(lower)) continue;
-      assert.match(normalize(`x${ch}x`), /^x[a-z]+x$/u, ch);
+      assert.match(normalize(`x${ch}x`), SIGNS.has(ch) ? /^xx$/u : /^x[a-z]+x$/u, ch);
     }
   }
   for (const ch of NO_ASCII_LETTER + CLICKS) assert.equal(normalize(`x${ch}x`), "x x", ch);

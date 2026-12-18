@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.10.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "46a23cfd360240efca77bdb339c5edd7c2ab4b989cc3186cf4d7a1412b0936ba",
+ "inputs_sha256": "1681d8271414ad7028b2bb47d2765f69ca79e8d1ec751a527cea96aa60ae0755",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -39324,6 +39324,206 @@
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
     "check": [],
     "result": "bɔgɔlanfini"
+   }
+  },
+  "c1365": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʔān"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʔān"
+   }
+  },
+  "c1366": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "maʕnā"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "maʕnā"
+   }
+  },
+  "c1367": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʽān"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurʽān"
+   }
+  },
+  "c1368": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurˀān"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurˀān"
+   }
+  },
+  "c1369": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurˁān"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qurˁān"
+   }
+  },
+  "c1370": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "p′yer"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "p′yer"
+   }
+  },
+  "c1371": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "ob″yekt"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "ob″yekt"
+   }
+  },
+  "c1372": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "AɁA"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "AɁA"
+   }
+  },
+  "c1373": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "aɂa"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "aɂa"
+   }
+  },
+  "c1374": {
+   "protect": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "5′10″"
+   },
+   "no_protect": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "5′10″"
    }
   }
  }

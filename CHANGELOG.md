@@ -28,9 +28,9 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
     does not take apart are in a table: `ı ø æ œ ß đ ð þ ł ħ ŋ ĸ ŧ ə`; the
     letters of Latin Extended-B and IPA Extensions that some alphabet writes,
     so that they have a capital (`ɓ ɗ ƙ ƴ ɛ ɔ ʒ ƒ ɲ ʃ ɣ ɨ ʉ ǝ` and others),
-    but those with no one ASCII letter near them (`ɯ`, `ʌ`, the tone letters,
-    the glottal stop); and those of the Turkic Latin alphabets of the 20th
-    century, the old Uzbek one among them (`ƣ ʙ ꞑ ⱨ ⱪ ⱬ`).
+    but those with no one ASCII letter near them (`ɯ`, `ʌ`, the tone
+    letters); and those of the Turkic Latin alphabets of the 20th century, the
+    old Uzbek one among them (`ƣ ʙ ꞑ ⱨ ⱪ ⱬ`).
   - **Cyrillic.** A letter and a mark is the letter: Chuvash `ӑ ӗ ӳ`, Altai
     `ӧ ӱ`, Mari `ӓ ӹ`, Udmurt `ӝ ӟ ӥ ӵ`, Tajik `ӣ ӯ`. The others are in a
     table: the letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir, Tajik,
@@ -46,20 +46,29 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
   - The key is wider than before, on purpose: `José` and `Jose` have one. The
     letters of the 2026 alphabet are read as Uzbek, as before (`Işık` gives
     `ishik`).
+  - A look-alike is read as the letter it is: a Cyrillic `ѕ` typed by mistake
+    in a Latin word gives `dz`, so run `fold_homoglyphs` first on such text.
 - **`normalize`: a mark or a sign does not split the word.** A combining mark
   that no letter takes goes: the stress mark of `то́шкент` gave `to shkent`,
   and the key is `toshkent`. The signs of romanization and of stress go as
-  the apostrophes do: the half rings `ʾ ʿ`, the double prime `ʺ`, and `ˈ ˌ`
-  (`Qurʾān` gave `qur n`, and is `quran`; `ʿAlī` is `ali`). `ʹ` was read as
-  an apostrophe before. In `normalize` only.
+  the apostrophes do, in `normalize` only:
+  - hamza and ayn, as half rings (`ʾ ʿ`), as a reversed comma (`ʽ`), as
+    raised glottal stops (`ˀ ˁ`) and as the letters of IPA (`ʔ ʕ`), and the
+    letter of the glottal stop that some alphabets write (`Ɂ ɂ`): `Qurʾān`
+    gave `qur n`, and it is `quran`, as `Qurʔān` and `Qurʽān` are; `ʿAlī` is
+    `ali`;
+  - the double prime `ʺ`, and the typographic primes `′ ″ ‴`, written for `ь`
+    and `ъ`: `p′yer` is `pyer` and `ob″yekt` is `obyekt`. `5′10″` is `510`,
+    as `5'10` was. `ʹ` was read as an apostrophe before;
+  - the stress lines `ˈ ˌ`.
 - **Stored keys.** If you store keys, compute again those of texts with such
   letters, marks or signs. The keys of other texts are the same.
 - **Golden diff 0.9.0 → 0.10.0: 18 of the 1318 inputs of 0.9.0**, the
   Karakalpak letters and words c0936-c0952 and c1188 (`Ӧzbekiston` with a
-  Cyrillic `Ӧ`), in `normalize` only. `tags` 0 / 57, `scripts` 0 / 6. 46
-  inputs added, c1319-c1364 (Karakalpak words in three alphabets, foreign
+  Cyrillic `Ӧ`), in `normalize` only. `tags` 0 / 57, `scripts` 0 / 6. 56
+  inputs added, c1319-c1374 (Karakalpak words in three alphabets, foreign
   names and words, Cyrillic of other languages, signs of romanization);
-  0.10.0 differs from 0.9.0 on 37 of them, in `normalize`, and on one,
+  0.10.0 differs from 0.9.0 on 47 of them, in `normalize`, and on one,
   `İzmir` (c1337), in `validate` too.
 
 ### Fixed
@@ -100,13 +109,14 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
   a Latin base, and the 128 letters of the two tables, have an ASCII key, the
   same in both cases, and do not split a word; so do the letters of 29
   Cyrillic alphabets and the letters with a capital of Latin Extended-B and
-  IPA Extensions, but the 13 named in the test. The test has the whole list
-  of the Cyrillic letters that are still dropped.
+  IPA Extensions, but the 12 named in the test and the glottal stop, a sign.
+  Each sign goes at every place of a word, in both scripts. The test has the
+  whole list of the Cyrillic letters that are still dropped.
 - `js/tools/make-fixtures.py`: the tables and the key of each letter of
   eight blocks in the tables fixture; one trap input (marks that do not
   compose, letters that NFKC writes as two).
 - The golden files of 0.1.1 to 0.9.0 are made again from their tags
-  (`tools/golden.py --src`) with the 46 new inputs; their results on the
+  (`tools/golden.py --src`) with the 56 new inputs; their results on the
   1318 are unchanged. JS fixtures under their 0.10.0 names (`git mv`);
   `.gitleaks.toml` allows the trap fixture under that name.
 - The 0.9.0 test that read every golden input after c1300 reads c1301-c1318.

@@ -449,9 +449,14 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
    `marganets` and `sentyabr` here, while `convert` writes `marganes` and
    `sentabr`.
 5. Every apostrophe variant and both canonical marks are removed, and so are
-   the signs of romanization and of stress, `_SIGNS` (0.10.0): `ʾ ʿ ʺ ˈ ˌ`
-   (`ʹ` is an apostrophe variant). Here and not in step 3, so that they act in
-   a Cyrillic word as an apostrophe does. `_MARKS` is as it was.
+   the signs of romanization and of stress, `_SIGNS` (0.10.0): `ʾ ʿ ʽ ˀ ˁ ʔ ʕ
+   Ɂ ɂ ʺ ′ ″ ˈ ˌ` (`ʹ` is an apostrophe variant). By now NFKC has made `″` two
+   `′`, `‴` three, and U+02E4 `ʕ`. Here and not in step 3, so that they act in
+   a Cyrillic word as `ʼ` does. Not `′`: it is punctuation, the others are
+   letters to Unicode, so step 4 reads the letters on each side of it as two
+   words, as with two ASCII apostrophes. The key is still one word, but an `е`
+   after it is `ye`, as after the `ъ` or `ь` it stands for (`об″ект` and
+   `объект` give `obyekt`, `обʺект` `obekt`). `_MARKS` is as it was.
 6. `fold_latin_2026`: `ş` → `sh`, `ç` → `ch`, `ğ` → `g`, `ö` → `o`, and the
    other input forms the same way (o with macron and o with caron → `o`, s
    with comma below → `sh`).
@@ -472,8 +477,9 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
    apart (`ı` → `i`, `ł` → `l`, `ß` → `ss`, `ə` → `a`), and those of Latin
    Extended-B and IPA Extensions that have a capital, so that some alphabet
    writes them (`ɓ` → `b`, `ɔ` → `o`). A letter of the two blocks with no one
-   ASCII letter near it (`ɯ`, `ʌ`, the tone letters, the glottal stop) and
-   the letters of phonetic transcription only are in no table, and a space.
+   ASCII letter near it (`ɯ`, `ʌ`, the tone letters) and the letters of
+   phonetic transcription only are in no table, and a space; the glottal
+   stops went in step 5.
 10. Every character other than `a`–`z` and `0`–`9` becomes a space; runs of
     whitespace become one space, and the ends are stripped.
 
@@ -604,7 +610,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1364 fixed inputs,
+- `golden/` holds the output of the public functions on 1374 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
