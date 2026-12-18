@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.10.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
+ "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -37976,6 +37976,946 @@
      ]
     ],
     "result": "Köln va Toşkent"
+   }
+  },
+  "c1319": {
+   "protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "mark-form",
+      "Noʻkis"
+     ]
+    ],
+    "result": "Nökis"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "mark-form",
+      "Noʻkis"
+     ]
+    ],
+    "result": "Nökis"
+   }
+  },
+  "c1320": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "mark-form",
+      "qonʼiʼr"
+     ]
+    ],
+    "result": "qonʼiʼr"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "mark-form",
+      "qonʼiʼr"
+     ]
+    ],
+    "result": "qonʼiʼr"
+   }
+  },
+  "c1321": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Jańalıqlar"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Jańalıqlar"
+   }
+  },
+  "c1322": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      12,
+      "mark-form",
+      "Janʼaliʼqlar"
+     ]
+    ],
+    "result": "Janʼaliʼqlar"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      12,
+      "mark-form",
+      "Janʼaliʼqlar"
+     ]
+    ],
+    "result": "Janʼaliʼqlar"
+   }
+  },
+  "c1323": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "cyrillic-word",
+      "Jaңaliqlar"
+     ]
+    ],
+    "result": "Жаңалықлар"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "cyrillic-word",
+      "Jaңaliqlar"
+     ]
+    ],
+    "result": "Жаңалықлар"
+   }
+  },
+  "c1324": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "look-alike",
+      "Tiykargʻı"
+     ]
+    ],
+    "result": "Tiykarǵı"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "look-alike",
+      "Tiykargʻı"
+     ]
+    ],
+    "result": "Tiykarǵı"
+   }
+  },
+  "c1325": {
+   "protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      9,
+      "mark-form",
+      "Tiykargʻi"
+     ]
+    ],
+    "result": "Tiykarği'"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      9,
+      "mark-form",
+      "Tiykargʻi"
+     ]
+    ],
+    "result": "Tiykarği'"
+   }
+  },
+  "c1326": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "Tiykargʻi"
+     ]
+    ],
+    "result": "Тийкарғы"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "Tiykargʻi"
+     ]
+    ],
+    "result": "Тийкарғы"
+   }
+  },
+  "c1327": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Tiykarģı"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Tiykarģı"
+   }
+  },
+  "c1328": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qońırat"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Qońırat"
+   }
+  },
+  "c1329": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      9,
+      "mark-form",
+      "Qonʼiʼrat"
+     ]
+    ],
+    "result": "Qonʼiʼrat"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      9,
+      "mark-form",
+      "Qonʼiʼrat"
+     ]
+    ],
+    "result": "Qonʼiʼrat"
+   }
+  },
+  "c1330": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Qoңirat"
+     ]
+    ],
+    "result": "Қоңырат"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Qoңirat"
+     ]
+    ],
+    "result": "Қоңырат"
+   }
+  },
+  "c1331": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "look-alike",
+      "Taxtakoʻpir"
+     ]
+    ],
+    "result": "Taxtakópir"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "look-alike",
+      "Taxtakoʻpir"
+     ]
+    ],
+    "result": "Taxtakópir"
+   }
+  },
+  "c1332": {
+   "protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      11,
+      "mark-form",
+      "Taxtakoʻpir"
+     ]
+    ],
+    "result": "Taxtaköpir"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      11,
+      "mark-form",
+      "Taxtakoʻpir"
+     ]
+    ],
+    "result": "Taxtaköpir"
+   }
+  },
+  "c1333": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "cyrillic-word",
+      "Taxtakөpir"
+     ]
+    ],
+    "result": "Тахтакөпир"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      10,
+      "cyrillic-word",
+      "Taxtakөpir"
+     ]
+    ],
+    "result": "Тахтакөпир"
+   }
+  },
+  "c1334": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "LATÍN JAZÍWÍNA"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "LATÍN JAZÍWÍNA"
+   }
+  },
+  "c1335": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "José"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "José"
+   }
+  },
+  "c1336": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "latin-2026-word",
+      "Ishık"
+     ]
+    ],
+    "result": "Işık"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "latin-2026-word",
+      "Ishık"
+     ]
+    ],
+    "result": "Işık"
+   }
+  },
+  "c1337": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "decomposed",
+      "İzmir"
+     ]
+    ],
+    "result": "İzmir"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "decomposed",
+      "İzmir"
+     ]
+    ],
+    "result": "İzmir"
+   }
+  },
+  "c1338": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "look-alike",
+      "Krakoʻw"
+     ]
+    ],
+    "result": "Kraków"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      6,
+      "look-alike",
+      "Krakoʻw"
+     ]
+    ],
+    "result": "Kraków"
+   }
+  },
+  "c1339": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "look-alike",
+      "Łoʻdź"
+     ]
+    ],
+    "result": "Łódź"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "look-alike",
+      "Łoʻdź"
+     ]
+    ],
+    "result": "Łódź"
+   }
+  },
+  "c1340": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Zürich"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Zürich"
+   }
+  },
+  "c1341": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "café"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "café"
+   }
+  },
+  "c1342": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ñandú"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ñandú"
+   }
+  },
+  "c1343": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Øresund"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Øresund"
+   }
+  },
+  "c1344": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Straße"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Straße"
+   }
+  },
+  "c1345": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ærø"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Ærø"
+   }
+  },
+  "c1346": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Đorđević"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Đorđević"
+   }
+  },
+  "c1347": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      3,
+      "look-alike",
+      "Þoʻr"
+     ]
+    ],
+    "result": "Þór"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      3,
+      "look-alike",
+      "Þoʻr"
+     ]
+    ],
+    "result": "Þór"
+   }
+  },
+  "c1348": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Azərbaycan"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "Azərbaycan"
+   }
+  },
+  "c1349": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Өskemen"
+     ]
+    ],
+    "result": "Өскемен"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Өskemen"
+     ]
+    ],
+    "result": "Өскемен"
+   }
+  },
+  "c1350": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "Өzgөn"
+     ]
+    ],
+    "result": "Өзгөн"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "Өzgөn"
+     ]
+    ],
+    "result": "Өзгөн"
+   }
+  },
+  "c1351": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "ґanok"
+     ]
+    ],
+    "result": "ґанок"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "ґanok"
+     ]
+    ],
+    "result": "ґанок"
    }
   }
  }

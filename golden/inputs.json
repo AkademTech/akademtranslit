@@ -9990,6 +9990,270 @@
     "latin_1995"
    ],
    "text": "Köln va Toshkent"
+  },
+  {
+   "id": "c1319",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "No'kis"
+  },
+  {
+   "id": "c1320",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "qon'i'r"
+  },
+  {
+   "id": "c1321",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "Jańalıqlar"
+  },
+  {
+   "id": "c1322",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "Jan'ali'qlar"
+  },
+  {
+   "id": "c1323",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-cyrillic"
+   ],
+   "text": "Жаңалықлар"
+  },
+  {
+   "id": "c1324",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "Tiykarǵı"
+  },
+  {
+   "id": "c1325",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "Tiykarg'i'"
+  },
+  {
+   "id": "c1326",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-cyrillic"
+   ],
+   "text": "Тийкарғы"
+  },
+  {
+   "id": "c1327",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "Tiykarģı"
+  },
+  {
+   "id": "c1328",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "Qońırat"
+  },
+  {
+   "id": "c1329",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "Qon'i'rat"
+  },
+  {
+   "id": "c1330",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-cyrillic"
+   ],
+   "text": "Қоңырат"
+  },
+  {
+   "id": "c1331",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "Taxtakópir"
+  },
+  {
+   "id": "c1332",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-1995"
+   ],
+   "text": "Taxtako'pir"
+  },
+  {
+   "id": "c1333",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-cyrillic"
+   ],
+   "text": "Тахтакөпир"
+  },
+  {
+   "id": "c1334",
+   "tags": [
+    "normalize-letters",
+    "karakalpak-2016"
+   ],
+   "text": "LATÍN JAZÍWÍNA"
+  },
+  {
+   "id": "c1335",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "José"
+  },
+  {
+   "id": "c1336",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Işık"
+  },
+  {
+   "id": "c1337",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "İzmir"
+  },
+  {
+   "id": "c1338",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Kraków"
+  },
+  {
+   "id": "c1339",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Łódź"
+  },
+  {
+   "id": "c1340",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Zürich"
+  },
+  {
+   "id": "c1341",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "café"
+  },
+  {
+   "id": "c1342",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Ñandú"
+  },
+  {
+   "id": "c1343",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Øresund"
+  },
+  {
+   "id": "c1344",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Straße"
+  },
+  {
+   "id": "c1345",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Ærø"
+  },
+  {
+   "id": "c1346",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Đorđević"
+  },
+  {
+   "id": "c1347",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Þór"
+  },
+  {
+   "id": "c1348",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "Azərbaycan"
+  },
+  {
+   "id": "c1349",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Өскемен"
+  },
+  {
+   "id": "c1350",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "Өзгөн"
+  },
+  {
+   "id": "c1351",
+   "tags": [
+    "normalize-letters",
+    "cyrillic"
+   ],
+   "text": "ґанок"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

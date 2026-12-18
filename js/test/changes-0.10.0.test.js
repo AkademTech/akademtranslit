@@ -1,8 +1,8 @@
 // Changes in 0.10.0 (as tests/test_changes_0_10_0.py for the Python library,
 // with the same tables).
 //
-// A. normalize() loses no letter: one that Uzbek does not have becomes the
-//    ASCII letter nearest to it, where 0.9.0 left a gap (Cyrillic) or a space
+// A. normalize(): a letter that Uzbek does not have becomes the ASCII letter
+//    nearest to it, where 0.9.0 left a gap (Cyrillic) or a space
 //    that split the word (Latin). Latin: NFKD without the marks, and
 //    LATIN_LETTERS; Cyrillic: CYRILLIC_LETTERS, the letters of Karakalpak,
 //    Kazakh, Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and
@@ -47,7 +47,9 @@ test("a Karakalpak word has one key in both Latin alphabets and in Cyrillic", ()
   }
 });
 
-test("the Cyrillic ў is the Uzbek letter", () => {
+test("Cyrillic is read by the Uzbek rules: ў is o, е at the start of a word ye", () => {
+  assert.equal(normalize("еки"), "yeki");
+  assert.equal(normalize("eki"), "eki");
   assert.equal(normalize("жазыў"), "jazio");
   assert.equal(normalize("jazıw"), "jaziw");
   assert.equal(normalize("jazi'w"), "jaziw");

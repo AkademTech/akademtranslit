@@ -1,8 +1,8 @@
 """Changes in 0.10.0.
 
-A. ``normalize`` loses no letter: one that Uzbek does not have becomes the
-   ASCII letter nearest to it, where 0.9.0 left a gap (Cyrillic) or a space
-   that split the word (Latin): ``Nókis`` was ``n kis`` and ``Нөкис``
+A. ``normalize``: a letter that Uzbek does not have becomes the ASCII letter
+   nearest to it, where 0.9.0 left a gap (Cyrillic) or a space that split the
+   word (Latin): ``Nókis`` was ``n kis`` and ``Нөкис``
    ``nkis``, and both are ``nokis`` now.
 
    * Latin: NFKD takes the diacritics off, and ``normalize._LATIN_LETTERS``
@@ -21,7 +21,9 @@ A. ``normalize`` loses no letter: one that Uzbek does not have becomes the
    function are as they were, and so are the keys of Uzbek words.
 
 B. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
-   ``normalize`` only, and only on the 17 Karakalpak inputs, c0936-c0952.
+   ``normalize`` only, and only on the 17 Karakalpak inputs, c0936-c0952. 33
+   new inputs, c1319-c1351, tagged ``normalize-letters``: Karakalpak words in
+   the three alphabets, foreign names and words, Cyrillic of other languages.
 
 ``js/test/changes-0.10.0.test.js`` has the same tables for the JavaScript
 port.
@@ -66,12 +68,14 @@ def test_a_karakalpak_word_has_one_key(latin_2016, latin_1995, cyrillic, key):
         assert normalize(text) == normalize(text.upper()) == key, text
 
 
-def test_the_cyrillic_short_u_is_the_uzbek_letter():
-    """The exception: Karakalpak Cyrillic ў is w in its Latin alphabets. The key
-    reads it as Uzbek, o, as it did: it does not know the language."""
+def test_cyrillic_is_read_by_the_uzbek_rules():
+    """The exceptions: the key does not know the language, so Cyrillic ў is the
+    Uzbek letter, o, where Karakalpak Latin has w, and е at the start of a word
+    is ye, where it has e. Both as before."""
     assert normalize("жазыў") == "jazio"
     assert normalize("jazıw") == normalize("jazi'w") == "jaziw"
     assert normalize("ўзбек") == normalize("oʻzbek") == "ozbek"
+    assert (normalize("еки"), normalize("eki")) == ("yeki", "eki")
 
 
 # --- A: letters that Uzbek does not have ------------------------------------------------------
@@ -295,3 +299,40 @@ def test_golden_0_10_0_is_0_9_0_but_for_17_keys():
             changed[case_id] = (a["normalize"], b["normalize"])
     assert changed == OLD_INPUTS_CHANGED
     assert (old["tags"], old["scripts"]) == (new["tags"], new["scripts"])
+
+
+#: The new inputs, c1319-c1351, with their keys at 0.10.0.
+NEW_INPUTS = [
+    ("No'kis", "nokis"), ("qon'i'r", "qonir"),
+    ("Jańalıqlar", "janaliqlar"), ("Jan'ali'qlar", "janaliqlar"), ("Жаңалықлар", "janaliqlar"),
+    ("Tiykarǵı", "tiykargi"), ("Tiykarg'i'", "tiykargi"), ("Тийкарғы", "tiykargi"), ("Tiykarģı", "tiykargi"),
+    ("Qońırat", "qonirat"), ("Qon'i'rat", "qonirat"), ("Қоңырат", "qonirat"),
+    ("Taxtakópir", "taxtakopir"), ("Taxtako'pir", "taxtakopir"), ("Тахтакөпир", "taxtakopir"),
+    ("LATÍN JAZÍWÍNA", "latin jaziwina"),
+    ("José", "jose"), ("Işık", "ishik"), ("İzmir", "izmir"), ("Kraków", "krakow"), ("Łódź", "lodz"),
+    ("Zürich", "zurich"), ("café", "cafe"), ("Ñandú", "nandu"), ("Øresund", "oresund"), ("Straße", "strasse"),
+    ("Ærø", "aero"), ("Đorđević", "dordevic"), ("Þór", "thor"), ("Azərbaycan", "azarbaycan"),
+    ("Өскемен", "oskemen"), ("Өзгөн", "ozgon"), ("ґанок", "ganok"),
+]
+#: The new inputs that 0.9.0 gives the same key: the Karakalpak of 1995, whose
+#: apostrophes it dropped too, and a Cyrillic word of letters Uzbek text has (ы).
+SAME_AT_0_9_0 = {"No'kis", "qon'i'r", "Jan'ali'qlar", "Tiykarg'i'", "Тийкарғы", "Qon'i'rat", "Taxtako'pir"}
+
+
+def test_the_new_golden_inputs():
+    cases = [case for case in _golden("inputs.json")["cases"] if int(case["id"][1:]) > 1318]
+    assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1352)]
+    assert [case["text"] for case in cases] == [text for text, _ in NEW_INPUTS]
+    assert all(len(case["tags"]) == 2 and case["tags"][0] == "normalize-letters" for case in cases)
+
+
+def test_the_new_inputs_differ_from_0_9_0_in_normalize_only():
+    old, new = _golden("golden-0.9.0.json")["results"], _golden("golden-0.10.0.json")["results"]
+    same = set()
+    for n, (text, key) in enumerate(NEW_INPUTS, start=1319):
+        a, b = old[f"c{n}"], new[f"c{n}"]
+        assert b["normalize"] == key, text
+        assert {field for field in a if a[field] != b[field]} <= {"normalize"}, text
+        if a["normalize"] == key:
+            same.add(text)
+    assert same == SAME_AT_0_9_0

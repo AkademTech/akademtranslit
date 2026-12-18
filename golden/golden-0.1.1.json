@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
+ "inputs_sha256": "1c74f36c5497a3fcf6743c6575b68f457bab9f583e14b33f170f633954fcaaa9",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9227,6 +9227,237 @@
    "to_cyrillic": "Кўлн ва Тосҳкент",
    "to_latin_1995": "Koʻln va Tosʼhkent",
    "to_latin_2026": "Köln va Toshkent"
+  },
+  "c1319": {
+   "detect_script": "latin_1995",
+   "normalize": "nokis",
+   "to_cyrillic": "Нўкис",
+   "to_latin_1995": "Noʻkis",
+   "to_latin_2026": "Nökis"
+  },
+  "c1320": {
+   "detect_script": "latin_1995",
+   "normalize": "qonir",
+   "to_cyrillic": "қонъиър",
+   "to_latin_1995": "qonʼiʼr",
+   "to_latin_2026": "qonʼiʼr"
+  },
+  "c1321": {
+   "detect_script": "latin_1995",
+   "normalize": "ja al qlar",
+   "to_cyrillic": "Жаńалıқлар",
+   "to_latin_1995": "Jańalıqlar",
+   "to_latin_2026": "Jańalıqlar"
+  },
+  "c1322": {
+   "detect_script": "latin_1995",
+   "normalize": "janaliqlar",
+   "to_cyrillic": "Жанъалиъқлар",
+   "to_latin_1995": "Janʼaliʼqlar",
+   "to_latin_2026": "Janʼaliʼqlar"
+  },
+  "c1323": {
+   "detect_script": "cyrillic",
+   "normalize": "jaaliqlar",
+   "to_cyrillic": "Жаңалықлар",
+   "to_latin_1995": "Jaңaliqlar",
+   "to_latin_2026": "Jaңaliqlar"
+  },
+  "c1324": {
+   "detect_script": "latin_1995",
+   "normalize": "tiykar",
+   "to_cyrillic": "Тийкарǵı",
+   "to_latin_1995": "Tiykarǵı",
+   "to_latin_2026": "Tiykarǵı"
+  },
+  "c1325": {
+   "detect_script": "latin_1995",
+   "normalize": "tiykargi",
+   "to_cyrillic": "Тийкарғи'",
+   "to_latin_1995": "Tiykargʻi'",
+   "to_latin_2026": "Tiykarği'"
+  },
+  "c1326": {
+   "detect_script": "cyrillic",
+   "normalize": "tiykargi",
+   "to_cyrillic": "Тийкарғы",
+   "to_latin_1995": "Tiykargʻi",
+   "to_latin_2026": "Tiykarği"
+  },
+  "c1327": {
+   "detect_script": "latin_1995",
+   "normalize": "tiykar",
+   "to_cyrillic": "Тийкарģı",
+   "to_latin_1995": "Tiykarģı",
+   "to_latin_2026": "Tiykarģı"
+  },
+  "c1328": {
+   "detect_script": "latin_1995",
+   "normalize": "qo rat",
+   "to_cyrillic": "Қоńıрат",
+   "to_latin_1995": "Qońırat",
+   "to_latin_2026": "Qońırat"
+  },
+  "c1329": {
+   "detect_script": "latin_1995",
+   "normalize": "qonirat",
+   "to_cyrillic": "Қонъиърат",
+   "to_latin_1995": "Qonʼiʼrat",
+   "to_latin_2026": "Qonʼiʼrat"
+  },
+  "c1330": {
+   "detect_script": "cyrillic",
+   "normalize": "qoirat",
+   "to_cyrillic": "Қоңырат",
+   "to_latin_1995": "Qoңirat",
+   "to_latin_2026": "Qoңirat"
+  },
+  "c1331": {
+   "detect_script": "latin_1995",
+   "normalize": "taxtak pir",
+   "to_cyrillic": "Тахтакóпир",
+   "to_latin_1995": "Taxtakópir",
+   "to_latin_2026": "Taxtakópir"
+  },
+  "c1332": {
+   "detect_script": "latin_1995",
+   "normalize": "taxtakopir",
+   "to_cyrillic": "Тахтакўпир",
+   "to_latin_1995": "Taxtakoʻpir",
+   "to_latin_2026": "Taxtaköpir"
+  },
+  "c1333": {
+   "detect_script": "cyrillic",
+   "normalize": "taxtakpir",
+   "to_cyrillic": "Тахтакөпир",
+   "to_latin_1995": "Taxtakөpir",
+   "to_latin_2026": "Taxtakөpir"
+  },
+  "c1334": {
+   "detect_script": "latin_1995",
+   "normalize": "lat n jaz w na",
+   "to_cyrillic": "ЛАТÍН ЖАЗÍWÍНА",
+   "to_latin_1995": "LATÍN JAZÍWÍNA",
+   "to_latin_2026": "LATÍN JAZÍWÍNA"
+  },
+  "c1335": {
+   "detect_script": "latin_1995",
+   "normalize": "jos",
+   "to_cyrillic": "Жосé",
+   "to_latin_1995": "José",
+   "to_latin_2026": "José"
+  },
+  "c1336": {
+   "detect_script": "latin_2026",
+   "normalize": "ish k",
+   "to_cyrillic": "Ишıк",
+   "to_latin_1995": "Ishık",
+   "to_latin_2026": "Işık"
+  },
+  "c1337": {
+   "detect_script": "latin_1995",
+   "normalize": "i zmir",
+   "to_cyrillic": "И̇змир",
+   "to_latin_1995": "İzmir",
+   "to_latin_2026": "İzmir"
+  },
+  "c1338": {
+   "detect_script": "latin_1995",
+   "normalize": "krak w",
+   "to_cyrillic": "Кракów",
+   "to_latin_1995": "Kraków",
+   "to_latin_2026": "Kraków"
+  },
+  "c1339": {
+   "detect_script": "latin_1995",
+   "normalize": "d",
+   "to_cyrillic": "Łóдź",
+   "to_latin_1995": "Łódź",
+   "to_latin_2026": "Łódź"
+  },
+  "c1340": {
+   "detect_script": "latin_1995",
+   "normalize": "z rich",
+   "to_cyrillic": "Зüрич",
+   "to_latin_1995": "Zürich",
+   "to_latin_2026": "Züriç"
+  },
+  "c1341": {
+   "detect_script": "latin_1995",
+   "normalize": "caf",
+   "to_cyrillic": "cафé",
+   "to_latin_1995": "café",
+   "to_latin_2026": "café"
+  },
+  "c1342": {
+   "detect_script": "latin_1995",
+   "normalize": "and",
+   "to_cyrillic": "Ñандú",
+   "to_latin_1995": "Ñandú",
+   "to_latin_2026": "Ñandú"
+  },
+  "c1343": {
+   "detect_script": "latin_1995",
+   "normalize": "resund",
+   "to_cyrillic": "Øресунд",
+   "to_latin_1995": "Øresund",
+   "to_latin_2026": "Øresund"
+  },
+  "c1344": {
+   "detect_script": "latin_1995",
+   "normalize": "stra e",
+   "to_cyrillic": "Страßе",
+   "to_latin_1995": "Straße",
+   "to_latin_2026": "Straße"
+  },
+  "c1345": {
+   "detect_script": "latin_1995",
+   "normalize": "r",
+   "to_cyrillic": "Æрø",
+   "to_latin_1995": "Ærø",
+   "to_latin_2026": "Ærø"
+  },
+  "c1346": {
+   "detect_script": "latin_1995",
+   "normalize": "or evi",
+   "to_cyrillic": "Đорđевиć",
+   "to_latin_1995": "Đorđević",
+   "to_latin_2026": "Đorđević"
+  },
+  "c1347": {
+   "detect_script": "latin_1995",
+   "normalize": "r",
+   "to_cyrillic": "Þóр",
+   "to_latin_1995": "Þór",
+   "to_latin_2026": "Þór"
+  },
+  "c1348": {
+   "detect_script": "latin_1995",
+   "normalize": "az rbaycan",
+   "to_cyrillic": "Азəрбайcан",
+   "to_latin_1995": "Azərbaycan",
+   "to_latin_2026": "Azərbaycan"
+  },
+  "c1349": {
+   "detect_script": "cyrillic",
+   "normalize": "skemen",
+   "to_cyrillic": "Өскемен",
+   "to_latin_1995": "Өskemen",
+   "to_latin_2026": "Өskemen"
+  },
+  "c1350": {
+   "detect_script": "cyrillic",
+   "normalize": "zgn",
+   "to_cyrillic": "Өзгөн",
+   "to_latin_1995": "Өzgөn",
+   "to_latin_2026": "Өzgөn"
+  },
+  "c1351": {
+   "detect_script": "cyrillic",
+   "normalize": "anok",
+   "to_cyrillic": "ґанок",
+   "to_latin_1995": "ґanok",
+   "to_latin_2026": "ґanok"
   }
  },
  "schema": "akademtranslit-golden/1"

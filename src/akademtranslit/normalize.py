@@ -15,8 +15,9 @@ institution is spelled three ways in three different records:
 >>> normalize("Şoşimova") == normalize("Shoshimova") == normalize("Шошимова")
 True
 
-A letter that Uzbek does not have is folded to the ASCII letter nearest to it,
-not lost (0.10.0): see :func:`normalize`.
+A Latin letter with a diacritic, and a Cyrillic letter of nine neighbouring
+alphabets, is folded to the ASCII letter nearest to it, not lost (0.10.0): see
+:func:`normalize`.
 
 **Out of scope.** Romanization-variant folding (``kh`` <-> ``x``,
 ``zh`` <-> ``j``, ``ye`` <-> ``e``), translation, and fuzzy or edit-distance
@@ -163,13 +164,13 @@ def normalize(text: str) -> str:
     >>> normalize("Özbekiston  Respublikasi!")
     'ozbekiston respublikasi'
 
-    A letter that Uzbek does not have is not lost (0.10.0; before, it left a
-    gap, or a space that split the word): it becomes the ASCII letter nearest
-    to it. A Latin letter loses its diacritics (``é`` -> ``e``, ``ń`` -> ``n``)
-    or is in a table (``ı`` -> ``i``, ``ł`` -> ``l``, ``ß`` -> ``ss``), and so
-    are the Cyrillic letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir,
-    Tajik, Ukrainian, Belarusian and Serbian (``ә`` -> ``a``, ``ң`` -> ``n``).
-    A Karakalpak word has one key in the Latin alphabet of 2016, in the one of
+    A letter that Uzbek does not have becomes the ASCII letter nearest to it
+    (0.10.0; before, it left a gap, or a space that split the word). A Latin
+    letter loses its diacritics (``é`` -> ``e``, ``ń`` -> ``n``) or is in a
+    table (``ı`` -> ``i``, ``ł`` -> ``l``, ``ß`` -> ``ss``), and so are the
+    Cyrillic letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir, Tajik,
+    Ukrainian, Belarusian and Serbian (``ә`` -> ``a``, ``ң`` -> ``n``). So a
+    Karakalpak word has one key in the Latin alphabet of 2016, in the one of
     1995 and in Cyrillic:
 
     >>> normalize("Jańalıqlar"), normalize("Jan'ali'qlar"), normalize("Жаңалықлар")
@@ -177,13 +178,16 @@ def normalize(text: str) -> str:
     >>> normalize("José"), normalize("Łódź"), normalize("Straße")
     ('jose', 'lodz', 'strasse')
 
-    but for the Cyrillic ``ў``, which is read as Uzbek, ``o``, where Karakalpak
-    has ``w``. So the key is wider than the word: ``José`` and ``Jose`` have
-    one. That is on purpose, as the key is for matching. The letters of the
-    2026 alphabet are read as Uzbek in any word: ``Işık`` gives ``ishik`` and
-    ``Çelik`` gives ``chelik``. Historic Cyrillic letters (``ѣ``, ``ѫ``), and
-    those of other alphabets than the ones above, are dropped, and letters of
-    other scripts are spaces, as before.
+    but not where the Uzbek rules read a Cyrillic letter in another way than
+    Karakalpak Latin writes it: ``ў`` is ``o``, not ``w``, and ``е`` at the
+    start of a word or after a vowel is ``ye``, not ``e`` (``еки``, ``eki``).
+
+    The key is wider than the word: ``José`` and ``Jose`` have one. That is on
+    purpose, as the key is for matching. The letters of the 2026 alphabet are
+    read as Uzbek in any word: ``Işık`` gives ``ishik`` and ``Çelik`` gives
+    ``chelik``. Historic Cyrillic letters (``ѣ``, ``ѫ``), and those of other
+    alphabets than the ones above, are dropped, and any other letter is a
+    space, as before.
 
     Idempotent: ``normalize(normalize(x)) == normalize(x)``.
     """

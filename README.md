@@ -478,9 +478,9 @@ and `ASCII_CAPITALS` in `tables.py`, change only in a major release.
 apostrophe style in use: all eight accepted marks (see below) give the same
 key, so `o'zbek`, `o’zbek`, `o´zbek` and `oʻzbek` all match.
 
-**Letters Uzbek does not have** (0.10.0). No letter of a name or of another
-language is lost: it becomes the ASCII letter nearest to it. A Latin letter
-loses its diacritics (`é` → `e`, `ń` → `n`, `ż` → `z`), and the letters that
+**Letters Uzbek does not have** (0.10.0). Such a letter, in a foreign name or
+in a word of another language, becomes the ASCII letter nearest to it. A Latin
+letter loses its diacritics (`é` → `e`, `ń` → `n`, `ż` → `z`), and the letters that
 are not a base letter and a mark are in a table (`ı` → `i`, `ø` → `o`, `æ` →
 `ae`, `œ` → `oe`, `ß` → `ss`, `đ` and `ð` → `d`, `þ` → `th`, `ł` → `l`, `ə` →
 `a` and a few more). So are the Cyrillic letters of Karakalpak, Kazakh,
@@ -500,9 +500,12 @@ of 1995, written with apostrophes, and in Cyrillic:
 
 ```
 
-- The one exception is the Cyrillic `ў`: it is the Uzbek letter, `o`, in any
-  text, while Karakalpak writes `w` for it in Latin (`жазыў` gives `jazio`,
-  `jazıw` gives `jaziw`). The key does not know the language of a text.
+- Cyrillic is read by the Uzbek rules in any text, since the key does not
+  know its language. So a Karakalpak word has another key in Cyrillic where
+  those rules differ: `ў` is `o`, where Karakalpak writes `w` in Latin
+  (`жазыў` gives `jazio`, `jazıw` gives `jaziw`), and `е` at the start of a
+  word or after a vowel is `ye`, where it writes `e` (`еки` gives `yeki`,
+  `eki` stays `eki`).
 - The key is wider than the word: `José` and `Jose` have one key, and so do
   `Łódź` and `Lodz`. This is on purpose: the key is for matching. Compare the
   texts themselves where the difference counts.
@@ -512,23 +515,27 @@ of 1995, written with apostrophes, and in Cyrillic:
 - A mark typed after a letter that has no form with it (the stress of
   `то́шкент`) does not split the word: `toshkent`.
 - Historic Cyrillic letters (`ѣ`, `ѫ`) and the letters of other Cyrillic
-  alphabets (Chuvash `ӑ`, Altai `ӧ`) are dropped, and the letters of other
-  scripts are spaces, as before. `fold_cyrillic` does not change.
+  alphabets (Chuvash `ӑ`, Altai `ӧ`) are dropped, and any other letter -- of
+  another script, or a Latin one that is in no table, such as `ɓ` -- is a
+  space, as before. `fold_cyrillic` does not change.
 
 ```python
->>> normalize("José") == normalize("Jose"), normalize("Işık"), normalize("жазыў")
-(True, 'ishik', 'jazio')
+>>> normalize("José") == normalize("Jose"), normalize("Işık")
+(True, 'ishik')
+>>> normalize("жазыў"), normalize("еки")
+('jazio', 'yeki')
 
 ```
 
 Keys stored by an earlier version differ for text with such letters: compute
 them again.
 
-Its output does not change in a patch release (see Versioning), so in 0.3.2
-it reads Cyrillic as 0.3.1 did. The word-final `ц` and the month names of
-0.3.2 are conversion rules only: `normalize("Марганец")` is still
-`marganets` and `normalize("Сентябрь")` `sentyabr`, while `to_latin` now
-writes `Marganes` and `Sentabr`, whose keys are `marganes` and `sentabr`.
+The output of `normalize` does not change in a patch release (see
+Versioning), so in 0.3.2 it reads Cyrillic as 0.3.1 did. The word-final `ц`
+and the month names of 0.3.2 are conversion rules only:
+`normalize("Марганец")` is still `marganets` and `normalize("Сентябрь")`
+`sentyabr`, while `to_latin` now writes `Marganes` and `Sentabr`, whose keys
+are `marganes` and `sentabr`.
 
 ```python
 >>> normalize("Сентябрь"), normalize(to_latin("Сентябрь"))
@@ -1847,9 +1854,9 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, is `2026.12.6`. A release that changes none of
 their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
-as 0.6.0 does. The table is part of the rules: a new table is
-a new value. Store it next to
-converted text to know which rules produced it.
+as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
+part of the rules: a new table is a new value. Store it next to converted
+text to know which rules produced it.
 
 ## Golden vectors
 
