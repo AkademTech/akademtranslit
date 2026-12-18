@@ -246,6 +246,24 @@ Its suffix is converted only with a term: `to_cyrillic("Facebookda",
 protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
 unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 
+Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
+1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
+2026 letters `ö ğ ş ç`, or one of their other forms (o with macron or caron,
+s with comma below). It comes out as it is, not in two alphabets or rewritten
+as 2026 (0.8.0: `Кöлн`, `Иаșи`, and `Iaşi` in `latin_2026`). With
+`source="auto"` such a word is still read as `latin_2026`:
+
+```python
+>>> from akademtranslit import convert
+>>> convert("Köln va Toshkent, Iași, Tōkyō", "latin_1995", "cyrillic")
+'Köln ва Тошкент, Iași, Tōkyō'
+>>> convert("Köln va Toshkent, Iași", "latin_1995", "latin_2026")
+'Köln va Toşkent, Iași'
+>>> to_cyrillic("Iași")
+'Иаши'
+
+```
+
 `segments` shows how a text is split; `None` marks the pieces that are
 converted:
 
@@ -1499,22 +1517,37 @@ gives `ʼYerʼ`, while `jamʼ` keeps its tutuq belgisi, and two marks after `o`
 or `g` are `oʻ` and the tutuq belgisi in one word (`mo''jiza` → `moʻʼjiza`;
 both since 0.6.1).
 
-After `o` or `g` at the end of a word, one mark closes a quote, and is not
-the turned comma of `oʻ` or `gʻ`, when the word begins with a quote (since
-0.8.0). The mark is one of six -- `'`, `‘`, `’`, `ʻ`, `ʼ` and `` ` `` --
-and after it comes the end of the text, a space, or punctuation other than
-a mark; before the word comes one of the six, after the start of the text,
-a space or an opening bracket. `'ma'no'` gives `'маъно'`, and the closing
+After `o` or `g` at the end of a word, one mark may close a quote, and then
+it is not the turned comma of `oʻ` or `gʻ` (since 0.8.0). The mark is one of
+six -- `'`, `‘`, `’`, `ʻ`, `ʼ` and `` ` `` -- and after it comes the end of
+the line, a space, or punctuation other than a mark. It closes a quote when
+it pairs with one that opens before it on the same line (since 0.9.0; 0.8.0
+asked that the word itself begin with the quote). A quote opens at one of the
+six before a letter, after the start of the line, a space, an opening
+bracket or an opening quotation mark such as `«`; its closing mark is looked
+for up to the next mark at the start of a word, or the end of the line:
+
+- a mark after another letter closes it when it pairs with the opening mark:
+  `'` with `'` or `’`, `‘` with `’` or `'`, `’` with `’`, `` ` `` with
+  `` ` `` or `'`, `ʻ` with `ʻ` and `ʼ` with `ʼ`. The marks after `o` or `g`
+  before it are letters';
+- otherwise the last mark after `o` or `g` that pairs with the opening one
+  closes it, and the ones before it are letters'; when none pairs, the mark
+  at the end of the first word closes it.
+
+So `'Sogʻ boʻl' dedi` gives `'Соғ бўл' деди` (0.8.0: `'Согʻ бўл' деди`), and
+`'Yaxshi boʻling' dedi` gives `'Яхши бўлинг' деди` (0.8.0: `'Яхши бўлинғ
+деди`). `'ma'no'` gives `'маъно'`, and the closing
 mark comes out as it went in -- except in Cyrillic, which has no letter
 that `ʻ` or `ʼ` marks: there a closing `ʻ` or `ʼ` is written by the mark
-that opens the word, `'` and `` ` `` as themselves, `‘` and `’` as `’`
+that opens the quote, `'` and `` ` `` as themselves, `‘` and `’` as `’`
 (since 0.9.0: `'bogʻ dedi` gives `'бог' деди`); after `ʻ` or `ʼ` it stays
 as it is. `convert` (from either Latin orthography),
 `to_latin`, `to_cyrillic`, `normalize_apostrophes`, `validate`,
 `migration_report` and the spelling suggestions read it; `sort_key`,
 `script_spans`, the homoglyph functions and `normalize` read the word as
-before. Two marks after the letter, no quote before the word, or a quote
-that opens elsewhere in the sentence leave `oʻ` and `gʻ` as they were:
+before. Two marks after the letter, or no quote that opens before it on
+its line, leave `oʻ` and `gʻ` as they were:
 
 ```python
 >>> from akademtranslit import convert, normalize_apostrophes
@@ -1522,6 +1555,8 @@ that opens elsewhere in the sentence leave `oʻ` and `gʻ` as they were:
 "'маъно'"
 >>> convert("'bogʻ dedi, ‘maʼnoʻ", "latin_1995", "cyrillic"), convert("'bogʻ dedi", "latin_1995", "latin_2026")
 ("'бог' деди, ‘маъно’", "'bogʻ dedi")
+>>> convert("'Sogʻ boʻl' dedi, 'yaxshi boʻling' dedi", "latin_1995", "cyrillic")
+"'Соғ бўл' деди, 'яхши бўлинг' деди"
 >>> normalize_apostrophes("‘ma’no’")
 '‘maʼno’'
 >>> convert("'bog'' va (to'g'ri') bog'. Bu 'yo'q' degani", "latin_1995", "cyrillic")
@@ -1669,12 +1704,21 @@ Each is a choice, not an accident; the tests hold the library to it.
   letters of each, or with a letter that has no look-alike, cannot be told,
   and `fold` leaves it as it is.
 - **A mark at the end of a word.** After `o` or `g`, a mark at the end of a
-  word is a closing quote only when the word itself begins with a quote
-  (since 0.8.0; see "The two modifier marks"): `'ma'no'` gives `'маъно'`,
-  but `'bog'` gives `'бог'` too, though it may be `bogʻ` with its closing
-  quote missing. A quote that opens elsewhere in the sentence does not
-  count: in `'Bu bog'` the mark is `gʻ`. `convert_detailed` marks such a
-  word `closing-quote`, with the other reading.
+  word is a closing quote when it pairs with a quote that opens before it on
+  its line (since 0.9.0; see "The two modifier marks"): `'ma'no'` gives
+  `'маъно'`, but `'bog'` gives `'бог'` too, though it may be `bogʻ` with its
+  closing quote missing. A closing `ʻ` pairs only with the same opening `ʻ`:
+  in `'Sogʻ boʻlingʻ dedi` it does not pair with `'`, so the mark at the end
+  of the first word is the closing one, the reading of 0.8.0: `'Сог' бўлинғ
+  деди`, not `'Соғ бўлинг' деди`. `convert_detailed` marks such a word
+  `closing-quote`, with the other reading.
+- **One 2026 word in a short text read with `auto`.** `source="auto"` reads a
+  whole text as `latin_2026` when its words with a 2026 letter -- `ş ç ğ ö`,
+  or `ș`, as Romanian names have it -- are no fewer than those with `sh` or
+  `ch` and none has `oʻ` or `gʻ` (see "Text in more than one orthography"),
+  and then `sh` is s and h: `Brașov va Toshkent` → `Брашов ва Тосҳкент`.
+  When the text is known to be 1995, pass `source="latin_1995"`: `Brașov`
+  is then foreign and stays as it is (since 0.9.0), `Brașov ва Тошкент`.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words.
   Of names it has 24 only: the official names of countries and territories
@@ -1745,8 +1789,9 @@ number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
 0.6.1, with the quote marks around a word, `2026.12.4`, 0.8.0, with the
 quote that closes a word after `o` or `g` and the official names,
-`2026.12.5`, and 0.9.0, with 20 more official names and the closing mark
-in Cyrillic, is `2026.12.6`. A release that changes none of
+`2026.12.5`, and 0.9.0, with 20 more official names, the closing mark in
+Cyrillic, the quote that pairs on its line and the foreign words of
+`latin_1995`, is `2026.12.6`. A release that changes none of
 their output keeps the value, as 0.7.0 does; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does. The table is part of the rules: a new table is

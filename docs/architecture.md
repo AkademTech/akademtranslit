@@ -215,10 +215,14 @@ characters.
    its end; two marks after `o` or `g` join a run (`mo''jiza`); and
    `normalize` keeps the runs of 0.6.0 (`_map_runs`). Since 0.8.0
    `_words(..., closing=True)` and `_sub_words(..., closing=True)` also
-   leave out a quote that closes the word after `o` or `g`
-   (`_closing_quote`: one of `QUOTE_MARKS` before the end of the text, a
-   space or punctuation, in a word that a quote mark opens): `'ma'no'` is
-   `ma'no`. `convert` (from a Latin orthography or `auto`, not from
+   leave out a quote that closes after `o` or `g` (`_closing_quote`): one
+   of `QUOTE_MARKS` before the end of the line, a space or punctuation,
+   that closes a quote opened before it on its line (0.9.0; 0.8.0 asked
+   that a quote mark open the word itself): `'ma'no'` is `ma'no`. Each
+   line, `\n` to `\n`, is paired once (`_closers`, `_closer`,
+   `QUOTE_PAIRS`), in time linear in its length, when a word of the text
+   first may end in such a mark (`_closing_quotes`, one for each text, and
+   each piece that `convert` writes). `convert` (from a Latin orthography or `auto`, not from
    `cyrillic`), `normalize_apostrophes`, `validate` (in the Latin
    orthographies), `migration_report` and the spelling suggestions pass it;
    `sort_key`, `script_spans` and the homoglyph functions do not. Since
@@ -410,7 +414,10 @@ In 0.5.0:
   from a Latin orthography with `w`, a `c` not before `h`, or another Latin
   letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
   input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
-  is, to every target. The body of
+  is, to every target. Since 0.9.0, read from `latin_1995` (not `auto`), so
+  does a word with a letter that the 1995 alphabet has not, `ö ğ ş ç` and
+  the input aliases (`rules.foreign_in_latin_1995`,
+  `NOT_LATIN_1995_LETTERS`). The body of
   `convert` is `_convert_text`, whose `keep_foreign` is `False` for
   `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
   and `True` for `migration_report`.
@@ -565,7 +572,7 @@ line and column are counted from the `\n` characters before each finding.
 
 - The public API is the 43 names in `__all__` in `__init__.py`, and the
   command line as the README describes it.
-- `golden/` holds the output of the public functions on 1310 fixed inputs,
+- `golden/` holds the output of the public functions on 1318 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
   (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,

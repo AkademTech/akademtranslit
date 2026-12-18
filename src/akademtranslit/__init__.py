@@ -566,6 +566,15 @@ def convert(
     show its orthography (``Google``) stays as it is. :func:`detect_script`
     still reads the text as a whole.
 
+    A word with a Latin letter that Uzbek does not have (``w``, ``c`` outside
+    ``ch``, ``ó``, ``ă``...) is foreign and comes out as it is (0.5.0); so
+    does, read from ``latin_1995`` and not ``"auto"``, a word with a letter
+    that the 1995 alphabet does not have: ``ö ğ ş ç``, o with macron or
+    caron, s with comma below (0.9.0):
+
+    >>> convert("Köln va Toshkent", source="latin_1995", target="cyrillic")
+    'Köln ва Тошкент'
+
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
     all come out as ``oʻzbek``. That makes the function idempotent and makes its

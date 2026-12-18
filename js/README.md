@@ -17,15 +17,15 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.9.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 52,400 / 52,400 values (40 fields x 1,310 inputs) |
+| `golden/golden-0.9.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 52,720 / 52,720 values (40 fields x 1,318 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,620 / 2,620 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, and `skipRussian`) on every golden input | 43,230 / 43,230 |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,636 / 2,636 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, and `skipRussian`) on every golden input | 43,494 / 43,494 |
 | the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
-| 65 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
+| 68 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `isalnum`, `re`'s `\w`, `\d`, `\s`, `unicodedata.combining`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | `russianSpans` and `toLatin(..., { skipRussian: true })` on the 100 sentences of `evaluation/russian-2026-12/` (`test/changes-0.9.0.test.js`) | 200 / 200 |
-| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 44,760 calls, all |
+| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 45,252 calls, all |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
@@ -36,7 +36,7 @@ Every number below is the output of a test in this directory, run on Node
 | the fixes of 0.6.1 (the quote marks around a word; two marks after `o` or `g` in one word; the capital of an initial-capital word at its first letter with case), with the tables of `tests/test_changes_0_6_1.py` (`test/changes-0.6.1.test.js`) | all equal |
 | the additions of 0.7.0 (`validate` with `codes`, `validateCounts`), with the tables of `tests/test_changes_0_7_0.py`, and both on the 1,276 golden inputs of 0.7.0 against `golden/golden-0.6.1.json` (`test/changes-0.7.0.test.js`) | all equal |
 | the changes of 0.8.0 (the quote that closes a word after `o` or `g`; the official names of the table; the option `fold`), with the tables of `tests/test_changes_0_8_0.py`, and the classifier check of `evaluation/places-2026-12/` (`test/changes-0.8.0.test.js`) | all equal |
-| the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them; in Cyrillic, a closing `ʻ` or `ʼ` written by the mark that opens the word; the option `dates`; `russianSpans`, `skipRussian` and `convertDetailed`, with the tables of `tests/test_changes_0_8_0.py` for them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
+| the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them; in Cyrillic, a closing `ʻ` or `ʼ` written by the mark that opens the word; a quote that pairs with its closing mark on its line; from `latin_1995`, a word with a letter the 1995 alphabet has not, foreign; the option `dates`; `russianSpans`, `skipRussian` and `convertDetailed`, with the tables of `tests/test_changes_0_8_0.py` for them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`

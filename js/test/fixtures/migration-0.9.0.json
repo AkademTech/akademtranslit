@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.9.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "da709cb34fc5bbcf09138d0c129c9ee96575c2a2892eefc5fcf8aa13d2b2767f",
+ "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -37774,6 +37774,208 @@
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
     "check": [],
     "result": "1991-yil 1-sentabr"
+   }
+  },
+  "c1311": {
+   "protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Soğ böl' dedi"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Soğ böl' dedi"
+   }
+  },
+  "c1312": {
+   "protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Yaxşi böling' dedi"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Yaxşi böling' dedi"
+   }
+  },
+  "c1313": {
+   "protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "‘Soğ böling’ dedi"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "‘Soğ böling’ dedi"
+   }
+  },
+  "c1314": {
+   "protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "«'Soğ böling' dedi»"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "«'Soğ böling' dedi»"
+   }
+  },
+  "c1315": {
+   "protect": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Soğ böling' dedi.\n'Boğ' dedi"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [],
+    "result": "'Soğ böling' dedi.\n'Boğ' dedi"
+   }
+  },
+  "c1316": {
+   "protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "letter-form",
+      "Iashi"
+     ]
+    ],
+    "result": "Iași"
+   },
+   "no_protect": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "letter-form",
+      "Iashi"
+     ]
+    ],
+    "result": "Iași"
+   }
+  },
+  "c1317": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "letter-form",
+      "Botoshani"
+     ]
+    ],
+    "result": "Botoșani okrugi"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      8,
+      "letter-form",
+      "Botoshani"
+     ]
+    ],
+    "result": "Botoșani okrugi"
+   }
+  },
+  "c1318": {
+   "protect": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "latin-2026-word",
+      "Koʻln"
+     ]
+    ],
+    "result": "Köln va Toşkent"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.6",
+    "check": [
+     [
+      0,
+      4,
+      "latin-2026-word",
+      "Koʻln"
+     ]
+    ],
+    "result": "Köln va Toşkent"
    }
   }
  }

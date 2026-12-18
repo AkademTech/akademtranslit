@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "da709cb34fc5bbcf09138d0c129c9ee96575c2a2892eefc5fcf8aa13d2b2767f",
+ "inputs_sha256": "3cdfad549045dc14e2821106679cbf4d366c6997eddf881ec82185a89d040935",
  "library_version": "0.5.0",
  "results": {
   "c0001": {
@@ -110589,6 +110589,1092 @@
    "validate_cyrillic": [],
    "validate_latin_1995": [],
    "validate_latin_2026": []
+  },
+  "c1311": {
+   "convert_from_cyrillic_to_cyrillic": "'Sogʻ boʻl' dedi",
+   "convert_from_cyrillic_to_latin_1995": "'Sogʻ boʻl' dedi",
+   "convert_from_cyrillic_to_latin_2026": "'Soğ böl' dedi",
+   "convert_from_latin_1995_to_cyrillic": "'Соғ бўл' деди",
+   "convert_from_latin_1995_to_latin_1995": "'Sogʻ boʻl' dedi",
+   "convert_from_latin_1995_to_latin_2026": "'Soğ böl' dedi",
+   "convert_from_latin_2026_to_cyrillic": "'Соғ бўл' деди",
+   "convert_from_latin_2026_to_latin_1995": "'Sogʻ boʻl' dedi",
+   "convert_from_latin_2026_to_latin_2026": "'Sogʻ boʻl' dedi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'Sogʻ boʻl' dedi",
+   "fold_homoglyphs": "'Sogʻ boʻl' dedi",
+   "is_cyrillic": false,
+   "normalize": "sog bol dedi",
+   "normalize_apostrophes_ascii": "'Sog' bo'l' dedi",
+   "normalize_apostrophes_unicode": "'Sogʻ boʻl' dedi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "Sogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "boʻl",
+     "latin_1995"
+    ],
+    [
+     "' ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "'Sogʻ boʻl' dedi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1108,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    28,
+    24,
+    36,
+    0,
+    12,
+    35,
+    21,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    30,
+    25,
+    16,
+    0,
+    12,
+    25,
+    22,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "Sog bol dedi",
+   "to_cyrillic": "'Соғ бўл' деди",
+   "to_latin_1995": "'Sogʻ boʻl' dedi",
+   "to_latin_2026": "'Soğ böl' dedi",
+   "validate_cyrillic": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Соғ"
+    ],
+    [
+     6,
+     10,
+     "latin-1995-word",
+     "бўл"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Soğ"
+    ],
+    [
+     6,
+     10,
+     "latin-1995-word",
+     "böl"
+    ]
+   ]
+  },
+  "c1312": {
+   "convert_from_cyrillic_to_cyrillic": "'Yaxshi boʻlingʻ dedi",
+   "convert_from_cyrillic_to_latin_1995": "'Yaxshi boʻlingʻ dedi",
+   "convert_from_cyrillic_to_latin_2026": "'Yaxşi bölinğ dedi",
+   "convert_from_latin_1995_to_cyrillic": "'Яхши бўлинғ деди",
+   "convert_from_latin_1995_to_latin_1995": "'Yaxshi boʻlingʻ dedi",
+   "convert_from_latin_1995_to_latin_2026": "'Yaxşi bölinğ dedi",
+   "convert_from_latin_2026_to_cyrillic": "'Яхсҳи бўлинғ деди",
+   "convert_from_latin_2026_to_latin_1995": "'Yaxsʼhi boʻlingʻ dedi",
+   "convert_from_latin_2026_to_latin_2026": "'Yaxshi boʻlingʻ dedi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'Yaxshi boʻling' dedi",
+   "fold_homoglyphs": "'Yaxshi boʻling' dedi",
+   "is_cyrillic": false,
+   "normalize": "yaxshi boling dedi",
+   "normalize_apostrophes_ascii": "'Yaxshi bo'ling' dedi",
+   "normalize_apostrophes_unicode": "'Yaxshi boʻlingʻ dedi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "Yaxshi",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "boʻling'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "'Yaxshi boʻling' dedi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1121,
+    1097,
+    1120,
+    1115,
+    1104,
+    1105,
+    0,
+    1098,
+    1111,
+    1108,
+    1105,
+    1110,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    33,
+    11,
+    32,
+    37,
+    18,
+    0,
+    12,
+    35,
+    21,
+    18,
+    23,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    37,
+    11,
+    36,
+    30,
+    18,
+    19,
+    0,
+    12,
+    25,
+    22,
+    19,
+    24,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "Yaxshi boling dedi",
+   "to_cyrillic": "'Яхши бўлинғ деди",
+   "to_latin_1995": "'Yaxshi boʻlingʻ dedi",
+   "to_latin_2026": "'Yaxşi bölinğ dedi",
+   "validate_cyrillic": [
+    [
+     8,
+     16,
+     "latin-1995-word",
+     "бўлинғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     8,
+     16,
+     "mark-form",
+     "boʻlingʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     7,
+     "digraph",
+     "Yaxşi"
+    ],
+    [
+     8,
+     16,
+     "latin-1995-word",
+     "bölinğ"
+    ]
+   ]
+  },
+  "c1313": {
+   "convert_from_cyrillic_to_cyrillic": "‘Sogʻ boʻlingʻ dedi",
+   "convert_from_cyrillic_to_latin_1995": "‘Sogʻ boʻlingʻ dedi",
+   "convert_from_cyrillic_to_latin_2026": "‘Soğ bölinğ dedi",
+   "convert_from_latin_1995_to_cyrillic": "‘Соғ бўлинғ деди",
+   "convert_from_latin_1995_to_latin_1995": "‘Sogʻ boʻlingʻ dedi",
+   "convert_from_latin_1995_to_latin_2026": "‘Soğ bölinğ dedi",
+   "convert_from_latin_2026_to_cyrillic": "‘Соғ бўлинғ деди",
+   "convert_from_latin_2026_to_latin_1995": "‘Sogʻ boʻlingʻ dedi",
+   "convert_from_latin_2026_to_latin_2026": "‘Sogʻ boʻlingʻ dedi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "‘Sogʻ boʻling’ dedi",
+   "fold_homoglyphs": "‘Sogʻ boʻling’ dedi",
+   "is_cyrillic": false,
+   "normalize": "sog boling dedi",
+   "normalize_apostrophes_ascii": "‘Sog' bo'ling' dedi",
+   "normalize_apostrophes_unicode": "‘Sogʻ boʻlingʻ dedi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "‘",
+     null
+    ],
+    [
+     "Sogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "boʻling’",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "‘Sogʻ boʻling’ dedi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1108,
+    1105,
+    1110,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    28,
+    24,
+    36,
+    0,
+    12,
+    35,
+    21,
+    18,
+    23,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    30,
+    25,
+    16,
+    0,
+    12,
+    25,
+    22,
+    19,
+    24,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "Sog boling dedi",
+   "to_cyrillic": "‘Соғ бўлинғ деди",
+   "to_latin_1995": "‘Sogʻ boʻlingʻ dedi",
+   "to_latin_2026": "‘Soğ bölinğ dedi",
+   "validate_cyrillic": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Соғ"
+    ],
+    [
+     6,
+     14,
+     "latin-1995-word",
+     "бўлинғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     6,
+     14,
+     "mark-form",
+     "boʻlingʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Soğ"
+    ],
+    [
+     6,
+     14,
+     "latin-1995-word",
+     "bölinğ"
+    ]
+   ]
+  },
+  "c1314": {
+   "convert_from_cyrillic_to_cyrillic": "«'Sogʻ boʻlingʻ dedi»",
+   "convert_from_cyrillic_to_latin_1995": "«'Sogʻ boʻlingʻ dedi»",
+   "convert_from_cyrillic_to_latin_2026": "«'Soğ bölinğ dedi»",
+   "convert_from_latin_1995_to_cyrillic": "«'Соғ бўлинғ деди»",
+   "convert_from_latin_1995_to_latin_1995": "«'Sogʻ boʻlingʻ dedi»",
+   "convert_from_latin_1995_to_latin_2026": "«'Soğ bölinğ dedi»",
+   "convert_from_latin_2026_to_cyrillic": "«'Соғ бўлинғ деди»",
+   "convert_from_latin_2026_to_latin_1995": "«'Sogʻ boʻlingʻ dedi»",
+   "convert_from_latin_2026_to_latin_2026": "«'Sogʻ boʻlingʻ dedi»",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "«'Sogʻ boʻling' dedi»",
+   "fold_homoglyphs": "«'Sogʻ boʻling' dedi»",
+   "is_cyrillic": false,
+   "normalize": "sog boling dedi",
+   "normalize_apostrophes_ascii": "«'Sog' bo'ling' dedi»",
+   "normalize_apostrophes_unicode": "«'Sogʻ boʻlingʻ dedi»",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "«'",
+     null
+    ],
+    [
+     "Sogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "boʻling'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ],
+    [
+     "»",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "«'Sogʻ boʻling' dedi»",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1108,
+    1105,
+    1110,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    28,
+    24,
+    36,
+    0,
+    12,
+    35,
+    21,
+    18,
+    23,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    30,
+    25,
+    16,
+    0,
+    12,
+    25,
+    22,
+    19,
+    24,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "Sog boling dedi",
+   "to_cyrillic": "«'Соғ бўлинғ деди»",
+   "to_latin_1995": "«'Sogʻ boʻlingʻ dedi»",
+   "to_latin_2026": "«'Soğ bölinğ dedi»",
+   "validate_cyrillic": [
+    [
+     2,
+     6,
+     "latin-1995-word",
+     "Соғ"
+    ],
+    [
+     7,
+     15,
+     "latin-1995-word",
+     "бўлинғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     7,
+     15,
+     "mark-form",
+     "boʻlingʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     2,
+     6,
+     "latin-1995-word",
+     "Soğ"
+    ],
+    [
+     7,
+     15,
+     "latin-1995-word",
+     "bölinğ"
+    ]
+   ]
+  },
+  "c1315": {
+   "convert_from_cyrillic_to_cyrillic": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "convert_from_cyrillic_to_latin_1995": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "convert_from_cyrillic_to_latin_2026": "'Soğ bölinğ dedi.\n'Boğ' dedi",
+   "convert_from_latin_1995_to_cyrillic": "'Соғ бўлинғ деди.\n'Боғ' деди",
+   "convert_from_latin_1995_to_latin_1995": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "convert_from_latin_1995_to_latin_2026": "'Soğ bölinğ dedi.\n'Boğ' dedi",
+   "convert_from_latin_2026_to_cyrillic": "'Соғ бўлинғ деди.\n'Боғ' деди",
+   "convert_from_latin_2026_to_latin_1995": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "convert_from_latin_2026_to_latin_2026": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'Sogʻ boʻling' dedi.\n'Bogʻ' dedi",
+   "fold_homoglyphs": "'Sogʻ boʻling' dedi.\n'Bogʻ' dedi",
+   "is_cyrillic": false,
+   "normalize": "sog boling dedi bog dedi",
+   "normalize_apostrophes_ascii": "'Sog' bo'ling' dedi.\n'Bog'' dedi",
+   "normalize_apostrophes_unicode": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "Sogʻ",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "boʻling'",
+     "latin_1995"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ],
+    [
+     ".\n'",
+     null
+    ],
+    [
+     "Bogʻ",
+     "latin_1995"
+    ],
+    [
+     "' ",
+     null
+    ],
+    [
+     "dedi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "'Sogʻ boʻling' dedi.\n'Bogʻ' dedi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1111,
+    1103,
+    0,
+    1098,
+    1111,
+    1108,
+    1105,
+    1110,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105,
+    0,
+    1098,
+    1111,
+    1103,
+    0,
+    1100,
+    1101,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    28,
+    24,
+    36,
+    0,
+    12,
+    35,
+    21,
+    18,
+    23,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18,
+    0,
+    12,
+    24,
+    36,
+    0,
+    13,
+    14,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    30,
+    25,
+    16,
+    0,
+    12,
+    25,
+    22,
+    19,
+    24,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19,
+    0,
+    12,
+    25,
+    16,
+    0,
+    13,
+    14,
+    13,
+    19
+   ],
+   "to_ascii": "Sog boling dedi.\nBog dedi",
+   "to_cyrillic": "'Соғ бўлинғ деди.\n'Боғ' деди",
+   "to_latin_1995": "'Sogʻ boʻlingʻ dedi.\n'Bogʻ' dedi",
+   "to_latin_2026": "'Soğ bölinğ dedi.\n'Boğ' dedi",
+   "validate_cyrillic": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Соғ"
+    ],
+    [
+     6,
+     14,
+     "latin-1995-word",
+     "бўлинғ"
+    ],
+    [
+     22,
+     26,
+     "latin-1995-word",
+     "Боғ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     6,
+     14,
+     "mark-form",
+     "boʻlingʻ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     5,
+     "latin-1995-word",
+     "Soğ"
+    ],
+    [
+     6,
+     14,
+     "latin-1995-word",
+     "bölinğ"
+    ],
+    [
+     22,
+     26,
+     "latin-1995-word",
+     "Boğ"
+    ]
+   ]
+  },
+  "c1316": {
+   "convert_from_cyrillic_to_cyrillic": "Iași",
+   "convert_from_cyrillic_to_latin_1995": "Iași",
+   "convert_from_cyrillic_to_latin_2026": "Iaşi",
+   "convert_from_latin_1995_to_cyrillic": "Иаșи",
+   "convert_from_latin_1995_to_latin_1995": "Iași",
+   "convert_from_latin_1995_to_latin_2026": "Iaşi",
+   "convert_from_latin_2026_to_cyrillic": "Иаши",
+   "convert_from_latin_2026_to_latin_1995": "Iashi",
+   "convert_from_latin_2026_to_latin_2026": "Iaşi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Iași",
+   "fold_homoglyphs": "Iaşi",
+   "is_cyrillic": false,
+   "normalize": "iashi",
+   "normalize_apostrophes_ascii": "Iași",
+   "normalize_apostrophes_unicode": "Iași",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Iași",
+     "latin_2026"
+    ]
+   ],
+   "segments": [
+    [
+     "Iași",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1105,
+    1097,
+    1537,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    18,
+    11,
+    1537,
+    18
+   ],
+   "sort_key_latin_2026": [
+    19,
+    11,
+    31,
+    19
+   ],
+   "to_ascii": "Iashi",
+   "to_cyrillic": "Иаши",
+   "to_latin_1995": "Iashi",
+   "to_latin_2026": "Iaşi",
+   "validate_cyrillic": [
+    [
+     0,
+     4,
+     "latin-2026-word",
+     "Иаши"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "letter-form",
+     "Iashi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "letter-form",
+     "Iaşi"
+    ]
+   ]
+  },
+  "c1317": {
+   "convert_from_cyrillic_to_cyrillic": "Botoșani okrugi",
+   "convert_from_cyrillic_to_latin_1995": "Botoșani okrugi",
+   "convert_from_cyrillic_to_latin_2026": "Botoşani okrugi",
+   "convert_from_latin_1995_to_cyrillic": "Ботоșани округи",
+   "convert_from_latin_1995_to_latin_1995": "Botoșani okrugi",
+   "convert_from_latin_1995_to_latin_2026": "Botoşani okrugi",
+   "convert_from_latin_2026_to_cyrillic": "Ботошани округи",
+   "convert_from_latin_2026_to_latin_1995": "Botoshani okrugi",
+   "convert_from_latin_2026_to_latin_2026": "Botoşani okrugi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Botoșani okrugi",
+   "fold_homoglyphs": "Botoşani okrugi",
+   "is_cyrillic": false,
+   "normalize": "botoshani okrugi",
+   "normalize_apostrophes_ascii": "Botoșani okrugi",
+   "normalize_apostrophes_unicode": "Botoșani okrugi",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Botoșani",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "okrugi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Botoșani okrugi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1111,
+    1116,
+    1111,
+    1537,
+    1097,
+    1110,
+    1105,
+    0,
+    1111,
+    1107,
+    1114,
+    1117,
+    1103,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    12,
+    24,
+    29,
+    24,
+    1537,
+    11,
+    23,
+    18,
+    0,
+    24,
+    20,
+    27,
+    30,
+    16,
+    18
+   ],
+   "sort_key_latin_2026": [
+    12,
+    25,
+    33,
+    25,
+    31,
+    11,
+    24,
+    19,
+    0,
+    25,
+    21,
+    29,
+    34,
+    16,
+    19
+   ],
+   "to_ascii": "Botoshani okrugi",
+   "to_cyrillic": "Ботошани округи",
+   "to_latin_1995": "Botoshani okrugi",
+   "to_latin_2026": "Botoşani okrugi",
+   "validate_cyrillic": [
+    [
+     0,
+     8,
+     "latin-2026-word",
+     "Ботошани"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     8,
+     "letter-form",
+     "Botoshani"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     8,
+     "letter-form",
+     "Botoşani"
+    ]
+   ]
+  },
+  "c1318": {
+   "convert_from_cyrillic_to_cyrillic": "Köln va Toshkent",
+   "convert_from_cyrillic_to_latin_1995": "Köln va Toshkent",
+   "convert_from_cyrillic_to_latin_2026": "Köln va Toşkent",
+   "convert_from_latin_1995_to_cyrillic": "Кöлн ва Тошкент",
+   "convert_from_latin_1995_to_latin_1995": "Köln va Toshkent",
+   "convert_from_latin_1995_to_latin_2026": "Köln va Toşkent",
+   "convert_from_latin_2026_to_cyrillic": "Кўлн ва Тосҳкент",
+   "convert_from_latin_2026_to_latin_1995": "Koʻln va Tosʼhkent",
+   "convert_from_latin_2026_to_latin_2026": "Köln va Toshkent",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Köln va Toshkent",
+   "fold_homoglyphs": "Köln va Toshkent",
+   "is_cyrillic": false,
+   "normalize": "koln va toshkent",
+   "normalize_apostrophes_ascii": "Köln va Toshkent",
+   "normalize_apostrophes_unicode": "Köln va Toshkent",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Köln",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Toshkent",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Köln va Toshkent",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1107,
+    1246,
+    1108,
+    1110,
+    0,
+    1118,
+    1097,
+    0,
+    1116,
+    1111,
+    1115,
+    1104,
+    1107,
+    1101,
+    1110,
+    1116
+   ],
+   "sort_key_latin_1995": [
+    20,
+    1246,
+    21,
+    23,
+    0,
+    31,
+    11,
+    0,
+    29,
+    24,
+    37,
+    20,
+    14,
+    23,
+    29
+   ],
+   "sort_key_latin_2026": [
+    21,
+    26,
+    22,
+    24,
+    0,
+    35,
+    11,
+    0,
+    33,
+    25,
+    30,
+    18,
+    21,
+    14,
+    24,
+    33
+   ],
+   "to_ascii": "Koln va Toshkent",
+   "to_cyrillic": "Кўлн ва Тосҳкент",
+   "to_latin_1995": "Koʻln va Tosʼhkent",
+   "to_latin_2026": "Köln va Toshkent",
+   "validate_cyrillic": [
+    [
+     0,
+     4,
+     "latin-2026-word",
+     "Кўлн"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     4,
+     "latin-2026-word",
+     "Koʻln"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     8,
+     16,
+     "digraph",
+     "Toşkent"
+    ]
+   ]
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.12.3",

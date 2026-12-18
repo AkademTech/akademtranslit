@@ -9926,6 +9926,70 @@
     "latin_1995"
    ],
    "text": "1991-yil 1-sentabr"
+  },
+  {
+   "id": "c1311",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Sogʻ boʻl' dedi"
+  },
+  {
+   "id": "c1312",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Yaxshi boʻling' dedi"
+  },
+  {
+   "id": "c1313",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "‘Sogʻ boʻling’ dedi"
+  },
+  {
+   "id": "c1314",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "«'Sogʻ boʻling' dedi»"
+  },
+  {
+   "id": "c1315",
+   "tags": [
+    "closing-quote-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "'Sogʻ boʻling' dedi.\n'Bogʻ' dedi"
+  },
+  {
+   "id": "c1316",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Iași"
+  },
+  {
+   "id": "c1317",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Botoșani okrugi"
+  },
+  {
+   "id": "c1318",
+   "tags": [
+    "latin-1995-foreign-0.9.0b",
+    "latin_1995"
+   ],
+   "text": "Köln va Toshkent"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

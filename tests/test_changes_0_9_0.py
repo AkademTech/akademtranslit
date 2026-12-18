@@ -35,10 +35,11 @@ D. The JavaScript port has ``russian_spans``, ``skip_russian`` and
    ``convert_detailed`` (``js/test/changes-0.9.0.test.js``); the Python
    library is as 0.8.0 has them.
 
-E. The golden file: 10 new inputs (c1301-c1310, tagged ``names-0.9.0``,
-   ``closing-quote-0.9.0``, ``dates-0.9.0``) and the fields
-   ``convert_nodates_to_*``; on the 1300 inputs of 0.8.0, the fields differ
-   only where F says (``OLD_INPUTS_CHANGED``).
+E. The golden file: 18 new inputs (c1301-c1318, tagged ``names-0.9.0``,
+   ``closing-quote-0.9.0``, ``dates-0.9.0``, ``closing-quote-0.9.0b``,
+   ``latin-1995-foreign-0.9.0b``) and the fields ``convert_nodates_to_*``;
+   on the 1300 inputs of 0.8.0, the fields differ only where F and G say
+   (``OLD_INPUTS_CHANGED``).
 
 F. A quote pairs with its closing mark on its line: the rule of 0.8.0 for
    the mark after ``o`` or ``g`` at the end of a word, but instead of "the
@@ -431,7 +432,10 @@ def test_dates_takes_true_or_false(value):
 
 # --- E: the golden file ------------------------------------------------------------------------
 
-NEW_GOLDEN_TAGS = {"names-0.9.0": 5, "closing-quote-0.9.0": 3, "dates-0.9.0": 2}
+NEW_GOLDEN_TAGS = {
+    "names-0.9.0": 5, "closing-quote-0.9.0": 3, "dates-0.9.0": 2,
+    "closing-quote-0.9.0b": 5, "latin-1995-foreign-0.9.0b": 3,  # F and G
+}
 
 #: The fields that 0.9.0 adds.
 NODATES_FIELDS = {"convert_nodates_to_cyrillic", "convert_nodates_to_latin_1995", "convert_nodates_to_latin_2026"}
@@ -446,7 +450,7 @@ def _golden(name: str) -> dict:
 def test_the_new_golden_inputs():
     cases = _golden("inputs.json")["cases"]
     new = [case for case in cases if int(case["id"][1:]) > 1300]
-    assert [case["id"] for case in new] == [f"c{n}" for n in range(1301, 1311)]
+    assert [case["id"] for case in new] == [f"c{n}" for n in range(1301, 1319)]
     assert {tag: sum(tag in case["tags"] for case in new) for tag in NEW_GOLDEN_TAGS} == NEW_GOLDEN_TAGS
     assert all(len(case["tags"]) == 2 for case in new)
 
@@ -503,14 +507,34 @@ def test_the_quote_of_c1283():
     assert new["normalize_apostrophes_unicode"] == "bogʻ togʻ. 'Bu bog'"
 
 
-def test_the_new_inputs_differ_from_0_8_0_where_a_and_b_say():
+#: The fields that read the words of a Latin text with the closing quote (F): what the
+#: pairing changes on c1313 and c1315, where both words of a quote are read anew.
+READ_THE_WORDS = {
+    "convert_detailed_to_cyrillic", "convert_detailed_to_latin_1995", "convert_detailed_to_latin_2026",
+    "convert_fold_to_cyrillic", "convert_fold_to_latin_1995", "convert_fold_to_latin_2026",
+    "convert_from_latin_1995_to_cyrillic", "convert_from_latin_1995_to_latin_1995",
+    "convert_from_latin_1995_to_latin_2026", "convert_from_latin_2026_to_cyrillic",
+    "convert_from_latin_2026_to_latin_1995", "convert_from_latin_2026_to_latin_2026",
+    "normalize_apostrophes_ascii", "normalize_apostrophes_unicode", "to_cyrillic", "to_latin_1995",
+    "to_latin_2026", "validate_latin_1995", "validate_latin_2026",
+}
+#: c1311, 'Sogʻ boʻl' dedi: in latin_1995, gʻ and a closing ʻ after g are written alike.
+WRITTEN_ALIKE_IN_1995 = {
+    "convert_fold_to_latin_1995", "convert_from_latin_1995_to_latin_1995", "convert_from_latin_2026_to_latin_1995",
+    "convert_from_latin_2026_to_latin_2026", "normalize_apostrophes_unicode", "to_latin_1995", "validate_latin_1995",
+}
+
+
+def test_the_new_inputs_differ_from_0_8_0_where_the_changes_say():
     """On c1301-c1310, 0.9.0 differs from 0.8.0 only in what is written in
     Cyrillic from Latin, and in the Cyrillic suggestion of validate for a
     name in latin_2026 (c1304: Polşa); the homographs (c1305) and the dates
-    (c1309, c1310, C changes no default) not at all."""
+    (c1309, c1310, C changes no default) not at all. On c1311-c1315 (F) it
+    differs in the fields that read the words, on c1316-c1318 (G) only in
+    what is read from latin_1995."""
     old, new = _golden("golden-0.8.0.json"), _golden("golden-0.9.0.json")
     changed = {}
-    for n in range(1301, 1311):
+    for n in range(1301, 1319):
         case_id = f"c{n:04d}"
         a, b = old["results"][case_id], new["results"][case_id]
         fields = sorted(field for field in a if a[field] != b[field])
@@ -523,7 +547,22 @@ def test_the_new_inputs_differ_from_0_8_0_where_a_and_b_say():
     assert changed == {
         "c1301": cyrillic, "c1302": cyrillic, "c1303": cyrillic, "c1304": sorted(cyrillic + ["validate_cyrillic"]),
         "c1306": cyrillic, "c1307": cyrillic, "c1308": cyrillic,
+        # F: 'Sogʻ boʻl' dedi, 'Yaxshi boʻling' dedi, ‘Sogʻ boʻling’ dedi, in « », two lines.
+        "c1311": sorted(READ_THE_WORDS - WRITTEN_ALIKE_IN_1995),
+        "c1312": sorted(READ_THE_WORDS - {"normalize_apostrophes_ascii"}),
+        "c1313": sorted(READ_THE_WORDS),
+        "c1314": sorted(READ_THE_WORDS - {"normalize_apostrophes_ascii"}),
+        "c1315": sorted(READ_THE_WORDS),
+        # G: Iași, Botoșani okrugi, Köln va Toshkent.
+        "c1316": ["convert_from_latin_1995_to_cyrillic", "convert_from_latin_1995_to_latin_2026"],
+        "c1317": ["convert_from_latin_1995_to_cyrillic", "convert_from_latin_1995_to_latin_2026"],
+        "c1318": ["convert_from_latin_1995_to_cyrillic"],
     }
+    results = new["results"]
+    assert results["c1311"]["to_cyrillic"] == "'Соғ бўл' деди"
+    assert results["c1315"]["to_latin_2026"] == "'Soğ böling' dedi.\n'Boğ' dedi"
+    assert results["c1317"]["convert_from_latin_1995_to_cyrillic"] == "Botoșani округи"
+    assert results["c1317"]["to_cyrillic"] == "Ботошани округи"  # auto: as before
 
 
 def test_the_new_golden_fields():
