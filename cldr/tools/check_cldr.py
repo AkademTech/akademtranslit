@@ -5,7 +5,8 @@ Usage:
 
 GOLDEN_DIR holds ``inputs.json`` and ``golden-<version>.json`` from the
 AkademTranslit release (the ``golden/`` folder of the repository, or the
-release assets).
+release assets). Of several golden files, the one of the highest version is
+taken.
 
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
@@ -53,6 +54,28 @@ import akademtranslit as at
 HERE = Path(__file__).resolve().parent.parent
 FWD = icu.UTransDirection.FORWARD
 REV = icu.UTransDirection.REVERSE
+
+
+# golden-<version>.json, where the version is numbers with a dot between them.
+_GOLDEN_NAME_RE = re.compile(r"golden-([0-9]+(?:\.[0-9]+)*)\.json")
+
+
+def golden_version(path: Path) -> tuple[int, ...]:
+    """The version in the name of a golden file, as numbers, so that 0.10.0 is
+    after 0.9.0. A name without one stops the check: the file may be the one
+    that was meant."""
+    m = _GOLDEN_NAME_RE.fullmatch(path.name)
+    if not m:
+        raise SystemExit(f"{path}: not golden-<version>.json, with a version such as 0.10.0")
+    return tuple(int(number) for number in m.group(1).split("."))
+
+
+def newest_golden(golden_dir: Path) -> Path:
+    """The golden file of the highest version in ``golden_dir``."""
+    goldens = list(golden_dir.glob("golden-*.json"))
+    if not goldens:
+        raise SystemExit(f"no golden-<version>.json in {golden_dir}")
+    return max(goldens, key=golden_version)
 
 
 def load_rules(path: Path, tag: str) -> str:
@@ -223,8 +246,7 @@ def main() -> int:
     args = ap.parse_args()
 
     inputs = json.loads((args.golden_dir / "inputs.json").read_text(encoding="utf-8"))
-    goldens = sorted(args.golden_dir.glob("golden-*.json"))
-    golden = json.loads(goldens[-1].read_text(encoding="utf-8"))
+    golden = json.loads(newest_golden(args.golden_dir).read_text(encoding="utf-8"))
     if golden["library_version"] != at.__version__:
         raise SystemExit(f"golden {golden['library_version']} != installed {at.__version__}")
     results = golden["results"]

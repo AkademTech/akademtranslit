@@ -676,6 +676,9 @@ run and no install is needed.
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them).
+- The CLDR check: `test_check_cldr.py` (which golden file
+  `cldr/tools/check_cldr.py` takes; the check itself needs PyICU and is not
+  run by the tests).
 
 ## Build and release
 

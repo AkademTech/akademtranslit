@@ -93,8 +93,9 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
   table, such as the clicks `ǀ ǁ`) is a space, as before.
 - The accuracy measured by `tools/evaluate.py` is that of 0.5.0 (README,
   "Words the letters cannot tell").
-- The CLDR data (`cldr/`): not changed, and its check not run with the
-  0.10.0 golden vectors in this release (PyICU).
+- The CLDR data (`cldr/`): not changed, and its check, which has a fix (see
+  Development), not run with the 0.10.0 golden vectors in this release
+  (PyICU).
 
 ### JavaScript
 
@@ -120,6 +121,11 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
   1318 are unchanged. JS fixtures under their 0.10.0 names (`git mv`);
   `.gitleaks.toml` allows the trap fixture under that name.
 - The 0.9.0 test that read every golden input after c1300 reads c1301-c1318.
+- `cldr/tools/check_cldr.py` takes the golden file of the highest version,
+  compared as numbers. It took the last one by name, and `golden-0.9.0.json`
+  comes after `golden-0.10.0.json`. A name whose version it cannot read stops
+  it, and so does a folder without a golden file. `tests/test_check_cldr.py`
+  tests the choice, without PyICU.
 
 ## 0.9.0 — 2026-12-18
 
