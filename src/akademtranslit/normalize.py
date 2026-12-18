@@ -15,6 +15,9 @@ institution is spelled three ways in three different records:
 >>> normalize("Şoşimova") == normalize("Shoshimova") == normalize("Шошимова")
 True
 
+A letter that Uzbek does not have is folded to the ASCII letter nearest to it,
+not lost (0.10.0): see :func:`normalize`.
+
 **Out of scope.** Romanization-variant folding (``kh`` <-> ``x``,
 ``zh`` <-> ``j``, ``ye`` <-> ``e``), translation, and fuzzy or edit-distance
 matching are all deliberately excluded. Folding them here would collapse names
@@ -31,7 +34,7 @@ from .rules import _map_runs, cyrillic_word_to_latin_1995
 from .tables import APOSTROPHE_VARIANTS, CYRILLIC_FIRST, CYRILLIC_LAST, TURNED_COMMA, TUTUQ
 
 # Cyrillic bounds, U+0400-U+052F, as everywhere in the package. Anything in
-# this range that the table below does not cover is dropped rather than passed
+# this range that the tables below do not cover is dropped rather than passed
 # through, so a stray Old Church Slavonic letter cannot leak into a key.
 _CYRILLIC_LO = CYRILLIC_FIRST
 _CYRILLIC_HI = CYRILLIC_LAST
@@ -67,6 +70,44 @@ _LATIN_2026_FOLD = {
     "\u01d2": "o",  # o with caron
     "\u0219": "sh",  # s with comma below
 }
+
+# The letters of neighbouring Cyrillic alphabets that neither the transliterator
+# nor _CYRILLIC_FOLD has (0.10.0). normalize() folds them before fold_cyrillic,
+# which drops them, and whose own output does not change. With і ї є ј of
+# _CYRILLIC_FOLD and the Uzbek letters, these are all the letters of Karakalpak,
+# Kazakh, Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and Serbian. The
+# letters of other alphabets, and the historic ones, are dropped as before.
+_CYRILLIC_LETTERS = {
+    # Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir. ә ө ү ң are á ó ú ń in the
+    # Karakalpak Latin alphabet of 2016, and a' o' u' n' in the one of 1995.
+    "ә": "a", "ө": "o", "ү": "u", "ұ": "u", "ң": "n", "һ": "h",
+    "җ": "j", "ҙ": "z", "ҫ": "s", "ҡ": "q",
+    # Tajik.
+    "ӣ": "i", "ӯ": "u", "ҷ": "j",
+    # Ukrainian and Belarusian.
+    "ґ": "g",
+    # Serbian, as its Latin alphabet (đ lj nj ć dž) without the diacritics.
+    "ђ": "d", "љ": "lj", "њ": "nj", "ћ": "c", "џ": "dz",
+    # е and и with a grave accent: NFKC makes one letter of the two.
+    "ѐ": "e", "ѝ": "i",
+}
+
+# The Latin letters that NFKD does not take apart into an ASCII letter and a
+# mark (0.10.0); the others need no table.
+_LATIN_LETTERS = {
+    "ı": "i", "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d", "ð": "d",
+    "þ": "th", "ł": "l", "ħ": "h", "ŋ": "n", "ĸ": "k", "ŧ": "t",
+    # Azerbaijani, the same letter as the Cyrillic ә.
+    "ə": "a",
+}
+
+_CYRILLIC_LETTERS_TABLE = str.maketrans(_CYRILLIC_LETTERS)
+_LATIN_LETTERS_TABLE = str.maketrans(_LATIN_LETTERS)
+
+# The combining diacritical marks, which NFKD takes off a Latin letter. Not
+# U+034F COMBINING GRAPHEME JOINER: it is in the block, but it is an invisible
+# character, not a mark, and a space as the other invisible ones are.
+_DIACRITICS_RE = re.compile("[\u0300-\u034e\u0350-\u036f]")
 
 _MARKS = frozenset(APOSTROPHE_VARIANTS) | {TURNED_COMMA, TUTUQ}
 
@@ -122,6 +163,28 @@ def normalize(text: str) -> str:
     >>> normalize("Özbekiston  Respublikasi!")
     'ozbekiston respublikasi'
 
+    A letter that Uzbek does not have is not lost (0.10.0; before, it left a
+    gap, or a space that split the word): it becomes the ASCII letter nearest
+    to it. A Latin letter loses its diacritics (``é`` -> ``e``, ``ń`` -> ``n``)
+    or is in a table (``ı`` -> ``i``, ``ł`` -> ``l``, ``ß`` -> ``ss``), and so
+    are the Cyrillic letters of Karakalpak, Kazakh, Kyrgyz, Tatar, Bashkir,
+    Tajik, Ukrainian, Belarusian and Serbian (``ә`` -> ``a``, ``ң`` -> ``n``).
+    A Karakalpak word has one key in the Latin alphabet of 2016, in the one of
+    1995 and in Cyrillic:
+
+    >>> normalize("Jańalıqlar"), normalize("Jan'ali'qlar"), normalize("Жаңалықлар")
+    ('janaliqlar', 'janaliqlar', 'janaliqlar')
+    >>> normalize("José"), normalize("Łódź"), normalize("Straße")
+    ('jose', 'lodz', 'strasse')
+
+    but for the Cyrillic ``ў``, which is read as Uzbek, ``o``, where Karakalpak
+    has ``w``. So the key is wider than the word: ``José`` and ``Jose`` have
+    one. That is on purpose, as the key is for matching. The letters of the
+    2026 alphabet are read as Uzbek in any word: ``Işık`` gives ``ishik`` and
+    ``Çelik`` gives ``chelik``. Historic Cyrillic letters (``ѣ``, ``ѫ``), and
+    those of other alphabets than the ones above, are dropped, and letters of
+    other scripts are spaces, as before.
+
     Idempotent: ``normalize(normalize(x)) == normalize(x)``.
     """
     if not text or not text.strip():
@@ -132,13 +195,20 @@ def normalize(text: str) -> str:
     text = text.replace(_ACUTE_ACCENT, TUTUQ)
     text = unicodedata.normalize("NFKC", text)
     text = text.lower()
+    # A mark that NFKC leaves on its own -- the stress of то́шкент, the dot that
+    # İ has in lower case -- goes before the words are read: it splits none.
+    text = _DIACRITICS_RE.sub("", text)
     if is_cyrillic(text):
         # The words as 0.6.0 read them, quote marks included: the key does not
         # change in a patch release (ʼЕрʼ is still er).
         text = _map_runs(text, cyrillic_word_to_latin_1995)
     text = "".join(ch for ch in text if ch not in _MARKS)
     text = fold_latin_2026(text)
-    text = fold_cyrillic(text)
+    text = fold_cyrillic(text.translate(_CYRILLIC_LETTERS_TABLE))
+    # No Cyrillic is left, so NFKD cannot take й or ў apart; the Uzbek ş ç ğ ö
+    # are read by now, so it takes apart only the letters Uzbek does not have.
+    text = _DIACRITICS_RE.sub("", unicodedata.normalize("NFKD", text))
+    text = text.translate(_LATIN_LETTERS_TABLE)
     text = _NON_ALNUM_RE.sub(" ", text)
     return _WHITESPACE_RE.sub(" ", text).strip()
 

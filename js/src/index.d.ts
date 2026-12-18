@@ -303,7 +303,11 @@ export declare function toCyrillic(text: string, options?: LexiconOption & FoldO
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;
 
-/** The cross-script search key: lowercase Latin alphanumerics, single-spaced. Never shown. */
+/**
+ * The cross-script search key: lowercase Latin alphanumerics, single-spaced.
+ * Never shown. A letter that Uzbek does not have is the ASCII letter nearest
+ * to it (0.10.0).
+ */
 export declare function normalize(text: string): string;
 
 /**

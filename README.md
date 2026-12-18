@@ -478,6 +478,52 @@ and `ASCII_CAPITALS` in `tables.py`, change only in a major release.
 apostrophe style in use: all eight accepted marks (see below) give the same
 key, so `o'zbek`, `o’zbek`, `o´zbek` and `oʻzbek` all match.
 
+**Letters Uzbek does not have** (0.10.0). No letter of a name or of another
+language is lost: it becomes the ASCII letter nearest to it. A Latin letter
+loses its diacritics (`é` → `e`, `ń` → `n`, `ż` → `z`), and the letters that
+are not a base letter and a mark are in a table (`ı` → `i`, `ø` → `o`, `æ` →
+`ae`, `œ` → `oe`, `ß` → `ss`, `đ` and `ð` → `d`, `þ` → `th`, `ł` → `l`, `ə` →
+`a` and a few more). So are the Cyrillic letters of Karakalpak, Kazakh,
+Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and Serbian (`ә` → `a`,
+`ө` → `o`, `ү` → `u`, `ң` → `n`, `җ` → `j`, `љ` → `lj`). Before 0.10.0 such a
+letter left a gap or split the word: `Kraków` gave `krak w`, `Нөкис` `nkis`.
+A Karakalpak word now has one key in the Latin alphabet of 2016, in the one
+of 1995, written with apostrophes, and in Cyrillic:
+
+```python
+>>> normalize("Nókis"), normalize("No'kis"), normalize("Нөкис")
+('nokis', 'nokis', 'nokis')
+>>> normalize("Tiykarǵı"), normalize("Tiykarg'i'"), normalize("Тийкарғы")
+('tiykargi', 'tiykargi', 'tiykargi')
+>>> normalize("José"), normalize("Łódź"), normalize("Zürich")
+('jose', 'lodz', 'zurich')
+
+```
+
+- The one exception is the Cyrillic `ў`: it is the Uzbek letter, `o`, in any
+  text, while Karakalpak writes `w` for it in Latin (`жазыў` gives `jazio`,
+  `jazıw` gives `jaziw`). The key does not know the language of a text.
+- The key is wider than the word: `José` and `Jose` have one key, and so do
+  `Łódź` and `Lodz`. This is on purpose: the key is for matching. Compare the
+  texts themselves where the difference counts.
+- The letters of the 2026 alphabet are read as Uzbek in any word, as before:
+  `ş` is `sh`, `ç` `ch`, `ğ` `g` and `ö` `o`, so `Işık` gives `ishik` and
+  `Çelik` gives `chelik`.
+- A mark typed after a letter that has no form with it (the stress of
+  `то́шкент`) does not split the word: `toshkent`.
+- Historic Cyrillic letters (`ѣ`, `ѫ`) and the letters of other Cyrillic
+  alphabets (Chuvash `ӑ`, Altai `ӧ`) are dropped, and the letters of other
+  scripts are spaces, as before. `fold_cyrillic` does not change.
+
+```python
+>>> normalize("José") == normalize("Jose"), normalize("Işık"), normalize("жазыў")
+(True, 'ishik', 'jazio')
+
+```
+
+Keys stored by an earlier version differ for text with such letters: compute
+them again.
+
 Its output does not change in a patch release (see Versioning), so in 0.3.2
 it reads Cyrillic as 0.3.1 did. The word-final `ц` and the month names of
 0.3.2 are conversion rules only: `normalize("Марганец")` is still

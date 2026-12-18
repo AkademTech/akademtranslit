@@ -436,7 +436,11 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
 
 1. Empty or whitespace-only text gives `""`.
 2. U+00B4 becomes U+02BC (`ʼ`); NFKC would make it a space and an accent.
-3. NFKC, then lowercase.
+3. NFKC, then lowercase, and the combining diacritical marks that are left go
+   (`_DIACRITICS_RE`; 0.10.0): a stress mark, or the dot that `İ` has in
+   lower case. They go before the words are read, so that they split none.
+   U+034F, which is in the block but is invisible, stays, and is a space at
+   the end.
 4. If any character is in U+0400–U+052F, the words go through
    `cyrillic_word_to_latin_1995` with `map_words`, so the positional rules
    reach the key (`Чоршанбиев` gives `chorshanbiyev`). It is the 0.3.1
@@ -448,10 +452,24 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
 6. `fold_latin_2026`: `ş` → `sh`, `ç` → `ch`, `ğ` → `g`, `ö` → `o`, and the
    other input forms the same way (o with macron and o with caron → `o`, s
    with comma below → `sh`).
-7. `fold_cyrillic` maps leftover Cyrillic, such as letters of neighbouring
-   orthographies, and drops any other character in U+0400–U+052F.
-8. Every character other than `a`–`z` and `0`–`9` becomes a space; runs of
-   whitespace become one space, and the ends are stripped.
+7. `_CYRILLIC_LETTERS` (0.10.0) folds the letters of nine neighbouring
+   alphabets that step 8 would drop: Karakalpak, Kazakh, Kyrgyz, Tatar,
+   Bashkir, Tajik, Ukrainian, Belarusian, Serbian (`ә` → `a`, `ң` → `n`,
+   `љ` → `lj`). It is a table of its own because `fold_cyrillic` is public
+   and keeps its output.
+8. `fold_cyrillic` maps leftover Cyrillic and drops any other character in
+   U+0400–U+052F: the historic letters, and those of other alphabets.
+9. NFKD, and the diacritics go (0.10.0): `é` → `e`. After step 8, since NFKD
+   would take `й` and `ў` apart, and after step 6, so that `ş ç ğ ö` are
+   Uzbek letters. Then `_LATIN_LETTERS` folds the letters NFKD does not take
+   apart (`ı` → `i`, `ł` → `l`, `ß` → `ss`, `ə` → `a`).
+10. Every character other than `a`–`z` and `0`–`9` becomes a space; runs of
+    whitespace become one space, and the ends are stripped.
+
+The port has the same two tables (`CYRILLIC_LETTERS` and `LATIN_LETTERS` in
+`js/src/normalize.js`), compared with Python's in `js/test/api.test.js`, and
+the key of each letter of seven blocks is compared with Python's
+(`normalize.keys` in `tables-<version>.json`).
 
 Romanization variants (`kh`/`x`, `zh`/`j`) are not folded; the module
 docstring says why. The README ("Versioning") promises that `normalize`
@@ -629,7 +647,10 @@ run and no install is needed.
   0.3.0 code on random inputs), `test_changes_0_3_2.py` (0.3.2: Roman
   numerals, month names, dates and the word-final `ц`, each with its
   boundaries, the other direction, `source="auto"` and a protected span; the
-  golden inputs added for them; and that `normalize` keeps its key).
+  golden inputs added for them; and that `normalize` keeps its key), and so
+  on for each release; `test_changes_0_10_0.py` (0.10.0: `normalize` on the
+  letters Uzbek does not have, each letter of three Latin blocks and of both
+  tables as a property).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to

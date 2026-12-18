@@ -394,6 +394,13 @@ TRAPS = [
      + "'Toshkent bog" + chr(0x02BB) + chr(0x201D) + " (" + chr(0x2018) + "Yaxshi bo" + chr(0x02BB) + "ling"
      + chr(0x2019) + ") " + chr(0x02BB) + "Yaxshi bo" + chr(0x02BB) + "ling" + chr(0x02BB) + " dedi",
      "quotes paired on a line: after Pi and Ps; a closing ʻ after the same opening ʻ, several words"),
+    # 0.10.0: normalize() folds the letters Uzbek does not have.
+    ("j069", "то" + chr(0x0301) + "шкент ли" + chr(0x0301) + "ца е" + chr(0x0300) + " " + chr(0x0130) + "zmir a"
+     + chr(0x034F) + "b x" + chr(0x0304) + "y Qur" + chr(0x02BE) + "a" + chr(0x0304) + "n " + chr(0x1E9E) + " "
+     + chr(0x0140) + "a " + chr(0x0149) + "a " + chr(0x01FF) + " " + chr(0x1D400) + chr(0x0301) + "b "
+     + chr(0x04D8) + "к" + chr(0x0435) + " " + chr(0x0409) + "уб " + chr(0x04E6) + "zbek " + chr(0x046B) + "a "
+     + chr(0x04CF) + "a " + chr(0x1F600) + chr(0x0308) + "z",
+     "marks that do not compose (stress, the dot of İ, U+034F), letters NFKC writes as two, the fold tables"),
 ]
 
 
@@ -535,6 +542,22 @@ def jsonable(value):
     return value
 
 
+#: The blocks whose letters letter_keys() takes: Latin-1 Supplement to IPA
+#: Extensions, Cyrillic and Cyrillic Supplement, Latin Extended Additional.
+LETTER_BLOCKS = ((0x0080, 0x02AF), (0x0400, 0x052F), (0x1E00, 0x1EFF))
+
+
+def letter_keys() -> dict:
+    """``normalize`` of each letter of LETTER_BLOCKS between two ``x``: what the
+    key has for it, and whether it splits the word (0.10.0)."""
+    return {
+        chr(cp): lib.normalize(f"x{chr(cp)}x")
+        for first, last in LETTER_BLOCKS
+        for cp in range(first, last + 1)
+        if chr(cp).isalpha()
+    }
+
+
 def tables() -> dict:
     # By module name: the package's normalize() hides the module of that name.
     module = lambda name: importlib.import_module(f"akademtranslit.{name}")  # noqa: E731
@@ -578,6 +601,10 @@ def tables() -> dict:
         "normalize": {
             "_CYRILLIC_FOLD": jsonable(normalize._CYRILLIC_FOLD),
             "_LATIN_2026_FOLD": jsonable(normalize._LATIN_2026_FOLD),
+            # 0.10.0
+            "_CYRILLIC_LETTERS": jsonable(normalize._CYRILLIC_LETTERS),
+            "_LATIN_LETTERS": jsonable(normalize._LATIN_LETTERS),
+            "keys": letter_keys(),
         },
         "apostrophes": {"STYLES": jsonable(apostrophes.STYLES)},
         "detection": {
