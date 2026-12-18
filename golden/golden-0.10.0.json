@@ -125337,7 +125337,7 @@
    "fold_cyrillic": "zbekiston",
    "fold_homoglyphs": "Özbekiston",
    "is_cyrillic": true,
-   "normalize": "zbekiston",
+   "normalize": "ozbekiston",
    "normalize_apostrophes_ascii": "Ӧzbekiston",
    "normalize_apostrophes_unicode": "Ӧzbekiston",
    "russian_spans": [],

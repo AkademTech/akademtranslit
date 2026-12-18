@@ -6,24 +6,28 @@ A. ``normalize``: a letter that Uzbek does not have becomes the ASCII letter
    ``nkis``, and both are ``nokis`` now.
 
    * Latin: NFKD takes the diacritics off, and ``normalize._LATIN_LETTERS``
-     has the letters it does not take apart (``ı ø æ œ ß đ ð þ ł ħ ŋ ĸ ŧ ə``).
-     The letters of the 2026 alphabet, and their other input forms, are read
-     as Uzbek before that, as they were: ``ş`` is ``sh``, ``ç`` ``ch``.
-   * Cyrillic: ``normalize._CYRILLIC_LETTERS`` has the letters of Karakalpak,
-     Kazakh, Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and Serbian
-     that were lost. The historic letters, and those of other alphabets, are
+     has the letters it does not take apart (``ı ø æ œ ß đ ð þ ł ħ ŋ ĸ ŧ ə``,
+     and those of Latin Extended-B and IPA Extensions that an alphabet writes:
+     ``ɓ ɗ ƙ ɛ ɔ ʒ``...). The letters of the 2026 alphabet, and their other
+     input forms, are read as Uzbek before that, as they were: ``ş`` is
+     ``sh``, ``ç`` ``ch``.
+   * Cyrillic: the letters of every living alphabet. One that is a letter and
+     a mark is that letter (Chuvash ``ӑ``, Altai ``ӧ``), the others are in
+     ``normalize._CYRILLIC_LETTERS`` (``ә ң ӕ ҕ``). The historic letters are
      dropped as before; ``ў`` is the Uzbek letter, ``o``, in any text.
    * A combining mark that no letter takes (the stress of ``то́шкент``, the dot
-     that ``İ`` has in lower case) goes, and does not split the word.
+     that ``İ`` has in lower case) goes, and does not split the word; so do
+     the signs of romanization and of stress (``normalize._SIGNS``: ``Qurʾān``).
 
    A Karakalpak word has one key in the Latin alphabet of 2016, in the one of
    1995 (with apostrophes) and in Cyrillic. ``fold_cyrillic`` and every other
    function are as they were, and so are the keys of Uzbek words.
 
 B. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
-   ``normalize`` only, and only on the 17 Karakalpak inputs, c0936-c0952. 33
-   new inputs, c1319-c1351, tagged ``normalize-letters``: Karakalpak words in
-   the three alphabets, foreign names and words, Cyrillic of other languages.
+   ``normalize`` only, and only on 18 inputs: the 17 Karakalpak ones,
+   c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 33 new inputs, c1319-c1351,
+   tagged ``normalize-letters``: Karakalpak words in the three alphabets,
+   foreign names and words, Cyrillic of other languages.
 
 ``js/test/changes-0.10.0.test.js`` has the same tables for the JavaScript
 port.
@@ -38,7 +42,8 @@ from pathlib import Path
 
 import pytest
 
-from akademtranslit import fold_cyrillic, normalize
+from akademtranslit import convert, fold_cyrillic, normalize, normalize_apostrophes
+from akademtranslit.tables import APOSTROPHE_VARIANTS
 
 # By module name: the package's normalize() hides the module of that name.
 tables = importlib.import_module("akademtranslit.normalize")
@@ -100,6 +105,15 @@ FOREIGN = [
     ("cœur", "coeur"),
     ("Azərbaycan", "azarbaycan"),
     ("Đà Nẵng", "da nang"),
+    # Latin Extended-B and IPA Extensions.
+    ("Ɓamako", "bamako"),
+    ("bɔgɔlanfini", "bogolanfini"),  # Bambara
+    ("Eʋegbe", "evegbe"),  # Ewe
+    ("Fɔ̀ngbè", "fongbe"),  # Fon: ɔ and a grave accent do not compose
+    ("sääʹmǩiõll", "saamkioll"),  # Skolt Sami
+    ("ǯ Ǯ ʒ Ʒ", "z z z z"),  # NFKD makes ǯ an ʒ, which is in the table
+    ("Oƣuz", "oguz"),  # the Turkic Latin alphabets of the 1930s
+    ("Ⱪǝxⱪǝr", "kexker"),  # the Uyghur one of 1965-1982
     # The letters of the 2026 alphabet are read as Uzbek, as before.
     ("Işık", "ishik"),
     ("Çelik", "chelik"),
@@ -125,6 +139,34 @@ CYRILLIC_WORDS = [
     ("ґанок", "ganok"),  # Ukrainian
     ("Чернігів", "chernigiv"),
     ("Мінск", "minsk"),  # Belarusian
+    ("чӑваш", "chavash"),  # Chuvash
+    ("Ҫӗнӗ Шупашкар", "sene shupashkar"),
+    ("јаҥы кӧл", "jani kol"),  # Altai
+    ("чӱрек", "churek"),  # Khakas
+    ("өңнүк", "onnuk"),  # Tuvan
+    ("Аҕа дойду", "aga doydu"),  # Yakut
+    ("күһүн", "kuhun"),
+    ("ӱжара", "ujara"),  # Meadow Mari
+    ("ӹлӹмӓш", "ilimash"),  # Hill Mari
+    ("кӧч", "koch"),  # Komi
+    ("ӟеч ӝыт", "zech jit"),  # Udmurt
+    ("ӵукна", "chukna"),
+    ("Хөвсгөл", "xovsgol"),  # Mongolian
+    ("Улаан-Үдэ", "ulaan ude"),  # Buryat
+    ("җирһл", "jirhl"),  # Kalmyk
+    ("Дзӕуджыхъӕу", "dzaeudjixaeu"),  # Ossetian
+    ("Аԥсны", "apsni"),  # Abkhaz
+    ("Аҧсны", "apsni"),
+    ("Аҟәа", "aqaa"),
+    ("Гәдоуҭа", "gadouta"),
+    ("ѕвезда", "dzvezda"),  # Macedonian
+    ("куќа", "kuka"),
+    ("Соьлжа-ГӀала", "solja gala"),  # Chechen
+    ("мацӀ", "mats"),  # Avar
+    ("Ҝәнҹә", "ganja"),  # Azerbaijani
+    ("ӂер", "jer"),  # Moldovan
+    ("ԝәлат", "walat"),  # Kurdish
+    ("ӄораӈы", "qorani"),  # Chukchi
 ]
 
 # (Cyrillic, Latin, key): Serbian, the same key in both of its alphabets.
@@ -165,14 +207,53 @@ def test_a_mark_of_its_own_does_not_split_a_word():
     assert normalize("a\u034fb") == normalize("a\u00adb") == "a b"
 
 
+#: The half rings, the primes and the stress lines. U+02B9 PRIME is an
+#: apostrophe variant, so it went before 0.10.0 too.
+SIGNS = "\u02be\u02bf\u02b9\u02ba\u02c8\u02cc"
+
+
+def test_a_sign_goes_as_an_apostrophe_does():
+    assert set(SIGNS) == tables._SIGNS | {"\u02b9"}
+    assert not tables._SIGNS & tables._MARKS
+    assert normalize("Qurʾān") == "quran"
+    assert normalize("ʿAlī") == "ali"
+    assert normalize("Pʹyer") == "pyer"
+    assert normalize("obʺekt") == "obekt"
+    assert normalize("ˈToshˌkent") == "toshkent"
+    for sign in SIGNS:
+        # Alone, at each place of a word, in both scripts: what ʼ gives.
+        for text in ("_", "_olim_", "Qur_on", "Қур_он", "_салом_", "_Ер", "ма_ед", "ма_цал", "ис_ҳоқ", "_ _"):
+            assert normalize(text.replace("_", sign)) == normalize(text.replace("_", "ʼ")), (text, ascii(sign))
+        assert normalize(f"Қур{sign}он") == normalize("Қуръон") == "quron"
+
+
+def test_the_signs_are_as_they_were_in_every_other_function():
+    """Only U+02B9 is an apostrophe variant: the conversion reads it as ʼ, and
+    leaves the five signs of normalize() as they are."""
+    assert set(SIGNS) & set(APOSTROPHE_VARIANTS) == {"\u02b9"}
+    assert convert("ma\u02b9no", "latin_1995", "latin_1995") == normalize_apostrophes("ma\u02b9no") == "maʼno"
+    for sign in tables._SIGNS:
+        text = f"ma{sign}no"
+        assert convert(text, "latin_1995", "latin_1995") == normalize_apostrophes(text) == text
+
+
 # --- A: every letter, as a property -----------------------------------------------------------
 
-#: Latin-1 Supplement, Latin Extended-A, Latin Extended Additional.
-LATIN_BLOCKS = ((0x0080, 0x00FF), (0x0100, 0x017F), (0x1E00, 0x1EFF))
+#: Latin-1 Supplement, Latin Extended-A and Extended-B, Latin Extended Additional.
+LATIN_BLOCKS = ((0x0080, 0x00FF), (0x0100, 0x017F), (0x0180, 0x024F), (0x1E00, 0x1EFF))
 
-#: NFKC writes these as a letter and a sign that is no apostrophe, which is a
-#: space in the key: l and a middle dot, a and a half ring.
-WITH_A_SIGN = "Ŀŀẚ"
+#: NFKC writes these as l and a middle dot, which is a space in the key.
+WITH_A_SIGN = "Ŀŀ"
+
+#: Latin Extended-B and IPA Extensions: the blocks of which the table has the
+#: letters with a capital.
+TABLE_BLOCKS = ((0x0180, 0x024F), (0x0250, 0x02AF))
+
+#: But not these, with no one ASCII letter near them: tone letters, the glottal
+#: stop and ezh reversed, hwair, yogh, turned letters. They are a space, as
+#: before. ƛ and ɤ have a capital since Unicode 16 (Python 3.14, Node).
+NO_ASCII_LETTER = "ƅƨƽɂƹƕȝɒɥɯʇʌʞƛɤ"
+CLICKS = "ǀǁǂǃ"
 
 
 def _latin_letters() -> list:
@@ -191,7 +272,7 @@ TABLE_LETTERS = list(tables._LATIN_LETTERS) + list(tables._CYRILLIC_LETTERS)
 
 
 def test_every_letter_has_an_ascii_key_the_same_in_both_cases():
-    assert (len(LATIN_LETTERS), len(TABLE_LETTERS)) == (415, 35)
+    assert (len(LATIN_LETTERS), len(TABLE_LETTERS)) == (510, 128)
     for ch in LATIN_LETTERS + TABLE_LETTERS:
         key = normalize(ch)
         assert key and key.isascii() and key.isalpha() and key == key.lower(), ch
@@ -201,6 +282,22 @@ def test_every_letter_has_an_ascii_key_the_same_in_both_cases():
             assert normalize(f"x{ch}x") == f"x{key}x", ch
 
 
+def test_every_letter_that_an_alphabet_writes_is_kept():
+    """Latin Extended-B and IPA Extensions: each letter with a capital is one
+    word with the letters beside it, but the ones of NO_ASCII_LETTER."""
+    kept = 0
+    for first, last in TABLE_BLOCKS:
+        for ch in map(chr, range(first, last + 1)):
+            if ch.lower() == ch.upper() or ch.lower() in NO_ASCII_LETTER:
+                continue
+            key = normalize(f"x{ch}x")
+            assert key.isascii() and key.isalpha() and len(key) > 2, ch
+            kept += 1
+    assert kept == 205
+    for ch in NO_ASCII_LETTER + CLICKS:
+        assert normalize(f"x{ch}x") == "x x", ch
+
+
 def test_the_tables_hold_what_nothing_else_folds():
     for ch, base in tables._LATIN_LETTERS.items():
         assert ch == ch.lower() and base.isascii() and base.isalpha(), ch
@@ -208,10 +305,12 @@ def test_the_tables_hold_what_nothing_else_folds():
         assert ch not in tables._LATIN_2026_FOLD
     for ch, base in tables._CYRILLIC_LETTERS.items():
         assert ch == ch.lower() and base.isascii() and base.isalpha(), ch
+        assert unicodedata.normalize("NFD", ch) == ch
         assert ch not in tables._CYRILLIC_FOLD
 
 
-#: The alphabets whose letters the key keeps, in lower case.
+#: The alphabets whose letters the key keeps, in lower case. ҧ is the older form
+#: of the Abkhaz ԥ.
 CYRILLIC_ALPHABETS = {
     "Karakalpak": "аәбвгғдеёжзийкқлмнңоөпрстуүўфхҳцчшщъыьэюя",
     "Kazakh": "аәбвгғдеёжзийкқлмнңоөпрстуұүфхһцчшщъыіьэюя",
@@ -222,32 +321,73 @@ CYRILLIC_ALPHABETS = {
     "Ukrainian": "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя",
     "Belarusian": "абвгдеёжзійклмнопрстуўфхцчшыьэюя",
     "Serbian": "абвгдђежзијклљмнњопрстћуфхцчџш",
+    "Macedonian": "абвгдѓежзѕијклљмнњопрстќуфхцчџш",
+    "Chuvash": "аӑбвгдеёӗжзийклмнопрсҫтуӳфхцчшщъыьэюя",
+    "Altai": "абвгдјеёжзийклмнҥоӧпрстуӱфхцчшщъыьэюя",
+    "Khakas": "абвгғдеёжзиійклмнңоӧпрстуӱфхцчӌшщъыьэюя",
+    "Tuvan": "абвгдеёжзийклмнңоөпрстуүфхцчшщъыьэюя",
+    "Yakut": "абвгҕдеёжзийклмнҥоөпрсһтуүфхцчшщъыьэюя",
+    "Meadow Mari": "абвгдеёжзийклмнҥоӧпрстуӱфхцчшщъыьэюя",
+    "Hill Mari": "аӓбвгдеёжзийклмноӧпрстуӱфхцчшщъыӹьэюя",
+    "Komi": "абвгдеёжзиійклмноӧпрстуфхцчшщъыьэюя",
+    "Udmurt": "абвгдеёжӝзӟиӥйклмноӧпрстуфхцчӵшщъыьэюя",
+    "Mongolian": "абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя",
+    "Buryat": "абвгдеёжзийклмноөпрстуүфхһцчшщъыьэюя",
+    "Kalmyk": "аәбвгһдеёжҗзийклмнңоөпрстуүфхцчшщъыьэюя",
+    "Ossetian": "аӕбвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+    "Chechen": "абвгдеёжзийклмнопрстуфхцчшщъыьэюяӏ",
+    "Abkhaz": "абвгӷдежзӡикқҟлмнопԥҧрстҭуфхҳцҵчҷҽҿшыҩџьә",
+    "Azerbaijani": "абвгғдеәжзиыјкҝлмноөпрстуүфхһчҹш",
+    "Moldovan": "абвгдежӂзийклмнопрстуфхцчшыьэюя",
+    "Gagauz": "аӓбвгдеёжӂзийклмноӧпрстуӱфхцчшщъыьэюя",
+    "Kurdish": "абвгдеәжзийклмноӧпрстуфхһчшщьэԛԝ",
 }
+
+#: Letters of smaller alphabets, not the alphabets: Juhuri, and the languages of
+#: Siberia, the Far East and the North.
+OTHER_CYRILLIC_LETTERS = "ԧ" "ӄӈӊԩӎҏӆԓԯҋԑӻӽӿ" "ӛӫӭ"
+
+#: Signs: they give nothing, and do not split the word.
+CYRILLIC_SIGNS = "ъьӏҍ"
+
+#: What the key still drops: the letters of Church Slavonic and of Russian
+#: before 1918, and those of alphabets of the 19th century and the 1920s (Komi,
+#: Mordvin, Aleut, Chuvash, Ossetian).
+HISTORIC = "ѡѣѥѧѩѫѭѯѱѳѵѷѹѻѽѿҁ" "ԁԃԅԇԉԋԍԏ" "ԕԗԙ" "ԟ" "ԡԣ" "ԫԭ"
 
 
 @pytest.mark.parametrize("name", CYRILLIC_ALPHABETS)
 def test_the_letters_of_an_alphabet_are_kept(name):
-    for ch in CYRILLIC_ALPHABETS[name]:
+    assert len(set(CYRILLIC_ALPHABETS[name])) == len(CYRILLIC_ALPHABETS[name])
+    for ch in CYRILLIC_ALPHABETS[name] + OTHER_CYRILLIC_LETTERS:
         for letter in (ch, ch.upper()):
-            assert bool(normalize(letter)) == (ch not in "ъь"), letter
+            assert bool(normalize(letter)) == (ch not in CYRILLIC_SIGNS), letter
             assert " " not in normalize(f"x{letter}x"), letter
 
 
+def test_a_letter_with_a_mark_is_the_letter():
+    """ӑ is а and a breve. Not the letters that the Uzbek rules or
+    _CYRILLIC_FOLD read whole: й is y, not i."""
+    bases = tables._cyrillic_bases()
+    assert "".join(sorted(bases)) == "ѐѝѷӂӑӓӗӛӝӟӣӥӧӫӭӯӱӳӵӹ"
+    for ch, base in bases.items():
+        assert normalize(f"x{ch}x") == normalize(f"x{ch.upper()}x") == normalize(f"x{base}x"), ch
+    assert [normalize(ch) for ch in "йёўїѓќ"] == ["y", "yo", "o", "i", "g", "k"]
+
+
 def test_the_cyrillic_table_is_the_letters_of_those_alphabets():
-    letters = set("".join(CYRILLIC_ALPHABETS.values())) - set(tables._CYRILLIC_FOLD)
-    assert set(tables._CYRILLIC_LETTERS) == letters | {"ѐ", "ѝ"}
+    letters = set("".join(CYRILLIC_ALPHABETS.values()) + OTHER_CYRILLIC_LETTERS)
+    assert set(tables._CYRILLIC_LETTERS) == (
+        letters - set(tables._CYRILLIC_FOLD) - set(tables._cyrillic_bases()) - set(CYRILLIC_SIGNS)
+    )
 
 
-def test_the_other_cyrillic_letters_are_dropped_as_before():
-    """The historic ones (c0327: aѫb), and those of alphabets the table has not."""
-    dropped = []
-    for ch in map(chr, range(0x0400, 0x0530)):
-        low = ch.lower()
-        if not ch.isalpha() or low in tables._CYRILLIC_FOLD or low in tables._CYRILLIC_LETTERS:
-            continue
-        assert normalize(f"a{ch}b") == "ab", ch
-        dropped.append(ch)
-    assert set("ѡѣѥѧѩѫѭѯѱѳѵѷѹѻѽѿҁ") <= set(dropped)
+def test_the_historic_cyrillic_letters_are_dropped_as_before():
+    """c0327: aѫb. The whole list of what U+0400-U+052F has and the key has not."""
+    dropped = {
+        ch.lower() for ch in map(chr, range(0x0400, 0x0530)) if ch.isalpha() and normalize(f"a{ch}b") == "ab"
+    }
+    assert dropped == set(HISTORIC) | set(CYRILLIC_SIGNS)
 
 
 def test_fold_cyrillic_is_as_it_was():
@@ -278,6 +418,7 @@ OLD_INPUTS_CHANGED = {
     "c0950": ("ke", "ake"),  # áke
     "c0951": ("y", "uy"),  # úy
     "c0952": ("qo r", "qonir"),  # qońır
+    "c1188": ("zbekiston", "ozbekiston"),  # Ӧzbekiston, with a Cyrillic Ӧ
 }
 
 
@@ -285,7 +426,7 @@ def _golden(name: str) -> dict:
     return json.loads((REPO / "golden" / name).read_bytes().decode("utf-8"))
 
 
-def test_golden_0_10_0_is_0_9_0_but_for_17_keys():
+def test_golden_0_10_0_is_0_9_0_but_for_18_keys():
     old, new = _golden("golden-0.9.0.json"), _golden("golden-0.10.0.json")
     assert old["rules_version"] == new["rules_version"] == "uz-2026-alphabet+project-2026.12.6"
     changed = {}

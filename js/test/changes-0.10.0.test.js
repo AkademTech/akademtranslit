@@ -4,19 +4,21 @@
 // A. normalize(): a letter that Uzbek does not have becomes the ASCII letter
 //    nearest to it, where 0.9.0 left a gap (Cyrillic) or a space
 //    that split the word (Latin). Latin: NFKD without the marks, and
-//    LATIN_LETTERS; Cyrillic: CYRILLIC_LETTERS, the letters of Karakalpak,
-//    Kazakh, Kyrgyz, Tatar, Bashkir, Tajik, Ukrainian, Belarusian and
-//    Serbian. The historic letters and those of other alphabets are dropped
-//    as before, ў is the Uzbek letter, and foldCyrillic() is as it was.
-// B. The key of every letter of seven blocks, alone in a word, is Python's
+//    LATIN_LETTERS; Cyrillic: the letters of every living alphabet, one that
+//    is a letter and a mark as that letter, the others by CYRILLIC_LETTERS.
+//    The historic letters are dropped as before, ў is the Uzbek letter, and
+//    foldCyrillic() is as it was. The signs ʾ ʿ ʹ ʺ ˈ ˌ go as the apostrophes
+//    do (SIGNS).
+// B. The key of every letter of eight blocks, alone in a word, is Python's
 //    (the tables fixture, normalize.keys). The golden field normalize is
 //    checked in golden.test.js.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { VERSION, foldCyrillic, normalize } from "../src/index.js";
-import { CYRILLIC_FOLD, CYRILLIC_LETTERS, LATIN_2026_FOLD, LATIN_LETTERS } from "../src/normalize.js";
+import { VERSION, convert, foldCyrillic, normalize, normalizeApostrophes } from "../src/index.js";
+import { CYRILLIC_FOLD, CYRILLIC_LETTERS, LATIN_2026_FOLD, LATIN_LETTERS, SIGNS } from "../src/normalize.js";
+import { APOSTROPHE_VARIANTS } from "../src/tables.js";
 import { isCombining } from "../src/unicode.js";
 import { readFixture } from "./support.js";
 
@@ -78,6 +80,15 @@ const FOREIGN = [
   ["cœur", "coeur"],
   ["Azərbaycan", "azarbaycan"],
   ["Đà Nẵng", "da nang"],
+  // Latin Extended-B and IPA Extensions.
+  ["Ɓamako", "bamako"],
+  ["bɔgɔlanfini", "bogolanfini"],
+  ["Eʋegbe", "evegbe"],
+  ["Fɔ̀ngbè", "fongbe"],
+  ["sääʹmǩiõll", "saamkioll"],
+  ["ǯ Ǯ ʒ Ʒ", "z z z z"],
+  ["Oƣuz", "oguz"],
+  ["Ⱪǝxⱪǝr", "kexker"],
   // The letters of the 2026 alphabet are read as Uzbek, as before.
   ["Işık", "ishik"],
   ["Çelik", "chelik"],
@@ -103,6 +114,34 @@ const CYRILLIC_WORDS = [
   ["ґанок", "ganok"],
   ["Чернігів", "chernigiv"],
   ["Мінск", "minsk"],
+  ["чӑваш", "chavash"],
+  ["Ҫӗнӗ Шупашкар", "sene shupashkar"],
+  ["јаҥы кӧл", "jani kol"],
+  ["чӱрек", "churek"],
+  ["өңнүк", "onnuk"],
+  ["Аҕа дойду", "aga doydu"],
+  ["күһүн", "kuhun"],
+  ["ӱжара", "ujara"],
+  ["ӹлӹмӓш", "ilimash"],
+  ["кӧч", "koch"],
+  ["ӟеч ӝыт", "zech jit"],
+  ["ӵукна", "chukna"],
+  ["Хөвсгөл", "xovsgol"],
+  ["Улаан-Үдэ", "ulaan ude"],
+  ["җирһл", "jirhl"],
+  ["Дзӕуджыхъӕу", "dzaeudjixaeu"],
+  ["Аԥсны", "apsni"],
+  ["Аҧсны", "apsni"],
+  ["Аҟәа", "aqaa"],
+  ["Гәдоуҭа", "gadouta"],
+  ["ѕвезда", "dzvezda"],
+  ["куќа", "kuka"],
+  ["Соьлжа-ГӀала", "solja gala"],
+  ["мацӀ", "mats"],
+  ["Ҝәнҹә", "ganja"],
+  ["ӂер", "jer"],
+  ["ԝәлат", "walat"],
+  ["ӄораӈы", "qorani"],
 ];
 
 // [Cyrillic, Latin, key]: Serbian.
@@ -137,17 +176,57 @@ test("a mark of its own does not split a word", () => {
   assert.equal(normalize("a\u00ADb"), "a b");
 });
 
+test("a sign goes as an apostrophe does", () => {
+  assert.equal(normalize("Qurʾān"), "quran");
+  assert.equal(normalize("ʿAlī"), "ali");
+  assert.equal(normalize("Pʹyer"), "pyer");
+  assert.equal(normalize("obʺekt"), "obekt");
+  assert.equal(normalize("ˈToshˌkent"), "toshkent");
+  for (const sign of [...SIGNS, "\u02B9"]) {
+    // Alone, at each place of a word, in both scripts: what ʼ gives.
+    for (const text of ["_", "_olim_", "Qur_on", "Қур_он", "_салом_", "_Ер", "ма_ед", "ма_цал", "ис_ҳоқ", "_ _"]) {
+      assert.equal(normalize(text.replaceAll("_", sign)), normalize(text.replaceAll("_", "ʼ")), text);
+    }
+    assert.equal(normalize(`Қур${sign}он`), "quron");
+  }
+});
+
+test("the signs are as they were in every other function", () => {
+  for (const sign of SIGNS) {
+    assert.ok(!APOSTROPHE_VARIANTS.includes(sign));
+    const text = `ma${sign}no`;
+    assert.equal(convert(text, "latin_1995", "latin_1995"), text);
+    assert.equal(normalizeApostrophes(text), text);
+  }
+});
+
 // --- A: every letter, as a property -----------------------------------------------------
 
-/** Latin-1 Supplement, Latin Extended-A, Latin Extended Additional. */
+/** Latin-1 Supplement, Latin Extended-A and Extended-B, Latin Extended Additional. */
 const LATIN_BLOCKS = [
   [0x0080, 0x00ff],
   [0x0100, 0x017f],
+  [0x0180, 0x024f],
   [0x1e00, 0x1eff],
 ];
 
-// NFKC writes these as a letter and a sign that is a space in the key.
-const WITH_A_SIGN = "Ŀŀẚ";
+// NFKC writes these as l and a middle dot, which is a space in the key.
+const WITH_A_SIGN = "Ŀŀ";
+
+/** Latin Extended-B and IPA Extensions, whose letters with a capital are in the table. */
+const TABLE_BLOCKS = [
+  [0x0180, 0x024f],
+  [0x0250, 0x02af],
+];
+
+// But not these, with no one ASCII letter near them (ƛ and ɤ have a capital
+// since Unicode 16, in Node and not in Python 3.12), nor the clicks.
+const NO_ASCII_LETTER = "ƅƨƽɂƹƕȝɒɥɯʇʌʞƛɤ";
+const CLICKS = "ǀǁǂǃ";
+
+// What the key has nothing for: the signs, and the historic letters.
+const CYRILLIC_SIGNS = "ъьӏҍ";
+const HISTORIC = "ѡѣѥѧѩѫѭѯѱѳѵѷѹѻѽѿҁԁԃԅԇԉԋԍԏԕԗԙԟԡԣԫԭ";
 
 const latinLetters = LATIN_BLOCKS.flatMap(([first, last]) =>
   Array.from({ length: last - first + 1 }, (_, i) => String.fromCodePoint(first + i)),
@@ -159,7 +238,7 @@ const latinLetters = LATIN_BLOCKS.flatMap(([first, last]) =>
 
 test("every letter has an ASCII key, the same in both cases", () => {
   const tableLetters = [...LATIN_LETTERS.keys(), ...CYRILLIC_LETTERS.keys()];
-  assert.deepEqual([latinLetters.length, tableLetters.length], [415, 35]);
+  assert.deepEqual([latinLetters.length, tableLetters.length], [510, 128]);
   for (const ch of [...latinLetters, ...tableLetters]) {
     const key = normalize(ch);
     assert.match(key, /^[a-z]+$/u, ch);
@@ -170,6 +249,27 @@ test("every letter has an ASCII key, the same in both cases", () => {
   }
 });
 
+test("every letter that an alphabet writes is kept", () => {
+  for (const [first, last] of TABLE_BLOCKS) {
+    for (let cp = first; cp <= last; cp++) {
+      const ch = String.fromCodePoint(cp);
+      const lower = ch.toLowerCase();
+      if (lower === ch.toUpperCase() || NO_ASCII_LETTER.includes(lower)) continue;
+      assert.match(normalize(`x${ch}x`), /^x[a-z]+x$/u, ch);
+    }
+  }
+  for (const ch of NO_ASCII_LETTER + CLICKS) assert.equal(normalize(`x${ch}x`), "x x", ch);
+});
+
+test("only the signs and the historic letters of Cyrillic are dropped", () => {
+  const dropped = new Set();
+  for (let cp = 0x0400; cp <= 0x052f; cp++) {
+    const ch = String.fromCodePoint(cp);
+    if (/\p{L}/u.test(ch) && normalize(`a${ch}b`) === "ab") dropped.add(ch.toLowerCase());
+  }
+  assert.deepEqual([...dropped].sort(), [...(CYRILLIC_SIGNS + HISTORIC)].sort());
+});
+
 test("the tables hold what nothing else folds", () => {
   for (const [ch, base] of LATIN_LETTERS) {
     assert.match(base, /^[a-z]+$/u, ch);
@@ -178,6 +278,7 @@ test("the tables hold what nothing else folds", () => {
   }
   for (const [ch, base] of CYRILLIC_LETTERS) {
     assert.match(base, /^[a-z]+$/u, ch);
+    assert.equal(ch.normalize("NFD"), ch);
     assert.ok(!CYRILLIC_FOLD.has(ch), ch);
     // foldCyrillic() still drops them: normalize() folds them by itself.
     assert.equal(foldCyrillic(`a${ch}b`), "ab", ch);

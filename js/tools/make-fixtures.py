@@ -542,9 +542,9 @@ def jsonable(value):
     return value
 
 
-#: The blocks whose letters letter_keys() takes: Latin-1 Supplement to IPA
-#: Extensions, Cyrillic and Cyrillic Supplement, Latin Extended Additional.
-LETTER_BLOCKS = ((0x0080, 0x02AF), (0x0400, 0x052F), (0x1E00, 0x1EFF))
+#: The blocks whose letters letter_keys() takes: Latin-1 Supplement to Spacing
+#: Modifier Letters, Cyrillic and Cyrillic Supplement, Latin Extended Additional.
+LETTER_BLOCKS = ((0x0080, 0x02FF), (0x0400, 0x052F), (0x1E00, 0x1EFF))
 
 
 def letter_keys() -> dict:
@@ -604,6 +604,7 @@ def tables() -> dict:
             # 0.10.0
             "_CYRILLIC_LETTERS": jsonable(normalize._CYRILLIC_LETTERS),
             "_LATIN_LETTERS": jsonable(normalize._LATIN_LETTERS),
+            "_SIGNS": jsonable(normalize._SIGNS),
             "keys": letter_keys(),
         },
         "apostrophes": {"STYLES": jsonable(apostrophes.STYLES)},
