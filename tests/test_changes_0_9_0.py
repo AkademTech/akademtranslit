@@ -252,7 +252,9 @@ def test_build_lexicon_step_9_takes_the_20(tmp_path):
     assert [latin for latin, _ in names if latin in NAMES_0_9_0] == list(NAMES_0_9_0)
     head = "# names\nlatin_1995\tcyrillic\tsource\n"
     path = tmp_path / "names.tsv"
-    path.write_text(head + "Şveys\tШвейц\tx\n", encoding="utf-8")
+    # Bytes: in text mode Windows would write \r\n, and the file is read with
+    # newline="\n", as the files of the repository are.
+    path.write_bytes((head + "Şveys\tШвейц\tx\n").encode("utf-8"))
     with pytest.raises(ValueError, match="does not come back"):
         bl.read_names(path, table)
 
