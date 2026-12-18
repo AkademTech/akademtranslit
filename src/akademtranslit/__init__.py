@@ -57,6 +57,7 @@ from .rules import (
     cyrillic_word_to_latin_1995,
     dates,
     e_prefix,
+    foreign_in_latin_1995,
     foreign_word,
     is_roman_numeral,
     latin_1995_word_to_2026,
@@ -707,7 +708,10 @@ def _convert_text(
     :class:`Protect` and ``table`` a :class:`~akademtranslit.lexicon.Lexicon`
     or ``None``. ``keep_foreign`` keeps a word with a letter that Uzbek Latin
     does not have (:func:`~akademtranslit.rules.foreign_word`: ``c``, ``w``,
-    ``ó``...), read as Latin, as it is (0.5.0); :func:`validate` passes
+    ``ó``...), read as Latin, as it is (0.5.0), and, when ``source`` is
+    ``latin_1995``, a word with a letter the 1995 alphabet has not
+    (:func:`~akademtranslit.rules.foreign_in_latin_1995`: ``ö ğ ş ç``, o with
+    macron, o with caron, s with comma below; 0.9.0); :func:`validate` passes
     ``False``, and so suggests what it suggested before. ``fold`` runs
     :func:`fold_homoglyphs` on the text between the protected spans, and
     ``skip_russian`` keeps the passages of :func:`russian_spans` as they are
@@ -750,6 +754,16 @@ def _convert_text(
     # word (0.9.0).
     closing = source != CYRILLIC
     closing_marks = closing and to_cyrillic
+    # Read from latin_1995 (not auto), a word with a letter the 1995 alphabet has
+    # not -- ö ğ ş ç and their other forms -- is foreign too (0.9.0).
+    not_1995 = source == LATIN_1995
+
+    def _foreign(word: str, script: str) -> bool:
+        """True if ``word``, read in ``script``, comes out as it is: it is
+        read as Latin and is foreign (keep_foreign)."""
+        if not keep_foreign or script == CYRILLIC:
+            return False
+        return foreign_word(word) or (not_1995 and foreign_in_latin_1995(word))
 
     def _word(match, numeral: bool) -> tuple:
         """``(output, ruled)``: the word converted, and whether the rules
@@ -773,12 +787,13 @@ def _convert_text(
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
                 return suffixed[0] + map_word(suffixed[1], transforms[script]), False
-            if keep_foreign and foreign_word(word):
+            if _foreign(word, script):
                 return word, False
             return month_soft_sign(word, map_word(word, transforms[script])), True
-        if keep_foreign and script != CYRILLIC and foreign_word(word):
+        if _foreign(word, script):
             # A word with c, w or another letter Uzbek does not have, read
-            # as Latin, is not Uzbek (0.5.0).
+            # as Latin, is not Uzbek (0.5.0); nor, read from latin_1995, one
+            # with a letter the 1995 alphabet has not (0.9.0).
             return word, False
         return map_word(word, transforms[script]), True
 
@@ -836,7 +851,7 @@ def _convert_text(
     def _other_reading(word: str, script: str) -> str:
         """``word`` converted as one word read in ``script``, as _word's
         rules and table convert it: the reading of a closing quote as oʻ."""
-        if script != CYRILLIC and keep_foreign and foreign_word(word):
+        if _foreign(word, script):
             return word
         converted = map_word(word, transforms[script])
         return month_soft_sign(word, converted) if to_cyrillic and script != CYRILLIC else converted

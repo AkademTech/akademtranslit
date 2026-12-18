@@ -7884,7 +7884,7 @@
   "c0280": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -7896,11 +7896,11 @@
       "Chorshanbiyev"
      ]
     ],
-    "result": "Çorşanbiyev"
+    "result": "Çorshanbiyev"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -7912,7 +7912,7 @@
       "Chorshanbiyev"
      ]
     ],
-    "result": "Çorşanbiyev"
+    "result": "Çorshanbiyev"
    }
   },
   "c0281": {
@@ -9222,7 +9222,7 @@
   "c0328": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -9234,11 +9234,11 @@
       "Oʻzbekiston"
      ]
     ],
-    "result": "Özbekiston"
+    "result": "Ōzbekiston"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -9250,7 +9250,7 @@
       "Oʻzbekiston"
      ]
     ],
-    "result": "Özbekiston"
+    "result": "Ōzbekiston"
    }
   },
   "c0329": {
@@ -30616,7 +30616,7 @@
   "c1077": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30628,11 +30628,11 @@
       "oʻ"
      ]
     ],
-    "result": "ö"
+    "result": "ō"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30644,13 +30644,13 @@
       "oʻ"
      ]
     ],
-    "result": "ö"
+    "result": "ō"
    }
   },
   "c1078": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30662,11 +30662,11 @@
       "oʻ"
      ]
     ],
-    "result": "ö"
+    "result": "ǒ"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30678,13 +30678,13 @@
       "oʻ"
      ]
     ],
-    "result": "ö"
+    "result": "ǒ"
    }
   },
   "c1079": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30696,11 +30696,11 @@
       "Oʻ"
      ]
     ],
-    "result": "Ö"
+    "result": "Ō"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30712,13 +30712,13 @@
       "Oʻ"
      ]
     ],
-    "result": "Ö"
+    "result": "Ō"
    }
   },
   "c1080": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30730,11 +30730,11 @@
       "Oʻ"
      ]
     ],
-    "result": "Ö"
+    "result": "Ǒ"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30746,13 +30746,13 @@
       "Oʻ"
      ]
     ],
-    "result": "Ö"
+    "result": "Ǒ"
    }
   },
   "c1081": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30764,11 +30764,11 @@
       "oʻrdak"
      ]
     ],
-    "result": "ördak"
+    "result": "ōrdak"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30780,13 +30780,13 @@
       "oʻrdak"
      ]
     ],
-    "result": "ördak"
+    "result": "ōrdak"
    }
   },
   "c1082": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30798,11 +30798,11 @@
       "oʻrdak"
      ]
     ],
-    "result": "ördak"
+    "result": "ǒrdak"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30814,13 +30814,13 @@
       "oʻrdak"
      ]
     ],
-    "result": "ördak"
+    "result": "ǒrdak"
    }
   },
   "c1083": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30832,11 +30832,11 @@
       "OʻRDAK"
      ]
     ],
-    "result": "ÖRDAK"
+    "result": "ŌRDAK"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30848,13 +30848,13 @@
       "OʻRDAK"
      ]
     ],
-    "result": "ÖRDAK"
+    "result": "ŌRDAK"
    }
   },
   "c1084": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30866,11 +30866,11 @@
       "Oʻzbekiston"
      ]
     ],
-    "result": "Özbekiston"
+    "result": "Ǒzbekiston"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -30882,7 +30882,7 @@
       "Oʻzbekiston"
      ]
     ],
-    "result": "Özbekiston"
+    "result": "Ǒzbekiston"
    }
   },
   "c1085": {
@@ -32340,7 +32340,7 @@
   "c1139": {
    "protect": {
     "words": 2,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -32358,11 +32358,11 @@
       "oʻrdak"
      ]
     ],
-    "result": "Тошкент ördak"
+    "result": "Тошкент ōrdak"
    },
    "no_protect": {
     "words": 2,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -32380,7 +32380,7 @@
       "oʻrdak"
      ]
     ],
-    "result": "Тошкент ördak"
+    "result": "Тошкент ōrdak"
    }
   },
   "c1140": {
@@ -33485,7 +33485,7 @@
   "c1181": {
    "protect": {
     "words": 3,
-    "changed": 2,
+    "changed": 1,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -33497,11 +33497,11 @@
       "Toʻkyoʻ"
      ]
     ],
-    "result": "Toşkent va Tökyö"
+    "result": "Toşkent va Tōkyō"
    },
    "no_protect": {
     "words": 3,
-    "changed": 2,
+    "changed": 1,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -33513,7 +33513,7 @@
       "Toʻkyoʻ"
      ]
     ],
-    "result": "Toşkent va Tökyö"
+    "result": "Toşkent va Tōkyō"
    }
   },
   "c1182": {
@@ -33749,7 +33749,7 @@
   "c1187": {
    "protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -33761,11 +33761,11 @@
       "Toshkent"
      ]
     ],
-    "result": "Toşkent"
+    "result": "Toșkent"
    },
    "no_protect": {
     "words": 1,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": false,
     "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -33777,7 +33777,7 @@
       "Toshkent"
      ]
     ],
-    "result": "Toşkent"
+    "result": "Toșkent"
    }
   },
   "c1188": {

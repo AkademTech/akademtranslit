@@ -10,6 +10,7 @@ import {
   CYRILLIC_TO_LATIN_1995,
   CYRILLIC_VOWELS,
   LATIN_1995,
+  LATIN_1995_ALPHABET,
   LATIN_1995_TO_2026_STEPS,
   LATIN_2026,
   LATIN_1995_TO_CYRILLIC,
@@ -1155,6 +1156,29 @@ export function foreignWord(word) {
   if (FOREIGN_LETTER_RE.test(word)) return true;
   if (ASCII_ONLY_RE.test(word)) return false;
   for (const ch of word) if (!UZBEK_LATIN_LETTERS.has(ch) && isLatinLetter(ch)) return true;
+  return false;
+}
+
+/**
+ * The letters of UZBEK_LATIN_LETTERS that the 1995 Latin alphabet has not
+ * (0.9.0): the 2026 letters ö ğ ş ç and their other input forms, in both cases.
+ * As rules.py's NOT_LATIN_1995_LETTERS.
+ */
+export const NOT_LATIN_1995_LETTERS = Object.freeze(
+  new Set([
+    ...bothCases(LATIN_2026_ALPHABET.filter((letter) => !LATIN_1995_ALPHABET.includes(letter))),
+    ...bothCases(LATIN_2026_INPUT_ALIASES.map(([alias]) => alias)),
+  ]),
+);
+
+/**
+ * True if ``word`` has a letter of NOT_LATIN_1995_LETTERS. Read from
+ * latin_1995 (not "auto"), such a word is foreign and comes out of convert()
+ * as it is, whatever the target (0.9.0): Iași, Şiret, Tōkyō, Köln. See
+ * rules.py, foreign_in_latin_1995.
+ */
+export function foreignInLatin1995(word) {
+  for (const ch of word) if (NOT_LATIN_1995_LETTERS.has(ch)) return true;
   return false;
 }
 

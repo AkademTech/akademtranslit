@@ -52,6 +52,17 @@ F. A quote pairs with its closing mark on its line: the rule of 0.8.0 for
    ``normalize_apostrophes``, ``migration_report``, the spelling
    suggestions and ``convert_detailed`` read the words so too. Golden: c1283.
 
+G. Read from ``latin_1995`` (``source="latin_1995"``, not ``"auto"``), a
+   word with a letter that the 1995 alphabet has not -- ``ö ğ ş ç`` or
+   their other input forms ``ō ǒ ș``, in either case
+   (``rules.NOT_LATIN_1995_LETTERS``) -- is foreign and comes out as it is,
+   as ``Călărași`` with ``ă`` did before: ``Iași``, ``Toşkent``, ``Köln va
+   Toshkent`` -> ``Köln ва Тошкент`` (0.8.0: ``Иаșи``, ``Тоşкент``, ``Кöлн
+   ва Тошкент``). ``auto`` and ``latin_2026`` read such a word as
+   ``latin_2026``, as before; ``validate``, ``word_class`` and the other
+   functions that classify words are as they were. Golden: the 74 inputs of
+   ``FOREIGN_IN_1995`` among c0001-c1300, and c1304.
+
 ``js/test/changes-0.9.0.test.js`` has the same tables for the JavaScript
 port.
 """
@@ -65,9 +76,12 @@ import pytest
 from akademtranslit import (
     CYRILLIC,
     LATIN_1995,
+    LATIN_1995_ALPHABET,
     LATIN_2026,
+    LATIN_2026_ALPHABET,
     convert,
     convert_detailed,
+    detect_script,
     migration_report,
     normalize_apostrophes,
     to_cyrillic,
@@ -77,11 +91,17 @@ from akademtranslit import (
 from akademtranslit.lexicon import Lexicon, builtin
 from akademtranslit.rules import (
     CYRILLIC_CLOSING_MARKS,
+    LATIN_2026_WORD,
+    NOT_LATIN_1995_LETTERS,
     QUOTE_MARKS,
     QUOTE_PAIRS,
+    UZBEK_LATIN_LETTERS,
     _closing_quote,
     _words,
     cyrillic_closing_mark,
+    foreign_in_latin_1995,
+    foreign_word,
+    word_class,
 )
 
 REPO = Path(__file__).resolve().parent.parent
@@ -431,18 +451,33 @@ def test_the_new_golden_inputs():
     assert all(len(case["tags"]) == 2 for case in new)
 
 
+#: G: the inputs of 0.8.0 with a letter that the 1995 alphabet has not, on which
+#: convert_from_latin_1995_to_cyrillic or _to_latin_2026 differs: the word comes out as
+#: the input has it (boğbon, 0.8.0 боğбон; to latin_2026 Ōzbekiston, 0.8.0 Özbekiston).
+FOREIGN_IN_1995 = (
+    "c0257", "c0258", "c0261", "c0262", "c0265", "c0266", "c0269", "c0270", "c0273", "c0274",
+    "c0275", "c0279", "c0280", "c0283", "c0292", "c0299", "c0302", "c0313", "c0324", "c0328",
+    "c0336", "c0453", "c0466", "c0580", "c0581", "c0636", "c0652", "c0653", "c0719", "c0722",
+    "c0723", "c0726", "c0729", "c0733", "c0737", "c0739", "c0740", "c0742", "c0743", "c0871",
+    "c1069", "c1070", "c1071", "c1072", "c1073", "c1074", "c1075", "c1076", "c1077", "c1078",
+    "c1079", "c1080", "c1081", "c1082", "c1083", "c1084", "c1086", "c1087", "c1088", "c1089",
+    "c1090", "c1091", "c1092", "c1103", "c1139", "c1173", "c1174", "c1180", "c1181", "c1182",
+    "c1187", "c1196", "c1221", "c1250",
+)
+
 #: The inputs of 0.8.0 (c0001-c1300) on which 0.9.0 differs from it, each with why.
 OLD_INPUTS_CHANGED = {
     # F: the quote that opens at 'Bu closes at the mark after bog; bog' tog' have no
     # quote before them on the line and keep gʻ.
     "c1283": "F: bog' tog'. 'Bu bog' -- the quote pairs with its closing mark",
+    **dict.fromkeys(FOREIGN_IN_1995, "G: from latin_1995, a word with a letter 1995 has not is foreign"),
 }
 
 
 def test_golden_0_9_0_is_0_8_0_on_the_old_inputs():
     """The 37 fields of 0.8.0 on c0001-c1300: no change from A, B and C; F and G
-    change the inputs of OLD_INPUTS_CHANGED, and no other. The new inputs and the
-    3 new fields are where 0.9.0 differs otherwise."""
+    change the inputs of OLD_INPUTS_CHANGED, and no other, G only the fields read from
+    latin_1995. The new inputs and the 3 new fields are where 0.9.0 differs otherwise."""
     old, new = _golden("golden-0.8.0.json"), _golden("golden-0.9.0.json")
     assert (old["rules_version"], new["rules_version"]) == (
         "uz-2026-alphabet+project-2026.12.5", "uz-2026-alphabet+project-2026.12.6"
@@ -451,8 +486,11 @@ def test_golden_0_9_0_is_0_8_0_on_the_old_inputs():
     for n in range(1, 1301):
         case_id = f"c{n:04d}"
         row = new["results"][case_id]
-        if {field: row[field] for field in old["results"][case_id]} != old["results"][case_id]:
+        fields = [field for field, value in old["results"][case_id].items() if row[field] != value]
+        if fields:
             changed.append(case_id)
+        if case_id in FOREIGN_IN_1995:
+            assert set(fields) <= {"convert_from_latin_1995_to_cyrillic", "convert_from_latin_1995_to_latin_2026"}, case_id
     assert changed == sorted(OLD_INPUTS_CHANGED)
     fields = set(next(iter(new["results"].values())))
     assert fields - set(next(iter(old["results"].values()))) == NODATES_FIELDS
@@ -627,3 +665,75 @@ def test_the_pairing_takes_linear_time():
     for text in texts:
         assert _closing_quote(text, len(text) - 4, len(text))
     assert time.perf_counter() - start < 1
+
+
+# --- G: from latin_1995, a word with a letter the 1995 alphabet has not is foreign --------------
+
+# (text, Cyrillic, latin_2026), from latin_1995.
+FOREIGN_TO_1995 = [
+    ("Iași", "Iași", "Iași"),
+    ("Botoșani okrugi", "Botoșani округи", "Botoșani okrugi"),
+    ("Şiret", "Şiret", "Şiret"),
+    ("Toşkent", "Toşkent", "Toşkent"),
+    ("Tōkyō", "Tōkyō", "Tōkyō"),
+    ("Köln va Toshkent", "Köln ва Тошкент", "Köln va Toşkent"),
+    ("Köln-Toshkent, Buxoro", "Köln-Тошкент, Бухоро", "Köln-Toşkent, Buxoro"),
+    ("Toşkentda va oʻzbek", "Toşkentda ва ўзбек", "Toşkentda va özbek"),
+    ("Călărași va Iași", "Călărași ва Iași", "Călărași va Iași"),  # ă: foreign since 0.5.0
+]
+
+
+@pytest.mark.parametrize("text, cyrillic, latin_2026", FOREIGN_TO_1995)
+def test_a_word_with_a_letter_1995_has_not_is_foreign(text, cyrillic, latin_2026):
+    assert convert(text, LATIN_1995, CYRILLIC) == cyrillic
+    assert convert(text, LATIN_1995, CYRILLIC, lexicon=False) == cyrillic
+    assert convert(text, LATIN_1995, LATIN_2026) == latin_2026
+    assert convert(text, "uz-Latn-1995", CYRILLIC) == cyrillic  # the tag for latin_1995
+    words = convert_detailed(text, LATIN_1995, CYRILLIC)
+    assert "".join(w.result for w in words) == cyrillic
+    for w in words:
+        if any(ch in NOT_LATIN_1995_LETTERS for ch in w.source):
+            assert (w.result, w.alternatives) == (w.source, ())
+
+
+def test_the_letters_1995_has_not():
+    import akademtranslit
+
+    assert NOT_LATIN_1995_LETTERS == frozenset("öğşçÖĞŞÇ" "\u014d\u01d2\u0219\u014c\u01d1\u0218")
+    assert NOT_LATIN_1995_LETTERS == akademtranslit._REFORM_LETTERS
+    assert NOT_LATIN_1995_LETTERS < UZBEK_LATIN_LETTERS
+    assert {ch for ch in NOT_LATIN_1995_LETTERS if ch in LATIN_2026_ALPHABET} == (
+        set(LATIN_2026_ALPHABET) - set(LATIN_1995_ALPHABET)
+    )
+    assert foreign_in_latin_1995("Toşkent") and foreign_in_latin_1995("IAȘI")
+    assert not foreign_in_latin_1995("Toshkent") and not foreign_in_latin_1995("Călăraşi"[:6])
+    assert not foreign_word("Iași") and foreign_word("Călărași")  # foreign_word is as it was
+
+
+def test_auto_and_latin_2026_read_such_a_word_as_before():
+    assert to_cyrillic("Iași") == convert("Iași", "auto", CYRILLIC) == "Иаши"
+    assert to_cyrillic("Toşkent") == "Тошкент"
+    assert to_latin("Toşkent", LATIN_1995) == "Toshkent"
+    assert convert("Iași", LATIN_2026, CYRILLIC) == "Иаши"
+    assert convert("Köln va Toshkent", LATIN_2026, CYRILLIC) == "Кўлн ва Тосҳкент"
+    # A known limitation of auto (README): one such word makes the text latin_2026.
+    assert to_cyrillic("Brașov va Toshkent") == "Брашов ва Тосҳкент"
+
+
+def test_validate_and_the_classes_as_before():
+    assert validate("Toşkent", LATIN_1995) == [(0, 7, "latin-2026-word", "Toshkent")]
+    assert validate("Köln", LATIN_1995) == [(0, 4, "latin-2026-word", "Koʻln")]
+    assert validate("Toşkent", LATIN_2026) == []
+    assert word_class("Iași") == word_class("Toşkent") == LATIN_2026_WORD
+    assert detect_script("Iași") == LATIN_2026
+    # migration_report converts from latin_1995: its result keeps the word, and
+    # validate's findings in it are as before.
+    report = migration_report("Iași va Toshkent")
+    assert report["result"] == "Iași va Toşkent"
+    assert report["check"] == [(0, 4, "letter-form", "Iashi")]
+
+
+def test_a_decomposed_letter_1995_has_not():
+    # NFC first, as always: O and U+0308 are Ö.
+    assert convert("O\u0308zbekiston", LATIN_1995, CYRILLIC) == "Özbekiston"
+    assert convert("Ias\u0326i", LATIN_1995, LATIN_2026) == "Iași"

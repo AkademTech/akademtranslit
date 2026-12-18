@@ -24,6 +24,11 @@
 //    QUOTE_PAIRS): 'Sogʻ boʻl' dedi -> 'Соғ бўл' деди, 'Yaxshi boʻling'
 //    dedi -> 'Яхши бўлинг' деди. B as it was: a closing ʻ or ʼ of several
 //    words pairs only with the same mark, and stays. Golden: c1283.
+// G. Read from latin_1995 (not "auto"), a word with a letter the 1995
+//    alphabet has not (NOT_LATIN_1995_LETTERS: ö ğ ş ç, ō ǒ ș, in both
+//    cases) is foreign and comes out as it is, as Călărași with ă did:
+//    Iași, Toşkent, Köln va Toshkent -> Köln ва Тошкент. auto, latin_2026,
+//    validate and wordClass as before.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -49,13 +54,20 @@ import { AMBIGUOUS_REASONS } from "../src/detailed.js";
 import { lexicon } from "../src/lexicon.js";
 import {
   CYRILLIC_CLOSING_MARKS,
+  LATIN_2026_WORD,
   Lexicon,
+  NOT_LATIN_1995_LETTERS,
   QUOTE_MARKS,
   QUOTE_PAIRS,
+  UZBEK_LATIN_LETTERS,
   closingQuote,
   cyrillicClosingMark,
+  foreignInLatin1995,
+  foreignWord,
+  wordClass,
   words as wordsOf,
 } from "../src/rules.js";
+import { LATIN_1995_ALPHABET, LATIN_2026_ALPHABET } from "../src/tables.js";
 import { MIN_FUNCTION_WORDS, MIN_WORDS, RUSSIAN_FUNCTION_WORDS } from "../src/russian.js";
 import { readFixture, readGolden, sha256 } from "./support.js";
 
@@ -701,6 +713,7 @@ test("F: what the pairing leaves as it was", () => {
 test("F: the pairs", () => {
   assert.deepEqual(new Set(QUOTE_PAIRS.keys()), QUOTE_MARKS);
   assert.deepEqual(Object.fromEntries(QUOTE_PAIRS), { "'": "'’", "‘": "’'", "’": "’", "`": "`'", "ʻ": "ʻ", "ʼ": "ʼ" });
+  assert.deepEqual(Object.fromEntries(QUOTE_PAIRS), readFixture(/^tables-.*\.json$/u).rules.QUOTE_PAIRS);
 });
 
 test("F: the closing quote helper pairs on a line", () => {
@@ -759,4 +772,72 @@ test("F: the pairing takes linear time", () => {
   const start = performance.now();
   for (const text of texts) assert.ok(closingQuote(text, text.length - 4, text.length));
   assert.ok(performance.now() - start < 1000);
+});
+
+// --- G: from latin_1995, a word with a letter the 1995 alphabet has not is foreign --------------
+
+// [text, Cyrillic, latin_2026], from latin_1995 (as tests/test_changes_0_9_0.py, FOREIGN_TO_1995).
+const FOREIGN_TO_1995 = [
+  ["Iași", "Iași", "Iași"],
+  ["Botoșani okrugi", "Botoșani округи", "Botoșani okrugi"],
+  ["Şiret", "Şiret", "Şiret"],
+  ["Toşkent", "Toşkent", "Toşkent"],
+  ["Tōkyō", "Tōkyō", "Tōkyō"],
+  ["Köln va Toshkent", "Köln ва Тошкент", "Köln va Toşkent"],
+  ["Köln-Toshkent, Buxoro", "Köln-Тошкент, Бухоро", "Köln-Toşkent, Buxoro"],
+  ["Toşkentda va oʻzbek", "Toşkentda ва ўзбек", "Toşkentda va özbek"],
+  ["Călărași va Iași", "Călărași ва Iași", "Călărași va Iași"],
+];
+
+test("G: a word with a letter 1995 has not is foreign", () => {
+  for (const [text, cyrillic, latin2026] of FOREIGN_TO_1995) {
+    assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic, text);
+    assert.equal(convert(text, LATIN_1995, CYRILLIC), cyrillic, text);
+    assert.equal(convert(text, LATIN_1995, LATIN_2026), latin2026, text);
+    assert.equal(convert(text, "uz-Latn-1995", CYRILLIC, { lexicon }), cyrillic, text);
+    const records = convertDetailed(text, LATIN_1995, CYRILLIC, { lexicon });
+    assert.equal(records.map((w) => w.result).join(""), cyrillic, text);
+    for (const w of records) {
+      if (foreignInLatin1995(w.source)) assert.deepEqual([w.result, w.alternatives], [w.source, []], text);
+    }
+  }
+});
+
+test("G: the letters 1995 has not", () => {
+  const letters = [..."öğşçÖĞŞÇ", "\u{14D}", "\u{1D2}", "\u{219}", "\u{14C}", "\u{1D1}", "\u{218}"];
+  assert.deepEqual(new Set(NOT_LATIN_1995_LETTERS), new Set(letters));
+  assert.deepEqual([...NOT_LATIN_1995_LETTERS].sort(), readFixture(/^tables-.*\.json$/u).rules.NOT_LATIN_1995_LETTERS);
+  for (const letter of letters) assert.ok(UZBEK_LATIN_LETTERS.has(letter));
+  assert.deepEqual(
+    [...NOT_LATIN_1995_LETTERS].filter((letter) => LATIN_2026_ALPHABET.includes(letter)).sort(),
+    LATIN_2026_ALPHABET.filter((letter) => !LATIN_1995_ALPHABET.includes(letter)).sort(),
+  );
+  assert.ok(foreignInLatin1995("Toşkent") && foreignInLatin1995("IAȘI"));
+  assert.ok(!foreignInLatin1995("Toshkent"));
+  assert.ok(!foreignWord("Iași") && foreignWord("Călărași"));
+});
+
+test("G: auto and latin_2026 read such a word as before", () => {
+  assert.equal(toCyrillic("Iași", { lexicon }), "Иаши");
+  assert.equal(toCyrillic("Toşkent", { lexicon }), "Тошкент");
+  assert.equal(toLatin("Toşkent", LATIN_1995), "Toshkent");
+  assert.equal(convert("Iași", LATIN_2026, CYRILLIC, { lexicon }), "Иаши");
+  assert.equal(convert("Köln va Toshkent", LATIN_2026, CYRILLIC, { lexicon }), "Кўлн ва Тосҳкент");
+  // A known limitation of auto (README).
+  assert.equal(toCyrillic("Brașov va Toshkent", { lexicon }), "Брашов ва Тосҳкент");
+});
+
+test("G: validate and the classes as before", () => {
+  assert.deepEqual(validate("Toşkent", LATIN_1995), [[0, 7, "latin-2026-word", "Toshkent"]]);
+  assert.deepEqual(validate("Köln", LATIN_1995), [[0, 4, "latin-2026-word", "Koʻln"]]);
+  assert.deepEqual(validate("Toşkent", LATIN_2026), []);
+  assert.equal(wordClass("Iași"), LATIN_2026_WORD);
+  const report = migrationReport("Iași va Toshkent");
+  assert.equal(report.result, "Iași va Toşkent");
+  assert.deepEqual(report.check, [[0, 4, "letter-form", "Iashi"]]);
+});
+
+test("G: a decomposed letter 1995 has not", () => {
+  assert.equal(convert("O\u{308}zbekiston", LATIN_1995, CYRILLIC, { lexicon }), "Özbekiston");
+  assert.equal(convert("Ias\u{326}i", LATIN_1995, LATIN_2026), "Iași");
 });

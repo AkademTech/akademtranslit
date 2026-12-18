@@ -37,6 +37,7 @@ import {
   cyrillicClosingMark,
   dates,
   ePrefix,
+  foreignInLatin1995,
   foreignWord,
   isRomanNumeral,
   latin1995WordTo2026,
@@ -404,7 +405,9 @@ function unprotected(piece, fold) {
  * "auto" or one of SCRIPTS, ``target`` one of them, ``settings`` a Protect,
  * ``table`` a Lexicon or null. ``keepForeign`` keeps a word with a letter that
  * Uzbek Latin does not have (foreignWord: c, w, ó...), read as Latin, as it is
- * (0.5.0); validate() passes false. The last argument holds the rest:
+ * (0.5.0), and, when ``source`` is latin_1995, a word with a letter the 1995
+ * alphabet has not (foreignInLatin1995: ö ğ ş ç and their other forms; 0.9.0);
+ * validate() passes false. The last argument holds the rest:
  * ``fold`` runs foldHomoglyphs on the text between the protected spans
  * (0.8.0); ``skipRussian`` keeps the passages of russianSpans as they are
  * when ``source`` is Cyrillic or "auto", ``writeDates``, the option dates,
@@ -449,6 +452,13 @@ export function convertText(
   const toCyrillic = target === CYRILLIC;
   // The official names of the table, before its stems and the rules (0.8.0).
   const names = toCyrillic && table !== null && table.names.length > 0;
+  // Read from latin_1995 (not auto), a word with a letter the 1995 alphabet has
+  // not -- ö ğ ş ç and their other forms -- is foreign too (0.9.0).
+  const not1995 = source === LATIN_1995;
+  // True if ``word``, read in ``script``, comes out as it is: read as Latin and
+  // foreign (keepForeign; __init__.py, _foreign).
+  const isForeign = (word, script) =>
+    keepForeign && script !== CYRILLIC && (foreignWord(word) || (not1995 && foreignInLatin1995(word)));
   // [output, ruled]: the word converted, and whether the rules and the table
   // wrote it (mapWord), not one of the rules for whole words (__init__.py, _word).
   const convertWord = (piece, match, numeral) => {
@@ -467,12 +477,13 @@ export function convertText(
       if (numeral) return [word, false];
       const suffixed = romanNumeralSuffix(word);
       if (suffixed !== null) return [suffixed[0] + mapWord(suffixed[1], transforms[script]), false];
-      if (keepForeign && foreignWord(word)) return [word, false];
+      if (isForeign(word, script)) return [word, false];
       return [monthSoftSign(word, mapWord(word, transforms[script])), true];
     }
     // A word with c, w or another letter Uzbek does not have, read as Latin, is
-    // not Uzbek (0.5.0).
-    if (keepForeign && script !== CYRILLIC && foreignWord(word)) return [word, false];
+    // not Uzbek (0.5.0); nor, read from latin_1995, one with a letter the 1995
+    // alphabet has not (0.9.0).
+    if (isForeign(word, script)) return [word, false];
     return [mapWord(word, transforms[script]), true];
   };
   // mapWord canonicalises the marks even when there are no steps. Then dates:
@@ -539,7 +550,7 @@ export function convertText(
   // A word converted as one word read in ``script``, as convertWord's rules
   // and table convert it: the reading of a closing quote as oʻ or gʻ.
   const otherReading = (word, script) => {
-    if (script !== CYRILLIC && keepForeign && foreignWord(word)) return word;
+    if (isForeign(word, script)) return word;
     const converted = mapWord(word, transforms[script]);
     return toCyrillic && script !== CYRILLIC ? monthSoftSign(word, converted) : converted;
   };

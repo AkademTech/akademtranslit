@@ -113,6 +113,7 @@ from .tables import (
     CYRILLIC_LAST,
     CYRILLIC_TO_LATIN_1995,
     CYRILLIC_VOWELS,
+    LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
     LATIN_2026_ALPHABET,
@@ -1300,6 +1301,32 @@ def foreign_word(word: str) -> bool:
     if word.isascii():
         return False
     return any(ch not in UZBEK_LATIN_LETTERS and _is_latin_letter(ch) for ch in word)
+
+
+#: The letters of :data:`UZBEK_LATIN_LETTERS` that the 1995 Latin alphabet
+#: has not (0.9.0): the 2026 letters ``ö ğ ş ç`` and their other input forms
+#: (:data:`~akademtranslit.tables.LATIN_2026_INPUT_ALIASES`: o with macron,
+#: o with caron, s with comma below), in both cases.
+NOT_LATIN_1995_LETTERS = frozenset(
+    _both_cases(set(LATIN_2026_ALPHABET) - set(LATIN_1995_ALPHABET))
+    | _both_cases(alias for alias, _ in LATIN_2026_INPUT_ALIASES)
+)
+
+
+def foreign_in_latin_1995(word: str) -> bool:
+    """True if ``word`` has a letter that the 1995 Latin alphabet has not
+    (:data:`NOT_LATIN_1995_LETTERS`: ``ö ğ ş ç``, o with macron, o with caron,
+    s with comma below, in either case).
+
+    Read from ``latin_1995`` -- ``source="latin_1995"``, not ``"auto"`` --
+    such a word is foreign, as a :func:`foreign_word` is, and comes out of
+    :func:`~akademtranslit.convert` as it is, whatever the target (0.9.0):
+    ``Iași``, ``Botoșani``, ``Şiret``, ``Tōkyō``, ``Köln``, as ``Călărași``
+    with ``ă`` did before. ``"auto"`` reads such a word as ``latin_2026``
+    (:func:`word_class`), and ``validate`` and the other functions that
+    classify words do not use it.
+    """
+    return any(ch in NOT_LATIN_1995_LETTERS for ch in word)
 
 
 # A run of I, V and X that may be a Roman numeral, and the lowercase letters after it.

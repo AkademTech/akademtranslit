@@ -2682,7 +2682,7 @@
     "convert_from_cyrillic_to_cyrillic": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_from_cyrillic_to_latin_1995": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_from_cyrillic_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
-    "convert_from_latin_1995_to_cyrillic": "ŞАҲАР𝐀 Ş𝐀 𝐀Ş Şавкат Ç𝐀",
+    "convert_from_latin_1995_to_cyrillic": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_from_latin_1995_to_latin_1995": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_from_latin_1995_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_from_latin_2026_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
@@ -2854,7 +2854,7 @@
     "convert_auto_to_latin_1995_protect_false": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
     "convert_auto_to_latin_2026_protect_false": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_terms_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
-    "convert_tags_latin_1995_to_cyrillic": "ŞАҲАР𝐀 Ş𝐀 𝐀Ş Şавкат Ç𝐀",
+    "convert_tags_latin_1995_to_cyrillic": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "to_latin_tag_latin_1995": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
     "to_cyrillic_protect_false": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
     "segments_protect_false": [
@@ -6270,7 +6270,7 @@
     "convert_from_cyrillic_to_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_cyrillic_to_latin_1995": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_cyrillic_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
-    "convert_from_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_from_latin_1995_to_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_1995_to_latin_1995": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_1995_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_from_latin_2026_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
@@ -6409,7 +6409,7 @@
     "convert_auto_to_latin_1995_protect_false": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_latin_2026_protect_false": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_terms_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
-    "convert_tags_latin_1995_to_cyrillic": "😀 Öзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_tags_latin_1995_to_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_tag_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "segments_protect_false": [
@@ -33845,7 +33845,7 @@
     "convert_from_cyrillic_to_cyrillic": "ÖZBEK özbek GʻOʻZA",
     "convert_from_cyrillic_to_latin_1995": "ÖZBEK özbek GʻOʻZA",
     "convert_from_cyrillic_to_latin_2026": "ÖZBEK özbek ĞÖZA",
-    "convert_from_latin_1995_to_cyrillic": "ÖЗБЕК öзбек ҒЎЗА",
+    "convert_from_latin_1995_to_cyrillic": "ÖZBEK özbek ҒЎЗА",
     "convert_from_latin_1995_to_latin_1995": "ÖZBEK özbek GʻOʻZA",
     "convert_from_latin_1995_to_latin_2026": "ÖZBEK özbek ĞÖZA",
     "convert_from_latin_2026_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
@@ -33994,7 +33994,7 @@
     "convert_auto_to_latin_1995_protect_false": "OʻZBEK oʻzbek GʻOʻZA",
     "convert_auto_to_latin_2026_protect_false": "ÖZBEK özbek ĞÖZA",
     "convert_terms_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
-    "convert_tags_latin_1995_to_cyrillic": "ÖЗБЕК öзбек ҒЎЗА",
+    "convert_tags_latin_1995_to_cyrillic": "ÖZBEK özbek ҒЎЗА",
     "to_latin_tag_latin_1995": "OʻZBEK oʻzbek GʻOʻZA",
     "to_cyrillic_protect_false": "ЎЗБЕК ўзбек ҒЎЗА",
     "segments_protect_false": [
@@ -45532,7 +45532,7 @@
     "convert_from_cyrillic_to_cyrillic": "şahar ğalaba oʻrik Ishoq",
     "convert_from_cyrillic_to_latin_1995": "şahar ğalaba oʻrik Ishoq",
     "convert_from_cyrillic_to_latin_2026": "şahar ğalaba örik Işoq",
-    "convert_from_latin_1995_to_cyrillic": "şаҳар ğалаба ўрик Ишоқ",
+    "convert_from_latin_1995_to_cyrillic": "şahar ğalaba ўрик Ишоқ",
     "convert_from_latin_1995_to_latin_1995": "şahar ğalaba oʻrik Ishoq",
     "convert_from_latin_1995_to_latin_2026": "şahar ğalaba örik Işoq",
     "convert_from_latin_2026_to_cyrillic": "шаҳар ғалаба ўрик Исҳоқ",
@@ -45673,7 +45673,7 @@
     "convert_auto_to_latin_1995_protect_false": "shahar gʻalaba oʻrik Ishoq",
     "convert_auto_to_latin_2026_protect_false": "şahar ğalaba örik Işoq",
     "convert_terms_to_cyrillic": "шаҳар ғалаба ўрик Ишоқ",
-    "convert_tags_latin_1995_to_cyrillic": "şаҳар ğалаба ўрик Ишоқ",
+    "convert_tags_latin_1995_to_cyrillic": "şahar ğalaba ўрик Ишоқ",
     "to_latin_tag_latin_1995": "shahar gʻalaba oʻrik Ishoq",
     "to_cyrillic_protect_false": "шаҳар ғалаба ўрик Ишоқ",
     "segments_protect_false": [
@@ -66170,7 +66170,7 @@
     "convert_from_cyrillic_to_cyrillic": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_cyrillic_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_cyrillic_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
-    "convert_from_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИŞТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_from_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ IŞTIR İştir ſinov синовда 𝐚𝐛c",
     "convert_from_latin_1995_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_latin_1995_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx ўЗБЕКга ЎЗБЕКнинг toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_from_latin_2026_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
@@ -66577,7 +66577,7 @@
     "convert_auto_to_latin_1995_protect_false": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_auto_to_latin_2026_protect_false": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_terms_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
-    "convert_tags_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИŞТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_tags_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ IŞTIR İştir ſinov синовда 𝐚𝐛c",
     "to_latin_tag_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "segments_protect_false": [
@@ -74871,9 +74871,9 @@
     "convert_from_cyrillic_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
     "convert_from_cyrillic_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
     "convert_from_cyrillic_to_latin_2026": "Nókis áke úy qońır Nókisda Kóşe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
-    "convert_from_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōзбек Тоșкент ǒрта Nókis",
+    "convert_from_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōzbek Toșkent ǒrta Nókis",
     "convert_from_latin_1995_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar ōzbek Toșkent ǒrta Nókis",
-    "convert_from_latin_1995_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "convert_from_latin_1995_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar ōzbek Toșkent ǒrta Nókis",
     "convert_from_latin_2026_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-сҳаҳар ўзбек Тошкент ўрта Nókis",
     "convert_from_latin_2026_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-sʼhahar oʻzbek Toshkent oʻrta Nókis",
     "convert_from_latin_2026_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar özbek Toşkent örta Nókis",
@@ -75282,7 +75282,7 @@
     "convert_auto_to_latin_1995_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "convert_auto_to_latin_2026_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
     "convert_terms_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
-    "convert_tags_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōзбек Тоșкент ǒрта Nókis",
+    "convert_tags_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōzbek Toșkent ǒrta Nókis",
     "to_latin_tag_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "to_cyrillic_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
     "segments_protect_false": [
@@ -77180,7 +77180,7 @@
     "to_latin_skip_russian_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "migration_report": {
      "words": 16,
-     "changed": 4,
+     "changed": 1,
      "protected": 0,
      "round_trip": false,
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -77246,11 +77246,11 @@
        "ó"
       ]
      ],
-     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis"
+     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar ōzbek Toșkent ǒrta Nókis"
     },
     "migration_report_protect_false": {
      "words": 16,
-     "changed": 4,
+     "changed": 1,
      "protected": 0,
      "round_trip": false,
      "rules_version": "uz-2026-alphabet+project-2026.12.6",
@@ -77316,7 +77316,7 @@
        "ó"
       ]
      ],
-     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis"
+     "result": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar ōzbek Toșkent ǒrta Nókis"
     },
     "str_lower": "nókis áke úy qońır nókisda kóshe straße i̇stanbul ŏzbekiston nókis-shahar ōzbek toșkent ǒrta nókis",
     "str_upper": "NÓKIS ÁKE ÚY QOŃIR NÓKISDA KÓSHE STRASSE İSTANBUL ŎZBEKISTON NÓKIS-SHAHAR ŌZBEK TOȘKENT ǑRTA NÓKIS"
@@ -87577,7 +87577,7 @@
     "convert_from_cyrillic_to_cyrillic": "Özbek йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
     "convert_from_cyrillic_to_latin_1995": "Özbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "convert_from_cyrillic_to_latin_2026": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
-    "convert_from_latin_1995_to_cyrillic": "Öзбек йўл, Тошкент х̖́ Мы ещё ёлка не нашли.",
+    "convert_from_latin_1995_to_cyrillic": "Özbek йўл, Тошкент х̖́ Мы ещё ёлка не нашли.",
     "convert_from_latin_1995_to_latin_1995": "Özbek йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
     "convert_from_latin_1995_to_latin_2026": "Özbek йўл, Toşkеnt x̖́ Мы ещё ёлка не нашли.",
     "convert_from_latin_2026_to_cyrillic": "Ўзбек йўл, Тосҳкент х̖́ Мы ещё ёлка не нашли.",
@@ -87960,7 +87960,7 @@
     "convert_auto_to_latin_1995_protect_false": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "convert_auto_to_latin_2026_protect_false": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
     "convert_terms_to_cyrillic": "Ўзбек йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
-    "convert_tags_latin_1995_to_cyrillic": "Öзбек йўл, Тошкент х̖́ Мы ещё ёлка не нашли.",
+    "convert_tags_latin_1995_to_cyrillic": "Özbek йўл, Тошкент х̖́ Мы ещё ёлка не нашли.",
     "to_latin_tag_latin_1995": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "to_cyrillic_protect_false": "Ўзбек йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
     "segments_protect_false": [

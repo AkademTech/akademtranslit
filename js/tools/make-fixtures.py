@@ -557,7 +557,9 @@ def tables() -> dict:
             "_CYRILLIC_IOTATED": jsonable(rules._CYRILLIC_IOTATED),
             # 0.9.0
             "QUOTE_MARKS": jsonable(rules.QUOTE_MARKS),
+            "QUOTE_PAIRS": jsonable(rules.QUOTE_PAIRS),
             "CYRILLIC_CLOSING_MARKS": jsonable(rules.CYRILLIC_CLOSING_MARKS),
+            "NOT_LATIN_1995_LETTERS": jsonable(rules.NOT_LATIN_1995_LETTERS),
         },
         # 0.9.0: what the port of russian_spans and convert_detailed reads.
         "russian": {
