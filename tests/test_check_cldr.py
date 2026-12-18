@@ -1,7 +1,8 @@
-"""Which golden file ``cldr/tools/check_cldr.py`` takes (0.10.0).
+"""Which golden file and inputs ``cldr/tools/check_cldr.py`` takes (0.10.0).
 
 The check itself needs PyICU, which the test suite does not have: only the
-choice of the file is tested here, with a stand-in for the ``icu`` module.
+choice of the file and of the inputs is tested here, with a stand-in for the
+``icu`` module.
 """
 
 from __future__ import annotations
@@ -80,3 +81,21 @@ def test_the_check_takes_that_file(check_cldr, tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["check_cldr.py", str(tmp_path)])
     with pytest.raises(SystemExit, match="^golden made by 0.10.0 != installed "):
         check_cldr.main()
+
+
+def test_the_inputs_that_test_only_normalize_are_left_out(check_cldr):
+    """They are not Uzbek text; the others stay, in their order."""
+    tags = {
+        "c1": ["latin_1995"],
+        "c2": ["normalize-letters"],
+        "c3": ["cyrillic"],
+        "c4": ["normalize-signs"],
+        "c5": [],
+        "c6": ["latin_1995", "normalize-letters"],
+        "c7": ["normalize-signs", "cyrillic"],
+        "c8": ["latin_2026", "cyrillic"],
+    }
+    cases = [{"id": case_id, "text": "a", "tags": case_tags} for case_id, case_tags in tags.items()]
+    kept = check_cldr.uzbek_cases({"cases": cases})
+    assert [c["id"] for c in kept] == ["c1", "c3", "c5", "c8"]
+    assert kept == [cases[0], cases[2], cases[4], cases[7]]

@@ -6,7 +6,9 @@ Usage:
 GOLDEN_DIR holds ``inputs.json`` and ``golden-<version>.json`` from the
 AkademTranslit release (the ``golden/`` folder of the repository, or the
 release assets). Of several golden files, the one of the highest version is
-taken.
+taken. Inputs tagged ``normalize-letters`` or ``normalize-signs`` (0.10.0:
+letters of other alphabets, Karakalpak, signs of romanization) test only
+``normalize`` and are not Uzbek text: they are left out.
 
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
@@ -239,6 +241,16 @@ def explain_latin(text: str, got: str, lib: str, trans) -> str:
     return "unexplained"
 
 
+# Inputs that test only normalize (0.10.0: letters of other alphabets,
+# Karakalpak, signs of romanization) are not Uzbek text.
+NORMALIZE_ONLY = frozenset({"normalize-letters", "normalize-signs"})
+
+
+def uzbek_cases(inputs: dict) -> list[dict]:
+    """The golden inputs the check reads: all but those that test only normalize."""
+    return [c for c in inputs["cases"] if not NORMALIZE_ONLY & set(c["tags"])]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("golden_dir", type=Path)
@@ -268,7 +280,7 @@ def main() -> int:
         r["to_cyrillic"] = at.to_cyrillic(text, **unprotected, **rules_only)
         return r
 
-    cases = [(c["id"], c["text"], lib_row(c["text"], results[c["id"]])) for c in inputs["cases"]]
+    cases = [(c["id"], c["text"], lib_row(c["text"], results[c["id"]])) for c in uzbek_cases(inputs)]
 
     t = HERE / "transforms"
     l95_26 = transliterator(t / "uz_Latn_1995-uz_Latn_2026.xml", FWD)

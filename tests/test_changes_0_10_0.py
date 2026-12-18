@@ -32,7 +32,7 @@ C. The golden file: on c0001-c1318, 0.10.0 differs from 0.9.0 in
    ``normalize`` only, and only on 18 inputs: the 17 Karakalpak ones,
    c0936-c0952, and c1188, with a Cyrillic ``Ӧ``. 56 new inputs, c1319-c1374:
    46 tagged ``normalize-letters`` (Karakalpak words in the three alphabets,
-   foreign names and words, Cyrillic of other languages, four signs of
+   foreign names and words, Cyrillic of other languages, three signs of
    romanization) and 10 tagged ``normalize-signs`` (the other signs).
 
 ``js/test/changes-0.10.0.test.js`` has the same tables for the JavaScript

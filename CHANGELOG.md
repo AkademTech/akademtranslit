@@ -93,9 +93,9 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
   table, such as the clicks `ǀ ǁ`) is a space, as before.
 - The accuracy measured by `tools/evaluate.py` is that of 0.5.0 (README,
   "Words the letters cannot tell").
-- The CLDR data (`cldr/`): not changed, and its check, which has a fix (see
-  Development), not run with the 0.10.0 golden vectors in this release
-  (PyICU).
+- The CLDR data (`cldr/`): not changed. Its check, run with ICU 74.2 and the
+  0.10.0 golden vectors, gives the same results as with 0.9.0: the 56 new
+  inputs test only `normalize` and are left out of it (see Development).
 
 ### JavaScript
 
@@ -124,8 +124,10 @@ not call a word with `İ` decomposed. The conversion rules are those of 0.9.0:
 - `cldr/tools/check_cldr.py` takes the golden file of the highest version,
   compared as numbers. It took the last one by name, and `golden-0.9.0.json`
   comes after `golden-0.10.0.json`. A name whose version it cannot read stops
-  it, and so does a folder without a golden file. `tests/test_check_cldr.py`
-  tests the choice, without PyICU.
+  it, and so does a folder without a golden file. It leaves out the inputs
+  tagged `normalize-letters` and `normalize-signs`, which are not Uzbek text;
+  `tests/check-report.txt` says 0.10.0. `tests/test_check_cldr.py` tests the
+  choice and the inputs it leaves out, without PyICU.
 
 ## 0.9.0 — 2026-12-18
 

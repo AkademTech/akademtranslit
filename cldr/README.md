@@ -162,7 +162,7 @@ root order applies: ё sorts as a variant of е, and ў қ ғ ҳ right after у 
 
 ## Results
 
-ICU 74.2 (Unicode 15.1), `akademtranslit` 0.9.0 and its golden vectors
+ICU 74.2 (Unicode 15.1), `akademtranslit` 0.10.0 and its golden vectors
 (1318 inputs; plus 720 inputs in the 2026 orthography: the golden ones and the
 library's 2026 output for every Cyrillic and 1995 input). The library's output
 is taken with `protect=False`, since the transforms protect nothing (URLs,
@@ -171,7 +171,9 @@ has no word list (below). Full output: `tests/check-report.txt`. With 0.3.2
 to 0.7.0 the numbers were the same, apart from the inputs of 0.4.1, 0.5.0,
 0.5.1, 0.6.1, 0.8.0 and 0.9.0 above and the collation rows. With 0.3.1 (1188 inputs) the kinds of difference
 were the same, apart from the rules of the library that are new in 0.3.2
-(below).
+(below). 0.10.0 gives the same results as 0.9.0: its 56 new inputs test only
+`normalize` (tags `normalize-letters` and `normalize-signs`), are not Uzbek
+text, and are left out.
 
 | Check | Result |
 | --- | --- |
@@ -314,7 +316,7 @@ are the output of the proposed rules under ICU.
 ## Running the check
 
 ```bash
-pip install PyICU akademtranslit==0.9.0     # PyICU needs the ICU library
+pip install PyICU akademtranslit==0.10.0    # PyICU needs the ICU library
 python tools/check_cldr.py PATH/TO/golden    # golden/ of the akademtranslit repository
 python tools/check_cldr.py PATH/TO/golden --write-tests
 ```
