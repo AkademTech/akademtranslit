@@ -508,9 +508,9 @@ def test_the_evaluation_set():
 
 def test_the_reasons():
     assert REASONS == (
-        "lexicon", "proper-name", "protected", "russian-skipped", "homoglyph-folded", "closing-quote",
-        "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w", "soft-sign-lost",
-    )
+        "lexicon", "proper-name", "protected", "russian-skipped", "english-skipped", "homoglyph-folded",
+        "closing-quote", "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w", "soft-sign-lost",
+    )  # english-skipped: 0.11.0
 
 
 def _word(text, source, target, **options):

@@ -6,11 +6,14 @@ import { orthography, SCRIPTS_REPR } from "./tags.js";
 import { settingsFor, spans } from "./protect.js";
 import { foldHomoglyphs } from "./scripts.js";
 import { russianSpansUnits } from "./russian.js";
+import { englishSpansUnits } from "./english.js";
 import {
   CLOSING_QUOTE,
+  ENGLISH_SKIPPED,
   FOREIGN_LETTER_C_W,
   HOMOGLYPH_FOLDED,
   PROPER_NAME,
+  RUSSIAN_SKIPPED,
   SOFT_SIGN_LOST,
   foreignLetter,
   joined,
@@ -298,7 +301,8 @@ function properNames(piece, matches, table, sourceOf) {
  * rules alone (the default here, Python's lexicon=False). options.fold
  * (0.8.0), options.skipRussian (0.9.0; Python's skip_russian, 0.8.0) and
  * options.dates (0.9.0; true, the default, or false to keep the separator of
- * a date as the source has it) are as Python's fold, skip_russian and dates.
+ * a date as the source has it) are as Python's fold, skip_russian and dates;
+ * so is options.skipEnglish (0.11.0), Python's skip_english.
  */
 export function convert(text, source = "auto", target = LATIN_2026, options = undefined) {
   requireString(text, "text", "convert");
@@ -328,8 +332,9 @@ function readArguments(source, target, options, where) {
     lexicon,
     fold = false,
     skipRussian = false,
+    skipEnglish = false,
     dates: writeDates = true,
-  } = readOptions(options, ["protect", "lexicon", "fold", "skipRussian", "dates"], where);
+  } = readOptions(options, ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates"], where);
   if (!SCRIPTS.includes(source) && source !== "auto") {
     source = orthography(source, `unknown source script: ${repr(source)}; expected one of ${SCRIPTS_REPR} or 'auto'`);
   }
@@ -343,6 +348,7 @@ function readArguments(source, target, options, where) {
     table: resolveLexicon(lexicon, where),
     fold: readFold(fold),
     skipRussian: readSkipRussian(skipRussian),
+    skipEnglish: readSkipEnglish(skipEnglish),
     writeDates: readDates(writeDates),
   };
 }
@@ -359,34 +365,49 @@ function readSkipRussian(skipRussian) {
   throw new TypeError(`skipRussian must be true or false, not ${repr(skipRussian)}`);
 }
 
+/** The skipEnglish option (0.11.0): true or false, as Python's skip_english=True or False. */
+function readSkipEnglish(skipEnglish) {
+  if (skipEnglish === true || skipEnglish === false) return skipEnglish;
+  throw new TypeError(`skipEnglish must be true or false, not ${repr(skipEnglish)}`);
+}
+
 /** The dates option (0.9.0): true or false, as Python's dates=True or False. */
 function readDates(writeDates) {
   if (writeDates === true || writeDates === false) return writeDates;
   throw new TypeError(`dates must be true or false, not ${repr(writeDates)}`);
 }
 
-// The kind of a span of russianSpans that skipRussian keeps as it is (__init__.py, RUSSIAN).
+// The kinds of a span of russianSpans that skipRussian keeps as it is, and of
+// one of englishSpans that skipEnglish keeps (__init__.py, RUSSIAN, ENGLISH),
+// and the reason convertDetailed gives for their words.
 const RUSSIAN = "russian";
+const ENGLISH = "english";
+const SKIPPED = new Map([
+  [RUSSIAN, RUSSIAN_SKIPPED],
+  [ENGLISH, ENGLISH_SKIPPED],
+]);
 
 /**
- * ``spanList``, the pieces of spans(), with each Russian passage
- * (``russian``, [start, end] UTF-16 pairs in order) cut out of the
- * unprotected ones as a piece of the kind RUSSIAN (__init__.py, _without_russian).
+ * ``spanList``, the pieces of spans(), with each of ``passages`` ([start,
+ * end] UTF-16 pairs in order, none over another) cut out of the unprotected
+ * ones as a piece of the kind ``passageKind``, RUSSIAN or ENGLISH
+ * (__init__.py, _without_passages). Linear in the number of both.
  */
-function withoutRussian(spanList, russian) {
-  if (!russian.length) return spanList;
+function withoutPassages(spanList, passages, passageKind) {
+  if (!passages.length) return spanList;
   const out = [];
+  let first = 0;
   for (let [a, b, kind] of spanList) {
     if (kind !== null) {
       out.push([a, b, kind]);
       continue;
     }
-    for (let [start, end] of russian) {
-      start = Math.max(start, a);
-      end = Math.min(end, b);
-      if (start >= end) continue;
+    while (first < passages.length && passages[first][1] <= a) first += 1;
+    for (let n = first; n < passages.length && passages[n][0] < b; n++) {
+      const start = Math.max(passages[n][0], a);
+      const end = Math.min(passages[n][1], b);
       if (a < start) out.push([a, start, null]);
-      out.push([start, end, RUSSIAN]);
+      out.push([start, end, passageKind]);
       a = end;
     }
     if (a < b) out.push([a, b, null]);
@@ -413,7 +434,9 @@ function unprotected(piece, fold) {
  * when ``source`` is Cyrillic or "auto", ``writeDates``, the option dates,
  * runs dates() on each converted piece (false does not), and ``records``, an
  * array or null, gets the records of convertDetailed, in UTF-16 offsets,
- * whose results join to the output (all 0.9.0).
+ * whose results join to the output (all 0.9.0); ``skipEnglish`` keeps the
+ * passages of englishSpans from any source, after the Russian ones: what is
+ * in both is Russian (0.11.0).
  */
 export function convertText(
   text,
@@ -422,18 +445,19 @@ export function convertText(
   settings,
   table,
   keepForeign,
-  { fold = false, skipRussian = false, writeDates = true, records = null } = {},
+  { fold = false, skipRussian = false, skipEnglish = false, writeDates = true, records = null } = {},
 ) {
   if (!text) return text;
 
   // Protected spans come out as they are; the text between them is composed
   // (NFC), with fold written in one alphabet a word at a time, and converted,
   // and only it decides the orthography. Russian passages are cut out like
-  // protected spans with skipRussian.
+  // protected spans with skipRussian, and English ones with skipEnglish.
   let spanList = spans(text, settings);
   if (skipRussian && (source === CYRILLIC || source === "auto")) {
-    spanList = withoutRussian(spanList, russianSpansUnits(text));
+    spanList = withoutPassages(spanList, russianSpansUnits(text), RUSSIAN);
   }
+  if (skipEnglish) spanList = withoutPassages(spanList, englishSpansUnits(text), ENGLISH);
   const pieces = spanList.map(([a, b, kind]) =>
     kind !== null ? [text.slice(a, b), kind] : [unprotected(text.slice(a, b), fold), null],
   );
@@ -617,14 +641,18 @@ export function convertText(
   spanList.forEach(([a, b, kind], n) => {
     const piece = pieces[n][0];
     let converted;
+    let more;
     if (kind === null) {
       const segments = [];
       converted = convertPiece(piece, segments);
-      records.push(...pieceRecords(a, b, piece, converted, segments));
+      more = pieceRecords(a, b, piece, converted, segments);
     } else {
       converted = piece;
-      records.push(...kept(text, a, b, kind === RUSSIAN));
+      more = kept(text, a, b, SKIPPED.get(kind));
     }
+    // Not records.push(...more): a long piece has more records than a call may
+    // have arguments (0.11.0).
+    for (const item of more) records.push(item);
     out += converted;
   });
   return out;
@@ -637,8 +665,9 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
     protect = true,
     fold = false,
     skipRussian = false,
+    skipEnglish = false,
     dates: writeDates = true,
-  } = readOptions(options, ["protect", "fold", "skipRussian", "dates"], "toLatin");
+  } = readOptions(options, ["protect", "fold", "skipRussian", "skipEnglish", "dates"], "toLatin");
   if (variant !== LATIN_1995 && variant !== LATIN_2026) {
     const unknown = `unknown Latin variant: ${repr(variant)}; expected 'latin_1995' or 'latin_2026'`;
     if (SCRIPTS.includes(variant)) throw new RangeError(unknown);
@@ -651,22 +680,24 @@ export function toLatin(text, variant = LATIN_2026, options = undefined) {
     }
     variant = script;
   }
-  return convert(text, "auto", variant, { protect, fold, skipRussian, dates: writeDates });
+  return convert(text, "auto", variant, { protect, fold, skipRussian, skipEnglish, dates: writeDates });
 }
 
-/** Convert ``text`` to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
+/** Convert ``text`` to Cyrillic from either Latin orthography (options as for convert(); no skipRussian). */
 export function toCyrillic(text, options = undefined) {
   requireString(text, "text", "toCyrillic");
   const {
     protect = true,
     lexicon,
     fold = false,
+    skipEnglish = false,
     dates: writeDates = true,
-  } = readOptions(options, ["protect", "lexicon", "fold", "dates"], "toCyrillic");
+  } = readOptions(options, ["protect", "lexicon", "fold", "skipEnglish", "dates"], "toCyrillic");
   return convert(text, "auto", CYRILLIC, {
     protect,
     lexicon: resolveLexicon(lexicon, "toCyrillic"),
     fold,
+    skipEnglish,
     dates: writeDates,
   });
 }

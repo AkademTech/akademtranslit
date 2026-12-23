@@ -1,0 +1,984 @@
+{
+ "schema": "akademtranslit-js-fixture-english/1",
+ "library_version": "0.10.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.6",
+ "inputs_sha256": "c1dc977f053a185ec09bfda01ee97e39db544d5201caabe5b21ef47fd9342d16",
+ "made_by": "js/tools/make-fixtures.py",
+ "results": {
+  "e001": {
+   "english_spans": [
+    [
+     0,
+     86
+    ]
+   ],
+   "to_cyrillic_skip_english": "This article examines the influence of family traditions on the education of children."
+  },
+  "e002": {
+   "english_spans": [
+    [
+     0,
+     73
+    ]
+   ],
+   "to_cyrillic_skip_english": "The purpose of the study was to describe the water supply of small towns."
+  },
+  "e003": {
+   "english_spans": [
+    [
+     0,
+     57
+    ]
+   ],
+   "to_cyrillic_skip_english": "We collected data from 120 households in three districts."
+  },
+  "e004": {
+   "english_spans": [
+    [
+     0,
+     62
+    ]
+   ],
+   "to_cyrillic_skip_english": "The results show that the yield depends on the time of sowing."
+  },
+  "e005": {
+   "english_spans": [
+    [
+     0,
+     51
+    ]
+   ],
+   "to_cyrillic_skip_english": "A total of 64 students took part in the experiment."
+  },
+  "e006": {
+   "english_spans": [
+    [
+     0,
+     60
+    ]
+   ],
+   "to_cyrillic_skip_english": "Both groups were followed for twelve months after treatment."
+  },
+  "e007": {
+   "english_spans": [
+    [
+     0,
+     63
+    ]
+   ],
+   "to_cyrillic_skip_english": "She has been teaching mathematics at a rural school since 2009."
+  },
+  "e008": {
+   "english_spans": [
+    [
+     0,
+     58
+    ]
+   ],
+   "to_cyrillic_skip_english": "However, these methods are rarely used in primary schools."
+  },
+  "e009": {
+   "english_spans": [
+    [
+     0,
+     62
+    ]
+   ],
+   "to_cyrillic_skip_english": "The author suggests a new classification of irrigation canals."
+  },
+  "e010": {
+   "english_spans": [
+    [
+     0,
+     60
+    ]
+   ],
+   "to_cyrillic_skip_english": "Statistical analysis was performed with the chi-square test."
+  },
+  "e011": {
+   "english_spans": [
+    [
+     0,
+     55
+    ]
+   ],
+   "to_cyrillic_skip_english": "Early diagnosis can improve the outcome of the disease."
+  },
+  "e012": {
+   "english_spans": [
+    [
+     0,
+     78
+    ]
+   ],
+   "to_cyrillic_skip_english": "The paper also discusses the legal status of small enterprises in Oʻzbekiston."
+  },
+  "e013": {
+   "english_spans": [
+    [
+     0,
+     69
+    ]
+   ],
+   "to_cyrillic_skip_english": "Samples were taken by Gʻofurov and Qodirov in the Qashqadaryo region."
+  },
+  "e014": {
+   "english_spans": [
+    [
+     0,
+     58
+    ]
+   ],
+   "to_cyrillic_skip_english": "Patients with a high fever should be examined by a doctor."
+  },
+  "e015": {
+   "english_spans": [
+    [
+     0,
+     63
+    ]
+   ],
+   "to_cyrillic_skip_english": "It is shown that the old bridge must be repaired before winter."
+  },
+  "e016": {
+   "english_spans": [
+    [
+     0,
+     71
+    ]
+   ],
+   "to_cyrillic_skip_english": "The findings are important for teachers, parents and local authorities."
+  },
+  "e017": {
+   "english_spans": [
+    [
+     0,
+     51
+    ]
+   ],
+   "to_cyrillic_skip_english": "Further research into this problem would be useful."
+  },
+  "e018": {
+   "english_spans": [
+    [
+     0,
+     59
+    ]
+   ],
+   "to_cyrillic_skip_english": "There was no significant difference between the two groups."
+  },
+  "e019": {
+   "english_spans": [
+    [
+     0,
+     42
+    ]
+   ],
+   "to_cyrillic_skip_english": "Blood pressure fell during the first week."
+  },
+  "e020": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Local бреэдс адапт беттер то ҳот суммерс."
+  },
+  "e021": {
+   "english_spans": [
+    [
+     0,
+     48
+    ]
+   ],
+   "to_cyrillic_skip_english": "Ministry of Health of the Republic of Uzbekistan"
+  },
+  "e022": {
+   "english_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "to_cyrillic_skip_english": "Academy of Sciences of Uzbekistan"
+  },
+  "e023": {
+   "english_spans": [
+    [
+     0,
+     46
+    ]
+   ],
+   "to_cyrillic_skip_english": "Department of Computer Science and Engineering"
+  },
+  "e024": {
+   "english_spans": [
+    [
+     0,
+     37
+    ]
+   ],
+   "to_cyrillic_skip_english": "Institute for the Study of Rural Life"
+  },
+  "e025": {
+   "english_spans": [
+    [
+     0,
+     19
+    ]
+   ],
+   "to_cyrillic_skip_english": "Faculty of Medicine"
+  },
+  "e026": {
+   "english_spans": [
+    [
+     0,
+     23
+    ]
+   ],
+   "to_cyrillic_skip_english": "University of Cambridge"
+  },
+  "e027": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "World Ҳеалтҳ Организатион"
+  },
+  "e028": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Лимитед Лиабилитй Company"
+  },
+  "e029": {
+   "english_spans": [
+    [
+     0,
+     63
+    ]
+   ],
+   "to_cyrillic_skip_english": "International Center for Agricultural Research in the Dry Areas"
+  },
+  "e030": {
+   "english_spans": [
+    [
+     0,
+     32
+    ]
+   ],
+   "to_cyrillic_skip_english": "Chamber of Commerce and Industry"
+  },
+  "e031": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Стате Committee он Statistics"
+  },
+  "e032": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ташкент Стате Университй"
+  },
+  "e033": {
+   "english_spans": [
+    [
+     0,
+     31
+    ]
+   ],
+   "to_cyrillic_skip_english": "School of Law and Public Policy"
+  },
+  "e034": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Унион оф Ёунг Теачерс"
+  },
+  "e035": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "12 Гарден Стреэт, Спрингфиэлд, Унитед Кингдом"
+  },
+  "e036": {
+   "english_spans": [
+    [
+     0,
+     69
+    ]
+   ],
+   "to_cyrillic_skip_english": "Department of Physics, University of Newtown, 5 College Road, Newtown"
+  },
+  "e037": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Office 14, 3рд флоор, 27 Навои Авенуэ, Ташкент, 100011, Узбекистан"
+  },
+  "e038": {
+   "english_spans": [
+    [
+     0,
+     57
+    ]
+   ],
+   "to_cyrillic_skip_english": "Send your letters to the editor at 8 River Lane, Oldtown."
+  },
+  "e039": {
+   "english_spans": [
+    [
+     0,
+     53
+    ]
+   ],
+   "to_cyrillic_skip_english": "Center for Water Research, 40 Lake View, West Harbour"
+  },
+  "e040": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "П.О. Бох 77, Ҳилл Town, New Province"
+  },
+  "e041": {
+   "english_spans": [
+    [
+     0,
+     154
+    ]
+   ],
+   "to_cyrillic_skip_english": "Smith J., Brown A. The role of nutrition in the treatment of patients with diabetes // Journal of Clinical Medicine. – 2019. – Vol. 12, No. 3. – P. 45–50."
+  },
+  "e042": {
+   "english_spans": [
+    [
+     0,
+     37
+    ]
+   ],
+   "to_cyrillic_skip_english": "Green P. A history of the silk trade. Oldtown: Ривер Пресс; 2004. 312 п."
+  },
+  "e043": {
+   "english_spans": [
+    [
+     0,
+     103
+    ]
+   ],
+   "to_cyrillic_skip_english": "White K. et al. Water quality in mountain rivers // Hydrology and Ecology. – 2015. – No. 4. – P. 12–19."
+  },
+  "e044": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Black Р. (2011). Теачинг реадинг то ёунг чилдрен. Newtown: Счоол Боокс."
+  },
+  "e045": {
+   "english_spans": [
+    [
+     0,
+     62
+    ]
+   ],
+   "to_cyrillic_skip_english": "Stone L., Wood T. Soil erosion and its control in dry regions. Соил Science Review, 2018, вол. 7, пп. 101–115."
+  },
+  "e046": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ҳилл М. Фолк music оф Central Асиа. 2нд эд. Oldtown, 1998."
+  },
+  "e047": {
+   "english_spans": [
+    [
+     0,
+     101
+    ]
+   ],
+   "to_cyrillic_skip_english": "Proceedings of the 5th International Conference on Education and Technology, Newtown, 2020, pp. 7–11."
+  },
+  "e048": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Фиэлд С. Урбан транспорт планнинг. Newtown, 2013."
+  },
+  "e049": {
+   "english_spans": [
+    [
+     0,
+     28
+    ]
+   ],
+   "to_cyrillic_skip_english": "The History of the Silk Road"
+  },
+  "e050": {
+   "english_spans": [
+    [
+     0,
+     35
+    ]
+   ],
+   "to_cyrillic_skip_english": "THE ROLE OF WOMEN IN MODERN SOCIETY"
+  },
+  "e051": {
+   "english_spans": [
+    [
+     0,
+     19
+    ]
+   ],
+   "to_cyrillic_skip_english": "Methods and Results"
+  },
+  "e052": {
+   "english_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "to_cyrillic_skip_english": "Materials and methods of research"
+  },
+  "e053": {
+   "english_spans": [
+    [
+     0,
+     56
+    ]
+   ],
+   "to_cyrillic_skip_english": "Features of the clinical course of influenza in children"
+  },
+  "e054": {
+   "english_spans": [
+    [
+     0,
+     29
+    ]
+   ],
+   "to_cyrillic_skip_english": "How to Write a Research Paper"
+  },
+  "e055": {
+   "english_spans": [
+    [
+     0,
+     39
+    ]
+   ],
+   "to_cyrillic_skip_english": "Improving the quality of drinking water"
+  },
+  "e056": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Модерн проблемс оф linguistics"
+  },
+  "e057": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Дигитал economy: чалленгес анд оппортунитиэс"
+  },
+  "e058": {
+   "english_spans": [
+    [
+     0,
+     21
+    ]
+   ],
+   "to_cyrillic_skip_english": "List of abbreviations"
+  },
+  "e059": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Теачинг Энглиш тҳроугҳ гамес"
+  },
+  "e060": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Keywords: education, фамилй, традитион, виллаге счоол"
+  },
+  "e061": {
+   "english_spans": [
+    [
+     0,
+     45
+    ]
+   ],
+   "to_cyrillic_skip_english": "Economic growth and employment in rural areas"
+  },
+  "e062": {
+   "english_spans": [
+    [
+     0,
+     34
+    ]
+   ],
+   "to_cyrillic_skip_english": "Between Two Rivers: a Travel Diary"
+  },
+  "e063": {
+   "english_spans": [
+    [
+     0,
+     30
+    ]
+   ],
+   "to_cyrillic_skip_english": "Where is the nearest pharmacy?"
+  },
+  "e064": {
+   "english_spans": [
+    [
+     0,
+     51
+    ]
+   ],
+   "to_cyrillic_skip_english": "They will arrive before noon and stay for two days."
+  },
+  "e065": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Донът леаве ёур луггаге унаттендед."
+  },
+  "e066": {
+   "english_spans": [
+    [
+     0,
+     49
+    ]
+   ],
+   "to_cyrillic_skip_english": "The museum's new hall was opened by its director."
+  },
+  "e067": {
+   "english_spans": [
+    [
+     0,
+     52
+    ]
+   ],
+   "to_cyrillic_skip_english": "Click the button and wait while the file is loading."
+  },
+  "e068": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Алл ригҳц ресервед."
+  },
+  "e069": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳис паге интентионаллй лефт бланк."
+  },
+  "e070": {
+   "english_spans": [
+    [
+     0,
+     52
+    ]
+   ],
+   "to_cyrillic_skip_english": "Please read these instructions carefully before use."
+  },
+  "e071": {
+   "english_spans": [
+    [
+     8,
+     47
+    ]
+   ],
+   "to_cyrillic_skip_english": "Мақола «The influence of climate on the harvest» деб номланган."
+  },
+  "e072": {
+   "english_spans": [
+    [
+     8,
+     47
+    ]
+   ],
+   "to_cyrillic_skip_english": "Мақола «The influence of climate on the harvest» деб номланган."
+  },
+  "e073": {
+   "english_spans": [
+    [
+     11,
+     45
+    ]
+   ],
+   "to_cyrillic_skip_english": "Талабалар “How to write an essay for the exam” мавзусида суҳбатлашди."
+  },
+  "e074": {
+   "english_spans": [
+    [
+     11,
+     45
+    ]
+   ],
+   "to_cyrillic_skip_english": "Талабалар “How to write an essay for the exam” мавзусида суҳбатлашди."
+  },
+  "e075": {
+   "english_spans": [
+    [
+     9,
+     40
+    ]
+   ],
+   "to_cyrillic_skip_english": "Эшикда \"This door is closed for repairs\" деган ёзув осилган."
+  },
+  "e076": {
+   "english_spans": [
+    [
+     16,
+     74
+    ]
+   ],
+   "to_cyrillic_skip_english": "Халқаро тасниф (International Classification of Functioning and Disability) янгиланди."
+  },
+  "e077": {
+   "english_spans": [
+    [
+     16,
+     74
+    ]
+   ],
+   "to_cyrillic_skip_english": "Халқаро тасниф (International Classification of Functioning and Disability) янгиланди."
+  },
+  "e078": {
+   "english_spans": [
+    [
+     7,
+     40
+    ]
+   ],
+   "to_cyrillic_skip_english": "Унинг “Between the Mountains and the Sea” китоби ўзбек тилига таржима қилинди."
+  },
+  "e079": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Дастурда «Water фор Лифе» лойиҳаси ҳақида ҳам гапирилди."
+  },
+  "e080": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Компания номи [Лимитед Лиабилитй Company] тўлиқ ёзилсин."
+  },
+  "e081": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳе Lancet журналида чоп этилган мақола кўп муҳокама қилинди."
+  },
+  "e082": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳе Lancet журналида чоп этилган мақола кўп муҳокама қилинди."
+  },
+  "e083": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Microsoft Word, Excel ва PowerPoint дастурлари ўрнатилди."
+  },
+  "e084": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Microsoft Word фор Mac дастури янгиланди."
+  },
+  "e085": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Windows ва Линух тизимлари таққосланди."
+  },
+  "e086": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳе New Ёрк Тимес ва Тҳе Economist шарҳлари ўқилди."
+  },
+  "e087": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳе Washington Пост нашри хабари тарқалди."
+  },
+  "e088": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "World Банк ва Асиан Девелопмент Банк маблағ ажратди."
+  },
+  "e089": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Жаҳон банки (World Банк) кредит ажратди."
+  },
+  "e090": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "WHO тавсиялари асосида янги тартиб ишлаб чиқилди."
+  },
+  "e091": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Гоогле Чроме браузери орқали киринг."
+  },
+  "e092": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "New Ёрк шаҳрида ўтказилган анжуманда уч киши қатнашди."
+  },
+  "e093": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ҳарвард Бусинесс Счоол битирувчиси маъруза ўқиди."
+  },
+  "e094": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Law анд Ордер сериали узоқ йиллар намойиш этилган."
+  },
+  "e095": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Реал Мадрид ва Манчестер Унитед бугун майдонга тушади."
+  },
+  "e096": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Facebook, Twitter ва WhatsApp иловалари вақтинча ишламади."
+  },
+  "e097": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "COVID-19 пандемияси даврида мактаблар масофадан ишлади."
+  },
+  "e098": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Cambridge Университй Пресс нашриёти луғат чиқарди."
+  },
+  "e099": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Бу ит уйни қўриқлайди, ҳис қилса ҳуриб қўяди."
+  },
+  "e100": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Май ойида бут ва ҳайкаллар кўргазмаси очилди."
+  },
+  "e101": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "До бемол ва ре мажор нота дафтарида бор."
+  },
+  "e102": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Унинг ҳис туйғулари шу ишда билинди."
+  },
+  "e103": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Но ўрин гап айтиб ўтирма."
+  },
+  "e104": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Он йил олдин бу ерда боғ бор эди."
+  },
+  "e105": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ис чиқмасин, дераза ёпилсин."
+  },
+  "e106": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ит ҳурар, карвон ўтар."
+  },
+  "e107": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ор қилма, сўра."
+  },
+  "e108": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "От билан ит бир жойда турмайди."
+  },
+  "e109": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ин атрофида ит изи топилди."
+  },
+  "e110": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Бир то қовун олиб келди."
+  },
+  "e111": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Мактаб ҳовлисида болалар тўп ўйнаяпти."
+  },
+  "e112": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Мактаб ҳовлисида болалар тўп ўйнаяпти."
+  },
+  "e113": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ёз иссиқ келди, сув камайди."
+  },
+  "e114": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Эртага дарс йўқ."
+  },
+  "e115": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Нон, чой, қанд, туз."
+  },
+  "e116": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Олма, анор, беҳи."
+  },
+  "e117": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Китоб жавонда турибди."
+  },
+  "e118": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тошкент, Самарқанд, Бухоро, Хива."
+  },
+  "e119": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Мавзу: сув ресурсларидан фойдаланиш."
+  },
+  "e120": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Калит сўзлар: оила, мактаб, тарбия, қишлоқ."
+  },
+  "e121": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Аннотация. Ушбу мақолада оила ва мактаб ҳамкорлиги ёритилган."
+  },
+  "e122": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Аннотация. Ушбу мақолада оила ва мактаб ҳамкорлиги ёритилган."
+  },
+  "e123": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Каримов А., Алиев Б. Тупроқ унумдорлиги // Аграр фан хабарномаси. – 2019. – № 3. – Б. 45–50."
+  },
+  "e124": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Андижон шаҳри, Бобур кўчаси, 14-уй."
+  },
+  "e125": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Масъулияти чекланган жамият"
+  },
+  "e126": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Олий таълим вазирлиги"
+  },
+  "e127": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ҚОНУНИ"
+  },
+  "e128": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "ЎЗБЕКИСТОН РЕСПУБЛИКАСИ ҚОНУНИ"
+  },
+  "e129": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Web-сайт ва е-маил манзили ўзгарди."
+  },
+  "e130": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Windows 11 тизимида Word ва Excel файллари очилади."
+  },
+  "e131": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Андроид фор Work хизмати тўхтатилди."
+  },
+  "e132": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тиме журнали йил одамини танлади."
+  },
+  "e133": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Форбес фор Women нашри саҳифаси ёпилди."
+  },
+  "e134": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Натуре ва Science журналлари обунаси узайтирилди."
+  },
+  "e135": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Стар Wars фильми намойиши бекор қилинди."
+  },
+  "e136": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Тҳе Беатлес гуруҳи қўшиқлари янгради."
+  },
+  "e137": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Дарсда The Lancet журнали муҳокама қилинди."
+  },
+  "e138": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Microsoft Office дастурлари янгиланди."
+  },
+  "e139": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Бу ит уйни қўриқлайди."
+  },
+  "e140": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Йиғилиш соат тўққизда бошланади."
+  },
+  "e141": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Wall Стреэт ва City марказлари ёпилди."
+  },
+  "e142": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Дўконда Coca-Cola анд Пепси рекламаси осилган."
+  },
+  "e143": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Жон Смит ва Мери Браун мактабга келди."
+  },
+  "e144": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Шифокор беморга ҳар куни дори ичишни тайинлади."
+  },
+  "e145": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Об-ҳаво: кундузи иссиқ, кечаси салқин."
+  },
+  "e146": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Футбол бўйича терма жамоа ғалаба қозонди."
+  },
+  "e147": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Компьютер, принтер, сканер, монитор."
+  },
+  "e148": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Интернет ва телефон хизматлари нархи ошди."
+  },
+  "e149": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Банк карта рақами, исми, фамилияси."
+  },
+  "e150": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Уч томчи сув."
+  },
+  "e151": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "CV ва мотивацион хат юборилсин."
+  },
+  "e152": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "ИТ парк резиденти бўлиш шартлари."
+  },
+  "e153": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "УС доллар курси."
+  },
+  "e154": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "WHO, UNICEF, OSCE вакиллари."
+  },
+  "e155": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "BBC, CNN, ABC каналлари."
+  },
+  "e156": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Оф course, деб жавоб берди меҳмон."
+  },
+  "e157": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Меҳмон ес анд но деди."
+  },
+  "e158": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Она тили ва адабиёт дарси."
+  },
+  "e159": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Физика, кимё, биология."
+  },
+  "e160": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Оқшом тушди."
+  },
+  "e161": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Янги йил байрами."
+  },
+  "e162": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Баҳор келди, дарахт гуллади, кун исиди."
+  },
+  "e163": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Баҳор келди, дарахт гуллади, кун исиди, бут қулаб тушди."
+  },
+  "e164": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ат Тирмизий асарлари, ан Наим, ас Самад."
+  },
+  "e165": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ме ва до нотаси."
+  },
+  "e166": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Ҳотел Фор Ёу меҳмонхонаси биноси."
+  },
+  "e167": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Шоп анд Го дўкони эшиги."
+  },
+  "e168": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Смарт City Эхпо кўргазмаси."
+  },
+  "e169": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "Болалар учун эртак."
+  },
+  "e170": {
+   "english_spans": [],
+   "to_cyrillic_skip_english": "У уйга кетди."
+  }
+ }
+}

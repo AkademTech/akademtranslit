@@ -7,7 +7,7 @@
 // after the end of a sentence, which is read as a code point.
 
 import { CYRILLIC_WORD, wordClass, words } from "./rules.js";
-import { codePointIndexer, isAlnum, isSpace, pyFind, requireString } from "./unicode.js";
+import { codePointIndexer, isAlnum, isSpace, requireString } from "./unicode.js";
 
 /**
  * The Russian function words that russianSpans() counts, in lowercase, sorted
@@ -27,8 +27,8 @@ export const MIN_WORDS = 3;
 export const MIN_FUNCTION_WORDS = 2;
 
 // What ends a sentence, and a line: the line ends of str.splitlines().
-const SENTENCE_ENDS = new Set([".", "!", "?", "\u{2026}"]);
-const LINE_ENDS = new Set(["\n", "\r", "\x0B", "\x0C", "\x1C", "\x1D", "\x1E", "\x85", "\u{2028}", "\u{2029}"]);
+export const SENTENCE_ENDS = new Set([".", "!", "?", "\u{2026}"]);
+export const LINE_ENDS = new Set(["\n", "\r", "\x0B", "\x0C", "\x1C", "\x1D", "\x1E", "\x85", "\u{2028}", "\u{2029}"]);
 
 // The quotes a passage may be in: « », „ “ and " ".
 const QUOTE_PAIRS = new Map([
@@ -62,31 +62,53 @@ export function russianSpansUnits(text) {
   let start = 0;
   for (let i = 0; i < text.length; i++) {
     if (LINE_ENDS.has(text[i])) {
-      spans.push(...line(text, start, i));
+      for (const span of line(text, start, i)) spans.push(span);
       start = i + 1;
     }
   }
-  spans.push(...line(text, start, text.length));
+  for (const span of line(text, start, text.length)) spans.push(span);
   return spans;
 }
 
-/** [open, close], the offsets of the marks of each quote in text[start:end]; a quote inside another is part of it. */
-function quotes(text, start, end) {
+/**
+ * [open, close], the offsets of the marks of each quote in text[start:end]; a
+ * quote inside another is part of it. ``pairs`` has the marks, opening ->
+ * closing. Linear in the length: a closing mark not found once is not looked
+ * for again, and none is looked for after ``end`` (0.11.0).
+ */
+export function quotes(text, start, end, pairs = QUOTE_PAIRS) {
+  const piece = text.slice(start, end);
   const out = [];
-  let i = start;
-  while (i < end) {
-    const close = QUOTE_PAIRS.get(text[i]);
-    if (close !== undefined) {
-      const j = pyFind(text, close, i + 1, end);
+  const missing = new Set();
+  let i = 0;
+  while (i < piece.length) {
+    const close = pairs.get(piece[i]);
+    if (close !== undefined && !missing.has(close)) {
+      const j = piece.indexOf(close, i + 1);
       if (j !== -1) {
-        out.push([i, j]);
+        out.push([start + i, start + j]);
         i = j + 1;
         continue;
       }
+      missing.add(close);
     }
     i += 1;
   }
   return out;
+}
+
+/**
+ * [start, end, inner] for each of ``sentences``, [start, end] in order: inner
+ * has the ones of ``quoted``, in order, that are in it (russian.py,
+ * _with_quotes).
+ */
+export function withQuotes(sentences, quoted) {
+  let n = 0;
+  return sentences.map(([a, b]) => {
+    const inner = [];
+    while (n < quoted.length && quoted[n][1] < b) inner.push(quoted[n++]);
+    return [a, b, inner];
+  });
 }
 
 /** The Russian passages of the line text[start:end]. */
@@ -113,8 +135,7 @@ function line(text, start, end) {
   }
   if (first < end) sentences.push([first, end]);
   const spans = [];
-  for (const [a, b] of sentences) {
-    const inner = quoted.filter(([o, c]) => a <= o && c < b);
+  for (const [a, b, inner] of withQuotes(sentences, quoted)) {
     const outside = [];
     let last = a;
     for (const [o, c] of inner) {
@@ -158,7 +179,7 @@ function russian(text, parts) {
 }
 
 /** [[start, end]] without the spaces at either end, or [] if text[start:end] has no letter (russian.py, _trimmed). */
-function stripped(text, start, end) {
+export function stripped(text, start, end) {
   while (start < end && isSpace(text[start])) start += 1;
   while (end > start && isSpace(text[end - 1])) end -= 1;
   return ANY_LETTER_RE.test(text.slice(start, end)) ? [[start, end]] : [];

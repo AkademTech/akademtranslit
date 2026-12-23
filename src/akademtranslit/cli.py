@@ -4,7 +4,7 @@
 
     akademtranslit [--version] COMMAND ...
     akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                             [--no-dates]
+                             [--no-dates] [--skip-english]
     akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                              [--no-protect] [--no-lexicon] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
@@ -17,7 +17,8 @@ went in. Nothing else is read or written. ``SCRIPT`` is one of
 
 * ``convert`` writes :func:`~akademtranslit.convert` of the text (``--from``
   is ``auto`` and ``--to`` is ``latin_2026`` unless given); ``--fold``
-  (0.8.0) is its ``fold=True``, ``--no-dates`` (0.9.0) its ``dates=False``.
+  (0.8.0) is its ``fold=True``, ``--no-dates`` (0.9.0) its ``dates=False``
+  and ``--skip-english`` (0.11.0) its ``skip_english=True``.
 * ``validate`` writes one line per finding of
   :func:`~akademtranslit.validate`, ``NAME:LINE:COLUMN: CODE: FOUND``, with
   ``-> SUGGESTION`` when there is one; lines and columns count from 1,
@@ -114,6 +115,9 @@ def _parser() -> argparse.ArgumentParser:
         "--no-dates", action="store_true",
         help="keep the separator after the number of a year or a day as the text has it (0.9.0)",
     )
+    sub.add_argument(
+        "--skip-english", action="store_true", help="keep the passages that look English as they are (0.11.0)"
+    )
 
     sub = command("validate", _validate, "check a text against one orthography")
     sub.add_argument(
@@ -171,7 +175,7 @@ def _convert(parser, args, caught) -> int:
     with _Calls(parser, caught):
         result = convert(
             text, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon, fold=args.fold,
-            dates=not args.no_dates,
+            dates=not args.no_dates, skip_english=args.skip_english,
         )
     _write(result)
     return 0

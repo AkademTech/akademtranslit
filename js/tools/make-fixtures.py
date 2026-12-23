@@ -29,6 +29,9 @@ The library is imported from ``src/`` of this repository, as
     skip_russian=True)`` for every sentence of
     ``evaluation/russian-2026-12/sentences.tsv`` (0.9.0, when the port got
     them).
+``english-<version>.json``
+    ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
+    every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -56,6 +59,7 @@ REPO = JS.parent
 FIXTURES = JS / "test" / "fixtures"
 INPUTS = REPO / "golden" / "inputs.json"
 SENTENCES = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
+ENGLISH_SENTENCES = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "tools"))
@@ -119,6 +123,11 @@ OPTION_FIELDS = (
     "convert_skip_russian_to_latin_1995",
     "convert_skip_russian_to_latin_2026",
     "to_latin_skip_russian_latin_1995",
+    # 0.11.0: english_spans and skip_english.
+    "english_spans",
+    "convert_skip_english_to_cyrillic",
+    "convert_skip_english_to_latin_1995",
+    "convert_skip_english_to_latin_2026",
 )
 
 #: The codes of validate(..., codes=...) in the fields above (0.7.0): all but
@@ -233,10 +242,15 @@ def extra_fields() -> dict:
     for target in ORTHOGRAPHIES:
         out[f"convert_detailed_full_to_{target}"] = lambda text, t=target: full(lib.convert_detailed(text, target=t))
         out[f"convert_detailed_options_to_{target}"] = lambda text, t=target: full(
-            lib.convert_detailed(text, target=t, protect=False, lexicon=False, fold=True, skip_russian=True, dates=False)
+            lib.convert_detailed(
+                text, target=t, protect=False, lexicon=False, fold=True, skip_russian=True, skip_english=True, dates=False
+            )
         )
         out[f"convert_skip_russian_to_{target}"] = lambda text, t=target: lib.convert(text, target=t, skip_russian=True)
+        # 0.11.0: skip_english (above too), and the passages.
+        out[f"convert_skip_english_to_{target}"] = lambda text, t=target: lib.convert(text, target=t, skip_english=True)
     out["to_latin_skip_russian_latin_1995"] = lambda text: lib.to_latin(text, "latin_1995", skip_russian=True)
+    out["english_spans"] = lib.english_spans
     return out
 
 
@@ -401,6 +415,20 @@ TRAPS = [
      + chr(0x04D8) + "к" + chr(0x0435) + " " + chr(0x0409) + "уб " + chr(0x04E6) + "zbek " + chr(0x046B) + "a "
      + chr(0x04CF) + "a " + chr(0x1F600) + chr(0x0308) + "z",
      "marks that do not compose (stress, the dot of İ, U+034F), letters NFKC writes as two, the fold tables"),
+    # 0.11.0: english_spans and skip_english.
+    ("j070", chr(0x1F600) + " Annotatsiya. The role of " + chr(0x1D400) + ". Smith in the city" + chr(0x2026)
+     + chr(0x1D400) + " " + chr(0xAB) + "How to write (in the city)" + chr(0xBB) + " deb yozdi. " + chr(0x10400)
+     + ". The house of the wind.",
+     "English passages: an astral letter as an initial, after the end of a sentence, before a passage"),
+    ("j071", "The city was" + chr(0x85) + "under the water." + chr(0x2028) + "This is the way" + chr(0x1C)
+     + "of the world. " + chr(0x1D7CE) + " It was in the city. Results. " + chr(0xA0) + "They have the ship.",
+     "English passages: U+0085, U+2028 and U+001C end a line; an astral digit; a short sentence between two"),
+    ("j072", "Мақола The role of water in the city деб номланган, Мы ещё не with the «закончили» of the работу. "
+     + "THE HOUSE OF THE QUEEN, " + chr(0x0130) + "T WAS " + chr(0x212A) + "ING OF THE CITY",
+     "English passages between Cyrillic words; in capitals, with İ and the Kelvin sign; a Russian passage over one"),
+    ("j073", "She said " + chr(0x201C) + "don" + chr(0x2019) + "t go with the o" + chr(0x02BB) + "quvchi" + chr(0x201D)
+     + " and he" + chr(0x2019) + "d (O" + chr(0x0308) + "zbek va tojik) been there with \"the king of https://x.uz/a\".",
+     "English passages: a quote and brackets with a sign of Uzbek left out, marks in English words, a URL"),
 ]
 
 
@@ -564,7 +592,7 @@ def tables() -> dict:
     apostrophes, checks, collation = module("apostrophes"), module("checks"), module("collation")
     detection, normalize, protect = module("detection"), module("normalize"), module("protect")
     rules, t = module("rules"), module("tables")
-    detailed, russian = module("detailed"), module("russian")
+    detailed, russian, english = module("detailed"), module("russian"), module("english")
 
     public = {
         name: jsonable(getattr(t, name))
@@ -592,6 +620,14 @@ def tables() -> dict:
             "_SENTENCE_ENDS": jsonable(russian._SENTENCE_ENDS),
             "_LINE_ENDS": jsonable(russian._LINE_ENDS),
             "_QUOTE_PAIRS": jsonable(russian._QUOTE_PAIRS),
+        },
+        # 0.11.0: the words and the limits of english_spans.
+        "english": {
+            name: jsonable(getattr(english, name))
+            for name in (
+                "STRONG_WORDS", "LINKING_WORDS", "HELPER_WORDS", "UZBEK_WORDS", "MIN_WORDS", "MIN_SIGNS",
+                "WORDS_PER_SIGN", "SIGNS_PER_DOUBT",
+            )
         },
         "detailed": {
             "REASONS": jsonable(detailed.REASONS),
@@ -738,19 +774,31 @@ def documents() -> dict:
         for row in sentence_rows(sentences)
     }
 
+    # 0.11.0: the evaluation set of the English passages.
+    sentences = ENGLISH_SENTENCES.read_bytes()
+    english = header("english", sentences)
+    english["results"] = {
+        row["id"]: {
+            "english_spans": outcome(lambda r=row: lib.english_spans(r["text"])),
+            "to_cyrillic_skip_english": outcome(lambda r=row: lib.to_cyrillic(r["text"], skip_english=True)),
+        }
+        for row in sentence_rows(sentences)
+    }
+
     return {
         f"migration-{version}.json": dump(migration),
         f"options-{version}.json": dump(options, compact=True),
         f"traps-{version}.json": dump(traps),
         f"tables-{version}.json": dump(table_doc),
         f"russian-{version}.json": dump(russian),
+        f"english-{version}.json": dump(english),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
 
 
 def sentence_rows(data: bytes) -> list:
-    """The rows of evaluation/russian-2026-12/sentences.tsv, as dicts by the
-    header, without the ``#`` lines."""
+    """The rows of a sentences.tsv of evaluation/, as dicts by the header,
+    without the ``#`` lines."""
     header = None
     rows = []
     for line in data.decode("utf-8").split("\n"):

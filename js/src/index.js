@@ -36,6 +36,7 @@ export { Protect, segments } from "./protect.js";
 export { convert, convertDetailed, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
 export { REASONS, Word } from "./detailed.js";
 export { russianSpans } from "./russian.js";
+export { englishSpans } from "./english.js";
 export { cyrillicLanguage, scriptClass } from "./detection.js";
 export { foldCyrillic, isCyrillic, normalize } from "./normalize.js";
 export { foldHomoglyphs, homoglyphSpans, scriptSpans } from "./scripts.js";

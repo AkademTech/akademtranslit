@@ -469,6 +469,7 @@ test("D: REASONS", () => {
       "proper-name",
       "protected",
       "russian-skipped",
+      "english-skipped", // 0.11.0
       "homoglyph-folded",
       "closing-quote",
       "ts-split",

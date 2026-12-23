@@ -164,11 +164,22 @@ export function extraFields(terms) {
         [
           `convert_detailed_options_to_${t}`,
           (text) =>
-            full(lib.convertDetailed(text, "auto", t, { protect: false, fold: true, skipRussian: true, dates: false })),
+            full(
+              lib.convertDetailed(text, "auto", t, {
+                protect: false,
+                fold: true,
+                skipRussian: true,
+                skipEnglish: true,
+                dates: false,
+              }),
+            ),
         ],
         [`convert_skip_russian_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, skipRussian: true })],
+        // 0.11.0: skipEnglish (above too), and the passages.
+        [`convert_skip_english_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, skipEnglish: true })],
       ]),
     ),
+    english_spans: (text) => lib.englishSpans(text),
     to_latin_skip_russian_latin_1995: (text) => lib.toLatin(text, "latin_1995", { skipRussian: true }),
     migration_report: (text) => lib.migrationReport(text),
     migration_report_protect_false: (text) => lib.migrationReport(text, { protect: false }),

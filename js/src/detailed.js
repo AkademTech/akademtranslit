@@ -25,6 +25,7 @@ export const LEXICON = "lexicon";
 export const PROPER_NAME = "proper-name";
 export const PROTECTED = "protected";
 export const RUSSIAN_SKIPPED = "russian-skipped";
+export const ENGLISH_SKIPPED = "english-skipped";
 export const HOMOGLYPH_FOLDED = "homoglyph-folded";
 export const CLOSING_QUOTE = "closing-quote";
 export const TS_SPLIT = "ts-split";
@@ -39,6 +40,7 @@ export const REASONS = Object.freeze([
   PROPER_NAME,
   PROTECTED,
   RUSSIAN_SKIPPED,
+  ENGLISH_SKIPPED,
   HOMOGLYPH_FOLDED,
   CLOSING_QUOTE,
   TS_SPLIT,
@@ -206,18 +208,19 @@ export function foreignLetter(word) {
 
 /**
  * The records of text[start:end], which conversion keeps as it is: a
- * protected span, one record; a Russian passage (``russian``), a record for
- * each word, russian-skipped, and for the text between words.
+ * protected span, one record; a Russian or an English passage, a record for
+ * each word, with the reason ``skipped`` (RUSSIAN_SKIPPED or
+ * ENGLISH_SKIPPED), and for the text between words.
  */
-export function kept(text, start, end, russian) {
-  if (!russian) return [[start, end, text.slice(start, end), new Set([PROTECTED]), []]];
+export function kept(text, start, end, skipped = null) {
+  if (skipped === null) return [[start, end, text.slice(start, end), new Set([PROTECTED]), []]];
   const out = [];
   let last = start;
   for (const match of words(text.slice(start, end))) {
     const a = start + match.index;
     const b = a + match[0].length;
     if (a > last) out.push([last, a, text.slice(last, a), new Set(), []]);
-    out.push([a, b, match[0], new Set([RUSSIAN_SKIPPED]), []]);
+    out.push([a, b, match[0], new Set([skipped]), []]);
     last = b;
   }
   if (last < end) out.push([last, end, text.slice(last, end), new Set(), []]);
