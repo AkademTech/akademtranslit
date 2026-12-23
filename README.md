@@ -46,6 +46,9 @@ This library does separate jobs, and keeping them separate is the point:
   nobody should ever display. Use it for search, deduplication and equality.
 - **Sorting** (`sort_key`) — the alphabetical order of each orthography, which
   code-point order gets wrong in all three.
+- **Documents** (`akademtranslit.documents`) — the text of a DOCX, PPTX, XLSX,
+  ODT, ODP, ODS, EPUB, HTML page, subtitles or a file of translations converted,
+  with the rest of the file as it is.
 
 ## Install
 
@@ -923,7 +926,7 @@ Where a date gets a space at the edge of a piece that Word would trim
 the words have other lengths: look at the result before you print it. The
 authors, the dates and the other properties of the document stay in it. The
 document is unpacked in memory, and no file is written; one of 100,000 words
-takes 1.6 to 3.5 s (Python 3.12, Apple Silicon).
+takes 1.2 to 3.5 s (Python 3.12, Apple Silicon).
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).
@@ -1418,7 +1421,8 @@ library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 18 KB (gzipped) beside the main module, which does not load it.
+(0.11.0), 46 KB (gzipped) beside the main module, and so are the forms of a
+word, `akademtranslit/forms` (0.12.0), 5 KB. The main module loads neither.
 
 ## Supported orthographies
 
@@ -1724,8 +1728,8 @@ the whole data, from which the table was made:
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 
 The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
-next one (0.9.0 was measured), and the numbers of 0.11.0, measured, are those
-of 0.10.0.
+next one (0.9.0 was measured), and the numbers of 0.11.0 and 0.12.0,
+measured, are those of 0.10.0.
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own

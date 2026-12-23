@@ -1,5 +1,95 @@
 # Changelog
 
+## 0.12.0 — 2026-12-24
+
+Workbooks, books, web pages, subtitles and files of translations are converted
+with their format as it is: XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO and JSON,
+beside the DOCX, PPTX, ODT and ODP of 0.11.0. `stems` finds the word of a list
+that a form belongs to. Technical abbreviations stay in Latin in Cyrillic text
+(`PDFга`), and `english_spans` finds names.
+
+**The rules change:** `RULES_VERSION` is `uz-2026-alphabet+project-2026.12.7`,
+for the abbreviations below, from Latin to Cyrillic only.
+
+### Changed
+
+- **Technical abbreviations stay in Latin.** From either Latin alphabet to
+  Cyrillic, the 73 abbreviations of a closed list (`PDF`, `HTML`, `XLSX`,
+  `USB`...), in capitals, are kept, and the suffix after one is converted:
+  `PDFga` gives `PDFга`, and not `ПДФга`. Other abbreviations (`AQSH`, `BMT`)
+  are converted as before, and so is every word in the other directions. What is
+  in the list and what is not: README, "Technical abbreviations".
+- **`english_spans` finds names and addresses with no small word** (`Limited
+  Liability Company`), by a closed list of 150 words: 68 of the 80 passages of
+  its test set (57 in 0.11.0), and nothing in its 90 Uzbek texts. On 80 texts
+  it had not seen, measured once, when the rule was finished: a passage in 41 of
+  50, whole in 38 (26 and 25 in 0.11.0), and nothing in 30 Uzbek ones. It
+  changes what `skip_english=True` keeps, and so what `convert_document` keeps,
+  where it is on unless you say otherwise.
+- **Documents.** A text box of Word, which is in the file twice, is counted once
+  in the report. The prompts of the placeholders in the masters of an ODP stay,
+  as those of a PPTX do. The workbook of a chart in a DOCX or PPTX is converted
+  with the chart, and is no longer an `embedded-file` warning.
+
+### Added
+
+- **XLSX and ODS** in `convert_document`. A text in a workbook is looked up by
+  formulas, filters and lists, so each is converted once and gives the same
+  everywhere; a text in a formula changes when it is, whole, the text of a cell,
+  and `Table[Column]` with its header. Excel is asked to calculate again. What
+  looks for a part of a text, or for the name of a sheet, stays, and three new
+  warnings name it: `formula-text`, `sheet-name`, `kept-text`, with the `sheet`
+  and the `texts`. README, "Workbooks".
+- **EPUB**: the pages, the contents, the title, the description and the language.
+  A book with DRM is refused (`encrypted`).
+- **HTML, SRT, WebVTT, PO, JSON**, when the new argument `format` names one
+  (`TEXT_FORMATS`): what is in a text file is never guessed. All but the words
+  that change stays byte for byte. README, "Books and web pages" and
+  "Subtitles and translations". A text file in another encoding is the new error
+  `not-utf-8`.
+- **`stems(word, words)` and `is_form(word, stem)`**: the words of your list that
+  a word may be a form of (`vazirligining` → `vazirlik`), by a closed grammar of
+  suffixes, in any of the three orthographies. `derived=True` reads the suffixes
+  that make a new word too. The library ships no list. Of the 103,449 words of
+  `evaluation/lexuz-2026-12/`, 64.2 % lead to another of them; of 300 links drawn
+  at random and read by hand, 6 were wrong.
+- **`--keep WORD`** of `convert` and `document` on the command line: a word that
+  stays as it is, such as the name of a company. `document` tells a text file by
+  the end of its name (`.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po`, `.json`).
+
+### Golden
+
+- **Golden diff 0.11.0 → 0.12.0: 2 of 1374 inputs**, in the 6 fields that write
+  Cyrillic: `c1032` (`ДОИ:` → `DOI:`) and `c1066` (`ИСБН` → `ISBN`). `tags`
+  0 / 57, `scripts` 0 / 6. 22 inputs are added, `c1375` to `c1396`, and the
+  files of the earlier releases are made again with them, from their code.
+- The accuracy measured by `tools/evaluate.py` is that of 0.10.0.
+- The CLDR data (`cldr/`) and the inputs of its check do not change:
+  `cldr/tools/check_cldr.py` leaves out the inputs that need a list of words.
+
+### JavaScript
+
+- All of the above, but for the command line: `stems` and `isForm` in an entry of
+  their own, `akademtranslit/forms`, and `convertDocument` with the option
+  `format`. Its converted parts, reports and errors are Python's.
+- Gzipped, the main module is 75 KB (73 KB in 0.11.0), what only documents need
+  46 KB (18 KB) and `forms.js` 5 KB. The main module loads neither.
+
+### Development
+
+- The package has 28 files, 547 KB (416 KB in 0.11.0); packed as a wheel is, 186
+  KB (143 KB). New modules: `forms.py`, `parts.py` (from `documents.py`),
+  `spreadsheets.py`, `pages.py`, `texts.py`. `import akademtranslit` loads none
+  of the last four.
+- `tests/test_forms.py`, `test_workbooks.py`, `test_pages.py`, `test_texts.py` and
+  `test_changes_0_12_0.py`, with their samples, all invented. Every kind of file
+  is changed at random, and gives a result or a `DocumentError`; the golden
+  inputs are put into every kind, and come out as `convert` of them.
+- `tools/evaluate_forms.py`; `tools/evaluate_english.py` measures
+  `evaluation/english-2026-12/holdout.tsv` too.
+- CI runs the port on Node 20.12 as well as 24, and macOS once a week.
+- `.gitleaks.toml` allows the name of a golden field in the fixture of options.
+
 ## 0.11.0 — 2026-12-24
 
 Documents: DOCX, PPTX, ODT and ODP are converted with their format as it is,

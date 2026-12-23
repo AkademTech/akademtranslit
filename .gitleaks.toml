@@ -1,4 +1,4 @@
-# gitleaks (8.30.1): the default rules, and one false positive allowed.
+# gitleaks (8.30.1): the default rules, and two false positives allowed.
 #
 # The rule generic-api-key reads two lines of the JavaScript port's trap
 # fixture,
@@ -6,12 +6,20 @@
 #     "sort_key_cyrillic",
 #     "sort_key_latin_1995",
 #
-# as a key and its value. They are names of golden fields. Each allowance
+# as a key and its value, and in the fixture of options the name of a field
+# after a text that ends in "APIs". They are names of golden fields. Each allowance
 # below needs all of: that rule, that value and that file; nothing else in the
 # file, and nothing in any other file, is allowed.
 
 [extend]
 useDefault = true
+
+[[allowlists]]
+description = "the fixture of options: a golden field name"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^js/test/fixtures/options-0\.12\.0\.json$''']
+regexes = ['''^to_latin_skip_russian_latin_1995$''']
 
 [[allowlists]]
 description = "the trap fixture: golden field names"
