@@ -1,6 +1,6 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.10.0",
+ "library_version": "0.11.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
  "inputs_sha256": "59c3fd3fe00592a78ea8642ec8b9c71e3535cbc6d8a00bfa0aa1302db57bf7ce",
  "made_by": "js/tools/make-fixtures.py",

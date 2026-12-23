@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 import doctest
+import re
+import sys
+import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from document_samples import docx, p  # noqa: E402
 
 README = Path(__file__).resolve().parent.parent / "README.md"
 
@@ -22,3 +29,34 @@ def test_readme_report_example_names_the_rules_version():
     text = README.read_text(encoding="utf-8")
     lines = [line for line in text.splitlines() if line.startswith("rules: ")]
     assert lines == [f"rules: {RULES_VERSION}"]
+
+
+def test_readme_document_examples(tmp_path, monkeypatch, capsys):
+    """The two examples that convert ``maqola.docx``, a paper with an English
+    abstract, in Python and on the command line (0.11.0)."""
+    from akademtranslit.cli import main
+
+    monkeypatch.chdir(tmp_path)
+    parts = docx(
+        p("Тошкент шаҳрининг шевалари") + p("Мақолада Тош", "кент", " шаҳрининг шевалари ўрганилди.")
+        + p("The article describes the dialects of the city of Tashkent.")
+    )
+    with zipfile.ZipFile("maqola.docx", "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, content in parts:
+            archive.writestr(name, content)
+
+    text = README.read_text(encoding="utf-8")
+    example = re.search(r'```python\n([^`]*"maqola\.docx"[^`]*)```\n\n```text\n([^`]*)```', text)
+    exec(example[1], {})
+    assert capsys.readouterr().out == example[2]
+    with zipfile.ZipFile("maqola-2026.docx") as archive:
+        new = archive.read("word/document.xml").decode("utf-8")
+    assert "".join(re.findall("<w:t[^>]*>([^<]*)", new)) == (
+        "Toşkent şahrining şevalariMaqolada Toşkent şahrining şevalari örganildi."
+        "The article describes the dialects of the city of Tashkent."
+    )
+
+    Path("maqola-2026.docx").unlink()
+    command, report = re.search(r"\$ akademtranslit (document maqola.docx .*)\n([^`]*)```", text).groups()
+    assert main(command.split()) == 0
+    assert capsys.readouterr().err == report

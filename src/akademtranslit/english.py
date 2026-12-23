@@ -67,7 +67,8 @@ SIGNS_PER_DOUBT = 5
 
 # Spellings that Uzbek has not, in either Latin orthography: w; c but in ch;
 # th, ph, ght, tion, ou; y after a consonant at the end (study, quality). In
-# evaluation/lexuz-2026-12, one word in 10,000 has one of those after c.
+# evaluation/lexuz-2026-12, fewer than one word in 10,000 has one of those
+# after c.
 _ENGLISH_SPELLING_RE = re.compile("w|c(?!h)|th|ph|ght|tion|ou|[b-df-hj-np-tv-xz]y$")
 
 # The end of an Uzbek word, in lowercase and in both Latin orthographies,

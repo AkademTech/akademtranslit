@@ -1,6 +1,6 @@
 {
  "schema": "akademtranslit-js-fixture-documents/1",
- "library_version": "0.10.0",
+ "library_version": "0.11.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
  "inputs_sha256": "0d3a19bbcba7f25e6f54486573e7badb861285b9948935c486027dd07b483293",
  "made_by": "js/tools/make-fixtures.py",

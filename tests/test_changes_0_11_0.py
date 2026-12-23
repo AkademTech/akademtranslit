@@ -23,6 +23,7 @@ from __future__ import annotations
 import gzip
 import importlib.util
 import io
+import json
 import re
 import sys
 from pathlib import Path
@@ -294,6 +295,16 @@ def test_english_spans_is_linear(name):
         return best
 
     assert seconds(160_000) < 40 * max(seconds(20_000), 0.0005)
+
+
+def test_golden_0_11_0_is_0_10_0():
+    """The options are off by default: no output of 0.10.0 changes."""
+    old, new = (json.loads((REPO / "golden" / f"golden-{version}.json").read_bytes().decode("utf-8"))
+                for version in ("0.10.0", "0.11.0"))
+    assert (old["library_version"], new["library_version"]) == ("0.10.0", "0.11.0")
+    assert old["rules_version"] == new["rules_version"] == "uz-2026-alphabet+project-2026.12.6"
+    for section in ("results", "tags", "scripts"):
+        assert old[section] == new[section], section
 
 
 def test_the_readme_of_the_set_has_the_numbers():

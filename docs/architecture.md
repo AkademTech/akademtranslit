@@ -21,16 +21,18 @@ The library does two jobs, and keeps them apart:
 Sorting (`sort_key`), detection (`detect_script`, `script_class`,
 `cyrillic_language`), the script of each word (`script_spans`,
 `fold_homoglyphs`, `homoglyph_spans`), checking (`validate`,
-`migration_report`) and the command-line tool are described further down.
+`migration_report`), documents (`akademtranslit.documents`) and the
+command-line tool are described further down.
 
 ## Layout
 
 Everything is in `src/akademtranslit/`. The library's only imports from
-outside the package are `re`, `unicodedata` and `warnings`, and it opens no
-file: `WordList.from_file` takes the lines of a file its caller has opened.
+outside the package are `re`, `unicodedata` and `warnings`, and `zlib` in
+`archive.py`, and it opens no file: `WordList.from_file` takes the lines of a
+file its caller has opened, and `convert_document` the bytes of one.
 The command-line tool (`cli.py`, `__main__.py`) also
-imports `argparse`, `json` and `sys`, and no library module imports it.
-`tests/test_privacy.py` pins both.
+imports `argparse`, `json`, `sys` and `samefile` of `os.path`, and no library
+module imports it. `tests/test_privacy.py` pins both.
 
 - `tables.py` is data only: orthography names, `RULES_VERSION`, the two
   marks and the eight `APOSTROPHE_VARIANTS`, `DEFAULT_IGNORABLE` (Unicode
@@ -72,10 +74,22 @@ imports `argparse`, `json` and `sys`, and no library module imports it.
   `rules._words`, `detection._UZBEK_LETTERS` and `_RUSSIAN_LETTERS`,
   `RUSSIAN_FUNCTION_WORDS`), and gives the Russian ones without the spaces
   around them. `convert(..., skip_russian=True)` cuts them out of the
-  unprotected pieces (`_without_russian`, kind `russian`) when the source
+  unprotected pieces (`_without_passages`, kind `russian`) when the source
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
   `rules.py` imports `detection.py`.
+- `english.py` (0.11.0; `js/src/english.js`) has `english_spans`, the same
+  for English: it reads each stretch of a line between two Cyrillic words,
+  with the quotes of `russian.py` and brackets, and sentences that go on
+  after an initial or an abbreviation. `_read` counts the signs of English
+  in a sentence or a quote (function words, spellings) and stops at a sign
+  of Uzbek (`_uzbek`); the tables and the limits are at the top of the
+  module, with why. `convert(..., skip_english=True)` cuts the passages out
+  after the Russian ones (kind `english`), from any source.
+  `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
+  and on sentences made of the words of lex.uz.
+- `documents.py`, `markup.py` and `archive.py` (0.11.0) convert documents;
+  see "Documents" below. The package does not import them.
 - `detailed.py` (0.8.0; in JavaScript `js/src/detailed.js` since 0.9.0) has `Word`, a tuple with the fields of
   a named tuple written out (the library imports neither `collections` nor
   `typing`), `REASONS`, and what finds them. `convert_detailed` runs
@@ -606,10 +620,75 @@ line and column are counted from the `\n` characters before each finding.
 `validate --codes` and `--ignore` make the `codes` argument of `validate`
 (0.7.0), and `--counts` calls `validate_counts` instead.
 
+`document IN OUT` (0.11.0) is the one command that writes a file. It opens
+`OUT` after the conversion, with mode `xb`, so that a file that exists is not
+written over, or `wb` with `--force`; `IN` is refused as `OUT`, also under
+another name (`samefile`). The report goes to standard error, with the
+characters that do not print escaped, since a word or the name of a part comes
+from the document.
+
+## Documents
+
+A DOCX, PPTX, ODT or ODP is a ZIP file of XML parts. Three modules, each with
+its port in `js/src/`:
+
+- `archive.py` reads the ZIP file, checks it and writes it. It uses `zlib`
+  only. `zipfile` is not used, because an entry that does not change keeps
+  its compressed bytes, because every fault is a `DocumentError` with a code,
+  and because the port then takes and refuses the same files. The central
+  directory is the authority: each entry has to have the same name before its
+  data, share no byte with another, and be as long as it says and have its
+  CRC-32 once unpacked; unpacking stops at the first piece over that length.
+  All of the entries are unpacked once, those that are only copied too. The
+  sum of the lengths is compared with `max_unpacked` before anything is
+  unpacked. Names are compared and never used as paths.
+- `markup.py` cuts an XML part into tokens, `(kind, start, end, name)`, and
+  never puts it together again: the parts are changed by replacing pieces of
+  their text. It is no general XML parser: it checks what the converter
+  relies on (tags that match, one root, attributes with quotes, known
+  references) and refuses a declaration (`<!DOCTYPE`), so no entity is ever
+  defined or expanded and nothing outside is read. `Namespaces` gives each name
+  the prefix the tables use, whatever prefix the part has. Each regular
+  expression is linear.
+- `documents.py` has the tables: the content types of the parts that are read
+  (`_MAIN_TYPES`, `_TEXT_TYPES`, `_PROMPT_TYPES`; in ODF `content.xml`,
+  `styles.xml` and `meta.xml`), and an opener for each element that matters
+  (`_OOXML`, `_ODF`). Any other element is passed over: what is in it is read
+  as if it were not there. But in a paragraph of ODF an element of another
+  known namespace, such as a frame, is an object.
+
+`_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
+each with its place in the part, and of gaps, which stand for a tab, a break
+or an object and end a word. Deleted and moved text (`w:del`, `w:moveFrom`) is
+a stream of its own in the block. A text box in a paragraph is a block inside
+a block. When the block ends, `_Conversion.changes` converts the joined text
+with `_convert_text` and its `records`, as `convert_detailed` does, so each
+word comes with its place; a word in one piece is replaced in it, and a word
+over several is cut by `_cuts`: at each place, the letters before it,
+converted, have to begin the result, or those after it end it, and where
+neither is so the place is inside a letter and the next one is tried. So the
+pieces join to `convert` of the paragraph, but for one character: a space at
+the edge of a `w:t` without `xml:space="preserve"`, which Word trims, is
+written as U+00A0.
+
+Only a word that changes is written again; the escapes of the text around it
+stay. If no text of the document changes, the bytes given are returned, with
+their language tags; if one does, the script of every Uzbek tag becomes the
+target's.
+
+A document has the same words many times, so `_Conversion` keeps what each
+step gave for each word (`transforms` and `to_cyrillic_notes` of
+`_convert_text`) until the document is done: 100,000 words into Cyrillic took
+4.1 s with it and 7.3 s without. Two inputs would take quadratic time and are cut short: a word
+of more than 64 characters is not cut (it goes whole to the first piece), and
+a paragraph with more than 100 combining marks in a row is left as it is,
+since NFC sorts them in quadratic time.
+
 ## Stability and compatibility
 
-- The public API is the 43 names in `__all__` in `__init__.py`, and the
-  command line as the README describes it.
+- The public API is the 44 names in `__all__` in `__init__.py`, the 8 in
+  `__all__` in `documents.py`, and the command line as the README describes
+  it.
 - `golden/` holds the output of the public functions on 1374 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release
@@ -671,7 +750,16 @@ run and no install is needed.
   on for each release; `test_changes_0_10_0.py` (0.10.0: `normalize` on the
   letters Uzbek does not have: each letter of four Latin blocks with an ASCII
   base and of both tables as a property, the letters of 29 Cyrillic
-  alphabets, and the signs; `validate` on `İ`).
+  alphabets, and the signs; `validate` on `İ`); `test_changes_0_11_0.py`
+  (0.11.0: `english_spans` and `skip_english`, and the measurement).
+- Documents: `test_documents.py` makes a file with `zipfile` of each of the
+  47 samples of `document_samples.py`, which are XML written by hand with
+  invented texts; no document of anyone is in the repository. On each sample
+  it checks, with `zipfile`, `ElementTree` and expressions of its own, that
+  nothing but the texts, the alternative texts and the language tags changes,
+  and that the runs join to `convert` of the paragraph. It changes documents
+  at random, with a fixed seed, and only a `DocumentError` may come out; it
+  times eleven kinds of long input.
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
@@ -741,3 +829,14 @@ checked on every code point against `unicode-<version>.json`. The fixtures
 hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
 golden file leaves out) on every golden and trap input, and the 100
 sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
+
+Documents (0.11.0) are the entry `akademtranslit/documents`
+(`js/src/documents.js`, `markup.js`, `archive.js`), which `index.js` does not
+import. `convertDocument` is async, because the platform has `deflate` only as
+a stream (`DecompressionStream`, `CompressionStream`, format `deflate-raw`).
+`documents-<version>.json` has the parts of the samples of
+`tests/document_samples.py` as text, of which the test makes the ZIP files,
+with the converted parts and the report, or the error, of Python. The packed
+bytes are not compared: two versions of zlib may pack one
+part in two ways. A deflate stream with bytes after its end is damaged in
+Python; a platform may let it pass.
