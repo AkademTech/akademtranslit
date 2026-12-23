@@ -153,7 +153,7 @@ function autoSources(pieces, target) {
  * ``target``; with ``lexicon``, a Lexicon, a latin_1995 word is written in
  * Cyrillic with it.
  */
-function steps(source, target, lexicon = null) {
+export function steps(source, target, lexicon = null) {
   let chain = PIPELINES.get(`${source}>${target}`) ?? [];
   if (lexicon !== null) {
     const withLexicon = (word) => lexiconWordToCyrillic(word, lexicon);
@@ -326,7 +326,7 @@ export function convertDetailed(text, source = "auto", target = LATIN_2026, opti
 }
 
 /** The arguments of convert() and convertDetailed(), read (__init__.py's _arguments). */
-function readArguments(source, target, options, where) {
+export function readArguments(source, target, options, where) {
   const {
     protect = true,
     lexicon,
@@ -436,7 +436,9 @@ function unprotected(piece, fold) {
  * array or null, gets the records of convertDetailed, in UTF-16 offsets,
  * whose results join to the output (all 0.9.0); ``skipEnglish`` keeps the
  * passages of englishSpans from any source, after the Russian ones: what is
- * in both is Russian (0.11.0).
+ * in both is Russian (0.11.0). ``transforms``, orthography -> steps() of it,
+ * and ``cyrillicNotes`` are given by documents.js, which converts many short
+ * texts and keeps what they give for a word (0.11.0).
  */
 export function convertText(
   text,
@@ -445,7 +447,15 @@ export function convertText(
   settings,
   table,
   keepForeign,
-  { fold = false, skipRussian = false, skipEnglish = false, writeDates = true, records = null } = {},
+  {
+    fold = false,
+    skipRussian = false,
+    skipEnglish = false,
+    writeDates = true,
+    records = null,
+    transforms = Object.fromEntries(SCRIPTS.map((script) => [script, steps(script, target, table)])),
+    cyrillicNotes = toCyrillicNotes,
+  } = {},
 ) {
   if (!text) return text;
 
@@ -471,8 +481,6 @@ export function convertText(
   } else {
     sourceOf = () => source;
   }
-  const transforms = {};
-  for (const script of SCRIPTS) transforms[script] = steps(script, target, table);
   const toCyrillic = target === CYRILLIC;
   // The official names of the table, before its stems and the rules (0.8.0).
   const names = toCyrillic && table !== null && table.names.length > 0;
@@ -592,7 +600,7 @@ export function convertText(
       if (foreignLetter(word)) reasons.add(FOREIGN_LETTER_C_W);
       if (toCyrillic && ruled) {
         let more;
-        [more, alternatives] = toCyrillicNotes(word, script, table);
+        [more, alternatives] = cyrillicNotes(word, script, table);
         reasons = new Set([...reasons, ...more]);
       }
     } else if (!toCyrillic && softSignLost(word)) {

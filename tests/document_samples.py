@@ -378,6 +378,8 @@ SAMPLES = [
     Sample("bad-reference", "a reference XML does not have", docx(p("&nbsp;"))),
     Sample("bad-character", "a reference to a surrogate", docx(p("&#xD800;"))),
     Sample("bad-quote", "an attribute with no end", ooxml(("word/document.xml", f'<w:document {W} a="><w:body/></w:document>'))),
+    Sample("bad-attribute", "a fault after the attribute that is wanted", [("[Content_Types].xml", content_types(
+        ["word/document.xml"]).replace('main+xml"/>', 'main+xml" a/>')), ("word/document.xml", body(p("Матн")))]),
     Sample("bad-styles", "a part with no text that is not well-formed", docx(p("Матн"), ("word/styles.xml", "<w:styles>"))),
     Sample("bad-main", "no main part", [("[Content_Types].xml", content_types(["word/document.xml"]))]),
     Sample("bad-odt", "an ODT with no content.xml", [("mimetype", "application/vnd.oasis.opendocument.text")]),

@@ -891,7 +891,7 @@ def _decoded(data: bytes):
     start = 1 if text[:1] == "\N{ZERO WIDTH NO-BREAK SPACE}" else 0
     if text.startswith("<?xml", start):
         end = text.find("?>", start)
-        at = text.find("encoding", start, end)
+        at = text.find("encoding", start, end) if end >= 0 else -1  # with no end it is damaged
         value = text[at + 8:end].lstrip(" \t\r\n=") if at >= 0 else ""
         if value and value[1:].partition(value[0])[0].lower() not in ("utf-8", "us-ascii"):
             return None

@@ -100,17 +100,19 @@ def tokens(text: str):
         at = end + 1
 
 
-def attributes(text: str, start: int, end: int):
+def attributes(text: str, start: int, end: int) -> list:
     """The attributes of the start tag ``text[start:end]``, in order, as
     ``(name, start, end)``: the name as written, and where the value is,
-    without its quotes."""
+    without its quotes. All of the tag is read, so a fault anywhere in it is
+    found whichever attribute is wanted."""
+    out = []
     at = _NAME_RE.match(text, start + 1).end()
     end -= 1
     while True:
         while text[at] in _SPACE:
             at += 1
         if text[at] in "/>":
-            return
+            return out
         equals = text.find("=", at, end)
         if equals < 0:
             raise MarkupError("an attribute with no value")
@@ -123,7 +125,7 @@ def attributes(text: str, start: int, end: int):
         close = text.find(text[at], at + 1, end)
         if close < 0:
             raise MarkupError("an attribute with no end")
-        yield name, at + 1, close
+        out.append((name, at + 1, close))
         at = close + 1
 
 

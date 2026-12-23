@@ -32,6 +32,11 @@ The library is imported from ``src/`` of this repository, as
 ``english-<version>.json``
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
+``documents-<version>.json``
+    The documents of ``tests/document_samples.py`` (0.11.0): the parts of
+    each, the arguments, and what ``convert_document`` makes of them: the
+    parts that changed and the report, or the code and the message of the
+    error. The parts as text, since the two languages compress differently.
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -47,11 +52,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import io
 import json
 import re
 import sys
 import unicodedata
 import warnings
+import zipfile
 from pathlib import Path
 
 JS = Path(__file__).resolve().parent.parent
@@ -63,9 +70,12 @@ ENGLISH_SENTENCES = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "tools"))
+sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
+import document_samples  # noqa: E402  tests/document_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
 
 golden.lib = lib
 
@@ -725,6 +735,42 @@ def unicode_tables() -> dict:
     }
 
 
+# --- documents ----------------------------------------------------------------------------
+
+
+def document_cases() -> list:
+    """Each sample of tests/document_samples.py, with what the library makes
+    of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
+    each byte."""
+    out = []
+    for sample in document_samples.SAMPLES:
+        case = {
+            "id": sample.id,
+            "about": sample.about,
+            "parts": [
+                [name, {"latin1": data.decode("latin-1")} if isinstance(data, bytes) else data]
+                for name, data in sample.parts
+            ],
+            "source": sample.source,
+            "target": sample.target,
+            "options": sample.options,
+        }
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as file:
+            for name, data in sample.parts:
+                file.writestr(name, data)
+        try:
+            result = convert_document(archive.getvalue(), sample.source, sample.target, **sample.options)
+        except DocumentError as error:
+            case["error"] = {"code": error.code, "message": str(error)}
+        else:
+            case["report"] = result.report
+            with zipfile.ZipFile(io.BytesIO(result.data)) as file:
+                case["changed"] = {name: file.read(name).decode("utf-8") for name in result.report["parts"]}
+        out.append(case)
+    return out
+
+
 # --- files --------------------------------------------------------------------------------
 
 
@@ -785,7 +831,14 @@ def documents() -> dict:
         for row in sentence_rows(sentences)
     }
 
+    # 0.11.0: the documents.
+    cases = document_cases()
+    given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
+    converted = header("documents", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    converted["cases"] = cases
+
     return {
+        f"documents-{version}.json": dump(converted),
         f"migration-{version}.json": dump(migration),
         f"options-{version}.json": dump(options, compact=True),
         f"traps-{version}.json": dump(traps),

@@ -47,7 +47,7 @@ BY_ID = {sample.id: sample for sample in SAMPLES}
 GOOD = [sample for sample in SAMPLES if not sample.id.startswith(("bad-", "other-"))]
 REFUSED = {
     "bad-doctype": "damaged", "bad-tags": "damaged", "bad-end": "damaged", "bad-roots": "damaged",
-    "bad-reference": "damaged", "bad-character": "damaged", "bad-quote": "damaged", "bad-styles": "damaged",
+    "bad-attribute": "damaged", "bad-reference": "damaged", "bad-character": "damaged", "bad-quote": "damaged", "bad-styles": "damaged",
     "bad-main": "damaged", "bad-odt": "damaged", "other-xlsx": "unsupported-format", "other-ods": "unsupported-format",
     "other-zip": "unsupported-format", "other-password": "encrypted",
 }
