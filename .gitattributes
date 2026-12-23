@@ -1,3 +1,4 @@
 golden/** -text
 evaluation/** -text
 .well-known/** -text
+cldr/ticket-19783/*.csv -text
