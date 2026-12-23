@@ -1,5 +1,107 @@
 # Changelog
 
+## 0.11.0 — 2026-12-24
+
+Documents: DOCX, PPTX, ODT and ODP are converted with their format as it is,
+in Python, in JavaScript and on the command line. English passages of a text
+can be kept as they are. Nothing that 0.10.0 gives changes: the conversion
+rules are the same, and `RULES_VERSION` is still
+`uz-2026-alphabet+project-2026.12.6`.
+
+### Added
+
+- **`akademtranslit.documents`.** `convert_document(data, source="auto",
+  target="latin_2026", ...)` takes the bytes of a DOCX, PPTX, ODT or ODP and
+  returns a `DocumentResult`, `data` and `report`; `document_format(data)`
+  names the format. `import akademtranslit` does not load the module.
+  - A paragraph is converted whole, and each word given back to the pieces it
+    came from: `и|сҳ|оқ`, cut by a change of format, gives `i|sʼh|oq` in the
+    1995 alphabet, as `исҳоқ` gives `isʼhoq` in one piece. The pieces join to
+    `convert` of the paragraph, but for one character: a space at the edge of
+    a piece that Word would trim is written as a no-break space.
+  - The texts, the attributes that hold text (the alternative text of a
+    picture, the title and the description of a table) and the script of the
+    Uzbek language tags change. The rest of the XML does not, byte for byte; a part
+    with no change keeps its compressed bytes, and a document with no change
+    is returned as it came.
+  - What is converted in each format and what is not, the report and its
+    warnings, and the errors: README, "Documents". Not converted, among
+    others: addresses of links, formulas, dates and page numbers, authors,
+    the files in a document (the workbook of a chart), the text of list
+    numbers, WordArt.
+  - `skip_english` is `True` there, unlike in `convert`.
+  - A file is not trusted: the size unpacked (`max_unpacked`, 512 MiB) and the
+    number of entries are limited, each entry is checked against its size and
+    its checksum, `<!DOCTYPE` is refused, no name in the file is used as a
+    path, and the time is linear in the size. What is refused raises
+    `DocumentError`, a `ValueError` with a `code`.
+  - XLSX and ODS are not converted: the texts in formulas and the names of
+    table columns have to change with the cells.
+- **`akademtranslit document IN OUT`** on the command line, with the options
+  of `convert`, `--no-skip-english` and `--force`, without which it does not
+  write over a file. The report goes to standard error.
+- **`english_spans(text)`** finds the passages that look English, and
+  **`skip_english=True`** of `convert`, `convert_detailed`, `to_latin` and
+  `to_cyrillic` (`convert --skip-english`) keeps them as they are: a
+  sentence, or the inside of a quote or of brackets, with three words or more,
+  enough of the small words and spellings of English, and no sign of Uzbek.
+  Off by default. `REASONS` has `english-skipped`, after `russian-skipped`.
+  - Measured by `tools/evaluate_english.py` on `evaluation/english-2026-12/`,
+    170 texts written for it: 57 of 80 English passages found, and nothing in
+    the 90 Uzbek texts, nor in 120,000 sentences made of the words of lex.uz.
+  - A short name with no small word (`Limited Liability Company`) is missed:
+    keep it with `Protect(terms=...)`.
+
+### Fixed
+
+- `russian_spans` on a line with many opening quotes and no closing one took
+  quadratic time: the closing one was looked for again from each. The passages
+  it finds are the same.
+
+### Unchanged
+
+- **Golden diff 0.10.0 → 0.11.0: 0 of 1374 inputs**, `tags` 0 / 57, `scripts`
+  0 / 6. No input is added.
+- The accuracy measured by `tools/evaluate.py` is that of 0.10.0.
+- `import akademtranslit` imports `re`, `unicodedata` and `warnings`, as
+  before. `akademtranslit.documents` imports `zlib` too, and no module opens a
+  file but the command-line tool.
+- The CLDR data (`cldr/`).
+
+### JavaScript
+
+- `convertDocument(bytes, source, target, options)` and
+  `documentFormat(bytes)`, in an entry of their own, `akademtranslit/documents`,
+  which the main module does not load: 18 KB gzipped beside it. Both give a
+  promise. The converted parts, the report and the errors are Python's.
+- `englishSpans` and the option `skipEnglish`, as in Python. With them, the
+  main module has 5 KB more, gzipped (73 KB).
+- **`engines` is Node 20.12 or later** (it was Node 20): documents need
+  `CompressionStream` and `DecompressionStream` with the format
+  `deflate-raw`, which came to Node after 20.0. The tests run on Node 24. The
+  other modules use nothing new.
+- **Fixed:** `convertDetailed` gave a `RangeError` for a long text with no
+  protected span in it (150,000 words): it passed all the records of a piece
+  to one call as arguments.
+
+### Development
+
+- `tests/test_documents.py` and `tests/document_samples.py`: 47 documents
+  written by hand as XML, with invented texts, 15 of them to be refused. On
+  each, readers that share no code with the library check that nothing but
+  the texts, the alternative texts and the language tags changes. The golden
+  inputs are cut into runs at random places, and the runs join to `convert`.
+  Documents changed at random give a `DocumentError` or a result, never
+  another error. `js/test/documents.test.js` has the same, against
+  `documents-<version>.json`, which `js/tools/make-fixtures.py` writes.
+- `tests/test_changes_0_11_0.py` and `js/test/changes-0.11.0.test.js`, with
+  the same tables, for English passages.
+- `tests/test_privacy.py` allows `zlib` in `archive.py`, and `samefile` and
+  the one file that `document` writes in `cli.py`; [PRIVACY.md](PRIVACY.md)
+  says the same, and [SECURITY.md](SECURITY.md) has documents in its scope.
+- JS fixtures under their 0.11.0 names (`git mv`); `.gitleaks.toml` allows the
+  trap fixture under that name.
+
 ## 0.10.0 — 2026-12-19
 
 `normalize` folds to ASCII the letters that it lost: the Latin letters with

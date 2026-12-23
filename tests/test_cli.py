@@ -6,8 +6,10 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -15,6 +17,11 @@ import pytest
 import akademtranslit
 from akademtranslit import RULES_VERSION, __version__
 from akademtranslit.cli import main
+from akademtranslit.documents import convert_document
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from document_samples import docx, p  # noqa: E402
 
 SAMPLE = "Oʻzbekiston Respublikasi\nToshkent shahri, Isʼhoq va MChJning\nma'no https://shahar.uz\n"
 
@@ -279,6 +286,116 @@ def test_report_json(run, sample):
 def test_normalize(run):
     text = "Şoşimova N.\nShoshimova N.\r\nШошимова Н."
     assert run(["normalize"], text.encode("utf-8")) == (0, "shoshimova n\n" * 3, "")
+
+
+# --- document (0.11.0) --------------------------------------------------------------
+
+
+@pytest.fixture
+def document(tmp_path):
+    """A DOCX with the texts of ``paragraphs``, and ``more`` parts."""
+
+    def _document(*paragraphs, more=(), name="in.docx"):
+        path = tmp_path / name
+        with zipfile.ZipFile(path, "w") as file:
+            for part, data in docx("".join(p(text) for text in paragraphs), *more):
+                file.writestr(part, data)
+        return str(path)
+
+    return _document
+
+
+def _texts(path) -> list:
+    with zipfile.ZipFile(path) as file:
+        return re.findall("<w:t[^>]*>([^<]*)<", file.read("word/document.xml").decode("utf-8"))
+
+
+ENGLISH = "The article describes the role of water in the village."
+
+
+def test_document(run, document, tmp_path):
+    source, out = document("Тошкент шаҳри", ENGLISH), tmp_path / "out.docx"
+    before = Path(source).read_bytes()
+    assert run(["document", source, str(out)]) == (
+        0, "", "format: docx\nwords: 12\nchanged: 2\nambiguous: 0\nwarnings: 0\n")
+    assert _texts(out) == ["Toşkent şahri", ENGLISH]
+    assert Path(source).read_bytes() == before
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["in.docx", "out.docx"]
+
+
+def test_document_writes_what_convert_document_gives(run, document, tmp_path):
+    source, out = document("Kons bog' 1991-yil", "https://shahar.uz obyekt"), tmp_path / "out.docx"
+    data = Path(source).read_bytes()
+    for flags, options in (
+        ([], {}), (["--no-protect"], {"protect": False}), (["--no-lexicon"], {"lexicon": False}),
+        (["--no-dates"], {"dates": False}), (["--fold"], {"fold": True}), (["--skip-english"], {}),
+        (["--no-skip-english"], {"skip_english": False}), (["--from", "latin_1995"], {"source": "latin_1995"}),
+    ):
+        assert run(["document", source, str(out), "--to", "cyrillic", "--force", *flags])[0] == 0
+        assert out.read_bytes() == convert_document(data, target="cyrillic", **options).data, flags
+
+
+def test_document_no_skip_english(run, document, tmp_path):
+    source, out = document(ENGLISH), tmp_path / "out.docx"
+    assert run(["document", source, str(out), "--to", "cyrillic", "--no-skip-english"])[0] == 0
+    assert _texts(out)[0].startswith("Тҳе article")
+
+
+def test_document_writes_the_report_to_standard_error(run, document, tmp_path):
+    """The names of the parts are written with escapes for what a terminal would obey."""
+    source = document("'bog' va 'bog'", more=[("word/embeddings/a\x1b[2J.bin", ""), ("word/vbaProject.bin", "")])
+    code, out, err = run(["document", source, str(tmp_path / "out.docx"), "--to", "cyrillic", "--from", "uz-Latn"])
+    assert (code, out) == (0, "")
+    head, warning = err.split("akademtranslit: warning: ")
+    assert head == (
+        "format: docx\nwords: 3\nchanged: 3\nambiguous: 2\n  bog': 2\nwarnings: 2\n"
+        "  embedded-file: word/embeddings/a\\x1b[2J.bin\n  macro: word/vbaProject.bin\n"
+    )
+    assert warning.startswith("'uz-Latn' names no orthography")
+
+
+def test_document_does_not_write_over_a_file(run, document, tmp_path):
+    source, out = document("Тошкент"), tmp_path / "out.docx"
+    out.write_bytes(b"other")
+    code, _, err = run(["document", source, str(out)])
+    assert code == 2 and f"{out} exists; --force writes over it" in err and out.read_bytes() == b"other"
+    assert run(["document", source, str(out), "--force"])[0] == 0 and _texts(out) == ["Toşkent"]
+
+
+def test_document_never_writes_over_its_input(run, document, tmp_path, monkeypatch):
+    source = document("Тошкент")
+    before = Path(source).read_bytes()
+    monkeypatch.chdir(tmp_path)
+    names = [source, "in.docx", os.path.join(".", "in.docx")]
+    try:
+        os.link(source, tmp_path / "link.docx")
+        names.append("link.docx")
+    except OSError:
+        pass  # a file system with no hard links
+    for name in names:
+        for force in ([], ["--force"]):
+            code, _, err = run(["document", source, name, *force])
+            assert code == 2 and "OUT is the same file as IN" in err, name
+    assert Path(source).read_bytes() == before
+
+
+def test_document_errors(run, document, tmp_path):
+    out = tmp_path / "out.docx"
+    code, _, err = run(["document", str(tmp_path / "no.docx"), str(out)])
+    assert code == 2 and "cannot read " in err
+    text = tmp_path / "text.docx"
+    text.write_bytes(b"Toshkent")
+    code, _, err = run(["document", str(text), str(out)])
+    assert code == 2 and f"cannot convert {text}: not-a-document: not a DOCX" in err
+    bad = document("&\x1b[2J;", name="bad.docx")
+    code, _, err = run(["document", bad, str(out)])
+    assert code == 2 and "damaged: word/document.xml: " in err and "\x1b" not in err
+    code, _, err = run(["document", document("Тошкент"), str(tmp_path / "no" / "out.docx")])
+    assert code == 2 and "cannot write " in err
+    assert run(["document", "a.docx"])[0] == 2
+    code, _, err = run(["document", document("Тошкент"), str(out), "--to", "klingon"])
+    assert code == 2 and "argument --to: unknown orthography: 'klingon'" in err
+    assert not out.exists()
 
 
 # --- errors -----------------------------------------------------------------------

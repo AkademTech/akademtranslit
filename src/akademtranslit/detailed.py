@@ -31,6 +31,7 @@ LEXICON = "lexicon"
 PROPER_NAME = "proper-name"
 PROTECTED = "protected"
 RUSSIAN_SKIPPED = "russian-skipped"
+ENGLISH_SKIPPED = "english-skipped"
 HOMOGLYPH_FOLDED = "homoglyph-folded"
 CLOSING_QUOTE = "closing-quote"
 TS_SPLIT = "ts-split"
@@ -49,6 +50,9 @@ SOFT_SIGN_LOST = "soft-sign-lost"
 #:     a protected span, as it is (certain);
 #: ``russian-skipped``
 #:     a word of a Russian passage that ``skip_russian=True`` keeps (certain);
+#: ``english-skipped``
+#:     a word of an English passage that ``skip_english=True`` keeps (0.11.0;
+#:     certain);
 #: ``homoglyph-folded``
 #:     ``fold=True`` wrote the word in one alphabet (certain);
 #: ``closing-quote``
@@ -77,6 +81,7 @@ REASONS = (
     PROPER_NAME,
     PROTECTED,
     RUSSIAN_SKIPPED,
+    ENGLISH_SKIPPED,
     HOMOGLYPH_FOLDED,
     CLOSING_QUOTE,
     TS_SPLIT,
@@ -280,18 +285,19 @@ def record(text: str, start: int, end: int, result: str, reasons, alternatives) 
     return Word(start, end, text[start:end], result, confidence(reasons), ordered(reasons), tuple(others))
 
 
-def kept(text: str, start: int, end: int, russian: bool) -> list:
+def kept(text: str, start: int, end: int, skipped=None) -> list:
     """The records of ``text[start:end]``, which conversion keeps as it is:
-    a protected span, one record; a Russian passage (``russian``), a record
-    for each word, ``russian-skipped``, and for the text between words."""
-    if not russian:
+    a protected span, one record; a Russian or an English passage, a record
+    for each word, with the reason ``skipped`` (``russian-skipped`` or
+    ``english-skipped``), and for the text between words."""
+    if skipped is None:
         return [record(text, start, end, text[start:end], (PROTECTED,), ())]
     out = []
     last = start
     for match in _words(text, start, end):
         if match.start() > last:
             out.append(record(text, last, match.start(), text[last:match.start()], (), ()))
-        out.append(record(text, match.start(), match.end(), match.group(), (RUSSIAN_SKIPPED,), ()))
+        out.append(record(text, match.start(), match.end(), match.group(), (skipped,), ()))
         last = match.end()
     if last < end:
         out.append(record(text, last, end, text[last:end], (), ()))

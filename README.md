@@ -727,6 +727,157 @@ russianSpans("Йиғилиш бўлди. Мы ещё не закончили р�
 convert("Йиғилиш бўлди. Мы ещё не закончили работу.", "auto", "latin_2026", {"skipRussian": true}); // "Yiğiliş böldi. Мы ещё не закончили работу."
 ```
 
+### English passages
+
+Uzbek Latin and English share their letters, so English in a text is
+converted as Uzbek too. `english_spans(text)` (0.11.0) finds the passages that
+look English, and `skip_english=True` of `convert`, `convert_detailed`,
+`to_latin` and `to_cyrillic` keeps them as they are, from any source, as
+`skip_russian` keeps Russian ones:
+
+```python
+>>> from akademtranslit import english_spans
+>>> text = "Maqola nashr etildi. The article describes the history of the city."
+>>> [text[a:b] for a, b in english_spans(text)]
+['The article describes the history of the city.']
+>>> to_cyrillic(text)
+'Мақола нашр этилди. Тҳе article describes тҳе ҳисторй оф тҳе city.'
+>>> to_cyrillic(text, skip_english=True)
+'Мақола нашр этилди. The article describes the history of the city.'
+
+```
+
+A passage is a sentence, or the inside of a quote or of brackets in one; it
+is English when it has three words or more, enough of the small words of
+English (`the`, `of`, `with`, `were`, …) and of its spellings (`w`, `th`,
+`tion`, …) among them, and no sign of Uzbek: a word such as `va` or `uchun`,
+an ending such as `-lari`, a letter or a mark that English has not. The rule
+is in the docstring of `english_spans`. It is a heuristic with no
+dictionary, and it would rather miss an English passage than keep an Uzbek
+one. On `evaluation/english-2026-12/`, 170 short texts written for it, it
+finds 57 of 80 English passages (19 of 20 sentences of abstracts, 8 of 10
+quotes, 3 of 8 references) and marks none of the 90 Uzbek texts, nor any of
+120,000 sentences made of the words of lex.uz; its limits were chosen on
+these texts. It is off by default in text, and on in documents (see the next
+section).
+
+**A short English name may be missed.** One with no small word, or with too
+few, is converted. Name it in `Protect(terms=...)` to keep it:
+
+```python
+>>> from akademtranslit import Protect
+>>> text = "Ishni Limited Liability Company bajardi."
+>>> to_cyrillic(text, skip_english=True)
+'Ишни Лимитед Лиабилитй Company бажарди.'
+>>> to_cyrillic(text, protect=Protect(terms=["Limited Liability Company"]))
+'Ишни Limited Liability Company бажарди.'
+
+```
+
+In JavaScript, `englishSpans(text)` and the option `skipEnglish`:
+
+```js
+import { convert, englishSpans } from "./akademtranslit/js/src/index.js";
+
+englishSpans("Maqola nashr etildi. The article describes the history of the city."); // [[21, 67]]
+convert("Maqola nashr etildi. The article describes the history of the city.", "auto", "cyrillic", {"skipEnglish": true}); // "Мақола нашр этилди. The article describes the history of the city."
+```
+
+### Documents: DOCX, PPTX, ODT and ODP
+
+`akademtranslit.documents` (0.11.0) converts the text of a document and
+leaves its format as it is. It takes the bytes of a file and returns bytes:
+
+```python
+from pathlib import Path
+from akademtranslit.documents import convert_document
+
+result = convert_document(Path("maqola.docx").read_bytes(), target="latin_2026")
+Path("maqola-2026.docx").write_bytes(result.data)
+print(result.report)
+```
+
+```text
+{'format': 'docx', 'parts': ['word/document.xml'], 'paragraphs': 3, 'words': 18, 'changed': 8, 'ambiguous': {}, 'warnings': []}
+```
+
+`import akademtranslit` does not load the module. The arguments are those of
+`convert`, and hold for each paragraph; one default differs: `skip_english`
+is `True`, since the abstract and the references of a paper are often in
+English. On the command line it is `akademtranslit document IN OUT` (see
+"Command line").
+
+A word processor cuts a word into pieces wherever its format changes
+(`Тош` in bold, `кент` not), so a paragraph is converted whole and each word
+is given back to the pieces it came from. What changes in the XML is the
+texts, the attributes that hold text (the alternative text of a picture, the
+title and the description of a table) and the script of the Uzbek language
+tags; the rest does not, byte for byte, and a part of the file with no change
+keeps its compressed bytes. The tests check it on every sample.
+
+| | Converted |
+| --- | --- |
+| DOCX | the text, with tables and text boxes; headers and footers; footnotes, endnotes and comments; building blocks; charts and diagrams; deleted and moved text of tracked changes, on its own |
+| PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
+| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables |
+| all | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
+
+**Not converted:**
+
+- the instructions of fields, with the addresses of links; the results of
+  the fields of a date, a page number, a person, a file name or a merged
+  value (those of a link, a table of contents or a reference to a place in
+  the document are converted);
+- formulas; the names of authors, styles, bookmarks and files; `customXml`;
+- the files in a document: the workbook of a chart keeps its text, and the
+  chart may go back to it when its data is edited; the charts of ODT and ODP
+  are such files too;
+- the text of list numbers (`1-боб`), of WordArt and of a watermark; the
+  items of a drop-down list and the titles of content controls; the custom
+  properties of a document; the declarations of headers and footers in ODP;
+- a paragraph with more than 100 combining marks in a row, which no text has.
+
+`result.report` has the `format`, the names of the `parts` that changed, the
+number of `paragraphs`, of `words` and of those `changed`, the `ambiguous`
+words with how often each comes (as `convert_detailed` calls them), and
+`warnings`, each a `code` and the `part` it is about:
+
+| Warning | What it means |
+| --- | --- |
+| `macro` | the document has macros; they stay, and a text they look for may have changed |
+| `signature` | the document has a digital signature, no longer valid after a change |
+| `embedded-file` | a file in the document, not converted |
+| `not-utf-8` | a part in another encoding, left as it is |
+| `data-binding` | a control whose text comes from `customXml`: Word may write the old text again |
+
+A file that cannot be converted raises `DocumentError`, a `ValueError` whose
+`code` says why, and no part of it is returned:
+
+| Code | The file is |
+| --- | --- |
+| `not-a-document` | not a ZIP file |
+| `old-format` | an OLE file: DOC, PPT or another file of Office 97–2003, or a DOCX or PPTX with a password; save it as DOCX or PPTX without one |
+| `encrypted` | an ODT or ODP with a password, or a ZIP file with an encrypted entry |
+| `unsupported-format` | a ZIP file of something else, such as XLSX or ODS, or a ZIP64 file |
+| `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name |
+| `too-large` | larger unpacked than `max_unpacked` (512 MiB unless you give it), of more than 20,000 entries, or with an entry longer than it says |
+
+`document_format(data)` tells the format, or `None`. Spreadsheets are not
+converted: a text in a formula, `COUNTIF(A:A;"Тошкент")`, has to change with
+the cells it counts, or the result is wrong without a word.
+
+Limits to know. A word is cut between two pieces where its letters are, but a
+letter that comes of two (`s` and `h` in two pieces) goes whole to the first.
+Where a date gets a space at the edge of a piece that Word would trim
+(`1991-` and `yil`), it is a no-break space. Lines may break elsewhere, since
+the words have other lengths: look at the result before you print it. The
+authors, the dates and the other properties of the document stay in it. The
+document is unpacked in memory, and no file is written; one of 100,000 words
+takes 1.6 to 3.5 s (Python 3.12, Apple Silicon).
+
+The JavaScript port has it as `akademtranslit/documents`, with the same
+result: see its [README](js/README.md#documents).
+
 ### Check a text
 
 `validate(text, orthography)` lists what in a text does not belong to the
@@ -851,6 +1002,7 @@ without the result. The reasons, `REASONS`, in their order:
 | `proper-name` | certain | an official name of the table (to Cyrillic) | |
 | `protected` | certain | a protected span, as it is | |
 | `russian-skipped` | certain | a word of a passage that `skip_russian=True` keeps | |
+| `english-skipped` | certain | a word of a passage that `skip_english=True` keeps (0.11.0) | |
 | `homoglyph-folded` | certain | `fold=True` wrote the word in one alphabet | |
 | `closing-quote` | ambiguous | the mark after `o` or `g` at its end closes a quote | the mark read as `oʻ` or `gʻ` |
 | `ts-split` | ambiguous | to Cyrillic: the rules wrote `ц` for `ts`, which the table does not have there | with `тс` |
@@ -941,7 +1093,7 @@ right ones (`oyda` → `oʻyda`). The suggestions are for a reader to accept.
 `WordList.from_file` reads the lines it is given and opens no file itself,
 and `Suggestion` and `Change` are plain immutable classes: the library still
 reads and writes no files and imports only `re`, `unicodedata` and
-`warnings` (see [PRIVACY.md](PRIVACY.md)). The JavaScript port has no
+`warnings`, and `zlib` for documents (see [PRIVACY.md](PRIVACY.md)). The JavaScript port has no
 spelling functions.
 
 ## Command line
@@ -952,21 +1104,24 @@ runs the same tool.
 ```text
 akademtranslit [--version] COMMAND ...
 akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                         [--no-dates]
+                         [--no-dates] [--skip-english]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
+akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
+                         [--no-dates] [--no-skip-english] [--force]
 ```
 
-Each command reads `FILE`, or standard input when it is `-` or not given, as
-UTF-8, and writes UTF-8 to standard output. Line ends come out as they went
-in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
-`latin_2026` or a language tag for one of them.
+Each command but `document` reads `FILE`, or standard input when it is `-`
+or not given, as UTF-8, and writes UTF-8 to standard output. Line ends come
+out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
+`latin_1995`, `latin_2026` or a language tag for one of them.
 
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
   to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`,
-  `--no-dates` (0.9.0) is `dates=False`.
+  `--no-dates` (0.9.0) is `dates=False`, `--skip-english` (0.11.0) is
+  `skip_english=True`.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -980,6 +1135,12 @@ in, and no file is written. `SCRIPT` is `cyrillic`, `latin_1995`,
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
+- `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, ODT or ODP,
+  into the file `OUT` (see "Documents"). It writes over an `OUT` that exists
+  only with `--force`, and never over `IN`. The options are those of
+  `convert`, but English passages are kept unless `--no-skip-english` is
+  given. The report goes to standard error: the counts, each ambiguous word
+  with how often it comes, and each warning.
 
 `--json` writes the findings, the counts or the report as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.
@@ -992,7 +1153,7 @@ error as `akademtranslit: warning: ...`.
 | --- | --- |
 | 0 | done; nothing found |
 | 1 | `validate` found something; or `report` found that the text does not come back, or something to check besides `separator` |
-| 2 | an error: a file that cannot be read, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code |
+| 2 | an error: a file that cannot be read or written, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code, a document that cannot be converted (the message has the code), an `OUT` that exists |
 
 ```console
 $ printf "Oʻzbekiston Respublikasi\nma'no https://shahar.uz\n" > matn.txt
@@ -1014,6 +1175,12 @@ to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
 1
+$ akademtranslit document maqola.docx maqola-2026.docx
+format: docx
+words: 18
+changed: 8
+ambiguous: 0
+warnings: 0
 ```
 
 ## JavaScript
@@ -1031,6 +1198,9 @@ load: pages that never write Cyrillic do not carry its 12 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
+
+Documents are a module of their own too, `akademtranslit/documents`
+(0.11.0), 18 KB (gzipped) beside the main module, which does not load it.
 
 ## Supported orthographies
 
@@ -1336,7 +1506,8 @@ the whole data, from which the table was made:
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 
 The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
-next one (0.9.0 was measured).
+next one (0.9.0 was measured), and the numbers of 0.11.0, measured, are those
+of 0.10.0.
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1840,6 +2011,15 @@ Each is a choice, not an accident; the tests hold the library to it.
   `ы` and two function words, is converted; an Uzbek sentence of three
   words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
   and `от` is kept.
+- **English passages.** English in a text is converted as Uzbek. Into the
+  1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
+  `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)
+  keeps the passages `english_spans` finds: 57 of 80 of its test set, and
+  none of 90 Uzbek texts (see "English passages"). A short name or title with
+  no small word of English, such as `Limited Liability Company`, is missed;
+  keep it with `Protect(terms=...)`.
+- **Documents.** What `convert_document` does not convert, and the two places
+  where a paragraph differs from `convert`, are listed under "Documents".
 
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
 Detailed spelling rules for it have not been adopted yet (November 2026). Until
@@ -1870,7 +2050,8 @@ quote that closes a word after `o` or `g` and the official names,
 `2026.12.5`, and 0.9.0, with 20 more official names, the closing mark in
 Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, is `2026.12.6`. A release that changes none of
-their output keeps the value, as 0.7.0 does; so does one that changes only what
+their output keeps the value, as 0.7.0 does, and 0.11.0, whose
+`skip_english` is off by default; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
 part of the rules: a new table is a new value. Store it next to converted

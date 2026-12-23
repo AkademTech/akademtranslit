@@ -161,12 +161,22 @@ export interface SkipRussianOption {
   skipRussian?: boolean;
 }
 
+/**
+ * The option of convert(), convertDetailed(), toLatin() and toCyrillic()
+ * (0.11.0): skipEnglish, true to keep the English passages of englishSpans()
+ * as they are, whatever the source and the target (default false).
+ */
+export interface SkipEnglishOption {
+  skipEnglish?: boolean;
+}
+
 /** A reason of a Word (0.9.0; Python 0.8.0), in the order of REASONS. */
 export type Reason =
   | "lexicon"
   | "proper-name"
   | "protected"
   | "russian-skipped"
+  | "english-skipped"
   | "homoglyph-folded"
   | "closing-quote"
   | "ts-split"
@@ -257,13 +267,13 @@ export declare const LATIN_2026_ALPHABET: readonly string[];
  * Convert text from one orthography to another; to Cyrillic with the table
  * of stems when options.lexicon is given.
  * @throws {RangeError} an unknown source or target, or a bad protect.
- * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold, skipRussian or dates is not a boolean.
+ * @throws {TypeError} lexicon is not a Lexicon (true included: pass the table); fold, skipRussian, skipEnglish or dates is not a boolean.
  */
 export declare function convert(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: LexiconOption & FoldOption & SkipRussianOption & DatesOption,
+  options?: LexiconOption & FoldOption & SkipRussianOption & SkipEnglishOption & DatesOption,
 ): string;
 
 /**
@@ -277,7 +287,7 @@ export declare function convertDetailed(
   text: string,
   source?: Source,
   target?: Orthography,
-  options?: LexiconOption & FoldOption & SkipRussianOption & DatesOption,
+  options?: LexiconOption & FoldOption & SkipRussianOption & SkipEnglishOption & DatesOption,
 ): Word[];
 
 /**
@@ -288,17 +298,27 @@ export declare function convertDetailed(
 export declare function russianSpans(text: string): [start: number, end: number][];
 
 /**
+ * The passages of text that look English (0.11.0; Python's english_spans), as
+ * [start, end] pairs in code points, in order. A heuristic, not language
+ * identification.
+ */
+export declare function englishSpans(text: string): [start: number, end: number][];
+
+/**
  * Convert text to Latin, in variant (default latin_2026, or a tag for a Latin orthography).
  * @throws {RangeError} variant is not a Latin orthography.
  */
 export declare function toLatin(
   text: string,
   variant?: Orthography,
-  options?: ProtectOption & FoldOption & SkipRussianOption & DatesOption,
+  options?: ProtectOption & FoldOption & SkipRussianOption & SkipEnglishOption & DatesOption,
 ): string;
 
-/** Convert text to Cyrillic from either Latin orthography (options.lexicon, fold and dates as for convert()). */
-export declare function toCyrillic(text: string, options?: LexiconOption & FoldOption & DatesOption): string;
+/** Convert text to Cyrillic from either Latin orthography (options as for convert(); no skipRussian). */
+export declare function toCyrillic(
+  text: string,
+  options?: LexiconOption & FoldOption & SkipEnglishOption & DatesOption,
+): string;
 
 /** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
 export declare function toAscii(text: string): string;

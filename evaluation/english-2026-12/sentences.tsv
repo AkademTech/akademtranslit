@@ -1,0 +1,173 @@
+# English passages in Uzbek text: 170 short texts written for akademtranslit 0.11.0 (see README.md)
+# kind: en-* (an English text), en-quote (an Uzbek sentence with an English quote or bracket), uz (an Uzbek text, most with English names); english: the English passage, empty for uz
+id	kind	text	english
+e001	en-abstract	This article examines the influence of family traditions on the education of children.	This article examines the influence of family traditions on the education of children.
+e002	en-abstract	The purpose of the study was to describe the water supply of small towns.	The purpose of the study was to describe the water supply of small towns.
+e003	en-abstract	We collected data from 120 households in three districts.	We collected data from 120 households in three districts.
+e004	en-abstract	The results show that the yield depends on the time of sowing.	The results show that the yield depends on the time of sowing.
+e005	en-abstract	A total of 64 students took part in the experiment.	A total of 64 students took part in the experiment.
+e006	en-abstract	Both groups were followed for twelve months after treatment.	Both groups were followed for twelve months after treatment.
+e007	en-abstract	She has been teaching mathematics at a rural school since 2009.	She has been teaching mathematics at a rural school since 2009.
+e008	en-abstract	However, these methods are rarely used in primary schools.	However, these methods are rarely used in primary schools.
+e009	en-abstract	The author suggests a new classification of irrigation canals.	The author suggests a new classification of irrigation canals.
+e010	en-abstract	Statistical analysis was performed with the chi-square test.	Statistical analysis was performed with the chi-square test.
+e011	en-abstract	Early diagnosis can improve the outcome of the disease.	Early diagnosis can improve the outcome of the disease.
+e012	en-abstract	The paper also discusses the legal status of small enterprises in Oʻzbekiston.	The paper also discusses the legal status of small enterprises in Oʻzbekiston.
+e013	en-abstract	Samples were taken by Gʻofurov and Qodirov in the Qashqadaryo region.	Samples were taken by Gʻofurov and Qodirov in the Qashqadaryo region.
+e014	en-abstract	Patients with a high fever should be examined by a doctor.	Patients with a high fever should be examined by a doctor.
+e015	en-abstract	It is shown that the old bridge must be repaired before winter.	It is shown that the old bridge must be repaired before winter.
+e016	en-abstract	The findings are important for teachers, parents and local authorities.	The findings are important for teachers, parents and local authorities.
+e017	en-abstract	Further research into this problem would be useful.	Further research into this problem would be useful.
+e018	en-abstract	There was no significant difference between the two groups.	There was no significant difference between the two groups.
+e019	en-abstract	Blood pressure fell during the first week.	Blood pressure fell during the first week.
+e020	en-abstract	Local breeds adapt better to hot summers.	Local breeds adapt better to hot summers.
+e021	en-name	Ministry of Health of the Republic of Uzbekistan	Ministry of Health of the Republic of Uzbekistan
+e022	en-name	Academy of Sciences of Uzbekistan	Academy of Sciences of Uzbekistan
+e023	en-name	Department of Computer Science and Engineering	Department of Computer Science and Engineering
+e024	en-name	Institute for the Study of Rural Life	Institute for the Study of Rural Life
+e025	en-name	Faculty of Medicine	Faculty of Medicine
+e026	en-name	University of Cambridge	University of Cambridge
+e027	en-name	World Health Organization	World Health Organization
+e028	en-name	Limited Liability Company	Limited Liability Company
+e029	en-name	International Center for Agricultural Research in the Dry Areas	International Center for Agricultural Research in the Dry Areas
+e030	en-name	Chamber of Commerce and Industry	Chamber of Commerce and Industry
+e031	en-name	State Committee on Statistics	State Committee on Statistics
+e032	en-name	Tashkent State University	Tashkent State University
+e033	en-name	School of Law and Public Policy	School of Law and Public Policy
+e034	en-name	Union of Young Teachers	Union of Young Teachers
+e035	en-address	12 Garden Street, Springfield, United Kingdom	12 Garden Street, Springfield, United Kingdom
+e036	en-address	Department of Physics, University of Newtown, 5 College Road, Newtown	Department of Physics, University of Newtown, 5 College Road, Newtown
+e037	en-address	Office 14, 3rd floor, 27 Navoi Avenue, Tashkent, 100011, Uzbekistan	Office 14, 3rd floor, 27 Navoi Avenue, Tashkent, 100011, Uzbekistan
+e038	en-address	Send your letters to the editor at 8 River Lane, Oldtown.	Send your letters to the editor at 8 River Lane, Oldtown.
+e039	en-address	Center for Water Research, 40 Lake View, West Harbour	Center for Water Research, 40 Lake View, West Harbour
+e040	en-address	P.O. Box 77, Hill Town, New Province	P.O. Box 77, Hill Town, New Province
+e041	en-reference	Smith J., Brown A. The role of nutrition in the treatment of patients with diabetes // Journal of Clinical Medicine. – 2019. – Vol. 12, No. 3. – P. 45–50.	Smith J., Brown A. The role of nutrition in the treatment of patients with diabetes // Journal of Clinical Medicine. – 2019. – Vol. 12, No. 3. – P. 45–50.
+e042	en-reference	Green P. A history of the silk trade. Oldtown: River Press; 2004. 312 p.	Green P. A history of the silk trade. Oldtown: River Press; 2004. 312 p.
+e043	en-reference	White K. et al. Water quality in mountain rivers // Hydrology and Ecology. – 2015. – No. 4. – P. 12–19.	White K. et al. Water quality in mountain rivers // Hydrology and Ecology. – 2015. – No. 4. – P. 12–19.
+e044	en-reference	Black R. (2011). Teaching reading to young children. Newtown: School Books.	Black R. (2011). Teaching reading to young children. Newtown: School Books.
+e045	en-reference	Stone L., Wood T. Soil erosion and its control in dry regions. Soil Science Review, 2018, vol. 7, pp. 101–115.	Stone L., Wood T. Soil erosion and its control in dry regions. Soil Science Review, 2018, vol. 7, pp. 101–115.
+e046	en-reference	Hill M. Folk music of Central Asia. 2nd ed. Oldtown, 1998.	Hill M. Folk music of Central Asia. 2nd ed. Oldtown, 1998.
+e047	en-reference	Proceedings of the 5th International Conference on Education and Technology, Newtown, 2020, pp. 7–11.	Proceedings of the 5th International Conference on Education and Technology, Newtown, 2020, pp. 7–11.
+e048	en-reference	Field S. Urban transport planning. Newtown, 2013.	Field S. Urban transport planning. Newtown, 2013.
+e049	en-title	The History of the Silk Road	The History of the Silk Road
+e050	en-title	THE ROLE OF WOMEN IN MODERN SOCIETY	THE ROLE OF WOMEN IN MODERN SOCIETY
+e051	en-title	Methods and Results	Methods and Results
+e052	en-title	Materials and methods of research	Materials and methods of research
+e053	en-title	Features of the clinical course of influenza in children	Features of the clinical course of influenza in children
+e054	en-title	How to Write a Research Paper	How to Write a Research Paper
+e055	en-title	Improving the quality of drinking water	Improving the quality of drinking water
+e056	en-title	Modern problems of linguistics	Modern problems of linguistics
+e057	en-title	Digital economy: challenges and opportunities	Digital economy: challenges and opportunities
+e058	en-title	List of abbreviations	List of abbreviations
+e059	en-title	Teaching English through games	Teaching English through games
+e060	en-title	Keywords: education, family, tradition, village school	Keywords: education, family, tradition, village school
+e061	en-title	Economic growth and employment in rural areas	Economic growth and employment in rural areas
+e062	en-title	Between Two Rivers: a Travel Diary	Between Two Rivers: a Travel Diary
+e063	en-sentence	Where is the nearest pharmacy?	Where is the nearest pharmacy?
+e064	en-sentence	They will arrive before noon and stay for two days.	They will arrive before noon and stay for two days.
+e065	en-sentence	Don't leave your luggage unattended.	Don't leave your luggage unattended.
+e066	en-sentence	The museum's new hall was opened by its director.	The museum's new hall was opened by its director.
+e067	en-sentence	Click the button and wait while the file is loading.	Click the button and wait while the file is loading.
+e068	en-sentence	All rights reserved.	All rights reserved.
+e069	en-sentence	This page intentionally left blank.	This page intentionally left blank.
+e070	en-sentence	Please read these instructions carefully before use.	Please read these instructions carefully before use.
+e071	en-quote	Maqola «The influence of climate on the harvest» deb nomlangan.	The influence of climate on the harvest
+e072	en-quote	Мақола «The influence of climate on the harvest» деб номланган.	The influence of climate on the harvest
+e073	en-quote	Talabalar “How to write an essay for the exam” mavzusida suhbatlashdi.	How to write an essay for the exam
+e074	en-quote	Talabalar “How to write an essay for the exam” mavzusida suhbatlaşdi.	How to write an essay for the exam
+e075	en-quote	Eshikda "This door is closed for repairs" degan yozuv osilgan.	This door is closed for repairs
+e076	en-quote	Xalqaro tasnif (International Classification of Functioning and Disability) yangilandi.	International Classification of Functioning and Disability
+e077	en-quote	Халқаро тасниф (International Classification of Functioning and Disability) янгиланди.	International Classification of Functioning and Disability
+e078	en-quote	Uning “Between the Mountains and the Sea” kitobi oʻzbek tiliga tarjima qilindi.	Between the Mountains and the Sea
+e079	en-quote	Dasturda «Water for Life» loyihasi haqida ham gapirildi.	Water for Life
+e080	en-quote	Kompaniya nomi [Limited Liability Company] toʻliq yozilsin.	Limited Liability Company
+e081	uz	The Lancet jurnalida chop etilgan maqola koʻp muhokama qilindi.
+e082	uz	The Lancet jurnalida çop etilgan maqola köp muhokama qilindi.
+e083	uz	Microsoft Word, Excel va PowerPoint dasturlari oʻrnatildi.
+e084	uz	Microsoft Word for Mac dasturi yangilandi.
+e085	uz	Windows va Linux tizimlari taqqoslandi.
+e086	uz	The New York Times va The Economist sharhlari oʻqildi.
+e087	uz	The Washington Post nashri xabari tarqaldi.
+e088	uz	World Bank va Asian Development Bank mablagʻ ajratdi.
+e089	uz	Jahon banki (World Bank) kredit ajratdi.
+e090	uz	WHO tavsiyalari asosida yangi tartib ishlab chiqildi.
+e091	uz	Google Chrome brauzeri orqali kiring.
+e092	uz	New York shahrida oʻtkazilgan anjumanda uch kishi qatnashdi.
+e093	uz	Harvard Business School bitiruvchisi maʼruza oʻqidi.
+e094	uz	Law and Order seriali uzoq yillar namoyish etilgan.
+e095	uz	Real Madrid va Manchester United bugun maydonga tushadi.
+e096	uz	Facebook, Twitter va WhatsApp ilovalari vaqtincha ishlamadi.
+e097	uz	COVID-19 pandemiyasi davrida maktablar masofadan ishladi.
+e098	uz	Cambridge University Press nashriyoti lugʻat chiqardi.
+e099	uz	Bu it uyni qoʻriqlaydi, his qilsa hurib qoʻyadi.
+e100	uz	May oyida but va haykallar koʻrgazmasi ochildi.
+e101	uz	Do bemol va re major nota daftarida bor.
+e102	uz	Uning his tuygʻulari shu ishda bilindi.
+e103	uz	No oʻrin gap aytib oʻtirma.
+e104	uz	On yil oldin bu yerda bogʻ bor edi.
+e105	uz	Is chiqmasin, deraza yopilsin.
+e106	uz	It hurar, karvon oʻtar.
+e107	uz	Or qilma, soʻra.
+e108	uz	Ot bilan it bir joyda turmaydi.
+e109	uz	In atrofida it izi topildi.
+e110	uz	Bir to qovun olib keldi.
+e111	uz	Maktab hovlisida bolalar toʻp oʻynayapti.
+e112	uz	Maktab hovlisida bolalar töp öynayapti.
+e113	uz	Yoz issiq keldi, suv kamaydi.
+e114	uz	Ertaga dars yoʻq.
+e115	uz	Non, choy, qand, tuz.
+e116	uz	Olma, anor, behi.
+e117	uz	Kitob javonda turibdi.
+e118	uz	Toshkent, Samarqand, Buxoro, Xiva.
+e119	uz	Mavzu: suv resurslaridan foydalanish.
+e120	uz	Kalit soʻzlar: oila, maktab, tarbiya, qishloq.
+e121	uz	Annotatsiya. Ushbu maqolada oila va maktab hamkorligi yoritilgan.
+e122	uz	Annotatsiya. Uşbu maqolada oila va maktab hamkorligi yoritilgan.
+e123	uz	Karimov A., Aliyev B. Tuproq unumdorligi // Agrar fan xabarnomasi. – 2019. – № 3. – B. 45–50.
+e124	uz	Andijon shahri, Bobur koʻchasi, 14-uy.
+e125	uz	Masʼuliyati cheklangan jamiyat
+e126	uz	Oliy taʼlim vazirligi
+e127	uz	OʻZBEKISTON RESPUBLIKASI QONUNI
+e128	uz	ÖZBEKISTON RESPUBLIKASI QONUNI
+e129	uz	Web-sayt va e-mail manzili oʻzgardi.
+e130	uz	Windows 11 tizimida Word va Excel fayllari ochiladi.
+e131	uz	Android for Work xizmati toʻxtatildi.
+e132	uz	Time jurnali yil odamini tanladi.
+e133	uz	Forbes for Women nashri sahifasi yopildi.
+e134	uz	Nature va Science jurnallari obunasi uzaytirildi.
+e135	uz	Star Wars filmi namoyishi bekor qilindi.
+e136	uz	The Beatles guruhi qoʻshiqlari yangradi.
+e137	uz	Дарсда The Lancet журнали муҳокама қилинди.
+e138	uz	Microsoft Office дастурлари янгиланди.
+e139	uz	Бу ит уйни қўриқлайди.
+e140	uz	Йиғилиш соат тўққизда бошланади.
+e141	uz	Wall Street va City markazlari yopildi.
+e142	uz	Doʻkonda Coca-Cola and Pepsi reklamasi osilgan.
+e143	uz	Jon Smit va Meri Braun maktabga keldi.
+e144	uz	Shifokor bemorga har kuni dori ichishni tayinladi.
+e145	uz	Ob-havo: kunduzi issiq, kechasi salqin.
+e146	uz	Futbol boʻyicha terma jamoa gʻalaba qozondi.
+e147	uz	Kompyuter, printer, skaner, monitor.
+e148	uz	Internet va telefon xizmatlari narxi oshdi.
+e149	uz	Bank karta raqami, ismi, familiyasi.
+e150	uz	Uch tomchi suv.
+e151	uz	CV va motivatsion xat yuborilsin.
+e152	uz	IT park rezidenti boʻlish shartlari.
+e153	uz	US dollar kursi.
+e154	uz	WHO, UNICEF, OSCE vakillari.
+e155	uz	BBC, CNN, ABC kanallari.
+e156	uz	Of course, deb javob berdi mehmon.
+e157	uz	Mehmon yes and no dedi.
+e158	uz	Ona tili va adabiyot darsi.
+e159	uz	Fizika, kimyo, biologiya.
+e160	uz	Oqshom tushdi.
+e161	uz	Yangi yil bayrami.
+e162	uz	Bahor keldi, daraxt gulladi, kun isidi.
+e163	uz	Bahor keldi, daraxt gulladi, kun isidi, but qulab tushdi.
+e164	uz	At Tirmiziy asarlari, an Naim, as Samad.
+e165	uz	Me va do notasi.
+e166	uz	Hotel For You mehmonxonasi binosi.
+e167	uz	Shop and Go doʻkoni eshigi.
+e168	uz	Smart City Expo koʻrgazmasi.
+e169	uz	Bolalar uchun ertak.
+e170	uz	U uyga ketdi.

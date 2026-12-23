@@ -85,20 +85,39 @@ def russian_spans(text: str) -> list:
     return spans
 
 
-def _quotes(text: str, start: int, end: int) -> list:
+def _quotes(text: str, start: int, end: int, pairs: dict = _QUOTE_PAIRS) -> list:
     """``(open, close)``, the indices of the marks of each quote in
-    ``text[start:end]``, in order; a quote inside another is part of it."""
+    ``text[start:end]``, in order; a quote inside another is part of it.
+    ``pairs`` has the marks, opening -> closing. Linear in the length: a
+    closing mark not found once is not looked for again (0.11.0)."""
     out = []
+    missing = set()
     i = start
     while i < end:
-        close = _QUOTE_PAIRS.get(text[i])
-        if close is not None:
+        close = pairs.get(text[i])
+        if close is not None and close not in missing:
             j = text.find(close, i + 1, end)
             if j != -1:
                 out.append((i, j))
                 i = j + 1
                 continue
+            missing.add(close)
         i += 1
+    return out
+
+
+def _with_quotes(sentences: list, quotes: list) -> list:
+    """``(start, end, inner)`` for each of ``sentences``, ``(start, end)`` in
+    order: ``inner`` has the ones of ``quotes``, in order, that are in it.
+    Each quote is in one sentence, as nothing in a quote ends one."""
+    out = []
+    n = 0
+    for a, b in sentences:
+        inner = []
+        while n < len(quotes) and quotes[n][1] < b:
+            inner.append(quotes[n])
+            n += 1
+        out.append((a, b, inner))
     return out
 
 
@@ -123,8 +142,7 @@ def _line(text: str, start: int, end: int) -> list:
     if first < end:
         sentences.append((first, end))
     spans = []
-    for a, b in sentences:
-        inner = [(o, c) for o, c in quotes if a <= o and c < b]
+    for a, b, inner in _with_quotes(sentences, quotes):
         outside, last = [], a
         for o, c in inner:
             outside.append((last, o + 1))

@@ -17,7 +17,7 @@
 // passed to convert(), toCyrillic(), validate() and validateCounts() as
 // options.lexicon.
 
-export const VERSION = "0.10.0";
+export const VERSION = "0.11.0";
 
 export {
   CYRILLIC,
@@ -36,6 +36,7 @@ export { Protect, segments } from "./protect.js";
 export { convert, convertDetailed, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
 export { REASONS, Word } from "./detailed.js";
 export { russianSpans } from "./russian.js";
+export { englishSpans } from "./english.js";
 export { cyrillicLanguage, scriptClass } from "./detection.js";
 export { foldCyrillic, isCyrillic, normalize } from "./normalize.js";
 export { foldHomoglyphs, homoglyphSpans, scriptSpans } from "./scripts.js";

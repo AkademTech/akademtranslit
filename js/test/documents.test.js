@@ -1,0 +1,459 @@
+// akademtranslit/documents: DOCX, PPTX, ODT and ODP converted (0.11.0; as
+// tests/test_documents.py for the Python library).
+//
+// The documents and what Python makes of them are in
+// fixtures/documents-<version>.json, from tests/document_samples.py. The files
+// are made and read here with node:zlib, which src/ does not use.
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { crc32, deflateRawSync, inflateRawSync } from "node:zlib";
+
+import * as lib from "../src/index.js";
+import * as documents from "../src/documents.js";
+import { lexicon } from "../src/lexicon.js";
+import { readFixture } from "./support.js";
+
+const { DocumentError, convertDocument, documentFormat } = documents;
+
+const version = lib.VERSION.replaceAll(".", "\\.");
+const { cases } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
+const good = cases.filter((item) => item.error === undefined);
+const byId = new Map(cases.map((item) => [item.id, item]));
+
+// --- a ZIP file, written and read ---------------------------------------------------------
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+
+const bytes = (data) => {
+  if (typeof data === "string") return encoder.encode(data);
+  return data instanceof Uint8Array ? data : Uint8Array.from(data.latin1, (ch) => ch.charCodeAt(0));
+};
+
+function concat(parts) {
+  const out = new Uint8Array(parts.reduce((size, part) => size + part.length, 0));
+  let at = 0;
+  for (const part of parts) {
+    out.set(part, at);
+    at += part.length;
+  }
+  return out;
+}
+
+const le = (...fields) => {
+  const out = [];
+  for (const [value, size] of fields) for (let k = 0; k < size; k++) out.push(Math.floor(value / 2 ** (8 * k)) % 256);
+  return Uint8Array.from(out);
+};
+
+/** A ZIP file of ``parts``, [name, data] pairs; ``change`` may edit the fields of each entry. */
+function zip(parts, { stored = false, level = 6, change = () => {} } = {}) {
+  const out = [];
+  const central = [];
+  let at = 0;
+  for (const [name, data] of parts) {
+    const raw = bytes(data);
+    const method = stored || name === "mimetype" ? 0 : 8;
+    const entry = {
+      name: encoder.encode(name),
+      method,
+      flags: 0x800,
+      crc: crc32(raw),
+      size: raw.length,
+      packed: method ? new Uint8Array(deflateRawSync(raw, { level })) : raw,
+      header: at,
+    };
+    change(entry, name);
+    const common = [
+      le([20, 2], [entry.flags, 2], [entry.method, 2], [0x5bc0_5bc0, 4], [entry.crc, 4]),
+      le([entry.length ?? entry.packed.length, 4], [entry.size, 4], [entry.name.length, 2]),
+    ];
+    const local = [le([0x04034b50, 4]), ...common, le([0, 2]), entry.localName ?? entry.name, entry.packed];
+    central.push(
+      le([0x02014b50, 4], [0x0314, 2]), ...common, le([0, 6], [1, 2], [0o644 * 65536, 4], [entry.header, 4]), entry.name,
+    );
+    out.push(...local);
+    at += concat(local).length;
+  }
+  const directory = concat(central);
+  const count = parts.length;
+  return concat([...out, directory, le([0x06054b50, 4], [0, 4], [count, 2], [count, 2], [directory.length, 4], [at, 4], [0, 2])]);
+}
+
+/** The entries of a ZIP file with no comment: [{name, method, packed, data}]. */
+function unzip(data) {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const end = data.length - 22;
+  assert.equal(view.getUint32(end, true), 0x06054b50);
+  const out = [];
+  let at = view.getUint32(end + 16, true);
+  for (let n = view.getUint16(end + 10, true); n > 0; n--) {
+    const [size, name, extra, comment] = [20, 28, 30, 32].map((k) => (k === 20 ? view.getUint32(at + k, true) : view.getUint16(at + k, true)));
+    const header = view.getUint32(at + 42, true);
+    const start = header + 30 + view.getUint16(header + 26, true) + view.getUint16(header + 28, true);
+    const packed = data.subarray(start, start + size);
+    const method = view.getUint16(at + 10, true);
+    const content = method ? new Uint8Array(inflateRawSync(packed)) : packed;
+    assert.equal(crc32(content), view.getUint32(at + 16, true));
+    assert.equal(content.length, view.getUint32(at + 24, true));
+    out.push({ name: decoder.decode(data.subarray(at + 46, at + 46 + name)), method, packed, data: content });
+    at += 46 + name + extra + comment;
+  }
+  return out;
+}
+
+const contents = (data) => new Map(unzip(data).map((entry) => [entry.name, entry.data]));
+
+// --- the samples, against Python --------------------------------------------------------------
+
+const camel = (name) => name.replace(/_([a-z])/gu, (_, c) => c.toUpperCase());
+
+/** The options of the port for Python's: the table of stems is its default there, and given here. */
+function optionsOf(item) {
+  const options = { lexicon };
+  for (const [key, value] of Object.entries(item.options)) options[camel(key)] = value;
+  return options;
+}
+
+const convertCase = (item, archive = zip(item.parts)) =>
+  convertDocument(archive, item.source, item.target, optionsOf(item));
+
+for (const item of good) {
+  test(`${item.id}: Python's parts and report, and nothing else changes`, async () => {
+    const archive = zip(item.parts);
+    const { data, report } = await convertCase(item, archive);
+    assert.equal(JSON.stringify(report), JSON.stringify(item.report));
+    const before = unzip(archive);
+    const after = unzip(data);
+    assert.deepEqual(after.map((entry) => [entry.name, entry.method]), before.map((entry) => [entry.name, entry.method]));
+    after.forEach((entry, n) => {
+      const changed = item.changed[entry.name];
+      if (changed === undefined) assert.deepEqual(entry.packed, before[n].packed, entry.name);
+      else assert.equal(decoder.decode(entry.data), changed, entry.name);
+    });
+    if (!report.parts.length) assert.deepEqual(data, archive);
+    assert.equal(await documentFormat(archive), item.report.format);
+  });
+}
+
+test("the samples that are refused: Python's code and message", async () => {
+  const refused = cases.filter((item) => item.error !== undefined);
+  assert.ok(refused.length >= 14);
+  for (const item of refused) {
+    await assert.rejects(convertCase(item), (error) => {
+      assert.ok(error instanceof DocumentError && error instanceof RangeError);
+      assert.deepEqual({ code: error.code, message: error.message }, item.error, item.id);
+      return true;
+    });
+  }
+  for (const id of ["other-xlsx", "other-ods", "other-zip", "other-password", "bad-main", "bad-odt"]) {
+    assert.equal(await documentFormat(zip(byId.get(id).parts)), null, id);
+  }
+});
+
+// --- a paragraph is converted whole --------------------------------------------------------------
+
+const DOCX = byId.get("docx-same").parts;
+const MAIN = "word/document.xml";
+const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const docx = (content, ...more) => [
+  DOCX[0],
+  [MAIN, `<w:document xmlns:w="${W}"><w:body>${content}</w:body></w:document>`],
+  ...more,
+];
+const escaped = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const p = (...texts) =>
+  `<w:p>${texts.map((text) => `<w:r><w:t xml:space="preserve">${escaped(text)}</w:t></w:r>`).join("")}</w:p>`;
+const read = (text) =>
+  text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&apos;", "'").replaceAll("&amp;", "&");
+const textsOf = (xml) => [...xml.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>/gu)].map((match) => read(match[1]));
+const paragraphs = (data) =>
+  decoder.decode(contents(data).get(MAIN)).split("</w:p>").slice(0, -1).map(textsOf);
+
+/** A generator of numbers from 0 to 1 with a seed (mulberry32). */
+function random(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test("the golden inputs, cut at random: the runs join to convert() of the paragraph", async () => {
+  const golden = JSON.parse(readFileSync(new URL("../../golden/inputs.json", import.meta.url), "utf8")).cases
+    .map((item) => item.text)
+    .filter((text) => text && !/[\x00-\x1F\x7F-\x9F\uFFFE\uFFFF]/u.test(text));
+  assert.ok(golden.length > 1300);
+  const next = random(1224);
+  const cut = golden.map((text) => {
+    const pieces = [""];
+    const often = [0, 0.1, 0.4, 1][Math.floor(next() * 4)];
+    for (const ch of text) {
+      if (pieces.at(-1) && next() < often) pieces.push("");
+      pieces[pieces.length - 1] += ch;
+    }
+    return pieces;
+  });
+  const archive = zip(docx(cut.map((pieces) => p(...pieces)).join("")));
+  for (const [source, target] of [
+    ["auto", "latin_2026"], ["auto", "latin_1995"], ["auto", "cyrillic"], ["latin_1995", "cyrillic"],
+    ["latin_2026", "cyrillic"], ["cyrillic", "latin_1995"],
+  ]) {
+    const { data } = await convertDocument(archive, source, target, { lexicon, skipEnglish: false });
+    const after = paragraphs(data);
+    assert.equal(after.length, cut.length);
+    after.forEach((texts, n) => {
+      assert.equal(texts.length, cut[n].length);
+      assert.equal(texts.join(""), lib.convert(cut[n].join(""), source, target, { lexicon }), `${source} ${target}`);
+    });
+  }
+});
+
+// --- the interface ---------------------------------------------------------------------------------
+
+test("the exports of akademtranslit/documents, and their declarations", () => {
+  assert.deepEqual(Object.keys(documents).sort(), [
+    "DocumentError", "FORMATS", "MAX_ENTRIES", "MAX_UNPACKED", "WARNINGS", "convertDocument", "documentFormat",
+  ]);
+  const dts = readFileSync(new URL("../src/documents.d.ts", import.meta.url), "utf8");
+  for (const name of Object.keys(documents)) {
+    assert.match(dts, new RegExp(`^export declare (?:function|const|class) ${name}\\b`, "mu"));
+  }
+  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp"]);
+  const warned = new Set(good.flatMap((item) => item.report.warnings.map((warning) => warning.code)));
+  assert.deepEqual([...documents.WARNINGS].sort(), [...warned].sort());
+  for (const name of documents.WARNINGS) assert.ok(dts.includes(`"${name}"`), name);
+  assert.deepEqual([documents.MAX_UNPACKED, documents.MAX_ENTRIES], [512 * 1024 * 1024, 20_000]);
+  const { exports, engines } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.deepEqual(exports["./documents"], { types: "./src/documents.d.ts", default: "./src/documents.js" });
+  assert.equal(engines.node, ">=20.12");
+});
+
+test("index.js does not load the documents", () => {
+  const seen = new Set();
+  const visit = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const text = readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8");
+    for (const match of text.matchAll(/from "\.\/([a-z0-9-]+\.js)"/gu)) visit(match[1]);
+  };
+  visit("index.js");
+  assert.ok(seen.has("convert.js"));
+  for (const name of ["documents.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
+});
+
+test("arguments: convert()'s, skipEnglish true unless given, maxUnpacked", async () => {
+  const kept = "The article describes the role of water in the village.";
+  const archive = zip(docx(p(kept) + p("Matn")));
+  const texts = async (...args) => paragraphs((await convertDocument(archive, ...args)).data).map((one) => one.join(""));
+  assert.deepEqual(await texts("auto", "cyrillic"), [kept, "Матн"]);
+  assert.deepEqual(await texts("auto", "cyrillic", { skipEnglish: undefined }), [kept, "Матн"]);
+  assert.match((await texts("uz-Latn-1995", "uz-Cyrl", { skipEnglish: false }))[0], /^Тҳе article/u);
+  await assert.rejects(convertDocument(archive, "auto2"), RangeError);
+  await assert.rejects(convertDocument(archive, "auto", "auto"), RangeError);
+  await assert.rejects(convertDocument(archive, "auto", "cyrillic", { skip_english: false }), TypeError);
+  await assert.rejects(convertDocument(archive, "auto", "cyrillic", { skipEnglish: 1 }), TypeError);
+  await assert.rejects(convertDocument(archive, "auto", "cyrillic", { lexicon: true }), TypeError);
+  for (const data of ["Matn", undefined, null, [80, 75], archive.buffer]) {
+    await assert.rejects(convertDocument(data), TypeError);
+    await assert.rejects(documentFormat(data), TypeError);
+  }
+  for (const maxUnpacked of ["1", null, 1.5, NaN, true]) {
+    await assert.rejects(convertDocument(archive, "auto", "cyrillic", { maxUnpacked }), TypeError);
+  }
+  for (const maxUnpacked of [0, -1]) {
+    await assert.rejects(
+      convertDocument(archive, "auto", "cyrillic", { maxUnpacked }),
+      (error) => error instanceof RangeError && !(error instanceof DocumentError),
+    );
+  }
+});
+
+test("the bytes given are not changed, nor returned; a view into a larger array is read", async () => {
+  const archive = zip(docx(p("Matn")));
+  const larger = concat([new Uint8Array(7), archive, new Uint8Array(9)]);
+  const view = larger.subarray(7, 7 + archive.length);
+  const copy = larger.slice();
+  const { data } = await convertDocument(view, "auto", "cyrillic");
+  assert.deepEqual(paragraphs(data), [["Матн"]]);
+  assert.deepEqual(larger, copy);
+  const same = await convertDocument(view, "latin_2026");
+  assert.deepEqual(same.data, archive);
+  assert.notEqual(same.data.buffer, larger.buffer);
+  assert.deepEqual(paragraphs((await convertDocument(Buffer.from(archive), "auto", "cyrillic")).data), [["Матн"]]);
+  // The caller writes on while the document is read.
+  const mine = archive.slice();
+  const promise = convertDocument(mine, "auto", "cyrillic");
+  mine.fill(0);
+  assert.deepEqual(paragraphs((await promise).data), [["Матн"]]);
+});
+
+// --- what is refused ----------------------------------------------------------------------------------
+
+const PARTS = docx(p("Матн, шаҳар"), ["word/media/image1.png", "расм".repeat(50)]);
+const isImage = (name) => name.endsWith(".png");
+const isMain = (name) => name === MAIN;
+/** The file with the fields ``fields`` of the entries that ``which`` picks. */
+const changed = (which, fields, options = {}) =>
+  zip(PARTS, { ...options, change: (entry, name) => which(name) && Object.assign(entry, typeof fields === "function" ? fields(entry) : fields) });
+const END_AT = zip(PARTS).length - 22;
+/** The file with ``fields``, [offset, value, size], written at the end record. */
+const ended = (...fields) => {
+  const data = zip(PARTS);
+  for (const [at, value, size] of fields) data.set(le([value, size]), END_AT + at);
+  return data;
+};
+
+const REFUSED = [
+  ["empty", new Uint8Array(0), "not-a-document"],
+  ["text", bytes("Матн"), "not-a-document"],
+  ["bytes before the archive", concat([bytes("x"), zip(PARTS)]), "not-a-document"],
+  ["OLE", concat([Uint8Array.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]), new Uint8Array(504)]), "old-format"],
+  ["an empty archive", zip([]), "unsupported-format"],
+  ["only the start", zip(PARTS).slice(0, 200), "damaged"],
+  ["the end cut", zip(PARTS).slice(0, -1), "damaged"],
+  ["bytes after the archive", concat([zip(PARTS), new Uint8Array(1)]), "damaged"],
+  ["more entries than there are", ended([8, 9, 2], [10, 9, 2]), "damaged"],
+  ["fewer entries than there are", ended([8, 2, 2], [10, 2, 2]), "damaged"],
+  ["two disks", ended([4, 1, 2]), "damaged"],
+  ["the directory out of the file", ended([16, END_AT, 4]), "damaged"],
+  ["ZIP64: the count", ended([8, 0xffff, 2], [10, 0xffff, 2]), "unsupported-format"],
+  ["ZIP64: the directory", ended([16, 0xffffffff, 4]), "unsupported-format"],
+  ["ZIP64: an entry", changed(isImage, { size: 0xffffffff }), "unsupported-format"],
+  ["an encrypted entry", changed(isMain, { flags: 1 }), "encrypted"],
+  ["another method", changed(isImage, { method: 12 }), "damaged"],
+  ["the checksum of the text", changed(isMain, { crc: 1 }), "damaged"],
+  ["the checksum of an image", changed(isImage, { crc: 1 }), "damaged"],
+  ["the checksum of a stored image", changed(isImage, { crc: 1 }, { stored: true }), "damaged"],
+  ["an entry longer than it says", changed(isMain, { size: 10 }), "too-large"],
+  ["an image longer than it says", changed(isImage, { size: 10 }), "too-large"],
+  ["an entry shorter than it says", changed(isMain, { size: 9999 }), "damaged"],
+  ["compressed data cut", changed(isImage, (entry) => ({ packed: entry.packed.slice(0, 5) })), "damaged"],
+  ["compressed data that is not", changed(isMain, { packed: new Uint8Array(20).fill(255) }), "damaged"],
+  ["the place of an entry", changed(isImage, { header: 7 }), "damaged"],
+  ["two entries over the same bytes", changed(isImage, { header: 0 }), "damaged"],
+  ["another name before the data", changed(isImage, { localName: bytes("word/media/image2.png") }), "damaged"],
+  ["two entries of one name", zip([...PARTS, PARTS[1]]), "damaged"],
+  ["too many entries", zip(Array.from({ length: 20_001 }, (_, n) => [String(n), ""]), { stored: true }), "too-large"],
+];
+
+test("a file that is refused, with Python's code", async () => {
+  for (const [name, data, code] of REFUSED) {
+    await assert.rejects(convertDocument(data), (error) => {
+      assert.ok(error instanceof DocumentError, `${name}: ${error}`);
+      assert.equal(error.code, code, name);
+      return true;
+    });
+    assert.equal(await documentFormat(data) === null || code === "damaged" || code === "too-large", true, name);
+  }
+});
+
+test("maxUnpacked: the sum of the sizes", async () => {
+  const size = PARTS.reduce((sum, [, data]) => sum + bytes(data).length, 0);
+  assert.equal((await convertDocument(zip(PARTS), "auto", "latin_2026", { maxUnpacked: size })).report.changed, 2);
+  await assert.rejects(convertDocument(zip(PARTS), "auto", "latin_2026", { maxUnpacked: size - 1 }), { code: "too-large" });
+});
+
+test("a bomb is not unpacked: reading stops at the size it says", async () => {
+  const data = changed(isImage, { packed: new Uint8Array(deflateRawSync(new Uint8Array(50_000_000), { level: 9 })), size: 100 });
+  const start = performance.now();
+  await assert.rejects(convertDocument(data), { code: "too-large" });
+  assert.ok(performance.now() - start < 1000);
+});
+
+test("only a DocumentError gets out: bytes and texts changed at random", async () => {
+  const next = random(20261224);
+  const below = (n) => Math.floor(next() * n);
+  const ids = ["docx-fields", "docx-escapes", "docx-pictures", "odt-parts"];
+  const archives = ids.flatMap((id) => [true, false].map((stored) => zip(byId.get(id).parts, { stored })));
+  const counts = { ok: 0, damaged: 0 };
+  const attempt = async (data) => {
+    try {
+      await convertDocument(data);
+      counts.ok += 1;
+    } catch (error) {
+      if (!(error instanceof DocumentError)) throw error;
+      counts[error.code] = (counts[error.code] ?? 0) + 1;
+    }
+  };
+  for (let n = 0; n < 1500; n++) {
+    let data = archives[below(archives.length)].slice();
+    for (let k = [1, 1, 2, 5][below(4)]; k > 0; k--) {
+      const at = below(data.length);
+      if (below(3)) data[at] = below(256);
+      else data = concat([data.subarray(0, at), data.subarray(at + below(40))]);
+    }
+    await attempt(data);
+  }
+  const pieces = ["<", ">", "&", ";", '"', "'", "/", "=", "<w:p>", "</w:p>", "<w:t>", "</w:t>", "<!--", "-->", "<![CDATA[", "]]>",
+    "<?", "?>", "xmlns:w='x'", "&#x", "&#1096;", "\0", "\u{301}", '<w:fldChar w:fldCharType="end"/>', "</w:r>", "\u{1F600}"];
+  const before = counts.ok;
+  for (let n = 0; n < 1500; n++) {
+    const parts = byId.get(ids[below(3)]).parts.map((one) => [...one]);
+    for (let k = [1, 2, 4][below(3)]; k > 0; k--) {
+      const chars = Array.from(parts[1][1]);
+      chars.splice(below(chars.length), [0, 0, 1, 9][below(4)], pieces[below(pieces.length)]);
+      parts[1][1] = chars.join("");
+    }
+    await attempt(zip(parts, { stored: true }));
+  }
+  assert.ok(counts.damaged > 1000 && counts.ok - before > 50, JSON.stringify(counts));
+});
+
+// --- linear time ------------------------------------------------------------------------------------------
+
+const LONG = {
+  "one paragraph": (n) => p("шаҳар ҳақида ".repeat(n / 13)),
+  "a paragraph of runs": (n) => `<w:p>${"<w:r><w:t>шаҳ</w:t></w:r>".repeat(n / 4)}</w:p>`,
+  "long words of runs": (n) =>
+    `<w:p>${`${"<w:r><w:t>ш</w:t></w:r>".repeat(60)}<w:r><w:tab/></w:r>`.repeat(n / 600)}</w:p>`,
+  "a long tag": (n) => `<w:p w:a="${"б".repeat(n)}">${p("шаҳар").slice(5)}`,
+  "a tag of attributes": (n) => `<w:p${" a='б'".repeat(n / 4)}>${p("шаҳар").slice(5)}`,
+  "a tag with no end": (n) => `<w:p a='${'"'.repeat(n)}`,
+  "tags with no xmlns": (n) => "<w:a/>".repeat(n / 4),
+  "elements in one another": (n) => "<w:p>".repeat(n / 8) + "</w:p>".repeat(n / 8),
+  "namespaces in one another": (n) =>
+    Array.from({ length: n / 16 }, (_, k) => `<a xmlns:x${k}="u">`).join("") + "</a>".repeat(n / 16),
+  references: (n) => `<w:p><w:r><w:t>${"&#1096;а".repeat(n / 8)}</w:t></w:r></w:p>`,
+  "combining marks": (n) => p(`ш\u{306}${"\u{301}\u{316}".repeat(n / 2)}и\u{306}`),
+  "open fields": (n) => `<w:p>${'<w:r><w:fldChar w:fldCharType="begin"/></w:r>'.repeat(n / 16)}</w:p>`,
+};
+
+test("convertDocument is linear: eight times the text, less than 40 times the time", async () => {
+  const time = async (make, size, times) => {
+    const data = zip(docx(make(size)), { level: 1 });
+    let best = Infinity;
+    for (let n = 0; n < times; n++) {
+      const start = performance.now();
+      await convertDocument(data).catch((error) => assert.ok(error instanceof DocumentError));
+      best = Math.min(best, performance.now() - start);
+    }
+    return best;
+  };
+  for (const [name, make] of Object.entries(LONG)) {
+    const short = await time(make, 48_000, 3);
+    const long = await time(make, 384_000, 1);
+    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+  }
+});
+
+test("a paragraph of 1,000,000 letters, and one of 100,000 runs", async () => {
+  let result = await convertDocument(zip(docx(p("шаҳар ҳақида ".repeat(77_000)))));
+  assert.equal(paragraphs(result.data)[0][0], "şahar haqida ".repeat(77_000));
+  result = await convertDocument(zip(docx(p(...Array.from({ length: 100_000 }, (_, n) => (n % 2 ? "аҳар " : "ш"))))));
+  assert.equal(paragraphs(result.data)[0].join("|"), Array.from({ length: 50_000 }, () => "ş|ahar ").join("|"));
+  // One word over all the runs: longer than a word is, so the first run has it.
+  result = await convertDocument(zip(docx(p(...Array.from({ length: 100_000 }, () => "ш")))));
+  const [first, ...others] = paragraphs(result.data)[0];
+  assert.ok(first === "ş".repeat(100_000) && others.length === 99_999 && others.every((text) => text === ""));
+});
+
+test("more than 100 combining marks in a row are left as they are", async () => {
+  const text = `ша${"\u{301}".repeat(101)}ҳар`;
+  assert.deepEqual(paragraphs((await convertDocument(zip(docx(p(text) + p("шаҳар"))))).data), [[text], ["şahar"]]);
+  const fewer = `ша${"\u{301}".repeat(100)}ҳар`;
+  assert.deepEqual(paragraphs((await convertDocument(zip(docx(p(fewer))))).data), [[lib.convert(fewer)]]);
+});

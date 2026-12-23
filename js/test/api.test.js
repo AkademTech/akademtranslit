@@ -43,6 +43,7 @@ const NAMES = {
   convert_detailed: "convertDetailed",
   cyrillic_language: "cyrillicLanguage",
   detect_script: "detectScript",
+  english_spans: "englishSpans",
   fold_cyrillic: "foldCyrillic",
   fold_homoglyphs: "foldHomoglyphs",
   homoglyph_spans: "homoglyphSpans",
