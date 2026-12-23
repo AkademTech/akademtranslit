@@ -824,8 +824,8 @@ convert("Maqola nashr etildi. The article describes the history of the city.", "
 ### Documents
 
 `akademtranslit.documents` (0.11.0) converts the text of a document (DOCX,
-PPTX, ODT, ODP) or a workbook (XLSX, ODS; since 0.12.0) and leaves its format
-as it is. It takes the bytes of a file and returns bytes:
+PPTX, ODT, ODP) or, since 0.12.0, of a workbook (XLSX, ODS), a book (EPUB) or
+a web page (HTML), and leaves its format as it is. It takes the bytes of a file and returns bytes:
 
 ```python
 from pathlib import Path
@@ -859,8 +859,9 @@ keeps its compressed bytes. The tests check it on every sample.
 | DOCX | the text, with tables and text boxes; headers and footers; footnotes, endnotes and comments; building blocks; charts and diagrams; deleted and moved text of tracked changes, on its own |
 | PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
 | XLSX, ODS | the texts of cells; comments; shapes and charts; headers and footers; messages of data validation; and what looks for the text of a cell (see "Workbooks" below) |
+| EPUB, HTML | the text of the pages, and the values that are read out or shown; the contents, the title and the description of the book (see "Books and web pages" below) |
 | ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0) |
-| all | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
+| all but EPUB, HTML | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
 
@@ -902,14 +903,16 @@ A file that cannot be converted raises `DocumentError`, a `ValueError` whose
 
 | Code | The file is |
 | --- | --- |
-| `not-a-document` | not a ZIP file |
+| `not-a-document` | not a ZIP file; an HTML page, when `format` does not say so |
 | `old-format` | an OLE file: DOC, XLS, PPT or another file of Office 97–2003, or a DOCX, XLSX or PPTX with a password; save it as DOCX, XLSX or PPTX without one |
-| `encrypted` | an ODT, ODP or ODS with a password, or a ZIP file with an encrypted entry |
-| `unsupported-format` | a ZIP file of something else, such as XLSB, or a ZIP64 file |
+| `encrypted` | an ODT, ODP or ODS with a password, an EPUB with DRM, or a ZIP file with an encrypted entry |
+| `unsupported-format` | a ZIP file of something else, such as XLSB, a ZIP64 file, or not of the `format` given |
 | `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name |
+| `not-utf-8` | an HTML page in another encoding, or one that names another |
 | `too-large` | larger unpacked than `max_unpacked` (512 MiB unless you give it), of more than 20,000 entries, or with an entry longer than it says |
 
-`document_format(data)` tells the format, or `None`.
+`document_format(data)` tells the format, or `None`; for a text file `None`
+too, since what is in it does not say what it is.
 
 Limits to know. A word is cut between two pieces where its letters are, but a
 letter that comes of two (`s` and `h` in two pieces) goes whole to the first.
@@ -952,6 +955,42 @@ that it may look for. A formula may also depend on the letters in a way that no
 warning finds: `LEN` and `MID` count `ш` and `sh` differently, and a lookup in a
 sorted column (`VLOOKUP` without `FALSE`, `MATCH` without `0`) needs it sorted
 again, since the alphabets have different orders.
+
+#### Books and web pages
+
+An HTML page is converted when `format` says that it is one; on the command
+line, when the name of the file ends with `.html`, `.htm` or `.xhtml`:
+
+```python
+>>> from akademtranslit.documents import convert_document
+>>> page = '<p title="Шаҳар"><b>Тош</b>кент &mdash; <code>шаҳар</code><p>Чирчиқ'
+>>> convert_document(page.encode(), format="html").data.decode()
+'<p title="Şahar"><b>Toş</b>kent &mdash; <code>шаҳар</code><p>Çirçiq'
+
+```
+
+The page is read as a browser reads it: an element that does not end, a value
+with no quotes, an old element are no errors, and stay byte for byte. So do
+all tags and the references (`&mdash;`) of words that do not change.
+
+| | Converted | Not converted |
+| --- | --- | --- |
+| text | all, a paragraph whole: `<b>`, `<a>`, `<span>` and the like do not end a word | `script`, `style`, `code`, `pre`, `kbd`, `samp`, `var`, `math`, comments, and a `textarea` with `code`, `lang` or `language` in its class |
+| values | `title`, `alt`, `aria-label`, `placeholder`, `<meta name="description">` | any other: addresses, `id`, `class`, `value`, `data-…`, `og:title`, `keywords` |
+| language | `lang` and `xml:lang` of Uzbek: `uz-Cyrl` ↔ `uz-Latn` | `uz` with no script, other languages |
+
+In an EPUB, the pages that its package lists are converted in the same way,
+and the contents (`nav` and `ncx`), the title, the description and the
+language of the book. Its authors, publisher and subjects stay, and so do
+pictures in files of their own (SVG). `mimetype` stays first and not packed.
+A book with DRM is `encrypted`; one whose fonts only are is converted.
+
+Limits. A page has to be UTF-8; to one that does not name its encoding, add
+`<meta charset="utf-8">`. Text that a script puts in the page is not in the
+file. A template (`{{ name }}`, `<?php … ?>`) keeps its marks, but a form may
+send other text: an `<option>` with no `value` sends what it shows. Where a tag,
+a comment or a `script` has no end, the rest of the file is a part of it, and
+stays. A page of 1,000,000 characters takes 1.3 s (Python 3.12, Apple Silicon).
 
 Not converted in a workbook: macros and what they look for (`macro`); old
 form controls and WordArt; the names in a query or a scenario; a comment that

@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "5223dc32a440c7736dd4b164dedca9dcc63830e0daef03f9a0f01052d99be24a",
+ "inputs_sha256": "67bbf56b46fb12b5de13dce8b58945ed2a6986d3255b6a97be557c89188cdb13",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -1631,7 +1631,7 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file"
    }
   },
   {
@@ -1652,7 +1652,7 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file"
    }
   },
   {
@@ -1669,7 +1669,7 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file"
    }
   },
   {
@@ -2993,6 +2993,989 @@
     "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:automatic-styles><style:style style:name=\"ce1\"><style:map style:condition=\"cell-content()=&quot;Qarshi&quot;\"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:content-validations><table:content-validation table:name=\"v1\" table:condition=\"of:cell-content-is-in-list(&quot;Ha&quot;;&quot;Yoʻq&quot;)\"><table:help-message table:title=\"Tanlang\"><text:p>Roʻyxatdan tanlang</text:p></table:help-message><table:error-message table:title=\"Xato\"/></table:content-validation><table:content-validation table:name=\"v2\" table:condition=\"of:cell-content()=&quot;Toshkent&quot;\"/></table:content-validations><table:table table:name=\"Ҳисобот\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Tosh<text:span>kent</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Birinchi</text:p><text:p>shahar</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Qarshi<text:s text:c=\"2\"/>shahri<text:tab/>bor</text:p></table:table-cell><table:table-cell office:value-type=\"string\" office:string-value=\"Qarshi\"><text:p>Qarshi</text:p></table:table-cell><table:table-cell office:value-type=\"date\" office:date-value=\"2026-12-24\"><text:p>24 декабрь 2026</text:p></table:table-cell><table:table-cell office:value-type=\"float\" office:value=\"12\"><text:p>12 минг</text:p></table:table-cell><table:table-cell table:number-columns-repeated=\"3\"/><table:table-cell office:value-type=\"string\"><office:annotation><dc:creator>Ғани</dc:creator><text:p>Izoh matni</text:p></office:annotation><text:p>Chirchiq</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell table:formula=\"of:=COUNTIF([$'Ҳисо&quot;бот'.A1:.A9];&quot;Toshkent&quot;)\" office:value-type=\"float\" office:value=\"2\"><text:p>2</text:p></table:table-cell><table:table-cell table:formula=\"of:=IF([.A1]=&quot;Qarshi&quot;;&quot;Ha&quot;;&quot;Yoʻq&quot;)\" office:value-type=\"string\" office:string-value=\"Ha\"><text:p>Ha</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.A9];&quot;Тош.*&quot;)+LEN(TEXT([.A1];&quot;йил&quot;))\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell><table:table-cell table:formula=\"of:=INDIRECT(&quot;Ҳисобот&quot;)\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell></table:table-row><table:shapes><draw:frame><draw:text-box><text:p>Shakl matni</text:p></draw:text-box><svg:desc>Xarita</svg:desc></draw:frame></table:shapes></table:table><calcext:conditional-formats><calcext:conditional-format><calcext:condition calcext:value=\"=&quot;Toshkent&quot;\"/><calcext:condition calcext:value=\"begins-with(&quot;Тош&quot;)\"/></calcext:conditional-format></calcext:conditional-formats><table:named-expressions><table:named-range table:name=\"Рўйхат\" table:cell-range-address=\"$Ҳисобот.$A$1\"/><table:named-expression table:name=\"пойтахт\" table:expression=\"of:=&quot;Toshkent&quot;\"/></table:named-expressions><table:database-ranges><table:database-range><table:filter><table:filter-and><table:filter-condition table:field-number=\"0\" table:value=\"Toshkent\" table:operator=\"=\"><table:filter-set-item table:value=\"Qarshi\"/></table:filter-condition><table:filter-condition table:value=\"Тош\"/></table:filter-and></table:filter></table:database-range></table:database-ranges><table:data-pilot-tables><table:data-pilot-table table:name=\"Жадвал1\"><table:data-pilot-field table:source-field-name=\"Qarshi\"><table:data-pilot-level><table:data-pilot-members><table:data-pilot-member table:name=\"Toshkent\"/></table:data-pilot-members></table:data-pilot-level></table:data-pilot-field></table:data-pilot-table></table:data-pilot-tables></office:spreadsheet></office:body></office:document-content>",
     "styles.xml": "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:styles><style:style style:name=\"Оддий\"><style:map style:condition=\"cell-content()=&quot;Toshkent&quot;\" style:apply-style-name=\"Оддий\"/></style:style></office:styles><office:master-styles><style:master-page><style:header><style:region-left><text:p>Varaq: <text:sheet-name>Ҳисобот</text:sheet-name></text:p></style:region-left></style:header></style:master-page></office:master-styles></office:document-styles>",
     "Object 1/content.xml": "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:chart><chart:chart xmlns:chart=\"urn:oasis:names:tc:opendocument:xmlns:chart:1.0\"><chart:title><text:p>Shaharlar</text:p></chart:title><table:table table:name=\"local-table\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Toshkent</text:p></table:table-cell></table:table-row></table:table></chart:chart></office:chart></office:body></office:document-content>"
+   }
+  },
+  {
+   "id": "epub-book",
+   "about": "a book with everything",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар <!-- - -->қиссаси</dc:title><dc:creator>Ғани Чориев</dc:creator><dc:language> uz-Cyrl </dc:language><dc:language>uz</dc:language><dc:identifier>шаҳар-1</dc:identifier><dc:subject>шаҳар</dc:subject><dc:description xml:lang=\"uz-Cyrl-UZ\">&lt;p class=\"ш\"&gt;Чўл ҳақида&lt;/p&gt;</dc:description></metadata><manifest><item id=\"i0\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i1\" href=\"%D0%B1%D0%BE%D0%B1%201.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i2\" href=\"../text/2.html\" media-type=\"application/xhtml+xml\"/><item id=\"i3\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/><item id=\"i4\" href=\"a.css\" media-type=\"text/css\"/><item id=\"i5\" href=\"rasm.svg\" media-type=\"image/svg+xml\"/><item id=\"i6\" href=\"yoq.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/nav.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head><title>Мундарижа</title></head><body><nav epub:type=\"toc\"><ol><li><a href=\"боб%201.xhtml\">1-боб. Чўл</a></li></ol></nav></body></html>"
+    ],
+    [
+     "OEBPS/боб 1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head><title/></head><body><h1 id=\"чўл\">1-боб. Чўл</h1><p>Бу&nbsp;<b>Тош</b>кент <br/>шаҳри<a id=\"p1\"/>.</p><p>Кўча<br/></p><script src=\"а.js\"/><p>Ариқ</body></html>"
+    ],
+    [
+     "text/2.html",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Иккинчи боб</p></body></html>"
+    ],
+    [
+     "OEBPS/toc.ncx",
+     "<?xml version=\"1.0\"?>\n<!DOCTYPE ncx PUBLIC \"-//NISO//DTD ncx 2005-1//EN\" \"http://www.daisy.org/z3986/2005/ncx-2005-1.dtd\">\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\" xml:lang=\"uz-Cyrl\"><docTitle><text>Шаҳар қиссаси</text></docTitle><docAuthor><text>Ғани Чориев</text></docAuthor><navMap><navPoint id=\"n1\"><navLabel><text>1-боб. Чўл</text></navLabel><content src=\"боб%201.xhtml#чўл\"/></navPoint></navMap></ncx>"
+    ],
+    [
+     "OEBPS/a.css",
+     "p::after { content: 'шаҳар' }"
+    ],
+    [
+     "OEBPS/rasm.svg",
+     "<svg><text>шаҳар</text></svg>"
+    ],
+    [
+     "OEBPS/boshqa.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Рўйхатда йўқ</p></body></html>"
+    ],
+    [
+     "META-INF/encryption.xml",
+     "<encryption xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:enc=\"http://www.w3.org/2001/04/xmlenc#\"><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.idpf.org/2008/embedding\"/><enc:CipherData/></enc:EncryptedData><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://ns.adobe.com/pdf/enc#RC\"/><enc:CipherData/></enc:EncryptedData></encryption>"
+    ],
+    [
+     "META-INF/signatures.xml",
+     "<signatures/>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "epub",
+    "parts": [
+     "OEBPS/kitob.opf",
+     "OEBPS/nav.xhtml",
+     "OEBPS/боб 1.xhtml",
+     "text/2.html",
+     "OEBPS/toc.ncx"
+    ],
+    "paragraphs": 11,
+    "words": 22,
+    "changed": 20,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "signature",
+      "part": "META-INF/signatures.xml"
+     }
+    ]
+   },
+   "changed": {
+    "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Latn\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Şahar <!-- - -->qissasi</dc:title><dc:creator>Ғани Чориев</dc:creator><dc:language> uz-Latn </dc:language><dc:language>uz</dc:language><dc:identifier>шаҳар-1</dc:identifier><dc:subject>шаҳар</dc:subject><dc:description xml:lang=\"uz-Latn-UZ\">&lt;p class=\"ш\"&gt;Çöl haqida&lt;/p&gt;</dc:description></metadata><manifest><item id=\"i0\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i1\" href=\"%D0%B1%D0%BE%D0%B1%201.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i2\" href=\"../text/2.html\" media-type=\"application/xhtml+xml\"/><item id=\"i3\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/><item id=\"i4\" href=\"a.css\" media-type=\"text/css\"/><item id=\"i5\" href=\"rasm.svg\" media-type=\"image/svg+xml\"/><item id=\"i6\" href=\"yoq.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>",
+    "OEBPS/nav.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head><title>Mundarija</title></head><body><nav epub:type=\"toc\"><ol><li><a href=\"боб%201.xhtml\">1-bob. Çöl</a></li></ol></nav></body></html>",
+    "OEBPS/боб 1.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head><title/></head><body><h1 id=\"чўл\">1-bob. Çöl</h1><p>Bu&nbsp;<b>Toş</b>kent <br/>şahri<a id=\"p1\"/>.</p><p>Köça<br/></p><script src=\"а.js\"/><p>Ariq</body></html>",
+    "text/2.html": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head></head><body><p>Ikkinçi bob</p></body></html>",
+    "OEBPS/toc.ncx": "<?xml version=\"1.0\"?>\n<!DOCTYPE ncx PUBLIC \"-//NISO//DTD ncx 2005-1//EN\" \"http://www.daisy.org/z3986/2005/ncx-2005-1.dtd\">\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\" xml:lang=\"uz-Latn\"><docTitle><text>Şahar qissasi</text></docTitle><docAuthor><text>Ғани Чориев</text></docAuthor><navMap><navPoint id=\"n1\"><navLabel><text>1-bob. Çöl</text></navLabel><content src=\"боб%201.xhtml#чўл\"/></navPoint></navMap></ncx>"
+   }
+  },
+  {
+   "id": "epub-book-1995",
+   "about": "the same",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар <!-- - -->қиссаси</dc:title><dc:creator>Ғани Чориев</dc:creator><dc:language> uz-Cyrl </dc:language><dc:language>uz</dc:language><dc:identifier>шаҳар-1</dc:identifier><dc:subject>шаҳар</dc:subject><dc:description xml:lang=\"uz-Cyrl-UZ\">&lt;p class=\"ш\"&gt;Чўл ҳақида&lt;/p&gt;</dc:description></metadata><manifest><item id=\"i0\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i1\" href=\"%D0%B1%D0%BE%D0%B1%201.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i2\" href=\"../text/2.html\" media-type=\"application/xhtml+xml\"/><item id=\"i3\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/><item id=\"i4\" href=\"a.css\" media-type=\"text/css\"/><item id=\"i5\" href=\"rasm.svg\" media-type=\"image/svg+xml\"/><item id=\"i6\" href=\"yoq.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/nav.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head><title>Мундарижа</title></head><body><nav epub:type=\"toc\"><ol><li><a href=\"боб%201.xhtml\">1-боб. Чўл</a></li></ol></nav></body></html>"
+    ],
+    [
+     "OEBPS/боб 1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head><title/></head><body><h1 id=\"чўл\">1-боб. Чўл</h1><p>Бу&nbsp;<b>Тош</b>кент <br/>шаҳри<a id=\"p1\"/>.</p><p>Кўча<br/></p><script src=\"а.js\"/><p>Ариқ</body></html>"
+    ],
+    [
+     "text/2.html",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Иккинчи боб</p></body></html>"
+    ],
+    [
+     "OEBPS/toc.ncx",
+     "<?xml version=\"1.0\"?>\n<!DOCTYPE ncx PUBLIC \"-//NISO//DTD ncx 2005-1//EN\" \"http://www.daisy.org/z3986/2005/ncx-2005-1.dtd\">\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\" xml:lang=\"uz-Cyrl\"><docTitle><text>Шаҳар қиссаси</text></docTitle><docAuthor><text>Ғани Чориев</text></docAuthor><navMap><navPoint id=\"n1\"><navLabel><text>1-боб. Чўл</text></navLabel><content src=\"боб%201.xhtml#чўл\"/></navPoint></navMap></ncx>"
+    ],
+    [
+     "OEBPS/a.css",
+     "p::after { content: 'шаҳар' }"
+    ],
+    [
+     "OEBPS/rasm.svg",
+     "<svg><text>шаҳар</text></svg>"
+    ],
+    [
+     "OEBPS/boshqa.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Рўйхатда йўқ</p></body></html>"
+    ],
+    [
+     "META-INF/encryption.xml",
+     "<encryption xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:enc=\"http://www.w3.org/2001/04/xmlenc#\"><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.idpf.org/2008/embedding\"/><enc:CipherData/></enc:EncryptedData><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://ns.adobe.com/pdf/enc#RC\"/><enc:CipherData/></enc:EncryptedData></encryption>"
+    ],
+    [
+     "META-INF/signatures.xml",
+     "<signatures/>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "epub",
+    "parts": [
+     "OEBPS/kitob.opf",
+     "OEBPS/nav.xhtml",
+     "OEBPS/боб 1.xhtml",
+     "text/2.html",
+     "OEBPS/toc.ncx"
+    ],
+    "paragraphs": 11,
+    "words": 22,
+    "changed": 20,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "signature",
+      "part": "META-INF/signatures.xml"
+     }
+    ]
+   },
+   "changed": {
+    "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Latn\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Shahar <!-- - -->qissasi</dc:title><dc:creator>Ғани Чориев</dc:creator><dc:language> uz-Latn </dc:language><dc:language>uz</dc:language><dc:identifier>шаҳар-1</dc:identifier><dc:subject>шаҳар</dc:subject><dc:description xml:lang=\"uz-Latn-UZ\">&lt;p class=\"ш\"&gt;Choʻl haqida&lt;/p&gt;</dc:description></metadata><manifest><item id=\"i0\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i1\" href=\"%D0%B1%D0%BE%D0%B1%201.xhtml\" media-type=\"application/xhtml+xml\"/><item id=\"i2\" href=\"../text/2.html\" media-type=\"application/xhtml+xml\"/><item id=\"i3\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/><item id=\"i4\" href=\"a.css\" media-type=\"text/css\"/><item id=\"i5\" href=\"rasm.svg\" media-type=\"image/svg+xml\"/><item id=\"i6\" href=\"yoq.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>",
+    "OEBPS/nav.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head><title>Mundarija</title></head><body><nav epub:type=\"toc\"><ol><li><a href=\"боб%201.xhtml\">1-bob. Choʻl</a></li></ol></nav></body></html>",
+    "OEBPS/боб 1.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head><title/></head><body><h1 id=\"чўл\">1-bob. Choʻl</h1><p>Bu&nbsp;<b>Tosh</b>kent <br/>shahri<a id=\"p1\"/>.</p><p>Koʻcha<br/></p><script src=\"а.js\"/><p>Ariq</body></html>",
+    "text/2.html": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Latn\" lang=\"uz-Latn\"><head></head><body><p>Ikkinchi bob</p></body></html>",
+    "OEBPS/toc.ncx": "<?xml version=\"1.0\"?>\n<!DOCTYPE ncx PUBLIC \"-//NISO//DTD ncx 2005-1//EN\" \"http://www.daisy.org/z3986/2005/ncx-2005-1.dtd\">\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\" xml:lang=\"uz-Latn\"><docTitle><text>Shahar qissasi</text></docTitle><docAuthor><text>Ғани Чориев</text></docAuthor><navMap><navPoint id=\"n1\"><navLabel><text>1-bob. Choʻl</text></navLabel><content src=\"боб%201.xhtml#чўл\"/></navPoint></navMap></ncx>"
+   }
+  },
+  {
+   "id": "epub-cyrillic",
+   "about": "a book in Latin",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>O'zbek tili</dc:title><dc:language>uz-Latn</dc:language></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Bog&rsquo; va g<i>&lsquo;</i>oya, 1991-<b>yil</b></p></body></html>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {},
+   "report": {
+    "format": "epub",
+    "parts": [
+     "OEBPS/kitob.opf",
+     "OEBPS/1.xhtml"
+    ],
+    "paragraphs": 2,
+    "words": 6,
+    "changed": 6,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Ўзбек тили</dc:title><dc:language>uz-Cyrl</dc:language></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>",
+    "OEBPS/1.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Боғ ва ғ<i></i>оя, 1991 <b>йил</b></p></body></html>"
+   }
+  },
+  {
+   "id": "epub-same",
+   "about": "nothing to change, but a tag",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Toşkent</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>şahar</p></body></html>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "epub",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {}
+  },
+  {
+   "id": "epub-utf-16",
+   "about": "a page in another encoding",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     {
+      "latin1": "ÿþ<\u0000?\u0000x\u0000m\u0000l\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000=\u0000\"\u00001\u0000.\u00000\u0000\"\u0000 \u0000e\u0000n\u0000c\u0000o\u0000d\u0000i\u0000n\u0000g\u0000=\u0000\"\u0000u\u0000t\u0000f\u0000-\u00008\u0000\"\u0000?\u0000>\u0000\n\u0000<\u0000!\u0000D\u0000O\u0000C\u0000T\u0000Y\u0000P\u0000E\u0000 \u0000h\u0000t\u0000m\u0000l\u0000 \u0000P\u0000U\u0000B\u0000L\u0000I\u0000C\u0000 \u0000\"\u0000-\u0000/\u0000/\u0000W\u00003\u0000C\u0000/\u0000/\u0000D\u0000T\u0000D\u0000 \u0000X\u0000H\u0000T\u0000M\u0000L\u0000 \u00001\u0000.\u00001\u0000/\u0000/\u0000E\u0000N\u0000\"\u0000 \u0000\"\u0000h\u0000t\u0000t\u0000p\u0000:\u0000/\u0000/\u0000w\u0000w\u0000w\u0000.\u0000w\u00003\u0000.\u0000o\u0000r\u0000g\u0000/\u0000T\u0000R\u0000/\u0000x\u0000h\u0000t\u0000m\u0000l\u00001\u00001\u0000/\u0000D\u0000T\u0000D\u0000/\u0000x\u0000h\u0000t\u0000m\u0000l\u00001\u00001\u0000.\u0000d\u0000t\u0000d\u0000\"\u0000>\u0000\n\u0000<\u0000h\u0000t\u0000m\u0000l\u0000 \u0000x\u0000m\u0000l\u0000n\u0000s\u0000=\u0000\"\u0000h\u0000t\u0000t\u0000p\u0000:\u0000/\u0000/\u0000w\u0000w\u0000w\u0000.\u0000w\u00003\u0000.\u0000o\u0000r\u0000g\u0000/\u00001\u00009\u00009\u00009\u0000/\u0000x\u0000h\u0000t\u0000m\u0000l\u0000\"\u0000 \u0000x\u0000m\u0000l\u0000:\u0000l\u0000a\u0000n\u0000g\u0000=\u0000\"\u0000u\u0000z\u0000-\u0000C\u0000y\u0000r\u0000l\u0000\"\u0000 \u0000l\u0000a\u0000n\u0000g\u0000=\u0000\"\u0000u\u0000z\u0000-\u0000C\u0000y\u0000r\u0000l\u0000\"\u0000>\u0000<\u0000h\u0000e\u0000a\u0000d\u0000>\u0000<\u0000/\u0000h\u0000e\u0000a\u0000d\u0000>\u0000<\u0000b\u0000o\u0000d\u0000y\u0000>\u0000<\u0000p\u0000>\u0000(\u00040\u0004³\u00040\u0004@\u0004<\u0000/\u0000p\u0000>\u0000<\u0000/\u0000b\u0000o\u0000d\u0000y\u0000>\u0000<\u0000/\u0000h\u0000t\u0000m\u0000l\u0000>\u0000"
+     }
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "epub",
+    "parts": [
+     "OEBPS/kitob.opf"
+    ],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "not-utf-8",
+      "part": "OEBPS/1.xhtml"
+     }
+    ]
+   },
+   "changed": {
+    "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" xml:lang=\"uz-Latn\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Şahar</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+   }
+  },
+  {
+   "id": "epub-drm",
+   "about": "a page is encrypted",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Шаҳар</p></body></html>"
+    ],
+    [
+     "META-INF/encryption.xml",
+     "<encryption xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:enc=\"http://www.w3.org/2001/04/xmlenc#\"><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.idpf.org/2008/embedding\"/><enc:CipherData/></enc:EncryptedData><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.w3.org/2001/04/xmlenc#aes128-cbc\"/><enc:CipherData/></enc:EncryptedData></encryption>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "error": {
+    "code": "encrypted",
+    "message": "an EPUB with DRM"
+   }
+  },
+  {
+   "id": "epub-drm-method",
+   "about": "encrypted, and it does not say how",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Шаҳар</p></body></html>"
+    ],
+    [
+     "META-INF/encryption.xml",
+     "<encryption xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\" xmlns:enc=\"http://www.w3.org/2001/04/xmlenc#\"><enc:EncryptedData><enc:EncryptionMethod Algorithm=\"http://www.idpf.org/2008/embedding\"/><enc:CipherData/></enc:EncryptedData><enc:EncryptedData/></encryption>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "error": {
+    "code": "encrypted",
+    "message": "an EPUB with DRM"
+   }
+  },
+  {
+   "id": "epub-no-container",
+   "about": "no container",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Шаҳар</dc:title></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Шаҳар</p></body></html>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "error": {
+    "code": "damaged",
+    "message": "no META-INF/container.xml"
+   }
+  },
+  {
+   "id": "epub-no-package",
+   "about": "the package document is not there",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/1.xhtml",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>Шаҳар</p></body></html>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "error": {
+    "code": "damaged",
+    "message": "no package document"
+   }
+  },
+  {
+   "id": "epub-bad-ncx",
+   "about": "a tag of the contents does not end",
+   "parts": [
+    [
+     "mimetype",
+     "application/epub+zip"
+    ],
+    [
+     "META-INF/container.xml",
+     "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"OEBPS/kitob.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>"
+    ],
+    [
+     "OEBPS/kitob.opf",
+     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"></metadata><manifest><item id=\"i0\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/></manifest><spine/></package>"
+    ],
+    [
+     "OEBPS/toc.ncx",
+     "<?xml version=\"1.0\"?>\n<!DOCTYPE ncx PUBLIC \"-//NISO//DTD ncx 2005-1//EN\" \"http://www.daisy.org/z3986/2005/ncx-2005-1.dtd\">\n<ncx xmlns=\"http://www.daisy.org/z3986/2005/ncx/\" version=\"2005-1\" xml:lang=\"uz-Cyrl\"><docTitle><text>Шаҳар қиссаси</text></docTitle><docAuthor><text>Ғани Чориев</text></docAuthor><navMap><navPoint id=\"n1\"><navLabel><text>1-боб. Чўл</text></navLabel><content src=\"боб%201.xhtml#чўл\"/></navPoint></ncx>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "error": {
+    "code": "damaged",
+    "message": "OEBPS/toc.ncx: an end tag that does not match"
+   }
+  }
+ ],
+ "texts": [
+  {
+   "id": "inline",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p><b>Тош</b>кент <a href=\"/шаҳар\">шаҳ</a>ри, Ч<span>ирчи</span>қ</p>",
+   "converted": "<p><b>Toş</b>kent <a href=\"/шаҳар\">şah</a>ri, Ç<span>irçi</span>q</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "inline-letter",
+   "format": "html",
+   "target": "latin_1995",
+   "text": "<p>Тош<i>кент</i> <em>Ш</em>ош</p>",
+   "converted": "<p>Tosh<i>kent</i> <em>Sh</em>osh</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "inline-two-letters",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>Tos<b>hkent</b> <b>1991-</b>yil</p>",
+   "converted": "<p>Тош<b>кент</b> <b>1991 </b>йил</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "inline-word-break",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>Шаҳар<wbr>лар Ша<!-- <p> -->ҳар Ша<my-mark>ҳ</my-mark>ар</p>",
+   "converted": "<p>Şahar<wbr>lar Şa<!-- <p> -->har Şa<my-mark>h</my-mark>ar</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "blocks",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<ul><li>s<li>h</ul><td>s</td><td>h</td>s<br>h s<img alt=\"shahar\">h",
+   "converted": "<ul><li>с<li>ҳ</ul><td>с</td><td>ҳ</td>с<br>ҳ с<img alt=\"шаҳар\">ҳ",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 6,
+    "words": 9,
+    "changed": 9,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "deleted",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>Ша<del>ҳар</del>мол <ins>шаҳар</ins></p>",
+   "converted": "<p>Şa<del>har</del>mol <ins>şahar</ins></p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "kept",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<script>var x = 'шаҳар' < 'қишлоқ';</script><style>p::after { content: 'шаҳар' }</style><p>Шаҳар <code>шаҳар</code> <kbd>Чиқиш</kbd> <samp>хато</samp> <var>ш</var></p><pre>шаҳар\n<b>шаҳар</b></pre><p>шаҳар",
+   "converted": "<script>var x = 'шаҳар' < 'қишлоқ';</script><style>p::after { content: 'шаҳар' }</style><p>Şahar <code>шаҳар</code> <kbd>Чиқиш</kbd> <samp>хато</samp> <var>ш</var></p><pre>шаҳар\n<b>шаҳар</b></pre><p>şahar",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "kept-open",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<div><p>Шаҳар <code>шаҳар</p><p>шаҳар</p></div>",
+   "converted": "<div><p>Şahar <code>шаҳар</p><p>şahar</p></div>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "script-in-comment",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<script><!-- document.write('<script>шаҳар</script>'); шаҳар --></script><p>шаҳар</p>",
+   "converted": "<script><!-- document.write('<script>шаҳар</script>'); шаҳар --></script><p>şahar</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "script-comment-open",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<SCRIPT><!-- шаҳар </SCRIPT ><p>шаҳар</p><script><!--> шаҳар</script>шаҳар",
+   "converted": "<SCRIPT><!-- шаҳар </SCRIPT ><p>şahar</p><script><!--> шаҳар</script>şahar",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "textarea",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<textarea>Шаҳар <b>&amp;</textarea><textarea class='form code'>шаҳар</textarea><textarea class=\"language-js\">шаҳар</textarea><textarea class=decode>шаҳар</textarea>",
+   "converted": "<textarea>Şahar <b>&amp;</textarea><textarea class='form code'>шаҳар</textarea><textarea class=\"language-js\">шаҳар</textarea><textarea class=decode>şahar</textarea>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 3,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "comments",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<!-- шаҳар --><!--> шаҳар <!---> шаҳар <![if !IE]>шаҳар<![endif]></ шаҳар>шаҳар<?php echo 'шаҳар' > 1 ?>шаҳар<!-- шаҳар",
+   "converted": "<!-- шаҳар --><!--> şahar <!---> şahar <![if !IE]>şahar<![endif]></ шаҳар>şahar<?php echo 'шаҳар' > 1 ?>şahar<!-- шаҳар",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "math",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>Масофа <math><mi>ш</mi><mtext>шаҳар</mtext></math> шаҳар</p>",
+   "converted": "<p>Masofa <math><mi>ш</mi><mtext>шаҳар</mtext></math> şahar</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "svg",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<svg viewBox='0 0 1 1'><title/><path d='M0'/><text>Ша<tspan>ҳар</tspan></text><style/><desc>Чизма</desc><![CDATA[ш]]></svg>шаҳар",
+   "converted": "<svg viewBox='0 0 1 1'><title/><path d='M0'/><text>Şa<tspan>har</tspan></text><style/><desc>Çizma</desc><![CDATA[ш]]></svg>şahar",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "svg-text",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<svg><title>Шаҳар</title><path d='M0'/><text>Ша<tspan>ҳар</tspan></text><desc>Чизма</desc><![CDATA[ш]]></svg>шаҳар",
+   "converted": "<svg><title>Şahar</title><path d='M0'/><text>Şa<tspan>har</tspan></text><desc>Çizma</desc><![CDATA[ш]]></svg>şahar",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 4,
+    "words": 4,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "values",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<a title=\"Шаҳар\" href='?q=шаҳар' id=шаҳар class='шаҳар' data-x='шаҳар'>ш</a><img ALT='Шаҳар \"сурати\"' src=шаҳар.png><input aria-label=Шаҳар placeholder='Қидириш' value='шаҳар' name=\"шаҳар\"><button title = \"Чоп\" disabled>Чоп</button>",
+   "converted": "<a title=\"Şahar\" href='?q=шаҳар' id=шаҳар class='шаҳар' data-x='шаҳар'>ş</a><img ALT='Şahar \"surati\"' src=шаҳар.png><input aria-label=Şahar placeholder='Qidiriş' value='шаҳар' name=\"шаҳар\"><button title = \"Çop\" disabled>Çop</button>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 6,
+    "words": 8,
+    "changed": 8,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "values-bare",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<img alt=1991-yil title=bog'/><img alt=ma&quot;no>",
+   "converted": "<img alt=1991&#32;йил title=боғ/><img alt=ма&quot;но>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 4,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "values-kept",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<code title='Шаҳар'><b title='шаҳар'>ш</b></code><link title='шаҳар'><style title='шаҳар'></style>",
+   "converted": "<code title='Şahar'><b title='шаҳар'>ш</b></code><link title='шаҳар'><style title='шаҳар'></style>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "head",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01//EN\">\n<HTML LANG=\"uz-Cyrl\"><HEAD><META CHARSET=\"utf-8\"><TITLE>Шаҳар &mdash; <b></TITLE><META content='Шаҳар ҳақида' name=\"Description\"><meta name=\"author\" content=\"Ғани\"><meta property='og:title' content='Шаҳар'></HEAD><p lang='uz-cyrl-UZ' xml:lang=\"uz-Latn\">Шаҳар<p lang=ru>шаҳар<a hreflang='uz-Cyrl' lang='uz'>ш</a>",
+   "converted": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01//EN\">\n<HTML LANG=\"uz-Latn\"><HEAD><META CHARSET=\"utf-8\"><TITLE>Şahar &mdash; <b></TITLE><META content='Şahar haqida' name=\"Description\"><meta name=\"author\" content=\"Ғани\"><meta property='og:title' content='Шаҳар'></HEAD><p lang='uz-Latn-UZ' xml:lang=\"uz-Latn\">Şahar<p lang=ru>şahar<a hreflang='uz-Cyrl' lang='uz'>ş</a>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 4,
+    "words": 6,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "tags-only",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<html lang='uz-Cyrl'><p>Toşkent",
+   "converted": "<html lang='uz-Cyrl'><p>Toşkent",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "references",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>ma&rsquo;no O&lsquo;zbek bog&#39; g&#x2018;oya g&#145;oya&nbsp;&laquo;Ozod&raquo; O&#699;zbek</p>",
+   "converted": "<p>маъно Ўзбек боғ ғоя ғоя&nbsp;&laquo;Озод&raquo; Ўзбек</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "references-letters",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>&SHcy;а&#1203;ар &shcy;&#x430;ҳар &Ubrcy;збек</p>",
+   "converted": "<p>Şahar şahar Özbek</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "references-unknown",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>sh&foo;sh s&foo;h &hearts;shahar&notin; &nbspshahar R&D &#0;sh&#xD800;sh &#99999999999999999999;sh &</p>",
+   "converted": "<p>ш&foo;ш с&foo;ҳ &hearts;шаҳар&notin; &nbspшаҳар Р&Д &#0;ш&#xD800;ш &#99999999999999999999;ш &</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 11,
+    "changed": 11,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "references-values",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<img alt='ma&#39;no &copy=x &copy' title=\"&lt;b&gt; bog&#39;\">",
+   "converted": "<img alt='маъно &copy=х &copy' title=\"&lt;b&gt; боғ\">",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 5,
+    "changed": 3,
+    "ambiguous": {
+     "copy": 1
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "less-than",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>1 < 2, ш <3 ш << ш</p>",
+   "converted": "<p>1 < 2, ş <3 ş << ş</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "old",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<CENTER><FONT COLOR=RED>Ша<B>ҳар</FONT></B><P>Қиш<U>лоқ<TABLE><TR><TD>ш<TD>ч</TABLE><marquee>ш</marquee>",
+   "converted": "<CENTER><FONT COLOR=RED>Şa<B>har</FONT></B><P>Qiş<U>loq<TABLE><TR><TD>ş<TD>ç</TABLE><marquee>ş</marquee>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 5,
+    "words": 5,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "attributes",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p a=\"b\"c = 'd>' / e=f>g =h i>ш</p x='>'>ш<p\ntitle\n=\n'ш'>ш",
+   "converted": "<p a=\"b\"c = 'd>' / e=f>g =h i>ş</p x='>'>ş<p\ntitle\n=\n'ş'>ş",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 4,
+    "words": 7,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "tag-open",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<p>шаҳар <a href='шаҳар'>ш</a> <a title=\"шаҳар>шаҳар</p>",
+   "converted": "<p>şahar <a href='шаҳар'>ş</a> <a title=\"шаҳар>шаҳар</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "title-open",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "ш<title>шаҳар <p>шаҳар",
+   "converted": "ş<title>шаҳар <p>шаҳар",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "xhtml",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE html [ <!ENTITY nbsp \"&#160;\"> ]><html xmlns=\"http://www.w3.org/1999/xhtml\"><title/><script src=\"а.js\"/><p>ша<![CDATA[ҳар <b>]]></p><a/><textarea/>шаҳар</html>",
+   "converted": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE html [ <!ENTITY nbsp \"&#160;\"> ]><html xmlns=\"http://www.w3.org/1999/xhtml\"><title/><script src=\"а.js\"/><p>şa<![CDATA[har <b>]]></p><a/><textarea/>şahar</html>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 3,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "english",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>Shahar haqida</p><p>The article describes the role of water in the village.</p>",
+   "converted": "<p>Шаҳар ҳақида</p><p>The article describes the role of water in the village.</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 12,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "protected",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>Sayt: https://shahar.uz va {{ name }} {count}</p>",
+   "converted": "<p>Сайт: https://shahar.uz ва {{ name }} {count}</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 5,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "no-text",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "",
+   "converted": "",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "bom",
+   "format": "html",
+   "target": "latin_2026",
+   "text": "﻿<p>Шаҳар\r\nқишлоқ</p>\r\n",
+   "converted": "﻿<p>Şahar\r\nqişloq</p>\r\n",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
    }
   }
  ]

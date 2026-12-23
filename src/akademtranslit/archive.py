@@ -35,10 +35,12 @@ class DocumentError(ValueError):
     ``encrypted``
         an encrypted entry, or an ODF document with a password;
     ``unsupported-format``
-        another ZIP file (``.xlsb``, ``.epub``), or a ZIP64 one;
+        another ZIP file (``.xlsb``), a ZIP64 one, or not of the ``format`` given;
     ``damaged``
         a broken ZIP file, or a part that is not well-formed XML or has a
         ``<!DOCTYPE``;
+    ``not-utf-8``
+        an HTML or another text file that is not UTF-8, or names another encoding;
     ``too-large``
         more than ``max_unpacked`` bytes unpacked, more than
         :data:`MAX_ENTRIES` entries, or an entry longer than it says.
@@ -125,7 +127,7 @@ def read_archive(data: bytes, max_unpacked: int) -> list:
             "old-format", "an OLE file: an old .doc, .xls or .ppt, or a document with a password; save it as DOCX, XLSX or PPTX"
         )
     if data[:4] not in (_LOCAL, _END):
-        raise DocumentError("not-a-document", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file")
+        raise DocumentError("not-a-document", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file")
     end = _end_record(data)
     count, length, first = _number(data, end + 10, 2), _number(data, end + 12, 4), _number(data, end + 16, 4)
     if count == 0xFFFF or length == 0xFFFFFFFF or first == 0xFFFFFFFF:

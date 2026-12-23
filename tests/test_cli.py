@@ -394,6 +394,15 @@ def test_a_workbook(run, tmp_path):
     )
 
 
+def test_a_page_is_told_by_its_name(run, tmp_path):
+    """An HTML file (0.12.0); under another name it is no document."""
+    for name, code in (("in.html", 0), ("in.HTM", 0), ("in.xhtml", 0), ("in.txt", 2)):
+        (tmp_path / name).write_bytes("<p>Тош<b>кент".encode("utf-8"))
+        out = tmp_path / (name + ".out")
+        assert run(["document", str(tmp_path / name), str(out)])[0] == code
+        assert not out.exists() if code else out.read_bytes() == "<p>Toş<b>kent".encode("utf-8")
+
+
 def test_document_does_not_write_over_a_file(run, document, tmp_path):
     source, out = document("Тошкент"), tmp_path / "out.docx"
     out.write_bytes(b"other")

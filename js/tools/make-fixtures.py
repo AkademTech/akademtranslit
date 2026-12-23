@@ -33,10 +33,12 @@ The library is imported from ``src/`` of this repository, as
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
 ``documents-<version>.json``
-    The documents of ``tests/document_samples.py`` (0.11.0) and the workbooks
-    of ``tests/workbook_samples.py`` (0.12.0): the parts of each, the arguments, and what ``convert_document`` makes of them: the
-    parts that changed and the report, or the code and the message of the
-    error. The parts as text, since the two languages compress differently.
+    The documents of ``tests/document_samples.py`` (0.11.0), and the workbooks
+    of ``tests/workbook_samples.py`` and the books of ``tests/page_samples.py``
+    (0.12.0): the parts of each, the arguments, and what ``convert_document``
+    makes of them: the parts that changed and the report, or the code and the
+    message of the error. The parts as text, since the two languages compress
+    differently. ``texts`` has the files that are texts, HTML pages (0.12.0).
 ``forms-<version>.json``
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
@@ -82,6 +84,7 @@ import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+import page_samples  # noqa: E402  tests/page_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
@@ -753,11 +756,11 @@ def unpacked_texts(data: bytes) -> dict:
 
 
 def document_cases() -> list:
-    """Each sample of tests/document_samples.py and tests/workbook_samples.py, with what the library makes
-    of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
+    """Each sample of tests/document_samples.py, tests/workbook_samples.py and
+    tests/page_samples.py, with what the library makes of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
     each byte."""
     out = []
-    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES:
+    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + page_samples.SAMPLES:
         case = {
             "id": sample.id,
             "about": sample.about,
@@ -786,6 +789,16 @@ def document_cases() -> list:
                     for name in result.report["parts"]
                 }
         out.append(case)
+    return out
+
+
+def text_cases() -> list:
+    """The files that are texts, converted with ``format`` given."""
+    out = []
+    for name, target, text, _ in page_samples.PAGES:
+        result = convert_document(text.encode("utf-8"), target=target, format="html")
+        out.append({"id": name, "format": "html", "target": target, "text": text,
+                    "converted": result.data.decode("utf-8"), "report": result.report})
     return out
 
 
@@ -886,8 +899,11 @@ def documents() -> dict:
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
+    texts = text_cases()
+    given += [[case[key] for key in ("id", "format", "target", "text")] for case in texts]
     converted = header("documents", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     converted["cases"] = cases
+    converted["texts"] = texts
 
     return {
         f"documents-{version}.json": dump(converted),

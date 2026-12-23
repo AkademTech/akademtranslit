@@ -1,5 +1,5 @@
-// DOCX, PPTX, XLSX, ODT, ODP and ODS documents converted (0.11.0, the workbooks
-// 0.12.0). A port of src/akademtranslit/documents.py; the docstrings there are
+// DOCX, PPTX, ODT and ODP documents converted (0.11.0), and XLSX, ODS, EPUB and
+// HTML (0.12.0). A port of src/akademtranslit/documents.py; the docstrings there are
 // the documentation.
 //
 // An entry of its own, "akademtranslit/documents": index.js does not load it.
@@ -7,6 +7,7 @@
 import { readArguments } from "./convert.js";
 import { DocumentError, MAX_ENTRIES, latin1, readArchive, unpack, writeArchive } from "./archive.js";
 import { MarkupError, trimmed } from "./markup.js";
+import { CONTAINER, ENCRYPTION, EPUB, NCX_TYPE, PACKAGE, PAGE_TYPES, Page, htmlPage, unquoted } from "./pages.js";
 import { CONTENT_TYPES, Conversion, MANIFEST, ODF, OOXML, Part, RELATIONS, inParagraph } from "./parts.js";
 import { Sheet, Workbook, recalculate, workbookTables } from "./spreadsheets.js";
 import { LATIN_2026 } from "./tables.js";
@@ -15,7 +16,10 @@ import { readOptions, repr, typeName } from "./unicode.js";
 export { DocumentError, MAX_ENTRIES };
 
 /** The formats, as documentFormat() and report.format name them. */
-export const FORMATS = Object.freeze(["docx", "pptx", "odt", "odp", "xlsx", "ods"]);
+export const FORMATS = Object.freeze(["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html"]);
+
+/** Those of them that are text files: read as one only when options.format says so. */
+export const TEXT_FORMATS = Object.freeze(["html"]);
 
 /** The most bytes a document may have unpacked, unless maxUnpacked says otherwise. */
 export const MAX_UNPACKED = 512 * 1024 * 1024;
@@ -109,6 +113,7 @@ const ODF_TYPES = new Map([
 const ODF_PARTS = ["content.xml", "styles.xml", "meta.xml"];
 const ODF_FORMATS = new Set(["odt", "odp", "ods"]);
 const CONTENT = "content.xml";
+const EPUB_TYPE = "application/epub+zip";
 
 // --- the document -------------------------------------------------------------------------
 
@@ -147,16 +152,18 @@ function readPart(part, name) {
 }
 
 /** What the openers find in a part that says what the others are. */
-async function findIn(entry, openers) {
+async function findIn(entry, openers, declared = false) {
   const text = decoded(await unpack(entry));
   if (text === null) throw new DocumentError("damaged", `${entry.name}: not UTF-8`);
-  return readPart(new Part(text, openers), entry.name).found;
+  const part = new Part(text, openers);
+  part.declared = declared;
+  return readPart(part, entry.name).found;
 }
 
 /** The folder of an object of ODF, for its content.xml. */
 const folderOf = (name) => name.slice(0, -CONTENT.length);
 
-const notADocument = () => new DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file");
+const notADocument = () => new DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file");
 
 /**
  * {format, main, parts, types} of an archive: the name of its main part, the
@@ -166,7 +173,9 @@ const notADocument = () => new DocumentError("unsupported-format", "not a DOCX, 
 async function readKind(entries) {
   const names = new Map(entries.map((entry) => [entry.name, entry]));
   if (names.has("mimetype")) {
-    const format = ODF_TYPES.get(trimmed(latin1(await unpack(names.get("mimetype")))));
+    const type = trimmed(latin1(await unpack(names.get("mimetype"))));
+    if (type === EPUB_TYPE) return readBook(names);
+    const format = ODF_TYPES.get(type);
     if (format === undefined) throw notADocument();
     const manifest = names.get("META-INF/manifest.xml");
     const types = manifest === undefined ? new Map() : await findIn(manifest, MANIFEST);
@@ -204,10 +213,31 @@ async function readKind(entries) {
   return { format, types, main, parts };
 }
 
+/** readKind() of an EPUB: the container names the package documents, and they the pages and the contents. */
+async function readBook(names) {
+  const encryption = names.get("META-INF/encryption.xml");
+  if (encryption !== undefined) await findIn(encryption, ENCRYPTION, true);
+  const container = names.get("META-INF/container.xml");
+  if (container === undefined) throw new DocumentError("damaged", "no META-INF/container.xml");
+  const types = new Map();
+  for (const [book, type] of await findIn(container, CONTAINER, true)) {
+    if (!names.has(book)) continue;
+    types.set(book, type);
+    for (const [path, kind] of await findIn(names.get(book), PACKAGE, true)) {
+      const name = resolved(book, unquoted(path));
+      if (names.has(name) && (PAGE_TYPES.has(kind) || kind === NCX_TYPE)) types.set(name, kind);
+    }
+  }
+  if (!types.size) throw new DocumentError("damaged", "no package document");
+  const [main] = types.keys();
+  return { format: "epub", types, main, parts: new Map([...types.keys()].map((name) => [name, false])) };
+}
+
 /** The code of WARNINGS that the name of a part gives, or null. */
 function warningOf(name, { format, types, parts }) {
   const low = name.toLowerCase();
   if (low.endsWith(".rels") || low.endsWith("/")) return null;
+  if (format === "epub") return low === "meta-inf/signatures.xml" ? "signature" : null;
   if (ODF_FORMATS.has(format)) {
     if (low.startsWith("basic/") || low.startsWith("scripts/")) {
       return low.endsWith("/script-lb.xml") || low.endsWith("/script-lc.xml") ? null : "macro";
@@ -241,15 +271,18 @@ async function relationsOf(names, name) {
     if (error instanceof DocumentError) return out;
     throw error;
   }
-  for (const [key, target] of found) {
-    const path = target.startsWith("/") ? [] : name.slice(0, Math.max(slash - 1, 0)).split("/");
-    for (const step of target.split("/")) {
-      if (step === "..") path.pop();
-      else if (step !== "" && step !== ".") path.push(step);
-    }
-    out.set(key, path.join("/"));
-  }
+  for (const [key, target] of found) out.set(key, resolved(name, target));
   return out;
+}
+
+/** The name of the part that the part ``name`` calls ``target``. */
+function resolved(name, target) {
+  const path = target.startsWith("/") ? [] : name.split("/").slice(0, -1);
+  for (const step of target.split("/")) {
+    if (step === "..") path.pop();
+    else if (step !== "" && step !== ".") path.push(step);
+  }
+  return path.join("/");
 }
 
 /** The names of the workbooks of the charts of a DOCX or PPTX. */
@@ -296,8 +329,12 @@ async function converted(entries, limit, conversion, inner = false) {
     book = new Workbook(conversion, kind.main, !inner);
     [openers, inside, unescape] = workbookTables(kind.format);
   }
+  const isBook = kind.format === "epub";
+  if (isBook) openers = EPUB;
   const read = (name, text) => {
+    if (isBook && PAGE_TYPES.has(kind.types.get(name))) return readPart(new Page(text, conversion, true), name);
     const part = new Part(text, openers, inside, book ?? conversion, kind.parts.get(name));
+    part.declared = isBook;
     if (book !== null) {
       part.sheet = new Sheet(book, name);
       if (SHEET_TYPES.has(kind.types.get(name)) || name === kind.main) part.unescape = unescape;
@@ -365,6 +402,15 @@ async function converted(entries, limit, conversion, inner = false) {
   return { kind, changed, warnings };
 }
 
+/** The bytes of a text file converted: those given when no text changes. */
+function convertedText(format, bytes, limit, conversion) {
+  if (bytes.length > limit) throw new DocumentError("too-large", `${bytes.length} bytes; at most ${limit}`);
+  const text = decoded(bytes);
+  if (text === null) throw new DocumentError("not-utf-8", "the file is not UTF-8");
+  const part = htmlPage(text, conversion);
+  return part.changes.length ? new TextEncoder().encode(part.result()) : bytes;
+}
+
 /** {size, data, warnings} of the workbook of a chart: its size unpacked, and its new bytes or null. */
 async function convertedWorkbook(data, room, conversion) {
   const entries = readArchive(data, room);
@@ -385,8 +431,8 @@ function readLimit(maxUnpacked) {
 }
 
 /**
- * A promise of "docx", "pptx", "odt", "odp", "xlsx" or "ods", or of null for
- * bytes that convertDocument() does not read as one of them (Python's
+ * A promise of "docx", "pptx", "odt", "odp", "xlsx", "ods" or "epub", or of null
+ * for bytes that convertDocument() does not read as one of them (Python's
  * document_format).
  */
 export async function documentFormat(data) {
@@ -399,11 +445,11 @@ export async function documentFormat(data) {
   }
 }
 
-const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates", "maxUnpacked"];
+const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates", "maxUnpacked", "format"];
 
 /**
- * Convert ``data``, a Uint8Array with a DOCX, PPTX, XLSX, ODT, ODP or ODS
- * document: a promise of {data, report} (Python's convert_document, whose docstring says
+ * Convert ``data``, a Uint8Array with a DOCX, PPTX, XLSX, ODT, ODP, ODS
+ * or EPUB document, or with an HTML page (options.format "html"): a promise of {data, report} (Python's convert_document, whose docstring says
  * what is converted and what report has). The arguments are those of
  * convert(), and hold for each paragraph on its own; skipEnglish is true
  * unless given, and options.maxUnpacked is the most bytes the document may
@@ -413,15 +459,33 @@ export async function convertDocument(data, source = "auto", target = LATIN_2026
   const {
     skipEnglish = true,
     maxUnpacked = MAX_UNPACKED,
+    format = null,
     ...others
   } = readOptions(options, OPTIONS, "convertDocument");
   const conversion = new Conversion(readArguments(source, target, { ...others, skipEnglish }, "convertDocument"));
   const limit = readLimit(maxUnpacked);
+  if (format !== null && !FORMATS.includes(format)) {
+    throw new RangeError(`unknown format: ${repr(format)}; the formats are ${FORMATS.join(", ")}`);
+  }
   const bytes = bytesOf(data);
-  const entries = readArchive(bytes, limit);
-  const { kind, changed, warnings } = await converted(entries, limit, conversion);
+  let found = format;
+  let made = bytes;
+  let changed = new Map();
+  let warnings = [];
+  if (TEXT_FORMATS.includes(format)) {
+    made = convertedText(format, bytes, limit, conversion);
+  } else {
+    const entries = readArchive(bytes, limit);
+    let kind;
+    ({ kind, changed, warnings } = await converted(entries, limit, conversion));
+    if (format !== null && format !== kind.format) {
+      throw new DocumentError("unsupported-format", `the file is ${kind.format}, not ${format}`);
+    }
+    found = kind.format;
+    if (changed.size) made = await writeArchive(entries, changed);
+  }
   const report = {
-    format: kind.format,
+    format: found,
     parts: [...changed.keys()],
     paragraphs: conversion.paragraphs,
     words: conversion.words,
@@ -429,5 +493,5 @@ export async function convertDocument(data, source = "auto", target = LATIN_2026
     ambiguous: Object.fromEntries(conversion.ambiguous),
     warnings,
   };
-  return { data: changed.size ? await writeArchive(entries, changed) : bytes, report };
+  return { data: made, report };
 }

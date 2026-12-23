@@ -38,7 +38,8 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
 * ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
-  and XLSX or ODS since 0.12.0) and writes :func:`~akademtranslit.documents.convert_document` of it to
+  and XLSX, ODS or EPUB since 0.12.0, or an HTML page, which is told by the
+  name of ``IN``, ``.html`` or ``.htm``) and writes :func:`~akademtranslit.documents.convert_document` of it to
   ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
   one that is ``IN`` is always an error. English passages are kept unless
   ``--no-skip-english`` is given. The format, the numbers of words, the
@@ -72,6 +73,9 @@ from .tags import _orthography
 PROG = "akademtranslit"
 STDIN = "-"
 STDIN_NAME = "<stdin>"
+
+# The end of a file's name -> its format, for the text files.
+_BY_NAME = {"html": "html", "htm": "html", "xhtml": "html"}
 
 # The codes whose found text and suggestion are written as code points.
 _BY_CODE_POINT = ("invisible", "decomposed")
@@ -299,6 +303,7 @@ def _document(parser, args, caught) -> int:
             result = convert_document(
                 data, source, target, protect=protect, lexicon=not args.no_lexicon, fold=args.fold,
                 dates=not args.no_dates, skip_english=args.skip_english,
+                format=_BY_NAME.get(args.file.rpartition(".")[2].lower()),
             )
         except DocumentError as exc:
             parser.error(f"cannot convert {args.file}: {exc.code}: {_printable(str(exc))}")

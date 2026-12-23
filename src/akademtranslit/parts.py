@@ -88,6 +88,10 @@ _KNOWN = {
     _OASIS + "manifest:1.0": "manifest",
     "urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0": "calcext",
     "http://openoffice.org/2009/table": "tableooo",
+    "http://www.idpf.org/2007/opf": "opf",
+    "http://www.daisy.org/z3986/2005/ncx/": "ncx",
+    _OASIS + "container": "ocf",
+    "http://www.w3.org/2001/04/xmlenc#": "enc",
 }
 
 # The fields of Word whose result is not text of the author: a date, the
@@ -320,6 +324,7 @@ class _Part:
         self.unescape = unescape  # how a text is read: with more escapes in Excel
         self.at = 0  # where the element that ends now ends
         self.sheet = None  # of a workbook, see spreadsheets.py
+        self.declared = False  # whether a <!DOCTYPE is passed over
         self.changes: list = []
         self.tags: list = []
         self.found: dict = {}
@@ -329,7 +334,7 @@ class _Part:
         opened: list = []
         endings: list = []
         root = False
-        for kind, start, end, name in tokens(text):
+        for kind, start, end, name in tokens(text, self.declared):
             if kind <= CDATA:
                 if self.mode is not None:
                     self.add(kind, start, end)
@@ -451,12 +456,16 @@ class _Part:
                 new = new[:-1] + "\N{NO-BREAK SPACE}"
         if places is not None:
             start, end = places[start], places[end]
-        self.changes.append((at + start, at + end, new if form == _AS_IS else escape(new, form == _IN_VALUE)))
+        self.changes.append((at + start, at + end, self.written(new, form)))
+
+    def written(self, new: str, form: int) -> str:
+        """``new`` with the escapes that its place needs."""
+        return new if form == _AS_IS else escape(new, form == _IN_VALUE)
 
     def tag(self, start: int, end: int) -> None:
         """The language tag ``text[start:end]``: the script of an Uzbek one."""
         match = _LANGUAGE_RE.fullmatch(self.text, start, end)
-        if match is not None and match.group(1) != self.conversion.script:
+        if match is not None and match.group(1).lower() != self.conversion.script.lower():
             self.tags.append((match.start(1), match.end(1), self.conversion.script))
 
     def attribute(self, wanted: str, start: int, end: int):
@@ -484,7 +493,7 @@ class _Part:
 # element name; it returns what is called with the part when the element ends,
 # or None.
 
-_LANGUAGE_RE = re.compile("uz-(Cyrl|Latn)(?:-UZ)?")
+_LANGUAGE_RE = re.compile("uz-(Cyrl|Latn)(?:-UZ)?", re.IGNORECASE)
 
 
 def _paragraph(part, name, start, end):

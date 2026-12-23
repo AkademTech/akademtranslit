@@ -650,7 +650,7 @@ from the document.
 
 ## Documents
 
-A DOCX, PPTX, XLSX, ODT, ODP or ODS is a ZIP file of XML parts. Five modules,
+A DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB is a ZIP file of XML parts. Six modules,
 each with its port in `js/src/`:
 
 - `archive.py` reads the ZIP file, checks it and writes it. It uses `zlib`
@@ -667,7 +667,8 @@ each with its port in `js/src/`:
   never puts it together again: the parts are changed by replacing pieces of
   their text. It is no general XML parser: it checks what the converter
   relies on (tags that match, one root, attributes with quotes, known
-  references) and refuses a declaration (`<!DOCTYPE`), so no entity is ever
+  references) and refuses a declaration (`<!DOCTYPE`; in the contents of an
+  EPUB, where old files have one, it is passed over), so no entity is ever
   defined or expanded and nothing outside is read. `Namespaces` gives each name
   the prefix the tables use, whatever prefix the part has. Each regular
   expression is linear.
@@ -681,6 +682,8 @@ each with its port in `js/src/`:
   `_SHEET_TYPES`; in ODF `content.xml`, `styles.xml` and `meta.xml`).
 - `spreadsheets.py` (0.12.0) has what a workbook needs besides, and is loaded
   for one only.
+- `pages.py` (0.12.0) reads HTML, and the parts of an EPUB, and is loaded for
+  them only.
 
 `_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
 each with its place in the part, and of gaps, which stand for a tab, a break
@@ -746,9 +749,40 @@ converted by the same function, one level deep, with what is left of
 `max_unpacked`. Its texts are not counted, since the chart has them. If it
 cannot be converted, it stays, with the warning it had before 0.12.0.
 
+### Pages
+
+HTML is not XML, so `_Page` does not use `markup.tokens`: it finds the tags with
+the rules of the HTML standard for their ends (quotes, values without them,
+comments, `script` with a comment in it), and never puts the page together
+again. It keeps the paragraphs, the cuts and the counts of `_Part`. Reading a
+page is never an error: `test_pages.py` changes pages at random and expects a
+result for each.
+
+It does not build the tree that a browser builds. Three things are known of the
+elements that are open: whether one of them hides the text (`code`, `pre`),
+whether the place is in `svg` or `math`, where `/>` ends an element, and whether
+it is in `del`. An end tag ends the last open element of its name with those in
+it, so a `code` that has no end tag hides the text up to the end of the block it
+is in. The tags of a sentence (`b`, `a`, `span`, and any that is not in a table
+of `pages.py`) are not followed at all: they do not end a word.
+
+References are read with the 217 names that can be a part of a word, or stand
+beside one (letters, apostrophes, quotes, dashes, spaces), and by number. Any
+other of the 2,125 names is read as U+FFFC, which ends a word and is not
+changed. `test_pages.py` compares the names with `html.entities`.
+
+In an EPUB, `META-INF/container.xml` names the package documents, and their
+lists the pages; a path is looked for among the names of the archive and never
+used as one. `META-INF/encryption.xml` may name the two methods that hide a font.
+Any other means DRM.
+
+A text file has no mark that says what it is, so `format` has to
+(`TEXT_FORMATS`), and `document_format` gives `None` for it. The command line
+goes by the end of the name.
+
 ## Stability and compatibility
 
-- The public API is the 46 names in `__all__` in `__init__.py`, the 8 in
+- The public API is the 46 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
 - `golden/` holds the output of the public functions on 1396 fixed inputs,
@@ -822,7 +856,10 @@ run and no install is needed.
   nothing but the texts, the alternative texts and the language tags changes,
   and that the runs join to `convert` of the paragraph. It changes documents
   at random, with a fixed seed, and only a `DocumentError` may come out; it
-  times long inputs of many kinds.
+  times long inputs of many kinds. `test_workbooks.py` and `test_pages.py`
+  (0.12.0) do the same with `workbook_samples.py` and `page_samples.py`; in the
+  second each page has what it becomes, written by hand, and `html.parser`
+  reads it before and after.
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
@@ -900,11 +937,12 @@ golden file leaves out) on every golden and trap input, and the 100
 sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
-(`js/src/documents.js`, `markup.js`, `archive.js`), which `index.js` does not
-import. `convertDocument` is async, because the platform has `deflate` only as
+(`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `markup.js`,
+`archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
 a stream (`DecompressionStream`, `CompressionStream`, format `deflate-raw`).
 `documents-<version>.json` has the parts of the samples of
-`tests/document_samples.py` as text, of which the test makes the ZIP files,
+`tests/document_samples.py`, `workbook_samples.py` and `page_samples.py` as
+text, of which the test makes the ZIP files,
 with the converted parts and the report, or the error, of Python. The packed
 bytes are not compared: two versions of zlib may pack one
 part in two ways. A deflate stream with bytes after its end is damaged in

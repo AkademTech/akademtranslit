@@ -1,4 +1,5 @@
-"""DOCX, PPTX, ODT and ODP documents (0.11.0), XLSX and ODS workbooks (0.12.0) converted.
+"""DOCX, PPTX, ODT and ODP documents (0.11.0), XLSX and ODS workbooks, EPUB books
+and HTML pages (0.12.0) converted.
 
     >>> from akademtranslit.documents import convert_document
     >>> result = convert_document(data, target="latin_2026")    # doctest: +SKIP
@@ -27,6 +28,9 @@ there (``1991-`` | ``yil`` -> ``1991`` | ``йил``), it is a no-break space.
 **In a workbook a text is looked up**, by a formula, a filter, a list: each is
 converted once, and gives the same everywhere. See :mod:`akademtranslit.spreadsheets`.
 
+**A page of HTML, or of an EPUB,** is read as a browser reads it. See
+:mod:`akademtranslit.pages`.
+
 Which elements hold text is told by their namespace, not by their prefix, and
 which parts by their content type, not by their file name. Of the formats,
 the tables are the documentation: ``_OOXML`` and ``_ODF`` in ``parts.py``,
@@ -50,13 +54,18 @@ __all__ = [
     "FORMATS",
     "MAX_ENTRIES",
     "MAX_UNPACKED",
+    "TEXT_FORMATS",
     "WARNINGS",
     "convert_document",
     "document_format",
 ]
 
 #: The formats, as :func:`document_format` and ``report["format"]`` name them.
-FORMATS = ("docx", "pptx", "odt", "odp", "xlsx", "ods")
+FORMATS = ("docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html")
+
+#: Those of them that are text files: read as one only when ``format`` says so,
+#: since what is in a text file does not say what it is.
+TEXT_FORMATS = ("html",)
 
 #: The most bytes a document may have unpacked, unless ``max_unpacked`` says otherwise.
 MAX_UNPACKED = 512 * 1024 * 1024
@@ -164,6 +173,8 @@ _ODF_TYPES = {
 }
 _ODF_PARTS = ("content.xml", "styles.xml", "meta.xml")
 
+_EPUB_TYPE = "application/epub+zip"
+
 # --- the document -------------------------------------------------------------------------
 
 
@@ -194,12 +205,14 @@ def _read(part: _Part, name: str) -> _Part:
     return part
 
 
-def _found(entry, openers: dict) -> dict:
+def _found(entry, openers: dict, declared: bool = False) -> dict:
     """What the openers find in a part that says what the others are."""
     text = _decoded(unpack(entry))
     if text is None:
         raise DocumentError("damaged", f"{entry.name}: not UTF-8")
-    return _read(_Part(text, openers), entry.name).found
+    part = _Part(text, openers)
+    part.declared = declared
+    return _read(part, entry.name).found
 
 
 class _Kind:
@@ -210,9 +223,13 @@ class _Kind:
         names = {entry.name: entry for entry in entries}
         self.types: dict = {}
         if "mimetype" in names:
-            self.format = _ODF_TYPES.get(_name_of_type(unpack(names["mimetype"])))
+            kind = _name_of_type(unpack(names["mimetype"]))
+            if kind == _EPUB_TYPE:
+                self.read_book(names)
+                return
+            self.format = _ODF_TYPES.get(kind)
             if self.format is None:
-                raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file")
+                raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file")
             if "META-INF/manifest.xml" in names:
                 self.types = _found(names["META-INF/manifest.xml"], _MANIFEST)
             if "content.xml" not in names:
@@ -229,7 +246,7 @@ class _Kind:
                 )
             return
         if "[Content_Types].xml" not in names:
-            raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file")
+            raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file")
         found = _found(names["[Content_Types].xml"], _CONTENT_TYPES)
         for name in names:
             low = name.lower()
@@ -240,7 +257,7 @@ class _Kind:
         if not mains:
             if any(kind in _MAIN_TYPES for kind in found.values()):
                 raise DocumentError("damaged", "no main part")
-            raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file")
+            raise DocumentError("unsupported-format", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file")
         self.main = mains[0]
         self.format = _MAIN_TYPES[self.types[self.main]]
         self.parts = {
@@ -249,6 +266,31 @@ class _Kind:
             if kind in _MAIN_TYPES or kind in _TEXT_TYPES or kind in _PROMPT_TYPES
             or (self.format == "xlsx" and (kind in _SHEET_TYPES or kind == _SHAPES))
         }
+
+    def read_book(self, names: dict) -> None:
+        """An EPUB: the container names the package documents, and they the
+        pages and the contents."""
+        from .pages import CONTAINER, ENCRYPTION, NCX_TYPE, PACKAGE, PAGE_TYPES, unquoted
+
+        self.format = "epub"
+        if "META-INF/encryption.xml" in names:
+            _found(names["META-INF/encryption.xml"], ENCRYPTION, True)
+        if "META-INF/container.xml" not in names:
+            raise DocumentError("damaged", "no META-INF/container.xml")
+        books = _found(names["META-INF/container.xml"], CONTAINER, True)
+        if not any(name in names for name in books):
+            raise DocumentError("damaged", "no package document")
+        self.parts = {}
+        for book, kind in books.items():
+            if book in names:
+                self.types[book] = kind
+                self.parts[book] = False
+                for path, kind in _found(names[book], PACKAGE, True).items():
+                    name = _resolved(book, unquoted(path))
+                    if name in names and (kind in PAGE_TYPES or kind == NCX_TYPE):
+                        self.types[name] = kind
+                        self.parts[name] = False
+        self.main = next(iter(self.parts))
 
     def is_sheet(self, name: str) -> bool:
         """True if the part has the escapes of SpreadsheetML in its texts."""
@@ -268,6 +310,8 @@ class _Kind:
         low = name.lower()
         if low.endswith((".rels", "/")):
             return None
+        if self.format == "epub":
+            return "signature" if low == "meta-inf/signatures.xml" else None
         if self.format in ("odt", "odp", "ods"):
             if low.startswith(("basic/", "scripts/")):
                 return None if low.endswith(("/script-lb.xml", "/script-lc.xml")) else "macro"
@@ -297,16 +341,18 @@ def _relations(names: dict, name: str) -> dict:
         found = _found(entry, _RELATIONS)
     except DocumentError:
         return {}
-    out = {}
-    for key, target in found.items():
-        path = [] if target.startswith("/") else folder.split("/")
-        for step in target.split("/"):
-            if step == "..":
-                del path[-1:]
-            elif step not in ("", "."):
-                path.append(step)
-        out[key] = "/".join(path)
-    return out
+    return {key: _resolved(name, target) for key, target in found.items()}
+
+
+def _resolved(name: str, target: str) -> str:
+    """The name of the part that the part ``name`` calls ``target``."""
+    path = [] if target.startswith("/") else name.split("/")[:-1]
+    for step in target.split("/"):
+        if step == "..":
+            del path[-1:]
+        elif step not in ("", "."):
+            path.append(step)
+    return "/".join(path)
 
 
 def _name_of_type(data: bytes) -> str:
@@ -342,9 +388,10 @@ def _limit(max_unpacked) -> int:
 
 
 def document_format(data):
-    """``"docx"``, ``"pptx"``, ``"odt"``, ``"odp"``, ``"xlsx"`` or ``"ods"``, or
-    ``None`` for bytes that :func:`convert_document` does not read as one of them: another file,
-    a broken one, one with a password. The parts with the text are not read,
+    """``"docx"``, ``"pptx"``, ``"odt"``, ``"odp"``, ``"xlsx"``, ``"ods"`` or
+    ``"epub"``, or ``None`` for bytes that :func:`convert_document` does not read
+    as one of them: another file, a broken one, one with a password, and a text
+    file, which is never guessed. The parts with the text are not read,
     so a document with a format here may still be ``damaged`` there.
 
     A document with macros (``.docm``, ``.pptm``, ``.xlsm``), a template and a slide show
@@ -370,9 +417,17 @@ def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool =
 
         book = _Workbook(conversion, kind.main, not inner)
         openers, inside, unescape = workbook_tables(kind.format)
+    elif kind.format == "epub":
+        from .pages import EPUB as openers
+        from .pages import PAGE_TYPES, _Page
 
     def read(name: str, text: str) -> _Part:
+        if kind.format == "epub" and kind.types[name] in PAGE_TYPES:
+            page = _Page(text, conversion, True)
+            page.read()
+            return page
         part = _Part(text, openers, inside, conversion if book is None else book, kind.parts[name])
+        part.declared = kind.format == "epub"
         if book is not None:
             part.sheet = _Sheet(book, name)
             if kind.is_sheet(name):
@@ -428,6 +483,19 @@ def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool =
     return kind, changed, warnings
 
 
+def _converted_text(format: str, data: bytes, limit: int, conversion: _Conversion) -> bytes:
+    """The bytes of a text file converted: those given when no text changes."""
+    if len(data) > limit:
+        raise DocumentError("too-large", f"{len(data)} bytes; at most {limit}")
+    text = _decoded(data)
+    if text is None:
+        raise DocumentError("not-utf-8", "the file is not UTF-8")
+    from .pages import html_page
+
+    part = html_page(text, conversion)
+    return part.result().encode("utf-8") if part.changes else data
+
+
 def _workbook_of(data: bytes, room: int, conversion: _Conversion) -> tuple:
     """``(its size unpacked, the new bytes or b"", warnings)`` of the workbook of a chart."""
     entries = read_archive(data, room)
@@ -463,15 +531,20 @@ def convert_document(
     skip_english=True,
     dates=True,
     max_unpacked: int = MAX_UNPACKED,
+    format=None,
 ) -> DocumentResult:
-    """Convert ``data``, the bytes of a DOCX, PPTX, XLSX, ODT, ODP or ODS document.
+    """Convert ``data``, the bytes of a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB
+    document, or of an HTML page.
 
-    The arguments but the last are those of :func:`~akademtranslit.convert`,
+    The arguments but the last two are those of :func:`~akademtranslit.convert`,
     and hold for each paragraph on its own: ``source="auto"`` reads each word
     as its paragraph shows. One default differs: ``skip_english`` is ``True``,
     since the abstract, the references and the names of a document are often
     in English. ``max_unpacked`` is the most bytes the document may have
-    unpacked.
+    unpacked. ``format`` (0.12.0), one of :data:`FORMATS`, is needed for a text
+    file only (:data:`TEXT_FORMATS`), which is never guessed: without it an HTML
+    page is ``not-a-document``. A document that is not of the ``format`` given is
+    an ``unsupported-format``.
 
     **Converted:** paragraphs, in the text, tables, text boxes, headers and
     footers, footnotes, endnotes and comments, in slides and their notes, in
@@ -502,13 +575,20 @@ def convert_document(
     Excel is asked to calculate them again (``fullCalcOnLoad``). The workbook
     of a chart in a DOCX or PPTX is converted with it.
 
+    **In an HTML page** (0.12.0), which has to be UTF-8, the text and the values
+    of ``title``, ``alt``, ``aria-label``, ``placeholder`` and of the ``meta``
+    description are converted, and not ``script``, ``style``, ``code``, ``pre``,
+    ``kbd`` or any other value. **In an EPUB** (0.12.0) the pages, the contents,
+    the title and the description of the book, and its language, a tag of Uzbek.
+
     Returns a :class:`DocumentResult`. ``data`` is the document converted,
     or the bytes that were given when no text changed. ``report`` has:
 
     ``format``
         one of :data:`FORMATS`;
     ``parts``
-        the names of the parts that changed, in the order of the file;
+        the names of the parts that changed, in the order of the file; none for
+        a text file;
     ``paragraphs``
         how many texts with a word in them were converted, each on its own: a
         paragraph, a title, the alternative text of a picture; in a workbook,
@@ -530,11 +610,21 @@ def convert_document(
         _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
     )
     limit = _limit(max_unpacked)
+    if format is not None and format not in FORMATS:
+        raise ValueError(f"unknown format: {format!r}; the formats are {', '.join(FORMATS)}")
     data = _document(data)
-    entries = read_archive(data, limit)
-    kind, changed, warnings = _converted(entries, limit, conversion)
+    changed: dict = {}
+    if format in TEXT_FORMATS:
+        result, warnings = _converted_text(format, data, limit, conversion), []
+    else:
+        entries = read_archive(data, limit)
+        kind, changed, warnings = _converted(entries, limit, conversion)
+        if format not in (None, kind.format):
+            raise DocumentError("unsupported-format", f"the file is {kind.format}, not {format}")
+        format = kind.format
+        result = write_archive(entries, changed) if changed else data
     report = {
-        "format": kind.format,
+        "format": format,
         "parts": list(changed),
         "paragraphs": conversion.paragraphs,
         "words": conversion.words,
@@ -542,4 +632,4 @@ def convert_document(
         "ambiguous": conversion.ambiguous,
         "warnings": warnings,
     }
-    return DocumentResult(write_archive(entries, changed) if changed else data, report)
+    return DocumentResult(result, report)

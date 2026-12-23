@@ -1,11 +1,10 @@
 // akademtranslit/documents: DOCX, PPTX, ODT and ODP converted (0.11.0; as
-// tests/test_documents.py for the Python library), and XLSX and ODS (0.12.0;
-// tests/test_workbooks.py).
+// tests/test_documents.py for the Python library), and XLSX, ODS, EPUB and HTML
+// (0.12.0; tests/test_workbooks.py, tests/test_pages.py).
 //
 // The documents and what Python makes of them are in
-// fixtures/documents-<version>.json, from tests/document_samples.py and
-// tests/workbook_samples.py. The files
-// are made and read here with node:zlib, which src/ does not use.
+// fixtures/documents-<version>.json, from tests/document_samples.py,
+// tests/workbook_samples.py and tests/page_samples.py. The files are made and read here with node:zlib, which src/ does not use.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -20,7 +19,7 @@ import { readFixture } from "./support.js";
 const { DocumentError, convertDocument, documentFormat } = documents;
 
 const version = lib.VERSION.replaceAll(".", "\\.");
-const { cases } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
+const { cases, texts } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
 const good = cases.filter((item) => item.error === undefined);
 const byId = new Map(cases.map((item) => [item.id, item]));
 
@@ -162,7 +161,7 @@ for (const item of good) {
 
 test("the samples that are refused: Python's code and message", async () => {
   const refused = cases.filter((item) => item.error !== undefined);
-  assert.ok(refused.length >= 14);
+  assert.ok(refused.length >= 19);
   for (const item of refused) {
     await assert.rejects(convertCase(item), (error) => {
       assert.ok(error instanceof DocumentError && error instanceof RangeError);
@@ -170,10 +169,21 @@ test("the samples that are refused: Python's code and message", async () => {
       return true;
     });
   }
-  for (const id of ["other-xlsb", "other-odg", "other-zip", "other-password", "bad-main", "bad-odt"]) {
+  for (const id of ["other-xlsb", "other-odg", "other-zip", "other-password", "bad-main", "bad-odt", "epub-drm", "epub-no-package"]) {
     assert.equal(await documentFormat(zip(byId.get(id).parts)), null, id);
   }
 });
+
+for (const { id, format, target, text, converted, report } of texts) {
+  test(`${format} ${id}: Python's text and report`, async () => {
+    const data = encoder.encode(text);
+    const made = await convertDocument(data, "auto", target, { format, lexicon });
+    assert.equal(decoder.decode(made.data), converted);
+    assert.equal(JSON.stringify(made.report), JSON.stringify(report));
+    if (text === converted) assert.deepEqual(made.data, data);
+    assert.equal(await documentFormat(data), null);
+  });
+}
 
 // --- a paragraph is converted whole --------------------------------------------------------------
 
@@ -294,17 +304,70 @@ test("an attribute with the name of a property of an object is not one of those 
   assert.ok(decoder.decode(contents(data).get("xl/worksheets/sheet1.xml")).includes('constructor="шаҳар" toString="шаҳар" display="şahar"'));
 });
 
+// --- pages and books (0.12.0) ------------------------------------------------------------------------------
+
+const ofPage = async (text, target = "latin_2026") =>
+  decoder.decode((await convertDocument(encoder.encode(text), "auto", target, { format: "html", lexicon })).data);
+
+test("the golden inputs in a page: a paragraph, a value, a paragraph cut by elements", async () => {
+  const golden = JSON.parse(readFileSync(new URL("../../golden/inputs.json", import.meta.url), "utf8")).cases
+    .map((item) => item.text)
+    .filter((text) => text && !/[\x00-\x1F\x7F-\x9F\uFFFC\uFFFE\uFFFF]/u.test(text));
+  const next = random(120);
+  const inHtml = (text) => escaped(text).replaceAll('"', "&quot;");
+  const page = golden.map((text) => {
+    const chars = Array.from(text);
+    const at = Math.floor(next() * chars.length);
+    const [a, b] = [chars.slice(0, at).join(""), chars.slice(at).join("")];
+    return `<p>${inHtml(text)}</p><p title="${inHtml(text)}">${inHtml(a)}<b>${inHtml(b)}</p>`;
+  }).join("");
+  const readHtml = (text) => read(text.replaceAll("&#39;", "'"));
+  for (const [source, target] of [["auto", "latin_2026"], ["auto", "cyrillic"], ["cyrillic", "latin_1995"]]) {
+    const { data } = await convertDocument(encoder.encode(page), source, target, { format: "html", lexicon, skipEnglish: false });
+    const found = [...decoder.decode(data).matchAll(/<p>([^<]*)<\/p><p title="([^"]*)">([^<]*)<b>([^<]*)<\/p>/gu)];
+    assert.equal(found.length, golden.length);
+    found.forEach(([, whole, title, a, b], n) => {
+      const expected = lib.convert(golden[n], source, target, { lexicon });
+      assert.deepEqual([whole, title, a + b].map(readHtml), [expected, expected, expected], golden[n]);
+    });
+  }
+});
+
+test("options.format: a text file is never guessed, a page has to be UTF-8", async () => {
+  const rejected = (promise, code) => assert.rejects(promise, (error) => error instanceof DocumentError && error.code === code);
+  await rejected(convertDocument(encoder.encode("<!DOCTYPE html><p>Шаҳар")), "not-a-document");
+  await rejected(convertDocument(Uint8Array.of(0xd8, 0x20), "auto", "latin_2026", { format: "html" }), "not-utf-8");
+  await rejected(ofPage("<meta charset=windows-1251>ш"), "not-utf-8");
+  await rejected(convertDocument(encoder.encode("<p>шаҳар"), "auto", "latin_2026", { format: "html", maxUnpacked: 8 }), "too-large");
+  const book = zip(byId.get("epub-book").parts);
+  await rejected(convertDocument(book, "auto", "latin_2026", { format: "docx" }), "unsupported-format");
+  assert.equal((await convertDocument(book, "auto", "latin_2026", { format: "epub" })).report.format, "epub");
+  assert.equal((await convertDocument(book, "auto", "latin_2026", { format: null })).report.format, "epub");
+  for (const format of ["doc", "HTML", "", 1]) await assert.rejects(convertDocument(book, "auto", "latin_2026", { format }), RangeError);
+});
+
+test("the names of references: those of pages.py", async () => {
+  const python = readFileSync(new URL("../../src/akademtranslit/pages.py", import.meta.url), "utf8");
+  const pairs = [...python.matchAll(/\b([A-Za-z]+):([0-9A-F]{2,4})\b/gu)].map((match) => match[0]);
+  const js = readFileSync(new URL("../src/pages.js", import.meta.url), "utf8");
+  assert.ok(pairs.length > 45);
+  for (const pair of pairs) assert.ok(js.includes(pair), pair);
+  assert.equal(await ofPage("<p>&SHcy;а&#1203;ар&rsquo; &nbsp;&foo;"), "<p>Şahar&rsquo; &nbsp;&foo;");
+});
+
 // --- the interface ---------------------------------------------------------------------------------
 
 test("the exports of akademtranslit/documents, and their declarations", () => {
   assert.deepEqual(Object.keys(documents).sort(), [
-    "DocumentError", "FORMATS", "MAX_ENTRIES", "MAX_UNPACKED", "WARNINGS", "convertDocument", "documentFormat",
+    "DocumentError", "FORMATS", "MAX_ENTRIES", "MAX_UNPACKED", "TEXT_FORMATS", "WARNINGS", "convertDocument", "documentFormat",
   ]);
   const dts = readFileSync(new URL("../src/documents.d.ts", import.meta.url), "utf8");
   for (const name of Object.keys(documents)) {
     assert.match(dts, new RegExp(`^export declare (?:function|const|class) ${name}\\b`, "mu"));
   }
-  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp", "xlsx", "ods"]);
+  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html"]);
+  assert.deepEqual([...documents.TEXT_FORMATS], ["html"]);
+  for (const name of documents.FORMATS) assert.ok(dts.includes(`"${name}"`), name);
   const warned = new Set(good.flatMap((item) => item.report.warnings.map((warning) => warning.code)));
   assert.deepEqual([...documents.WARNINGS].sort(), [...warned].sort());
   for (const name of documents.WARNINGS) assert.ok(dts.includes(`"${name}"`), name);
@@ -324,7 +387,7 @@ test("index.js does not load the documents", () => {
   };
   visit("index.js");
   assert.ok(seen.has("convert.js"));
-  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
+  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
 });
 
 test("arguments: convert()'s, skipEnglish true unless given, maxUnpacked", async () => {
@@ -558,6 +621,31 @@ test("a workbook is linear: eight times the text, less than 40 times the time", 
   for (const [name, make] of Object.entries(LONG_BOOKS)) {
     const short = await time(make, 48_000, 3);
     const long = await time(make, 384_000, 1);
+    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+  }
+});
+
+const LONG_PAGES = {
+  text: "шаҳар ҳақида ", tags: "<b>ш</b>", open: "<div>", attributes: "<p title='ш' title=ш a>", quotes: "<p a=\"'", comments: "<!-- ш -->",
+  "short comments": "<!-->", "open scripts": "<script>", scripts: "<script></script>", titles: "<title>ш</title>", code: "<code>",
+  deleted: "<del>ш", references: "&#1096;", ampersands: "&", "less-than": "<", closing: "</p>", svg: "<svg><![CDATA[ш]]>",
+  instructions: "<?php ?>", declarations: "<!a>", spaces: "<p   =   ", runs: "ш<i>",
+};
+
+test("a page is linear: eight times the text, less than 40 times the time", async () => {
+  const time = async (one, size, times) => {
+    const data = encoder.encode(one.repeat(size / one.length));
+    let best = Infinity;
+    for (let n = 0; n < times; n++) {
+      const start = performance.now();
+      await convertDocument(data, "auto", "latin_2026", { format: "html" });
+      best = Math.min(best, performance.now() - start);
+    }
+    return best;
+  };
+  for (const [name, one] of Object.entries(LONG_PAGES)) {
+    const short = await time(one, 48_000, 3);
+    const long = await time(one, 384_000, 1);
     assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
   }
 });

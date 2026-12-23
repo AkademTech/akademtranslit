@@ -87,6 +87,10 @@ const KNOWN = new Map([
   [`${OASIS}manifest:1.0`, "manifest"],
   ["urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0", "calcext"],
   ["http://openoffice.org/2009/table", "tableooo"],
+  ["http://www.idpf.org/2007/opf", "opf"],
+  ["http://www.daisy.org/z3986/2005/ncx/", "ncx"],
+  [`${OASIS}container`, "ocf"],
+  ["http://www.w3.org/2001/04/xmlenc#", "enc"],
 ]);
 
 // The fields of Word whose result is not text of the author: a date, the
@@ -260,14 +264,14 @@ export class Conversion {
 // What the text between two tags is: text of the paragraph, text of it that is
 // marked as deleted, or the instruction of a field. null: nothing to convert.
 export const IN_TEXT = "text";
-const DELETED = "deleted";
+export const DELETED = "deleted";
 const INSTRUCTION = "instruction";
 
 // How a text is written back: as it is in a CDATA section, with the escapes of
 // a text, or with those of the value of an attribute.
-const AS_IS = 0;
+export const AS_IS = 0;
 const AS_TEXT = 1;
-const AS_VALUE = 2;
+export const AS_VALUE = 2;
 
 // What a program does with a space at the edge of a text: keeps it; drops it, and
 // a new one is written as a no-break space (Word); drops it, and the text gets
@@ -309,6 +313,7 @@ export class Part {
     this.unescape = unescape; // how a text is read: with more escapes in Excel
     this.at = 0; // where the element that ends now ends
     this.sheet = null; // of a workbook, see spreadsheets.js
+    this.declared = false; // whether a <!DOCTYPE is passed over
     this.changes = [];
     this.tags = [];
     this.found = new Map();
@@ -324,7 +329,7 @@ export class Part {
     const opened = [];
     const endings = [];
     let root = false;
-    for (const [kind, start, end, name] of tokens(text)) {
+    for (const [kind, start, end, name] of tokens(text, this.declared)) {
       if (kind <= CDATA) {
         if (this.mode !== null) this.add(kind, start, end);
         continue;
@@ -459,13 +464,18 @@ export class Part {
       if (end === size && written.endsWith(" ") && !old.endsWith(" ")) written = `${written.slice(0, -1)}\u{A0}`;
     }
     if (places !== null) [start, end] = [places[start], places[end]];
-    this.changes.push([at + start, at + end, form === AS_IS ? written : escape(written, form === AS_VALUE)]);
+    this.changes.push([at + start, at + end, this.written(written, form)]);
+  }
+
+  /** ``text`` with the escapes that its place needs. */
+  written(text, form) {
+    return form === AS_IS ? text : escape(text, form === AS_VALUE);
   }
 
   /** The language tag text[start:end]: the script of an Uzbek one. */
   tag(start, end) {
     const match = LANGUAGE_RE.exec(this.text.slice(start, end));
-    if (match !== null && match[1] !== this.conversion.script) {
+    if (match !== null && match[1].toLowerCase() !== this.conversion.script.toLowerCase()) {
       this.tags.push([start + 3, start + 7, this.conversion.script]);
     }
   }
@@ -497,7 +507,7 @@ export class Part {
 // element name; it returns what is called with the part when the element ends,
 // or nothing.
 
-const LANGUAGE_RE = /^uz-(Cyrl|Latn)(?:-UZ)?$/u;
+const LANGUAGE_RE = /^[uU][zZ]-([cC][yY][rR][lL]|[lL][aA][tT][nN])(?:-[uU][zZ])?$/u;
 
 /** A paragraph whose text is in elements of its own (w:t, a:t). */
 function paragraph(part) {

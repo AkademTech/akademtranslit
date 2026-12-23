@@ -31,6 +31,7 @@ from akademtranslit import archive as archive_module
 from akademtranslit.documents import (
     FORMATS,
     MAX_ENTRIES,
+    TEXT_FORMATS,
     WARNINGS,
     DocumentError,
     DocumentResult,
@@ -40,6 +41,7 @@ from akademtranslit.documents import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import page_samples  # noqa: E402
 import workbook_samples  # noqa: E402
 from document_samples import MC, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
 
@@ -555,8 +557,8 @@ def test_the_arguments_are_read_as_convert_reads_them():
 
 
 def test_document_format():
-    good = GOOD + workbook_samples.SAMPLES
-    assert {document_format(packed(sample.parts)) for sample in good} == set(FORMATS)
+    good = GOOD + workbook_samples.SAMPLES + [sample for sample in page_samples.SAMPLES if sample.id not in page_samples.REFUSED]
+    assert {document_format(packed(sample.parts)) for sample in good} == set(FORMATS) - set(TEXT_FORMATS)
     for sample in good:
         assert document_format(packed(sample.parts)) == sample.id[:sample.id.index("-")]
     for name in ("other-xlsb", "other-odg", "other-zip", "other-password", "bad-main", "bad-odt"):
@@ -588,7 +590,7 @@ def test_the_module_is_not_loaded_by_the_package(tmp_path):
     script = tmp_path / "loaded.py"
     script.write_text(
         f"import sys\nsys.path.insert(0, {str(REPO / 'src')!r})\nimport akademtranslit\n"
-        "print([m for m in ('documents', 'archive', 'markup', 'parts', 'spreadsheets') if 'akademtranslit.' + m in sys.modules])\n",
+        "print([m for m in ('documents', 'archive', 'markup', 'parts', 'spreadsheets', 'pages') if 'akademtranslit.' + m in sys.modules])\n",
         encoding="utf-8",
     )
     done = subprocess.run([sys.executable, "-B", "-I", str(script)], capture_output=True, text=True, check=True)
