@@ -107,7 +107,8 @@ spot.
 
 ### Documents
 
-DOCX, PPTX, ODT and ODP (0.11.0) are converted by a module of their own,
+DOCX, PPTX, ODT and ODP (0.11.0), XLSX and ODS (0.12.0) are converted by a
+module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
 those only it needs are 18 KB gzipped.
@@ -124,7 +125,7 @@ const { data, report } = await convertDocument(bytes, "auto", "cyrillic", { lexi
 
 What it converts and what it does not, the warnings and the errors are those
 of Python's `convert_document`: see "Documents" in the
-[library's README](../README.md#documents-docx-pptx-odt-and-odp). The document
+[library's README](../README.md#documents). The document
 is converted where the code runs; it is not sent anywhere.
 
 - Both functions give a promise, since the ZIP file is unpacked and packed

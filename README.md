@@ -821,10 +821,11 @@ englishSpans("Maqola nashr etildi. The article describes the history of the city
 convert("Maqola nashr etildi. The article describes the history of the city.", "auto", "cyrillic", {"skipEnglish": true}); // "Мақола нашр этилди. The article describes the history of the city."
 ```
 
-### Documents: DOCX, PPTX, ODT and ODP
+### Documents
 
-`akademtranslit.documents` (0.11.0) converts the text of a document and
-leaves its format as it is. It takes the bytes of a file and returns bytes:
+`akademtranslit.documents` (0.11.0) converts the text of a document (DOCX,
+PPTX, ODT, ODP) or a workbook (XLSX, ODS; since 0.12.0) and leaves its format
+as it is. It takes the bytes of a file and returns bytes:
 
 ```python
 from pathlib import Path
@@ -857,6 +858,7 @@ keeps its compressed bytes. The tests check it on every sample.
 | --- | --- |
 | DOCX | the text, with tables and text boxes; headers and footers; footnotes, endnotes and comments; building blocks; charts and diagrams; deleted and moved text of tracked changes, on its own |
 | PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
+| XLSX, ODS | the texts of cells; comments; shapes and charts; headers and footers; messages of data validation; and what looks for the text of a cell (see "Workbooks" below) |
 | ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0) |
 | all | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
@@ -867,9 +869,10 @@ keeps its compressed bytes. The tests check it on every sample.
   value (those of a link, a table of contents or a reference to a place in
   the document are converted);
 - formulas; the names of authors, styles, bookmarks and files; `customXml`;
-- the files in a document: the workbook of a chart keeps its text, and the
-  chart may go back to it when its data is edited; the charts of ODT and ODP
-  are such files too;
+- the files in a document, the charts of ODT and ODP among them; but the
+  workbook of a chart in a DOCX or PPTX is converted with the chart (since
+  0.12.0), so that it does not go back to the old text when its data is
+  edited;
 - the text of list numbers (`1-боб`), of WordArt and of a watermark; the
   items of a drop-down list and the titles of content controls; the custom
   properties of a document; the declarations of headers and footers in ODP;
@@ -880,7 +883,8 @@ number of `paragraphs`, of `words` and of those `changed`, the `ambiguous`
 words with how often each comes (as `convert_detailed` calls them), and
 `warnings`. A text box of Word is in the file twice, for the programs that
 know it and for the others: both change, and it is counted once (since
-0.12.0). Each warning has a `code` and the `part` it is about:
+0.12.0). In a workbook each text is counted once, however many cells have it.
+Each warning has a `code` and the `part` it is about:
 
 | Warning | What it means |
 | --- | --- |
@@ -889,6 +893,9 @@ know it and for the others: both change, and it is counted once (since
 | `embedded-file` | a file in the document, not converted |
 | `not-utf-8` | a part in another encoding, left as it is |
 | `data-binding` | a control whose text comes from `customXml`: Word may write the old text again |
+| `formula-text` | a formula, a filter or a rule looks for `texts` that no cell has whole (`"Тош*"`): they stay, and may not find what they did |
+| `sheet-name` | the name of a `sheet` that the target would write in another way: it stays |
+| `kept-text` | `texts` of a workbook that stay as they are, everywhere in it: two names would become one, or the text too long for Excel |
 
 A file that cannot be converted raises `DocumentError`, a `ValueError` whose
 `code` says why, and no part of it is returned:
@@ -896,15 +903,13 @@ A file that cannot be converted raises `DocumentError`, a `ValueError` whose
 | Code | The file is |
 | --- | --- |
 | `not-a-document` | not a ZIP file |
-| `old-format` | an OLE file: DOC, PPT or another file of Office 97–2003, or a DOCX or PPTX with a password; save it as DOCX or PPTX without one |
-| `encrypted` | an ODT or ODP with a password, or a ZIP file with an encrypted entry |
-| `unsupported-format` | a ZIP file of something else, such as XLSX or ODS, or a ZIP64 file |
+| `old-format` | an OLE file: DOC, XLS, PPT or another file of Office 97–2003, or a DOCX, XLSX or PPTX with a password; save it as DOCX, XLSX or PPTX without one |
+| `encrypted` | an ODT, ODP or ODS with a password, or a ZIP file with an encrypted entry |
+| `unsupported-format` | a ZIP file of something else, such as XLSB, or a ZIP64 file |
 | `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name |
 | `too-large` | larger unpacked than `max_unpacked` (512 MiB unless you give it), of more than 20,000 entries, or with an entry longer than it says |
 
-`document_format(data)` tells the format, or `None`. Spreadsheets are not
-converted: a text in a formula, `COUNTIF(A:A;"Тошкент")`, has to change with
-the cells it counts, or the result is wrong without a word.
+`document_format(data)` tells the format, or `None`.
 
 Limits to know. A word is cut between two pieces where its letters are, but a
 letter that comes of two (`s` and `h` in two pieces) goes whole to the first.
@@ -917,6 +922,42 @@ takes 1.6 to 3.5 s (Python 3.12, Apple Silicon).
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).
+
+#### Workbooks
+
+The text of a cell is not only read, it is looked up: `COUNTIF(A:A;"Тошкент")`
+counts the cells whose text it is, and with the cells converted and the formula
+not, it gives 0 without a word. So in an XLSX or ODS (0.12.0) each text is
+converted on its own, one text gives one result in the whole workbook, and
+these change together:
+
+| Where | What changes |
+| --- | --- |
+| a formula | a text in quotes that is, whole, the text of a cell, of a column or of a list, also after `=`, `<>` or another sign: `COUNTIF(A:A;"<>Тошкент")`; upper and lower case are the same, as they are to Excel |
+| a table | the name of a column with its header cell, and `Савдо[Сони]` in the formulas |
+| data validation | the values of a list, `"Ҳа,Йўқ"` |
+| filters, conditional formats | the values they look for |
+| pivot tables, slicers | the fields and the items, as they are saved |
+| charts | the names and the categories, as they are saved |
+| the saved result of a formula | its text; and Excel is asked to calculate all formulas when it opens the workbook |
+
+These stay: the names of sheets, ranges, tables and functions; links to
+other files; numbers and dates, and their formats; the names of a data cube.
+
+Three warnings say where to look, with the sheet and the first ten texts:
+`formula-text`, `sheet-name` and `kept-text`. A part of a text (`"Тош*"`,
+`LEFT(A1;3)="Тош"`) is not changed, since `Тош` may be another word: write it
+again by hand. `INDIRECT` is in `formula-text` too, when the workbook has a name
+that it may look for. A formula may also depend on the letters in a way that no
+warning finds: `LEN` and `MID` count `ш` and `sh` differently, and a lookup in a
+sorted column (`VLOOKUP` without `FALSE`, `MATCH` without `0`) needs it sorted
+again, since the alphabets have different orders.
+
+Not converted in a workbook: macros and what they look for (`macro`); old
+form controls and WordArt; the names in a query or a scenario; a comment that
+mentions a person. A workbook of 100,000 cells takes 9 s when each has a text of
+its own and 1 s when they have 2,000 texts between them (Python 3.12, Apple
+Silicon), with about 0.2 GB of memory at most.
 
 ### Check a text
 
@@ -1228,12 +1269,13 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
-- `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, ODT or ODP,
-  into the file `OUT` (see "Documents"). It writes over an `OUT` that exists
+- `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
+  ODP or ODS, into the file `OUT` (see "Documents"). It writes over an `OUT` that exists
   only with `--force`, and never over `IN`. The options are those of
   `convert`, but English passages are kept unless `--no-skip-english` is
   given. The report goes to standard error: the counts, each ambiguous word
-  with how often it comes, and each warning.
+  with how often it comes, and each warning, with the sheet and the texts it
+  is about.
 
 `--json` writes the findings, the counts or the report as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.

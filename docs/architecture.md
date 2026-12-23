@@ -650,8 +650,8 @@ from the document.
 
 ## Documents
 
-A DOCX, PPTX, ODT or ODP is a ZIP file of XML parts. Three modules, each with
-its port in `js/src/`:
+A DOCX, PPTX, XLSX, ODT, ODP or ODS is a ZIP file of XML parts. Five modules,
+each with its port in `js/src/`:
 
 - `archive.py` reads the ZIP file, checks it and writes it. It uses `zlib`
   only. `zipfile` is not used, because an entry that does not change keeps
@@ -671,12 +671,16 @@ its port in `js/src/`:
   defined or expanded and nothing outside is read. `Namespaces` gives each name
   the prefix the tables use, whatever prefix the part has. Each regular
   expression is linear.
-- `documents.py` has the tables: the content types of the parts that are read
-  (`_MAIN_TYPES`, `_TEXT_TYPES`, `_PROMPT_TYPES`; in ODF `content.xml`,
-  `styles.xml` and `meta.xml`), and an opener for each element that matters
-  (`_OOXML`, `_ODF`). Any other element is passed over: what is in it is read
-  as if it were not there. But in a paragraph of ODF an element of another
-  known namespace, such as a frame, is an object.
+- `parts.py` (in `documents.py` until 0.12.0) reads one part. It has an opener
+  for each element that matters (`_OOXML`, `_ODF`). Any other element is
+  passed over: what is in it is read as if it were not there. But in a
+  paragraph of ODF an element of another known namespace, such as a frame, is
+  an object.
+- `documents.py` has the public functions and the content types of the parts
+  that are read (`_MAIN_TYPES`, `_TEXT_TYPES`, `_PROMPT_TYPES`,
+  `_SHEET_TYPES`; in ODF `content.xml`, `styles.xml` and `meta.xml`).
+- `spreadsheets.py` (0.12.0) has what a workbook needs besides, and is loaded
+  for one only.
 
 `_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
 each with its place in the part, and of gaps, which stand for a tab, a break
@@ -705,6 +709,42 @@ step gave for each word (`transforms` and `to_cyrillic_notes` of
 of more than 64 characters is not cut (it goes whole to the first piece), and
 a paragraph with more than 100 combining marks in a row is left as it is,
 since NFC sorts them in quadratic time.
+
+### Workbooks
+
+In a workbook a text is looked up by others, so `_Workbook` stands between the
+parts and `_Conversion`. It converts each text once, on its own, and gives the
+same changes wherever the text is; runs with formats take the changes of the
+whole text through `_cuts`, as in a paragraph. The work has three steps.
+
+1. **Read.** Every part is read once. Texts of cells, names of columns, items
+   and fields of pivot tables, values of lists go into the map (`cells`) and are
+   converted on the spot. What looks for one (a formula, a filter, a rule) is put
+   by, in `later`, with its place.
+2. **Clash.** The columns of a table, the fields of the pivot tables and the
+   items of a field must differ, without regard to case. Two that would become
+   one are kept, both, in the whole workbook, and the parts are read again from
+   their texts, with those texts not changed. Keeping a text may make a new clash
+   with a text that becomes it, so this goes on until nothing is added, or after
+   ten rounds keeps every name that changes.
+3. **Settle.** The readers of `later` run: `_formula` goes over a formula mark by
+   mark, with a stack of the functions that are open, so that the format in
+   `TEXT(A1,"йил")` is told from a text; `_columns` reads `Table[Column]` with its
+   escapes. A text is changed when it is one of the map, whole, or is but for case,
+   with the sign of a criterion before it or without. Another text that conversion
+   would change is named in `formula-text`.
+
+`_xHHHH_`, the escape of SpreadsheetML, is read as the character it stands
+for, and never made: a text whose conversion would look like one is kept.
+A space that comes to the edge of a `t` gets `xml:space="preserve"`, and not the
+no-break space of Word, since the formula that looks for the text has a plain
+one. `calcPr` gets `fullCalcOnLoad="1"` when anything changed and there is a
+formula: with `xml:space` the only change that is not of a text.
+
+The workbook of a chart is found through the relations of the chart part, and
+converted by the same function, one level deep, with what is left of
+`max_unpacked`. Its texts are not counted, since the chart has them. If it
+cannot be converted, it stays, with the warning it had before 0.12.0.
 
 ## Stability and compatibility
 

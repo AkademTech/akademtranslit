@@ -28,7 +28,7 @@ const ENTITIES = new Map([
 export class MarkupError extends Error {}
 
 /** The name that starts at ``at``, or "". */
-function nameAt(text, at) {
+export function nameAt(text, at) {
   NAME_RE.lastIndex = at;
   return NAME_RE.exec(text)?.[0] ?? "";
 }

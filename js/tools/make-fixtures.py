@@ -33,8 +33,8 @@ The library is imported from ``src/`` of this repository, as
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
 ``documents-<version>.json``
-    The documents of ``tests/document_samples.py`` (0.11.0): the parts of
-    each, the arguments, and what ``convert_document`` makes of them: the
+    The documents of ``tests/document_samples.py`` (0.11.0) and the workbooks
+    of ``tests/workbook_samples.py`` (0.12.0): the parts of each, the arguments, and what ``convert_document`` makes of them: the
     parts that changed and the report, or the code and the message of the
     error. The parts as text, since the two languages compress differently.
 ``forms-<version>.json``
@@ -82,6 +82,7 @@ import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
 
@@ -746,12 +747,17 @@ def unicode_tables() -> dict:
 # --- documents ----------------------------------------------------------------------------
 
 
+def unpacked_texts(data: bytes) -> dict:
+    with zipfile.ZipFile(io.BytesIO(data)) as file:
+        return {info.filename: file.read(info).decode("utf-8") for info in file.infolist()}
+
+
 def document_cases() -> list:
-    """Each sample of tests/document_samples.py, with what the library makes
+    """Each sample of tests/document_samples.py and tests/workbook_samples.py, with what the library makes
     of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
     each byte."""
     out = []
-    for sample in document_samples.SAMPLES:
+    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES:
         case = {
             "id": sample.id,
             "about": sample.about,
@@ -774,7 +780,11 @@ def document_cases() -> list:
         else:
             case["report"] = result.report
             with zipfile.ZipFile(io.BytesIO(result.data)) as file:
-                case["changed"] = {name: file.read(name).decode("utf-8") for name in result.report["parts"]}
+                # The workbook of a chart, a ZIP file: the parts of it.
+                case["changed"] = {
+                    name: unpacked_texts(file.read(name)) if name.endswith(".xlsx") else file.read(name).decode("utf-8")
+                    for name in result.report["parts"]
+                }
         out.append(case)
     return out
 

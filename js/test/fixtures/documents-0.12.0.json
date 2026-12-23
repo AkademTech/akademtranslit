@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "06242c731c4237491fdb3c5ef7e73604209c6ba8e07ea791d4c30ef76336ce44",
+ "inputs_sha256": "5223dc32a440c7736dd4b164dedca9dcc63830e0daef03f9a0f01052d99be24a",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -1614,16 +1614,16 @@
    }
   },
   {
-   "id": "other-xlsx",
-   "about": "a workbook",
+   "id": "other-xlsb",
+   "about": "a binary workbook",
    "parts": [
     [
      "[Content_Types].xml",
-     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/></Types>"
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/></Types>"
     ],
     [
-     "xl/workbook.xml",
-     "<workbook/>"
+     "xl/workbook.bin",
+     "xlsb"
     ]
    ],
    "source": "auto",
@@ -1631,20 +1631,20 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, ODT or ODP file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
    }
   },
   {
-   "id": "other-ods",
-   "about": "an ODF spreadsheet",
+   "id": "other-odg",
+   "about": "an ODF drawing",
    "parts": [
     [
      "mimetype",
-     "application/vnd.oasis.opendocument.spreadsheet"
+     "application/vnd.oasis.opendocument.graphics"
     ],
     [
      "content.xml",
-     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:spreadsheet></office:spreadsheet></office:body></office:document-content>"
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:graphics></office:graphics></office:body></office:document-content>"
     ]
    ],
    "source": "auto",
@@ -1652,7 +1652,7 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, ODT or ODP file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
    }
   },
   {
@@ -1669,7 +1669,7 @@
    "options": {},
    "error": {
     "code": "unsupported-format",
-    "message": "not a DOCX, PPTX, ODT or ODP file"
+    "message": "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file"
    }
   },
   {
@@ -1695,6 +1695,1304 @@
    "error": {
     "code": "encrypted",
     "message": "an ODF document with a password"
+   }
+  },
+  {
+   "id": "xlsx-cells",
+   "about": "what a workbook has: cells, comments, shapes, a chart, headers",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/><Override PartName=\"/xl/comments1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml\"/><Override PartName=\"/xl/threadedComments/threadedComment1.xml\" ContentType=\"application/vnd.ms-excel.threadedcomments+xml\"/><Override PartName=\"/xl/drawings/drawing1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawing+xml\"/><Override PartName=\"/xl/charts/chart1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/><Override PartName=\"/xl/externalLinks/externalLink1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Ҳисобот\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"Malumot\" sheetId=\"2\" r:id=\"rId2\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>4</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>5</v></c></row><row r=\"7\"><c r=\"A7\" t=\"s\"><v>6</v></c></row><row r=\"8\"><c r=\"A8\" t=\"s\"><v>7</v></c></row><row r=\"9\"><c r=\"A9\" t=\"inlineStr\"><is><t>Ички шаҳар</t></is></c><c r=\"B9\" t=\"inlineStr\"><is><r><t>Ич</t></r><r><rPr><b/></rPr><t>ки шаҳар</t></r></is></c></row><row r=\"10\"><c r=\"A10\"><v>12.5</v></c><c r=\"B10\" t=\"b\"><v>1</v></c><c r=\"C10\" t=\"d\"><v>2026-12-24</v></c><c r=\"D10\" t=\"e\"><v>#N/A</v></c></row><row r=\"11\"><c r=\"A11\" t=\"str\"><f>A1&amp;B1</f><v>Тошкент шаҳри</v></c></row><row r=\"12\"><c r=\"A12\"><f>1+1</f><v>2</v></c></row></sheetData><mergeCells count=\"1\"><mergeCell ref=\"A1:B1\"/></mergeCells><hyperlinks><hyperlink ref=\"A1\" location=\"'Ҳисобот'!A1\" display=\"Ҳисоботга ўтиш\" tooltip=\"Босинг\"/></hyperlinks><headerFooter differentFirst=\"1\"><oddHeader>&amp;L&amp;\"Arial,Bold\"&amp;12Йил&amp;Bлик ҳисобот&amp;C&amp;A&amp;RБет &amp;P / &amp;N</oddHeader><oddFooter>&amp;CШартнома &amp;&amp; илова&amp;K01+000шарт&amp;KFF0000нома</oddFooter><firstHeader>&amp;D</firstHeader></headerFooter></worksheet>"
+    ],
+    [
+     "xl/worksheets/sheet2.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"8\" uniqueCount=\"8\"><si><t>Тошкент</t></si><si><r><t>Тош</t></r><r><rPr><b/></rPr><t>кент шаҳри</t></r></si><si><t xml:space=\"preserve\">  Чирчиқ </t></si><si><t>Биринчи_x000D_\nиккинчи _x005F_x0041_ қатор</t></si><si><t>Limited Liability Company</t></si><si><t>Қарши</t><rPh sb=\"0\" eb=\"1\"><t>Қарши</t></rPh><phoneticPr fontId=\"1\"/></si><si><r><t>1991-</t></r><r><t>yil</t></r></si><si><t>12,5</t></si></sst>"
+    ],
+    [
+     "xl/worksheets/_rels/sheet1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments\" Target=\"../comments1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing\" Target=\"../drawings/drawing1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/styles.xml",
+     "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><numFmts count=\"1\"><numFmt numFmtId=\"164\" formatCode=\"0 &quot;дона&quot;\"/></numFmts><cellStyles count=\"1\"><cellStyle name=\"Оддий\" xfId=\"0\"/></cellStyles></styleSheet>"
+    ],
+    [
+     "xl/comments1.xml",
+     "<comments xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><authors><author>Ғани Чориев</author></authors><commentList><comment ref=\"A1\" authorId=\"0\"><text><r><t>Изоҳ: </t></r><r><t>шаҳ</t></r><r><t>ар</t></r></text></comment></commentList></comments>"
+    ],
+    [
+     "xl/threadedComments/threadedComment1.xml",
+     "<ThreadedComments xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments\"><threadedComment ref=\"A1\" id=\"{1}\"><text>Шуни текширинг</text></threadedComment><threadedComment ref=\"A2\" id=\"{2}\"><text>@Ғани шуни кўринг</text><mentions><mention startIndex=\"0\" length=\"5\"/></mentions></threadedComment></ThreadedComments>"
+    ],
+    [
+     "xl/drawings/drawing1.xml",
+     "<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><xdr:sp textlink=\"Лист1!$A$1\"><xdr:nvSpPr><xdr:cNvPr id=\"2\" name=\"Шакл 1\" descr=\"Харита чизмаси\"/></xdr:nvSpPr><xdr:txBody><a:p><a:fld id=\"{3}\" type=\"TxLink\"><a:t>Тошкент</a:t></a:fld></a:p><a:p><a:r><a:t>Чиз</a:t></a:r><a:r><a:t>ма</a:t></a:r></a:p></xdr:txBody></xdr:sp></xdr:wsDr>"
+    ],
+    [
+     "xl/charts/chart1.xml",
+     "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:cdr=\"http://schemas.openxmlformats.org/drawingml/2006/chartDrawing\"><c:ser><c:tx><c:strRef><c:f>Ҳисобот!$A$1</c:f><c:strCache><c:ptCount val=\"1\"/><c:pt idx=\"0\"><c:v>Тошкент</c:v></c:pt></c:strCache></c:strRef></c:tx><c:cat><c:strRef><c:f>Ҳисобот!$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Тошкент шаҳри</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chartSpace>"
+    ],
+    [
+     "docProps/core.xml",
+     "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Йиллик ҳисобот</dc:title><dc:creator>Ғани</dc:creator></cp:coreProperties>"
+    ],
+    [
+     "docProps/app.xml",
+     "<Properties><TitlesOfParts>Ҳисобот</TitlesOfParts></Properties>"
+    ],
+    [
+     "xl/externalLinks/externalLink1.xml",
+     "<externalLink xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><externalBook><sheetNames><sheetName val=\"Ташқи\"/></sheetNames></externalBook></externalLink>"
+    ],
+    [
+     "xl/embeddings/oleObject1.bin",
+     "OLE"
+    ],
+    [
+     "xl/vbaProject.bin",
+     "VBA"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/comments1.xml",
+     "xl/threadedComments/threadedComment1.xml",
+     "xl/drawings/drawing1.xml",
+     "xl/charts/chart1.xml",
+     "docProps/core.xml"
+    ],
+    "paragraphs": 17,
+    "words": 30,
+    "changed": 25,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "xl/embeddings/oleObject1.bin"
+     },
+     {
+      "code": "macro",
+      "part": "xl/vbaProject.bin"
+     },
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Ҳисобот"
+     },
+     {
+      "code": "kept-text",
+      "part": "xl/threadedComments/threadedComment1.xml",
+      "texts": []
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Ҳисобот\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"Malumot\" sheetId=\"2\" r:id=\"rId2\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>4</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>5</v></c></row><row r=\"7\"><c r=\"A7\" t=\"s\"><v>6</v></c></row><row r=\"8\"><c r=\"A8\" t=\"s\"><v>7</v></c></row><row r=\"9\"><c r=\"A9\" t=\"inlineStr\"><is><t>Içki şahar</t></is></c><c r=\"B9\" t=\"inlineStr\"><is><r><t>Iç</t></r><r><rPr><b/></rPr><t>ki şahar</t></r></is></c></row><row r=\"10\"><c r=\"A10\"><v>12.5</v></c><c r=\"B10\" t=\"b\"><v>1</v></c><c r=\"C10\" t=\"d\"><v>2026-12-24</v></c><c r=\"D10\" t=\"e\"><v>#N/A</v></c></row><row r=\"11\"><c r=\"A11\" t=\"str\"><f>A1&amp;B1</f><v>Toşkent şahri</v></c></row><row r=\"12\"><c r=\"A12\"><f>1+1</f><v>2</v></c></row></sheetData><mergeCells count=\"1\"><mergeCell ref=\"A1:B1\"/></mergeCells><hyperlinks><hyperlink ref=\"A1\" location=\"'Ҳисобот'!A1\" display=\"Hisobotga ötiş\" tooltip=\"Bosing\"/></hyperlinks><headerFooter differentFirst=\"1\"><oddHeader>&amp;L&amp;\"Arial,Bold\"&amp;12Yil&amp;Blik hisobot&amp;C&amp;A&amp;RBet &amp;P / &amp;N</oddHeader><oddFooter>&amp;CŞartnoma &amp;&amp; ilova&amp;K01+000şart&amp;KFF0000noma</oddFooter><firstHeader>&amp;D</firstHeader></headerFooter></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"8\" uniqueCount=\"8\"><si><t>Toşkent</t></si><si><r><t>Toş</t></r><r><rPr><b/></rPr><t>kent şahri</t></r></si><si><t xml:space=\"preserve\">  Çirçiq </t></si><si><t>Birinçi_x000D_\nikkinçi _x005F_x0041_ qator</t></si><si><t>Limited Liability Company</t></si><si><t>Qarşi</t><rPh sb=\"0\" eb=\"1\"><t>Қарши</t></rPh><phoneticPr fontId=\"1\"/></si><si><r><t>1991-</t></r><r><t>yil</t></r></si><si><t>12,5</t></si></sst>",
+    "xl/comments1.xml": "<comments xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><authors><author>Ғани Чориев</author></authors><commentList><comment ref=\"A1\" authorId=\"0\"><text><r><t>Izoh: </t></r><r><t>şah</t></r><r><t>ar</t></r></text></comment></commentList></comments>",
+    "xl/threadedComments/threadedComment1.xml": "<ThreadedComments xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments\"><threadedComment ref=\"A1\" id=\"{1}\"><text>Şuni tekşiring</text></threadedComment><threadedComment ref=\"A2\" id=\"{2}\"><text>@Ғани шуни кўринг</text><mentions><mention startIndex=\"0\" length=\"5\"/></mentions></threadedComment></ThreadedComments>",
+    "xl/drawings/drawing1.xml": "<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><xdr:sp textlink=\"Лист1!$A$1\"><xdr:nvSpPr><xdr:cNvPr id=\"2\" name=\"Шакл 1\" descr=\"Xarita çizmasi\"/></xdr:nvSpPr><xdr:txBody><a:p><a:fld id=\"{3}\" type=\"TxLink\"><a:t>Toşkent</a:t></a:fld></a:p><a:p><a:r><a:t>Çiz</a:t></a:r><a:r><a:t>ma</a:t></a:r></a:p></xdr:txBody></xdr:sp></xdr:wsDr>",
+    "xl/charts/chart1.xml": "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:cdr=\"http://schemas.openxmlformats.org/drawingml/2006/chartDrawing\"><c:ser><c:tx><c:strRef><c:f>Ҳисобот!$A$1</c:f><c:strCache><c:ptCount val=\"1\"/><c:pt idx=\"0\"><c:v>Toşkent</c:v></c:pt></c:strCache></c:strRef></c:tx><c:cat><c:strRef><c:f>Ҳисобот!$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Toşkent şahri</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chartSpace>",
+    "docProps/core.xml": "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Yillik hisobot</dc:title><dc:creator>Ғани</dc:creator></cp:coreProperties>"
+   }
+  },
+  {
+   "id": "xlsx-cells-1995",
+   "about": "the same to latin_1995",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/><Override PartName=\"/xl/comments1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml\"/><Override PartName=\"/xl/threadedComments/threadedComment1.xml\" ContentType=\"application/vnd.ms-excel.threadedcomments+xml\"/><Override PartName=\"/xl/drawings/drawing1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawing+xml\"/><Override PartName=\"/xl/charts/chart1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/><Override PartName=\"/xl/externalLinks/externalLink1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Ҳисобот\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"Malumot\" sheetId=\"2\" r:id=\"rId2\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>4</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>5</v></c></row><row r=\"7\"><c r=\"A7\" t=\"s\"><v>6</v></c></row><row r=\"8\"><c r=\"A8\" t=\"s\"><v>7</v></c></row><row r=\"9\"><c r=\"A9\" t=\"inlineStr\"><is><t>Ички шаҳар</t></is></c><c r=\"B9\" t=\"inlineStr\"><is><r><t>Ич</t></r><r><rPr><b/></rPr><t>ки шаҳар</t></r></is></c></row><row r=\"10\"><c r=\"A10\"><v>12.5</v></c><c r=\"B10\" t=\"b\"><v>1</v></c><c r=\"C10\" t=\"d\"><v>2026-12-24</v></c><c r=\"D10\" t=\"e\"><v>#N/A</v></c></row><row r=\"11\"><c r=\"A11\" t=\"str\"><f>A1&amp;B1</f><v>Тошкент шаҳри</v></c></row><row r=\"12\"><c r=\"A12\"><f>1+1</f><v>2</v></c></row></sheetData><mergeCells count=\"1\"><mergeCell ref=\"A1:B1\"/></mergeCells><hyperlinks><hyperlink ref=\"A1\" location=\"'Ҳисобот'!A1\" display=\"Ҳисоботга ўтиш\" tooltip=\"Босинг\"/></hyperlinks><headerFooter differentFirst=\"1\"><oddHeader>&amp;L&amp;\"Arial,Bold\"&amp;12Йил&amp;Bлик ҳисобот&amp;C&amp;A&amp;RБет &amp;P / &amp;N</oddHeader><oddFooter>&amp;CШартнома &amp;&amp; илова&amp;K01+000шарт&amp;KFF0000нома</oddFooter><firstHeader>&amp;D</firstHeader></headerFooter></worksheet>"
+    ],
+    [
+     "xl/worksheets/sheet2.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"8\" uniqueCount=\"8\"><si><t>Тошкент</t></si><si><r><t>Тош</t></r><r><rPr><b/></rPr><t>кент шаҳри</t></r></si><si><t xml:space=\"preserve\">  Чирчиқ </t></si><si><t>Биринчи_x000D_\nиккинчи _x005F_x0041_ қатор</t></si><si><t>Limited Liability Company</t></si><si><t>Қарши</t><rPh sb=\"0\" eb=\"1\"><t>Қарши</t></rPh><phoneticPr fontId=\"1\"/></si><si><r><t>1991-</t></r><r><t>yil</t></r></si><si><t>12,5</t></si></sst>"
+    ],
+    [
+     "xl/worksheets/_rels/sheet1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments\" Target=\"../comments1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing\" Target=\"../drawings/drawing1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/styles.xml",
+     "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><numFmts count=\"1\"><numFmt numFmtId=\"164\" formatCode=\"0 &quot;дона&quot;\"/></numFmts><cellStyles count=\"1\"><cellStyle name=\"Оддий\" xfId=\"0\"/></cellStyles></styleSheet>"
+    ],
+    [
+     "xl/comments1.xml",
+     "<comments xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><authors><author>Ғани Чориев</author></authors><commentList><comment ref=\"A1\" authorId=\"0\"><text><r><t>Изоҳ: </t></r><r><t>шаҳ</t></r><r><t>ар</t></r></text></comment></commentList></comments>"
+    ],
+    [
+     "xl/threadedComments/threadedComment1.xml",
+     "<ThreadedComments xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments\"><threadedComment ref=\"A1\" id=\"{1}\"><text>Шуни текширинг</text></threadedComment><threadedComment ref=\"A2\" id=\"{2}\"><text>@Ғани шуни кўринг</text><mentions><mention startIndex=\"0\" length=\"5\"/></mentions></threadedComment></ThreadedComments>"
+    ],
+    [
+     "xl/drawings/drawing1.xml",
+     "<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><xdr:sp textlink=\"Лист1!$A$1\"><xdr:nvSpPr><xdr:cNvPr id=\"2\" name=\"Шакл 1\" descr=\"Харита чизмаси\"/></xdr:nvSpPr><xdr:txBody><a:p><a:fld id=\"{3}\" type=\"TxLink\"><a:t>Тошкент</a:t></a:fld></a:p><a:p><a:r><a:t>Чиз</a:t></a:r><a:r><a:t>ма</a:t></a:r></a:p></xdr:txBody></xdr:sp></xdr:wsDr>"
+    ],
+    [
+     "xl/charts/chart1.xml",
+     "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:cdr=\"http://schemas.openxmlformats.org/drawingml/2006/chartDrawing\"><c:ser><c:tx><c:strRef><c:f>Ҳисобот!$A$1</c:f><c:strCache><c:ptCount val=\"1\"/><c:pt idx=\"0\"><c:v>Тошкент</c:v></c:pt></c:strCache></c:strRef></c:tx><c:cat><c:strRef><c:f>Ҳисобот!$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Тошкент шаҳри</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chartSpace>"
+    ],
+    [
+     "docProps/core.xml",
+     "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Йиллик ҳисобот</dc:title><dc:creator>Ғани</dc:creator></cp:coreProperties>"
+    ],
+    [
+     "docProps/app.xml",
+     "<Properties><TitlesOfParts>Ҳисобот</TitlesOfParts></Properties>"
+    ],
+    [
+     "xl/externalLinks/externalLink1.xml",
+     "<externalLink xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><externalBook><sheetNames><sheetName val=\"Ташқи\"/></sheetNames></externalBook></externalLink>"
+    ],
+    [
+     "xl/embeddings/oleObject1.bin",
+     "OLE"
+    ],
+    [
+     "xl/vbaProject.bin",
+     "VBA"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/comments1.xml",
+     "xl/threadedComments/threadedComment1.xml",
+     "xl/drawings/drawing1.xml",
+     "xl/charts/chart1.xml",
+     "docProps/core.xml"
+    ],
+    "paragraphs": 17,
+    "words": 30,
+    "changed": 25,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "xl/embeddings/oleObject1.bin"
+     },
+     {
+      "code": "macro",
+      "part": "xl/vbaProject.bin"
+     },
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Ҳисобот"
+     },
+     {
+      "code": "kept-text",
+      "part": "xl/threadedComments/threadedComment1.xml",
+      "texts": []
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Ҳисобот\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"Malumot\" sheetId=\"2\" r:id=\"rId2\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>4</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>5</v></c></row><row r=\"7\"><c r=\"A7\" t=\"s\"><v>6</v></c></row><row r=\"8\"><c r=\"A8\" t=\"s\"><v>7</v></c></row><row r=\"9\"><c r=\"A9\" t=\"inlineStr\"><is><t>Ichki shahar</t></is></c><c r=\"B9\" t=\"inlineStr\"><is><r><t>Ich</t></r><r><rPr><b/></rPr><t>ki shahar</t></r></is></c></row><row r=\"10\"><c r=\"A10\"><v>12.5</v></c><c r=\"B10\" t=\"b\"><v>1</v></c><c r=\"C10\" t=\"d\"><v>2026-12-24</v></c><c r=\"D10\" t=\"e\"><v>#N/A</v></c></row><row r=\"11\"><c r=\"A11\" t=\"str\"><f>A1&amp;B1</f><v>Toshkent shahri</v></c></row><row r=\"12\"><c r=\"A12\"><f>1+1</f><v>2</v></c></row></sheetData><mergeCells count=\"1\"><mergeCell ref=\"A1:B1\"/></mergeCells><hyperlinks><hyperlink ref=\"A1\" location=\"'Ҳисобот'!A1\" display=\"Hisobotga oʻtish\" tooltip=\"Bosing\"/></hyperlinks><headerFooter differentFirst=\"1\"><oddHeader>&amp;L&amp;\"Arial,Bold\"&amp;12Yil&amp;Blik hisobot&amp;C&amp;A&amp;RBet &amp;P / &amp;N</oddHeader><oddFooter>&amp;CShartnoma &amp;&amp; ilova&amp;K01+000shart&amp;KFF0000noma</oddFooter><firstHeader>&amp;D</firstHeader></headerFooter></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"8\" uniqueCount=\"8\"><si><t>Toshkent</t></si><si><r><t>Tosh</t></r><r><rPr><b/></rPr><t>kent shahri</t></r></si><si><t xml:space=\"preserve\">  Chirchiq </t></si><si><t>Birinchi_x000D_\nikkinchi _x005F_x0041_ qator</t></si><si><t>Limited Liability Company</t></si><si><t>Qarshi</t><rPh sb=\"0\" eb=\"1\"><t>Қарши</t></rPh><phoneticPr fontId=\"1\"/></si><si><r><t>1991-</t></r><r><t>yil</t></r></si><si><t>12,5</t></si></sst>",
+    "xl/comments1.xml": "<comments xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><authors><author>Ғани Чориев</author></authors><commentList><comment ref=\"A1\" authorId=\"0\"><text><r><t>Izoh: </t></r><r><t>shah</t></r><r><t>ar</t></r></text></comment></commentList></comments>",
+    "xl/threadedComments/threadedComment1.xml": "<ThreadedComments xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments\"><threadedComment ref=\"A1\" id=\"{1}\"><text>Shuni tekshiring</text></threadedComment><threadedComment ref=\"A2\" id=\"{2}\"><text>@Ғани шуни кўринг</text><mentions><mention startIndex=\"0\" length=\"5\"/></mentions></threadedComment></ThreadedComments>",
+    "xl/drawings/drawing1.xml": "<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><xdr:sp textlink=\"Лист1!$A$1\"><xdr:nvSpPr><xdr:cNvPr id=\"2\" name=\"Шакл 1\" descr=\"Xarita chizmasi\"/></xdr:nvSpPr><xdr:txBody><a:p><a:fld id=\"{3}\" type=\"TxLink\"><a:t>Toshkent</a:t></a:fld></a:p><a:p><a:r><a:t>Chiz</a:t></a:r><a:r><a:t>ma</a:t></a:r></a:p></xdr:txBody></xdr:sp></xdr:wsDr>",
+    "xl/charts/chart1.xml": "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:cdr=\"http://schemas.openxmlformats.org/drawingml/2006/chartDrawing\"><c:ser><c:tx><c:strRef><c:f>Ҳисобот!$A$1</c:f><c:strCache><c:ptCount val=\"1\"/><c:pt idx=\"0\"><c:v>Toshkent</c:v></c:pt></c:strCache></c:strRef></c:tx><c:cat><c:strRef><c:f>Ҳисобот!$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Toshkent shahri</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chartSpace>",
+    "docProps/core.xml": "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Yillik hisobot</dc:title><dc:creator>Ғани</dc:creator></cp:coreProperties>"
+   }
+  },
+  {
+   "id": "xlsx-formulas",
+   "about": "what looks for a text of a cell",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"2-varaq\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"Қарши\">Лист!$A$1</definedName><definedName name=\"Рўйхат\">\"Тошкент\"</definedName><definedName name=\"_xlnm.Print_Area\" localSheetId=\"0\">Лист!$A$1:$B$9</definedName></definedNames><calcPr calcId=\"1\" fullCalcOnLoad=\"0\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Тошкент\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"тошкент\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Қарши\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Чирчиқ\",C:C,\"Ҳа\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Тошкент\",\"Ҳа\",\"Йўқ\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Чирчиқ\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Қарши\",{\"Тошкент\",\"Қарши\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Наврўз\"\" МЧЖ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Қарши\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Қарши\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/><filter val=\"Қарши\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Чирчиқ\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Тошкент\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Қарши\"><formula>NOT(ISERROR(SEARCH(\"Қарши\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Танланг\" prompt=\"Рўйхатдан танланг\" errorTitle=\"Хато\" error=\"Бундай қиймат йўқ\"><formula1>\"Ҳа, Йўқ,Қарши\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Қарши\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Тошкент\"><xm:f>NOT(ISERROR(SEARCH(\"Тошкент\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Танланг\"><x14:formula1><xm:f>\"Ҳа,Йўқ\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>"
+    ],
+    [
+     "xl/worksheets/sheet2.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x12ac=\"http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><dataValidations><dataValidation type=\"list\" sqref=\"C1\"><mc:AlternateContent><mc:Choice Requires=\"x12ac\"><x12ac:list>Ҳа,\"Йўқ, албатта\",\"\"</x12ac:list></mc:Choice><mc:Fallback><formula1>\"Ҳа,Йўқ, албатта\"</formula1></mc:Fallback></mc:AlternateContent></dataValidation></dataValidations></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Тошкент</t></si><si><t>Қарши</t></si><si><t>Чирчиқ</t></si><si><t>\"Наврўз\" МЧЖ</t></si><si><t>Ҳа</t></si><si><t>Йўқ</t></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/worksheets/sheet2.xml",
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 12,
+    "words": 17,
+    "changed": 17,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Лист"
+     },
+     {
+      "code": "formula-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Лист",
+      "texts": [
+       "Тош*",
+       "Тош",
+       "Жами: ",
+       "INDIRECT",
+       "'Лист'!A1",
+       "Қарши",
+       "*Чир*",
+       "Чир"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"2-varaq\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"Қарши\">Лист!$A$1</definedName><definedName name=\"Рўйхат\">\"Toşkent\"</definedName><definedName name=\"_xlnm.Print_Area\" localSheetId=\"0\">Лист!$A$1:$B$9</definedName></definedNames><calcPr calcId=\"1\" fullCalcOnLoad=\"1\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Toşkent\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"toşkent\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Qarşi\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Çirçiq\",C:C,\"Ha\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Toşkent\",\"Ha\",\"Yöq\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Çirçiq\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Qarşi\",{\"Toşkent\",\"Qarşi\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Navröz\"\" MÇJ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Qarşi\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Qarşi\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Toşkent\"/><filter val=\"Qarşi\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Çirçiq\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Toşkent\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Qarşi\"><formula>NOT(ISERROR(SEARCH(\"Qarşi\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Tanlang\" prompt=\"Röyxatdan tanlang\" errorTitle=\"Xato\" error=\"Bunday qiymat yöq\"><formula1>\"Ha, Yöq,Qarşi\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Qarşi\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Toşkent\"><xm:f>NOT(ISERROR(SEARCH(\"Toşkent\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Tanlang\"><x14:formula1><xm:f>\"Ha,Yöq\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>",
+    "xl/worksheets/sheet2.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x12ac=\"http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><dataValidations><dataValidation type=\"list\" sqref=\"C1\"><mc:AlternateContent><mc:Choice Requires=\"x12ac\"><x12ac:list>Ha,\"Yöq, albatta\",\"\"</x12ac:list></mc:Choice><mc:Fallback><formula1>\"Ha,Yöq, albatta\"</formula1></mc:Fallback></mc:AlternateContent></dataValidation></dataValidations></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Toşkent</t></si><si><t>Qarşi</t></si><si><t>Çirçiq</t></si><si><t>\"Navröz\" MÇJ</t></si><si><t>Ha</t></si><si><t>Yöq</t></si></sst>"
+   }
+  },
+  {
+   "id": "xlsx-formulas-1995",
+   "about": "the same to latin_1995",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"2-varaq\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"Қарши\">Лист!$A$1</definedName><definedName name=\"Рўйхат\">\"Тошкент\"</definedName><definedName name=\"_xlnm.Print_Area\" localSheetId=\"0\">Лист!$A$1:$B$9</definedName></definedNames><calcPr calcId=\"1\" fullCalcOnLoad=\"0\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Тошкент\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"тошкент\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Қарши\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Чирчиқ\",C:C,\"Ҳа\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Тошкент\",\"Ҳа\",\"Йўқ\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Чирчиқ\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Қарши\",{\"Тошкент\",\"Қарши\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Наврўз\"\" МЧЖ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Қарши\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Қарши\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/><filter val=\"Қарши\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Чирчиқ\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Тошкент\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Қарши\"><formula>NOT(ISERROR(SEARCH(\"Қарши\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Танланг\" prompt=\"Рўйхатдан танланг\" errorTitle=\"Хато\" error=\"Бундай қиймат йўқ\"><formula1>\"Ҳа, Йўқ,Қарши\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Қарши\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Тошкент\"><xm:f>NOT(ISERROR(SEARCH(\"Тошкент\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Танланг\"><x14:formula1><xm:f>\"Ҳа,Йўқ\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>"
+    ],
+    [
+     "xl/worksheets/sheet2.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x12ac=\"http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><dataValidations><dataValidation type=\"list\" sqref=\"C1\"><mc:AlternateContent><mc:Choice Requires=\"x12ac\"><x12ac:list>Ҳа,\"Йўқ, албатта\",\"\"</x12ac:list></mc:Choice><mc:Fallback><formula1>\"Ҳа,Йўқ, албатта\"</formula1></mc:Fallback></mc:AlternateContent></dataValidation></dataValidations></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Тошкент</t></si><si><t>Қарши</t></si><si><t>Чирчиқ</t></si><si><t>\"Наврўз\" МЧЖ</t></si><si><t>Ҳа</t></si><si><t>Йўқ</t></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/worksheets/sheet2.xml",
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 12,
+    "words": 17,
+    "changed": 17,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Лист"
+     },
+     {
+      "code": "formula-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Лист",
+      "texts": [
+       "Тош*",
+       "Тош",
+       "Жами: ",
+       "INDIRECT",
+       "'Лист'!A1",
+       "Қарши",
+       "*Чир*",
+       "Чир"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"2-varaq\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"Қарши\">Лист!$A$1</definedName><definedName name=\"Рўйхат\">\"Toshkent\"</definedName><definedName name=\"_xlnm.Print_Area\" localSheetId=\"0\">Лист!$A$1:$B$9</definedName></definedNames><calcPr calcId=\"1\" fullCalcOnLoad=\"1\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Toshkent\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"toshkent\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Qarshi\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Chirchiq\",C:C,\"Ha\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Toshkent\",\"Ha\",\"Yoʻq\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Chirchiq\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Qarshi\",{\"Toshkent\",\"Qarshi\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Navroʻz\"\" MCHJ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Qarshi\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Qarshi\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Toshkent\"/><filter val=\"Qarshi\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Chirchiq\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Toshkent\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Qarshi\"><formula>NOT(ISERROR(SEARCH(\"Qarshi\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Tanlang\" prompt=\"Roʻyxatdan tanlang\" errorTitle=\"Xato\" error=\"Bunday qiymat yoʻq\"><formula1>\"Ha, Yoʻq,Qarshi\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Qarshi\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Toshkent\"><xm:f>NOT(ISERROR(SEARCH(\"Toshkent\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Tanlang\"><x14:formula1><xm:f>\"Ha,Yoʻq\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>",
+    "xl/worksheets/sheet2.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x12ac=\"http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><dataValidations><dataValidation type=\"list\" sqref=\"C1\"><mc:AlternateContent><mc:Choice Requires=\"x12ac\"><x12ac:list>Ha,\"Yoʻq, albatta\",\"\"</x12ac:list></mc:Choice><mc:Fallback><formula1>\"Ha,Yoʻq, albatta\"</formula1></mc:Fallback></mc:AlternateContent></dataValidation></dataValidations></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Toshkent</t></si><si><t>Qarshi</t></si><si><t>Chirchiq</t></si><si><t>\"Navroʻz\" MCHJ</t></si><si><t>Ha</t></si><si><t>Yoʻq</t></si></sst>"
+   }
+  },
+  {
+   "id": "xlsx-tables",
+   "about": "the columns of a table",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><definedNames><definedName name=\"jami\">SUM(Савдо[Сони])</definedName></definedNames><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c><c r=\"D1\" t=\"s\"><v>3</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>4</v></c><c r=\"B2\"><v>3</v></c><c r=\"C2\"><v>5</v></c><c r=\"D2\"><f>Савдо[[#This Row],[Сони]]*Савдо[[#This Row],[Нархи '[сўм']]]</f><v>15</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>5</v></c><c r=\"B3\"><f>SUBTOTAL(109,Савдо[сони])</f><v>3</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(Савдо[[#Headers],[Сони]:[Якуний_x000a_қиймат]])</f><v>0</v></c></row><row r=\"2\"><c r=\"F2\"><f>Савдо[#All]</f><v>0</v></c></row><row r=\"3\"><c r=\"F3\"><f>SUM([1]Лист1!Сони,[1]!Сони,Бошқа[Сони])</f><v>0</v></c></row><row r=\"4\"><c r=\"F4\"><f>Савдо[[ Сони ]]</f><v>0</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Вилоят</t></si><si><t>Сони</t></si><si><t>Нархи [сўм]</t></si><si><t>Якуний\nқиймат</t></si><si><t>Тошкент</t></si><si><t>Жами</t></si></sst>"
+    ],
+    [
+     "xl/tables/table1.xml",
+     "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Савдо\" displayName=\"Савдо\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Вилоят\" totalsRowLabel=\"Жами\"/><tableColumn id=\"2\" name=\"Сони\" totalsRowFunction=\"sum\"/><tableColumn id=\"3\" name=\"Нархи [сўм]\"/><tableColumn id=\"4\" name=\"Якуний_x000a_қиймат\"><calculatedColumnFormula>Савдо[[#This Row],[Сони]]*Савдо[[#This Row],[Нархи '[сўм']]]</calculatedColumnFormula><totalsRowFormula>COUNTIF(Савдо[Вилоят],\"Тошкент\")</totalsRowFormula></tableColumn></tableColumns></table>"
+    ],
+    [
+     "xl/worksheets/_rels/sheet1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table1.xml\"/></Relationships>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/tables/table1.xml"
+    ],
+    "paragraphs": 6,
+    "words": 8,
+    "changed": 8,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><definedNames><definedName name=\"jami\">SUM(Савдо[Soni])</definedName></definedNames><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c><c r=\"D1\" t=\"s\"><v>3</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>4</v></c><c r=\"B2\"><v>3</v></c><c r=\"C2\"><v>5</v></c><c r=\"D2\"><f>Савдо[[#This Row],[Soni]]*Савдо[[#This Row],[Narxi '[söm']]]</f><v>15</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>5</v></c><c r=\"B3\"><f>SUBTOTAL(109,Савдо[soni])</f><v>3</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(Савдо[[#Headers],[Soni]:[Yakuniy_x000a_qiymat]])</f><v>0</v></c></row><row r=\"2\"><c r=\"F2\"><f>Савдо[#All]</f><v>0</v></c></row><row r=\"3\"><c r=\"F3\"><f>SUM([1]Лист1!Сони,[1]!Сони,Бошқа[Сони])</f><v>0</v></c></row><row r=\"4\"><c r=\"F4\"><f>Савдо[[ Сони ]]</f><v>0</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Viloyat</t></si><si><t>Soni</t></si><si><t>Narxi [söm]</t></si><si><t>Yakuniy\nqiymat</t></si><si><t>Toşkent</t></si><si><t>Jami</t></si></sst>",
+    "xl/tables/table1.xml": "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Савдо\" displayName=\"Савдо\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Toşkent\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Viloyat\" totalsRowLabel=\"Jami\"/><tableColumn id=\"2\" name=\"Soni\" totalsRowFunction=\"sum\"/><tableColumn id=\"3\" name=\"Narxi [söm]\"/><tableColumn id=\"4\" name=\"Yakuniy_x000a_qiymat\"><calculatedColumnFormula>Савдо[[#This Row],[Soni]]*Савдо[[#This Row],[Narxi '[söm']]]</calculatedColumnFormula><totalsRowFormula>COUNTIF(Савдо[Viloyat],\"Toşkent\")</totalsRowFormula></tableColumn></tableColumns></table>"
+   }
+  },
+  {
+   "id": "xlsx-tables-1995",
+   "about": "the same to latin_1995",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><definedNames><definedName name=\"jami\">SUM(Савдо[Сони])</definedName></definedNames><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c><c r=\"D1\" t=\"s\"><v>3</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>4</v></c><c r=\"B2\"><v>3</v></c><c r=\"C2\"><v>5</v></c><c r=\"D2\"><f>Савдо[[#This Row],[Сони]]*Савдо[[#This Row],[Нархи '[сўм']]]</f><v>15</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>5</v></c><c r=\"B3\"><f>SUBTOTAL(109,Савдо[сони])</f><v>3</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(Савдо[[#Headers],[Сони]:[Якуний_x000a_қиймат]])</f><v>0</v></c></row><row r=\"2\"><c r=\"F2\"><f>Савдо[#All]</f><v>0</v></c></row><row r=\"3\"><c r=\"F3\"><f>SUM([1]Лист1!Сони,[1]!Сони,Бошқа[Сони])</f><v>0</v></c></row><row r=\"4\"><c r=\"F4\"><f>Савдо[[ Сони ]]</f><v>0</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Вилоят</t></si><si><t>Сони</t></si><si><t>Нархи [сўм]</t></si><si><t>Якуний\nқиймат</t></si><si><t>Тошкент</t></si><si><t>Жами</t></si></sst>"
+    ],
+    [
+     "xl/tables/table1.xml",
+     "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Савдо\" displayName=\"Савдо\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Вилоят\" totalsRowLabel=\"Жами\"/><tableColumn id=\"2\" name=\"Сони\" totalsRowFunction=\"sum\"/><tableColumn id=\"3\" name=\"Нархи [сўм]\"/><tableColumn id=\"4\" name=\"Якуний_x000a_қиймат\"><calculatedColumnFormula>Савдо[[#This Row],[Сони]]*Савдо[[#This Row],[Нархи '[сўм']]]</calculatedColumnFormula><totalsRowFormula>COUNTIF(Савдо[Вилоят],\"Тошкент\")</totalsRowFormula></tableColumn></tableColumns></table>"
+    ],
+    [
+     "xl/worksheets/_rels/sheet1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table1.xml\"/></Relationships>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/tables/table1.xml"
+    ],
+    "paragraphs": 6,
+    "words": 8,
+    "changed": 8,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><definedNames><definedName name=\"jami\">SUM(Савдо[Soni])</definedName></definedNames><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c><c r=\"D1\" t=\"s\"><v>3</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>4</v></c><c r=\"B2\"><v>3</v></c><c r=\"C2\"><v>5</v></c><c r=\"D2\"><f>Савдо[[#This Row],[Soni]]*Савдо[[#This Row],[Narxi '[soʻm']]]</f><v>15</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>5</v></c><c r=\"B3\"><f>SUBTOTAL(109,Савдо[soni])</f><v>3</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(Савдо[[#Headers],[Soni]:[Yakuniy_x000a_qiymat]])</f><v>0</v></c></row><row r=\"2\"><c r=\"F2\"><f>Савдо[#All]</f><v>0</v></c></row><row r=\"3\"><c r=\"F3\"><f>SUM([1]Лист1!Сони,[1]!Сони,Бошқа[Сони])</f><v>0</v></c></row><row r=\"4\"><c r=\"F4\"><f>Савдо[[ Сони ]]</f><v>0</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Viloyat</t></si><si><t>Soni</t></si><si><t>Narxi [soʻm]</t></si><si><t>Yakuniy\nqiymat</t></si><si><t>Toshkent</t></si><si><t>Jami</t></si></sst>",
+    "xl/tables/table1.xml": "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Савдо\" displayName=\"Савдо\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Toshkent\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Viloyat\" totalsRowLabel=\"Jami\"/><tableColumn id=\"2\" name=\"Soni\" totalsRowFunction=\"sum\"/><tableColumn id=\"3\" name=\"Narxi [soʻm]\"/><tableColumn id=\"4\" name=\"Yakuniy_x000a_qiymat\"><calculatedColumnFormula>Савдо[[#This Row],[Soni]]*Савдо[[#This Row],[Narxi '[soʻm']]]</calculatedColumnFormula><totalsRowFormula>COUNTIF(Савдо[Viloyat],\"Toshkent\")</totalsRowFormula></tableColumn></tableColumns></table>"
+   }
+  },
+  {
+   "id": "xlsx-clash",
+   "about": "two columns and two items that would have one name",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\"/><Override PartName=\"/xl/pivotCache/pivotCacheDefinition1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheDefinition+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(T[Сони],T[Soni],T[Нархи])+COUNTIF(A:A,\"Сони\")</f><v>0</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>0</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>3</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"4\" uniqueCount=\"4\"><si><t>Сони</t></si><si><t>Soni</t></si><si><t>Нархи</t></si><si><t>Сони шаҳар</t></si></sst>"
+    ],
+    [
+     "xl/tables/table1.xml",
+     "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"T\" displayName=\"T\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Сони\"/><tableColumn id=\"2\" name=\"Soni\"/><tableColumn id=\"3\" name=\"Нархи\"/></tableColumns></table>"
+    ],
+    [
+     "xl/pivotCache/pivotCacheDefinition1.xml",
+     "<pivotCacheDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><cacheFields><cacheField name=\"Ой\"><sharedItems><s v=\"сентябрь\"/><s v=\"сентябр\"/><s v=\"март\"/></sharedItems></cacheField></cacheFields></pivotCacheDefinition>"
+    ],
+    [
+     "xl/worksheets/_rels/sheet1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"../tables/table1.xml\"/></Relationships>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/tables/table1.xml",
+     "xl/pivotCache/pivotCacheDefinition1.xml"
+    ],
+    "paragraphs": 8,
+    "words": 9,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "kept-text",
+      "part": "xl/tables/table1.xml",
+      "sheet": "Sotuv",
+      "texts": [
+       "Сони"
+      ]
+     },
+     {
+      "code": "kept-text",
+      "part": "xl/pivotCache/pivotCacheDefinition1.xml",
+      "texts": [
+       "сентябрь",
+       "сентябр"
+      ]
+     },
+     {
+      "code": "formula-text",
+      "part": "xl/tables/table1.xml",
+      "sheet": "Sotuv",
+      "texts": [
+       "Тошкент"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\" t=\"s\"><v>2</v></c></row><row r=\"1\"><c r=\"F1\"><f>SUM(T[Сони],T[Soni],T[Narxi])+COUNTIF(A:A,\"Сони\")</f><v>0</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>0</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>3</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"4\" uniqueCount=\"4\"><si><t>Сони</t></si><si><t>Soni</t></si><si><t>Narxi</t></si><si><t>Soni şahar</t></si></sst>",
+    "xl/tables/table1.xml": "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"T\" displayName=\"T\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"Сони\"/><tableColumn id=\"2\" name=\"Soni\"/><tableColumn id=\"3\" name=\"Narxi\"/></tableColumns></table>",
+    "xl/pivotCache/pivotCacheDefinition1.xml": "<pivotCacheDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><cacheFields><cacheField name=\"Oy\"><sharedItems><s v=\"сентябрь\"/><s v=\"сентябр\"/><s v=\"mart\"/></sharedItems></cacheField></cacheFields></pivotCacheDefinition>"
+   }
+  },
+  {
+   "id": "xlsx-pivot",
+   "about": "a pivot table and a slicer",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/pivotCache/pivotCacheDefinition1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheDefinition+xml\"/><Override PartName=\"/xl/pivotCache/pivotCacheRecords1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.pivotCacheRecords+xml\"/><Override PartName=\"/xl/pivotTables/pivotTable1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml\"/><Override PartName=\"/xl/slicerCaches/slicerCache1.xml\" ContentType=\"application/vnd.ms-excel.slicerCache+xml\"/><Override PartName=\"/xl/slicers/slicer1.xml\" ContentType=\"application/vnd.ms-excel.slicer+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"B4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"B5\" t=\"s\"><v>4</v></c></row><row r=\"1\"><c r=\"F1\"><f>GETPIVOTDATA(\"Сони йиғиндиси\",$A$3,\"Вилоят\",\"Тошкент\")</f><v>7</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"5\" uniqueCount=\"5\"><si><t>Вилоят</t></si><si><t>Тошкент</t></si><si><t>Қарши</t></si><si><t>Сони</t></si><si><t>Ой</t></si></sst>"
+    ],
+    [
+     "xl/pivotCache/pivotCacheDefinition1.xml",
+     "<pivotCacheDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"rId1\"><cacheSource type=\"worksheet\"><worksheetSource ref=\"A1:C3\" sheet=\"Лист\"/></cacheSource><cacheFields count=\"4\"><cacheField name=\"Вилоят\" numFmtId=\"0\"><sharedItems count=\"2\"><s v=\"Тошкент\"/><s v=\"Қарши\"/></sharedItems></cacheField><cacheField name=\"Сони\" numFmtId=\"0\"><sharedItems containsNumber=\"1\"><n v=\"5\"/></sharedItems></cacheField><cacheField name=\"Ой\"><fieldGroup><groupItems><s v=\"&lt;январь\"/><s v=\"Биринчи чорак\"/></groupItems></fieldGroup></cacheField><cacheField name=\"Ҳисоб\" formula=\"Сони*2+'Ой'-SUM(Сони)+Ставка\" databaseField=\"0\"/><cacheField name=\"[Measures].[Сони]\"/></cacheFields></pivotCacheDefinition>"
+    ],
+    [
+     "xl/pivotCache/pivotCacheRecords1.xml",
+     "<pivotCacheRecords xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"2\"><r><x v=\"0\"/><n v=\"3\"/><s v=\"Биринчи чорак\"/></r><r><x v=\"1\"/><n v=\"4\"/><s v=\"Иккинчи чорак\"/></r></pivotCacheRecords>"
+    ],
+    [
+     "xl/pivotTables/pivotTable1.xml",
+     "<pivotTableDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" name=\"Жадвал1\" dataCaption=\"Қийматлар\" rowHeaderCaption=\"Вилоятлар\" grandTotalCaption=\"Жами\"><pivotFields><pivotField axis=\"axisRow\" name=\"Ҳудуд\"><items><item x=\"0\" n=\"Пойтахт\"/><item t=\"default\"/></items></pivotField></pivotFields><dataFields><dataField name=\"Сони йиғиндиси\" fld=\"1\"/></dataFields><filters><filter fld=\"0\" type=\"captionEqual\" stringValue1=\"Тошкент\"><autoFilter ref=\"A1\"><filterColumn colId=\"0\"><customFilters><customFilter val=\"Тошкент\"/></customFilters></filterColumn></autoFilter></filter></filters></pivotTableDefinition>"
+    ],
+    [
+     "xl/slicerCaches/slicerCache1.xml",
+     "<slicerCacheDefinition xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" name=\"Кесим_Вилоят\" sourceName=\"Вилоят\"/>"
+    ],
+    [
+     "xl/slicers/slicer1.xml",
+     "<slicers xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><slicer name=\"Вилоят\" cache=\"Кесим_Вилоят\" caption=\"Вилоят\"/></slicers>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml",
+     "xl/pivotCache/pivotCacheDefinition1.xml",
+     "xl/pivotCache/pivotCacheRecords1.xml",
+     "xl/pivotTables/pivotTable1.xml",
+     "xl/slicerCaches/slicerCache1.xml",
+     "xl/slicers/slicer1.xml"
+    ],
+    "paragraphs": 15,
+    "words": 18,
+    "changed": 18,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Sotuv\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"B4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"B5\" t=\"s\"><v>4</v></c></row><row r=\"1\"><c r=\"F1\"><f>GETPIVOTDATA(\"Soni yiğindisi\",$A$3,\"Viloyat\",\"Toşkent\")</f><v>7</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"5\" uniqueCount=\"5\"><si><t>Viloyat</t></si><si><t>Toşkent</t></si><si><t>Qarşi</t></si><si><t>Soni</t></si><si><t>Oy</t></si></sst>",
+    "xl/pivotCache/pivotCacheDefinition1.xml": "<pivotCacheDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"rId1\"><cacheSource type=\"worksheet\"><worksheetSource ref=\"A1:C3\" sheet=\"Лист\"/></cacheSource><cacheFields count=\"4\"><cacheField name=\"Viloyat\" numFmtId=\"0\"><sharedItems count=\"2\"><s v=\"Toşkent\"/><s v=\"Qarşi\"/></sharedItems></cacheField><cacheField name=\"Soni\" numFmtId=\"0\"><sharedItems containsNumber=\"1\"><n v=\"5\"/></sharedItems></cacheField><cacheField name=\"Oy\"><fieldGroup><groupItems><s v=\"&lt;yanvar\"/><s v=\"Birinçi çorak\"/></groupItems></fieldGroup></cacheField><cacheField name=\"Hisob\" formula=\"&apos;Soni&apos;*2+'Oy'-SUM(&apos;Soni&apos;)+Ставка\" databaseField=\"0\"/><cacheField name=\"[Measures].[Сони]\"/></cacheFields></pivotCacheDefinition>",
+    "xl/pivotCache/pivotCacheRecords1.xml": "<pivotCacheRecords xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"2\"><r><x v=\"0\"/><n v=\"3\"/><s v=\"Birinçi çorak\"/></r><r><x v=\"1\"/><n v=\"4\"/><s v=\"Ikkinçi çorak\"/></r></pivotCacheRecords>",
+    "xl/pivotTables/pivotTable1.xml": "<pivotTableDefinition xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" name=\"Жадвал1\" dataCaption=\"Qiymatlar\" rowHeaderCaption=\"Viloyatlar\" grandTotalCaption=\"Jami\"><pivotFields><pivotField axis=\"axisRow\" name=\"Hudud\"><items><item x=\"0\" n=\"Poytaxt\"/><item t=\"default\"/></items></pivotField></pivotFields><dataFields><dataField name=\"Soni yiğindisi\" fld=\"1\"/></dataFields><filters><filter fld=\"0\" type=\"captionEqual\" stringValue1=\"Toşkent\"><autoFilter ref=\"A1\"><filterColumn colId=\"0\"><customFilters><customFilter val=\"Toşkent\"/></customFilters></filterColumn></autoFilter></filter></filters></pivotTableDefinition>",
+    "xl/slicerCaches/slicerCache1.xml": "<slicerCacheDefinition xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" name=\"Кесим_Вилоят\" sourceName=\"Viloyat\"/>",
+    "xl/slicers/slicer1.xml": "<slicers xmlns=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><slicer name=\"Вилоят\" cache=\"Кесим_Вилоят\" caption=\"Viloyat\"/></slicers>"
+   }
+  },
+  {
+   "id": "xlsx-long",
+   "about": "texts that would be longer than Excel takes",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш\")</f><v>1</v></c></row></sheetData><headerFooter><oddHeader>&amp;Lшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш</oddHeader><oddFooter>&amp;LКелишув</oddFooter></headerFooter><dataValidations><dataValidation type=\"list\" promptTitle=\"Шунчаки ишончли шартнома\" prompt=\"Чиқиш\" sqref=\"C1\"><formula1>\"шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш,Ҳа\"</formula1></dataValidation></dataValidations></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"1\" uniqueCount=\"1\"><si><t>шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш</t></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 5,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "kept-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Varaq",
+      "texts": [
+       "&Lшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш",
+       "шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш\")</f><v>1</v></c></row></sheetData><headerFooter><oddHeader>&amp;Lшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш</oddHeader><oddFooter>&amp;LKelishuv</oddFooter></headerFooter><dataValidations><dataValidation type=\"list\" promptTitle=\"Shunchaki ishonchli shartnoma\" prompt=\"Chiqish\" sqref=\"C1\"><formula1>\"шшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшшш,Ҳа\"</formula1></dataValidation></dataValidations></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"1\" uniqueCount=\"1\"><si><t>shshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshshsh</t></si></sst>"
+   }
+  },
+  {
+   "id": "xlsx-strict",
+   "about": "the strict namespaces, a prefix, no calcPr",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<s:workbook xmlns:s=\"http://purl.oclc.org/ooxml/spreadsheetml/main\" xmlns:rr=\"http://purl.oclc.org/ooxml/officeDocument/relationships\"><s:sheets><s:sheet name=\"Варақ\" rr:id=\"a\"/></s:sheets><s:extLst/></s:workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"a\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<s:worksheet xmlns:s=\"http://purl.oclc.org/ooxml/spreadsheetml/main\"><s:sheetData><s:row><s:c t=\"inlineStr\"><s:is><s:t>Шаҳар</s:t></s:is></s:c><s:c t=\"str\"><s:f>IF(1,\"Шаҳар\",\"Қишлоқ\")</s:f><s:v>Шаҳар</s:v></s:c></s:row></s:sheetData></s:worksheet>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml"
+    ],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Варақ"
+     },
+     {
+      "code": "formula-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Варақ",
+      "texts": [
+       "Қишлоқ"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<s:workbook xmlns:s=\"http://purl.oclc.org/ooxml/spreadsheetml/main\" xmlns:rr=\"http://purl.oclc.org/ooxml/officeDocument/relationships\"><s:sheets><s:sheet name=\"Варақ\" rr:id=\"a\"/></s:sheets><s:calcPr fullCalcOnLoad=\"1\"/><s:extLst/></s:workbook>",
+    "xl/worksheets/sheet1.xml": "<s:worksheet xmlns:s=\"http://purl.oclc.org/ooxml/spreadsheetml/main\"><s:sheetData><s:row><s:c t=\"inlineStr\"><s:is><s:t>Şahar</s:t></s:is></s:c><s:c t=\"str\"><s:f>IF(1,\"Şahar\",\"Қишлоқ\")</s:f><s:v>Şahar</s:v></s:c></s:row></s:sheetData></s:worksheet>"
+   }
+  },
+  {
+   "id": "xlsx-same",
+   "about": "nothing to change",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Tosh*\")</f><v>1</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"1\" uniqueCount=\"1\"><si><t>Suv</t></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "formula-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Varaq",
+      "texts": [
+       "Tosh*"
+      ]
+     }
+    ]
+   },
+   "changed": {}
+  },
+  {
+   "id": "xlsx-to-cyrillic",
+   "about": "from Latin",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Toshkent\")+COUNTIF(A:A,\"PDF\")</f><v>2</v></c></row><row r=\"2\"><c r=\"B2\"><f>TEXT(A1,\"dd.mm.yyyy\")&amp;\"yil\"</f><v>0</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"5\" uniqueCount=\"5\"><si><t>Toshkent</t></si><si><t>PDFga</t></si><si><t>_x0041__x005F_x0042_ shahar</t></si><si><r><t>1991-</t></r><r><rPr><b/></rPr><t>yil</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\">-yil</t></r></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 4,
+    "words": 6,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Varaq"
+     },
+     {
+      "code": "formula-text",
+      "part": "xl/worksheets/sheet1.xml",
+      "sheet": "Varaq",
+      "texts": [
+       "yil"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Тошкент\")+COUNTIF(A:A,\"PDF\")</f><v>2</v></c></row><row r=\"2\"><c r=\"B2\"><f>TEXT(A1,\"dd.mm.yyyy\")&amp;\"yil\"</f><v>0</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"5\" uniqueCount=\"5\"><si><t>Тошкент</t></si><si><t>PDFга</t></si><si><t>А_x005F_x0042_ шаҳар</t></si><si><r><t xml:space=\"preserve\">1991 </t></r><r><rPr><b/></rPr><t>йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил</t></r></si></sst>"
+   }
+  },
+  {
+   "id": "xlsx-macro",
+   "about": "sheets of Excel 4 macros, and no text",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/macrosheets/sheet1.xml\" ContentType=\"application/vnd.ms-excel.macrosheet+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"1\" uniqueCount=\"1\"><si><t>Шаҳар</t></si></sst>"
+    ],
+    [
+     "xl/macrosheets/sheet1.xml",
+     "<macrosheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"/>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "macro",
+      "part": "xl/macrosheets/sheet1.xml"
+     }
+    ]
+   },
+   "changed": {
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"1\" uniqueCount=\"1\"><si><t>Şahar</t></si></sst>"
+   }
+  },
+  {
+   "id": "docx-chart-workbook",
+   "about": "a chart with its workbook, and another workbook",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/charts/chart1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Шаҳарлар</w:t></w:r></w:p></w:body></w:document>"
+    ],
+    [
+     "word/charts/chart1.xml",
+     "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Тошкент</c:v></c:pt><c:pt idx=\"1\"><c:v>Қарши</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>"
+    ],
+    [
+     "word/charts/_rels/chart1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/Microsoft_Excel_Worksheet.xlsx\"/><Relationship Id=\"rId4\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/yoq.xlsx\"/></Relationships>"
+    ],
+    [
+     "word/embeddings/Microsoft_Excel_Worksheet.xlsx",
+     {
+      "latin1": "PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]ó5\u001føU\u0002\u0000\u0000U\u0002\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]·\u001ci^_\u0001\u0000\u0000_\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"ÐÐ¸ÑÑ1\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS],úÄ´*\u0001\u0000\u0000*\u0001\u0000\u0000\u001a\u0000\u0000\u0000xl/_rels/workbook.xml.rels<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]íd³\u0001\u0000\u0000³\u0001\u0000\u0000\u0018\u0000\u0000\u0000xl/worksheets/sheet1.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Ð¢Ð¾ÑÐºÐµÐ½Ñ\")+COUNTIF(A:A,\"Ð¢Ð¾Ñ*\")</f><v>2</v></c></row></sheetData></worksheet>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS](JØ\u0000\u0000\u0000Ø\u0000\u0000\u0000\u0014\u0000\u0000\u0000xl/sharedStrings.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"2\" uniqueCount=\"2\"><si><t>Ð¢Ð¾ÑÐºÐµÐ½Ñ</t></si><si><t>ÒÐ°ÑÑÐ¸</t></si></sst>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]³×l\u001a\u0002\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0018\u0000\u0000\u0000xl/embeddings/ichki.xlsxPKPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]ó5\u001føU\u0002\u0000\u0000U\u0002\u0000\u0000\u0013\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000[Content_Types].xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]·\u001ci^_\u0001\u0000\u0000_\u0001\u0000\u0000\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0000\u0000xl/workbook.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS],úÄ´*\u0001\u0000\u0000*\u0001\u0000\u0000\u001a\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0012\u0004\u0000\u0000xl/_rels/workbook.xml.relsPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]íd³\u0001\u0000\u0000³\u0001\u0000\u0000\u0018\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001t\u0005\u0000\u0000xl/worksheets/sheet1.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS](JØ\u0000\u0000\u0000Ø\u0000\u0000\u0000\u0014\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001]\u0007\u0000\u0000xl/sharedStrings.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]³×l\u001a\u0002\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0018\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001g\b\u0000\u0000xl/embeddings/ichki.xlsxPK\u0005\u0006\u0000\u0000\u0000\u0000\u0006\u0000\u0006\u0000\u0001\u0000\u0000\b\u0000\u0000\u0000\u0000"
+     }
+    ],
+    [
+     "word/embeddings/boshqa.xlsx",
+     {
+      "latin1": "PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]ó5\u001føU\u0002\u0000\u0000U\u0002\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]·\u001ci^_\u0001\u0000\u0000_\u0001\u0000\u0000\u000f\u0000\u0000\u0000xl/workbook.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"ÐÐ¸ÑÑ1\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS],úÄ´*\u0001\u0000\u0000*\u0001\u0000\u0000\u001a\u0000\u0000\u0000xl/_rels/workbook.xml.rels<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]íd³\u0001\u0000\u0000³\u0001\u0000\u0000\u0018\u0000\u0000\u0000xl/worksheets/sheet1.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Ð¢Ð¾ÑÐºÐµÐ½Ñ\")+COUNTIF(A:A,\"Ð¢Ð¾Ñ*\")</f><v>2</v></c></row></sheetData></worksheet>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS](JØ\u0000\u0000\u0000Ø\u0000\u0000\u0000\u0014\u0000\u0000\u0000xl/sharedStrings.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"2\" uniqueCount=\"2\"><si><t>Ð¢Ð¾ÑÐºÐµÐ½Ñ</t></si><si><t>ÒÐ°ÑÑÐ¸</t></si></sst>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]³×l\u001a\u0002\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0018\u0000\u0000\u0000xl/embeddings/ichki.xlsxPKPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]ó5\u001føU\u0002\u0000\u0000U\u0002\u0000\u0000\u0013\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000[Content_Types].xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]·\u001ci^_\u0001\u0000\u0000_\u0001\u0000\u0000\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0000\u0000xl/workbook.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS],úÄ´*\u0001\u0000\u0000*\u0001\u0000\u0000\u001a\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0012\u0004\u0000\u0000xl/_rels/workbook.xml.relsPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]íd³\u0001\u0000\u0000³\u0001\u0000\u0000\u0018\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001t\u0005\u0000\u0000xl/worksheets/sheet1.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS](JØ\u0000\u0000\u0000Ø\u0000\u0000\u0000\u0014\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001]\u0007\u0000\u0000xl/sharedStrings.xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]³×l\u001a\u0002\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0018\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001g\b\u0000\u0000xl/embeddings/ichki.xlsxPK\u0005\u0006\u0000\u0000\u0000\u0000\u0006\u0000\u0006\u0000\u0001\u0000\u0000\b\u0000\u0000\u0000\u0000"
+     }
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml",
+     "word/charts/chart1.xml",
+     "word/embeddings/Microsoft_Excel_Worksheet.xlsx"
+    ],
+    "paragraphs": 3,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/Microsoft_Excel_Worksheet.xlsx/xl/embeddings/ichki.xlsx"
+     },
+     {
+      "code": "sheet-name",
+      "part": "word/embeddings/Microsoft_Excel_Worksheet.xlsx/xl/workbook.xml",
+      "sheet": "Лист1"
+     },
+     {
+      "code": "formula-text",
+      "part": "word/embeddings/Microsoft_Excel_Worksheet.xlsx/xl/worksheets/sheet1.xml",
+      "sheet": "Лист1",
+      "texts": [
+       "Тош*"
+      ]
+     },
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/boshqa.xlsx"
+     }
+    ]
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Şaharlar</w:t></w:r></w:p></w:body></w:document>",
+    "word/charts/chart1.xml": "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Toşkent</c:v></c:pt><c:pt idx=\"1\"><c:v>Qarşi</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>",
+    "word/embeddings/Microsoft_Excel_Worksheet.xlsx": {
+     "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>",
+     "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист1\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+     "xl/_rels/workbook.xml.rels": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>",
+     "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Toşkent\")+COUNTIF(A:A,\"Тош*\")</f><v>2</v></c></row></sheetData></worksheet>",
+     "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"2\" uniqueCount=\"2\"><si><t>Toşkent</t></si><si><t>Qarşi</t></si></sst>",
+     "xl/embeddings/ichki.xlsx": "PK"
+    }
+   }
+  },
+  {
+   "id": "docx-chart-not-a-workbook",
+   "about": "the workbook of a chart cannot be read",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/charts/chart1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Шаҳарлар</w:t></w:r></w:p></w:body></w:document>"
+    ],
+    [
+     "word/charts/chart1.xml",
+     "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Тошкент</c:v></c:pt><c:pt idx=\"1\"><c:v>Қарши</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>"
+    ],
+    [
+     "word/charts/_rels/chart1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/Microsoft_Excel_Worksheet.xlsx\"/><Relationship Id=\"rId4\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/yoq.xlsx\"/></Relationships>"
+    ],
+    [
+     "word/embeddings/Microsoft_Excel_Worksheet.xlsx",
+     {
+      "latin1": "PK\u0003\u0004"
+     }
+    ],
+    [
+     "word/embeddings/boshqa.xlsx",
+     {
+      "latin1": "PK\u0003\u0004"
+     }
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml",
+     "word/charts/chart1.xml"
+    ],
+    "paragraphs": 3,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/Microsoft_Excel_Worksheet.xlsx"
+     },
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/boshqa.xlsx"
+     }
+    ]
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Şaharlar</w:t></w:r></w:p></w:body></w:document>",
+    "word/charts/chart1.xml": "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Toşkent</c:v></c:pt><c:pt idx=\"1\"><c:v>Qarşi</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>"
+   }
+  },
+  {
+   "id": "docx-chart-document",
+   "about": "the workbook of a chart is a document",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/charts/chart1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Шаҳарлар</w:t></w:r></w:p></w:body></w:document>"
+    ],
+    [
+     "word/charts/chart1.xml",
+     "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Тошкент</c:v></c:pt><c:pt idx=\"1\"><c:v>Қарши</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>"
+    ],
+    [
+     "word/charts/_rels/chart1.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/Microsoft_Excel_Worksheet.xlsx\"/><Relationship Id=\"rId4\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/package\" Target=\"../embeddings/yoq.xlsx\"/></Relationships>"
+    ],
+    [
+     "word/embeddings/Microsoft_Excel_Worksheet.xlsx",
+     {
+      "latin1": "PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]È%\u000bFá\u0001\u0000\u0000á\u0001\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]°\u000e5è\u0000\u0000\u0000è\u0000\u0000\u0000\u0011\u0000\u0000\u0000word/document.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ÐÐ°ÑÐ½</w:t></w:r></w:p></w:body></w:document>PK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]È%\u000bFá\u0001\u0000\u0000á\u0001\u0000\u0000\u0013\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000[Content_Types].xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]°\u000e5è\u0000\u0000\u0000è\u0000\u0000\u0000\u0011\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0012\u0002\u0000\u0000word/document.xmlPK\u0005\u0006\u0000\u0000\u0000\u0000\u0002\u0000\u0002\u0000\u0000\u0000\u0000)\u0003\u0000\u0000\u0000\u0000"
+     }
+    ],
+    [
+     "word/embeddings/boshqa.xlsx",
+     {
+      "latin1": "PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]È%\u000bFá\u0001\u0000\u0000á\u0001\u0000\u0000\u0013\u0000\u0000\u0000[Content_Types].xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>PK\u0003\u0004\u0014\u0000\u0000\u0000\u0000\u0000ÀS]°\u000e5è\u0000\u0000\u0000è\u0000\u0000\u0000\u0011\u0000\u0000\u0000word/document.xml<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ÐÐ°ÑÐ½</w:t></w:r></w:p></w:body></w:document>PK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]È%\u000bFá\u0001\u0000\u0000á\u0001\u0000\u0000\u0013\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000[Content_Types].xmlPK\u0001\u0002\u0014\u0003\u0014\u0000\u0000\u0000\u0000\u0000ÀS]°\u000e5è\u0000\u0000\u0000è\u0000\u0000\u0000\u0011\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0012\u0002\u0000\u0000word/document.xmlPK\u0005\u0006\u0000\u0000\u0000\u0000\u0002\u0000\u0002\u0000\u0000\u0000\u0000)\u0003\u0000\u0000\u0000\u0000"
+     }
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml",
+     "word/charts/chart1.xml"
+    ],
+    "paragraphs": 3,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/Microsoft_Excel_Worksheet.xlsx"
+     },
+     {
+      "code": "embedded-file",
+      "part": "word/embeddings/boshqa.xlsx"
+     }
+    ]
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Şaharlar</w:t></w:r></w:p></w:body></w:document>",
+    "word/charts/chart1.xml": "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><c:chart><c:ser><c:cat><c:strRef><c:f>Лист1!$A$1:$A$2</c:f><c:strCache><c:pt idx=\"0\"><c:v>Toşkent</c:v></c:pt><c:pt idx=\"1\"><c:v>Qarşi</c:v></c:pt></c:strCache></c:strRef></c:cat></c:ser></c:chart><c:externalData r:id=\"rId3\"/></c:chartSpace>"
+   }
+  },
+  {
+   "id": "ods-cells",
+   "about": "an ODF spreadsheet",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.spreadsheet"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:automatic-styles><style:style style:name=\"ce1\"><style:map style:condition=\"cell-content()=&quot;Қарши&quot;\"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:content-validations><table:content-validation table:name=\"v1\" table:condition=\"of:cell-content-is-in-list(&quot;Ҳа&quot;;&quot;Йўқ&quot;)\"><table:help-message table:title=\"Танланг\"><text:p>Рўйхатдан танланг</text:p></table:help-message><table:error-message table:title=\"Хато\"/></table:content-validation><table:content-validation table:name=\"v2\" table:condition=\"of:cell-content()=&quot;Тошкент&quot;\"/></table:content-validations><table:table table:name=\"Ҳисобот\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Тош<text:span>кент</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Биринчи</text:p><text:p>шаҳар</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Қарши<text:s text:c=\"2\"/>шаҳри<text:tab/>бор</text:p></table:table-cell><table:table-cell office:value-type=\"string\" office:string-value=\"Қарши\"><text:p>Қарши</text:p></table:table-cell><table:table-cell office:value-type=\"date\" office:date-value=\"2026-12-24\"><text:p>24 декабрь 2026</text:p></table:table-cell><table:table-cell office:value-type=\"float\" office:value=\"12\"><text:p>12 минг</text:p></table:table-cell><table:table-cell table:number-columns-repeated=\"3\"/><table:table-cell office:value-type=\"string\"><office:annotation><dc:creator>Ғани</dc:creator><text:p>Изоҳ матни</text:p></office:annotation><text:p>Чирчиқ</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell table:formula=\"of:=COUNTIF([$'Ҳисо&quot;бот'.A1:.A9];&quot;Тошкент&quot;)\" office:value-type=\"float\" office:value=\"2\"><text:p>2</text:p></table:table-cell><table:table-cell table:formula=\"of:=IF([.A1]=&quot;Қарши&quot;;&quot;Ҳа&quot;;&quot;Йўқ&quot;)\" office:value-type=\"string\" office:string-value=\"Ҳа\"><text:p>Ҳа</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.A9];&quot;Тош.*&quot;)+LEN(TEXT([.A1];&quot;йил&quot;))\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell><table:table-cell table:formula=\"of:=INDIRECT(&quot;Ҳисобот&quot;)\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell></table:table-row><table:shapes><draw:frame><draw:text-box><text:p>Шакл матни</text:p></draw:text-box><svg:desc>Харита</svg:desc></draw:frame></table:shapes></table:table><calcext:conditional-formats><calcext:conditional-format><calcext:condition calcext:value=\"=&quot;Тошкент&quot;\"/><calcext:condition calcext:value=\"begins-with(&quot;Тош&quot;)\"/></calcext:conditional-format></calcext:conditional-formats><table:named-expressions><table:named-range table:name=\"Рўйхат\" table:cell-range-address=\"$Ҳисобот.$A$1\"/><table:named-expression table:name=\"пойтахт\" table:expression=\"of:=&quot;Тошкент&quot;\"/></table:named-expressions><table:database-ranges><table:database-range><table:filter><table:filter-and><table:filter-condition table:field-number=\"0\" table:value=\"Тошкент\" table:operator=\"=\"><table:filter-set-item table:value=\"Қарши\"/></table:filter-condition><table:filter-condition table:value=\"Тош\"/></table:filter-and></table:filter></table:database-range></table:database-ranges><table:data-pilot-tables><table:data-pilot-table table:name=\"Жадвал1\"><table:data-pilot-field table:source-field-name=\"Қарши\"><table:data-pilot-level><table:data-pilot-members><table:data-pilot-member table:name=\"Тошкент\"/></table:data-pilot-members></table:data-pilot-level></table:data-pilot-field></table:data-pilot-table></table:data-pilot-tables></office:spreadsheet></office:body></office:document-content>"
+    ],
+    [
+     "styles.xml",
+     "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:styles><style:style style:name=\"Оддий\"><style:map style:condition=\"cell-content()=&quot;Тошкент&quot;\" style:apply-style-name=\"Оддий\"/></style:style></office:styles><office:master-styles><style:master-page><style:header><style:region-left><text:p>Варақ: <text:sheet-name>Ҳисобот</text:sheet-name></text:p></style:region-left></style:header></style:master-page></office:master-styles></office:document-styles>"
+    ],
+    [
+     "Object 1/content.xml",
+     "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:chart><chart:chart xmlns:chart=\"urn:oasis:names:tc:opendocument:xmlns:chart:1.0\"><chart:title><text:p>Шаҳарлар</text:p></chart:title><table:table table:name=\"local-table\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Тошкент</text:p></table:table-cell></table:table-row></table:table></chart:chart></office:chart></office:body></office:document-content>"
+    ],
+    [
+     "Object 2/content.xml",
+     "<office:document-content/>"
+    ],
+    [
+     "META-INF/manifest.xml",
+     "<manifest:manifest xmlns:manifest=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\"><manifest:file-entry manifest:full-path=\"Object 1/\" manifest:media-type=\"application/vnd.oasis.opendocument.chart\"/><manifest:file-entry manifest:full-path=\"Object 2/\" manifest:media-type=\"application/vnd.oasis.opendocument.text\"/></manifest:manifest>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "ods",
+    "parts": [
+     "content.xml",
+     "styles.xml",
+     "Object 1/content.xml"
+    ],
+    "paragraphs": 15,
+    "words": 21,
+    "changed": 21,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "Object 2/content.xml"
+     },
+     {
+      "code": "sheet-name",
+      "part": "content.xml",
+      "sheet": "Ҳисобот"
+     },
+     {
+      "code": "formula-text",
+      "part": "content.xml",
+      "texts": [
+       "Тош.*",
+       "INDIRECT",
+       "Ҳисобот",
+       "Тош"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:automatic-styles><style:style style:name=\"ce1\"><style:map style:condition=\"cell-content()=&quot;Qarşi&quot;\"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:content-validations><table:content-validation table:name=\"v1\" table:condition=\"of:cell-content-is-in-list(&quot;Ha&quot;;&quot;Yöq&quot;)\"><table:help-message table:title=\"Tanlang\"><text:p>Röyxatdan tanlang</text:p></table:help-message><table:error-message table:title=\"Xato\"/></table:content-validation><table:content-validation table:name=\"v2\" table:condition=\"of:cell-content()=&quot;Toşkent&quot;\"/></table:content-validations><table:table table:name=\"Ҳисобот\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Toş<text:span>kent</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Birinçi</text:p><text:p>şahar</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Qarşi<text:s text:c=\"2\"/>şahri<text:tab/>bor</text:p></table:table-cell><table:table-cell office:value-type=\"string\" office:string-value=\"Qarşi\"><text:p>Qarşi</text:p></table:table-cell><table:table-cell office:value-type=\"date\" office:date-value=\"2026-12-24\"><text:p>24 декабрь 2026</text:p></table:table-cell><table:table-cell office:value-type=\"float\" office:value=\"12\"><text:p>12 минг</text:p></table:table-cell><table:table-cell table:number-columns-repeated=\"3\"/><table:table-cell office:value-type=\"string\"><office:annotation><dc:creator>Ғани</dc:creator><text:p>Izoh matni</text:p></office:annotation><text:p>Çirçiq</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell table:formula=\"of:=COUNTIF([$'Ҳисо&quot;бот'.A1:.A9];&quot;Toşkent&quot;)\" office:value-type=\"float\" office:value=\"2\"><text:p>2</text:p></table:table-cell><table:table-cell table:formula=\"of:=IF([.A1]=&quot;Qarşi&quot;;&quot;Ha&quot;;&quot;Yöq&quot;)\" office:value-type=\"string\" office:string-value=\"Ha\"><text:p>Ha</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.A9];&quot;Тош.*&quot;)+LEN(TEXT([.A1];&quot;йил&quot;))\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell><table:table-cell table:formula=\"of:=INDIRECT(&quot;Ҳисобот&quot;)\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell></table:table-row><table:shapes><draw:frame><draw:text-box><text:p>Şakl matni</text:p></draw:text-box><svg:desc>Xarita</svg:desc></draw:frame></table:shapes></table:table><calcext:conditional-formats><calcext:conditional-format><calcext:condition calcext:value=\"=&quot;Toşkent&quot;\"/><calcext:condition calcext:value=\"begins-with(&quot;Тош&quot;)\"/></calcext:conditional-format></calcext:conditional-formats><table:named-expressions><table:named-range table:name=\"Рўйхат\" table:cell-range-address=\"$Ҳисобот.$A$1\"/><table:named-expression table:name=\"пойтахт\" table:expression=\"of:=&quot;Toşkent&quot;\"/></table:named-expressions><table:database-ranges><table:database-range><table:filter><table:filter-and><table:filter-condition table:field-number=\"0\" table:value=\"Toşkent\" table:operator=\"=\"><table:filter-set-item table:value=\"Qarşi\"/></table:filter-condition><table:filter-condition table:value=\"Тош\"/></table:filter-and></table:filter></table:database-range></table:database-ranges><table:data-pilot-tables><table:data-pilot-table table:name=\"Жадвал1\"><table:data-pilot-field table:source-field-name=\"Qarşi\"><table:data-pilot-level><table:data-pilot-members><table:data-pilot-member table:name=\"Toşkent\"/></table:data-pilot-members></table:data-pilot-level></table:data-pilot-field></table:data-pilot-table></table:data-pilot-tables></office:spreadsheet></office:body></office:document-content>",
+    "styles.xml": "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:styles><style:style style:name=\"Оддий\"><style:map style:condition=\"cell-content()=&quot;Toşkent&quot;\" style:apply-style-name=\"Оддий\"/></style:style></office:styles><office:master-styles><style:master-page><style:header><style:region-left><text:p>Varaq: <text:sheet-name>Ҳисобот</text:sheet-name></text:p></style:region-left></style:header></style:master-page></office:master-styles></office:document-styles>",
+    "Object 1/content.xml": "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:chart><chart:chart xmlns:chart=\"urn:oasis:names:tc:opendocument:xmlns:chart:1.0\"><chart:title><text:p>Şaharlar</text:p></chart:title><table:table table:name=\"local-table\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Toşkent</text:p></table:table-cell></table:table-row></table:table></chart:chart></office:chart></office:body></office:document-content>"
+   }
+  },
+  {
+   "id": "ods-cells-1995",
+   "about": "the same to latin_1995",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.spreadsheet"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:automatic-styles><style:style style:name=\"ce1\"><style:map style:condition=\"cell-content()=&quot;Қарши&quot;\"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:content-validations><table:content-validation table:name=\"v1\" table:condition=\"of:cell-content-is-in-list(&quot;Ҳа&quot;;&quot;Йўқ&quot;)\"><table:help-message table:title=\"Танланг\"><text:p>Рўйхатдан танланг</text:p></table:help-message><table:error-message table:title=\"Хато\"/></table:content-validation><table:content-validation table:name=\"v2\" table:condition=\"of:cell-content()=&quot;Тошкент&quot;\"/></table:content-validations><table:table table:name=\"Ҳисобот\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Тош<text:span>кент</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Биринчи</text:p><text:p>шаҳар</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Қарши<text:s text:c=\"2\"/>шаҳри<text:tab/>бор</text:p></table:table-cell><table:table-cell office:value-type=\"string\" office:string-value=\"Қарши\"><text:p>Қарши</text:p></table:table-cell><table:table-cell office:value-type=\"date\" office:date-value=\"2026-12-24\"><text:p>24 декабрь 2026</text:p></table:table-cell><table:table-cell office:value-type=\"float\" office:value=\"12\"><text:p>12 минг</text:p></table:table-cell><table:table-cell table:number-columns-repeated=\"3\"/><table:table-cell office:value-type=\"string\"><office:annotation><dc:creator>Ғани</dc:creator><text:p>Изоҳ матни</text:p></office:annotation><text:p>Чирчиқ</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell table:formula=\"of:=COUNTIF([$'Ҳисо&quot;бот'.A1:.A9];&quot;Тошкент&quot;)\" office:value-type=\"float\" office:value=\"2\"><text:p>2</text:p></table:table-cell><table:table-cell table:formula=\"of:=IF([.A1]=&quot;Қарши&quot;;&quot;Ҳа&quot;;&quot;Йўқ&quot;)\" office:value-type=\"string\" office:string-value=\"Ҳа\"><text:p>Ҳа</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.A9];&quot;Тош.*&quot;)+LEN(TEXT([.A1];&quot;йил&quot;))\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell><table:table-cell table:formula=\"of:=INDIRECT(&quot;Ҳисобот&quot;)\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell></table:table-row><table:shapes><draw:frame><draw:text-box><text:p>Шакл матни</text:p></draw:text-box><svg:desc>Харита</svg:desc></draw:frame></table:shapes></table:table><calcext:conditional-formats><calcext:conditional-format><calcext:condition calcext:value=\"=&quot;Тошкент&quot;\"/><calcext:condition calcext:value=\"begins-with(&quot;Тош&quot;)\"/></calcext:conditional-format></calcext:conditional-formats><table:named-expressions><table:named-range table:name=\"Рўйхат\" table:cell-range-address=\"$Ҳисобот.$A$1\"/><table:named-expression table:name=\"пойтахт\" table:expression=\"of:=&quot;Тошкент&quot;\"/></table:named-expressions><table:database-ranges><table:database-range><table:filter><table:filter-and><table:filter-condition table:field-number=\"0\" table:value=\"Тошкент\" table:operator=\"=\"><table:filter-set-item table:value=\"Қарши\"/></table:filter-condition><table:filter-condition table:value=\"Тош\"/></table:filter-and></table:filter></table:database-range></table:database-ranges><table:data-pilot-tables><table:data-pilot-table table:name=\"Жадвал1\"><table:data-pilot-field table:source-field-name=\"Қарши\"><table:data-pilot-level><table:data-pilot-members><table:data-pilot-member table:name=\"Тошкент\"/></table:data-pilot-members></table:data-pilot-level></table:data-pilot-field></table:data-pilot-table></table:data-pilot-tables></office:spreadsheet></office:body></office:document-content>"
+    ],
+    [
+     "styles.xml",
+     "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:styles><style:style style:name=\"Оддий\"><style:map style:condition=\"cell-content()=&quot;Тошкент&quot;\" style:apply-style-name=\"Оддий\"/></style:style></office:styles><office:master-styles><style:master-page><style:header><style:region-left><text:p>Варақ: <text:sheet-name>Ҳисобот</text:sheet-name></text:p></style:region-left></style:header></style:master-page></office:master-styles></office:document-styles>"
+    ],
+    [
+     "Object 1/content.xml",
+     "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:chart><chart:chart xmlns:chart=\"urn:oasis:names:tc:opendocument:xmlns:chart:1.0\"><chart:title><text:p>Шаҳарлар</text:p></chart:title><table:table table:name=\"local-table\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Тошкент</text:p></table:table-cell></table:table-row></table:table></chart:chart></office:chart></office:body></office:document-content>"
+    ],
+    [
+     "Object 2/content.xml",
+     "<office:document-content/>"
+    ],
+    [
+     "META-INF/manifest.xml",
+     "<manifest:manifest xmlns:manifest=\"urn:oasis:names:tc:opendocument:xmlns:manifest:1.0\"><manifest:file-entry manifest:full-path=\"Object 1/\" manifest:media-type=\"application/vnd.oasis.opendocument.chart\"/><manifest:file-entry manifest:full-path=\"Object 2/\" manifest:media-type=\"application/vnd.oasis.opendocument.text\"/></manifest:manifest>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_1995",
+   "options": {},
+   "report": {
+    "format": "ods",
+    "parts": [
+     "content.xml",
+     "styles.xml",
+     "Object 1/content.xml"
+    ],
+    "paragraphs": 15,
+    "words": 21,
+    "changed": 21,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "embedded-file",
+      "part": "Object 2/content.xml"
+     },
+     {
+      "code": "sheet-name",
+      "part": "content.xml",
+      "sheet": "Ҳисобот"
+     },
+     {
+      "code": "formula-text",
+      "part": "content.xml",
+      "texts": [
+       "Тош.*",
+       "INDIRECT",
+       "Ҳисобот",
+       "Тош"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:automatic-styles><style:style style:name=\"ce1\"><style:map style:condition=\"cell-content()=&quot;Qarshi&quot;\"/></style:style></office:automatic-styles><office:body><office:spreadsheet><table:content-validations><table:content-validation table:name=\"v1\" table:condition=\"of:cell-content-is-in-list(&quot;Ha&quot;;&quot;Yoʻq&quot;)\"><table:help-message table:title=\"Tanlang\"><text:p>Roʻyxatdan tanlang</text:p></table:help-message><table:error-message table:title=\"Xato\"/></table:content-validation><table:content-validation table:name=\"v2\" table:condition=\"of:cell-content()=&quot;Toshkent&quot;\"/></table:content-validations><table:table table:name=\"Ҳисобот\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Tosh<text:span>kent</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Birinchi</text:p><text:p>shahar</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Qarshi<text:s text:c=\"2\"/>shahri<text:tab/>bor</text:p></table:table-cell><table:table-cell office:value-type=\"string\" office:string-value=\"Qarshi\"><text:p>Qarshi</text:p></table:table-cell><table:table-cell office:value-type=\"date\" office:date-value=\"2026-12-24\"><text:p>24 декабрь 2026</text:p></table:table-cell><table:table-cell office:value-type=\"float\" office:value=\"12\"><text:p>12 минг</text:p></table:table-cell><table:table-cell table:number-columns-repeated=\"3\"/><table:table-cell office:value-type=\"string\"><office:annotation><dc:creator>Ғани</dc:creator><text:p>Izoh matni</text:p></office:annotation><text:p>Chirchiq</text:p></table:table-cell><table:covered-table-cell/></table:table-row><table:table-row><table:table-cell table:formula=\"of:=COUNTIF([$'Ҳисо&quot;бот'.A1:.A9];&quot;Toshkent&quot;)\" office:value-type=\"float\" office:value=\"2\"><text:p>2</text:p></table:table-cell><table:table-cell table:formula=\"of:=IF([.A1]=&quot;Qarshi&quot;;&quot;Ha&quot;;&quot;Yoʻq&quot;)\" office:value-type=\"string\" office:string-value=\"Ha\"><text:p>Ha</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.A9];&quot;Тош.*&quot;)+LEN(TEXT([.A1];&quot;йил&quot;))\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell><table:table-cell table:formula=\"of:=INDIRECT(&quot;Ҳисобот&quot;)\" office:value-type=\"float\" office:value=\"0\"><text:p>0</text:p></table:table-cell></table:table-row><table:shapes><draw:frame><draw:text-box><text:p>Shakl matni</text:p></draw:text-box><svg:desc>Xarita</svg:desc></draw:frame></table:shapes></table:table><calcext:conditional-formats><calcext:conditional-format><calcext:condition calcext:value=\"=&quot;Toshkent&quot;\"/><calcext:condition calcext:value=\"begins-with(&quot;Тош&quot;)\"/></calcext:conditional-format></calcext:conditional-formats><table:named-expressions><table:named-range table:name=\"Рўйхат\" table:cell-range-address=\"$Ҳисобот.$A$1\"/><table:named-expression table:name=\"пойтахт\" table:expression=\"of:=&quot;Toshkent&quot;\"/></table:named-expressions><table:database-ranges><table:database-range><table:filter><table:filter-and><table:filter-condition table:field-number=\"0\" table:value=\"Toshkent\" table:operator=\"=\"><table:filter-set-item table:value=\"Qarshi\"/></table:filter-condition><table:filter-condition table:value=\"Тош\"/></table:filter-and></table:filter></table:database-range></table:database-ranges><table:data-pilot-tables><table:data-pilot-table table:name=\"Жадвал1\"><table:data-pilot-field table:source-field-name=\"Qarshi\"><table:data-pilot-level><table:data-pilot-members><table:data-pilot-member table:name=\"Toshkent\"/></table:data-pilot-members></table:data-pilot-level></table:data-pilot-field></table:data-pilot-table></table:data-pilot-tables></office:spreadsheet></office:body></office:document-content>",
+    "styles.xml": "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:styles><style:style style:name=\"Оддий\"><style:map style:condition=\"cell-content()=&quot;Toshkent&quot;\" style:apply-style-name=\"Оддий\"/></style:style></office:styles><office:master-styles><style:master-page><style:header><style:region-left><text:p>Varaq: <text:sheet-name>Ҳисобот</text:sheet-name></text:p></style:region-left></style:header></style:master-page></office:master-styles></office:document-styles>",
+    "Object 1/content.xml": "<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:chart><chart:chart xmlns:chart=\"urn:oasis:names:tc:opendocument:xmlns:chart:1.0\"><chart:title><text:p>Shaharlar</text:p></chart:title><table:table table:name=\"local-table\"><table:table-row><table:table-cell office:value-type=\"string\"><text:p>Toshkent</text:p></table:table-cell></table:table-row></table:table></chart:chart></office:chart></office:body></office:document-content>"
    }
   }
  ]

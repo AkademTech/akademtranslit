@@ -40,6 +40,7 @@ from akademtranslit.documents import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import workbook_samples  # noqa: E402
 from document_samples import MC, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -48,7 +49,7 @@ GOOD = [sample for sample in SAMPLES if not sample.id.startswith(("bad-", "other
 REFUSED = {
     "bad-doctype": "damaged", "bad-tags": "damaged", "bad-end": "damaged", "bad-roots": "damaged",
     "bad-attribute": "damaged", "bad-reference": "damaged", "bad-character": "damaged", "bad-quote": "damaged", "bad-styles": "damaged",
-    "bad-main": "damaged", "bad-odt": "damaged", "other-xlsx": "unsupported-format", "other-ods": "unsupported-format",
+    "bad-main": "damaged", "bad-odt": "damaged", "other-xlsb": "unsupported-format", "other-odg": "unsupported-format",
     "other-zip": "unsupported-format", "other-password": "encrypted",
 }
 
@@ -515,7 +516,8 @@ def test_the_report():
     latin = packed(docx(p("Kons", "titutsiya va konstitutsiya") + p("'bog'")))
     assert convert_document(latin, target="cyrillic", lexicon=False).report["ambiguous"] == {
         "Konstitutsiya": 1, "konstitutsiya": 1, "bog'": 1}
-    assert {warning["code"] for sample in GOOD for warning in converted(sample).report["warnings"]} == set(WARNINGS)
+    given = {warning["code"] for sample in GOOD + workbook_samples.SAMPLES for warning in converted(sample).report["warnings"]}
+    assert given == set(WARNINGS)
 
 
 def test_skip_english_is_on_by_default():
@@ -553,10 +555,11 @@ def test_the_arguments_are_read_as_convert_reads_them():
 
 
 def test_document_format():
-    assert {document_format(packed(sample.parts)) for sample in GOOD} == set(FORMATS)
-    for sample in GOOD:
+    good = GOOD + workbook_samples.SAMPLES
+    assert {document_format(packed(sample.parts)) for sample in good} == set(FORMATS)
+    for sample in good:
         assert document_format(packed(sample.parts)) == sample.id[:sample.id.index("-")]
-    for name in ("other-xlsx", "other-ods", "other-zip", "other-password", "bad-main", "bad-odt"):
+    for name in ("other-xlsb", "other-odg", "other-zip", "other-password", "bad-main", "bad-odt"):
         assert document_format(packed(BY_ID[name].parts)) is None
     for data in (b"", b"Matn", b"PK\x03\x04", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", b"%PDF-1.7"):
         assert document_format(data) is None
@@ -566,7 +569,9 @@ def test_document_format():
     ("application/vnd.ms-word.document.macroEnabled.main+xml", "docx"),
     ("application/vnd.openxmlformats-officedocument.wordprocessingml.template.main+xml", "docx"),
     ("application/vnd.openxmlformats-officedocument.presentationml.slideshow.main+xml", "pptx"),
-    ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml", None),
+    ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml", "xlsx"),
+    ("application/vnd.ms-excel.sheet.macroEnabled.main+xml", "xlsx"),
+    ("application/vnd.ms-excel.sheet.binary.macroEnabled.main", None),
 ))
 def test_documents_with_macros_and_templates(main, kind):
     types = (
@@ -583,7 +588,7 @@ def test_the_module_is_not_loaded_by_the_package(tmp_path):
     script = tmp_path / "loaded.py"
     script.write_text(
         f"import sys\nsys.path.insert(0, {str(REPO / 'src')!r})\nimport akademtranslit\n"
-        "print([m for m in ('documents', 'archive', 'markup') if 'akademtranslit.' + m in sys.modules])\n",
+        "print([m for m in ('documents', 'archive', 'markup', 'parts', 'spreadsheets') if 'akademtranslit.' + m in sys.modules])\n",
         encoding="utf-8",
     )
     done = subprocess.run([sys.executable, "-B", "-I", str(script)], capture_output=True, text=True, check=True)

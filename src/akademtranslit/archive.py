@@ -1,8 +1,8 @@
 """The ZIP file of a document, read and written in memory (0.11.0).
 
-:mod:`akademtranslit.documents` uses it for DOCX, PPTX, ODT and ODP, which
-are ZIP files. Written here and not with :mod:`zipfile` for three reasons: an
-entry that does not change keeps its compressed bytes as they were; every
+:mod:`akademtranslit.documents` uses it for DOCX, PPTX, XLSX, ODT, ODP and
+ODS, which are ZIP files. Written here and not with :mod:`zipfile` for three
+reasons: an entry that does not change keeps its compressed bytes as they were; every
 fault of a file is a :class:`DocumentError` with a code, never another
 exception; and the JavaScript port (``archive.js``) has the same rules, so
 the two take and refuse the same files.
@@ -29,13 +29,13 @@ class DocumentError(ValueError):
     not convert. ``code`` says why:
 
     ``not-a-document``
-        not a ZIP file, so none of the four formats;
+        not a ZIP file, so none of the formats;
     ``old-format``
-        an OLE file: ``.doc`` or ``.ppt``, or a DOCX or PPTX with a password;
+        an OLE file: ``.doc``, ``.xls`` or ``.ppt``, or a DOCX, XLSX or PPTX with a password;
     ``encrypted``
         an encrypted entry, or an ODF document with a password;
     ``unsupported-format``
-        another ZIP file (``.xlsx``, ``.ods``), or a ZIP64 one;
+        another ZIP file (``.xlsb``, ``.epub``), or a ZIP64 one;
     ``damaged``
         a broken ZIP file, or a part that is not well-formed XML or has a
         ``<!DOCTYPE``;
@@ -122,10 +122,10 @@ def read_archive(data: bytes, max_unpacked: int) -> list:
     with the sum of the sizes the archive gives."""
     if data[:4] == _OLE:
         raise DocumentError(
-            "old-format", "an OLE file: an old .doc or .ppt, or a document with a password; save it as DOCX or PPTX"
+            "old-format", "an OLE file: an old .doc, .xls or .ppt, or a document with a password; save it as DOCX, XLSX or PPTX"
         )
     if data[:4] not in (_LOCAL, _END):
-        raise DocumentError("not-a-document", "not a DOCX, PPTX, ODT or ODP file")
+        raise DocumentError("not-a-document", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file")
     end = _end_record(data)
     count, length, first = _number(data, end + 10, 2), _number(data, end + 12, 4), _number(data, end + 16, 4)
     if count == 0xFFFF or length == 0xFFFFFFFF or first == 0xFFFFFFFF:

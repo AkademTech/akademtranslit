@@ -21,6 +21,7 @@ from akademtranslit.documents import convert_document
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import workbook_samples  # noqa: E402
 from document_samples import docx, p  # noqa: E402
 
 SAMPLE = "Oʻzbekiston Respublikasi\nToshkent shahri, Isʼhoq va MChJning\nma'no https://shahar.uz\n"
@@ -375,6 +376,22 @@ def test_document_writes_the_report_to_standard_error(run, document, tmp_path):
         "  embedded-file: word/embeddings/a\\x1b[2J.bin\n  macro: word/vbaProject.bin\n"
     )
     assert warning.startswith("'uz-Latn' names no orthography")
+
+
+def test_a_workbook(run, tmp_path):
+    """A warning with the sheet and the texts it is about (0.12.0)."""
+    book = workbook_samples.xlsx(
+        workbook_samples.workbook("Варақ"),
+        [workbook_samples.sheet(workbook_samples.cells(0) + workbook_samples.formula("B1", 'COUNTIF(A:A,"Тош*")+COUNTIF(A:A,"Қар*")', "1"))],
+        workbook_samples.shared("Тошкент"),
+    )
+    source = tmp_path / "in.xlsx"
+    source.write_bytes(workbook_samples.zipped(book))
+    assert run(["document", str(source), str(tmp_path / "out.xlsx")]) == (
+        0, "",
+        "format: xlsx\nwords: 1\nchanged: 1\nambiguous: 0\nwarnings: 2\n  sheet-name: xl/workbook.xml (Варақ)\n"
+        "  formula-text: xl/worksheets/sheet1.xml (Варақ): Тош*, Қар*\n",
+    )
 
 
 def test_document_does_not_write_over_a_file(run, document, tmp_path):

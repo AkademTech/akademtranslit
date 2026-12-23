@@ -1,4 +1,4 @@
-// Type declarations for akademtranslit/documents (0.11.0). Written by hand;
+// Type declarations for akademtranslit/documents (0.11.0, the workbooks 0.12.0). Written by hand;
 // test/documents.test.js checks that every export is here.
 
 import type {
@@ -12,7 +12,7 @@ import type {
 } from "./index.js";
 
 /** The formats of convertDocument(). A document with macros, a template and a slide show have the format of the document they are. */
-export type DocumentFormat = "docx" | "pptx" | "odt" | "odp";
+export type DocumentFormat = "docx" | "pptx" | "odt" | "odp" | "xlsx" | "ods";
 
 /** Why a file is not converted (Python's DocumentError.code). */
 export type DocumentErrorCode =
@@ -27,14 +27,29 @@ export type DocumentErrorCode =
  * What to tell the reader of the converted document: macros; a digital
  * signature, no longer valid; a file in the document, not converted; a part
  * in another encoding, left as it is; a control bound to data that is not
- * converted.
+ * converted. Of a workbook (0.12.0): texts in formulas, filters and rules that
+ * no cell has whole, left as they are; the name of a sheet that the target
+ * would write another way, left as it is; texts that stay in all of the
+ * workbook, since two names would become one or the text too long.
  */
-export type DocumentWarningCode = "macro" | "signature" | "embedded-file" | "not-utf-8" | "data-binding";
+export type DocumentWarningCode =
+  | "macro"
+  | "signature"
+  | "embedded-file"
+  | "not-utf-8"
+  | "data-binding"
+  | "formula-text"
+  | "sheet-name"
+  | "kept-text";
 
 /** A warning, and the name of the part it is about. */
 export interface DocumentWarning {
   code: DocumentWarningCode;
   part: string;
+  /** The name of the sheet that the part is, or is on, where it is known (0.12.0). */
+  sheet?: string;
+  /** The first ten texts that a "formula-text" or "kept-text" is about, each cut at 100 characters (0.12.0). */
+  texts?: string[];
 }
 
 /** The options of convertDocument(): those of convert(), and maxUnpacked. */
@@ -86,10 +101,11 @@ export declare const MAX_UNPACKED: number;
 export declare const MAX_ENTRIES: number;
 
 /**
- * Convert a DOCX, PPTX, ODT or ODP document (Python's convert_document): its
- * text and its Uzbek language tags change, and the rest of its XML stays. A
- * paragraph is converted whole, and each word given back to the runs it came
- * from. To Cyrillic, pass the table of stems as options.lexicon, as to
+ * Convert a DOCX, PPTX, XLSX, ODT, ODP or ODS document (Python's
+ * convert_document): its text and its Uzbek language tags change, and the rest
+ * of its XML stays. A paragraph is converted whole, and each word given back to
+ * the runs it came from; in a workbook, a text gives the same result in cells,
+ * names of columns, formulas, filters and lists. To Cyrillic, pass the table of stems as options.lexicon, as to
  * convert(). The promise is rejected with:
  * a DocumentError when the document cannot be converted; a RangeError for an
  * unknown orthography or a maxUnpacked under 1; a TypeError when data is not a

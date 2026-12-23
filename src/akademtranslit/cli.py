@@ -37,8 +37,8 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
   line.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
-* ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP)
-  and writes :func:`~akademtranslit.documents.convert_document` of it to
+* ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
+  and XLSX or ODS since 0.12.0) and writes :func:`~akademtranslit.documents.convert_document` of it to
   ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
   one that is ``IN`` is always an error. English passages are kept unless
   ``--no-skip-english`` is given. The format, the numbers of words, the
@@ -314,9 +314,15 @@ def _document(parser, args, caught) -> int:
     lines.append(f"ambiguous: {sum(report['ambiguous'].values())}")
     lines += [f"  {word}: {number}" for word, number in report["ambiguous"].items()]
     lines.append(f"warnings: {len(report['warnings'])}")
-    lines += [f"  {warning['code']}: {warning['part']}" for warning in report["warnings"]]
+    lines += [_warning(**warning) for warning in report["warnings"]]
     sys.stderr.write("".join(_printable(line) + "\n" for line in lines))
     return 0
+
+
+def _warning(code, part, sheet=None, texts=()) -> str:
+    """``CODE: PART (SHEET): TEXT, TEXT``, with what the warning has."""
+    where = part if sheet is None else f"{part} ({sheet})"
+    return f"  {code}: {where}" + (": " + ", ".join(texts) if texts else "")
 
 
 # --- input, output and the library -------------------------------------------------

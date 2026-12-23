@@ -94,11 +94,11 @@ export function readArchive(data, maxUnpacked) {
   if (signature === OLE) {
     throw new DocumentError(
       "old-format",
-      "an OLE file: an old .doc or .ppt, or a document with a password; save it as DOCX or PPTX",
+      "an OLE file: an old .doc, .xls or .ppt, or a document with a password; save it as DOCX, XLSX or PPTX",
     );
   }
   if (signature !== LOCAL && signature !== END) {
-    throw new DocumentError("not-a-document", "not a DOCX, PPTX, ODT or ODP file");
+    throw new DocumentError("not-a-document", "not a DOCX, PPTX, XLSX, ODT, ODP or ODS file");
   }
   const end = endRecord(data);
   const [count, length, first] = [u16(data, end + 10), u32(data, end + 12), u32(data, end + 16)];

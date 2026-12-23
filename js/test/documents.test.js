@@ -1,8 +1,10 @@
 // akademtranslit/documents: DOCX, PPTX, ODT and ODP converted (0.11.0; as
-// tests/test_documents.py for the Python library).
+// tests/test_documents.py for the Python library), and XLSX and ODS (0.12.0;
+// tests/test_workbooks.py).
 //
 // The documents and what Python makes of them are in
-// fixtures/documents-<version>.json, from tests/document_samples.py. The files
+// fixtures/documents-<version>.json, from tests/document_samples.py and
+// tests/workbook_samples.py. The files
 // are made and read here with node:zlib, which src/ does not use.
 
 import assert from "node:assert/strict";
@@ -146,7 +148,12 @@ for (const item of good) {
     after.forEach((entry, n) => {
       const changed = item.changed[entry.name];
       if (changed === undefined) assert.deepEqual(entry.packed, before[n].packed, entry.name);
-      else assert.equal(decoder.decode(entry.data), changed, entry.name);
+      else if (typeof changed === "string") assert.equal(decoder.decode(entry.data), changed, entry.name);
+      else {
+        // The workbook of a chart: a ZIP file in the document.
+        const inner = unzip(entry.data).map((one) => [one.name, decoder.decode(one.data)]);
+        assert.deepEqual(inner, Object.entries(changed), entry.name);
+      }
     });
     if (!report.parts.length) assert.deepEqual(data, archive);
     assert.equal(await documentFormat(archive), item.report.format);
@@ -163,7 +170,7 @@ test("the samples that are refused: Python's code and message", async () => {
       return true;
     });
   }
-  for (const id of ["other-xlsx", "other-ods", "other-zip", "other-password", "bad-main", "bad-odt"]) {
+  for (const id of ["other-xlsb", "other-odg", "other-zip", "other-password", "bad-main", "bad-odt"]) {
     assert.equal(await documentFormat(zip(byId.get(id).parts)), null, id);
   }
 });
@@ -227,6 +234,66 @@ test("the golden inputs, cut at random: the runs join to convert() of the paragr
   }
 });
 
+// --- workbooks (0.12.0) --------------------------------------------------------------------------------
+
+const BOOK = byId.get("xlsx-same").parts;
+const X = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+/** A workbook of one sheet: its content, and its texts as x:si has them. */
+const xlsx = (page, items = [], more = []) => [
+  ...BOOK.filter(([name]) => !name.endsWith("sheet1.xml") && !name.endsWith("sharedStrings.xml") && !more.some(([other]) => other === name)),
+  ["xl/worksheets/sheet1.xml", `<worksheet xmlns="${X}">${page}</worksheet>`],
+  ["xl/sharedStrings.xml", `<sst xmlns="${X}">${items.map((item) => `<si>${item}</si>`).join("")}</sst>`],
+  ...more,
+];
+const t = (text) => `<t xml:space="preserve">${escaped(text)}</t>`;
+
+test("the golden inputs in cells, in runs and in formulas: convert() of each, and the formula finds the cell", async () => {
+  const golden = JSON.parse(readFileSync(new URL("../../golden/inputs.json", import.meta.url), "utf8")).cases
+    .map((item) => item.text)
+    .filter((text) => text && !/[\x00-\x1F\x7F-\x9F\uFFFE\uFFFF]/u.test(text));
+  const next = random(1201);
+  const items = golden.flatMap((text) => {
+    const chars = Array.from(text);
+    const at = 1 + Math.floor(next() * chars.length);
+    return [t(text), `<r>${t(chars.slice(0, at).join(""))}</r><r>${t(chars.slice(at).join(""))}</r>`];
+  });
+  const rows = golden.map((text) => `<c><f>COUNTIF(A:A,"${escaped(text.replaceAll('"', '""'))}")</f></c>`).join("");
+  const archive = zip(xlsx(`<sheetData><row>${rows}</row></sheetData>`, items));
+  for (const [source, target] of [["auto", "latin_2026"], ["auto", "cyrillic"], ["cyrillic", "latin_1995"]]) {
+    const { data } = await convertDocument(archive, source, target, { lexicon, skipEnglish: false });
+    const parts = contents(data);
+    const texts = decoder.decode(parts.get("xl/sharedStrings.xml")).split("</si>").slice(0, -1)
+      .map((item) => [...item.matchAll(/<t [^>]*>([^<]*)<\/t>/gu)].map((match) => read(match[1])).join(""));
+    const formulas = [...decoder.decode(parts.get("xl/worksheets/sheet1.xml")).matchAll(/<f>([^<]*)<\/f>/gu)];
+    golden.forEach((text, n) => {
+      const expected = lib.convert(text, source, target, { lexicon });
+      assert.equal(texts[2 * n], expected);
+      assert.equal(texts[2 * n + 1], expected);
+      if (Array.from(expected).length > 255) return;
+      assert.equal(read(formulas[n][1]), `COUNTIF(A:A,"${expected.replaceAll('"', '""')}")`);
+    });
+  }
+});
+
+test("the workbook of a chart: maxUnpacked is for the document and what is in it", async () => {
+  const { parts } = byId.get("docx-chart-workbook");
+  const name = "word/embeddings/Microsoft_Excel_Worksheet.xlsx";
+  const sum = (sizes) => sizes.reduce((a, b) => a + b, 0);
+  const inner = sum(unzip(bytes(parts.find(([part]) => part === name)[1])).map((entry) => entry.data.length));
+  const size = sum(parts.map(([, data]) => bytes(data).length)) + inner;
+  const converted = async (maxUnpacked) => (await convertDocument(zip(parts), "auto", "latin_2026", { maxUnpacked })).report;
+  assert.ok((await converted(size)).parts.includes(name));
+  const less = await converted(size - 1);
+  assert.ok(!less.parts.includes(name));
+  assert.ok(less.warnings.some((warning) => warning.code === "embedded-file" && warning.part === name));
+});
+
+test("an attribute with the name of a property of an object is not one of those that hold text", async () => {
+  const page = '<hyperlinks><hyperlink constructor="шаҳар" toString="шаҳар" display="шаҳар"/></hyperlinks>';
+  const { data } = await convertDocument(zip(xlsx(page)));
+  assert.ok(decoder.decode(contents(data).get("xl/worksheets/sheet1.xml")).includes('constructor="шаҳар" toString="шаҳар" display="şahar"'));
+});
+
 // --- the interface ---------------------------------------------------------------------------------
 
 test("the exports of akademtranslit/documents, and their declarations", () => {
@@ -237,7 +304,7 @@ test("the exports of akademtranslit/documents, and their declarations", () => {
   for (const name of Object.keys(documents)) {
     assert.match(dts, new RegExp(`^export declare (?:function|const|class) ${name}\\b`, "mu"));
   }
-  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp"]);
+  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp", "xlsx", "ods"]);
   const warned = new Set(good.flatMap((item) => item.report.warnings.map((warning) => warning.code)));
   assert.deepEqual([...documents.WARNINGS].sort(), [...warned].sort());
   for (const name of documents.WARNINGS) assert.ok(dts.includes(`"${name}"`), name);
@@ -257,7 +324,7 @@ test("index.js does not load the documents", () => {
   };
   visit("index.js");
   assert.ok(seen.has("convert.js"));
-  for (const name of ["documents.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
+  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
 });
 
 test("arguments: convert()'s, skipEnglish true unless given, maxUnpacked", async () => {
@@ -449,6 +516,46 @@ test("convertDocument is linear: eight times the text, less than 40 times the ti
     return best;
   };
   for (const [name, make] of Object.entries(LONG)) {
+    const short = await time(make, 48_000, 3);
+    const long = await time(make, 384_000, 1);
+    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+  }
+});
+
+const formulaOf = (text) => xlsx(`<sheetData><row><c><f>${escaped(text)}</f></c></row></sheetData>`, [t("шаҳар")]);
+const LONG_BOOKS = {
+  cells: (n) => xlsx(`<sheetData><row>${'<c t="s"><v>0</v></c>'.repeat(n / 24)}</row></sheetData>`, [t("шаҳар")]),
+  texts: (n) => xlsx("<sheetData/>", Array.from({ length: n / 24 }, (_, k) => t(`шаҳар ${k}`))),
+  "quotes in a formula": (n) => formulaOf(`"${'"'.repeat(n)}`),
+  "names in a formula": (n) => formulaOf("'".repeat(n)),
+  "brackets in a formula": (n) => formulaOf("T[[а],".repeat(n / 6)),
+  "calls in a formula": (n) => formulaOf("IF(".repeat(n / 3)),
+  "texts in a formula": (n) => formulaOf('"<>шаҳар"&'.repeat(n / 10)),
+  header: (n) => xlsx(`<headerFooter><oddHeader>${"&amp;Lш".repeat(n / 7)}</oddHeader></headerFooter>`),
+  "quotes in a header": (n) => xlsx(`<headerFooter><oddHeader>${'&amp;"'.repeat(n / 6)}</oddHeader></headerFooter>`),
+  "escapes of Excel": (n) => xlsx("<sheetData/>", [t("_x0448_".repeat(n / 7))]),
+  "a list": (n) =>
+    xlsx(`<dataValidations><dataValidation type="list"><formula1>"${"а,".repeat(n / 2)}"</formula1></dataValidation></dataValidations>`),
+  "columns with one name": (n) => {
+    const columns = Array.from({ length: n / 40 }, (_, k) => `<tableColumn name="${k % 2 ? "ш" : "ş"}${k >> 1}"/>`).join("");
+    const types = BOOK[0][1].replace("</Types>", '<Override PartName="/xl/t.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/></Types>');
+    return xlsx("<sheetData/>", [], [[BOOK[0][0], types], ["xl/t.xml", `<table xmlns="${X}" name="T">${columns}</table>`]]);
+  },
+};
+
+test("a workbook is linear: eight times the text, less than 40 times the time", async () => {
+  const time = async (make, size, times) => {
+    const data = zip(make(size), { level: 1 });
+    let best = Infinity;
+    for (let n = 0; n < times; n++) {
+      const start = performance.now();
+      const { report } = await convertDocument(data);
+      best = Math.min(best, performance.now() - start);
+      assert.equal(report.format, "xlsx");
+    }
+    return best;
+  };
+  for (const [name, make] of Object.entries(LONG_BOOKS)) {
     const short = await time(make, 48_000, 3);
     const long = await time(make, 384_000, 1);
     assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
