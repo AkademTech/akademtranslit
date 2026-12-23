@@ -128,8 +128,8 @@ is converted where the code runs; it is not sent anywhere.
 
 - Both functions give a promise, since the ZIP file is unpacked and packed
   with the `DecompressionStream` and `CompressionStream` of the platform.
-  They have to know the format `"deflate-raw"`: Node does from 20.12
-  (`engines`), and current browsers do. The tests run in Node.
+  They have to know the format `"deflate-raw"`, so `engines` asks for Node
+  20.12 or later. The tests run on Node 24, and not in a browser.
 - `data` is a `Uint8Array` (a `Buffer` is one). It is copied at the start, so
   it may change while the promise is pending.
 - The options are those of `convert`, with `skipEnglish` `true` unless given,

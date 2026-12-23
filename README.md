@@ -809,10 +809,11 @@ English. On the command line it is `akademtranslit document IN OUT` (see
 
 A word processor cuts a word into pieces wherever its format changes
 (`Тош` in bold, `кент` not), so a paragraph is converted whole and each word
-is given back to the pieces it came from. The texts, the alternative texts of
-pictures and the script of the Uzbek language tags change; the rest of the
-XML does not, byte for byte, and a part of the file with no change keeps its
-compressed bytes. The tests check it on every sample.
+is given back to the pieces it came from. What changes in the XML is the
+texts, the attributes that hold text (the alternative text of a picture, the
+title and the description of a table) and the script of the Uzbek language
+tags; the rest does not, byte for byte, and a part of the file with no change
+keeps its compressed bytes. The tests check it on every sample.
 
 | | Converted |
 | --- | --- |

@@ -136,8 +136,9 @@ module imports it. `tests/test_privacy.py` pins both.
   (`_Record`, with `__slots__`) rather than dataclasses.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
-  functions, `checks.CODES`, `tags._orthography`, `argparse`, `json`, `sys`
-  and `warnings`. The package does not import either file.
+  functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
+  `json`, `sys`, `warnings` and `samefile` of `os.path`. The package does not
+  import either file.
 
 ## Conversion pipeline
 
@@ -763,7 +764,7 @@ run and no install is needed.
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
-  read them).
+  read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
   `cldr/tools/check_cldr.py` takes; the check itself needs PyICU and is not
   run by the tests).

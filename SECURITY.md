@@ -20,8 +20,16 @@ expected to happen. We do not promise a response time.
 
 AkademTranslit is a pure-Python library with no dependencies. It opens no
 network connections and stores no data: it takes a string and returns a
-string. Reports in scope are about the library itself, for example an input
+string, or, since 0.11.0, the bytes of a document and returns bytes. Reports
+in scope are about the library itself, for example an input
 that makes a function crash or take unreasonable time, or output that breaks a
 documented guarantee in a way that can be abused (such as a mixed-script
 string that `script_class` reports as single-script). How an application uses
 the output is out of scope.
+
+`convert_document` reads files that it does not trust, so these are in scope
+too: a document that raises anything but `DocumentError`, that is unpacked
+past `max_unpacked`, that takes time out of proportion to its size, or that
+makes the library open a file; and `akademtranslit document` writing any file
+but the `OUT` it is given. A document keeps its macros and its links: the
+library does not judge whether they are safe.

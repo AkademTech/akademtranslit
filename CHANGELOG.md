@@ -19,8 +19,9 @@ rules are the same, and `RULES_VERSION` is still
     1995 alphabet, as `исҳоқ` gives `isʼhoq` in one piece. The pieces join to
     `convert` of the paragraph, but for one character: a space at the edge of
     a piece that Word would trim is written as a no-break space.
-  - The texts, the alternative texts of pictures and the script of the Uzbek
-    language tags change. The rest of the XML does not, byte for byte; a part
+  - The texts, the attributes that hold text (the alternative text of a
+    picture, the title and the description of a table) and the script of the
+    Uzbek language tags change. The rest of the XML does not, byte for byte; a part
     with no change keeps its compressed bytes, and a document with no change
     is returned as it came.
   - What is converted in each format and what is not, the report and its
@@ -77,8 +78,8 @@ rules are the same, and `RULES_VERSION` is still
   main module has 5 KB more, gzipped (73 KB).
 - **`engines` is Node 20.12 or later** (it was Node 20): documents need
   `CompressionStream` and `DecompressionStream` with the format
-  `deflate-raw`, which the first releases of Node 20 do not have. The other
-  modules use nothing new.
+  `deflate-raw`, which came to Node after 20.0. The tests run on Node 24. The
+  other modules use nothing new.
 - **Fixed:** `convertDetailed` gave a `RangeError` for a long text with no
   protected span in it (150,000 words): it passed all the records of a piece
   to one call as arguments.
@@ -97,7 +98,7 @@ rules are the same, and `RULES_VERSION` is still
   the same tables, for English passages.
 - `tests/test_privacy.py` allows `zlib` in `archive.py`, and `samefile` and
   the one file that `document` writes in `cli.py`; [PRIVACY.md](PRIVACY.md)
-  says the same.
+  says the same, and [SECURITY.md](SECURITY.md) has documents in its scope.
 - JS fixtures under their 0.11.0 names (`git mv`); `.gitleaks.toml` allows the
   trap fixture under that name.
 
