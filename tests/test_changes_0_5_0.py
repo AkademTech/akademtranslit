@@ -620,12 +620,13 @@ def _mixed(word: str) -> bool:
 
 def _a_suffix_after_latin(word: str, text: str) -> bool:
     """Latin and then a Cyrillic suffix: a token or a term of ``text`` (B1),
-    or a Roman numeral (B2)."""
+    a Roman numeral (B2), or a technical abbreviation (0.12.0)."""
     cut = next(i for i, ch in enumerate(word) if _script_of(ch) == "C")
     head, tail = word[:cut], word[cut:]
     if any(_script_of(ch) == "L" for ch in tail):
         return False
-    if rules.roman_numeral_suffix(head + convert(tail, source=CYRILLIC, target=LATIN_1995)) is not None:
+    latin = head + convert(tail, source=CYRILLIC, target=LATIN_1995)
+    if rules.roman_numeral_suffix(latin) is not None or rules.technical_abbreviation(latin, LATIN_1995) is not None:
         return True
     return (head, "token") in segments(text) or (head, "term") in segments(text)
 

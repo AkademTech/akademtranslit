@@ -94,6 +94,7 @@ def test_the_inputs_that_test_only_normalize_are_left_out(check_cldr):
         "c6": ["latin_1995", "normalize-letters"],
         "c7": ["normalize-signs", "cyrillic"],
         "c8": ["latin_2026", "cyrillic"],
+        "c9": ["technical-abbreviations", "latin"],  # a word list (0.12.0)
     }
     cases = [{"id": case_id, "text": "a", "tags": case_tags} for case_id, case_tags in tags.items()]
     kept = check_cldr.uzbek_cases({"cases": cases})

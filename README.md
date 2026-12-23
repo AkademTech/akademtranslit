@@ -246,6 +246,27 @@ Its suffix is converted only with a term: `to_cyrillic("Facebookda",
 protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
 unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 
+**Technical abbreviations** (0.12.0). From Latin to Cyrillic, the names of
+file formats, protocols, hardware and identifiers of a closed list of 73
+stay in Latin, and the suffix after one is converted (0.11.0: `ПДФга`,
+`ҲТМЛ`, `ХЛСХ`, but `DOCXga`):
+
+```python
+>>> to_cyrillic("PDFga, HTML va XLSX, USB-kabel, DOCXda, PDF'ni")
+'PDFга, HTML ва XLSX, USB-кабель, DOCXда, PDFʼни'
+>>> to_cyrillic("SMS, SIM, ID, MCHJ, BMT")
+'СМС, СИМ, ИД, МЧЖ, БМТ'
+
+```
+
+The list is `TECHNICAL_ABBREVIATIONS` in `tables.py`. It is read in capitals
+only (`pdf` gives `пдф`). An abbreviation whose Cyrillic form is in wide use
+too is not in it (`SMS SIM ATM POS ISO LED QR IP IT TV ID PIN`), nor are
+Uzbek ones, so `TCP/IP` gives `TCP/ИП`; keep another with
+`Protect(terms=...)`. No other direction reads it: `SSH` from the 1995
+alphabet to that of 2026 is `SŞ`, as any `SH`. In a heading in capitals `ROM`
+is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
+
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
 2026 letters `ö ğ ş ç`, or one of their other forms (o with macron or caron,
@@ -747,22 +768,39 @@ look English, and `skip_english=True` of `convert`, `convert_detailed`,
 
 ```
 
-A passage is a sentence, or the inside of a quote or of brackets in one; it
+A passage is a sentence, or the inside of a quote or of brackets in one. It
 is English when it has three words or more, enough of the small words of
 English (`the`, `of`, `with`, `were`, …) and of its spellings (`w`, `th`,
 `tion`, …) among them, and no sign of Uzbek: a word such as `va` or `uchun`,
-an ending such as `-lari`, a letter or a mark that English has not. The rule
-is in the docstring of `english_spans`. It is a heuristic with no
+an ending such as `-lari`, a letter or a mark that English has not. A name
+with no such small word is found by a closed list of 150 words of names,
+addresses and documents (since 0.12.0), as the second column of a form has
+them:
+
+```python
+>>> for text in ["LIMITED LIABILITY COMPANY", "Tashkent State University", "12 Garden Street"]:
+...     print(to_cyrillic(text, skip_english=True))
+LIMITED LIABILITY COMPANY
+Tashkent State University
+12 Garden Street
+
+```
+
+The rule is in the docstring of `english_spans`. It is a heuristic with no
 dictionary, and it would rather miss an English passage than keep an Uzbek
 one. On `evaluation/english-2026-12/`, 170 short texts written for it, it
-finds 57 of 80 English passages (19 of 20 sentences of abstracts, 8 of 10
-quotes, 3 of 8 references) and marks none of the 90 Uzbek texts, nor any of
-120,000 sentences made of the words of lex.uz; its limits were chosen on
-these texts. It is off by default in text, and on in documents (see the next
-section).
+finds 68 of 80 English passages (19 of 20 sentences of abstracts, 14 of 14
+names, 9 of 10 quotes, 3 of 8 references; 57 of 80 in 0.11.0) and marks none
+of the 90 Uzbek texts, nor any of 120,000 sentences made of the words of
+lex.uz; its limits were chosen on these texts. On a closed set, measured once
+when the rule was finished, it finds a passage in 41 of 50 English texts, 38
+of them whole (26 and 25 in 0.11.0), and in none of 30 Uzbek ones. It is off
+by default in text, and on in documents (see the next section).
 
-**A short English name may be missed.** One with no small word, or with too
-few, is converted. Name it in `Protect(terms=...)` to keep it:
+**A short English name may be missed.** In an Uzbek sentence, a name is
+looked for in quotes and brackets only; elsewhere it is converted, as is one
+with none of the words that the rule knows. Name it in `Protect(terms=...)`
+to keep it:
 
 ```python
 >>> from akademtranslit import Protect
@@ -1225,7 +1263,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.6
+rules: uz-2026-alphabet+project-2026.12.7
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -2046,13 +2084,14 @@ Each is a choice, not an accident; the tests hold the library to it.
   is an open question. `Men oroli` with its suffixes is the name (`Men
   orolida` → `Мэн оролида`), even in a sentence that begins with the
   pronoun `Men` and goes on with `oroli...`.
-- **An abbreviation or a name, then an apostrophe and a suffix.** `PDF'ga`
+- **An abbreviation or a name, then an apostrophe and a suffix.** `BMT'ga`
   and `Botsvanaʼga` are read by the rules for now, as one word with the
-  tutuq belgisi in it: `ПДФЪга`, `Боцванаъга` (a name of the table is not
-  found with a mark after it). How the Cyrillic text should write such a
-  word -- the abbreviation kept in Latin or written in Cyrillic, the mark
-  kept or dropped -- is an open question; until it is settled, keep such a
-  word as it is written with `Protect(terms=...)`.
+  tutuq belgisi in it: `БМТЪга`, `Боцванаъга` (a name of the table is not
+  found with a mark after it). Whether the Cyrillic text should keep the
+  mark or drop it is an open question; until it is settled, keep such a
+  word as it is written with `Protect(terms=...)`. After a technical
+  abbreviation, which stays in Latin (0.12.0), the mark stays: `PDF'ga` →
+  `PDFʼга`.
 - **`e-` and a hyphen.** `e-pochta` and `e-hukumat` give `е-почта` and
   `е-ҳукумат`: the prefix is the Cyrillic `е` with its hyphen, as official
   texts write it. This is on purpose.
@@ -2069,10 +2108,10 @@ Each is a choice, not an accident; the tests hold the library to it.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
   `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)
-  keeps the passages `english_spans` finds: 57 of 80 of its test set, and
-  none of 90 Uzbek texts (see "English passages"). A short name or title with
-  no small word of English, such as `Limited Liability Company`, is missed;
-  keep it with `Protect(terms=...)`.
+  keeps the passages `english_spans` finds: 68 of 80 of its test set, and
+  none of 90 Uzbek texts (see "English passages"). A name in an Uzbek
+  sentence, outside quotes, and a title with no small word of English are
+  missed; keep them with `Protect(terms=...)`.
 - **Documents.** What `convert_document` does not convert, and the two places
   where a paragraph differs from `convert`, are listed under "Documents".
 
@@ -2089,7 +2128,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.6'
+'uz-2026-alphabet+project-2026.12.7'
 
 ```
 
@@ -2102,9 +2141,10 @@ number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
 0.6.1, with the quote marks around a word, `2026.12.4`, 0.8.0, with the
 quote that closes a word after `o` or `g` and the official names,
-`2026.12.5`, and 0.9.0, with 20 more official names, the closing mark in
+`2026.12.5`, 0.9.0, with 20 more official names, the closing mark in
 Cyrillic, the quote that pairs on its line and the foreign words of
-`latin_1995`, is `2026.12.6`. A release that changes none of
+`latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations that
+stay in Latin, is `2026.12.7`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

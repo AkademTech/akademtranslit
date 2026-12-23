@@ -644,7 +644,7 @@ def tables() -> dict:
             name: jsonable(getattr(english, name))
             for name in (
                 "STRONG_WORDS", "LINKING_WORDS", "HELPER_WORDS", "UZBEK_WORDS", "MIN_WORDS", "MIN_SIGNS",
-                "WORDS_PER_SIGN", "SIGNS_PER_DOUBT",
+                "WORDS_PER_SIGN", "SIGNS_PER_DOUBT", "NAME_WORDS", "STREET_WORDS",
             )
         },
         "detailed": {

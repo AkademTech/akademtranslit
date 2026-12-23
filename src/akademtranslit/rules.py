@@ -116,10 +116,12 @@ from .tables import (
     LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
+    LATIN_2026,
     LATIN_2026_ALPHABET,
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
+    TECHNICAL_ABBREVIATIONS,
     TS_LOANWORD_STEMS,
     TURNED_COMMA,
     TUTUQ,
@@ -1352,6 +1354,66 @@ def roman_numeral_suffix(word: str):
     if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:
         return None
     return m.group(1), m.group(2)
+
+
+# A word that begins with one of TECHNICAL_ABBREVIATIONS, the longest first
+# (DOCX before DOC), the marks after it, and the rest of the word.
+_TECHNICAL = frozenset(TECHNICAL_ABBREVIATIONS)
+_TECHNICAL_RE = re.compile(
+    "(" + "|".join(sorted((name for name in _TECHNICAL if name.isalpha()), key=lambda name: (-len(name), name)))
+    + ")(" + _APOS_CLASS + "*)(.*)",
+    re.DOTALL,
+)
+# MP3 and MP4: a digit ends the word, so the word is MP, and the digits follow it.
+_TECHNICAL_BEFORE_DIGITS = frozenset(name.rstrip("0123456789") for name in _TECHNICAL if not name.isalpha())
+_DIGITS_RE = re.compile("[0-9]+")
+# In capitals with a suffix in capitals, these are Uzbek words too: ROMLAR, RAMI.
+_TECHNICAL_OR_UZBEK = ("ROM", "RAM")
+
+
+def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0):
+    """``(kept, suffix)`` when ``word``, read in ``script``, a Latin
+    orthography, is one of
+    :data:`~akademtranslit.tables.TECHNICAL_ABBREVIATIONS`, alone or with a
+    suffix after it; ``None`` otherwise (0.12.0). ``text[end:]`` is what
+    follows the word, for ``MP3`` and ``MP4``.
+
+    Conversion to Cyrillic keeps the abbreviation and converts the suffix:
+    ``PDFga`` -> ``PDFга``, ``HTMLlar`` -> ``HTMLлар``; the parts of a word
+    that a hyphen joins are words of their own (``PDF-fayl`` ->
+    ``PDF-файл``). The abbreviation is in capitals. The suffix is
+
+    * any lowercase letters (``PDFlashtirish`` -> ``PDFлаштириш``), but for a
+      lone ``s``, the English plural, which stays (``APIs``); or
+    * capitals that :data:`STEM_SUFFIXES` matches whole, in a heading in
+      capitals (``PDFLARGA`` -> ``PDFЛАРГА``), but not after ``ROM`` and
+      ``RAM``, which are then Uzbek words (``ROMLAR`` -> ``РОМЛАР``).
+
+    A mark between the two stays, as :func:`canonicalize_marks` writes it:
+    ``PDF'ga`` -> ``PDFʼга`` (``ʻ`` after a ``G``), as in Latin.
+    Anything else after the abbreviation makes it another word, which the
+    rules convert (``PDFGen``, ``RAMAZON``). ``ROM`` alone in a heading is
+    the abbreviation, not ``rom``: a known limit.
+    """
+    if not word[:3].isupper():
+        return None
+    if word in _TECHNICAL_BEFORE_DIGITS:
+        digits = _DIGITS_RE.match(text, end)
+        return (word, "") if digits is not None and word + digits.group() in _TECHNICAL else None
+    m = _TECHNICAL_RE.fullmatch(word)
+    if m is None:
+        return None
+    kept, marks, suffix = m.groups()
+    if marks:
+        kept += canonicalize_marks(kept.lower() + marks)[len(kept):]
+    if not suffix or suffix.islower():
+        return (word, "") if suffix == "s" else (kept, suffix)
+    if not suffix.isupper() or kept.startswith(_TECHNICAL_OR_UZBEK):
+        return None
+    lower = canonicalize_marks(suffix.lower())
+    if script == LATIN_2026:
+        lower = latin_2026_word_to_1995(lower)
+    return (kept, suffix) if STEM_SUFFIXES.fullmatch(lower) is not None else None
 
 
 # The month names that Cyrillic writes with ь when they stand alone (январь,

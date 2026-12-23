@@ -55,6 +55,7 @@ import {
   romanNumeralSuffix,
   romanSeriesMember,
   stemSuffixes,
+  technicalAbbreviation,
   wordClass,
   words,
 } from "./rules.js";
@@ -509,6 +510,14 @@ export function convertText(
       if (numeral) return [word, false];
       const suffixed = romanNumeralSuffix(word);
       if (suffixed !== null) return [suffixed[0] + mapWord(suffixed[1], transforms[script]), false];
+      const technical = technicalAbbreviation(word, script, piece, match.index + word.length);
+      if (technical !== null) {
+        // PDF, and PDFga: the abbreviation stays, the suffix is converted
+        // (0.12.0), unless it has a letter Uzbek does not have.
+        const [stays, suffix] = technical;
+        const plain = suffix === "" || isForeign(suffix, script);
+        return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
+      }
       if (isForeign(word, script)) return [word, false];
       return [monthSoftSign(word, mapWord(word, transforms[script])), true];
     }

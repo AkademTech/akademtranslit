@@ -72,6 +72,7 @@ from .rules import (
     map_words_by,
     month_soft_sign,
     roman_numeral_suffix,
+    technical_abbreviation,
     word_class,
 )
 from .scripts import fold_homoglyphs, homoglyph_spans, script_spans
@@ -94,7 +95,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 __all__ = [
     "CYRILLIC",
@@ -591,6 +592,15 @@ def convert(
     >>> convert("Köln va Toshkent", source="latin_1995", target="cyrillic")
     'Köln ва Тошкент'
 
+    From Latin to Cyrillic, a technical abbreviation of a closed list
+    (:data:`akademtranslit.tables.TECHNICAL_ABBREVIATIONS`: ``PDF``, ``HTML``,
+    ``USB``...), in capitals, stays as it is, and the suffix after it is
+    converted (0.12.0). Others, and Uzbek ones, are converted (``SMS``,
+    ``MCHJ``):
+
+    >>> to_cyrillic("PDFga, USB-kabel, MCHJga SMS")
+    'PDFга, USB-кабель, МЧЖга СМС'
+
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
     all come out as ``oʻzbek``. That makes the function idempotent and makes its
@@ -631,8 +641,8 @@ def convert(
     English passages are converted as Uzbek too. With ``skip_english=True``
     (0.11.0) the passages that :func:`~akademtranslit.english_spans` finds
     come out as they are in the same way, whatever the source and the
-    target. A heuristic as well: a short name with no function word is
-    missed (see :func:`english_spans`):
+    target. A heuristic as well: a name in an Uzbek sentence, outside
+    quotes, is missed (see :func:`english_spans`):
 
     >>> text = "Annotatsiya. The article describes the role of the family."
     >>> convert(text, target="cyrillic", skip_english=True)
@@ -848,6 +858,14 @@ def _convert_text(
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
                 return suffixed[0] + map_word(suffixed[1], transforms[script]), False
+            technical = technical_abbreviation(word, script, match.string, match.end())
+            if technical is not None:
+                # PDF, and PDFga: the abbreviation stays, the suffix is converted
+                # (0.12.0), unless it has a letter Uzbek does not have.
+                kept, suffix = technical
+                if suffix and not _foreign(suffix, script):
+                    suffix = map_word(suffix, transforms[script])
+                return kept + suffix, False
             if _foreign(word, script):
                 return word, False
             return month_soft_sign(word, map_word(word, transforms[script])), True

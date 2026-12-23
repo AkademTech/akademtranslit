@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.6"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.7"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -332,6 +332,33 @@ HOMOGLYPHS = (
     ("X", chr(0x0425)),  # CYRILLIC CAPITAL LETTER HA
     ("Y", chr(0x0423)),  # CYRILLIC CAPITAL LETTER U
     ("Ö", chr(0x04E6)),  # CYRILLIC CAPITAL LETTER O WITH DIAERESIS
+)
+
+# --- technical abbreviations ---------------------------------------------------
+#
+# Names of file formats, protocols, hardware and identifiers that Uzbek
+# Cyrillic text writes in Latin too. Letter by letter they come out as
+# nothing a reader knows (XLSX, HTML and SQL as ХЛСХ, ҲТМЛ and СҚЛ), while
+# those with a c or a w (DOCX, CSV, WEBP) stayed as they were, as words with
+# a letter Uzbek does not have. The list is closed: an abbreviation whose
+# Cyrillic form is also in wide use is not in it and is converted by the
+# rules (SMS SIM ATM POS ISO LED QR IP IT TV ID PIN), and so are the Uzbek
+# ones (MCHJ BMT OTM).
+
+#: The abbreviations that conversion from Latin to Cyrillic keeps in Latin
+#: (0.12.0), in capitals only: ``PDF``, not ``pdf`` or ``Pdf``. What follows
+#: one in the same word is converted (``PDFga`` -> ``PDFга``):
+#: :func:`akademtranslit.rules.technical_abbreviation`. No other direction
+#: reads the list.
+TECHNICAL_ABBREVIATIONS = (
+    "PDF", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX", "ODT", "ODS", "ODP", "RTF", "CSV",
+    "XML", "HTML", "XHTML", "CSS", "JSON", "YAML", "SQL", "PHP",
+    "HTTP", "HTTPS", "FTP", "SFTP", "SSH", "SSL", "TLS", "TCP", "UDP", "DNS", "URL", "URI", "API", "SDK",
+    "USB", "HDMI", "VGA", "CPU", "GPU", "RAM", "ROM", "SSD", "HDD", "BIOS",
+    "PNG", "JPG", "JPEG", "GIF", "SVG", "TIFF", "BMP", "WEBP", "AVI", "MKV", "WAV", "MP3", "MP4", "ZIP",
+    "RAR", "EPUB",
+    "ISBN", "ISSN", "DOI", "ORCID",
+    "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
 )
 
 # --- alphabets -----------------------------------------------------------------

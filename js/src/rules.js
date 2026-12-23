@@ -18,6 +18,7 @@ import {
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
+  TECHNICAL_ABBREVIATIONS,
   TS_LOANWORD_STEMS,
   TURNED_COMMA,
   TUTUQ,
@@ -29,8 +30,10 @@ import {
   hasCase,
   isAlpha,
   isLatinLetter,
+  isLowerText,
   isSpace,
   isUpper,
+  isUpperText,
   repr,
   typeName,
 } from "./unicode.js";
@@ -1195,6 +1198,49 @@ export function romanNumeralSuffix(word) {
   const m = ROMAN_SUFFIX_RE.exec(word);
   if (m === null || !isRomanNumeral(m[1]) || !stemSuffixes(m[2], 0)) return null;
   return [m[1], m[2]];
+}
+
+// See rules.py: a word that begins with one of TECHNICAL_ABBREVIATIONS, the
+// longest first, the marks after it, and the rest of the word.
+const TECHNICAL = new Set(TECHNICAL_ABBREVIATIONS);
+const TECHNICAL_RE = new RegExp(
+  "^(" +
+    TECHNICAL_ABBREVIATIONS.filter((name) => /^[A-Z]+$/u.test(name))
+      .sort((a, b) => b.length - a.length)
+      .join("|") +
+    ")(" + APOS_CLASS + "*)(.*)$",
+  "su",
+);
+// MP3 and MP4: the word is MP, and the digits follow it.
+const TECHNICAL_BEFORE_DIGITS = new Set(
+  TECHNICAL_ABBREVIATIONS.filter((name) => /[0-9]$/u.test(name)).map((name) => name.replace(/[0-9]+$/u, "")),
+);
+const DIGITS_AT_RE = /[0-9]+/uy;
+// In capitals with a suffix in capitals, these are Uzbek words too: ROMLAR, RAMI.
+const TECHNICAL_OR_UZBEK = ["ROM", "RAM"];
+
+/**
+ * [kept, suffix] when ``word``, read in ``script``, a Latin orthography, is one
+ * of TECHNICAL_ABBREVIATIONS, alone or with a suffix after it, null otherwise
+ * (0.12.0): PDFga -> PDFга. ``text.slice(end)`` is what follows the word, for
+ * MP3 and MP4. See rules.py, technical_abbreviation.
+ */
+export function technicalAbbreviation(word, script, text = "", end = 0) {
+  if (TECHNICAL_BEFORE_DIGITS.has(word)) {
+    DIGITS_AT_RE.lastIndex = end;
+    const digits = DIGITS_AT_RE.exec(text);
+    return digits !== null && TECHNICAL.has(word + digits[0]) ? [word, ""] : null;
+  }
+  const m = TECHNICAL_RE.exec(word);
+  if (m === null) return null;
+  const [, name, marks, suffix] = m;
+  // The marks as the library writes them: ʼ, and ʻ after G.
+  const kept = name + canonicalizeMarks(name.toLowerCase() + marks).slice(name.length);
+  if (suffix === "" || isLowerText(suffix)) return suffix === "s" ? [word, ""] : [kept, suffix];
+  if (!isUpperText(suffix) || TECHNICAL_OR_UZBEK.some((name) => kept.startsWith(name))) return null;
+  let lower = canonicalizeMarks(suffix.toLowerCase());
+  if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
+  return stemSuffixes(lower, 0) ? [kept, suffix] : null;
 }
 
 // The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.

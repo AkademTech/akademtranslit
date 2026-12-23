@@ -10438,6 +10438,182 @@
     "mixed"
    ],
    "text": "5′10″"
+  },
+  {
+   "id": "c1375",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFga"
+  },
+  {
+   "id": "c1376",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF-fayl, USB-kabel va URL-manzil"
+  },
+  {
+   "id": "c1377",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP"
+  },
+  {
+   "id": "c1378",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
+  },
+  {
+   "id": "c1379",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB"
+  },
+  {
+   "id": "c1380",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT"
+  },
+  {
+   "id": "c1381",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SMS SIM ATM POS ISO LED QR IP IT TV ID PIN"
+  },
+  {
+   "id": "c1382",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "MCHJ, BMT va OTMda"
+  },
+  {
+   "id": "c1383",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTMLlar, JSONni, URLdagi, APIlarning, GPSsiz"
+  },
+  {
+   "id": "c1384",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "DOCXga, CSVda, WEBPni"
+  },
+  {
+   "id": "c1385",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF'ga, DOCXʼni, PNG’ga"
+  },
+  {
+   "id": "c1386",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "MP3ga va MP4-fayl, HTML5da"
+  },
+  {
+   "id": "c1387",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFLARGA OʻTKAZISH, USBDA"
+  },
+  {
+   "id": "c1388",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFlashtirish, APIchi, APIs"
+  },
+  {
+   "id": "c1389",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "pdf, Pdfga, Html, usb-kabel"
+  },
+  {
+   "id": "c1390",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "ROMLAR, RAMI, RAMAZON, ROMda"
+  },
+  {
+   "id": "c1391",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTTP/HTTPS, TCP/IP, PDF/A"
+  },
+  {
+   "id": "c1392",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFgaça, XMLga ögirish"
+  },
+  {
+   "id": "c1393",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "PDFга, HTMLни ва USB-кабель"
+  },
+  {
+   "id": "c1394",
+   "tags": [
+    "technical-abbreviations",
+    "cyrillic"
+   ],
+   "text": "ПДФ, ҲТМЛ ва ХЛСХ"
+  },
+  {
+   "id": "c1395",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "Файлни PDF форматида юборинг, USBга ёзинг"
+  },
+  {
+   "id": "c1396",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "‘PNG’ va 'JPG' fayllar"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

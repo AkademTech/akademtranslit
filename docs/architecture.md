@@ -48,7 +48,8 @@ module imports it. `tests/test_privacy.py` pins both.
   from 0.3.2, the rules that look at a whole word or at the text around it:
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
   `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
-  `foreign_word` and `roman_numeral_suffix`. It uses `tables`, `re` and
+  `foreign_word` and `roman_numeral_suffix`; from 0.12.0,
+  `technical_abbreviation`. It uses `tables`, `re` and
   `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
   `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
@@ -83,8 +84,9 @@ module imports it. `tests/test_privacy.py` pins both.
   with the quotes of `russian.py` and brackets, and sentences that go on
   after an initial or an abbreviation. `_read` counts the signs of English
   in a sentence or a quote (function words, spellings) and stops at a sign
-  of Uzbek (`_uzbek`); the tables and the limits are at the top of the
-  module, with why. `convert(..., skip_english=True)` cuts the passages out
+  of Uzbek (`_uzbek`); a passage that these leave out may be a name or an
+  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. The tables and
+  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the passages out
   after the Russian ones (kind `english`), from any source.
   `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
   and on sentences made of the words of lex.uz.
@@ -439,7 +441,11 @@ In 0.5.0:
 - `convert`: a word read from a Latin orthography to Cyrillic that
   `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
   of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
-  suffix; and a word read
+  suffix; since 0.12.0 one that `rules.technical_abbreviation` splits into an
+  abbreviation of `tables.TECHNICAL_ABBREVIATIONS` and what follows it does
+  the same, before the test for foreign words, so that `DOCXga` is `DOCXга`
+  (it also sees the digit after the word, for `MP3` with `protect=False`); and
+  a word read
   from a Latin orthography with `w`, a `c` not before `h`, or another Latin
   letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
   input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
@@ -705,7 +711,7 @@ since NFC sorts them in quadratic time.
 - The public API is the 46 names in `__all__` in `__init__.py`, the 8 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1374 fixed inputs,
+- `golden/` holds the output of the public functions on 1396 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files
@@ -766,7 +772,9 @@ run and no install is needed.
   letters Uzbek does not have: each letter of four Latin blocks with an ASCII
   base and of both tables as a property, the letters of 29 Cyrillic
   alphabets, and the signs; `validate` on `İ`); `test_changes_0_11_0.py`
-  (0.11.0: `english_spans` and `skip_english`, and the measurement).
+  (0.11.0: `english_spans` and `skip_english`, and the measurement);
+  `test_changes_0_12_0.py` (0.12.0: the technical abbreviations, and the names
+  that `english_spans` finds).
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
@@ -780,7 +788,8 @@ run and no install is needed.
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
-  `cldr/tools/check_cldr.py` takes; the check itself needs PyICU and is not
+  `cldr/tools/check_cldr.py` takes, and which inputs it leaves out: those that
+  test `normalize` or a word list; the check itself needs PyICU and is not
   run by the tests).
 
 ## Build and release

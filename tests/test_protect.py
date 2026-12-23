@@ -816,10 +816,16 @@ CHANGED_BY_0_9_0 = [
     "c1090", "c1091", "c1092", "c1103", "c1139",
 ]
 
+# The golden inputs among c0001-c1139 whose conversion to Cyrillic 0.12.0
+# changes (tests/test_changes_0_12_0.py): DOI and ISBN stay in Latin. c1032 is
+# in CHANGED_BY_0_5_0 too.
+CHANGED_BY_0_12_0 = ["c1032", "c1066"]
+
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
 # CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES,
-# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1, CHANGED_BY_0_5_0 and CHANGED_BY_0_9_0, from
+# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1, CHANGED_BY_0_5_0, CHANGED_BY_0_9_0 and
+# CHANGED_BY_0_12_0, from
 # golden-0.3.0.json at that commit, as {id: {field: output}} in the golden
 # files' canonical JSON. (0.3.0 to 0.4.1 give the same on these inputs with
 # protect=False; that is how the value was taken when
@@ -827,8 +833,9 @@ CHANGED_BY_0_9_0 = [
 # alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
 # added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
 # 0.4.1, when CHANGED_BY_0_5_0 was, and when it took the four words with
-# other Latin letters, and again, from 0.8.0, when CHANGED_BY_0_9_0 was.)
-BEFORE_PROTECTION_SHA256 = "dbc991c56abbce0c31ddd3a5c41a44ba2a78b8e6be82833ddbe46e73a2bb3487"
+# other Latin letters, again, from 0.8.0, when CHANGED_BY_0_9_0 was, and
+# again, from 0.11.0, when CHANGED_BY_0_12_0 was.)
+BEFORE_PROTECTION_SHA256 = "f7ba941e29eca4ee8e7df197cda5d5e99033a0ac01bb9943187cc772f7b8a53f"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
 # but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
@@ -850,11 +857,16 @@ LEXICON_0_4_0_SHA256 = "624b7295f3ba9d23918164524896c2defe1eb0efbdecb0c221b776f2
 # The same on CHANGED_BY_0_4_1, with the rules and the table of 0.4.1.
 CHANGES_0_4_1_SHA256 = "39f9b2b058c077ea5448d0ce6269efe02eeeb41c6e5cb9ec2c9882f0e00a85a3"
 
-# The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0.
-CHANGES_0_5_0_SHA256 = "bb709e36cc4e709d0a20a75f13a40c5bde6871350f03d6b0579062f73cc732c4"
+# The same on CHANGED_BY_0_5_0, with the rules and the table of 0.5.0, but for
+# c1032, which CHANGED_BY_0_12_0 changes again: the value was taken from 0.11.0.
+CHANGES_0_5_0_SHA256 = "42ca9ea678f3006fecbbd9d2b803357b5952581642e6758cf2b57e825444becd"
 
 # The same on CHANGED_BY_0_9_0, with the rules of 0.9.0.
 CHANGES_0_9_0_SHA256 = "8db56bab87aad20d48f116adc7bb860b75516c9b44a0f4c94440262c429d8ae5"
+
+
+# The same on CHANGED_BY_0_12_0, with the rules of 0.12.0.
+CHANGES_0_12_0_SHA256 = "e7815ff362d8e2e168b32dbf4aae2c1eb639d360e10c4b0964c027bd3d5470cd"
 
 
 def _golden_cases_before_protection():
@@ -874,7 +886,7 @@ def _protect_false_sha256(cases):
 def test_protect_false_gives_the_output_from_before_protection():
     changed = (
         CHANGED_BY_CASE_UNITS + CHANGED_BY_WORD_LEVEL_AUTO + CHANGED_BY_NFC + CHANGED_BY_0_3_2_RULES
-        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0 + CHANGED_BY_0_9_0
+        + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0 + CHANGED_BY_0_9_0 + CHANGED_BY_0_12_0
     )
     cases = [case for case in _golden_cases_before_protection() if case["id"] not in changed]
     assert _protect_false_sha256(cases) == BEFORE_PROTECTION_SHA256
@@ -925,9 +937,16 @@ def test_protect_false_on_the_inputs_that_0_4_1_changed():
 
 
 def test_protect_false_on_the_inputs_that_0_5_0_changed():
-    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_5_0]
-    assert [case["id"] for case in cases] == CHANGED_BY_0_5_0
+    ids = [case_id for case_id in CHANGED_BY_0_5_0 if case_id not in CHANGED_BY_0_12_0]
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in ids]
+    assert [case["id"] for case in cases] == ids and len(ids) == 9
     assert _protect_false_sha256(cases) == CHANGES_0_5_0_SHA256
+
+
+def test_protect_false_on_the_inputs_that_0_12_0_changed():
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_12_0]
+    assert [case["id"] for case in cases] == CHANGED_BY_0_12_0
+    assert _protect_false_sha256(cases) == CHANGES_0_12_0_SHA256
 
 
 def test_protect_false_on_the_inputs_that_0_9_0_changed():
