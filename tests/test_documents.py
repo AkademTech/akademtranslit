@@ -679,11 +679,18 @@ def test_a_bomb_is_not_unpacked():
 
 
 def test_names_are_not_paths(tmp_path, monkeypatch):
-    """Names that would leave a folder are copied as they are, and no file is made."""
+    """Names that would leave a folder are copied as they are, and no file is made.
+
+    On Windows, ``zipfile`` writes and reads a backslash in a name as a slash,
+    so it is put in the bytes, and the names are read with ``read_archive``."""
     monkeypatch.chdir(tmp_path)
-    names = ["../../a.txt", "/etc/b", "C:\\c", "d/", "қ.txt"]
-    result = convert_document(packed(docx(p("Матн"), *((name, "") for name in names))))
-    assert list(unpacked(result.data))[2:] == names and list(tmp_path.iterdir()) == []
+    names = ["../../a.txt", "/etc/b", "C:/c", "d/", "қ.txt"]
+    data = packed(docx(p("Матн"), *((name, "") for name in names)))
+    assert data.count(b"C:/c") == 2  # in the two headers of the entry
+    result = convert_document(data.replace(b"C:/c", b"C:\\c"))
+    names[2] = "C:\\c"
+    entries = archive_module.read_archive(result.data, len(result.data) * 10)
+    assert [entry.name for entry in entries][2:] == names and list(tmp_path.iterdir()) == []
 
 
 def test_only_a_document_error_gets_out():
