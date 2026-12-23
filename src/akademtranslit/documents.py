@@ -207,18 +207,23 @@ _READINGS = {
 }
 
 
-# Runs of characters that are no letters, digits or spaces, among which
-# combining marks are looked for: NFC takes quadratic time to put a long run
-# of marks in order, so a text with more than _MOST_MARKS in one run, which no
-# language has, is left as it is.
+# NFC takes quadratic time to put a long run of combining marks in order, so a
+# text with more than _MOST_MARKS marks (category M) in a row, which no
+# language has, is left as it is. The expression finds where to look: a mark is
+# no letter, digit or space.
 _MOST_MARKS = 100
 _MARKS_RE = re.compile(r"[^\w\s]{%d,}" % (_MOST_MARKS + 1))
 
 
 def _too_many_marks(text: str) -> bool:
-    return len(text) > _MOST_MARKS and any(
-        sum(unicodedata.combining(ch) > 0 for ch in run.group()) > _MOST_MARKS for run in _MARKS_RE.finditer(text)
-    )
+    if len(text) > _MOST_MARKS:
+        for run in _MARKS_RE.finditer(text):
+            count = 0
+            for ch in run.group():
+                count = count + 1 if unicodedata.category(ch)[0] == "M" else 0
+                if count > _MOST_MARKS:
+                    return True
+    return False
 
 
 def _composed(text: str) -> str:

@@ -20,8 +20,10 @@ not a service.
 
 The command-line tool (`akademtranslit`, `python -m akademtranslit`) reads the
 one file named on its command line, or standard input, and writes only to
-standard output and standard error. It opens no network connections and
-imports, besides the package, only `argparse`, `json`, `sys` and `warnings`.
+standard output and standard error; `akademtranslit document IN OUT` writes
+the file `OUT` too. It opens no network connections and imports, besides the
+package, only `argparse`, `json`, `sys` and `warnings`, and `samefile` of
+`os.path`, to refuse an `OUT` that is `IN`.
 `tests/test_privacy.py` checks both parts. The library does not import the
 tool.
 
@@ -43,7 +45,8 @@ library:
   stores or sends it.
 - **Deletion.** Nothing is kept, so there is nothing to delete.
 - **Retention.** None. The library keeps no copy of any text, and neither
-  does the command-line tool: it saves nothing.
+  does the command-line tool: it saves nothing but the document it is asked
+  to write.
 - **Access.** The maintainers have no access to any user's data.
 
 AkademTranslit is owned and maintained by AKADEMTECH MChJ. Questions:

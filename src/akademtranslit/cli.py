@@ -9,11 +9,13 @@
                              [--no-protect] [--no-lexicon] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
+    akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
+                             [--no-dates] [--no-skip-english] [--force]
 
-Each command reads ``FILE``, or standard input when it is ``-`` or not given,
-as UTF-8, and writes UTF-8 to standard output; line ends come out as they
-went in. Nothing else is read or written. ``SCRIPT`` is one of
-:data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
+Each command but ``document`` reads ``FILE``, or standard input when it is
+``-`` or not given, as UTF-8, and writes UTF-8 to standard output; line ends
+come out as they went in. Nothing else is read or written. ``SCRIPT`` is one
+of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 
 * ``convert`` writes :func:`~akademtranslit.convert` of the text (``--from``
   is ``auto`` and ``--to`` is ``latin_2026`` unless given); ``--fold``
@@ -32,12 +34,19 @@ went in. Nothing else is read or written. ``SCRIPT`` is one of
   line.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
+* ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP)
+  and writes :func:`~akademtranslit.documents.convert_document` of it to
+  ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
+  one that is ``IN`` is always an error. English passages are kept unless
+  ``--no-skip-english`` is given. The format, the numbers of words, the
+  ambiguous words and the warnings go to standard error.
 
 ``--json`` writes a JSON document instead. Exit codes: 0; 1 when
 ``validate`` finds something, or when ``report`` finds a text that does not
 come back from ``latin_2026`` or anything but ``separator`` to check; 2 for
-an error (a file that cannot be read, input that is not UTF-8, an unknown
-orthography or code, ``--codes`` with no code). The library's warnings go to
+an error (a file that cannot be read or written, input that is not UTF-8, a
+document that cannot be converted, an unknown orthography or code,
+``--codes`` with no code). The library's warnings go to
 standard error as ``akademtranslit: warning: ...``.
 
 Not imported by the package: ``import akademtranslit`` does not load it.
@@ -49,9 +58,11 @@ import argparse
 import json
 import sys
 import warnings
+from os.path import samefile
 
 from . import SCRIPTS, __version__, convert, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
+from .documents import DocumentError, convert_document
 from .tables import RULES_VERSION
 from .tags import _orthography
 
@@ -87,34 +98,43 @@ def _parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND", required=True)
 
-    def command(name, run, summary):
+    def command(name, run, summary, files=False):
         sub = commands.add_parser(name, help=summary, description=summary)
-        sub.add_argument(
-            "file", nargs="?", default=STDIN, metavar="FILE", help="a file, or - for standard input (the default)"
-        )
+        if files:
+            sub.add_argument("file", metavar="IN", help="the document to read")
+            sub.add_argument("out", metavar="OUT", help="the file to write")
+        else:
+            sub.add_argument(
+                "file", nargs="?", default=STDIN, metavar="FILE", help="a file, or - for standard input (the default)"
+            )
         sub.set_defaults(run=run, parser=sub)
         return sub
 
+    def conversion(sub):
+        """The options of ``convert`` that ``document`` has too."""
+        sub.add_argument(
+            "--from", dest="source", default="auto", metavar="SCRIPT",
+            help="the orthography of the text (default: auto)",
+        )
+        sub.add_argument(
+            "--to", dest="target", default="latin_2026", metavar="SCRIPT",
+            help="the orthography to write (default: latin_2026)",
+        )
+        sub.add_argument("--no-protect", action="store_true", help="convert URLs, e-mail addresses and the like too")
+        sub.add_argument(
+            "--no-lexicon", action="store_true", help="write Cyrillic by the rules alone, without the table of stems"
+        )
+        sub.add_argument(
+            "--fold", action="store_true",
+            help="write a word of both alphabets in one first, as fold_homoglyphs does (0.8.0)",
+        )
+        sub.add_argument(
+            "--no-dates", action="store_true",
+            help="keep the separator after the number of a year or a day as the text has it (0.9.0)",
+        )
+
     sub = command("convert", _convert, "convert a text to another orthography")
-    sub.add_argument(
-        "--from", dest="source", default="auto", metavar="SCRIPT", help="the orthography of the text (default: auto)"
-    )
-    sub.add_argument(
-        "--to", dest="target", default="latin_2026", metavar="SCRIPT",
-        help="the orthography to write (default: latin_2026)",
-    )
-    sub.add_argument("--no-protect", action="store_true", help="convert URLs, e-mail addresses and the like too")
-    sub.add_argument(
-        "--no-lexicon", action="store_true", help="write Cyrillic by the rules alone, without the table of stems"
-    )
-    sub.add_argument(
-        "--fold", action="store_true",
-        help="write a word of both alphabets in one first, as fold_homoglyphs does (0.8.0)",
-    )
-    sub.add_argument(
-        "--no-dates", action="store_true",
-        help="keep the separator after the number of a year or a day as the text has it (0.9.0)",
-    )
+    conversion(sub)
     sub.add_argument(
         "--skip-english", action="store_true", help="keep the passages that look English as they are (0.11.0)"
     )
@@ -144,6 +164,14 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_argument("--json", action="store_true", help="write JSON")
 
     command("normalize", _normalize, "write the search key of each line")
+
+    sub = command("document", _document, "convert a DOCX, PPTX, ODT or ODP document (0.11.0)", files=True)
+    conversion(sub)
+    sub.add_argument(
+        "--skip-english", action=argparse.BooleanOptionalAction, default=True,
+        help="keep the passages that look English as they are",
+    )
+    sub.add_argument("--force", action="store_true", help="write over OUT if it exists")
     return parser
 
 
@@ -233,6 +261,42 @@ def _normalize(parser, args, caught) -> int:
     return 0
 
 
+def _document(parser, args, caught) -> int:
+    with _Calls(parser, caught):
+        source = _script(args.source, "--from", auto=True)
+        target = _script(args.target, "--to")
+    try:
+        same = samefile(args.file, args.out)
+    except OSError:  # one of them does not exist
+        same = False
+    if same:
+        parser.error("OUT is the same file as IN")
+    data = _read_bytes(parser, args.file)
+    with _Calls(parser, caught):
+        try:
+            result = convert_document(
+                data, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon, fold=args.fold,
+                dates=not args.no_dates, skip_english=args.skip_english,
+            )
+        except DocumentError as exc:
+            parser.error(f"cannot convert {args.file}: {exc.code}: {_printable(str(exc))}")
+    try:
+        with (open(args.out, "wb") if args.force else open(args.out, "xb")) as f:
+            f.write(result.data)
+    except FileExistsError:
+        parser.error(f"{args.out} exists; --force writes over it")
+    except OSError as exc:
+        parser.error(f"cannot write {args.out}: {exc.strerror or exc}")
+    report = result.report
+    lines = [f"{key}: {report[key]}" for key in ("format", "words", "changed")]
+    lines.append(f"ambiguous: {sum(report['ambiguous'].values())}")
+    lines += [f"  {word}: {number}" for word, number in report["ambiguous"].items()]
+    lines.append(f"warnings: {len(report['warnings'])}")
+    lines += [f"  {warning['code']}: {warning['part']}" for warning in report["warnings"]]
+    sys.stderr.write("".join(_printable(line) + "\n" for line in lines))
+    return 0
+
+
 # --- input, output and the library -------------------------------------------------
 
 
@@ -267,17 +331,30 @@ def _script(value: str, option: str, auto: bool = False) -> str:
     )
 
 
+def _read_bytes(parser, name: str) -> bytes:
+    try:
+        with open(name, "rb") as f:
+            return f.read()
+    except OSError as exc:
+        parser.error(f"cannot read {name}: {exc.strerror or exc}")
+
+
+def _printable(line: str) -> str:
+    """``line`` with escapes for what is not printable: the names in a
+    document are not to move the cursor of a terminal."""
+    return "".join(ch if ch.isprintable() else ascii(ch)[1:-1] for ch in line)
+
+
 def _read(parser, name: str) -> tuple:
     """``(the name to show, the text)`` of ``name``, a path or ``-``."""
     shown = STDIN_NAME if name == STDIN else name
-    try:
-        if name == STDIN:
+    if name == STDIN:
+        try:
             data = sys.stdin.buffer.read()
-        else:
-            with open(name, "rb") as f:
-                data = f.read()
-    except OSError as exc:
-        parser.error(f"cannot read {shown}: {exc.strerror or exc}")
+        except OSError as exc:
+            parser.error(f"cannot read {shown}: {exc.strerror or exc}")
+    else:
+        data = _read_bytes(parser, name)
     try:
         return shown, data.decode("utf-8")
     except UnicodeDecodeError as exc:

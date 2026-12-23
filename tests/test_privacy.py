@@ -6,8 +6,9 @@ nothing but ``re``, ``unicodedata`` and ``warnings``, and ``archive.py``
 ``zlib`` (0.11.0: the ZIP file of a document, in memory), and call none of the
 built-ins that open files or run code. The command-line tool (``cli.py`` and
 ``__main__.py``) may import ``argparse``, ``json``, ``sys`` and ``warnings``
-besides the package, and may open a file only to read it (mode ``"rb"``); no
-library module imports it.
+besides the package, and ``samefile`` of ``os.path``, and may open a file only
+to read it (mode ``"rb"``), but for the one that ``document`` writes (0.11.0:
+``"xb"``, or ``"wb"`` with ``--force``); no library module imports it.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ TOOL_FILES = ("cli.py", "__main__.py")
 ALLOWED_IMPORTS = frozenset({"re", "unicodedata", "warnings"})
 # What one module may import besides.
 MORE_IMPORTS = {"archive.py": frozenset({"zlib"})}
-TOOL_IMPORTS = frozenset({"argparse", "json", "sys", "warnings"})
+TOOL_IMPORTS = frozenset({"argparse", "json", "os", "sys", "warnings"})
 
 FORBIDDEN_CALLS = frozenset(
     {"open", "exec", "eval", "compile", "__import__", "input", "breakpoint"}
@@ -123,8 +124,13 @@ def test_the_tool_files_are_found():
 
 
 def test_the_tool_imports_only_argparse_json_sys_and_warnings():
-    imported = set(_imported_modules(_parse(_tool_file("cli.py"))))
+    """And, of ``os``, the function that tells if two paths are one file."""
+    tree = _parse(_tool_file("cli.py"))
+    imported = set(_imported_modules(tree))
     assert imported and imported <= TOOL_IMPORTS, sorted(imported - TOOL_IMPORTS)
+    of_os = [ast.unparse(node) for node in ast.walk(tree)
+             if isinstance(node, (ast.Import, ast.ImportFrom)) and "os" in ast.unparse(node).replace(".", " ").split()]
+    assert of_os == ["from os.path import samefile"]
 
 
 def test_main_imports_only_from_the_package():
@@ -133,13 +139,22 @@ def test_main_imports_only_from_the_package():
     assert _package_imports(tree) == ["cli"]
 
 
-def test_the_tool_opens_files_only_to_read_them():
-    calls = _calls(_parse(_tool_file("cli.py")), {"open"})
-    assert calls, "cli.py reads FILE with open(name, 'rb')"
+def test_the_tool_writes_no_file_but_the_document():
+    """``open(name, "rb")`` in every function but ``_document``, which writes OUT."""
+    tree = _parse(_tool_file("cli.py"))
+    writes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_document"]
+    assert len(writes) == 1
+    writing = _calls(writes[0], {"open"})
+    calls = _calls(tree, {"open"})
+    assert len(calls) == 3, "cli.py reads FILE with open(name, 'rb') and writes OUT"
     for call in calls:
         assert len(call.args) == 2 and not call.keywords, call.lineno
         mode = call.args[1]
-        assert isinstance(mode, ast.Constant) and mode.value == "rb", call.lineno
+        assert isinstance(mode, ast.Constant), call.lineno
+        if call in writing:
+            assert ast.unparse(call.args[0]) == "args.out" and mode.value in ("xb", "wb"), call.lineno
+        else:
+            assert mode.value == "rb", call.lineno
 
 
 def test_the_tool_calls_no_code_builtins():
