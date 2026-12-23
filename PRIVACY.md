@@ -7,7 +7,12 @@ not a service.
   and returns a result; nothing is kept between calls.
 - It opens no network connections and reads or writes no files. The library
   imports three standard-library modules, `re`, `unicodedata` and `warnings`,
-  and `tests/test_privacy.py` fails if that changes.
+  and `akademtranslit.documents` a fourth, `zlib`;
+  `tests/test_privacy.py` fails if that changes.
+- A document does not leave the computer. `convert_document` takes its bytes
+  and returns bytes; it is unpacked in memory, and no temporary file is
+  written. The authors, dates and other properties in it stay as they are:
+  converting a document does not remove personal data from it.
 - The only message it emits is a `FutureWarning` when a language tag names no
   orthography (see the README). Python's `warnings` module handles it; it
   contains the tag, never the text being converted.

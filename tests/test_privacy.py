@@ -2,7 +2,8 @@
 
 PRIVACY.md promises this. The tests below read the package source with
 ``ast``. The library -- every module but the command-line tool -- must import
-nothing but ``re``, ``unicodedata`` and ``warnings`` and call none of the
+nothing but ``re``, ``unicodedata`` and ``warnings``, and ``archive.py``
+``zlib`` (0.11.0: the ZIP file of a document, in memory), and call none of the
 built-ins that open files or run code. The command-line tool (``cli.py`` and
 ``__main__.py``) may import ``argparse``, ``json``, ``sys`` and ``warnings``
 besides the package, and may open a file only to read it (mode ``"rb"``); no
@@ -20,6 +21,8 @@ PACKAGE = Path(__file__).resolve().parent.parent / "src" / "akademtranslit"
 TOOL_FILES = ("cli.py", "__main__.py")
 
 ALLOWED_IMPORTS = frozenset({"re", "unicodedata", "warnings"})
+# What one module may import besides.
+MORE_IMPORTS = {"archive.py": frozenset({"zlib"})}
 TOOL_IMPORTS = frozenset({"argparse", "json", "sys", "warnings"})
 
 FORBIDDEN_CALLS = frozenset(
@@ -78,11 +81,12 @@ def _calls(tree: ast.Module, names) -> list:
 
 
 def test_package_imports_only_re_unicodedata_and_warnings():
+    """And zlib, in archive.py."""
     offenders = [
         (path.name, module)
         for path in _package_files()
         for module in _imported_modules(_parse(path))
-        if module not in ALLOWED_IMPORTS
+        if module not in ALLOWED_IMPORTS | MORE_IMPORTS.get(path.name, frozenset())
     ]
     assert offenders == []
 

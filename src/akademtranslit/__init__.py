@@ -749,6 +749,8 @@ def _convert_text(
     records=None,
     write_dates: bool = True,
     skip_english: bool = False,
+    transforms=None,
+    to_cyrillic_notes=_detailed.to_cyrillic_notes,
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
@@ -769,7 +771,10 @@ def _convert_text(
     :func:`convert_detailed`, whose results join to the output (0.8.0).
     ``write_dates``, the ``dates`` argument of :func:`convert`, runs
     :func:`~akademtranslit.rules.dates` on each converted piece (0.9.0:
-    ``False`` does not)."""
+    ``False`` does not). ``transforms``, orthography -> :func:`_steps` of it,
+    and ``to_cyrillic_notes`` are given by :mod:`akademtranslit.documents`,
+    which converts many short texts and keeps what they give for a word
+    (0.11.0)."""
     if not text:
         return text
 
@@ -797,7 +802,8 @@ def _convert_text(
         def source_of(word: str) -> str:
             return source
 
-    transforms = {script: _steps(script, target, table) for script in SCRIPTS}
+    if transforms is None:
+        transforms = {script: _steps(script, target, table) for script in SCRIPTS}
     to_cyrillic = target == CYRILLIC
     # The official names of the table, before its stems and the rules (0.8.0).
     names = to_cyrillic and table is not None and bool(table.names)
@@ -921,7 +927,7 @@ def _convert_text(
             if _detailed.foreign_letter(word):
                 reasons.add(_detailed.FOREIGN_LETTER_C_W)
             if to_cyrillic and ruled:
-                more, alternatives = _detailed.to_cyrillic_notes(word, script, table)
+                more, alternatives = to_cyrillic_notes(word, script, table)
                 reasons |= more
         elif not to_cyrillic and _detailed.soft_sign_lost(word):
             reasons.add(_detailed.SOFT_SIGN_LOST)
