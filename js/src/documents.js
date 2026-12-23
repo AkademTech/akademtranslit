@@ -70,6 +70,7 @@ const KNOWN = new Map([
   [`${MICROSOFT}word/2012/wordml`, "w15"],
   [`${TRANSITIONAL}package/2006/metadata/core-properties`, "cp"],
   [`${TRANSITIONAL}package/2006/content-types`, "ct"],
+  [`${TRANSITIONAL}markup-compatibility/2006`, "mc"],
   ["http://purl.org/dc/elements/1.1/", "dc"],
   ["http://www.w3.org/1998/Math/MathML", "math"],
   [`${OASIS}text:1.0`, "text"],
@@ -198,9 +199,10 @@ class Conversion {
 
   /**
    * What converting ``whole`` changes in it, as [start, end, new] in order,
-   * none over two of the pieces that end at ``ends``.
+   * none over two of the pieces that end at ``ends``. ``counted``: whether its
+   * words go into the counts of the report.
    */
-  changes(whole, ends) {
+  changes(whole, ends, counted = true) {
     if (ASCII_RE.test(whole)) {
       if (!LETTER_RE.test(whole)) return [];
     } else if (MARKS_RE.test(whole) || (!LETTER_RE.test(whole) && composed(whole) === whole)) {
@@ -219,7 +221,7 @@ class Conversion {
     let piece = 0;
     for (const [start, end, result, reasons] of records) {
       const text = whole.slice(start, end);
-      if (LETTER_RE.test(text)) {
+      if (counted && LETTER_RE.test(text)) {
         words += 1;
         if (result !== text) this.changed += 1;
         if (confidence(reasons) === "ambiguous") this.ambiguous.set(text, (this.ambiguous.get(text) ?? 0) + 1);
@@ -339,6 +341,7 @@ class Part {
     this.shapes = [];
     this.hidden = 0; // in a field that is kept, or in a prompt
     this.numbers = 0; // in the numbers of a chart
+    this.versions = []; // the mc:AlternateContent that are open, see version()
     this.bound = false;
     this.changes = [];
     this.tags = [];
@@ -439,7 +442,8 @@ class Part {
       ends.push(size);
     }
     let piece = 0;
-    for (const [start, end, written] of this.conversion.changes(whole, ends)) {
+    const counted = !this.versions.length || this.isFirst(whole);
+    for (const [start, end, written] of this.conversion.changes(whole, ends, counted)) {
       while (ends[piece] <= start) piece += 1;
       const [text, node] = items[piece];
       if (node !== null) {
@@ -448,6 +452,21 @@ class Part {
       }
     }
     items.length = 0;
+  }
+
+  /**
+   * False if ``whole``, a text in an mc:AlternateContent, is the text of an
+   * earlier version of the same content once more.
+   */
+  isFirst(whole) {
+    let first = true;
+    for (const { version, seen } of this.versions.slice(0, VERSIONS)) {
+      let [most, last, times] = seen.get(whole) ?? [0, version, 0];
+      times = last === version ? times + 1 : 1;
+      seen.set(whole, [Math.max(most, times), version, times]);
+      if (times <= most) first = false;
+    }
+    return first;
   }
 
   /** ``written`` for ``old``, the units ``start`` to ``end`` of a text. */
@@ -620,6 +639,24 @@ function placeholder(part) {
   }
 }
 
+// mc:AlternateContent has the same content in two versions or more. All of them
+// are converted, and a text that an earlier one has is counted once (see
+// documents.py). In one another they are told apart to this depth.
+const VERSIONS = 8;
+
+function versions(part) {
+  part.versions.push({ version: 0, seen: new Map() });
+  return endVersions;
+}
+
+function endVersions(part) {
+  part.versions.pop();
+}
+
+function version(part) {
+  if (part.versions.length) part.versions.at(-1).version += 1;
+}
+
 function numbers(part) {
   part.numbers += 1;
   return endNumbers;
@@ -718,6 +755,9 @@ const OOXML = new Map(
     "a:endParaRPr": language,
     "w:dataBinding": binding,
     "w15:dataBinding": binding,
+    "mc:AlternateContent": versions,
+    "mc:Choice": version,
+    "mc:Fallback": version,
     "dc:title": textBlock,
     "dc:subject": textBlock,
     "dc:description": textBlock,
@@ -744,6 +784,22 @@ function odfObject(part) {
 
 function endObject(part) {
   part.mode = part.saved.pop();
+}
+
+const odfParagraph = (part) => (part.hidden ? null : textBlock(part));
+
+/**
+ * draw:frame: an object, and in the masters of a presentation, where it is a
+ * placeholder, a prompt ("Click to edit"), as p:ph in PPTX (0.12.0).
+ */
+function odfFrame(part, name, start, end) {
+  const ending = odfObject(part);
+  if (!part.prompts || part.attribute("presentation:placeholder", start, end) !== "true") return ending;
+  part.hidden += 1;
+  return () => {
+    part.hidden -= 1;
+    if (ending) ending(part);
+  };
 }
 
 /**
@@ -778,9 +834,10 @@ const ODF_FIELDS = (
 
 // OpenDocument: content.xml, styles.xml and meta.xml.
 const ODF = new Map([
+  ["text:p", odfParagraph],
+  ["text:h", odfParagraph],
+  ["draw:frame", odfFrame],
   ...[
-    "text:p",
-    "text:h",
     "svg:title",
     "svg:desc",
     "table:title",
@@ -878,7 +935,8 @@ async function readKind(entries) {
     const manifest = names.get("META-INF/manifest.xml");
     const types = manifest === undefined ? new Map() : await findIn(manifest, MANIFEST);
     if (!names.has("content.xml")) throw new DocumentError("damaged", "no content.xml");
-    return { format, types, parts: new Map(ODF_PARTS.filter((name) => names.has(name)).map((name) => [name, false])) };
+    const present = ODF_PARTS.filter((name) => names.has(name));
+    return { format, types, parts: new Map(present.map((name) => [name, format === "odp" && name === "styles.xml"])) };
   }
   if (!names.has("[Content_Types].xml")) throw notADocument();
   const found = await findIn(names.get("[Content_Types].xml"), CONTENT_TYPES);

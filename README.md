@@ -819,7 +819,7 @@ keeps its compressed bytes. The tests check it on every sample.
 | --- | --- |
 | DOCX | the text, with tables and text boxes; headers and footers; footnotes, endnotes and comments; building blocks; charts and diagrams; deleted and moved text of tracked changes, on its own |
 | PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
-| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables |
+| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0) |
 | all | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
@@ -840,7 +840,9 @@ keeps its compressed bytes. The tests check it on every sample.
 `result.report` has the `format`, the names of the `parts` that changed, the
 number of `paragraphs`, of `words` and of those `changed`, the `ambiguous`
 words with how often each comes (as `convert_detailed` calls them), and
-`warnings`, each a `code` and the `part` it is about:
+`warnings`. A text box of Word is in the file twice, for the programs that
+know it and for the others: both change, and it is counted once (since
+0.12.0). Each warning has a `code` and the `part` it is about:
 
 | Warning | What it means |
 | --- | --- |
@@ -1103,14 +1105,14 @@ runs the same tool.
 
 ```text
 akademtranslit [--version] COMMAND ...
-akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                         [--no-dates] [--skip-english]
+akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                         [--no-lexicon] [--fold] [--no-dates] [--skip-english]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
-akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                         [--no-dates] [--no-skip-english] [--force]
+akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                         [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 ```
 
 Each command but `document` reads `FILE`, or standard input when it is `-`
@@ -1121,7 +1123,11 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
   to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`,
   `--no-dates` (0.9.0) is `dates=False`, `--skip-english` (0.11.0) is
-  `skip_english=True`.
+  `skip_english=True`. `--keep WORD` (0.12.0) keeps a word as it is, such as
+  the name of a company, and converts the suffix after it; give it once for
+  each word (`--keep AKADEMTECH --keep AslMatn`). It is
+  `Protect(terms=[...])`, and with `--no-protect` its words are all that is
+  protected.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -2022,7 +2028,7 @@ Each is a choice, not an accident; the tests hold the library to it.
   where a paragraph differs from `convert`, are listed under "Documents".
 
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
-Detailed spelling rules for it have not been adopted yet (November 2026). Until
+Detailed spelling rules for it have not been adopted yet (December 2026). Until
 they are, the library applies the 1995 rules with the four letters replaced,
 and writes a real s + h without the separator. When official rules are
 published, the outputs they change will change in a minor release, with a
@@ -2148,15 +2154,10 @@ must give `ŞOŞIMOVA` and not `Şoşimova`, and `OʻZBEKISTON` must give
 `ЎЗБЕКИСТОН`; and case per letter unit, where `MChJ` must give `MÇJ`), the
 cross-script normalization contract, sorting, and the golden vectors. The
 examples in this README and in the docstrings run as tests.
-`tests/test_regressions.py`, `tests/test_changes_0_2_0.py`,
-`tests/test_changes_0_3_0.py`, `tests/test_changes_0_3_2.py`,
-`tests/test_changes_0_4_0.py` and, for the table of stems and the official
-spellings, `tests/test_lexicon.py` and `tests/test_official_spellings.py`;
-for protected spans, for words and
-homoglyphs, for `validate` and `migration_report` and for the command line,
-`tests/test_protect.py`, `tests/test_scripts.py`, `tests/test_checks.py` and
-`tests/test_cli.py` pin every behaviour change since 0.1.0; see
-[CHANGELOG.md](CHANGELOG.md).
+`tests/test_regressions.py` and the `tests/test_changes_*.py` of each release
+pin every behaviour change since 0.1.0 (see [CHANGELOG.md](CHANGELOG.md));
+the other files of `tests/` are each about one part of the library, and
+[docs/architecture.md](docs/architecture.md) says which.
 
 How the package is put together: [docs/architecture.md](docs/architecture.md).
 

@@ -40,7 +40,7 @@ from akademtranslit.documents import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from document_samples import SAMPLES, A, C, P, W, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
+from document_samples import MC, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 BY_ID = {sample.id: sample for sample in SAMPLES}
@@ -69,6 +69,19 @@ def unpacked(data: bytes) -> dict:
     with zipfile.ZipFile(io.BytesIO(data)) as file:
         assert file.testzip() is None
         return {info.filename: file.read(info) for info in file.infolist()}
+
+
+def entry_names(data: bytes) -> list:
+    """The names in the central directory of ``data``, a ZIP file with no
+    comment, as they are written there. ``zipfile`` is not asked for them: on
+    Windows it gives a backslash in a name as a slash."""
+    count, at = struct.unpack_from("<H4xI", data, len(data) - 12)
+    names = []
+    for _ in range(count):
+        name, extra, comment = struct.unpack_from("<HHH", data, at + 28)
+        names.append(data[at + 46:at + 46 + name].decode("utf-8"))
+        at += 46 + name + extra + comment
+    return names
 
 
 def converted(sample) -> DocumentResult:
@@ -253,6 +266,44 @@ def test_pictures_text_boxes_formulas_and_captions():
     assert '<w:tblCaption w:val="Aholi"/><w:tblDescription w:val="Şaharlar böyiça"/>' in xml
 
 
+def test_a_text_box_is_counted_once():
+    """mc:Choice and mc:Fallback have the same text: both change, and the
+    report counts one (0.12.0)."""
+    box = BY_ID["docx-pictures"]
+    boxed = converted(box).report
+    single = [(name, data if isinstance(data, bytes) else re.sub("<mc:Fallback>.*?</mc:Fallback>", "", data)) for name, data in box.parts]
+    assert single != box.parts
+    once = convert_document(packed(single)).report
+    assert [boxed[key] for key in ("words", "changed", "paragraphs", "ambiguous")] == [
+        once[key] for key in ("words", "changed", "paragraphs", "ambiguous")]
+
+    result = converted(BY_ID["docx-versions"])
+    assert texts(part(result)) == ["Quti", "Quti", "Suv", "daryo", "daryo", "Suv", "Suv", "köl"] + ["boğ"] * 4 + ["yöl"] * 3 + ["Quti"]
+    # Quti, Suv, daryo; the second Suv and köl, which the first version has not; boğ, yöl; Quti outside.
+    assert (result.report["words"], result.report["changed"], result.report["paragraphs"]) == (8, 8, 8)
+
+
+def test_ambiguous_words_of_a_text_box_are_counted_once():
+    data = docx(f"<w:p><w:r>{alternate(p('Кons'), p('Кons'))}</w:r></w:p>", namespaces=MC)
+    report = convert_document(packed(data)).report
+    assert report["words"] == 1 and list(report["ambiguous"].values()) in ([], [1])
+
+
+def test_the_prompts_of_an_odp():
+    """The text of a placeholder in the masters is a prompt, as in PPTX: it
+    stays and is not counted (0.12.0)."""
+    result = converted(BY_ID["odp-prompts"])
+    styles = part(result, "styles.xml")
+    for text in (
+        "<text:p>Сарлавҳани <text:span>таҳрирлаш</text:span> учун босинг</text:p>", "<text:p>Иккинчи даража</text:p>",
+        "<text:p>Изоҳ учун босинг</text:p>", "<svg:title>Sarlavha örni</svg:title>", "<text:p>Şirkat nomi</text:p>",
+        "<text:p>Yiğiliş</text:p>",
+    ):
+        assert text in styles, text
+    assert "<text:p>Suv havzasi</text:p>" in part(result, "content.xml")
+    assert result.report["words"] == result.report["changed"] == 7 and result.report["paragraphs"] == 4
+
+
 def test_fields():
     sample = BY_ID["docx-fields"]
     xml = part(converted(sample))
@@ -340,7 +391,7 @@ def test_only_the_texts_change(sample):
     result = convert_document(data, sample.source, sample.target, **sample.options)
     with zipfile.ZipFile(io.BytesIO(data)) as old, zipfile.ZipFile(io.BytesIO(result.data)) as new:
         assert new.testzip() is None
-        assert new.namelist() == old.namelist() == [name for name, _ in sample.parts]
+        assert entry_names(result.data) == entry_names(data) == [name for name, _ in sample.parts]
         for before, after in zip(old.infolist(), new.infolist()):
             assert (before.compress_type, before.date_time, before.external_attr, before.create_system) == (
                 after.compress_type, after.date_time, after.external_attr, after.create_system)
@@ -681,8 +732,8 @@ def test_a_bomb_is_not_unpacked():
 def test_names_are_not_paths(tmp_path, monkeypatch):
     """Names that would leave a folder are copied as they are, and no file is made.
 
-    On Windows, ``zipfile`` writes and reads a backslash in a name as a slash,
-    so it is put in the bytes, and the names are read with ``read_archive``."""
+    On Windows, ``zipfile`` writes a backslash in a name as a slash, so it is
+    put in the bytes; for the names of the result see ``entry_names``."""
     monkeypatch.chdir(tmp_path)
     names = ["../../a.txt", "/etc/b", "C:/c", "d/", "қ.txt"]
     data = packed(docx(p("Матн"), *((name, "") for name in names)))
@@ -690,7 +741,8 @@ def test_names_are_not_paths(tmp_path, monkeypatch):
     result = convert_document(data.replace(b"C:/c", b"C:\\c"))
     names[2] = "C:\\c"
     entries = archive_module.read_archive(result.data, len(result.data) * 10)
-    assert [entry.name for entry in entries][2:] == names and list(tmp_path.iterdir()) == []
+    assert [entry.name for entry in entries] == entry_names(result.data)
+    assert entry_names(result.data)[2:] == names and list(tmp_path.iterdir()) == []
 
 
 def test_only_a_document_error_gets_out():
@@ -760,6 +812,12 @@ LONG = {
     "references": lambda n: docx(p("&#1096;а" * (n // 8))),
     "combining marks": lambda n: docx(p("ш\u0306" + "\u0301\u0316" * (n // 2) + "и\u0306")),
     "open fields": lambda n: docx("<w:p>" + '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' * (n // 16) + "</w:p>"),
+    "many versions": lambda n: docx(
+        "<mc:AlternateContent>" + f"<mc:Choice>{p('шаҳар')}</mc:Choice>" * (n // 60) + "<mc:Choice/>" * (n // 60)
+        + "</mc:AlternateContent>", namespaces=MC),
+    "versions in one another": lambda n: docx(
+        f"<mc:AlternateContent><mc:Choice>{p('шаҳар')}" * (n // 60) + "</mc:Choice></mc:AlternateContent>" * (n // 60),
+        namespaces=MC),
 }
 
 

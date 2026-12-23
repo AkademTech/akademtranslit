@@ -142,6 +142,15 @@ def instruction(text: str) -> str:
     return f'<w:r><w:instrText xml:space="preserve">{text}</w:instrText></w:r>'
 
 
+def alternate(*versions) -> str:
+    """The same content in two versions or more, the last one for any program."""
+    *choices, fallback = versions
+    return (
+        "<mc:AlternateContent>" + "".join(f'<mc:Choice Requires="wps">{choice}</mc:Choice>' for choice in choices)
+        + f"<mc:Fallback>{fallback}</mc:Fallback></mc:AlternateContent>"
+    )
+
+
 CYRILLIC_RUNS = (
     p("Ўзбек", "истон Республикаси ва ", "Қ", "орақалпоғистон")
     + p("и", "сҳ", "оқ; ка", "ц", "ия; ма", "съ", "ул; ша", "ҳ", "ар; ", "ш", "ол")
@@ -238,6 +247,13 @@ SAMPLES = [
         + p("Шаҳар") + "</w:tc><w:tc>" + p("1 234") + "</w:tc></w:tr></w:tbl>"
         "<w:p>" + runs("Формула ") + "<m:oMath><m:r><m:t>Ў=тезлик</m:t></m:r></m:oMath>" + runs(" эса") + "</w:p>",
         namespaces=f"{WP} {WPS} {MC} {V} {M}")),
+    Sample("docx-versions", "mc:AlternateContent: every version is converted, and what an earlier one has is counted once", docx(
+        "<w:p><w:r>" + alternate(p("Қути"), p("Қути")) + "</w:r></w:p>"
+        # The second version has the text twice, and one that the first has not.
+        "<w:p><w:r>" + alternate(p("Сув") + p("дарё"), p("дарё") + p("Сув") + p("Сув") + p("кўл")) + "</w:r></w:p>"
+        # One in another, and three versions.
+        "<w:p><w:r>" + alternate(alternate(p("боғ"), p("боғ")), alternate(p("боғ"), p("боғ"))) + "</w:r></w:p>"
+        "<w:p><w:r>" + alternate(p("йўл"), p("йўл"), p("йўл")) + "</w:r></w:p>" + p("Қути"), namespaces=MC)),
     Sample("docx-fields", "fields: links and contents converted, instructions, dates, pages and names kept", docx(
         "<w:p>" + field("begin") + instruction(' HYPERLINK "https://example.uz/ҳужжат" ') + field("separate")
         + runs("ҳуж", "жатга ҳавола") + field("end") + runs(" бор") + "</w:p>"
@@ -370,6 +386,18 @@ SAMPLES = [
         "presentation",
         '<draw:page draw:name="Биринчи"><draw:frame presentation:class="title"><draw:text-box><text:p>Ўзбек тили</text:p></draw:text-box></draw:frame>'
         "<presentation:notes><draw:frame><draw:text-box><text:p>Эслатма</text:p></draw:text-box></draw:frame></presentation:notes></draw:page>")),
+    Sample("odp-prompts", "the prompts of the placeholders in the masters of an ODP stay; an empty placeholder of a slide has no text", odf(
+        "presentation",
+        '<draw:page><draw:frame presentation:class="title" presentation:placeholder="true"><draw:text-box/></draw:frame>'
+        "<draw:frame><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame></draw:page>",
+        ("styles.xml", f'<office:document-styles {ODF}><office:master-styles><style:master-page>'
+         '<draw:frame presentation:class="title" presentation:placeholder="true"><draw:text-box><text:p>Сарлавҳани <text:span>'
+         "таҳрирлаш</text:span> учун босинг</text:p><text:list><text:list-item><text:p>Иккинчи даража</text:p></text:list-item></text:list>"
+         "</draw:text-box><svg:title>Сарлавҳа ўрни</svg:title></draw:frame>"
+         '<draw:frame presentation:placeholder="false"><draw:text-box><text:p>Ширкат номи</text:p></draw:text-box></draw:frame>'
+         "<presentation:notes><draw:frame presentation:class=\"notes\" presentation:placeholder=\"true\"><draw:text-box>"
+         "<text:p>Изоҳ учун босинг</text:p></draw:text-box></draw:frame><text:p>Йиғилиш</text:p></presentation:notes>"
+         "</style:master-page></office:master-styles></office:document-styles>"))),
     # --- what is refused ---------------------------------------------------------------------------------------------
     Sample("bad-doctype", "a declaration in a part", ooxml(("word/document.xml", f'<!DOCTYPE a [<!ENTITY b "в">]>{body(p("&b;"))[57:]}'))),
     Sample("bad-tags", "tags that do not match", ooxml(("word/document.xml", f"<w:document {W}><w:p></w:r></w:document>"))),

@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { crc32, deflateRawSync, inflateRawSync } from "node:zlib";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 
 import * as lib from "../src/index.js";
 import * as documents from "../src/documents.js";
@@ -40,6 +40,16 @@ function concat(parts) {
     at += part.length;
   }
   return out;
+}
+
+/** CRC-32, a bit at a time: node:zlib has crc32 since Node 22.2, and the tests run on 20.12 too. */
+function crc32(data) {
+  let crc = 0xffffffff;
+  for (const byte of data) {
+    crc ^= byte;
+    for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
 }
 
 const le = (...fields) => {
@@ -105,6 +115,11 @@ function unzip(data) {
 }
 
 const contents = (data) => new Map(unzip(data).map((entry) => [entry.name, entry.data]));
+
+test("crc32 of these tests: the value that everyone checks it with", () => {
+  assert.equal(crc32(encoder.encode("123456789")), 0xcbf43926);
+  assert.equal(crc32(new Uint8Array(0)), 0);
+});
 
 // --- the samples, against Python --------------------------------------------------------------
 

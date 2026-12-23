@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.11.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.6",
- "inputs_sha256": "0d3a19bbcba7f25e6f54486573e7badb861285b9948935c486027dd07b483293",
+ "inputs_sha256": "06242c731c4237491fdb3c5ef7e73604209c6ba8e07ea791d4c30ef76336ce44",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -357,14 +357,45 @@
     "parts": [
      "word/document.xml"
     ],
-    "paragraphs": 12,
-    "words": 23,
-    "changed": 23,
+    "paragraphs": 11,
+    "words": 21,
+    "changed": 21,
     "ambiguous": {},
     "warnings": []
    },
    "changed": {
     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Rasm</w:t></w:r><w:r><w:drawing><wp:inline><wp:docPr id=\"1\" name=\"Расм 1\" descr=\"Toğ &amp; daryo manzarasi\" title=\"Manzara\"/><a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:nvPicPr><pic:cNvPr id=\"2\" name=\"rasm.png\" descr='Qişloq «yöli»'/></pic:nvPicPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r><w:r><w:t xml:space=\"preserve\">ostida</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Mat</w:t></w:r><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:drawing><wp:anchor><wp:docPr id=\"3\" name=\"Матн\"/><wps:wsp><wps:cNvPr id=\"4\" name=\"Quti\" descr=\"Matn qutisi\"/><wps:txbx><w:txbxContent><w:p><w:r><w:t xml:space=\"preserve\">Quti</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">dagi matn</w:t></w:r></w:p></w:txbxContent></wps:txbx></wps:wsp></wp:anchor></w:drawing></mc:Choice><mc:Fallback><w:pict><v:shape><v:textbox><w:txbxContent><w:p><w:r><w:t xml:space=\"preserve\">Quti</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">dagi matn</w:t></w:r></w:p></w:txbxContent></v:textbox></v:shape></w:pict></mc:Fallback></mc:AlternateContent></w:r><w:r><w:t xml:space=\"preserve\">ndan söng</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblCaption w:val=\"Aholi\"/><w:tblDescription w:val=\"Şaharlar böyiça\"/></w:tblPr><w:tr><w:tc><w:p><w:r><w:t xml:space=\"preserve\">Şahar</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t xml:space=\"preserve\">1 234</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t xml:space=\"preserve\">Formula </w:t></w:r><m:oMath><m:r><m:t>Ў=тезлик</m:t></m:r></m:oMath><w:r><w:t xml:space=\"preserve\"> esa</w:t></w:r></w:p></w:body></w:document>"
+   }
+  },
+  {
+   "id": "docx-versions",
+   "about": "mc:AlternateContent: every version is converted, and what an earlier one has is counted once",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">Қути</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">Қути</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">Сув</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">дарё</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">дарё</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Сув</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Сув</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">кўл</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">боғ</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">боғ</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></mc:Choice><mc:Fallback><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">боғ</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">боғ</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">йўл</w:t></w:r></w:p></mc:Choice><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">йўл</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">йўл</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Қути</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 8,
+    "words": 8,
+    "changed": 8,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><w:body><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">Quti</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">Quti</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">Suv</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">daryo</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">daryo</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Suv</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Suv</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">köl</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">boğ</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">boğ</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></mc:Choice><mc:Fallback><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">boğ</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">boğ</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><mc:AlternateContent><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">yöl</w:t></w:r></w:p></mc:Choice><mc:Choice Requires=\"wps\"><w:p><w:r><w:t xml:space=\"preserve\">yöl</w:t></w:r></w:p></mc:Choice><mc:Fallback><w:p><w:r><w:t xml:space=\"preserve\">yöl</w:t></w:r></w:p></mc:Fallback></mc:AlternateContent></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Quti</w:t></w:r></w:p></w:body></w:document>"
    }
   },
   {
@@ -1316,6 +1347,43 @@
    },
    "changed": {
     "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:presentation><draw:page draw:name=\"Биринчи\"><draw:frame presentation:class=\"title\"><draw:text-box><text:p>Özbek tili</text:p></draw:text-box></draw:frame><presentation:notes><draw:frame><draw:text-box><text:p>Eslatma</text:p></draw:text-box></draw:frame></presentation:notes></draw:page></office:presentation></office:body></office:document-content>"
+   }
+  },
+  {
+   "id": "odp-prompts",
+   "about": "the prompts of the placeholders in the masters of an ODP stay; an empty placeholder of a slide has no text",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.presentation"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:presentation><draw:page><draw:frame presentation:class=\"title\" presentation:placeholder=\"true\"><draw:text-box/></draw:frame><draw:frame><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame></draw:page></office:presentation></office:body></office:document-content>"
+    ],
+    [
+     "styles.xml",
+     "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:master-styles><style:master-page><draw:frame presentation:class=\"title\" presentation:placeholder=\"true\"><draw:text-box><text:p>Сарлавҳани <text:span>таҳрирлаш</text:span> учун босинг</text:p><text:list><text:list-item><text:p>Иккинчи даража</text:p></text:list-item></text:list></draw:text-box><svg:title>Сарлавҳа ўрни</svg:title></draw:frame><draw:frame presentation:placeholder=\"false\"><draw:text-box><text:p>Ширкат номи</text:p></draw:text-box></draw:frame><presentation:notes><draw:frame presentation:class=\"notes\" presentation:placeholder=\"true\"><draw:text-box><text:p>Изоҳ учун босинг</text:p></draw:text-box></draw:frame><text:p>Йиғилиш</text:p></presentation:notes></style:master-page></office:master-styles></office:document-styles>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "odp",
+    "parts": [
+     "content.xml",
+     "styles.xml"
+    ],
+    "paragraphs": 4,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:presentation><draw:page><draw:frame presentation:class=\"title\" presentation:placeholder=\"true\"><draw:text-box/></draw:frame><draw:frame><draw:text-box><text:p>Suv havzasi</text:p></draw:text-box></draw:frame></draw:page></office:presentation></office:body></office:document-content>",
+    "styles.xml": "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:master-styles><style:master-page><draw:frame presentation:class=\"title\" presentation:placeholder=\"true\"><draw:text-box><text:p>Сарлавҳани <text:span>таҳрирлаш</text:span> учун босинг</text:p><text:list><text:list-item><text:p>Иккинчи даража</text:p></text:list-item></text:list></draw:text-box><svg:title>Sarlavha örni</svg:title></draw:frame><draw:frame presentation:placeholder=\"false\"><draw:text-box><text:p>Şirkat nomi</text:p></draw:text-box></draw:frame><presentation:notes><draw:frame presentation:class=\"notes\" presentation:placeholder=\"true\"><draw:text-box><text:p>Изоҳ учун босинг</text:p></draw:text-box></draw:frame><text:p>Yiğiliş</text:p></presentation:notes></style:master-page></office:master-styles></office:document-styles>"
    }
   },
   {

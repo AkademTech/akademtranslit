@@ -119,6 +119,7 @@ _KNOWN = {
     _MICROSOFT + "word/2012/wordml": "w15",
     _TRANSITIONAL + "package/2006/metadata/core-properties": "cp",
     _TRANSITIONAL + "package/2006/content-types": "ct",
+    _TRANSITIONAL + "markup-compatibility/2006": "mc",
     "http://purl.org/dc/elements/1.1/": "dc",
     "http://www.w3.org/1998/Math/MathML": "math",
     _OASIS + "text:1.0": "text",
@@ -255,9 +256,10 @@ class _Conversion:
         self.paragraphs = self.words = self.changed = 0
         self.ambiguous: dict = {}
 
-    def changes(self, whole: str, ends: list) -> list:
+    def changes(self, whole: str, ends: list, counted: bool = True) -> list:
         """What converting ``whole`` changes in it, as ``(start, end, new)``
-        in order, none over two of the pieces that end at ``ends``."""
+        in order, none over two of the pieces that end at ``ends``.
+        ``counted``: whether its words go into the counts of the report."""
         if whole.isascii():
             if _LETTER_RE.search(whole) is None:
                 return []
@@ -272,7 +274,7 @@ class _Conversion:
         out = []
         words = piece = 0
         for start, end, text, result, confidence, _, _ in records:
-            if _LETTER_RE.search(text) is not None:
+            if counted and _LETTER_RE.search(text) is not None:
                 words += 1
                 self.changed += result != text
                 if confidence == AMBIGUOUS:
@@ -403,6 +405,7 @@ class _Part:
         self.shapes: list = []
         self.hidden = 0  # in a field that is kept, or in a prompt
         self.numbers = 0  # in the numbers of a chart
+        self.versions: list = []  # the mc:AlternateContent that are open, see _version
         self.bound = False
         self.changes: list = []
         self.tags: list = []
@@ -493,7 +496,7 @@ class _Part:
             ends.append(size)
         whole = "".join(text for text, _ in items)
         piece = 0
-        for start, end, new in self.conversion.changes(whole, ends):
+        for start, end, new in self.conversion.changes(whole, ends, not self.versions or self.is_first(whole)):
             while ends[piece] <= start:
                 piece += 1
             text, node = items[piece]
@@ -501,6 +504,17 @@ class _Part:
                 base = ends[piece] - len(text)
                 self.change(node, start - base, end - base, new, whole[start:end])
         items.clear()
+
+    def is_first(self, whole: str) -> bool:
+        """False if ``whole``, a text in an ``mc:AlternateContent``, is the
+        text of an earlier version of the same content once more."""
+        first = True
+        for version, seen in self.versions[:_VERSIONS]:
+            most, last, times = seen.get(whole, (0, version, 0))
+            times = times + 1 if last == version else 1
+            seen[whole] = max(most, times), version, times
+            first = first and times > most
+        return first
 
     def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
         """``new`` for ``old``, the characters ``start`` to ``end`` of a text."""
@@ -677,6 +691,30 @@ def _placeholder(part, name, start, end):
         part.hidden += 1
 
 
+# mc:AlternateContent has the same content in two versions or more: mc:Choice
+# for the programs that know its elements, mc:Fallback for the others. A text
+# box is written so. All of them are converted, and a text that an earlier one
+# has is counted once. part.versions has, for each that is open, the number of
+# the version now read and, for each text, how often it came in the version
+# that has it most, the last version it came in and how often there. In one
+# another they are told apart to this depth, so that the time stays linear.
+_VERSIONS = 8
+
+
+def _versions(part, name, start, end):
+    part.versions.append([0, {}])
+    return _end_versions
+
+
+def _end_versions(part):
+    part.versions.pop()
+
+
+def _version(part, name, start, end):
+    if part.versions:
+        part.versions[-1][0] += 1
+
+
 def _numbers(part, name, start, end):
     part.numbers += 1
     return _end_numbers
@@ -774,6 +812,9 @@ _OOXML = {
     "a:endParaRPr": _language,
     "w:dataBinding": _binding,
     "w15:dataBinding": _binding,
+    "mc:AlternateContent": _versions,
+    "mc:Choice": _version,
+    "mc:Fallback": _version,
     "dc:title": _text_block,
     "dc:subject": _text_block,
     "dc:description": _text_block,
@@ -805,6 +846,26 @@ def _end_object(part):
     part.mode = part.saved.pop()
 
 
+def _odf_paragraph(part, name, start, end):
+    return None if part.hidden else _text_block(part, name, start, end)
+
+
+def _odf_frame(part, name, start, end):
+    """draw:frame: an object, and in the masters of a presentation, where it
+    is a placeholder, a prompt ("Click to edit"), as p:ph in PPTX (0.12.0)."""
+    ending = _odf_object(part, name, start, end)
+    if not part.prompts or part.attribute("presentation:placeholder", start, end) != "true":
+        return ending
+    part.hidden += 1
+
+    def shown(part):
+        part.hidden -= 1
+        if ending is not None:
+            ending(part)
+
+    return shown
+
+
 def _in_paragraph(name: str):
     """In a paragraph of ODF, the elements of the text namespace that are not
     in the table, and those of a namespace not known, hold text of it; any
@@ -829,8 +890,9 @@ def _odf_language(part, name, start, end):
 
 # OpenDocument: content.xml, styles.xml and meta.xml.
 _ODF = {
-    "text:p": _text_block,
-    "text:h": _text_block,
+    "text:p": _odf_paragraph,
+    "text:h": _odf_paragraph,
+    "draw:frame": _odf_frame,
     "svg:title": _text_block,
     "svg:desc": _text_block,
     "table:title": _text_block,
@@ -931,7 +993,9 @@ class _Kind:
                 self.types = _found(names["META-INF/manifest.xml"], _MANIFEST)
             if "content.xml" not in names:
                 raise DocumentError("damaged", "no content.xml")
-            self.parts = {name: False for name in _ODF_PARTS if name in names}
+            self.parts = {
+                name: self.format == "odp" and name == "styles.xml" for name in _ODF_PARTS if name in names
+            }
             return
         if "[Content_Types].xml" not in names:
             raise DocumentError("unsupported-format", "not a DOCX, PPTX, ODT or ODP file")
@@ -1058,6 +1122,9 @@ def convert_document(
     ``customXml``; the files in the document; the prompts of placeholders in
     the layouts and masters of a presentation; the text of list numbers and
     of WordArt.
+
+    A text box of Word is in the file twice, for the programs that know it and
+    for the others: both are converted, and counted once (0.12.0).
 
     Returns a :class:`DocumentResult`. ``data`` is the document converted,
     or the bytes that were given when no text changed. ``report`` has:

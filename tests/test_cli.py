@@ -335,6 +335,29 @@ def test_document_writes_what_convert_document_gives(run, document, tmp_path):
         assert out.read_bytes() == convert_document(data, target="cyrillic", **options).data, flags
 
 
+def test_keep(run, document, tmp_path):
+    """``--keep`` (0.12.0): each word as it is, and its suffix converted."""
+    text = "AKADEMTECH va AslMatnning sayti: https://shahar.uz, SHAHAR"
+    assert run(["convert", "--to", "cyrillic"], text.encode())[1] == (
+        "АКАДЕМТЕЧ ва AslMatnning сайти: https://shahar.uz, ШАҲАР")
+    keep = ["--keep", "AKADEMTECH", "--keep=AslMatn"]
+    kept = "AKADEMTECH ва AslMatnнинг сайти: https://shahar.uz, ШАҲАР"
+    assert run(["convert", "--to", "cyrillic", *keep], text.encode())[1] == kept
+    assert run(["convert", "--to", "cyrillic", "--no-protect", *keep], text.encode())[1] == (
+        "AKADEMTECH ва AslMatnнинг сайти: ҳттпс://шаҳар.уз, ШАҲАР")
+    out = tmp_path / "out.docx"
+    assert run(["document", document(text), str(out), "--to", "cyrillic", *keep])[0] == 0
+    assert _texts(out) == [kept]
+
+
+def test_keep_takes_no_empty_word(run, document, tmp_path):
+    out = tmp_path / "out.docx"
+    for argv in (["convert", "--keep", ""], ["document", document("Тошкент"), str(out), "--keep", ""]):
+        code, written, err = run(argv, b"x")
+        assert (code, written) == (2, "") and "a term must not be empty" in err
+    assert not out.exists()
+
+
 def test_document_no_skip_english(run, document, tmp_path):
     source, out = document(ENGLISH), tmp_path / "out.docx"
     assert run(["document", source, str(out), "--to", "cyrillic", "--no-skip-english"])[0] == 0

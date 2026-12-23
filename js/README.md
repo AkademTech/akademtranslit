@@ -129,7 +129,12 @@ is converted where the code runs; it is not sent anywhere.
 - Both functions give a promise, since the ZIP file is unpacked and packed
   with the `DecompressionStream` and `CompressionStream` of the platform.
   They have to know the format `"deflate-raw"`, so `engines` asks for Node
-  20.12 or later. The tests run on Node 24, and not in a browser.
+  20.12 or later. CI runs the tests on Node 20.12 and 24 (since 0.12.0), and
+  not in a browser.
+- To keep the name of a company or a product as it is, name it, as in
+  `convert`: `convertDocument(bytes, "auto", "cyrillic", { lexicon, protect:
+  new Protect({ terms: ["AKADEMTECH"] }) })`, with `Protect` from
+  `src/index.js`. Its suffix is converted.
 - `data` is a `Uint8Array` (a `Buffer` is one). It is copied at the start, so
   it may change while the promise is pending.
 - The options are those of `convert`, with `skipEnglish` `true` unless given,

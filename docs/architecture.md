@@ -662,7 +662,8 @@ its port in `js/src/`:
 each with its place in the part, and of gaps, which stand for a tab, a break
 or an object and end a word. Deleted and moved text (`w:del`, `w:moveFrom`) is
 a stream of its own in the block. A text box in a paragraph is a block inside
-a block. When the block ends, `_Conversion.changes` converts the joined text
+a block; it is in `mc:AlternateContent` twice, and `_Part.is_first` tells the
+second text from the first, so that it is counted once (0.12.0). When the block ends, `_Conversion.changes` converts the joined text
 with `_convert_text` and its `records`, as `convert_detailed` does, so each
 word comes with its place; a word in one piece is replaced in it, and a word
 over several is cut by `_cuts`: at each place, the letters before it,
@@ -692,9 +693,8 @@ since NFC sorts them in quadratic time.
   it.
 - `golden/` holds the output of the public functions on 1374 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
-  `tag-inputs.json` (both append-only), one file per release
-  (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
-  `golden-0.3.1.json`, `golden-0.3.2.json`; when inputs are added, the files
+  `tag-inputs.json` (both append-only), one file per release from
+  `golden-0.1.1.json` on (when inputs are added, the files
   of earlier releases are made again from their tagged code with `--src`),
   and
   `SHA256SUMS`. From 0.3.0 the files have schema 2: 30 fields (listed in
@@ -754,13 +754,13 @@ run and no install is needed.
   alphabets, and the signs; `validate` on `İ`); `test_changes_0_11_0.py`
   (0.11.0: `english_spans` and `skip_english`, and the measurement).
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
-  47 samples of `document_samples.py`, which are XML written by hand with
+  samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
   it checks, with `zipfile`, `ElementTree` and expressions of its own, that
   nothing but the texts, the alternative texts and the language tags changes,
   and that the runs join to `convert` of the paragraph. It changes documents
   at random, with a fixed seed, and only a `DocumentError` may come out; it
-  times eleven kinds of long input.
+  times long inputs of many kinds.
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
@@ -776,15 +776,20 @@ run and no install is needed.
   ships with it, and there are no runtime dependencies. `[project.scripts]`
   installs the console script `akademtranslit`, which runs
   `akademtranslit.cli:main`. `MANIFEST.in` adds
-  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/` and `tools/` to
-  the sdist, and leaves `js/` out.
+  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/`, `tools/` and
+  the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
+  sdist, and leaves `js/` out.
 - `ci.yml` runs on pushes to `main` and on pull requests: the tests and the
-  golden check on Ubuntu with Python 3.9 to 3.14 and on macOS and Windows
-  with 3.14, the JavaScript port's tests on Node 24 after a check that its
+  golden check on Ubuntu with Python 3.9 to 3.14 and on Windows
+  with 3.14, the JavaScript port's tests on Node 20.12, the oldest that
+  `engines` allows, and on Node 24, after a check that its
   fixtures match the library (`js/tools/make-fixtures.py --check` on
   Python 3.12, the minor version that made them), and a build job that
   validates the classifiers, builds the sdist
   and wheel, runs `twine check --strict` and tests the wheel in Python 3.9.
+- `macos.yml` runs the tests and the golden check on macOS with Python 3.14
+  once a week, and by hand. It is not in `ci.yml`, so that no pull request
+  waits for a macOS runner.
 - `release.yml` runs on `v*` tags. Its build job checks that the tag matches
   `__version__` and repeats the golden, classifier, build, `twine check` and
   wheel steps; it builds with `SOURCE_DATE_EPOCH` set to the time of the
@@ -797,7 +802,7 @@ run and no install is needed.
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists
   every golden file, not only those two (the README checks it with
   `--ignore-missing`). Run by hand, the workflow only builds.
-- Actions are pinned to commit hashes, and both workflows default to
+- Actions are pinned to commit hashes, and the workflows default to
   read-only repository permissions.
 
 ## The JavaScript port
