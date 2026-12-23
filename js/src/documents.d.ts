@@ -1,4 +1,4 @@
-// Type declarations for akademtranslit/documents (0.11.0; workbooks, EPUB and HTML 0.12.0). Written by hand;
+// Type declarations for akademtranslit/documents (0.11.0; workbooks, EPUB and text files 0.12.0). Written by hand;
 // test/documents.test.js checks that every export is here.
 
 import type {
@@ -12,7 +12,7 @@ import type {
 } from "./index.js";
 
 /** The formats of convertDocument(). A document with macros, a template and a slide show have the format of the document they are. */
-export type DocumentFormat = "docx" | "pptx" | "odt" | "odp" | "xlsx" | "ods" | "epub" | "html";
+export type DocumentFormat = "docx" | "pptx" | "odt" | "odp" | "xlsx" | "ods" | "epub" | "html" | "srt" | "vtt" | "po" | "json";
 
 /** Why a file is not converted (Python's DocumentError.code). */
 export type DocumentErrorCode =
@@ -110,8 +110,8 @@ export declare const MAX_UNPACKED: number;
 export declare const MAX_ENTRIES: number;
 
 /**
- * Convert a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB document, or an HTML page
- * with options.format "html" (Python's convert_document): its text and its Uzbek
+ * Convert a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB document, or a text file
+ * whose format options.format names (Python's convert_document): its text and its Uzbek
  * language tags change, and the rest of it stays. A paragraph is converted whole, and each word given back to
  * the runs it came from; in a workbook, a text gives the same result in cells,
  * names of columns, formulas, filters and lists. To Cyrillic, pass the table of stems as options.lexicon, as to

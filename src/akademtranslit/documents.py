@@ -1,5 +1,6 @@
-"""DOCX, PPTX, ODT and ODP documents (0.11.0), XLSX and ODS workbooks, EPUB books
-and HTML pages (0.12.0) converted.
+"""DOCX, PPTX, ODT and ODP documents (0.11.0), XLSX and ODS workbooks, EPUB books,
+HTML pages, subtitles (SRT, WebVTT) and files of translations (PO, JSON; 0.12.0)
+converted.
 
     >>> from akademtranslit.documents import convert_document
     >>> result = convert_document(data, target="latin_2026")    # doctest: +SKIP
@@ -29,7 +30,8 @@ there (``1991-`` | ``yil`` -> ``1991`` | ``йил``), it is a no-break space.
 converted once, and gives the same everywhere. See :mod:`akademtranslit.spreadsheets`.
 
 **A page of HTML, or of an EPUB,** is read as a browser reads it. See
-:mod:`akademtranslit.pages`.
+:mod:`akademtranslit.pages`. Subtitles, PO and JSON:
+:mod:`akademtranslit.texts`.
 
 Which elements hold text is told by their namespace, not by their prefix, and
 which parts by their content type, not by their file name. Of the formats,
@@ -61,11 +63,11 @@ __all__ = [
 ]
 
 #: The formats, as :func:`document_format` and ``report["format"]`` name them.
-FORMATS = ("docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html")
+FORMATS = ("docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html", "srt", "vtt", "po", "json")
 
 #: Those of them that are text files: read as one only when ``format`` says so,
 #: since what is in a text file does not say what it is.
-TEXT_FORMATS = ("html",)
+TEXT_FORMATS = ("html", "srt", "vtt", "po", "json")
 
 #: The most bytes a document may have unpacked, unless ``max_unpacked`` says otherwise.
 MAX_UNPACKED = 512 * 1024 * 1024
@@ -490,9 +492,14 @@ def _converted_text(format: str, data: bytes, limit: int, conversion: _Conversio
     text = _decoded(data)
     if text is None:
         raise DocumentError("not-utf-8", "the file is not UTF-8")
-    from .pages import html_page
+    if format == "html":
+        from .pages import html_page
 
-    part = html_page(text, conversion)
+        part = html_page(text, conversion)
+    else:
+        from .texts import text_file
+
+        part = text_file(format, text, conversion)
     return part.result().encode("utf-8") if part.changes else data
 
 
@@ -534,7 +541,7 @@ def convert_document(
     format=None,
 ) -> DocumentResult:
     """Convert ``data``, the bytes of a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB
-    document, or of an HTML page.
+    document, or of a text file: HTML, SRT, WebVTT, PO or JSON.
 
     The arguments but the last two are those of :func:`~akademtranslit.convert`,
     and hold for each paragraph on its own: ``source="auto"`` reads each word
@@ -580,6 +587,11 @@ def convert_document(
     description are converted, and not ``script``, ``style``, ``code``, ``pre``,
     ``kbd`` or any other value. **In an EPUB** (0.12.0) the pages, the contents,
     the title and the description of the book, and its language, a tag of Uzbek.
+
+    **In subtitles** (``srt``, ``vtt``; 0.12.0) the text of each cue is converted
+    whole, its lines as one sentence. **In a PO file** (0.12.0) every ``msgstr``,
+    and ``Language`` in the header. **In JSON** (0.12.0) every string that is a
+    value, and no key. The rest of the file stays byte for byte.
 
     Returns a :class:`DocumentResult`. ``data`` is the document converted,
     or the bytes that were given when no text changed. ``report`` has:

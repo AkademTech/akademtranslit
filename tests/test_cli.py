@@ -403,6 +403,18 @@ def test_a_page_is_told_by_its_name(run, tmp_path):
         assert not out.exists() if code else out.read_bytes() == "<p>Toş<b>kent".encode("utf-8")
 
 
+def test_the_other_text_files_are_told_by_their_names(run, tmp_path):
+    """0.12.0: .srt, .vtt, .po and .json."""
+    for name, text in (
+        ("a.srt", "1\n00:00:01,000 --> 00:00:02,000\n{}\n"), ("a.vtt", "WEBVTT\n\n00:01.000 --> 00:02.000\n{}\n"),
+        ("a.po", 'msgid "шаҳар"\nmsgstr "{}"\n'), ("a.JSON", '{{"шаҳар": "{}"}}'),
+    ):
+        (tmp_path / name).write_bytes(text.format("Шаҳар").encode("utf-8"))
+        out = tmp_path / (name + ".out")
+        assert run(["document", str(tmp_path / name), str(out)])[0] == 0
+        assert out.read_bytes() == text.format("Şahar").encode("utf-8")
+
+
 def test_document_does_not_write_over_a_file(run, document, tmp_path):
     source, out = document("Тошкент"), tmp_path / "out.docx"
     out.write_bytes(b"other")

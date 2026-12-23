@@ -190,6 +190,11 @@ class _Conversion:
                     self.ambiguous[text] = self.ambiguous.get(text, 0) + 1
             if result == text:
                 continue
+            if len(result) == len(text) and _LETTER_RE.search(text) is None:
+                # The signs before the word of a date: only the one that changes is
+                # written, since another may be a reference (&hearts; 1991-yil).
+                out += ((start + k, start + k + 1, ch) for k, ch in enumerate(result) if ch != text[k])
+                continue
             while ends[piece] <= start:
                 piece += 1
             if end <= ends[piece]:
@@ -216,8 +221,6 @@ class _Conversion:
         the result, or those after it, converted, end it. Where neither is
         so, the place is inside a letter (``s`` | ``h``), and the next place
         that has a cut is taken: the letter goes whole to the first part."""
-        if _LETTER_RE.search(text) is None and len(text) == len(result):
-            return places
         if len(text) > _LONGEST:
             return [len(result)] * len(places)
         text, result, read = self._reading(text, result)

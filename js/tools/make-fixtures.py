@@ -38,7 +38,8 @@ The library is imported from ``src/`` of this repository, as
     (0.12.0): the parts of each, the arguments, and what ``convert_document``
     makes of them: the parts that changed and the report, or the code and the
     message of the error. The parts as text, since the two languages compress
-    differently. ``texts`` has the files that are texts, HTML pages (0.12.0).
+    differently. ``texts`` has the files that are texts: HTML pages, and those
+    of ``tests/text_samples.py`` (0.12.0).
 ``forms-<version>.json``
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
@@ -85,6 +86,7 @@ import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import page_samples  # noqa: E402  tests/page_samples.py
+import text_samples  # noqa: E402  tests/text_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
@@ -795,10 +797,18 @@ def document_cases() -> list:
 def text_cases() -> list:
     """The files that are texts, converted with ``format`` given."""
     out = []
-    for name, target, text, _ in page_samples.PAGES:
-        result = convert_document(text.encode("utf-8"), target=target, format="html")
-        out.append({"id": name, "format": "html", "target": target, "text": text,
-                    "converted": result.data.decode("utf-8"), "report": result.report})
+    given = [(name, "html", target, text) for name, target, text, _ in page_samples.PAGES]
+    given += [sample[:4] for sample in text_samples.TEXTS]
+    given += [(name, format, "latin_2026", text) for name, format, text, _, _ in text_samples.REFUSED]
+    for name, format, target, text in given:
+        case = {"id": name, "format": format, "target": target, "text": text}
+        try:
+            result = convert_document(text.encode("utf-8"), target=target, format=format)
+        except DocumentError as error:
+            case["error"] = {"code": error.code, "message": str(error)}
+        else:
+            case.update(converted=result.data.decode("utf-8"), report=result.report)
+        out.append(case)
     return out
 
 

@@ -107,8 +107,8 @@ spot.
 
 ### Documents
 
-DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB and HTML (0.12.0) are
-converted by a module of their own,
+DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
+and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
 those only it needs are 18 KB gzipped.
@@ -142,9 +142,10 @@ is converted where the code runs; it is not sent anywhere.
 - The options are those of `convert`, with `skipEnglish` `true` unless given,
   and `maxUnpacked`, the most bytes the document may have unpacked (512 MiB
   unless given). Give a smaller one in a browser if memory is short.
-- An HTML page is read when `format` says so (0.12.0): `convertDocument(bytes,
-  "auto", "latin_2026", { format: "html" })`. It takes the bytes of a file, not a page
-  that is open in the browser.
+- A text file is read when `format` says what it is (0.12.0): `convertDocument(
+  bytes, "auto", "latin_2026", { format: "html" })`, or `"srt"`, `"vtt"`, `"po"`,
+  `"json"`. It takes the bytes of a file, not a page that is open in the
+  browser.
 - A file that cannot be converted rejects with a `DocumentError`, a
   `RangeError` with a `code`.
 - The converted parts are those of Python byte for byte once unpacked; the

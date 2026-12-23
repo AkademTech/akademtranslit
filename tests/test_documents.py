@@ -590,7 +590,7 @@ def test_the_module_is_not_loaded_by_the_package(tmp_path):
     script = tmp_path / "loaded.py"
     script.write_text(
         f"import sys\nsys.path.insert(0, {str(REPO / 'src')!r})\nimport akademtranslit\n"
-        "print([m for m in ('documents', 'archive', 'markup', 'parts', 'spreadsheets', 'pages') if 'akademtranslit.' + m in sys.modules])\n",
+        "print([m for m in ('documents', 'archive', 'markup', 'parts', 'spreadsheets', 'pages', 'texts') if 'akademtranslit.' + m in sys.modules])\n",
         encoding="utf-8",
     )
     done = subprocess.run([sys.executable, "-B", "-I", str(script)], capture_output=True, text=True, check=True)

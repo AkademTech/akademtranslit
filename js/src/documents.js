@@ -1,6 +1,6 @@
-// DOCX, PPTX, ODT and ODP documents converted (0.11.0), and XLSX, ODS, EPUB and
-// HTML (0.12.0). A port of src/akademtranslit/documents.py; the docstrings there are
-// the documentation.
+// DOCX, PPTX, ODT and ODP documents converted (0.11.0), and XLSX, ODS, EPUB,
+// HTML, subtitles and files of translations (0.12.0). A port of
+// src/akademtranslit/documents.py; the docstrings there are the documentation.
 //
 // An entry of its own, "akademtranslit/documents": index.js does not load it.
 
@@ -11,15 +11,16 @@ import { CONTAINER, ENCRYPTION, EPUB, NCX_TYPE, PACKAGE, PAGE_TYPES, Page, htmlP
 import { CONTENT_TYPES, Conversion, MANIFEST, ODF, OOXML, Part, RELATIONS, inParagraph } from "./parts.js";
 import { Sheet, Workbook, recalculate, workbookTables } from "./spreadsheets.js";
 import { LATIN_2026 } from "./tables.js";
+import { textFile } from "./texts.js";
 import { readOptions, repr, typeName } from "./unicode.js";
 
 export { DocumentError, MAX_ENTRIES };
 
 /** The formats, as documentFormat() and report.format name them. */
-export const FORMATS = Object.freeze(["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html"]);
+export const FORMATS = Object.freeze(["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html", "srt", "vtt", "po", "json"]);
 
 /** Those of them that are text files: read as one only when options.format says so. */
-export const TEXT_FORMATS = Object.freeze(["html"]);
+export const TEXT_FORMATS = Object.freeze(["html", "srt", "vtt", "po", "json"]);
 
 /** The most bytes a document may have unpacked, unless maxUnpacked says otherwise. */
 export const MAX_UNPACKED = 512 * 1024 * 1024;
@@ -407,7 +408,7 @@ function convertedText(format, bytes, limit, conversion) {
   if (bytes.length > limit) throw new DocumentError("too-large", `${bytes.length} bytes; at most ${limit}`);
   const text = decoded(bytes);
   if (text === null) throw new DocumentError("not-utf-8", "the file is not UTF-8");
-  const part = htmlPage(text, conversion);
+  const part = format === "html" ? htmlPage(text, conversion) : textFile(format, text, conversion);
   return part.changes.length ? new TextEncoder().encode(part.result()) : bytes;
 }
 
@@ -449,7 +450,7 @@ const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "da
 
 /**
  * Convert ``data``, a Uint8Array with a DOCX, PPTX, XLSX, ODT, ODP, ODS
- * or EPUB document, or with an HTML page (options.format "html"): a promise of {data, report} (Python's convert_document, whose docstring says
+ * or EPUB document, or with a text file (options.format, one of TEXT_FORMATS): a promise of {data, report} (Python's convert_document, whose docstring says
  * what is converted and what report has). The arguments are those of
  * convert(), and hold for each paragraph on its own; skipEnglish is true
  * unless given, and options.maxUnpacked is the most bytes the document may

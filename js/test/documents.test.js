@@ -1,10 +1,11 @@
 // akademtranslit/documents: DOCX, PPTX, ODT and ODP converted (0.11.0; as
-// tests/test_documents.py for the Python library), and XLSX, ODS, EPUB and HTML
-// (0.12.0; tests/test_workbooks.py, tests/test_pages.py).
+// tests/test_documents.py for the Python library), and XLSX, ODS, EPUB, HTML,
+// SRT, WebVTT, PO and JSON (0.12.0; tests/test_workbooks.py, test_pages.py,
+// test_texts.py).
 //
 // The documents and what Python makes of them are in
 // fixtures/documents-<version>.json, from tests/document_samples.py,
-// tests/workbook_samples.py and tests/page_samples.py. The files are made and read here with node:zlib, which src/ does not use.
+// tests/workbook_samples.py, page_samples.py and text_samples.py. The files are made and read here with node:zlib, which src/ does not use.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -174,10 +175,18 @@ test("the samples that are refused: Python's code and message", async () => {
   }
 });
 
-for (const { id, format, target, text, converted, report } of texts) {
+for (const { id, format, target, text, converted, report, error } of texts) {
   test(`${format} ${id}: Python's text and report`, async () => {
     const data = encoder.encode(text);
-    const made = await convertDocument(data, "auto", target, { format, lexicon });
+    const promise = convertDocument(data, "auto", target, { format, lexicon });
+    if (error !== undefined) {
+      await assert.rejects(promise, (found) => {
+        assert.deepEqual({ code: found.code, message: found.message }, error);
+        return found instanceof DocumentError;
+      });
+      return;
+    }
+    const made = await promise;
     assert.equal(decoder.decode(made.data), converted);
     assert.equal(JSON.stringify(made.report), JSON.stringify(report));
     if (text === converted) assert.deepEqual(made.data, data);
@@ -365,8 +374,8 @@ test("the exports of akademtranslit/documents, and their declarations", () => {
   for (const name of Object.keys(documents)) {
     assert.match(dts, new RegExp(`^export declare (?:function|const|class) ${name}\\b`, "mu"));
   }
-  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html"]);
-  assert.deepEqual([...documents.TEXT_FORMATS], ["html"]);
+  assert.deepEqual([...documents.FORMATS], ["docx", "pptx", "odt", "odp", "xlsx", "ods", "epub", "html", "srt", "vtt", "po", "json"]);
+  assert.deepEqual([...documents.TEXT_FORMATS], ["html", "srt", "vtt", "po", "json"]);
   for (const name of documents.FORMATS) assert.ok(dts.includes(`"${name}"`), name);
   const warned = new Set(good.flatMap((item) => item.report.warnings.map((warning) => warning.code)));
   assert.deepEqual([...documents.WARNINGS].sort(), [...warned].sort());
@@ -387,7 +396,7 @@ test("index.js does not load the documents", () => {
   };
   visit("index.js");
   assert.ok(seen.has("convert.js"));
-  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
+  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "texts.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
 });
 
 test("arguments: convert()'s, skipEnglish true unless given, maxUnpacked", async () => {
@@ -644,6 +653,41 @@ test("a page is linear: eight times the text, less than 40 times the time", asyn
     return best;
   };
   for (const [name, one] of Object.entries(LONG_PAGES)) {
+    const short = await time(one, 48_000, 3);
+    const long = await time(one, 384_000, 1);
+    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+  }
+});
+
+const TIME = "00:01.000 --> 00:02.000";
+const LONG_TEXTS = {
+  "srt cues": ["srt", `00:${TIME}\nшаҳар\n\n`],
+  "srt one cue": ["srt", "шаҳар ҳақида\n", `00:${TIME}\n`],
+  "srt tags": ["srt", "<i>ш{\\i0}", `00:${TIME}\n`],
+  "srt open": ["srt", "<i{\\", `00:${TIME}\n`],
+  "vtt open": ["vtt", "<", `WEBVTT\n\n${TIME}\n`],
+  "vtt notes": ["vtt", "NOTE\nшаҳар\n\n", "WEBVTT\n\n"],
+  "po entries": ["po", 'msgid "a"\nmsgstr "шаҳар"\n'],
+  "po strings": ["po", '"ш"\n', 'msgid "a"\nmsgstr '],
+  "po escapes": ["po", "\\n\\101", 'msgid "a"\nmsgstr "', '"'],
+  "json list": ["json", '"шаҳар",', "[", "1]"],
+  "json escapes": ["json", "\\u0448", '"', '"'],
+  "json open": ["json", '{"a":['],
+  "json names": ["json", "$t(@:$", '"', '"'],
+};
+
+test("a text file is linear: eight times the text, less than 40 times the time", async () => {
+  const time = async ([format, one, before = "", after = ""], size, times) => {
+    const data = encoder.encode(before + one.repeat(size / one.length) + after);
+    let best = Infinity;
+    for (let n = 0; n < times; n++) {
+      const start = performance.now();
+      await convertDocument(data, "auto", "latin_2026", { format }).catch((error) => assert.equal(error.code, "damaged"));
+      best = Math.min(best, performance.now() - start);
+    }
+    return best;
+  };
+  for (const [name, one] of Object.entries(LONG_TEXTS)) {
     const short = await time(one, 48_000, 3);
     const long = await time(one, 384_000, 1);
     assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);

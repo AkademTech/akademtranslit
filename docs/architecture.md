@@ -650,7 +650,7 @@ from the document.
 
 ## Documents
 
-A DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB is a ZIP file of XML parts. Six modules,
+A DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB is a ZIP file of XML parts. Seven modules,
 each with its port in `js/src/`:
 
 - `archive.py` reads the ZIP file, checks it and writes it. It uses `zlib`
@@ -684,6 +684,7 @@ each with its port in `js/src/`:
   for one only.
 - `pages.py` (0.12.0) reads HTML, and the parts of an EPUB, and is loaded for
   them only.
+- `texts.py` (0.12.0) reads SRT, WebVTT, PO and JSON, and is loaded for them only.
 
 `_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
 each with its place in the part, and of gaps, which stand for a tab, a break
@@ -776,9 +777,29 @@ lists the pages; a path is looked for among the names of the archive and never
 used as one. `META-INF/encryption.xml` may name the two methods that hide a font.
 Any other means DRM.
 
+### Text files
+
 A text file has no mark that says what it is, so `format` has to
 (`TEXT_FORMATS`), and `document_format` gives `None` for it. The command line
 goes by the end of the name.
+
+`texts.py` has a reader for each kind, a `_Part` whose `read` finds the texts and
+whose `written` knows the escapes. They take a file whole or refuse it
+(`damaged`, with the line), since a file that is not of its format would be
+converted in the wrong places without a word: JSON by its grammar, with a list
+of what is open in place of a recursion; PO by its tokens; subtitles by a first
+time, or `WEBVTT`. No expression goes over a string of JSON or PO in one step:
+each stops at the next escape or quote.
+
+The strings of a `msgstr` and the lines of a subtitle are pieces of one text, as
+runs are of a paragraph. The break between two lines is a space of that text;
+where a date makes it a hyphen, the hyphen is written before the break
+(`22`, `сентябрь` → `22-`, `sentabr`). An escape that stands for no character of
+the text (`\x41` of PO, a lone surrogate) is read as U+FFFC, and stays.
+
+Of the signs between two words, only the one that changes is written: the space
+in `&hearts; 1991-yil` and the reference before it are one piece of text to
+`_convert_text`, and the reference has to stay.
 
 ## Stability and compatibility
 
@@ -859,7 +880,8 @@ run and no install is needed.
   times long inputs of many kinds. `test_workbooks.py` and `test_pages.py`
   (0.12.0) do the same with `workbook_samples.py` and `page_samples.py`; in the
   second each page has what it becomes, written by hand, and `html.parser`
-  reads it before and after.
+  reads it before and after. `test_texts.py` has the text files of
+  `text_samples.py`, and asks `json` which of 4,000 broken files are JSON.
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
@@ -937,12 +959,12 @@ golden file leaves out) on every golden and trap input, and the 100
 sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
-(`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `markup.js`,
-`archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
+(`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `texts.js`,
+`markup.js`, `archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
 a stream (`DecompressionStream`, `CompressionStream`, format `deflate-raw`).
 `documents-<version>.json` has the parts of the samples of
-`tests/document_samples.py`, `workbook_samples.py` and `page_samples.py` as
-text, of which the test makes the ZIP files,
+`tests/document_samples.py`, `workbook_samples.py`, `page_samples.py` and
+`text_samples.py` as text, of which the test makes the ZIP files,
 with the converted parts and the report, or the error, of Python. The packed
 bytes are not compared: two versions of zlib may pack one
 part in two ways. A deflate stream with bytes after its end is damaged in

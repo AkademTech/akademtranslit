@@ -824,8 +824,9 @@ convert("Maqola nashr etildi. The article describes the history of the city.", "
 ### Documents
 
 `akademtranslit.documents` (0.11.0) converts the text of a document (DOCX,
-PPTX, ODT, ODP) or, since 0.12.0, of a workbook (XLSX, ODS), a book (EPUB) or
-a web page (HTML), and leaves its format as it is. It takes the bytes of a file and returns bytes:
+PPTX, ODT, ODP) or, since 0.12.0, of a workbook (XLSX, ODS), a book (EPUB), a
+web page (HTML), subtitles (SRT, WebVTT) or a file of translations (PO, JSON),
+and leaves its format as it is. It takes the bytes of a file and returns bytes:
 
 ```python
 from pathlib import Path
@@ -860,8 +861,9 @@ keeps its compressed bytes. The tests check it on every sample.
 | PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
 | XLSX, ODS | the texts of cells; comments; shapes and charts; headers and footers; messages of data validation; and what looks for the text of a cell (see "Workbooks" below) |
 | EPUB, HTML | the text of the pages, and the values that are read out or shown; the contents, the title and the description of the book (see "Books and web pages" below) |
+| SRT, WebVTT, PO, JSON | the text of the subtitles, the translations, the values (see "Subtitles and translations" below) |
 | ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0) |
-| all but EPUB, HTML | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
+| all but EPUB and the text files | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
 
@@ -903,12 +905,12 @@ A file that cannot be converted raises `DocumentError`, a `ValueError` whose
 
 | Code | The file is |
 | --- | --- |
-| `not-a-document` | not a ZIP file; an HTML page, when `format` does not say so |
+| `not-a-document` | not a ZIP file; a text file, such as HTML, when `format` does not say what it is |
 | `old-format` | an OLE file: DOC, XLS, PPT or another file of Office 97–2003, or a DOCX, XLSX or PPTX with a password; save it as DOCX, XLSX or PPTX without one |
 | `encrypted` | an ODT, ODP or ODS with a password, an EPUB with DRM, or a ZIP file with an encrypted entry |
 | `unsupported-format` | a ZIP file of something else, such as XLSB, a ZIP64 file, or not of the `format` given |
-| `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name |
-| `not-utf-8` | an HTML page in another encoding, or one that names another |
+| `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name; JSON or PO that cannot be read, subtitles with no time (the message has the line) |
+| `not-utf-8` | a text file in another encoding, or an HTML page or a PO file that names another |
 | `too-large` | larger unpacked than `max_unpacked` (512 MiB unless you give it), of more than 20,000 entries, or with an entry longer than it says |
 
 `document_format(data)` tells the format, or `None`; for a text file `None`
@@ -991,6 +993,47 @@ file. A template (`{{ name }}`, `<?php … ?>`) keeps its marks, but a form may
 send other text: an `<option>` with no `value` sends what it shows. Where a tag,
 a comment or a `script` has no end, the rest of the file is a part of it, and
 stays. A page of 1,000,000 characters takes 1.3 s (Python 3.12, Apple Silicon).
+
+#### Subtitles and translations
+
+SRT, WebVTT, PO and JSON files (0.12.0) are read when `format` says `"srt"`,
+`"vtt"`, `"po"` or `"json"`; on the command line, by the end of the name. What
+is in a text file is never guessed.
+
+```python
+>>> srt = "1\n00:00:01,000 --> 00:00:03,000\n{\\an8}<i>Тош</i>кент\nшаҳри\n"
+>>> print(convert_document(srt.encode(), format="srt").data.decode(), end="")
+1
+00:00:01,000 --> 00:00:03,000
+{\an8}<i>Toş</i>kent
+şahri
+>>> po = 'msgid "%d шаҳар"\nmsgid_plural "%d шаҳар"\nmsgstr[0] "%d шаҳар"\n'
+>>> print(convert_document(po.encode(), format="po").data.decode(), end="")
+msgid "%d шаҳар"
+msgid_plural "%d шаҳар"
+msgstr[0] "%d şahar"
+>>> messages = '{ "шаҳар": "Шаҳар: {name}" }'
+>>> convert_document(messages.encode(), format="json").data.decode()
+'{ "шаҳар": "Şahar: {name}" }'
+
+```
+
+| | Converted | Not converted |
+| --- | --- | --- |
+| SRT, WebVTT | the text of each subtitle: its lines are read as one sentence, and each keeps its words | numbers, times and the place after them, `<i>`, `<font …>`, `<v Name>`, `{\an8}`; in WebVTT the header, the names of cues, `NOTE`, `STYLE`, `REGION` |
+| PO | every `msgstr`, with the forms of the plural; `Language` in the header: `uz_Cyrl` ↔ `uz_Latn`, `uz@cyrillic` ↔ `uz@latin`, and `uz` becomes `uz@cyrillic` | `msgid`, `msgctxt`, comments, entries in comments (`#~`), the rest of the header |
+| JSON | every string that is a value | keys; a value that is only a tag, such as `uz-Latn`, but its script changes; all that a key with `@` has (the notes of ARB), but the script in `@@locale` changes |
+
+`%s`, `%(name)s`, `{name}`, `{{ name }}`, ICU messages and HTML in a text are
+kept, as `protect` keeps them in any text, and in JSON also the names of other
+messages: `$t(key)`, `$NAME$`, `@:key`. The order, the spaces and the escapes
+stay; a word that a JSON file writes as `\u0448…` is written so again.
+
+Limits. Every value of a JSON file is read as a text for people: do not convert
+one with codes, colors or file names among its values (`"icon": "home"`) to
+Cyrillic. `protect=False` converts `%s` too. The name of a speaker in
+`<v Name>` stays. SRT files are often in Windows-1251: save them as UTF-8
+first. 20,000 texts of six words take 1.6 to 2.3 s in each format.
 
 Not converted in a workbook: macros and what they look for (`macro`); old
 form controls and WordArt; the names in a query or a scenario; a comment that
@@ -1309,8 +1352,9 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
 - `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
-  ODP or ODS, into the file `OUT` (see "Documents"). It writes over an `OUT` that exists
-  only with `--force`, and never over `IN`. The options are those of
+  ODP, ODS or EPUB, into the file `OUT` (see "Documents"). An `IN` whose name ends
+  with `.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po` or `.json` is read as that
+  text file (0.12.0). It writes over an `OUT` that exists only with `--force`, and never over `IN`. The options are those of
   `convert`, but English passages are kept unless `--no-skip-english` is
   given. The report goes to standard error: the counts, each ambiguous word
   with how often it comes, and each warning, with the sheet and the texts it

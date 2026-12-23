@@ -38,8 +38,8 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
 * ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
-  and XLSX, ODS or EPUB since 0.12.0, or an HTML page, which is told by the
-  name of ``IN``, ``.html`` or ``.htm``) and writes :func:`~akademtranslit.documents.convert_document` of it to
+  and XLSX, ODS or EPUB since 0.12.0, or a text file, which is told by the end
+  of its name: ``.html``, ``.srt``, ``.vtt``, ``.po``, ``.json``) and writes :func:`~akademtranslit.documents.convert_document` of it to
   ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
   one that is ``IN`` is always an error. English passages are kept unless
   ``--no-skip-english`` is given. The format, the numbers of words, the
@@ -75,7 +75,7 @@ STDIN = "-"
 STDIN_NAME = "<stdin>"
 
 # The end of a file's name -> its format, for the text files.
-_BY_NAME = {"html": "html", "htm": "html", "xhtml": "html"}
+_BY_NAME = {"html": "html", "htm": "html", "xhtml": "html", "srt": "srt", "vtt": "vtt", "po": "po", "json": "json"}
 
 # The codes whose found text and suggestion are written as code points.
 _BY_CODE_POINT = ("invisible", "decomposed")
@@ -176,7 +176,7 @@ def _parser() -> argparse.ArgumentParser:
 
     command("normalize", _normalize, "write the search key of each line")
 
-    sub = command("document", _document, "convert a DOCX, PPTX, ODT or ODP document (0.11.0)", files=True)
+    sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", files=True)
     conversion(sub)
     sub.add_argument(
         "--skip-english", action=argparse.BooleanOptionalAction, default=True,

@@ -187,6 +187,12 @@ export class Conversion {
         if (confidence(reasons) === "ambiguous") this.ambiguous.set(text, (this.ambiguous.get(text) ?? 0) + 1);
       }
       if (result === text) continue;
+      if (result.length === text.length && !LETTER_RE.test(text)) {
+        // The signs before the word of a date: only the one that changes is
+        // written, since another may be a reference (&hearts; 1991-yil).
+        for (let k = 0; k < text.length; k++) if (result[k] !== text[k]) out.push([start + k, start + k + 1, result[k]]);
+        continue;
+      }
       while (ends[piece] <= start) piece += 1;
       if (end <= ends[piece]) {
         out.push([start, end, result]);
@@ -214,9 +220,7 @@ export class Conversion {
 
   /** Where in ``result`` each part of ``text``, a word cut at ``places``, ends (see documents.py, _cuts). */
   #cuts(text, result, places) {
-    const size = cpLength(text);
-    if (!LETTER_RE.test(text) && size === cpLength(result)) return places;
-    if (size > LONGEST) return places.map(() => result.length);
+    if (cpLength(text) > LONGEST) return places.map(() => result.length);
     let read;
     [text, result, read] = this.#reading(text, result);
     const cutAt = (cut) => {
@@ -270,7 +274,7 @@ const INSTRUCTION = "instruction";
 // How a text is written back: as it is in a CDATA section, with the escapes of
 // a text, or with those of the value of an attribute.
 export const AS_IS = 0;
-const AS_TEXT = 1;
+export const AS_TEXT = 1;
 export const AS_VALUE = 2;
 
 // What a program does with a space at the edge of a text: keeps it; drops it, and

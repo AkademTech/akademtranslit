@@ -65,6 +65,9 @@ PAGES = [
     ("references-unknown", "cyrillic", "<p>sh&foo;sh s&foo;h &hearts;shahar&notin; &nbspshahar R&D &#0;sh&#xD800;sh &#99999999999999999999;sh &</p>",
      "<p>ш&foo;ш с&foo;ҳ &hearts;шаҳар&notin; &nbspшаҳар Р&Д &#0;ш&#xD800;ш &#99999999999999999999;ш &</p>"),
     ("references-values", "cyrillic", "<img alt='ma&#39;no &copy=x &copy' title=\"&lt;b&gt; bog&#39;\">", "<img alt='маъно &copy=х &copy' title=\"&lt;b&gt; боғ\">"),
+    # The hyphen of a date changes, and the references before it stay.
+    ("references-dates", "cyrillic", "<p>sh&hearts; 1991-yil&nbsp;&mdash;&nbsp;1992-<b>yil</b> (&foo; 5-may)</p>",
+     "<p>ш&hearts; 1991 йил&nbsp;&mdash;&nbsp;1992 <b>йил</b> (&foo; 5 май)</p>"),
     ("less-than", "latin_2026", "<p>1 < 2, ш <3 ш << ш</p>", "<p>1 < 2, ş <3 ş << ş</p>"),
     # Tags that a browser reads in its own way.
     ("old", "latin_2026", "<CENTER><FONT COLOR=RED>Ша<B>ҳар</FONT></B><P>Қиш<U>лоқ<TABLE><TR><TD>ш<TD>ч</TABLE><marquee>ш</marquee>",

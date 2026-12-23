@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "67bbf56b46fb12b5de13dce8b58945ed2a6986d3255b6a97be557c89188cdb13",
+ "inputs_sha256": "ba5006dbd5e18eabf37cfa2fde9a723e84cf4a64627cdc00dab8ba7b0caff4db",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -3819,6 +3819,22 @@
    }
   },
   {
+   "id": "references-dates",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>sh&hearts; 1991-yil&nbsp;&mdash;&nbsp;1992-<b>yil</b> (&foo; 5-may)</p>",
+   "converted": "<p>ш&hearts; 1991 йил&nbsp;&mdash;&nbsp;1992 <b>йил</b> (&foo; 5 май)</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 4,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
    "id": "less-than",
    "format": "html",
    "target": "latin_2026",
@@ -3976,6 +3992,656 @@
     "changed": 2,
     "ambiguous": {},
     "warnings": []
+   }
+  },
+  {
+   "id": "srt",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "1\n00:00:01,000 --> 00:00:02,500\nШаҳар ҳақида\nқисса.\n\n2\n00:00:01,000 --> 00:00:02,500 X1:10 X2:20 Y1:30 Y2:40\n{\\an8}<i>Тош</i>кент <font color=\"#ff0000\">шаҳри</font>\n\n3\n00:00:01,000 --> 00:00:02,500\n- Ҳа.\n- Йўқ, 5 < 6 & <3!\n",
+   "converted": "1\n00:00:01,000 --> 00:00:02,500\nŞahar haqida\nqissa.\n\n2\n00:00:01,000 --> 00:00:02,500 X1:10 X2:20 Y1:30 Y2:40\n{\\an8}<i>Toş</i>kent <font color=\"#ff0000\">şahri</font>\n\n3\n00:00:01,000 --> 00:00:02,500\n- Ha.\n- Yöq, 5 < 6 & <3!\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-crlf",
+   "format": "srt",
+   "target": "cyrillic",
+   "text": "﻿1\r\n00:00:01,000 --> 00:00:02,500\r\nShahar\r\nhaqida\r\n\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,500\r\nbog&#39; {\\i1}s{\\i0}hahar",
+   "converted": "﻿1\r\n00:00:01,000 --> 00:00:02,500\r\nШаҳар\r\nҳақида\r\n\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,500\r\nбоғ {\\i1}ш{\\i0}аҳар",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 4,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-line-breaks",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "1\n00:00:01,000 --> 00:00:02,500\nшаҳар\\Nқиш<br>лоқ\n \nшаҳар\n2\n00:00:01,000 --> 00:00:02,500\nш",
+   "converted": "1\n00:00:01,000 --> 00:00:02,500\nşahar\\Nqiş<br>loq\n \nşahar\n2\n00:00:01,000 --> 00:00:02,500\nş",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 5,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-date",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "1\n00:00:01,000 --> 00:00:02,500\n1991 йил 5\nмай, 6\\Nиюн\n",
+   "converted": "1\n00:00:01,000 --> 00:00:02,500\n1991-yil 5-\nmay, 6-\\Niyun\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-before",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "шаҳар\n\n1\n00:00:01,000 --> 00:00:02,500\nшаҳар --> қишлоқ\n",
+   "converted": "шаҳар\n\n1\n00:00:01,000 --> 00:00:02,500\nşahar --> qişloq\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-no-text",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "1\n00:00:01,000 --> 00:00:02,500\n\n",
+   "converted": "1\n00:00:01,000 --> 00:00:02,500\n\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-empty",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "\n",
+   "converted": "\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "vtt",
+   "format": "vtt",
+   "target": "latin_2026",
+   "text": "WEBVTT - Шаҳар\nKind: captions\nLanguage: uz-Cyrl\n\nNOTE\nшаҳар\n\nSTYLE\n::cue(.ш) { color: red }\n\nREGION\nid:ш\n\nшаҳар-1\n00:01.000 --> 00:02.500 position:10%,line-left align:left\n<v.ш Ғани>Тош<00:01.500>кент &amp; <c.сариқ>Чир</c>чиқ</v>\nшаҳри &lt;ш&gt;\n\n00:01.000 --> 00:02.500\n<lang uz-Cyrl>Чўл&nbsp;ш</lang> <lang en>ш <b ш\n",
+   "converted": "WEBVTT - Шаҳар\nKind: captions\nLanguage: uz-Latn\n\nNOTE\nшаҳар\n\nSTYLE\n::cue(.ш) { color: red }\n\nREGION\nid:ш\n\nшаҳар-1\n00:01.000 --> 00:02.500 position:10%,line-left align:left\n<v.ш Ғани>Toş<00:01.500>kent &amp; <c.сариқ>Çir</c>çiq</v>\nşahri &lt;ş&gt;\n\n00:01.000 --> 00:02.500\n<lang uz-Latn>Çöl&nbsp;ş</lang> <lang en>ş <b ш\n",
+   "report": {
+    "format": "vtt",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "vtt-ends",
+   "format": "vtt",
+   "target": "cyrillic",
+   "text": "WEBVTT\r\r00:01.000 --> 00:02.500\rshahar\r\rshahar\r00:01.000 --> 00:02.500\rshahar\rshahar --> shahar\rshahar",
+   "converted": "WEBVTT\r\r00:01.000 --> 00:02.500\rшаҳар\r\rshahar\r00:01.000 --> 00:02.500\rшаҳар\rshahar --> shahar\rshahar",
+   "report": {
+    "format": "vtt",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "# Шаҳар\nmsgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: шаҳар 1\\n\"\n\"Language: uz_Cyrl\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\n#. шаҳар\n#: src/шаҳар.c:12\n#, c-format\n#| msgid \"шаҳар\"\nmsgctxt \"шаҳар\"\nmsgid \"шаҳар\"\nmsgstr \"Шаҳар %s, {ном} ва %(ном)s\\n\"\n\"Тош\"\n\"кент \\\"шаҳар\\\"\\tқиш\\\\лоқ\"\n\nmsgid \"%d шаҳар\"\nmsgid_plural \"%d шаҳар\"\nmsgstr[0] \"%d шаҳар\"\nmsgstr[1]   \"%d та\" \"шаҳар\"\n\n#~ msgid \"a\"\n#~ msgstr \"шаҳар\"\n",
+   "converted": "# Шаҳар\nmsgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: шаҳар 1\\n\"\n\"Language: uz_Latn\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\n#. шаҳар\n#: src/шаҳар.c:12\n#, c-format\n#| msgid \"шаҳар\"\nmsgctxt \"шаҳар\"\nmsgid \"шаҳар\"\nmsgstr \"Şahar %s, {ном} va %(ном)s\\n\"\n\"Toş\"\n\"kent \\\"şahar\\\"\\tqiş\\\\loq\"\n\nmsgid \"%d шаҳар\"\nmsgid_plural \"%d шаҳар\"\nmsgstr[0] \"%d şahar\"\nmsgstr[1]   \"%d ta\" \"şahar\"\n\n#~ msgid \"a\"\n#~ msgstr \"шаҳар\"\n",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 13,
+    "changed": 8,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-plain",
+   "format": "po",
+   "target": "cyrillic",
+   "text": "msgid \"\"\nmsgstr \"Language: uz\\nX-Generator: x\\n\"\nmsgid \"a\"\nmsgstr \"&Saqlash _Yopish\\nbog' \\x41sh\\101 1991-\" \"yil\"\n",
+   "converted": "msgid \"\"\nmsgstr \"Language: uz@cyrillic\\nX-Generator: x\\n\"\nmsgid \"a\"\nmsgstr \"&Сақлаш _Ёпиш\\nбоғ \\x41ш\\101 1991 \" \"йил\"\n",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 5,
+    "changed": 5,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-modifier",
+   "format": "po",
+   "target": "latin_1995",
+   "text": "msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=CHARSET\\n\"\n\"Language: uz_UZ.UTF-8@cyrillic\\n\"\n\nmsgid \"a\"\nmsgstr \"Шаҳар\"\n",
+   "converted": "msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=CHARSET\\n\"\n\"Language: uz_UZ.UTF-8@latin\\n\"\n\nmsgid \"a\"\nmsgstr \"Shahar\"\n",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-other-language",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"\"\nmsgstr \"Language: ru\\n\"\nmsgid \"a\"\nmsgstr \"Шаҳар\"",
+   "converted": "msgid \"\"\nmsgstr \"Language: ru\\n\"\nmsgid \"a\"\nmsgstr \"Şahar\"",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-context",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgctxt \"a\"\nmsgid \"\"\nmsgstr \"Language: шаҳар\"\r\nmsgid \"\"\r\n\"a\"\r\nmsgstr \"шаҳар\"",
+   "converted": "msgctxt \"a\"\nmsgid \"\"\nmsgstr \"Language: şahar\"\r\nmsgid \"\"\r\n\"a\"\r\nmsgstr \"şahar\"",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 3,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-untranslated",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"\"\nmsgstr \"Language: uz_Cyrl\\n\"\nmsgid \"шаҳар\"\nmsgstr \"\"\n",
+   "converted": "msgid \"\"\nmsgstr \"Language: uz_Cyrl\\n\"\nmsgid \"шаҳар\"\nmsgstr \"\"\n",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "po-empty",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "",
+   "converted": "",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\n  \"шаҳар\" : \"Шаҳар\",\n\t\"menu\":{\"a\":[\"Чўл\", 1, -2.5e+3, true, null, {}, [], \"\" ],\"шаҳар\":\"\\\"Ч\\u0438рчиқ\\\"\\nқиш\\/лоқ\"},  \"a\": \"\\\\шаҳар\" }\r\n",
+   "converted": "{\n  \"шаҳар\" : \"Şahar\",\n\t\"menu\":{\"a\":[\"Çöl\", 1, -2.5e+3, true, null, {}, [], \"\" ],\"шаҳар\":\"\\\"\\u00c7ir\\u00e7iq\\\"\\nqi\\u015f\\/loq\"},  \"a\": \"\\\\şahar\" }\r\n",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 4,
+    "words": 6,
+    "changed": 6,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-ascii",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\"a\": \"\\u0428\\u0430\\u04b3\\u0430\\u0440 \\ud83d\\ude00 \\ud83d\", \"b\": \"Toshkent\"}",
+   "converted": "{\"a\": \"\\u015eahar \\ud83d\\ude00 \\ud83d\", \"b\": \"To\\u015fkent\"}",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-ascii-capitals",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "[\"To\\u02BBla g\\u02BBoya\", \"yo'l\"]",
+   "converted": "[\"\\u0422\\u045E\\u043B\\u0430 \\u0493\\u043E\\u044F\", \"\\u0439\\u045E\\u043B\"]",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 3,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-latin",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "{\"title\": \"Toshkent\", \"o'q\": \"o'q\"}",
+   "converted": "{\"title\": \"Тошкент\", \"o'q\": \"ўқ\"}",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 2,
+    "changed": 2,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-placeholders",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "[\"{count} ta shahar\", \"{{count}} ta\", \"%s va %1$d\", \"$t(menu.shahar) va $t(a, {\\\"count\\\": 1})\", \"$ISM$, salom\", \"@:menu.shahar yoki @.lower:shahar\", \"{n, plural, one {# kitob} other {# kitoblar}}\", \"<b>Tosh</b>kent\"]",
+   "converted": "[\"{count} та шаҳар\", \"{{count}} та\", \"%s ва %1$d\", \"$t(menu.shahar) ва $t(a, {\\\"count\\\": 1})\", \"$ISM$, салом\", \"@:menu.shahar ёки @.lower:shahar\", \"{n, plural, one {# китоб} other {# китоблар}}\", \"<b>Тош</b>кент\"]",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 8,
+    "words": 19,
+    "changed": 11,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-arb",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "{\"@@locale\": \"uz_Latn\", \"salom\": \"Salom {ism}\", \"@salom\": {\"description\": \"Salom\", \"placeholders\": {\"ism\": {\"type\": \"String\"}}, \"a\": [\"a\"]}, \"x\": \"Ha\", \"@x\": \"Ha\", \"y\": \"Ha\"}",
+   "converted": "{\"@@locale\": \"uz_Cyrl\", \"salom\": \"Салом {ism}\", \"@salom\": {\"description\": \"Salom\", \"placeholders\": {\"ism\": {\"type\": \"String\"}}, \"a\": [\"a\"]}, \"x\": \"Ҳа\", \"@x\": \"Ha\", \"y\": \"Ҳа\"}",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 4,
+    "changed": 3,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-tags",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "[\"uz-Latn\", \"uz\", \"UZ\", \"uz_Latn_UZ\", \"uz-Cyrl\", \"uzum\", \"uz@latin\"]",
+   "converted": "[\"uz-Cyrl\", \"uz\", \"UZ\", \"uz_Cyrl_UZ\", \"uz-Cyrl\", \"узум\", \"uz@cyrillic\"]",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-text",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "﻿ \"Шаҳар\"",
+   "converted": "﻿ \"Şahar\"",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 1,
+    "changed": 1,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "json-number",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "0",
+   "converted": "0",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 0,
+    "words": 0,
+    "changed": 0,
+    "ambiguous": {},
+    "warnings": []
+   }
+  },
+  {
+   "id": "srt-other",
+   "format": "srt",
+   "target": "latin_2026",
+   "text": "Шаҳар\n",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: no time of a subtitle"
+   }
+  },
+  {
+   "id": "vtt-other",
+   "format": "vtt",
+   "target": "latin_2026",
+   "text": "1\n00:01.000 --> 00:02.500\nшаҳар",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: no WEBVTT"
+   }
+  },
+  {
+   "id": "vtt-signature",
+   "format": "vtt",
+   "target": "latin_2026",
+   "text": "WEBVTTш\n",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: no WEBVTT"
+   }
+  },
+  {
+   "id": "po-other",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"a\"\nmsgstr \"ш\"\nшаҳар",
+   "error": {
+    "code": "damaged",
+    "message": "line 3: not of a PO file"
+   }
+  },
+  {
+   "id": "po-keyword",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"a\"\nmsgtxt \"ш\"",
+   "error": {
+    "code": "damaged",
+    "message": "line 2: an unknown keyword"
+   }
+  },
+  {
+   "id": "po-open",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"a\"\nmsgstr \"ш\\\"\n\"",
+   "error": {
+    "code": "damaged",
+    "message": "line 2: a string with no end"
+   }
+  },
+  {
+   "id": "po-string",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "# ш\n\"ш\"",
+   "error": {
+    "code": "damaged",
+    "message": "line 2: a string with no keyword"
+   }
+  },
+  {
+   "id": "po-charset",
+   "format": "po",
+   "target": "latin_2026",
+   "text": "msgid \"\"\nmsgstr \"Content-Type: text/plain; charset=CP1251\\n\"",
+   "error": {
+    "code": "not-utf-8",
+    "message": "the header names another encoding: CP1251"
+   }
+  },
+  {
+   "id": "json-0",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: JSON that is cut"
+   }
+  },
+  {
+   "id": "json-1",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\"a\": \"ш\"",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: JSON that is cut"
+   }
+  },
+  {
+   "id": "json-2",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\"a\": \"ш\",}",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-3",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"ш\",\n]",
+   "error": {
+    "code": "damaged",
+    "message": "line 2: not JSON"
+   }
+  },
+  {
+   "id": "json-4",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\"a\" \"ш\"}",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-5",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{\"a\"}",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-6",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"ш\"}",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-7",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "\"ш\" \"ш\"",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-8",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "{'a': 1}",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-9",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[01]",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-10",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[1] // ш",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-11",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"ш\n\"]",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: a string that is not of JSON"
+   }
+  },
+  {
+   "id": "json-12",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"\\ш\"]",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: a string that is not of JSON"
+   }
+  },
+  {
+   "id": "json-13",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"\\u12\"]",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: a string that is not of JSON"
+   }
+  },
+  {
+   "id": "json-14",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "[\"ш",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: a string that is not of JSON"
+   }
+  },
+  {
+   "id": "json-15",
+   "format": "json",
+   "target": "latin_2026",
+   "text": ",",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "json-16",
+   "format": "json",
+   "target": "latin_2026",
+   "text": "]",
+   "error": {
+    "code": "damaged",
+    "message": "line 1: not JSON"
    }
   }
  ]
