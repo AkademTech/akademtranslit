@@ -31,6 +31,7 @@ from .checks import migration_report, validate, validate_counts
 from .collation import sort_key
 from .detection import cyrillic_language, script_class
 from .english import english_spans
+from .forms import is_form, stems
 from .lexicon import resolve as _lexicon
 from .normalize import fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
@@ -124,6 +125,7 @@ __all__ = [
     "fold_homoglyphs",
     "homoglyph_spans",
     "is_cyrillic",
+    "is_form",
     "migration_report",
     "normalize",
     "normalize_apostrophes",
@@ -133,6 +135,7 @@ __all__ = [
     "script_spans",
     "segments",
     "sort_key",
+    "stems",
     "suggest_spelling",
     "tag_for_script",
     "to_ascii",

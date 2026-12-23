@@ -1026,6 +1026,55 @@ target, options)`, with the options of `convert`, gives an array of frozen
 alternatives }`, the same records as Python's, `start` and `end` in code
 points; `REASONS` is exported too.
 
+### Find the word a form belongs to
+
+`stems` gives the words of a list that a word may be a form of, and `is_form`
+asks it of two words (0.12.0). The library ships no list: give it yours, a
+set, a dict or a `WordList`, in lowercase `latin_1995`, a verb as its `-moq`
+word. The word itself may be in any of the three orthographies.
+
+```python
+>>> from akademtranslit import is_form, stems
+>>> words = {"universitet", "vazirlik", "shahar", "oʻqimoq", "saylamoq", "metall", "aql"}
+>>> stems("universitetlarimizdan", words), stems("Вазирлигининг", words), stems("şahrida", words)
+(['universitet'], ['vazirlik'], ['shahar'])
+>>> stems("oʻqiyman", words), stems("saylovchilar", words), stems("metallar", words)
+(['oʻqimoq'], ['saylamoq'], ['metall'])
+>>> is_form("vazirligining", "vazirlik"), is_form("gulxan", "gul"), is_form("boshqa", "bosh")
+(True, False, False)
+
+```
+
+- The result is a list, the longest stem first; the word itself, if the list
+  has it, comes before them. There can be several: `ishlar` is a form of
+  `ish` and of `ishlamoq`, and the letters do not say which is meant.
+- By default only the suffixes that change a word are read: the plural, the
+  possessives, the cases, the predicate (`talabaman`), the comparative, and
+  the forms of a verb, with its voices (`yozilgan`), participles and nouns of
+  action (`yozish`, `saylov`, `saylovchi`). `derived=True` also reads those
+  that make a new word: `aqlli` and `aqlsiz` are then forms of `aql`,
+  `kitobcha` of `kitob`. They follow a misspelt word as easily (`xamkor`, for
+  `hamkor`, is `xam` + `kor`): use them to link words, not to check them.
+- What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
+  a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
+  `dohiysi`, `obroʻyi`. What only some words take is a closed list in
+  `forms.py`: numerals (`beshov`, `ikkinchi`), words of time and place
+  (`kuzgi`, `ichki`), the causatives of single verbs (`koʻrsatmoq`).
+- A particle that the rules write with a hyphen is read with it only:
+  `keldi-ku` is a form of `kelmoq`, `keldiku` is not. Nor is `yozma`, which
+  is mostly an adjective.
+- **The search key does not change.** `normalize` reads no suffixes:
+  `normalize("kitoblar")` is not `normalize("kitob")`. To find the forms of a
+  word, index the stems beside the key.
+
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.2 % lead to
+another word of the set (70.8 % with `derived=True`). The rest are mostly
+stems themselves, abbreviations and names. In 300 of the links, chosen at
+random and read by hand, 6 were wrong (2.0 %): a word that only begins and
+ends as a form does, such as `arini` (`ari` + `ni`) read as `ar` + `i` + `ni`.
+Short stems are wrong more often. `tools/evaluate_forms.py` counts and draws
+the links again.
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell

@@ -69,10 +69,12 @@ const NAMES = {
 // suggestions of 0.5.0 (akademtranslit.spelling) are Python only. Since 0.9.0
 // the port has russian_spans and convert_detailed with Word and REASONS (0.8.0).
 const PYTHON_ONLY = new Set(["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]);
+// Those that are a module of their own, akademtranslit/forms (0.12.0).
+const OWN_MODULE = new Set(["is_form", "stems"]);
 
 test("the exports are Python's __all__, mapped, and nothing else", () => {
-  assert.deepEqual(Object.keys(NAMES).sort(), tableFixture.all.filter((name) => !PYTHON_ONLY.has(name)).sort());
-  for (const name of PYTHON_ONLY) assert.ok(tableFixture.all.includes(name), name);
+  assert.deepEqual(Object.keys(NAMES).sort(), tableFixture.all.filter((name) => !PYTHON_ONLY.has(name) && !OWN_MODULE.has(name)).sort());
+  for (const name of [...PYTHON_ONLY, ...OWN_MODULE]) assert.ok(tableFixture.all.includes(name), name);
   assert.deepEqual(Object.keys(lib).sort(), Object.values(NAMES).sort());
   for (const [python, js] of Object.entries(NAMES)) {
     if (/^[a-z]/u.test(python)) assert.equal(js, python.replace(/_([a-z])/gu, (_, c) => c.toUpperCase()));
@@ -354,7 +356,9 @@ const code = (text) =>
     .split("\n")
     .map((line) => line.replace(/(^|\s)\/\/.*$/u, "$1"))
     .join("\n")
-    .replace(/\/\*\*[^\n]*\*\//gu, "");
+    .replace(/\/\*\*[^\n]*\*\//gu, "")
+    // The grammar of forms.js is a text of many lines, with slashes in it.
+    .replace(/= `\n[^`]*`;/gu, "= ``;");
 
 test("src/ runs in a browser: relative .js imports only, no Node built-ins", () => {
   for (const [name, text] of sources) {

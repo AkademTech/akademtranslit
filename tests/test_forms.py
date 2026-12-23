@@ -1,0 +1,134 @@
+"""The forms of a word: ``stems`` and ``is_form`` (0.12.0)."""
+
+from __future__ import annotations
+
+import re
+import time
+
+import pytest
+
+from akademtranslit import WordList, convert, is_form, normalize, stems
+from akademtranslit import forms
+from form_samples import DERIVED_FORMS, FORMS, OTHERS
+
+@pytest.mark.parametrize("form, stem", FORMS)
+def test_a_form(form, stem):
+    assert stems(form, {stem}) == [stem]
+    assert stems(form, {stem}, derived=True) == [stem]
+    assert is_form(form, stem)
+
+
+@pytest.mark.parametrize("form, stem", DERIVED_FORMS)
+def test_a_derived_word(form, stem):
+    assert stems(form, {stem}) == []
+    assert stems(form, {stem}, derived=True) == [stem]
+
+
+@pytest.mark.parametrize("word, other", OTHERS)
+def test_another_word(word, other):
+    assert not is_form(word, other)
+    assert not is_form(word, other, derived=True)
+
+
+def test_a_misspelt_word_is_linked_with_derived_only():
+    # The reason for two levels: xamkor (for hamkor) is xam + kor, and
+    # senchi (for sen-chi) sen + chi.
+    for word, stem in (("xamkor", "xam"), ("senchi", "sen")):
+        assert stems(word, {stem}) == []
+        assert stems(word, {stem}, derived=True) == [stem]
+
+
+def test_the_word_itself_comes_first_and_the_longest_stem_next():
+    words = {"ish", "ishchi", "ishchilar"}
+    assert stems("ishchilar", words, derived=True) == ["ishchilar", "ishchi", "ish"]
+    assert stems("ishchilar", words) == ["ishchilar", "ishchi"]
+    assert stems("yozmoqda", {"yozmoq"}) == ["yozmoq"]  # as a noun and as a verb: once
+    assert stems("oʻtkazdi", {"oʻtmoq", "oʻtkazmoq"}) == ["oʻtkazmoq", "oʻtmoq"]
+    assert stems("yozdan", {"yoz", "yozmoq"}) == ["yoz"]
+    assert stems("ishlar", {"ish", "ishlamoq"}) == ["ishlamoq", "ish"]
+
+
+def test_all_three_orthographies():
+    words = {"shahar", "oʻqimoq", "qishloq", "patsiyent", "sentabr"}
+    for form, stem in [("shahrimizdan", "shahar"), ("oʻqituvchilar", "oʻqimoq"), ("qishlogʻida", "qishloq"),
+                       ("patsiyentlarning", "patsiyent"), ("sentabrda", "sentabr")]:
+        for target in ("cyrillic", "latin_2026"):
+            for text in (form, form.upper(), form.capitalize()):
+                assert stems(convert(text, "latin_1995", target), words) == [stem], (text, target)
+    assert stems("SHAHRI", words) == stems("shahri", words) == ["shahar"]
+    assert stems("o'qidi", words) == stems("o\u2018qidi", words) == ["oʻqimoq"]
+
+
+def test_a_particle_with_a_hyphen():
+    assert stems("sen-chi", {"sen"}) == ["sen"]
+    assert stems("oldi-yu", {"olmoq"}) == ["olmoq"]
+    assert stems("kitobi-da", {"kitob"}) == ["kitob"]
+    assert stems("ilmiy-tadqiqotlar", {"ilmiy-tadqiqot", "tadqiqot"}) == ["ilmiy-tadqiqot"]
+    assert stems("-chi", {"chi"}) == stems("-", {"-a"}) == []
+
+
+def test_what_words_may_be():
+    for words in ({"kitob"}, frozenset({"kitob"}), {"kitob": 1}, ["kitob"], ("kitob",), WordList(["Kitob"])):
+        assert stems("kitoblar", words) == ["kitob"]
+    assert stems("kitoblar", set()) == []
+    with pytest.raises(TypeError):
+        stems("kitoblar")
+    for words in ("kitob", None, 3, iter(["kitob"])):
+        with pytest.raises(TypeError, match="words must be a collection"):
+            stems("kitoblar", words)
+    for call in (lambda: stems(3, {"a"}), lambda: is_form("a", None), lambda: is_form(None, "a")):
+        with pytest.raises(TypeError, match="must be a str"):
+            call()
+
+
+def test_empty_and_odd_words():
+    words = {"kitob", "", "a", "moq", "ʻ"}
+    for word in ("", "ʻ", "lar", "ʼlar", " ", "-", "--", "1", "moq", "a"):
+        assert isinstance(stems(word, words, derived=True), list)
+    assert stems("", {"kitob"}) == []
+    assert is_form("kitob", "kitob")
+
+
+def test_the_search_key_does_not_change():
+    assert normalize("kitoblar") != normalize("kitob")
+    assert is_form("kitoblar", "kitob")
+
+
+# --- the grammar -----------------------------------------------------------------
+
+
+def test_the_grammar_is_whole():
+    """Every state that a suffix leads to is a line of the grammar, every line
+    is used, and the closed classes are keys of the lists."""
+    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "D", "P", "L"}
+    starts |= {state for states in forms.CAUSATIVES.values() for state in states}
+    for derived in (False, True):
+        states = forms._states(derived)
+        reached = {after for row in states.values() for _, _, after in row}
+        assert reached <= set(states) and all(reached)
+        assert set(states) - reached - starts == set()
+        assert forms.ENDS - {"N2"} <= set(states)
+        for row in states.values():
+            for consonant, vowel, _ in row:
+                assert consonant or vowel
+                assert all(piece is None or re.fullmatch("G?[a-zʻ]+", piece) for piece in (consonant, vowel))
+    assert "N2" not in forms._states(False)
+    for words in (forms.PRONOUNS, forms.DROPPED, forms.Y_WORDS, forms.I_WORDS, forms.KEEPS, forms.CHANGES,
+                  forms.GI_WORDS, forms.KI_WORDS, forms.QI_WORDS, forms.OQ_WORDS, forms.THAT_WORDS, forms.NUMERALS,
+                  forms.COLLECTIVES.values(), forms.CAUSATIVES, forms.DE_YE):
+        assert all(forms._key(word) == word for word in words)
+
+
+def test_the_time_is_linear():
+    """A long word is not read; the time for many words grows as their
+    number, and a word that every suffix fits takes no longer than its
+    letters."""
+    words = {"kitob", "ishmoq"}
+    start = time.perf_counter()
+    assert stems("kitob" + "lar" * 100_000, words, derived=True) == []
+    assert stems("a" * 1_000_000, words, derived=True) == []
+    for tail in ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz"):
+        word = ("ish" + tail * 40)[: forms.MAX_WORD]
+        for _ in range(50):
+            stems(word, {word[:n] for n in range(2, 60)} | {word[:n] + "moq" for n in range(2, 60)}, derived=True)
+    assert time.perf_counter() - start < 10

@@ -37,6 +37,10 @@ The library is imported from ``src/`` of this repository, as
     each, the arguments, and what ``convert_document`` makes of them: the
     parts that changed and the report, or the code and the message of the
     error. The parts as text, since the two languages compress differently.
+``forms-<version>.json``
+    ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
+    of ``tests/form_samples.py``, and the stems of every 40th word of
+    ``evaluation/lexuz-2026-12`` among its frequent words.
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -50,6 +54,7 @@ SHA-256 of the inputs it was made from.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import importlib
 import io
@@ -66,6 +71,7 @@ REPO = JS.parent
 FIXTURES = JS / "test" / "fixtures"
 INPUTS = REPO / "golden" / "inputs.json"
 SENTENCES = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
+LEXUZ = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 ENGLISH_SENTENCES = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 
 sys.path.insert(0, str(REPO / "src"))
@@ -74,7 +80,9 @@ sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
+import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+from akademtranslit import forms as lib_forms  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
 
 golden.lib = lib
@@ -774,6 +782,35 @@ def document_cases() -> list:
 # --- files --------------------------------------------------------------------------------
 
 
+def form_cases() -> dict:
+    """The grammar of ``akademtranslit.forms`` and what it finds."""
+    names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "ENDS", "GI_WORDS",
+             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
+             "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
+    samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS
+    counts = {}
+    for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n"):
+        cells = line.split("\t")
+        if len(cells) > 3 and cells[2] == "word":
+            counts[cells[1]] = counts.get(cells[1], 0) + int(cells[3])
+    # The frequent words, and a verb for each that ends as only a verb does.
+    words = {word for word, count in counts.items() if count >= 500}
+    words |= {word[: -len(end)] + "moq" for word in words for end in ("adi", "ydi", "moqda") if word.endswith(end)}
+    words |= {stem for _, stem in samples}
+    asked = sorted(counts)[::40] + [word for word, _ in samples]
+    asked += [lib.to_cyrillic(word) for word, _ in samples] + [lib.to_latin(word) for word, _ in samples]
+    asked += ["", "-", "ʻ", "sen-chi", "oldi-yu", "YOZDIM-KU", "ilmiy-tadqiqotlar", "a" * 65, chr(0x1D400) + "lar"]
+    return {
+        "max_word": lib_forms.MAX_WORD,
+        "grammar": lib_forms.GRAMMAR,
+        "derived": lib_forms.DERIVED,
+        "lists": {name: jsonable(getattr(lib_forms, name)) for name in names},
+        "pairs": [[a, b, lib.is_form(a, b), lib.is_form(a, b, derived=True)] for a, b in samples],
+        "words": sorted(words),
+        "results": [[word, lib.stems(word, words), lib.stems(word, words, derived=True)] for word in asked],
+    }
+
+
 def documents() -> dict:
     inputs = INPUTS.read_bytes()
     cases = json.loads(inputs.decode("utf-8"))["cases"]
@@ -831,6 +868,11 @@ def documents() -> dict:
         for row in sentence_rows(sentences)
     }
 
+    # 0.12.0: the forms of a word.
+    found = form_cases()
+    word_forms = header("forms", json.dumps([row[0] for row in found["results"]], ensure_ascii=False).encode("utf-8"))
+    word_forms.update(found)
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
@@ -845,6 +887,7 @@ def documents() -> dict:
         f"tables-{version}.json": dump(table_doc),
         f"russian-{version}.json": dump(russian),
         f"english-{version}.json": dump(english),
+        f"forms-{version}.json": dump(word_forms, compact=True),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
 

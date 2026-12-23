@@ -146,6 +146,24 @@ is converted where the code runs; it is not sent anywhere.
   packed bytes of a part that changed may differ, as they do between two
   versions of zlib.
 
+### Word forms
+
+`stems` and `isForm` (0.12.0) are a module of their own,
+`src/forms.js` (`akademtranslit/forms` in `package.json`), which `index.js`
+does not import. The list is yours: a `Set`, a `Map` or anything with `has()`.
+
+```js
+import { isForm, stems } from "./akademtranslit/js/src/forms.js";
+
+stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
+stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
+isForm("shahrimizda", "shahar"); // true
+```
+
+The results are those of Python's `stems` and `is_form`: see "Find the word a
+form belongs to" in the
+[library's README](../README.md#find-the-word-a-form-belongs-to).
+
 What each function does is documented once, in the Python library's
 docstrings and its [README](../README.md); the port does the same.
 

@@ -134,6 +134,20 @@ module imports it. `tests/test_privacy.py` pins both.
   `WordList.from_file` reads the lines it is given (an open text file or
   any iterable), and `Suggestion` and `Change` are immutable records
   (`_Record`, with `__slots__`) rather than dataclasses.
+- `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
+  has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
+  each state, with the suffixes that may follow and the state each leads to;
+  `DERIVED` adds the suffixes that make a new word. The port has the same
+  text, and a test compares the two. What only some words take is a closed
+  class, a set or a dict beside the grammar. `_heads` goes over the places
+  where the word can be cut, asks the list for the stem there, in the
+  spelling the suffix gives it (`_stems_at`), and only then reads the
+  suffixes (`_Reader`, which keeps what it has read, so the time grows with
+  the length of the word; `MAX_WORD`). It uses `rules` (`word_class` and the
+  conversions of one word) and `unicodedata`. `WordList.known` does not use
+  it: without the derived suffixes it mended fewer slips in the measurement
+  of 0.12.0, and with them it would know more misspelt words.
+  `tools/evaluate_forms.py` measures it.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
@@ -688,7 +702,7 @@ since NFC sorts them in quadratic time.
 
 ## Stability and compatibility
 
-- The public API is the 44 names in `__all__` in `__init__.py`, the 8 in
+- The public API is the 46 names in `__all__` in `__init__.py`, the 8 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
 - `golden/` holds the output of the public functions on 1374 fixed inputs,
