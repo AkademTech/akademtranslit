@@ -709,7 +709,7 @@ target's.
 A document has the same words many times, so `_Conversion` keeps what each
 step gave for each word (`transforms` and `to_cyrillic_notes` of
 `_convert_text`) until the document is done: 100,000 words into Cyrillic took
-4.1 s with it and 7.3 s without. Two inputs would take quadratic time and are cut short: a word
+4.1 s with it and 7.3 s without (0.11.0). Two inputs would take quadratic time and are cut short: a word
 of more than 64 characters is not cut (it goes whole to the first piece), and
 a paragraph with more than 100 combining marks in a row is left as it is,
 since NFC sorts them in quadratic time.

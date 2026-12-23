@@ -31,6 +31,7 @@ the output is out of scope.
 too: a document that raises anything but `DocumentError`, that is unpacked
 past `max_unpacked`, that takes time out of proportion to its size, that
 makes the library open a file, or whose text comes out as something else than
-text (a tag, a formula, the end of a string); and `akademtranslit document` writing any file
-but the `OUT` it is given. A document keeps its macros, its links and the
-scripts of a page: the library does not judge whether they are safe.
+text (a tag, a formula, the end of a string); and `akademtranslit document`
+writing any file but the `OUT` it is given. A document keeps its macros, its
+links and the scripts of a page: the library does not judge whether they are
+safe.

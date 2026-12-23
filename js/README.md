@@ -40,7 +40,7 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.10.0 (`normalize` folds the letters Uzbek does not have to ASCII and drops the signs of romanization; `validate` on `İ`), with the tables of `tests/test_changes_0_10_0.py`, the 510 Latin letters and 128 table letters as a property, and the key of each letter of eight blocks against Python's (`test/changes-0.10.0.test.js`) | all equal |
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
 | the changes of 0.12.0 for text (the technical abbreviations that stay in Latin; the names that `englishSpans` finds), with the tables of `tests/test_changes_0_12_0.py` (`test/changes-0.12.0.test.js`) | all equal |
-| `convertDocument` on 77 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `page_samples.py`), 57 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX and in a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
+| `convertDocument` on 77 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `page_samples.py`), 57 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -87,7 +87,7 @@ since 0.8.0, with official foreign names, 24 since 0.9.0 (`Botsvana` →
 Ботсвана, `Polsha` → Польша; see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
+`package.json`), which `index.js` does not import: 39 KB, 13 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic`, `validate` and `validateCounts`:
 
@@ -291,11 +291,11 @@ Silicon Mac, Node 24.16 and Python 3.12.13, on the same text:
 | 100,000 | 0.060 s | 0.080 s |
 | 1,000,000 | 0.544 s | 0.846 s |
 
-A DOCX of 100,000 words, best of three runs, takes 0.4 to 0.7 s in JavaScript
-and 1.2 to 2.5 s in Python (0.12.0), the most to Cyrillic with the table of
-stems. One run each of 0.12.0 from Cyrillic to `latin_2026`: an XLSX of 100,000
-cells, each with a text of its own, 2.2 s in JavaScript (9.3 s in Python); a
-page of 1,000,000 characters 0.6 s (1.3 s).
+A DOCX of 100,000 words, best of three runs, takes 0.5 to 0.9 s in JavaScript
+and 1.2 to 2.7 s in Python (0.12.0), the most to Cyrillic with the table of
+stems. From Cyrillic to `latin_2026`, a page of 1,000,000 characters takes 0.5 s
+in JavaScript and 1.4 s in Python, and a workbook of 100,000 cells, each with
+two words of its own, 1.7 s in JavaScript.
 
 ## Tests
 

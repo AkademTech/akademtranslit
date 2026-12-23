@@ -18,7 +18,9 @@ for the abbreviations below, from Latin to Cyrillic only.
   `USB`...), in capitals, are kept, and the suffix after one is converted:
   `PDFga` gives `PDFга`, and not `ПДФга`. Other abbreviations (`AQSH`, `BMT`)
   are converted as before, and so is every word in the other directions. What is
-  in the list and what is not: README, "Technical abbreviations".
+  in the list and what is not: README, "Technical abbreviations". To
+  `validate(..., "cyrillic")` a word such as `PDFга` is `mixed-script`, and
+  `fold=True` spoils 7 of the 73 before a long suffix; both are described there.
 - **`english_spans` finds names and addresses with no small word** (`Limited
   Liability Company`), by a closed list of 150 words: 68 of the 80 passages of
   its test set (57 in 0.11.0), and nothing in its 90 Uzbek texts. On 80 texts
@@ -82,9 +84,10 @@ for the abbreviations below, from Latin to Cyrillic only.
   `spreadsheets.py`, `pages.py`, `texts.py`. `import akademtranslit` loads none
   of the last four.
 - `tests/test_forms.py`, `test_workbooks.py`, `test_pages.py`, `test_texts.py` and
-  `test_changes_0_12_0.py`, with their samples, all invented. Every kind of file
-  is changed at random, and gives a result or a `DocumentError`; the golden
-  inputs are put into every kind, and come out as `convert` of them.
+  `test_changes_0_12_0.py`, with their samples, all invented. Files
+  of every kind but ODP are changed at random, and give a result or a
+  `DocumentError`. The golden inputs that a DOCX, XLSX, HTML, PO, JSON, SRT or
+  WebVTT can hold are put into one, and come out as `convert` of them.
 - `tools/evaluate_forms.py`; `tools/evaluate_english.py` measures
   `evaluation/english-2026-12/holdout.tsv` too.
 - CI runs the port on Node 20.12 as well as 24, and macOS once a week.

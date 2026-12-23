@@ -270,6 +270,13 @@ Uzbek ones, so `TCP/IP` gives `TCP/ИП`; keep another with
 alphabet to that of 2026 is `SŞ`, as any `SH`. In a heading in capitals `ROM`
 is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
 
+A word such as `PDFга` is in two alphabets, and two functions see it so.
+`validate(text, "cyrillic")` calls it `mixed-script`, as it does `IIIда`, with
+no suggestion. `fold=True`, on the way back to Latin, takes an abbreviation
+whose letters all look like Cyrillic ones for a Cyrillic word when the suffix
+is longer: with `-нинг` 7 of the 73 are spoiled (`API BMP CSS PHP PPT SSH TCP`;
+`PPTнинг` gives `RRTning`), as in 0.11.0. Without `fold` all 73 come back.
+
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
 2026 letters `ö ğ ş ç`, or one of their other forms (o with macron or caron,
@@ -926,7 +933,7 @@ Where a date gets a space at the edge of a piece that Word would trim
 the words have other lengths: look at the result before you print it. The
 authors, the dates and the other properties of the document stay in it. The
 document is unpacked in memory, and no file is written; one of 100,000 words
-takes 1.2 to 3.5 s (Python 3.12, Apple Silicon).
+takes 1.2 to 2.7 s (Python 3.12, Apple Silicon).
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).
@@ -995,7 +1002,7 @@ Limits. A page has to be UTF-8; to one that does not name its encoding, add
 file. A template (`{{ name }}`, `<?php … ?>`) keeps its marks, but a form may
 send other text: an `<option>` with no `value` sends what it shows. Where a tag,
 a comment or a `script` has no end, the rest of the file is a part of it, and
-stays. A page of 1,000,000 characters takes 1.3 s (Python 3.12, Apple Silicon).
+stays. A page of 1,000,000 characters takes 1.4 s (Python 3.12, Apple Silicon).
 
 #### Subtitles and translations
 
@@ -1040,8 +1047,8 @@ first. 20,000 texts of six words take 1.6 to 2.3 s in each format.
 
 Not converted in a workbook: macros and what they look for (`macro`); old
 form controls and WordArt; the names in a query or a scenario; a comment that
-mentions a person. A workbook of 100,000 cells takes 9 s when each has a text of
-its own and 1 s when they have 2,000 texts between them (Python 3.12, Apple
+mentions a person. A workbook of 100,000 cells takes 6 s when each has a text of
+its own and 0.6 s when they have 2,000 texts between them (Python 3.12, Apple
 Silicon), with about 0.2 GB of memory at most.
 
 ### Check a text
@@ -1415,7 +1422,7 @@ spelling suggestions of 0.5.0, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 12 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 13 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
