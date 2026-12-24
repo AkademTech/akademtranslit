@@ -55,6 +55,30 @@ FORMS = [
     ("yozishni", "yozmoq"), ("saylovlar", "saylamoq"), ("oʻquv", "oʻqimoq"), ("yozuvchi", "yozmoq"),
     ("saylovchi", "saylamoq"), ("oʻquvchilarning", "oʻqimoq"), ("yozmoqni", "yozmoq"),
     ("qatnashmovchi", "qatnashmoq"),
+    # 0.13.0: -ol-, what one can do
+    ("topolmadim", "topmoq"), ("topolmayman", "topmoq"), ("topolmaydi", "topmoq"), ("topolmagan", "topmoq"),
+    ("topolmay", "topmoq"), ("topolsa", "topmoq"), ("topolardi", "topmoq"), ("yozolmadi", "yozmoq"),
+    ("borolmaysiz", "bormoq"), ("oʻqiyolmadi", "oʻqimoq"), ("ishlayolmadim", "ishlamoq"), ("kelolmayapti", "kelmoq"),
+    ("boʻlolmaydi", "boʻlmoq"), ("topoladi", "topmoq"), ("topolaman", "topmoq"), ("borolmasligi", "bormoq"),
+    ("yozolmayin", "yozmoq"), ("borolishmadi", "bormoq"), ("koʻrsatolmadi", "koʻrmoq"), ("deyolmaydi", "demoq"),
+    # -aver-, -yver-, what goes on
+    ("oʻqiyverdi", "oʻqimoq"), ("oʻqiyveradi", "oʻqimoq"), ("ketaveradi", "ketmoq"), ("kelaveradi", "kelmoq"),
+    ("kelavermaydi", "kelmoq"), ("boʻlavermaydi", "boʻlmoq"), ("qilavering", "qilmoq"), ("qilaver", "qilmoq"),
+    ("yozaverish", "yozmoq"), ("yozaverishmadi", "yozmoq"), ("kelmayverdi", "kelmoq"), ("kelmayverishdi", "kelmoq"),
+    # edi and ekan, joined
+    ("topgandim", "topmoq"), ("topgandi", "topmoq"), ("oʻqigandi", "oʻqimoq"), ("topayotgandi", "topmoq"),
+    ("topsaydi", "topmoq"), ("topsaydim", "topmoq"), ("topmasaydi", "topmoq"), ("borarmidi", "bormoq"),
+    ("boʻlarmidi", "boʻlmoq"), ("borarkan", "bormoq"), ("borarmikan", "bormoq"), ("boʻlarkan", "boʻlmoq"),
+    ("qilarkansiz", "qilmoq"), ("topganakan", "topmoq"), ("bormaskan", "bormoq"), ("keldimikan", "kelmoq"),
+    ("keladimikan", "kelmoq"), ("kelyaptimikan", "kelmoq"),
+    # -uvdi, -movdi, -ovdi
+    ("topuvdi", "topmoq"), ("topuvdim", "topmoq"), ("topmovdi", "topmoq"), ("oʻquvdi", "oʻqimoq"),
+    ("ishlovdi", "ishlamoq"),
+    # other endings
+    ("topdinglar", "topmoq"), ("topsanglar", "topmoq"), ("kelgusida", "kelmoq"), ("kelgusidagi", "kelmoq"),
+    ("topgulik", "topmoq"), ("yegulik", "yemoq"),
+    ("deyishadi", "demoq"), ("deyishdi", "demoq"), ("yeyishadi", "yemoq"), ("deya", "demoq"),
+    ("meniki", "men"), ("seniki", "sen"), ("menikimi", "men"),
 ]
 
 # With derived=True only.
@@ -65,7 +89,7 @@ DERIVED_FORMS = [
     ("bogʻdor", "bogʻ"), ("bogʻzor", "bogʻ"), ("oshxonasi", "osh"), ("bogʻbon", "bogʻ"), ("asosnoma", "asos"),
     ("tilshunoslik", "til"), ("kitobcha", "kitob"), ("gullagan", "gul"), ("tezlashtirish", "tez"),
     ("otlangan", "ot"), ("yozgich", "yozmoq"), ("oʻzgaruvchan", "oʻzgarmoq"), ("saylovchilik", "saylamoq"),
-    ("tozalovchi", "toza"),
+    ("tozalovchi", "toza"), ("onajon", "ona"), ("akajonim", "aka"),
 ]
 
 # Not forms, with derived=True either: another word that begins the same, or
@@ -78,4 +102,12 @@ OTHERS = [
     ("huqugʻi", "huquq"), ("bogʻi", "boq"), ("shahari", "shahar"), ("dohiyi", "dohiy"), ("obroʻsi", "obroʻ"),
     ("bargka", "barg"), ("qishloqga", "qishloq"), ("ishta", "ish"), ("kitobgi", "kitob"), ("kitobki", "kitob"),
     ("birov", "bir"), ("tosh", "tomoq"), ("bardi", "barmoq"), ("kitobning", "kitobni"), ("koʻrkaz", "koʻrmoq"), ("uga", "u"), ("yozmoq", "yoz"),
+    # 0.13.0: contracted as they are said, and misspelt
+    ("topvordi", "topmoq"), ("topivordi", "topmoq"), ("topvoldi", "topmoq"), ("ketvordi", "ketmoq"),
+    ("boʻvotti", "boʻlmoq"), ("qivordi", "qilmoq"), ("topolimadi", "topmoq"), ("topuldi", "topmoq"),
+    ("topalmadim", "topmoq"), ("oʻqiolmadi", "oʻqimoq"), ("kelverdi", "kelmoq"), ("oʻqiverdi", "oʻqimoq"),
+    ("oʻqiyaverdi", "oʻqimoq"), ("topsadi", "topmoq"), ("topganikan", "topmoq"), ("borarikan", "bormoq"),
+    ("borarekan", "bormoq"), ("topganedi", "topmoq"), ("deishdi", "demoq"), ("meninki", "men"),
+    ("topola", "topmoq"), ("topmaolmadi", "topmoq"), ("topolmaolmadi", "topmoq"),
+    ("kelavermayvermadi", "kelmoq"),
 ]

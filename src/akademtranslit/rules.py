@@ -113,6 +113,7 @@ from .tables import (
     CYRILLIC_LAST,
     CYRILLIC_TO_LATIN_1995,
     CYRILLIC_VOWELS,
+    DEGREES,
     LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
@@ -121,8 +122,11 @@ from .tables import (
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
+    RUSSIAN_BEGINNINGS,
     RUSSIAN_E_NAMES,
     RUSSIAN_E_SPELLINGS,
+    RUSSIAN_NAMES,
+    RUSSIAN_SOFT_NAMES,
     TECHNICAL_ABBREVIATIONS,
     TECHNICAL_NAMES,
     TS_LOANWORD_STEMS,
@@ -754,6 +758,17 @@ def convert_cyrillic_word(word: str) -> str:
 
 def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
     """The two above: ``whole`` adds the rules for whole words."""
+    return "".join(_cyrillic_letters(word, whole))
+
+
+def cyrillic_letters_to_latin_1995(word: str) -> list:
+    """What :func:`convert_cyrillic_word` writes for each character of
+    ``word``, one string for each, empty for a letter that ``latin_1995``
+    does not write (0.13.0): объект is ``["o", "b", "", "ye", "k", "t"]``."""
+    return _cyrillic_letters(word, True)
+
+
+def _cyrillic_letters(word: str, whole: bool) -> list:
     a = yi = -1
     if whole:
         for stem, at in _CYRILLIC_MONTHS_WITH_A:
@@ -795,13 +810,13 @@ def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
         ):
             # The 1995 spelling writes no mark here: объект -> obyekt,
             # мўъжиза -> moʻjiza. Elsewhere ъ is the tutuq belgisi.
-            continue
+            out.append("")
         elif ch == "ь" and nxt == "о":
             # ь before о is y: бульон -> bulyon. Elsewhere it is dropped.
             out.append("y")
         else:
             out.append(CYRILLIC_TO_LATIN_1995.get(ch, ch))
-    return "".join(out)
+    return out
 
 
 # --- latin_1995 -> Cyrillic --------------------------------------------------
@@ -1394,19 +1409,82 @@ def name_words(text: str, closing: bool):
     yield text[last:], None
 
 
+# The case endings that a name may have, with the plural or without: not every
+# suffix, since Maryam is not Marya + m.
+_NAME_ENDING = "(?:lar)?(?:ning|ni|[gk]a|dan?)?"
+_NAME_ENDING_RE = re.compile(_NAME_ENDING)
+
+# The end of a surname or patronymic before which Russian writes ь: -yev, -yeva,
+# -yevich, -yevna after a consonant, -yov, -yova after v and b. The ь goes
+# before the group. No consonant of Uzbek only (q, gʻ, h) is there, nor y.
+_SOFT_ENDING_RE = re.compile(
+    rf"(?:(?:[bdfgjklmnprstvxz]|[sc]h)(?=yev)|[bv](?=yov))(ye(?:v(?:a|ich|na)?){_NAME_ENDING}|yova?{_NAME_ENDING})\Z"
+)
+_LATIN_VOWELS_RE = re.compile("[aeiou]")
+
+# The ь of -lsk-, -lshansk-, -lshevsk-, in Cyrillic.
+_SOFT_L = (("лск", "льск"), ("лшанск", "льшанск"), ("лшевск", "льшевск"))
+
+
 def name_word_to_cyrillic(word: str) -> str:
-    """:func:`latin_1995_word_to_cyrillic` for a word of a name: one that
-    begins as a Russian name of :data:`~akademtranslit.tables.RUSSIAN_E_NAMES`
-    has ``е``, not ``э``, there and after another ``е`` (``Eliseev`` ->
-    ``Елисеев``). With ``y`` before it (``Yeliseev``) it is the same name."""
+    """:func:`latin_1995_word_to_cyrillic` for a word of a name, with what
+    Russian names have and their Latin spelling does not show:
+
+    * one that begins as a name of
+      :data:`~akademtranslit.tables.RUSSIAN_E_NAMES` has ``е``, not ``э``,
+      there and after another ``е`` (``Eliseev`` -> ``Елисеев``). With ``y``
+      before it (``Yeliseev``) it is the same name;
+    * the ``ь`` (0.13.0) of a closed list
+      (:data:`~akademtranslit.tables.RUSSIAN_NAMES`,
+      :data:`~akademtranslit.tables.RUSSIAN_BEGINNINGS`), before ``-yev`` and
+      its feminine and patronymics after a consonant (``Grigoryevna`` ->
+      ``Григорьевна``; not ``Hojiyev``), before ``-yov`` after ``v`` and ``b``
+      (``Solovyov`` -> ``Соловьёв``; not ``Kovalyov``), and in ``-lsk-``,
+      ``-lshansk-`` and ``-lshevsk-``.
+
+    The ``ь`` that ends a name is added to the whole word by
+    :func:`name_soft_sign`.
+    """
+    for name, spelling in RUSSIAN_NAMES:
+        if word.startswith(name) and _NAME_ENDING_RE.fullmatch(word, len(name)):
+            return spelling + latin_1995_word_to_cyrillic(word[len(name):])
     cyrillic = latin_1995_word_to_cyrillic(word)
-    if not word.startswith(RUSSIAN_E_NAMES, 1 if word.startswith("ye") else 0):
-        return cyrillic
-    cyrillic = ("е" + cyrillic[1:]).replace("еэ", "ее")
-    for by_letters, spelling in RUSSIAN_E_SPELLINGS:
+    spellings = RUSSIAN_BEGINNINGS
+    if word.startswith(RUSSIAN_E_NAMES, 1 if word.startswith("ye") else 0):
+        cyrillic = ("е" + cyrillic[1:]).replace("еэ", "ее")
+        spellings = RUSSIAN_E_SPELLINGS
+    for by_letters, spelling in spellings:
         if cyrillic.startswith(by_letters):
-            return spelling + cyrillic[len(by_letters):]
+            cyrillic = spelling + cyrillic[len(by_letters):]
+            break
+    ending = _SOFT_ENDING_RE.search(word)
+    # A vowel before it: Lyev is Лев.
+    if ending is not None and _LATIN_VOWELS_RE.search(word, 0, ending.start(1)):
+        at = len(cyrillic) - len(latin_1995_word_to_cyrillic(ending.group(1)))
+        cyrillic = cyrillic[:at] + "ь" + cyrillic[at:]
+    for by_letters, spelling in _SOFT_L:
+        cyrillic = cyrillic.replace(by_letters, spelling)
     return cyrillic
+
+
+def name_soft_sign(word: str, cyrillic: str) -> str:
+    """:func:`month_soft_sign` for a word of a name: the names of
+    :data:`~akademtranslit.tables.RUSSIAN_SOFT_NAMES` get their ``ь`` too,
+    alone (``IGOR`` -> ``ИГОРЬ``) and not before a suffix (``Igorga`` ->
+    ``Игорга``; 0.13.0)."""
+    if cyrillic.lower() in RUSSIAN_SOFT_NAMES:
+        return cyrillic + ("Ь" if cyrillic[-1].isupper() else "ь")
+    return month_soft_sign(word, cyrillic)
+
+
+def name_degree(word: str):
+    """``(degree, suffix)`` when ``word`` is one of
+    :data:`~akademtranslit.tables.DEGREES`, alone (the suffix is ``""``) or
+    with a case ending (``PhDga``); ``None`` otherwise (0.13.0)."""
+    for degree in DEGREES:
+        if word.startswith(degree) and _NAME_ENDING_RE.fullmatch(word, len(degree)):
+            return degree, word[len(degree):]
+    return None
 
 
 def name_numeral(word: str):

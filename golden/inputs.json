@@ -10838,6 +10838,142 @@
     "latin"
    ],
    "text": "RAM KARIMOV, Victor Toshev, Oktabr Zoom"
+  },
+  {
+   "id": "c1425",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "STRAẞE, SCHLOẞ va Straße"
+  },
+  {
+   "id": "c1426",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "ǅemal, ǈuba, ǋiva va ǲado"
+  },
+  {
+   "id": "c1427",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "ẞaʼno Oʻẞ"
+  },
+  {
+   "id": "c1428",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Grigoryevna Tatyana Vasilyeva"
+  },
+  {
+   "id": "c1429",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich"
+  },
+  {
+   "id": "c1430",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma"
+  },
+  {
+   "id": "c1431",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli"
+  },
+  {
+   "id": "c1432",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Muravyovaga Afanasyevning Ermolovdan"
+  },
+  {
+   "id": "c1433",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "VASILYEVA NATALYA, IGOREVICH, GOGOL"
+  },
+  {
+   "id": "c1434",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Karimov I, PhD; Toshmatova E. DSc, MBA"
+  },
+  {
+   "id": "c1435",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Olşanskiy Ravil, Yemelyanov Şamil"
+  },
+  {
+   "id": "c1436",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi."
+  },
+  {
+   "id": "c1437",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo"
+  },
+  {
+   "id": "c1438",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo"
+  },
+  {
+   "id": "c1439",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona"
+  },
+  {
+   "id": "c1440",
+   "tags": [
+    "syllables",
+    "cyrillic"
+   ],
+   "text": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади."
+  },
+  {
+   "id": "c1441",
+   "tags": [
+    "syllables",
+    "cyrillic"
+   ],
+   "text": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

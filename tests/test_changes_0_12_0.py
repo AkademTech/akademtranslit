@@ -22,7 +22,6 @@ import gzip
 import importlib.util
 import json
 import random
-import time
 from pathlib import Path
 
 import pytest
@@ -45,6 +44,7 @@ from akademtranslit import (
 )
 from akademtranslit import english, rules
 from akademtranslit.tables import TECHNICAL_ABBREVIATIONS, TECHNICAL_NAMES
+from timing import linear
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -290,13 +290,14 @@ def test_what_conversion_writes_is_valid():
 def test_a_run_of_suffixes_takes_linear_time():
     """``chilik`` was read as itself and as ``chi`` + ``lik``: a run of n of
     them in 2**n ways, before the match failed."""
-    tail = "chilik" * 2_000 + "x"
-    start = time.perf_counter()
+
+    def both(text):
+        to_cyrillic(text)
+        validate(text, CYRILLIC)
+
     for word in ("XXI", "SpO2", "Google", "TCP/IP", "obyekt", "PDF"):
-        to_cyrillic(word + tail)
-        validate(word + tail, CYRILLIC)
+        linear(lambda n: word + "chilik" * n + "x", both, 1_000)
     assert rules.STEM_SUFFIXES.fullmatch("chilikchilik") and not rules.STEM_SUFFIXES.fullmatch("chilikchil")
-    assert time.perf_counter() - start < 5
 
 
 def test_the_record_of_an_abbreviation():
@@ -335,7 +336,7 @@ def test_golden_0_12_0_changes_only_the_words_of_the_lists():
     )
     cases = json.loads((REPO / "golden" / "inputs.json").read_bytes().decode("utf-8"))["cases"]
     changed, ascii_changed = {}, []
-    for case in cases:
+    for case in cases[:1424]:  # the inputs of 0.12.0; later ones are added after them
         a, b = old["results"][case["id"]], new["results"][case["id"]]
         assert b.keys() - a.keys() == {f"convert_name_to_{target}" for target in SCRIPTS}  # a new function
         fields = {field for field in a if a[field] != b[field]}
@@ -445,16 +446,7 @@ LONG = {
 
 @pytest.mark.parametrize("name", LONG)
 def test_names_are_linear(name):
-    def seconds(size):
-        text = (LONG[name] * (size // len(LONG[name]) + 1))[:size]
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            english_spans(text)
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    assert seconds(160_000) < 40 * max(seconds(20_000), 0.0005)
+    linear(lambda n: (LONG[name] * n)[:n], english_spans, 40_000)
 
 
 def test_the_closed_set():

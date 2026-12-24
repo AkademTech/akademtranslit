@@ -70,6 +70,8 @@ export const FIELDS = {
   ),
   // 0.12.0: the text read as the name of a person.
   ...Object.fromEntries(ORTHOGRAPHIES.map((t) => [`convert_name_to_${t}`, (text) => lib.convertName(text, "auto", t)])),
+  // 0.13.0: with a mark that shows.
+  hyphenate: (text) => lib.hyphenate(text, "|"),
 };
 
 /**
@@ -193,6 +195,32 @@ export function extraFields(terms) {
     str_lower: (text) => text.toLowerCase(),
     str_upper: (text) => text.toUpperCase(),
   };
+}
+
+/** The processor time of ``run()``, in milliseconds; ``run`` may be async. */
+export async function cpuTime(run) {
+  const start = process.cpuUsage();
+  await run();
+  const { user, system } = process.cpuUsage(start);
+  return (user + system) / 1000;
+}
+
+/**
+ * ``run(make(2 * size))`` takes at most 24 times as long as
+ * ``run(make(size / 4))`` (0.13.0): tests/timing.py, which says why a ratio
+ * and not a limit in seconds, why this one, and why the time of the processor.
+ * Here the garbage collector cannot be kept out of it.
+ * ``make`` is not timed; ``run`` may be async.
+ */
+export async function linear(make, run, size, name = "") {
+  const sizes = [Math.floor(size / 4), 2 * size];
+  const inputs = sizes.map((n) => make(n));
+  const best = [Infinity, Infinity];
+  for (let turn = 1; turn <= 12; turn++) {
+    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await cpuTime(() => run(given)));
+    if (turn >= 3 && best[1] <= 24 * Math.max(best[0], 1)) return;
+  }
+  throw new Error(`${name} size ${sizes[0]}: ${best[0].toFixed(1)} ms; size ${sizes[1]}: ${best[1].toFixed(1)} ms`);
 }
 
 /** Python's name for a JavaScript error: ValueError is RangeError here. */

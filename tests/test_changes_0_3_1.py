@@ -13,12 +13,12 @@ from __future__ import annotations
 
 import random
 import re
-import time
 from types import SimpleNamespace
 
 import pytest
 
 from akademtranslit import protect, segments
+from timing import linear
 
 # --- 0.3.0, as it was ----------------------------------------------------------------
 #
@@ -257,26 +257,26 @@ def test_segments_match_0_3_0():
 # that no label before it reaches; and of the two for the token, the first has
 # no sign of a token, the second has one at the end of the word.
 
-LIMIT = 1.0  # seconds
+#
+# The limit was one second; since 0.13.0 it is a ratio (tests/timing.py).
 
 TIMED = {
-    "url-and-200000-closing-brackets": (
-        "https://akademtech.org/a" + ")" * 200_000,
-        [("https://akademtech.org/a", "url"), (")" * 200_000, None)],
+    "url-and-closing-brackets": (
+        lambda n: "https://akademtech.org/a" + ")" * n,
+        200_000,
+        lambda n: [("https://akademtech.org/a", "url"), (")" * n, None)],
     ),
-    "percent-and-20000-zeros": ("%" + "0" * 20_000 + "!", None),
-    "15000-labels-no-ending": ("a." * 15_000 + "a", None),
-    "15000-labels-an-ending-out-of-reach": ("a." * 15_000 + "a-.uz", None),
-    "15000-apostrophes-in-a-word": ("a'" * 15_000, None),
-    "10000-apostrophe-pairs-then-a-digit": ("a''" * 10_000 + "1", None),
+    "percent-and-zeros": (lambda n: "%" + "0" * n + "!", 20_000, None),
+    "labels-no-ending": (lambda n: "a." * n + "a", 15_000, None),
+    "labels-an-ending-out-of-reach": (lambda n: "a." * n + "a-.uz", 15_000, None),
+    "apostrophes-in-a-word": (lambda n: "a'" * n, 15_000, None),
+    "apostrophe-pairs-then-a-digit": (lambda n: "a''" * n + "1", 10_000, None),
 }
 
 
 @pytest.mark.parametrize("name", list(TIMED))
 def test_linear_time(name):
-    text, expected = TIMED[name]
-    start = time.perf_counter()
-    pieces = segments(text)
-    elapsed = time.perf_counter() - start
-    assert elapsed < LIMIT, f"{name}: {elapsed:.2f} s"
-    assert pieces == (expected if expected is not None else [(text, None)])
+    make, size, expected = TIMED[name]
+    text = make(size)
+    assert segments(text) == ([(text, None)] if expected is None else expected(size))
+    linear(make, segments, size)

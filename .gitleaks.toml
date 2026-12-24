@@ -18,11 +18,27 @@ useDefault = true
 description = "the fixture of options: a golden field name"
 targetRules = ["generic-api-key"]
 condition = "AND"
+paths = ['''^js/test/fixtures/options-0\.13\.0\.json$''']
+regexes = ['''^to_latin_skip_russian_latin_1995$''']
+
+# The same under its 0.12.0 name, which stays in the history.
+[[allowlists]]
+description = "the fixture of options as 0.12.0 named it: a golden field name"
+targetRules = ["generic-api-key"]
+condition = "AND"
 paths = ['''^js/test/fixtures/options-0\.12\.0\.json$''']
 regexes = ['''^to_latin_skip_russian_latin_1995$''']
 
 [[allowlists]]
 description = "the trap fixture: golden field names"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^js/test/fixtures/traps-0\.13\.0\.json$''']
+regexes = ['''^sort_key_latin_1995$''']
+
+# The same under its 0.12.0 name, which stays in the history.
+[[allowlists]]
+description = "the trap fixture as 0.12.0 named it: golden field names"
 targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^js/test/fixtures/traps-0\.12\.0\.json$''']

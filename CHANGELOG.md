@@ -1,5 +1,98 @@
 # Changelog
 
+## 0.13.0 — 2026-12-24
+
+Words can be divided at the end of a line: `syllables`, `hyphenate`, and patterns
+for TeX and LibreOffice. `convert_name` writes the `ь` of Russian names, and
+`stems` reads a second verb in one word with the first.
+
+**The rules of `convert` do not change:** `RULES_VERSION` is still
+`uz-2026-alphabet+project-2026.12.7`. `convert_name` writes some names otherwise.
+
+### Added
+
+- **`syllables(word)`** gives the syllables of a word in any of the three
+  orthographies: `maktab` → `mak`, `tab`; `ўқитувчи` → `ў`, `қи`, `тув`, `чи`. Where
+  the letters do not tell (`yap-roq`, but `dia-gramma`; `ng`; three consonants
+  between two vowels) it gives `None`, and no guess.
+- **`hyphenate(text, mark="\u00ad")`** puts soft hyphens where the words of a text
+  may be divided at the end of a line: only at places that are certain, and never
+  so that one letter is left alone. Protected spans, abbreviations, words with a
+  digit, `@names` and words that have soft hyphens stay as they are. Convert first,
+  then hyphenate: `convert` reads what is on each side of a soft hyphen as a word.
+  README, "Divide words at the end of a line".
+- **Hyphenation patterns** for TeX and LibreOffice in `hyphenation/`, for each
+  orthography, made from the same rules by `tools/make_hyphenation.py`. On the
+  103,449 words of `evaluation/lexuz-2026-12/` they divide no word where
+  `hyphenate` does not, but for abbreviations with a suffix, which patterns cannot
+  tell from words; in Cyrillic they miss 0.04 % of its places. LuaTeX and
+  LibreOffice read them as the small reader of the tests does. In the source
+  distribution, not in the wheel.
+- The command `akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]`.
+- The JavaScript port has `syllables` and `hyphenate` in its main module.
+
+### Changed
+
+- **`convert_name` writes the `ь` of Russian names in Cyrillic**, which their Latin
+  spelling does not show: before `-yev`, `-yeva`, `-yevich` and `-yevna` after a
+  consonant (`Grigoryevna` → `Григорьевна`, was `Григоревна`), before `-yov` and
+  `-yova` after `v` and `b` (`Solovyov` → `Соловьёв`), in `-lsk-`, `-lshansk-` and
+  `-lshevsk-` (`Belskiy` → `Бельский`), and in the names of a closed list (`Olga`,
+  `Igor`, `Tatyana`, `Kuzmin`, `Melnikov`, `Kamil`...). Case endings may follow.
+  `Hojiyev`, `Kovalyov`, `Komil`, `Maryam` and `Ilyos` are as before. Of a list of
+  10,980 Uzbek first names one changes, `Ilich`, which the closed list has.
+  README, "The names of people".
+- **`Ermolov` begins with `Е`**: the beginning `ermola` of the list is `ermol`.
+- **`PhD`, `DSc`, `MD` and `MBA` stay in Latin** in `convert_name`: `Karimov I, PhD` →
+  `Каримов И, PhD`, was `ПҳД`.
+- `convert_name` to either Latin alphabet, and `convert`, are as before.
+- **`stems` and `is_form` read more forms of a verb:** what one can do
+  (`topolmadim`, `oʻqiyolmadi`), what goes on (`kelaveradi`, `oʻqiyverdi`),
+  `edi` and `ekan` in one word with it (`topgandi`, `topsaydim`, `borarmidi`,
+  `borarkan`, `topganakan`), `topuvdi` and `topmovdi`, `topdinglar`,
+  `topgulik`, `kelgusida`, `deyishadi`, `deya`; `meniki` and `seniki`; and with
+  `derived=True` `-jon` (`onajon`). Contracted spellings (`topvordi`,
+  `boʻvotti`) and wrong ones (`topalmadim`, `oʻqiolmadi`) are forms of nothing.
+  Every answer of 0.12.0 for the 103,449 words of `evaluation/lexuz-2026-12/`
+  is still there, and 25 of them have one more.
+
+### Fixed
+
+- **`validate` on a word with `ẞ`, `ǅ`, `ǈ`, `ǋ` or `ǲ`.** These capitals do not
+  come back from lower case, so such a word differed from its own suggestion and
+  was `decomposed`, with another word to write: `STRASSE` for `STRAẞE`. A foreign
+  word is no finding, and now these are none either. What else is wrong in such a
+  word is still found, and the suggestion keeps its letters (`Oʼẞ` → `Oʻẞ`).
+
+### Golden
+
+- **Golden diff 0.12.0 → 0.13.0, of the 1424 inputs of 0.12.0: 2**, both in
+  `convert_name_to_cyrillic`: c1128 (`Rafael` → `Рафаэль`) and c1172 (`PhD` stays).
+  Nothing in the fields of conversion, `tags` 0 / 57, `scripts` 0 / 6.
+- 17 inputs are added (c1425 to c1441): capitals that lower case loses, Russian
+  names, and words to divide. Of these, 3 differ from 0.12.0 in `validate_*`
+  and 7 in `convert_name_to_cyrillic`, as described above. A new field,
+  `hyphenate`: 44 fields. The golden files of 0.1.1 to 0.12.0 are made again from
+  their tags with the new inputs; their results on the old ones do not change.
+
+### Documentation
+
+- `stems` and `is_form`: a verb has to be in the list as its `-moq` word.
+  `bordik` is found with `{"bormoq"}`, and not with `{"bor"}`.
+- The architecture document names every module, port file and tool.
+- `js/README.md`: the port needs Chrome 92, Firefox 90 or Safari 16.4. It said
+  Chrome 85 and Firefox 78, too low for `Array.prototype.at` and private class
+  fields, which earlier releases use too.
+
+### Tests
+
+- The tests of time compare a text with a shorter one, by the time of the
+  processor, and have no limit in seconds any more: they no longer fail on a busy
+  machine.
+- `tools/golden.py --check` does not ask for a new `RULES_VERSION` when only
+  `convert_name` changes: it is the version of `convert`, `to_latin` and
+  `to_cyrillic`.
+
 ## 0.12.0 — 2026-12-24
 
 Workbooks, books, web pages, subtitles and files of translations are converted

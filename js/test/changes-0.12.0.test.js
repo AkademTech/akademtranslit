@@ -36,6 +36,7 @@ import * as english from "../src/english.js";
 import { lexicon } from "../src/lexicon.js";
 import { keptAndSuffix, technicalAbbreviation } from "../src/rules.js";
 import { TECHNICAL_ABBREVIATIONS, TECHNICAL_NAMES } from "../src/tables.js";
+import { linear } from "./support.js";
 
 const LIST = (
   "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK " +
@@ -265,15 +266,15 @@ test("B: validate checks only the suffix", () => {
   }
 });
 
-test("B: a run of suffixes takes no time", () => {
+test("B: a run of suffixes takes linear time", async () => {
   // chilik was read as itself and as chi + lik: n of them in 2 ** n ways.
-  const tail = "chilik".repeat(2_000) + "x";
-  const start = performance.now();
+  const both = (text) => {
+    cyrillic(text);
+    validate(text, CYRILLIC, { lexicon });
+  };
   for (const word of ["XXI", "SpO2", "Google", "TCP/IP", "obyekt", "PDF"]) {
-    cyrillic(word + tail);
-    validate(word + tail, CYRILLIC, { lexicon });
+    await linear((n) => word + "chilik".repeat(n) + "x", both, 1_000);
   }
-  assert.ok(performance.now() - start < 5_000);
 });
 
 test("a network path is protected", () => {

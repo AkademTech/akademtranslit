@@ -32,6 +32,7 @@ from .collation import sort_key
 from .detection import cyrillic_language, script_class
 from .english import english_spans
 from .forms import is_form, stems
+from .hyphenation import hyphenate, syllables
 from .lexicon import resolve as _lexicon
 from .normalize import ascii_letters, fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
@@ -72,7 +73,9 @@ from .rules import (
     map_words,
     map_words_by,
     month_soft_sign,
+    name_degree,
     name_numeral,
+    name_soft_sign,
     name_word_to_cyrillic,
     name_words,
     roman_numeral_suffix,
@@ -99,7 +102,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "CYRILLIC",
@@ -130,6 +133,7 @@ __all__ = [
     "fold_cyrillic",
     "fold_homoglyphs",
     "homoglyph_spans",
+    "hyphenate",
     "is_cyrillic",
     "is_form",
     "migration_report",
@@ -143,6 +147,7 @@ __all__ = [
     "sort_key",
     "stems",
     "suggest_spelling",
+    "syllables",
     "tag_for_script",
     "to_ascii",
     "to_cyrillic",
@@ -1098,6 +1103,13 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
       as a Russian name of a closed list
       (:data:`~akademtranslit.tables.RUSSIAN_E_NAMES`), and ``Э`` otherwise.
       Such a beginning is spelled as in Russian (``Eltsin`` -> ``Ельцин``).
+    * The ``ь`` of a Russian name is written in Cyrillic (0.13.0) before
+      ``-yev``, ``-yeva``, ``-yevich`` and ``-yevna`` after a consonant
+      (``Vasilyeva`` -> ``Васильева``), before ``-yov`` and ``-yova`` after
+      ``v`` and ``b`` (``Solovyov``), in ``-lsk-`` (``Belskiy``), and in the
+      names of a closed list (``Igor``, ``Olga``, ``Tatyana``, ``Kuzmin``;
+      :data:`~akademtranslit.tables.RUSSIAN_NAMES` and the two after it).
+    * ``PhD``, ``DSc``, ``MD`` and ``MBA`` stay as they are (0.13.0).
     * A mark (``ʻ ʼ '`` and the other apostrophes) before a word is dropped,
       with the one that closes a quote around that word; one inside a word
       stays.
@@ -1112,13 +1124,15 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
     'Елена Егорова'
     >>> convert_name("ʻAli Karimov I", target="cyrillic")
     'Али Каримов И'
+    >>> convert_name("Tatyana Grigoryevna", target="cyrillic"), convert_name("Karimov I, PhD", target="cyrillic")
+    ('Татьяна Григорьевна', 'Каримов И, PhD')
     >>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
     ('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
 
-    It is a rule and does not guess: a ``ь`` that the Latin spelling has not
-    is not put back (``Igor`` -> ``Игор``), a name with a letter Uzbek does
-    not have stays as it is (``Victor``), and the initial ``E.`` is ``Э.``.
-    It does not replace the spelling in a passport.
+    It is a rule and does not guess: a ``ь`` that neither the rules nor the
+    list know is not put back (``Ilyinskiy`` -> ``Илйинский``), a name with a
+    letter Uzbek does not have stays as it is (``Victor``), and the initial
+    ``E.`` is ``Э.``. It does not replace the spelling in a passport.
     """
     source, target = _arguments(source, target, False, False, False, False, False, False)[:2]
     text = unicodedata.normalize("NFC", name)
@@ -1130,14 +1144,13 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
         script = sources.get(word, source)
         if script == CYRILLIC:
             return map_word(word, transforms[script])
+        kept = (name_degree(word) or name_numeral(word)) if to_cyrillic else None
+        if kept is not None:
+            return kept[0] + map_word(kept[1], transforms[script])
         if foreign_word(word) or (source == LATIN_1995 and foreign_in_latin_1995(word)):
             return word
-        if not to_cyrillic:
-            return map_word(word, transforms[script])
-        numeral = name_numeral(word)
-        if numeral is not None:
-            return numeral[0] + map_word(numeral[1], transforms[script])
-        return month_soft_sign(word, map_word(word, transforms[script]))
+        converted = map_word(word, transforms[script])
+        return name_soft_sign(word, converted) if to_cyrillic else converted
 
     return "".join(
         between + (_word(match.group()) if match is not None else "")

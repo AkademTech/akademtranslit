@@ -45,6 +45,13 @@ The library is imported from ``src/`` of this repository, as
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
     ``evaluation/lexuz-2026-12`` among its frequent words.
+``names-<version>.json``
+    ``convert_name`` on the names of ``tests/name_samples.py``, in three cases,
+    with endings and in both Latin alphabets (0.13.0).
+``hyphenation-<version>.json``
+    ``syllables(text)`` and ``hyphenate(text, "|")`` (0.13.0) for the words and
+    texts of ``tests/hyphenation_samples.py`` and every 60th word of
+    ``evaluation/lexuz-2026-12``, in the three orthographies.
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -86,6 +93,8 @@ import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
+import name_samples  # noqa: E402  tests/name_samples.py
 import page_samples  # noqa: E402  tests/page_samples.py
 import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
@@ -516,6 +525,20 @@ CALLS = [
     {"call": "convert_name", "args": ["Elena", "uz-Latn", "uz-Cyrl"], "kwargs": {}},
     {"call": "convert_name", "args": [""], "kwargs": {"target": "cyrillic"}},
     {"call": "convert_name", "args": [5], "kwargs": {}},
+    # 0.13.0: syllables and hyphenate.
+    {"call": "syllables", "args": [5], "kwargs": {}},
+    {"call": "syllables", "args": [None], "kwargs": {}},
+    {"call": "syllables", "args": ["maktab"], "kwargs": {}},
+    {"call": "hyphenate", "args": [5], "kwargs": {}},
+    {"call": "hyphenate", "args": ["maktab", 5], "kwargs": {}},
+    {"call": "hyphenate", "args": ["maktab", None], "kwargs": {}},
+    {"call": "hyphenate", "args": ["maktab"], "kwargs": {}},
+    {"call": "hyphenate", "args": ["maktab", ""], "kwargs": {}},
+    {"call": "hyphenate", "args": ["maktab"], "kwargs": {"mark": "=="}},
+    {"call": "hyphenate", "args": ["maktab"], "kwargs": {"protect": 1}},
+    {"call": "hyphenate", "args": ["", "-"], "kwargs": {"protect": None}},
+    {"call": "hyphenate", "args": ["kitob.uz", "-"], "kwargs": {"protect": False}},
+    {"call": "hyphenate", "args": ["Maktab AKADEMTECHda", "-"], "kwargs": {"protect": {"Protect": {"terms": ["Maktab"]}}}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "cyrillic"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-Cyrl"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-latn-1995"}},
@@ -863,7 +886,7 @@ def text_cases() -> list:
 def form_cases() -> dict:
     """The grammar of ``akademtranslit.forms`` and what it finds."""
     names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "ENDS", "GI_WORDS",
-             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
+             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "MY_PRONOUNS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
              "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
     samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS
     counts = {}
@@ -951,6 +974,19 @@ def documents() -> dict:
     word_forms = header("forms", json.dumps([row[0] for row in found["results"]], ensure_ascii=False).encode("utf-8"))
     word_forms.update(found)
 
+    # 0.13.0: the names of people.
+    given = name_cases()
+    names = header("names", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    names["results"] = [
+        [name, *(lib.convert_name(name, source, target) for source, target in NAME_DIRECTIONS)] for name in given
+    ]
+    names["directions"] = [list(direction) for direction in NAME_DIRECTIONS]
+
+    # 0.13.0: syllables and hyphenation.
+    given = hyphenation_cases()
+    divided = header("hyphenation", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    divided["results"] = [[text, lib.syllables(text), lib.hyphenate(text, "|")] for text in given]
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
@@ -962,7 +998,9 @@ def documents() -> dict:
 
     return {
         f"documents-{version}.json": dump(converted),
+        f"hyphenation-{version}.json": dump(divided, compact=True),
         f"migration-{version}.json": dump(migration),
+        f"names-{version}.json": dump(names, compact=True),
         f"options-{version}.json": dump(options, compact=True),
         f"traps-{version}.json": dump(traps),
         f"tables-{version}.json": dump(table_doc),
@@ -971,6 +1009,34 @@ def documents() -> dict:
         f"forms-{version}.json": dump(word_forms, compact=True),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
+
+
+#: The source and target of each result of names-<version>.json.
+NAME_DIRECTIONS = (("auto", "cyrillic"), ("latin_1995", "cyrillic"), ("auto", "latin_2026"), ("auto", "latin_1995"))
+
+
+def name_cases() -> list:
+    """The names of tests/name_samples.py, in three cases, with endings, in
+    the 2026 alphabet and in Cyrillic (0.13.0)."""
+    out = []
+    for name, cyrillic in name_samples.PAIRS + name_samples.OTHERS:
+        out += [name, name.upper(), name.lower(), lib.to_latin(name, "latin_2026"), cyrillic]
+        out += [name + ending for ending in ("a", "ga", "ka", "ning", "ni", "da", "dan", "lar", "larga", "m", "skiy", "ov")]
+    return list(dict.fromkeys(out))
+
+
+def hyphenation_cases() -> list:
+    """The words and texts of tests/hyphenation_samples.py, in three cases,
+    and every 60th word of evaluation/lexuz-2026-12, in the three
+    orthographies (0.13.0)."""
+    samples = hyphenation_samples
+    given = [text.replace("|", "") for text in samples.SYLLABLES + samples.SYLLABLES_2026 + samples.SYLLABLES_CYRILLIC]
+    given += samples.NO_ANSWER + [text.replace("|", "") for text in samples.HYPHENATED]
+    out = [form for text in given for form in (text, text.upper(), text.capitalize())]
+    rows = [line.split("\t") for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n")]
+    words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::60]
+    out += [lib.convert(word, "latin_1995", target) for target in ORTHOGRAPHIES for word in words]
+    return list(dict.fromkeys(out))
 
 
 def sentence_rows(data: bytes) -> list:

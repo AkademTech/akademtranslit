@@ -9,6 +9,7 @@
                              [--no-protect] [--no-lexicon] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
+    akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
     akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                              [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 
@@ -37,6 +38,9 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
   line.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
+* ``hyphenate`` (0.13.0) writes :func:`~akademtranslit.hyphenate` of the text:
+  soft hyphens where its words may be divided at the end of a line, or
+  ``--mark TEXT`` in their place (``--mark -`` shows them).
 * ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
   and XLSX, ODS or EPUB since 0.12.0, or a text file, which is told by the end
   of its name: ``.html``, ``.srt``, ``.vtt``, ``.po``, ``.json``) and writes :func:`~akademtranslit.documents.convert_document` of it to
@@ -64,9 +68,10 @@ import sys
 import warnings
 from os.path import samefile
 
-from . import SCRIPTS, Protect, __version__, convert, migration_report, normalize, validate, validate_counts
+from . import SCRIPTS, Protect, __version__, convert, hyphenate, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
 from .documents import DocumentError, convert_document
+from .hyphenation import SOFT_HYPHEN
 from .tables import RULES_VERSION
 from .tags import _orthography
 
@@ -176,6 +181,10 @@ def _parser() -> argparse.ArgumentParser:
 
     command("normalize", _normalize, "write the search key of each line")
 
+    sub = command("hyphenate", _hyphenate, "mark where the words of a text may be divided at the end of a line (0.13.0)")
+    sub.add_argument("--mark", default=SOFT_HYPHEN, metavar="TEXT", help="what to write there (default: a soft hyphen, U+00AD)")
+    sub.add_argument("--no-protect", action="store_true", help="divide the words of URLs, e-mail addresses and the like too")
+
     sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", files=True)
     conversion(sub)
     sub.add_argument(
@@ -283,6 +292,13 @@ def _normalize(parser, args, caught) -> int:
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
         _write("".join(normalize(line) + "\n" for line in text.splitlines()))
+    return 0
+
+
+def _hyphenate(parser, args, caught) -> int:
+    name, text = _read(parser, args.file)
+    with _Calls(parser, caught):
+        _write(hyphenate(text, args.mark, protect=not args.no_protect))
     return 0
 
 

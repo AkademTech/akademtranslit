@@ -69,7 +69,7 @@ import {
 } from "../src/rules.js";
 import { LATIN_1995_ALPHABET, LATIN_2026_ALPHABET } from "../src/tables.js";
 import { MIN_FUNCTION_WORDS, MIN_WORDS, RUSSIAN_FUNCTION_WORDS } from "../src/russian.js";
-import { readFixture, readGolden, sha256 } from "./support.js";
+import { linear, readFixture, readGolden, sha256 } from "./support.js";
 
 const PLACES = new URL("../../evaluation/places-2026-12/", import.meta.url);
 
@@ -764,15 +764,11 @@ test("F: the pairing from latin_2026 and auto", () => {
   assert.equal(convert("'Sogʻ boʻl' dedi", CYRILLIC, LATIN_1995), "'Sogʻ boʻl' dedi");
 });
 
-test("F: the pairing takes linear time", () => {
-  const texts = [
-    "'bo'g'a ".repeat(40_000) + "'bog'",
-    "'bo" + "gʻ ".repeat(100_000) + "bog'",
-    "'Sogʻ boʻl' dedi\n".repeat(20_000) + "'bog'",
-  ];
-  const start = performance.now();
-  for (const text of texts) assert.ok(closingQuote(text, text.length - 4, text.length));
-  assert.ok(performance.now() - start < 1000);
+test("F: the pairing takes linear time", async () => {
+  const pair = (text) => assert.ok(closingQuote(text, text.length - 4, text.length));
+  await linear((n) => "'bo'g'a ".repeat(n) + "'bog'", pair, 40_000);
+  await linear((n) => "'bo" + "gʻ ".repeat(n) + "bog'", pair, 100_000);
+  await linear((n) => "'Sogʻ boʻl' dedi\n".repeat(n) + "'bog'", pair, 20_000);
 });
 
 // --- G: from latin_1995, a word with a letter the 1995 alphabet has not is foreign --------------

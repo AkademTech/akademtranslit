@@ -6,18 +6,27 @@ here is invented.
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
-from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, convert_name
-from akademtranslit.tables import APOSTROPHE_VARIANTS, RUSSIAN_E_NAMES, RUSSIAN_E_SPELLINGS
+from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, convert_name, to_latin
+from akademtranslit.rules import latin_1995_word_to_cyrillic
+from akademtranslit.tables import (
+    APOSTROPHE_VARIANTS,
+    DEGREES,
+    RUSSIAN_BEGINNINGS,
+    RUSSIAN_E_NAMES,
+    RUSSIAN_E_SPELLINGS,
+    RUSSIAN_NAMES,
+    RUSSIAN_SOFT_NAMES,
+)
+from name_samples import OTHERS, PAIRS
+from timing import linear
 
 # The list as it was decided (0120b), and its Cyrillic.
 LISTED = {
     "Elena": "Елена", "Ekaterin": "Екатерин", "Evgen": "Евген", "Egor": "Егор", "Elizavet": "Елизавет",
     "Efim": "Ефим", "Evdokiy": "Евдокий", "Evdokim": "Евдоким", "Elisey": "Елисей", "Elisee": "Елисее",
-    "Emelyan": "Емельян", "Eremey": "Еремей", "Eremin": "Еремин", "Ermola": "Ермола", "Ermak": "Ермак",
+    "Emelyan": "Емельян", "Eremey": "Еремей", "Eremin": "Еремин", "Ermol": "Ермол", "Ermak": "Ермак",
     "Erofe": "Ерофе", "Efrem": "Ефрем", "Efrosin": "Ефросин", "Ershov": "Ершов", "Evse": "Евсе", "Eltsin": "Ельцин",
     "Esenin": "Есенин", "Elagin": "Елагин", "Esipov": "Есипов",
 }
@@ -62,6 +71,65 @@ def test_the_first_letter(name, cyrillic):
 
 def test_convert_does_not_use_the_list():
     assert convert("Elena Egorova", target=CYRILLIC) == "Элена Эгорова"
+
+
+# --- the ь of Russian names (0.13.0) ----------------------------------------------------------
+
+
+def test_there_are_enough_pairs():
+    assert len(PAIRS) == len(dict(PAIRS)) == 107
+
+
+@pytest.mark.parametrize("name, cyrillic", PAIRS + OTHERS)
+def test_the_soft_sign(name, cyrillic):
+    assert convert_name(name, target=CYRILLIC) == cyrillic
+    assert convert_name(name, LATIN_1995, CYRILLIC) == cyrillic
+    assert convert_name(to_latin(name, LATIN_2026), LATIN_2026, CYRILLIC) == cyrillic
+
+
+@pytest.mark.parametrize("name, cyrillic", PAIRS)
+def test_the_soft_sign_in_every_case_and_with_endings(name, cyrillic):
+    assert convert_name(name.upper(), target=CYRILLIC) == cyrillic.upper()
+    assert convert_name(name.lower(), target=CYRILLIC) == cyrillic.lower()
+    stem = cyrillic[:-1] if cyrillic.endswith("ь") else cyrillic
+    for latin, ending in (("ga", "га"), ("ning", "нинг"), ("ni", "ни"), ("da", "да"), ("dan", "дан"), ("lar", "лар")):
+        assert convert_name(name + latin, target=CYRILLIC) == stem + ending
+    if name.endswith(("ov", "yev", "in")) and name not in ("Lyubov", "Elchin", "Muhyiddin"):  # a surname
+        assert convert_name(name + "a", target=CYRILLIC) == cyrillic + "а"
+        assert convert_name(name + "aning", target=CYRILLIC) == cyrillic + "анинг"
+
+
+@pytest.mark.parametrize("name, cyrillic", PAIRS)
+def test_from_cyrillic_nothing_changes(name, cyrillic):
+    for target in (LATIN_1995, LATIN_2026):
+        assert convert_name(cyrillic, target=target) == convert(cyrillic, target=target)
+        assert convert_name(name, target=target) == convert(name, target=target)
+
+
+def test_convert_does_not_write_the_soft_sign():
+    assert convert("Vasilyev Solovyov Belskiy Kuzmin Igor", target=CYRILLIC) == "Василев Соловёв Белский Кузмин Игор"
+
+
+def test_the_lists_of_the_soft_sign():
+    """Each spelling is what the rules give, and the ь."""
+    names = dict(PAIRS)
+    for name, spelling in RUSSIAN_NAMES:
+        assert names[name.capitalize()].lower() == spelling
+        assert spelling.replace("ь", "") == latin_1995_word_to_cyrillic(name).replace("йи", "и")
+        assert not spelling.endswith("ь")
+    for by_letters, spelling in RUSSIAN_BEGINNINGS:
+        assert spelling.replace("ь", "") == by_letters
+        assert any(cyrillic.lower().startswith(spelling) for cyrillic in names.values())
+    assert {name + "ь" for name in RUSSIAN_SOFT_NAMES} == {c.lower() for c in names.values() if c.endswith("ь")}
+
+
+def test_degrees():
+    assert DEGREES == ("PhD", "DSc", "MD", "MBA")
+    for degree in DEGREES:
+        for source in ("auto", LATIN_1995, LATIN_2026):
+            assert convert_name(f"Karimov I, {degree}", source, CYRILLIC) == f"Каримов И, {degree}"
+        for target in SCRIPTS:
+            assert convert_name(f"Каримов И, {degree}", target=target).endswith(f", {degree}")
 
 
 # --- the mark before a word -----------------------------------------------------------------
@@ -194,15 +262,8 @@ def test_arguments():
         convert_name("Ali", protect=False)
 
 
-@pytest.mark.parametrize("piece", ["'Ali' ", "'", "\u02bc", "Elena ", "I. ", "'a", "a'", "I"])
+@pytest.mark.parametrize("piece", [
+    "'Ali' ", "'", "\u02bc", "Elena ", "I. ", "'a", "a'", "I", "lyev", "lyevlar", "vyova", "lsk", "lshansk", "PhD", "olga",
+])
 def test_names_are_linear(piece):
-    def seconds(size):
-        text = (piece * (size // len(piece) + 1))[:size]
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            convert_name(text, target=CYRILLIC)
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    assert seconds(80_000) < 40 * max(seconds(10_000), 0.0005)
+    linear(lambda n: (piece * n)[:n], lambda text: convert_name(text, target=CYRILLIC), 20_000)

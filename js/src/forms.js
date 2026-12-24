@@ -24,9 +24,12 @@ export const GRAMMAR = `
 @case ning>K ni>K niki>B Ga>C da>D dan>C Gacha>C
 @tail dir>E dirlar>E mi>M Gina>F dek>E day>E chalik>E man>E san>E miz>E
 @person man>S san>S miz>S siz>S
-@past m>S ng>S k>S ngiz>S lar>S mi>E ki>E oq/yoq>E
+@past m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E oq/yoq>E
 @before im/m>MQ ing/ng>MQ i/si>MQ imiz/miz>MQ ingiz/ngiz>MQ
 @voice il/l in/n ish/sh tir/t dir/-
+@tense ib/b>IB ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP di>DI Gan>PT sa>SA sin>SI ar/r>AR mas>MS
+@joint ol/yol>OL aver/yver>VR uvdi/->DI movdi>DI Gulik>E gusida>D
+@was midi>DI mikan>EK
 
 N roq>R rogʻ>L lar>P @possessive @case @tail
 R lar>P @case @tail siz>E
@@ -59,33 +62,44 @@ Z i>Q
 3 ov>4 ovlon>4 ala>4
 4 @possessive @case @tail
 
-V @voice>W ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W @voice>W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-G @form
+V @voice>W ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+G @form -/yver>VM
+OL ma>NO a>AO ish>OS @tense
+OS ma>NO a>AO @tense
+NO y>AY yin>E @tense
+VR ish>VS ma>G2 @form mas>MS
+VS ma>G2 @form mas>MS
+VM ish>G2 @form
+G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
 Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
 ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
-AD lar>S mi>E ki>E oq/yoq>E
-DI @past
-SA m>S ng>S k>S ngiz>S lar>S mi>E ki>E gina>E
+AO di>AD digan>PT @person
+AD lar>S mi>E mikan>E ki>E oq/yoq>E
+DI @past mikan>E
+SA m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
 SI lar>S mi>E ki>E
 IB @person di>S dilar>S mi>E oq>E
-AR di>DI @person lar>S dir>S mi>E ki>E
-MS dan>O2 di>DI lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+AR di>DI kan>EK @was @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI kan>EK @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+EK @person lar>S
 MQ dan>E
 PR @person lar>S dir>S mi>E ki>E
-PT lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
+PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
 YP @person ti>YT
-YT lar>S mi>E ki>E
+YT lar>S mi>E mikan>E ki>E
 GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
 GL @possessive>GQ
 GQ cha>E Ga>E Gacha>E
 O2 oq>E
 S mi>E ki>E
-OV v>VN vchi>VN
-DE yil>W yin>W yish>VN
+OV v>VN vchi>VN vdi>DI
+DE yil>W yin>W yish>VN yish>W
+DY ya>E
+MY iki>K
 CG giz>W
 CQ qiz>W
 CK kaz>W
@@ -99,7 +113,7 @@ CS sat>W
 export const DERIVED = `
 @make lik>N2 lig>L chi>N2 li>N2 siz>N2 chan>N2 chil>N2 mand>N2 simon>N2 iy/viy>N2 dosh>N2 kor>N2 dor>N2 zor>N2 \
 xona>N2 bon>N2 boz>N2 kash>N2 parvar>N2 parast>N2 shunos>N2 furush>N2 noma>N2 goh>N2 la>V lash>V lan>V lo>OV
-N @make cha>N2
+N @make cha>N2 jon>N2
 N2 @make cha>N2 roq>R rogʻ>L lar>P @possessive @case @tail
 VN @make
 V Gich>N2 uvchan/->N2
@@ -110,11 +124,14 @@ OV vchan>N2
 
 // The closed classes: what each is, and why, is in forms.py.
 const ENDS = new Set([
-  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "F", "GI", "IB", "K", "M", "MS", "N2",
-  "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SI", "VN", "YT",
+  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EK", "F", "GI", "IB", "K", "M", "MS", "N2",
+  "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SI", "VM", "VN", "VR", "YT",
 ]);
 const PRONOUNS = new Set([
   "bu", "oʻsha", "shu", "u",
+]);
+const MY_PRONOUNS = new Set([
+  "men", "sen",
 ]);
 const Y_WORDS = new Set([
   "avzo", "mavqe", "obroʻ", "parvo",
@@ -195,6 +212,7 @@ const CLASSES = [
   [Y_WORDS, "X"],
   [new Set([...Y_WORDS, Y_MAVZU]), "Y"],
   [I_WORDS, "Z"],
+  [MY_PRONOUNS, "MY"],
 ];
 
 /** The lists, for the test that compares them with Python's. */
@@ -213,6 +231,7 @@ export const CLOSED = {
   KEEPS,
   KEEPS_END,
   KI_WORDS,
+  MY_PRONOUNS,
   NOUNS_IN_MOQ,
   NUMERALS,
   OQ_WORDS,
@@ -343,7 +362,7 @@ function isNoun(reader, head, at) {
 }
 
 function isVerb(reader, head, at) {
-  if (DE_YE.has(head) && reader.reads(at, "DE")) return true;
+  if ((DE_YE.has(head) && reader.reads(at, "DE")) || (head === "de" && reader.reads(at, "DY"))) return true;
   if ((CAUSATIVES.get(head) ?? []).some((state) => reader.reads(at, state))) return true;
   return reader.follows(at, "V");
 }

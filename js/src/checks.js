@@ -102,6 +102,13 @@ const LETTER_FORMS_RE = new RegExp("[\\u014D\\u01D2\\u0219\\u014C\\u01D1\\u0218]
 // The letters of latin_2026 that latin_1995 writes with two characters.
 const NEW_LETTERS_RE = /[şçğöŞÇĞÖ]/u;
 
+// The Latin capitals that toLowerCase() and then toUpperCase() do not give
+// back, and the letter without case that checkWord() puts in their place
+// (0.13.0; checks.py, _CASE_LOST).
+const CASE_LOST_RE = /[\u01C5\u01C8\u01CB\u01F2\u1E9E]/u;
+const NO_CASE = "\u01BB";
+const HELD_RE = /[\u01C5\u01C8\u01CB\u01F2\u1E9E\u01BB]/gu;
+
 const MARKS = new Set(APOSTROPHE_VARIANTS);
 const CANONICAL_MARKS = new Set([TURNED_COMMA, TUTUQ]);
 
@@ -324,6 +331,12 @@ function checkSuffix(word, kept, suffix, orthography, lexicon, before) {
  */
 function checkWord(word, orthography, lexicon = null, before = "") {
   if (onlyMarks(word)) return null;
+  if (CASE_LOST_RE.test(word)) {
+    const held = word.match(HELD_RE).values();
+    const finding = checkWord(word.replace(HELD_RE, NO_CASE), orthography, lexicon, before);
+    if (finding === null || finding[1] === null) return finding;
+    return [finding[0], finding[1].replace(HELD_RE, () => held.next().value)];
+  }
   const kind = wordClass(word);
   let script = orthography;
   if (orthography === CYRILLIC) {
@@ -367,7 +380,8 @@ function checkWord(word, orthography, lexicon = null, before = "") {
   if (orthography === LATIN_2026 && (low.includes("sh") || low.includes("ch"))) return [DIGRAPH, suggestion];
   if (suggestion !== word) {
     // Compared in NFC, code point by code point, as Python's zip().
-    const composed = Array.from(word.normalize("NFC"));
+    const inNfc = word.normalize("NFC");
+    const composed = Array.from(inNfc);
     const proposed = Array.from(suggestion);
     const changed = new Set();
     const n = Math.min(composed.length, proposed.length);
@@ -375,7 +389,8 @@ function checkWord(word, orthography, lexicon = null, before = "") {
     if ([...changed].some((ch) => CANONICAL_MARKS.has(ch))) return [WRONG_MARK, suggestion];
     if ([...changed].some((ch) => MARKS.has(ch))) return [MARK_FORM, suggestion];
     // Only NFC changes the word: a compatibility character such as U+212A.
-    return [DECOMPOSED, suggestion];
+    if (inNfc !== word) return [DECOMPOSED, suggestion];
+    // Else its case: a Greek capital that has no way back (0.13.0).
   }
   return null;
 }

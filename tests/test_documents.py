@@ -17,7 +17,6 @@ import re
 import struct
 import subprocess
 import sys
-import time
 import warnings
 import zipfile
 import zlib
@@ -44,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import page_samples  # noqa: E402
 import workbook_samples  # noqa: E402
 from document_samples import MC, ODF, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
+from timing import linear  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 BY_ID = {sample.id: sample for sample in SAMPLES}
@@ -857,22 +857,14 @@ LONG = {
 
 @pytest.mark.parametrize("name", LONG)
 def test_convert_document_is_linear(name):
-    """Eight times the text takes less than 40 times the time (64 for a
-    quadratic algorithm; the shortest of three runs of the short one)."""
 
-    def seconds(size: int, times: int) -> float:
-        data = packed(LONG[name](size))
-        best = 1e9
-        for _ in range(times):
-            start = time.perf_counter()
-            try:
-                convert_document(data)
-            except DocumentError:
-                pass
-            best = min(best, time.perf_counter() - start)
-        return best
+    def run(data: bytes) -> None:
+        try:
+            convert_document(data)
+        except DocumentError:
+            pass
 
-    assert seconds(240_000, 1) < 40 * max(seconds(30_000, 3), 0.0005)
+    linear(lambda n: packed(LONG[name](n)), run, 60_000)
 
 
 def test_a_million_letters_and_100_000_runs():

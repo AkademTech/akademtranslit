@@ -13,7 +13,6 @@ import json
 import random
 import re
 import sys
-import time
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
@@ -25,6 +24,7 @@ from akademtranslit.documents import DocumentError, convert_document, document_f
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from timing import linear  # noqa: E402
 from workbook_samples import (  # noqa: E402
     FORMULAS,
     INNER,
@@ -547,16 +547,7 @@ def test_workbooks_are_linear(name):
             return ods('<table:table table:name="a"><table:table-row>' + ods_cell("1", f'table:formula="of:=&quot;&quot;{text}"') + "</table:table-row></table:table>")
         return xlsx(workbook("a"), [sheet(page, more, f"{X14} {XM}")], strings_, ("xl/tables/table1.xml", TABLE.format(x=X, n=1, name="T", columns='<tableColumn id="1" name="а"/>')))
 
-    def seconds(size):
-        data = zipped(book(size))
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            convert_document(data)
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    assert seconds(240_000) < 40 * max(seconds(30_000), 0.0005)
+    linear(lambda n: zipped(book(n)), convert_document, 60_000)
 
 
 def test_only_a_document_error_gets_out_of_a_workbook():

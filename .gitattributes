@@ -1,4 +1,5 @@
 golden/** -text
 evaluation/** -text
 .well-known/** -text
+hyphenation/** -text
 cldr/ticket-19783/*.csv -text

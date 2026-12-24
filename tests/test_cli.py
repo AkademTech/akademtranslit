@@ -289,6 +289,17 @@ def test_normalize(run):
     assert run(["normalize"], text.encode("utf-8")) == (0, "shoshimova n\n" * 3, "")
 
 
+# --- hyphenate (0.13.0) -------------------------------------------------------------
+
+
+def test_hyphenate(run, sample):
+    text = "Maktab kitob.uz\r\nдафтар\n".encode("utf-8")
+    assert run(["hyphenate"], text) == (0, f"Mak{SOFT_HYPHEN}tab kitob.uz\r\nдаф{SOFT_HYPHEN}тар\n", "")
+    assert run(["hyphenate", "--mark", "-"], text) == (0, "Mak-tab kitob.uz\r\nдаф-тар\n", "")
+    assert run(["hyphenate", "--mark=|", "--no-protect", "-"], text) == (0, "Mak|tab ki|tob.uz\r\nдаф|тар\n", "")
+    assert run(["hyphenate", sample]) == (0, akademtranslit.hyphenate(SAMPLE), "")
+
+
 # --- document (0.11.0) --------------------------------------------------------------
 
 

@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
+ "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "library_version": "0.5.0",
  "results": {
   "c0001": {
@@ -125575,6 +125575,3676 @@
      26,
      "digraph",
      "Toşev"
+    ]
+   ]
+  },
+  "c1425": {
+   "convert_from_cyrillic_to_cyrillic": "STRASSE, SCHLOSS va Straße",
+   "convert_from_cyrillic_to_latin_1995": "STRASSE, SCHLOSS va Straße",
+   "convert_from_cyrillic_to_latin_2026": "STRASSE, SÇLOSS va Straße",
+   "convert_from_latin_1995_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_from_latin_1995_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_1995_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_2026_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_from_latin_2026_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_2026_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "STRAẞE, SCHLOẞ va Straße",
+   "fold_homoglyphs": "STRAẞE, SCHLOẞ va Straße",
+   "is_cyrillic": false,
+   "normalize": "stra e schlo va stra e",
+   "normalize_apostrophes_ascii": "STRAẞE, SCHLOẞ va Straße",
+   "normalize_apostrophes_unicode": "STRAẞE, SCHLOẞ va Straße",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "STRAẞE",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SCHLOẞ",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Straße",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "STRAẞE, SCHLOẞ va Straße",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1116,
+    1114,
+    1097,
+    1223,
+    1101,
+    0,
+    1115,
+    1099,
+    1104,
+    1108,
+    1111,
+    1223,
+    0,
+    1118,
+    1097,
+    0,
+    1115,
+    1116,
+    1114,
+    1097,
+    1223,
+    1101
+   ],
+   "sort_key_latin_1995": [
+    28,
+    29,
+    27,
+    11,
+    1223,
+    14,
+    0,
+    28,
+    38,
+    21,
+    24,
+    1223,
+    0,
+    31,
+    11,
+    0,
+    28,
+    29,
+    27,
+    11,
+    1223,
+    14
+   ],
+   "sort_key_latin_2026": [
+    30,
+    33,
+    29,
+    11,
+    1223,
+    14,
+    0,
+    30,
+    1099,
+    18,
+    22,
+    25,
+    1223,
+    0,
+    35,
+    11,
+    0,
+    30,
+    33,
+    29,
+    11,
+    1223,
+    14
+   ],
+   "to_ascii": "STRAE, SCHLO va Strae",
+   "to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     6,
+     "decomposed",
+     "STRASSE"
+    ],
+    [
+     8,
+     14,
+     "decomposed",
+     "SCHLOSS"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     6,
+     "decomposed",
+     "STRASSE"
+    ],
+    [
+     8,
+     14,
+     "digraph",
+     "SÇLOSS"
+    ]
+   ]
+  },
+  "c1426": {
+   "convert_from_cyrillic_to_cyrillic": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_cyrillic_to_latin_1995": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_cyrillic_to_latin_2026": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_latin_1995_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_from_latin_1995_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_1995_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_2026_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_from_latin_2026_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_2026_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ǅemal, ǈuba, ǋiva va ǲado",
+   "fold_homoglyphs": "ǅemal, ǈuba, ǋiva va ǲado",
+   "is_cyrillic": false,
+   "normalize": "d emal ljuba njiva va dzado",
+   "normalize_apostrophes_ascii": "ǅemal, ǈuba, ǋiva va ǲado",
+   "normalize_apostrophes_unicode": "ǅemal, ǈuba, ǋiva va ǲado",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ǅemal",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ǈuba",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ǋiva",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ǲado",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "ǅemal, ǈuba, ǋiva va ǲado",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1454,
+    1101,
+    1109,
+    1097,
+    1108,
+    0,
+    1457,
+    1117,
+    1098,
+    1097,
+    0,
+    1460,
+    1105,
+    1118,
+    1097,
+    0,
+    1118,
+    1097,
+    0,
+    1499,
+    1097,
+    1100,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    1454,
+    14,
+    22,
+    11,
+    21,
+    0,
+    1457,
+    30,
+    12,
+    11,
+    0,
+    1460,
+    18,
+    31,
+    11,
+    0,
+    31,
+    11,
+    0,
+    1499,
+    11,
+    13,
+    24
+   ],
+   "sort_key_latin_2026": [
+    1454,
+    14,
+    23,
+    11,
+    22,
+    0,
+    1457,
+    34,
+    12,
+    11,
+    0,
+    1460,
+    19,
+    35,
+    11,
+    0,
+    35,
+    11,
+    0,
+    1499,
+    11,
+    13,
+    25
+   ],
+   "to_ascii": "Dzemal, Ljuba, Njiva va Dzado",
+   "to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "decomposed",
+     "ǆemal"
+    ],
+    [
+     7,
+     11,
+     "decomposed",
+     "ǉuba"
+    ],
+    [
+     13,
+     17,
+     "decomposed",
+     "ǌiva"
+    ],
+    [
+     21,
+     25,
+     "decomposed",
+     "ǳado"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "decomposed",
+     "ǆemal"
+    ],
+    [
+     7,
+     11,
+     "decomposed",
+     "ǉuba"
+    ],
+    [
+     13,
+     17,
+     "decomposed",
+     "ǌiva"
+    ],
+    [
+     21,
+     25,
+     "decomposed",
+     "ǳado"
+    ]
+   ]
+  },
+  "c1427": {
+   "convert_from_cyrillic_to_cyrillic": "SSaʼno OʻSS",
+   "convert_from_cyrillic_to_latin_1995": "SSaʼno OʻSS",
+   "convert_from_cyrillic_to_latin_2026": "SSaʼno ÖSS",
+   "convert_from_latin_1995_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_from_latin_1995_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_from_latin_1995_to_latin_2026": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_latin_2026": "ẞaʼno Oʻẞ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ẞaʼno Oʻẞ",
+   "fold_homoglyphs": "ẞaʼno Oʻẞ",
+   "is_cyrillic": false,
+   "normalize": "ano o",
+   "normalize_apostrophes_ascii": "ẞa'no O'ẞ",
+   "normalize_apostrophes_unicode": "ẞaʼno Oʻẞ",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ẞaʼno",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Oʻẞ",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "ẞaʼno Oʻẞ",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1223,
+    1097,
+    1110,
+    1111,
+    0,
+    1111,
+    1223
+   ],
+   "sort_key_latin_1995": [
+    1223,
+    11,
+    23,
+    24,
+    0,
+    35,
+    1223
+   ],
+   "sort_key_latin_2026": [
+    1223,
+    11,
+    24,
+    25,
+    0,
+    25,
+    1223
+   ],
+   "to_ascii": "ano O",
+   "to_cyrillic": "ẞaʼno Oʻẞ",
+   "to_latin_1995": "ẞaʼno Oʻẞ",
+   "to_latin_2026": "ẞaʼno Oʻẞ",
+   "validate_cyrillic": [
+    [
+     6,
+     9,
+     "latin-1995-word",
+     "ЎСС"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "wrong-mark",
+     "SSaʼno"
+    ],
+    [
+     6,
+     9,
+     "decomposed",
+     "OʻSS"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "wrong-mark",
+     "SSaʼno"
+    ],
+    [
+     6,
+     9,
+     "latin-1995-word",
+     "ÖSS"
+    ]
+   ]
+  },
+  "c1428": {
+   "convert_from_cyrillic_to_cyrillic": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_cyrillic_to_latin_1995": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_cyrillic_to_latin_2026": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_latin_1995_to_cyrillic": "Григоревна Татяна Василева",
+   "convert_from_latin_1995_to_latin_1995": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_latin_1995_to_latin_2026": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_latin_2026_to_cyrillic": "Григоревна Татяна Василева",
+   "convert_from_latin_2026_to_latin_1995": "Grigoryevna Tatyana Vasilyeva",
+   "convert_from_latin_2026_to_latin_2026": "Grigoryevna Tatyana Vasilyeva",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Grigoryevna Tatyana Vasilyeva",
+   "fold_homoglyphs": "Grigoryevna Tatyana Vasilyeva",
+   "is_cyrillic": false,
+   "normalize": "grigoryevna tatyana vasilyeva",
+   "normalize_apostrophes_ascii": "Grigoryevna Tatyana Vasilyeva",
+   "normalize_apostrophes_unicode": "Grigoryevna Tatyana Vasilyeva",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Grigoryevna",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Tatyana",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Vasilyeva",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Grigoryevna Tatyana Vasilyeva",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1103,
+    1114,
+    1105,
+    1103,
+    1111,
+    1114,
+    1121,
+    1101,
+    1118,
+    1110,
+    1097,
+    0,
+    1116,
+    1097,
+    1116,
+    1121,
+    1097,
+    1110,
+    1097,
+    0,
+    1118,
+    1097,
+    1115,
+    1105,
+    1108,
+    1121,
+    1101,
+    1118,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    16,
+    27,
+    18,
+    16,
+    24,
+    27,
+    33,
+    14,
+    31,
+    23,
+    11,
+    0,
+    29,
+    11,
+    29,
+    33,
+    11,
+    23,
+    11,
+    0,
+    31,
+    11,
+    28,
+    18,
+    21,
+    33,
+    14,
+    31,
+    11
+   ],
+   "sort_key_latin_2026": [
+    16,
+    29,
+    19,
+    16,
+    25,
+    29,
+    37,
+    14,
+    35,
+    24,
+    11,
+    0,
+    33,
+    11,
+    33,
+    37,
+    11,
+    24,
+    11,
+    0,
+    35,
+    11,
+    30,
+    19,
+    22,
+    37,
+    14,
+    35,
+    11
+   ],
+   "to_ascii": "Grigoryevna Tatyana Vasilyeva",
+   "to_cyrillic": "Григоревна Татяна Василева",
+   "to_latin_1995": "Grigoryevna Tatyana Vasilyeva",
+   "to_latin_2026": "Grigoryevna Tatyana Vasilyeva",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1429": {
+   "convert_from_cyrillic_to_cyrillic": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "convert_from_cyrillic_to_latin_1995": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "convert_from_cyrillic_to_latin_2026": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç",
+   "convert_from_latin_1995_to_cyrillic": "Соловёв Иля Илйич, Ковалёв Игор Савелевич",
+   "convert_from_latin_1995_to_latin_1995": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "convert_from_latin_1995_to_latin_2026": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç",
+   "convert_from_latin_2026_to_cyrillic": "Соловёв Иля Илйич, Ковалёв Игор Савелевич",
+   "convert_from_latin_2026_to_latin_1995": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "convert_from_latin_2026_to_latin_2026": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "fold_homoglyphs": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "is_cyrillic": false,
+   "normalize": "solovyov ilya ilyich kovalyov igor savelyevich",
+   "normalize_apostrophes_ascii": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "normalize_apostrophes_unicode": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Solovyov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ilya",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ilyich",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Kovalyov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Igor",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Savelyevich",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1111,
+    1108,
+    1111,
+    1118,
+    1121,
+    1111,
+    1118,
+    0,
+    1105,
+    1108,
+    1121,
+    1097,
+    0,
+    1105,
+    1108,
+    1121,
+    1105,
+    1099,
+    1104,
+    0,
+    1107,
+    1111,
+    1118,
+    1097,
+    1108,
+    1121,
+    1111,
+    1118,
+    0,
+    1105,
+    1103,
+    1111,
+    1114,
+    0,
+    1115,
+    1097,
+    1118,
+    1101,
+    1108,
+    1121,
+    1101,
+    1118,
+    1105,
+    1099,
+    1104
+   ],
+   "sort_key_latin_1995": [
+    28,
+    24,
+    21,
+    24,
+    31,
+    33,
+    24,
+    31,
+    0,
+    18,
+    21,
+    33,
+    11,
+    0,
+    18,
+    21,
+    33,
+    18,
+    38,
+    0,
+    20,
+    24,
+    31,
+    11,
+    21,
+    33,
+    24,
+    31,
+    0,
+    18,
+    16,
+    24,
+    27,
+    0,
+    28,
+    11,
+    31,
+    14,
+    21,
+    33,
+    14,
+    31,
+    18,
+    38
+   ],
+   "sort_key_latin_2026": [
+    30,
+    25,
+    22,
+    25,
+    35,
+    37,
+    25,
+    35,
+    0,
+    19,
+    22,
+    37,
+    11,
+    0,
+    19,
+    22,
+    37,
+    19,
+    1099,
+    18,
+    0,
+    21,
+    25,
+    35,
+    11,
+    22,
+    37,
+    25,
+    35,
+    0,
+    19,
+    16,
+    25,
+    29,
+    0,
+    30,
+    11,
+    35,
+    14,
+    22,
+    37,
+    14,
+    35,
+    19,
+    1099,
+    18
+   ],
+   "to_ascii": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "to_cyrillic": "Соловёв Иля Илйич, Ковалёв Игор Савелевич",
+   "to_latin_1995": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "to_latin_2026": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     14,
+     20,
+     "digraph",
+     "Ilyiç"
+    ],
+    [
+     36,
+     47,
+     "digraph",
+     "Savelyeviç"
+    ]
+   ]
+  },
+  "c1430": {
+   "convert_from_cyrillic_to_cyrillic": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "convert_from_cyrillic_to_latin_1995": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "convert_from_cyrillic_to_latin_2026": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma",
+   "convert_from_latin_1995_to_cyrillic": "Белский Олга, Олшанская Даря, Подолский Кузма",
+   "convert_from_latin_1995_to_latin_1995": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "convert_from_latin_1995_to_latin_2026": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma",
+   "convert_from_latin_2026_to_cyrillic": "Белский Олга, Олсҳанская Даря, Подолский Кузма",
+   "convert_from_latin_2026_to_latin_1995": "Belskiy Olga, Olsʼhanskaya Darya, Podolskiy Kuzma",
+   "convert_from_latin_2026_to_latin_2026": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "fold_homoglyphs": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "is_cyrillic": false,
+   "normalize": "belskiy olga olshanskaya darya podolskiy kuzma",
+   "normalize_apostrophes_ascii": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "normalize_apostrophes_unicode": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Belskiy",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Olga",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Olshanskaya",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Darya",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Podolskiy",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Kuzma",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1101,
+    1108,
+    1115,
+    1107,
+    1105,
+    1121,
+    0,
+    1111,
+    1108,
+    1103,
+    1097,
+    0,
+    1111,
+    1108,
+    1115,
+    1104,
+    1097,
+    1110,
+    1115,
+    1107,
+    1097,
+    1121,
+    1097,
+    0,
+    1100,
+    1097,
+    1114,
+    1121,
+    1097,
+    0,
+    1112,
+    1111,
+    1100,
+    1111,
+    1108,
+    1115,
+    1107,
+    1105,
+    1121,
+    0,
+    1107,
+    1117,
+    1122,
+    1109,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    12,
+    14,
+    21,
+    28,
+    20,
+    18,
+    33,
+    0,
+    24,
+    21,
+    16,
+    11,
+    0,
+    24,
+    21,
+    37,
+    11,
+    23,
+    28,
+    20,
+    11,
+    33,
+    11,
+    0,
+    13,
+    11,
+    27,
+    33,
+    11,
+    0,
+    25,
+    24,
+    13,
+    24,
+    21,
+    28,
+    20,
+    18,
+    33,
+    0,
+    20,
+    30,
+    34,
+    22,
+    11
+   ],
+   "sort_key_latin_2026": [
+    12,
+    14,
+    22,
+    30,
+    21,
+    19,
+    37,
+    0,
+    25,
+    22,
+    16,
+    11,
+    0,
+    25,
+    22,
+    30,
+    18,
+    11,
+    24,
+    30,
+    21,
+    11,
+    37,
+    11,
+    0,
+    13,
+    11,
+    29,
+    37,
+    11,
+    0,
+    27,
+    25,
+    13,
+    25,
+    22,
+    30,
+    21,
+    19,
+    37,
+    0,
+    21,
+    34,
+    38,
+    23,
+    11
+   ],
+   "to_ascii": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "to_cyrillic": "Белский Олга, Олшанская Даря, Подолский Кузма",
+   "to_latin_1995": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "to_latin_2026": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     14,
+     25,
+     "digraph",
+     "Olşanskaya"
+    ]
+   ]
+  },
+  "c1431": {
+   "convert_from_cyrillic_to_cyrillic": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "convert_from_cyrillic_to_latin_1995": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "convert_from_cyrillic_to_latin_2026": "Hojiyev Ziyoyev Komil Ilyos öğli",
+   "convert_from_latin_1995_to_cyrillic": "Ҳожиев Зиёев Комил Илёс ўғли",
+   "convert_from_latin_1995_to_latin_1995": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "convert_from_latin_1995_to_latin_2026": "Hojiyev Ziyoyev Komil Ilyos öğli",
+   "convert_from_latin_2026_to_cyrillic": "Ҳожиев Зиёев Комил Илёс ўғли",
+   "convert_from_latin_2026_to_latin_1995": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "convert_from_latin_2026_to_latin_2026": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "fold_homoglyphs": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "is_cyrillic": false,
+   "normalize": "hojiyev ziyoyev komil ilyos ogli",
+   "normalize_apostrophes_ascii": "Hojiyev Ziyoyev Komil Ilyos o'g'li",
+   "normalize_apostrophes_unicode": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Hojiyev",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ziyoyev",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Komil",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ilyos",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oʻgʻli",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1104,
+    1111,
+    1106,
+    1105,
+    1121,
+    1101,
+    1118,
+    0,
+    1122,
+    1105,
+    1121,
+    1111,
+    1121,
+    1101,
+    1118,
+    0,
+    1107,
+    1111,
+    1109,
+    1105,
+    1108,
+    0,
+    1105,
+    1108,
+    1121,
+    1111,
+    1115,
+    0,
+    1111,
+    1103,
+    1108,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    17,
+    24,
+    19,
+    18,
+    33,
+    14,
+    31,
+    0,
+    34,
+    18,
+    33,
+    24,
+    33,
+    14,
+    31,
+    0,
+    20,
+    24,
+    22,
+    18,
+    21,
+    0,
+    18,
+    21,
+    33,
+    24,
+    28,
+    0,
+    35,
+    36,
+    21,
+    18
+   ],
+   "sort_key_latin_2026": [
+    18,
+    25,
+    20,
+    19,
+    37,
+    14,
+    35,
+    0,
+    38,
+    19,
+    37,
+    25,
+    37,
+    14,
+    35,
+    0,
+    21,
+    25,
+    23,
+    19,
+    22,
+    0,
+    19,
+    22,
+    37,
+    25,
+    30,
+    0,
+    25,
+    16,
+    22,
+    19
+   ],
+   "to_ascii": "Hojiyev Ziyoyev Komil Ilyos ogli",
+   "to_cyrillic": "Ҳожиев Зиёев Комил Илёс ўғли",
+   "to_latin_1995": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "to_latin_2026": "Hojiyev Ziyoyev Komil Ilyos öğli",
+   "validate_cyrillic": [
+    [
+     28,
+     34,
+     "latin-1995-word",
+     "ўғли"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     28,
+     34,
+     "latin-1995-word",
+     "öğli"
+    ]
+   ]
+  },
+  "c1432": {
+   "convert_from_cyrillic_to_cyrillic": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_cyrillic_to_latin_1995": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_cyrillic_to_latin_2026": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_latin_1995_to_cyrillic": "Муравёвага Афанасевнинг Эрмоловдан",
+   "convert_from_latin_1995_to_latin_1995": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_latin_1995_to_latin_2026": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_latin_2026_to_cyrillic": "Муравёвага Афанасевнинг Эрмоловдан",
+   "convert_from_latin_2026_to_latin_1995": "Muravyovaga Afanasyevning Ermolovdan",
+   "convert_from_latin_2026_to_latin_2026": "Muravyovaga Afanasyevning Ermolovdan",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Muravyovaga Afanasyevning Ermolovdan",
+   "fold_homoglyphs": "Muravyovaga Afanasyevning Ermolovdan",
+   "is_cyrillic": false,
+   "normalize": "muravyovaga afanasyevning ermolovdan",
+   "normalize_apostrophes_ascii": "Muravyovaga Afanasyevning Ermolovdan",
+   "normalize_apostrophes_unicode": "Muravyovaga Afanasyevning Ermolovdan",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Muravyovaga",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Afanasyevning",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ermolovdan",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Muravyovaga Afanasyevning Ermolovdan",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1117,
+    1114,
+    1097,
+    1118,
+    1121,
+    1111,
+    1118,
+    1097,
+    1103,
+    1097,
+    0,
+    1097,
+    1102,
+    1097,
+    1110,
+    1097,
+    1115,
+    1121,
+    1101,
+    1118,
+    1110,
+    1105,
+    1110,
+    1103,
+    0,
+    1101,
+    1114,
+    1109,
+    1111,
+    1108,
+    1111,
+    1118,
+    1100,
+    1097,
+    1110
+   ],
+   "sort_key_latin_1995": [
+    22,
+    30,
+    27,
+    11,
+    31,
+    33,
+    24,
+    31,
+    11,
+    16,
+    11,
+    0,
+    11,
+    15,
+    11,
+    23,
+    11,
+    28,
+    33,
+    14,
+    31,
+    23,
+    18,
+    23,
+    16,
+    0,
+    14,
+    27,
+    22,
+    24,
+    21,
+    24,
+    31,
+    13,
+    11,
+    23
+   ],
+   "sort_key_latin_2026": [
+    23,
+    34,
+    29,
+    11,
+    35,
+    37,
+    25,
+    35,
+    11,
+    16,
+    11,
+    0,
+    11,
+    15,
+    11,
+    24,
+    11,
+    30,
+    37,
+    14,
+    35,
+    24,
+    19,
+    24,
+    16,
+    0,
+    14,
+    29,
+    23,
+    25,
+    22,
+    25,
+    35,
+    13,
+    11,
+    24
+   ],
+   "to_ascii": "Muravyovaga Afanasyevning Ermolovdan",
+   "to_cyrillic": "Муравёвага Афанасевнинг Эрмоловдан",
+   "to_latin_1995": "Muravyovaga Afanasyevning Ermolovdan",
+   "to_latin_2026": "Muravyovaga Afanasyevning Ermolovdan",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1433": {
+   "convert_from_cyrillic_to_cyrillic": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "convert_from_cyrillic_to_latin_1995": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "convert_from_cyrillic_to_latin_2026": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL",
+   "convert_from_latin_1995_to_cyrillic": "ВАСИЛЕВА НАТАЛЯ, ИГОРЕВИЧ, ГОГОЛ",
+   "convert_from_latin_1995_to_latin_1995": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "convert_from_latin_1995_to_latin_2026": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL",
+   "convert_from_latin_2026_to_cyrillic": "ВАСИЛЕВА НАТАЛЯ, ИГОРЕВИЧ, ГОГОЛ",
+   "convert_from_latin_2026_to_latin_1995": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "convert_from_latin_2026_to_latin_2026": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "fold_homoglyphs": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "is_cyrillic": false,
+   "normalize": "vasilyeva natalya igorevich gogol",
+   "normalize_apostrophes_ascii": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "normalize_apostrophes_unicode": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "VASILYEVA",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "NATALYA",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "IGOREVICH",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "GOGOL",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1118,
+    1097,
+    1115,
+    1105,
+    1108,
+    1121,
+    1101,
+    1118,
+    1097,
+    0,
+    1110,
+    1097,
+    1116,
+    1097,
+    1108,
+    1121,
+    1097,
+    0,
+    1105,
+    1103,
+    1111,
+    1114,
+    1101,
+    1118,
+    1105,
+    1099,
+    1104,
+    0,
+    1103,
+    1111,
+    1103,
+    1111,
+    1108
+   ],
+   "sort_key_latin_1995": [
+    31,
+    11,
+    28,
+    18,
+    21,
+    33,
+    14,
+    31,
+    11,
+    0,
+    23,
+    11,
+    29,
+    11,
+    21,
+    33,
+    11,
+    0,
+    18,
+    16,
+    24,
+    27,
+    14,
+    31,
+    18,
+    38,
+    0,
+    16,
+    24,
+    16,
+    24,
+    21
+   ],
+   "sort_key_latin_2026": [
+    35,
+    11,
+    30,
+    19,
+    22,
+    37,
+    14,
+    35,
+    11,
+    0,
+    24,
+    11,
+    33,
+    11,
+    22,
+    37,
+    11,
+    0,
+    19,
+    16,
+    25,
+    29,
+    14,
+    35,
+    19,
+    1099,
+    18,
+    0,
+    16,
+    25,
+    16,
+    25,
+    22
+   ],
+   "to_ascii": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "to_cyrillic": "ВАСИЛЕВА НАТАЛЯ, ИГОРЕВИЧ, ГОГОЛ",
+   "to_latin_1995": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "to_latin_2026": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     19,
+     28,
+     "digraph",
+     "IGOREVIÇ"
+    ]
+   ]
+  },
+  "c1434": {
+   "convert_from_cyrillic_to_cyrillic": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "convert_from_cyrillic_to_latin_1995": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "convert_from_cyrillic_to_latin_2026": "Karimov I, PhD; Toşmatova E. DSc, MBA",
+   "convert_from_latin_1995_to_cyrillic": "Каримов I, PhD; Тошматова Э. DSc, МБА",
+   "convert_from_latin_1995_to_latin_1995": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "convert_from_latin_1995_to_latin_2026": "Karimov I, PhD; Toşmatova E. DSc, MBA",
+   "convert_from_latin_2026_to_cyrillic": "Каримов I, PhD; Тосҳматова Э. DSc, МБА",
+   "convert_from_latin_2026_to_latin_1995": "Karimov I, PhD; Tosʼhmatova E. DSc, MBA",
+   "convert_from_latin_2026_to_latin_2026": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "fold_homoglyphs": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "is_cyrillic": false,
+   "normalize": "karimov i phd toshmatova e dsc mba",
+   "normalize_apostrophes_ascii": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "normalize_apostrophes_unicode": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Karimov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "I",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "PhD",
+     "latin"
+    ],
+    [
+     "; ",
+     null
+    ],
+    [
+     "Toshmatova",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "E",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "DSc",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "MBA",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Karimov I, ",
+     null
+    ],
+    [
+     "PhD",
+     "token"
+    ],
+    [
+     "; Toshmatova E. DSc, MBA",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1105,
+    0,
+    1112,
+    1104,
+    1100,
+    0,
+    1116,
+    1111,
+    1115,
+    1104,
+    1109,
+    1097,
+    1116,
+    1111,
+    1118,
+    1097,
+    0,
+    1101,
+    0,
+    1100,
+    1115,
+    1099,
+    0,
+    1109,
+    1098,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    18,
+    0,
+    25,
+    17,
+    13,
+    0,
+    29,
+    24,
+    37,
+    22,
+    11,
+    29,
+    24,
+    31,
+    11,
+    0,
+    14,
+    0,
+    13,
+    28,
+    1099,
+    0,
+    22,
+    12,
+    11
+   ],
+   "sort_key_latin_2026": [
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    19,
+    0,
+    27,
+    18,
+    13,
+    0,
+    33,
+    25,
+    30,
+    18,
+    23,
+    11,
+    33,
+    25,
+    35,
+    11,
+    0,
+    14,
+    0,
+    13,
+    30,
+    1099,
+    0,
+    23,
+    12,
+    11
+   ],
+   "to_ascii": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "to_cyrillic": "Каримов I, PhD; Тошматова Э. DSc, МБА",
+   "to_latin_1995": "Karimov I, PhD; Toshmatova E. DSc, MBA",
+   "to_latin_2026": "Karimov I, PhD; Toşmatova E. DSc, MBA",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     16,
+     26,
+     "digraph",
+     "Toşmatova"
+    ]
+   ]
+  },
+  "c1435": {
+   "convert_from_cyrillic_to_cyrillic": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "convert_from_cyrillic_to_latin_1995": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "convert_from_cyrillic_to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "convert_from_latin_1995_to_cyrillic": "Олşанский Равил, Емелянов Şамил",
+   "convert_from_latin_1995_to_latin_1995": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "convert_from_latin_1995_to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "convert_from_latin_2026_to_cyrillic": "Олшанский Равил, Емелянов Шамил",
+   "convert_from_latin_2026_to_latin_1995": "Olshanskiy Ravil, Yemelyanov Shamil",
+   "convert_from_latin_2026_to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "fold_homoglyphs": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "is_cyrillic": false,
+   "normalize": "olshanskiy ravil yemelyanov shamil",
+   "normalize_apostrophes_ascii": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "normalize_apostrophes_unicode": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Olşanskiy",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ravil",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Yemelyanov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Şamil",
+     "latin_2026"
+    ]
+   ],
+   "segments": [
+    [
+     "Olşanskiy Ravil, Yemelyanov Şamil",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1111,
+    1108,
+    1351,
+    1097,
+    1110,
+    1115,
+    1107,
+    1105,
+    1121,
+    0,
+    1114,
+    1097,
+    1118,
+    1105,
+    1108,
+    0,
+    1121,
+    1101,
+    1109,
+    1101,
+    1108,
+    1121,
+    1097,
+    1110,
+    1111,
+    1118,
+    0,
+    1351,
+    1097,
+    1109,
+    1105,
+    1108
+   ],
+   "sort_key_latin_1995": [
+    24,
+    21,
+    1351,
+    11,
+    23,
+    28,
+    20,
+    18,
+    33,
+    0,
+    27,
+    11,
+    31,
+    18,
+    21,
+    0,
+    33,
+    14,
+    22,
+    14,
+    21,
+    33,
+    11,
+    23,
+    24,
+    31,
+    0,
+    1351,
+    11,
+    22,
+    18,
+    21
+   ],
+   "sort_key_latin_2026": [
+    25,
+    22,
+    31,
+    11,
+    24,
+    30,
+    21,
+    19,
+    37,
+    0,
+    29,
+    11,
+    35,
+    19,
+    22,
+    0,
+    37,
+    14,
+    23,
+    14,
+    22,
+    37,
+    11,
+    24,
+    25,
+    35,
+    0,
+    31,
+    11,
+    23,
+    19,
+    22
+   ],
+   "to_ascii": "Olshanskiy Ravil, Yemelyanov Shamil",
+   "to_cyrillic": "Олшанский Равил, Емелянов Шамил",
+   "to_latin_1995": "Olshanskiy Ravil, Yemelyanov Shamil",
+   "to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil",
+   "validate_cyrillic": [
+    [
+     0,
+     9,
+     "latin-2026-word",
+     "Олшанский"
+    ],
+    [
+     28,
+     33,
+     "latin-2026-word",
+     "Шамил"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     9,
+     "latin-2026-word",
+     "Olshanskiy"
+    ],
+    [
+     28,
+     33,
+     "latin-2026-word",
+     "Shamil"
+    ]
+   ],
+   "validate_latin_2026": []
+  },
+  "c1436": {
+   "convert_from_cyrillic_to_cyrillic": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_2026_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_latin_2026_to_latin_2026": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "fold_homoglyphs": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "is_cyrillic": false,
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "normalize_apostrophes_ascii": "Maktabimizda talabalar kitob o'qiydi, singlim ertalab keladi.",
+   "normalize_apostrophes_unicode": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Maktabimizda",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "talabalar",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "kitob",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oʻqiydi",
+     "latin_1995"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "singlim",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ertalab",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "keladi",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1107,
+    1116,
+    1097,
+    1098,
+    1105,
+    1109,
+    1105,
+    1122,
+    1100,
+    1097,
+    0,
+    1116,
+    1097,
+    1108,
+    1097,
+    1098,
+    1097,
+    1108,
+    1097,
+    1114,
+    0,
+    1107,
+    1105,
+    1116,
+    1111,
+    1098,
+    0,
+    1111,
+    1113,
+    1105,
+    1121,
+    1100,
+    1105,
+    0,
+    1115,
+    1105,
+    1110,
+    1103,
+    1108,
+    1105,
+    1109,
+    0,
+    1101,
+    1114,
+    1116,
+    1097,
+    1108,
+    1097,
+    1098,
+    0,
+    1107,
+    1101,
+    1108,
+    1097,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    20,
+    29,
+    11,
+    12,
+    18,
+    22,
+    18,
+    34,
+    13,
+    11,
+    0,
+    29,
+    11,
+    21,
+    11,
+    12,
+    11,
+    21,
+    11,
+    27,
+    0,
+    20,
+    18,
+    29,
+    24,
+    12,
+    0,
+    35,
+    26,
+    18,
+    33,
+    13,
+    18,
+    0,
+    28,
+    18,
+    23,
+    16,
+    21,
+    18,
+    22,
+    0,
+    14,
+    27,
+    29,
+    11,
+    21,
+    11,
+    12,
+    0,
+    20,
+    14,
+    21,
+    11,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    21,
+    33,
+    11,
+    12,
+    19,
+    23,
+    19,
+    38,
+    13,
+    11,
+    0,
+    33,
+    11,
+    22,
+    11,
+    12,
+    11,
+    22,
+    11,
+    29,
+    0,
+    21,
+    19,
+    33,
+    25,
+    12,
+    0,
+    25,
+    28,
+    19,
+    37,
+    13,
+    19,
+    0,
+    30,
+    19,
+    24,
+    16,
+    22,
+    19,
+    23,
+    0,
+    14,
+    29,
+    33,
+    11,
+    22,
+    11,
+    12,
+    0,
+    21,
+    14,
+    22,
+    11,
+    13,
+    19
+   ],
+   "to_ascii": "Maktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "validate_cyrillic": [
+    [
+     29,
+     36,
+     "latin-1995-word",
+     "ўқийди"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     29,
+     36,
+     "latin-1995-word",
+     "öqiydi"
+    ]
+   ]
+  },
+  "c1437": {
+   "convert_from_cyrillic_to_cyrillic": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_cyrillic_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_cyrillic_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_1995_to_cyrillic": "санъат, маъно, масъул, даръахт, ъало",
+   "convert_from_latin_1995_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_1995_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_2026_to_cyrillic": "санъат, маъно, масъул, даръахт, ъало",
+   "convert_from_latin_2026_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_2026_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "fold_homoglyphs": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "is_cyrillic": false,
+   "normalize": "sanat mano masul daraxt alo",
+   "normalize_apostrophes_ascii": "san'at, ma'no, mas'ul, dar'axt, ʼalo",
+   "normalize_apostrophes_unicode": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "sanʼat",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "maʼno",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "masʼul",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "darʼaxt",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ʼalo",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1097,
+    1110,
+    1097,
+    1116,
+    0,
+    1109,
+    1097,
+    1110,
+    1111,
+    0,
+    1109,
+    1097,
+    1115,
+    1117,
+    1108,
+    0,
+    1100,
+    1097,
+    1114,
+    1097,
+    1120,
+    1116,
+    0,
+    1097,
+    1108,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    28,
+    11,
+    23,
+    11,
+    29,
+    0,
+    22,
+    11,
+    23,
+    24,
+    0,
+    22,
+    11,
+    28,
+    30,
+    21,
+    0,
+    13,
+    11,
+    27,
+    11,
+    32,
+    29,
+    0,
+    11,
+    21,
+    24
+   ],
+   "sort_key_latin_2026": [
+    30,
+    11,
+    24,
+    11,
+    33,
+    0,
+    23,
+    11,
+    24,
+    25,
+    0,
+    23,
+    11,
+    30,
+    34,
+    22,
+    0,
+    13,
+    11,
+    29,
+    11,
+    36,
+    33,
+    0,
+    11,
+    22,
+    25
+   ],
+   "to_ascii": "sanat, mano, masul, daraxt, alo",
+   "to_cyrillic": "санъат, маъно, масъул, даръахт, ъало",
+   "to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1438": {
+   "convert_from_cyrillic_to_cyrillic": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_cyrillic_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_cyrillic_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_1995_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_from_latin_1995_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_1995_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_2026_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_from_latin_2026_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_2026_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "fold_homoglyphs": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "is_cyrillic": false,
+   "normalize": "yaproq diagramma singil darslik ilmdan oila alo",
+   "normalize_apostrophes_ascii": "yaproq, diagramma, singil, darslik, ilmdan, oila, a'lo",
+   "normalize_apostrophes_unicode": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "yaproq",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "diagramma",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "singil",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "darslik",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ilmdan",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "oila",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "aʼlo",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1121,
+    1097,
+    1112,
+    1114,
+    1111,
+    1113,
+    0,
+    1100,
+    1105,
+    1097,
+    1103,
+    1114,
+    1097,
+    1109,
+    1109,
+    1097,
+    0,
+    1115,
+    1105,
+    1110,
+    1103,
+    1105,
+    1108,
+    0,
+    1100,
+    1097,
+    1114,
+    1115,
+    1108,
+    1105,
+    1107,
+    0,
+    1105,
+    1108,
+    1109,
+    1100,
+    1097,
+    1110,
+    0,
+    1111,
+    1105,
+    1108,
+    1097,
+    0,
+    1097,
+    1108,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    33,
+    11,
+    25,
+    27,
+    24,
+    26,
+    0,
+    13,
+    18,
+    11,
+    16,
+    27,
+    11,
+    22,
+    22,
+    11,
+    0,
+    28,
+    18,
+    23,
+    16,
+    18,
+    21,
+    0,
+    13,
+    11,
+    27,
+    28,
+    21,
+    18,
+    20,
+    0,
+    18,
+    21,
+    22,
+    13,
+    11,
+    23,
+    0,
+    24,
+    18,
+    21,
+    11,
+    0,
+    11,
+    21,
+    24
+   ],
+   "sort_key_latin_2026": [
+    37,
+    11,
+    27,
+    29,
+    25,
+    28,
+    0,
+    13,
+    19,
+    11,
+    16,
+    29,
+    11,
+    23,
+    23,
+    11,
+    0,
+    30,
+    19,
+    24,
+    16,
+    19,
+    22,
+    0,
+    13,
+    11,
+    29,
+    30,
+    22,
+    19,
+    21,
+    0,
+    19,
+    22,
+    23,
+    13,
+    11,
+    24,
+    0,
+    25,
+    19,
+    22,
+    11,
+    0,
+    11,
+    22,
+    25
+   ],
+   "to_ascii": "yaproq, diagramma, singil, darslik, ilmdan, oila, alo",
+   "to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1439": {
+   "convert_from_cyrillic_to_cyrillic": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_cyrillic_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_cyrillic_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_1995_to_cyrillic": "АҚШ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "convert_from_latin_1995_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_1995_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_2026_to_cyrillic": "АҚСҳ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "convert_from_latin_2026_to_latin_1995": "AQSʼH va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_2026_to_latin_2026": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "fold_homoglyphs": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "is_cyrillic": false,
+   "normalize": "aqsh va pdf fayl 15 avgust https misol uz maktab ota ona",
+   "normalize_apostrophes_ascii": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "normalize_apostrophes_unicode": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "AQSh",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "fayl",
+     "latin"
+    ],
+    [
+     ", 15-",
+     null
+    ],
+    [
+     "avgust",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "https",
+     "latin"
+    ],
+    [
+     "://",
+     null
+    ],
+    [
+     "misol",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ],
+    [
+     "uz",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "maktab",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ota",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "ona",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "AQSh va PDF-fayl, 15-avgust, ",
+     null
+    ],
+    [
+     "https://misol.uz/maktab",
+     "url"
+    ],
+    [
+     ", ota-ona",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1097,
+    1113,
+    1115,
+    1104,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1100,
+    1102,
+    1102,
+    1097,
+    1121,
+    1108,
+    0,
+    2,
+    6,
+    1097,
+    1118,
+    1103,
+    1117,
+    1115,
+    1116,
+    0,
+    1104,
+    1116,
+    1116,
+    1112,
+    1115,
+    1109,
+    1105,
+    1115,
+    1111,
+    1108,
+    1117,
+    1122,
+    1109,
+    1097,
+    1107,
+    1116,
+    1097,
+    1098,
+    0,
+    1111,
+    1116,
+    1097,
+    1111,
+    1110,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    11,
+    26,
+    37,
+    0,
+    31,
+    11,
+    0,
+    25,
+    13,
+    15,
+    15,
+    11,
+    33,
+    21,
+    0,
+    2,
+    6,
+    11,
+    31,
+    16,
+    30,
+    28,
+    29,
+    0,
+    17,
+    29,
+    29,
+    25,
+    28,
+    22,
+    18,
+    28,
+    24,
+    21,
+    30,
+    34,
+    22,
+    11,
+    20,
+    29,
+    11,
+    12,
+    0,
+    24,
+    29,
+    11,
+    24,
+    23,
+    11
+   ],
+   "sort_key_latin_2026": [
+    11,
+    28,
+    30,
+    18,
+    0,
+    35,
+    11,
+    0,
+    27,
+    13,
+    15,
+    15,
+    11,
+    37,
+    22,
+    0,
+    2,
+    6,
+    11,
+    35,
+    16,
+    34,
+    30,
+    33,
+    0,
+    18,
+    33,
+    33,
+    27,
+    30,
+    23,
+    19,
+    30,
+    25,
+    22,
+    34,
+    38,
+    23,
+    11,
+    21,
+    33,
+    11,
+    12,
+    0,
+    25,
+    33,
+    11,
+    25,
+    24,
+    11
+   ],
+   "to_ascii": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "to_cyrillic": "АҚШ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "digraph",
+     "AQŞ"
+    ]
+   ]
+  },
+  "c1440": {
+   "convert_from_cyrillic_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_cyrillic_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_1995": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_2026": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_1995": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_2026": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "cyrillic_language": "uz",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "aktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "fold_homoglyphs": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "is_cyrillic": true,
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "normalize_apostrophes_ascii": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "normalize_apostrophes_unicode": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Мактабимизда",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "талабалар",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "китоб",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ўқийди",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "синглим",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "эрталаб",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "келади",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    24,
+    11,
+    22,
+    30,
+    11,
+    12,
+    20,
+    24,
+    20,
+    19,
+    15,
+    11,
+    0,
+    30,
+    11,
+    23,
+    11,
+    12,
+    11,
+    23,
+    11,
+    28,
+    0,
+    22,
+    20,
+    30,
+    26,
+    12,
+    0,
+    42,
+    43,
+    20,
+    21,
+    15,
+    20,
+    0,
+    29,
+    20,
+    25,
+    14,
+    23,
+    20,
+    24,
+    0,
+    39,
+    28,
+    30,
+    11,
+    23,
+    11,
+    12,
+    0,
+    22,
+    16,
+    23,
+    11,
+    15,
+    20
+   ],
+   "sort_key_latin_1995": [
+    2084,
+    2072,
+    2082,
+    2090,
+    2072,
+    2073,
+    2080,
+    2084,
+    2080,
+    2079,
+    2076,
+    2072,
+    0,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    2072,
+    2083,
+    2072,
+    2088,
+    0,
+    2082,
+    2080,
+    2090,
+    2086,
+    2073,
+    0,
+    2118,
+    2179,
+    2080,
+    2081,
+    2076,
+    2080,
+    0,
+    2089,
+    2080,
+    2085,
+    2075,
+    2083,
+    2080,
+    2084,
+    0,
+    2101,
+    2088,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    0,
+    2082,
+    2077,
+    2083,
+    2072,
+    2076,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    2084,
+    2072,
+    2082,
+    2090,
+    2072,
+    2073,
+    2080,
+    2084,
+    2080,
+    2079,
+    2076,
+    2072,
+    0,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    2072,
+    2083,
+    2072,
+    2088,
+    0,
+    2082,
+    2080,
+    2090,
+    2086,
+    2073,
+    0,
+    2118,
+    2179,
+    2080,
+    2081,
+    2076,
+    2080,
+    0,
+    2089,
+    2080,
+    2085,
+    2075,
+    2083,
+    2080,
+    2084,
+    0,
+    2101,
+    2088,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    0,
+    2082,
+    2077,
+    2083,
+    2072,
+    2076,
+    2080
+   ],
+   "to_ascii": "Maktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     12,
+     "cyrillic-word",
+     "Maktabimizda"
+    ],
+    [
+     13,
+     22,
+     "cyrillic-word",
+     "talabalar"
+    ],
+    [
+     23,
+     28,
+     "cyrillic-word",
+     "kitob"
+    ],
+    [
+     29,
+     35,
+     "cyrillic-word",
+     "oʻqiydi"
+    ],
+    [
+     37,
+     44,
+     "cyrillic-word",
+     "singlim"
+    ],
+    [
+     45,
+     52,
+     "cyrillic-word",
+     "ertalab"
+    ],
+    [
+     53,
+     59,
+     "cyrillic-word",
+     "keladi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     12,
+     "cyrillic-word",
+     "Maktabimizda"
+    ],
+    [
+     13,
+     22,
+     "cyrillic-word",
+     "talabalar"
+    ],
+    [
+     23,
+     28,
+     "cyrillic-word",
+     "kitob"
+    ],
+    [
+     29,
+     35,
+     "cyrillic-word",
+     "öqiydi"
+    ],
+    [
+     37,
+     44,
+     "cyrillic-word",
+     "singlim"
+    ],
+    [
+     45,
+     52,
+     "cyrillic-word",
+     "ertalab"
+    ],
+    [
+     53,
+     59,
+     "cyrillic-word",
+     "keladi"
+    ]
+   ]
+  },
+  "c1441": {
+   "convert_from_cyrillic_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_cyrillic_to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_from_cyrillic_to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_from_latin_1995_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_1995_to_latin_1995": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_1995_to_latin_2026": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_latin_1995": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_latin_2026": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "cyrillic_language": "uz",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "mano, alo, quyosh, oila, militsiya, obekt, iyun, sayyora",
+   "fold_homoglyphs": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "is_cyrillic": true,
+   "normalize": "mano alo quyosh oila militsiya obyekt iyun sayyora",
+   "normalize_apostrophes_ascii": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "normalize_apostrophes_unicode": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "маъно",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "аъло",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "қуёш",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "оила",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "милиция",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "объект",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "июнь",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "сайёра",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    24,
+    11,
+    37,
+    25,
+    26,
+    0,
+    11,
+    37,
+    23,
+    26,
+    0,
+    43,
+    31,
+    17,
+    36,
+    0,
+    26,
+    20,
+    23,
+    11,
+    0,
+    24,
+    20,
+    23,
+    20,
+    34,
+    20,
+    41,
+    0,
+    26,
+    12,
+    37,
+    16,
+    22,
+    30,
+    0,
+    20,
+    40,
+    25,
+    38,
+    0,
+    29,
+    11,
+    21,
+    17,
+    28,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2084,
+    2072,
+    2098,
+    2085,
+    2086,
+    0,
+    2072,
+    2098,
+    2083,
+    2086,
+    0,
+    2179,
+    2091,
+    2105,
+    2096,
+    0,
+    2086,
+    2080,
+    2083,
+    2072,
+    0,
+    2084,
+    2080,
+    2083,
+    2080,
+    2094,
+    2080,
+    2103,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2080,
+    2102,
+    2085,
+    2100,
+    0,
+    2089,
+    2072,
+    2081,
+    2105,
+    2088,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2084,
+    2072,
+    2098,
+    2085,
+    2086,
+    0,
+    2072,
+    2098,
+    2083,
+    2086,
+    0,
+    2179,
+    2091,
+    2105,
+    2096,
+    0,
+    2086,
+    2080,
+    2083,
+    2072,
+    0,
+    2084,
+    2080,
+    2083,
+    2080,
+    2094,
+    2080,
+    2103,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2080,
+    2102,
+    2085,
+    2100,
+    0,
+    2089,
+    2072,
+    2081,
+    2105,
+    2088,
+    2072
+   ],
+   "to_ascii": "mano, alo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "maʼno"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "aʼlo"
+    ],
+    [
+     13,
+     17,
+     "cyrillic-word",
+     "quyosh"
+    ],
+    [
+     19,
+     23,
+     "cyrillic-word",
+     "oila"
+    ],
+    [
+     25,
+     32,
+     "cyrillic-word",
+     "militsiya"
+    ],
+    [
+     34,
+     40,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     42,
+     46,
+     "cyrillic-word",
+     "iyun"
+    ],
+    [
+     48,
+     54,
+     "cyrillic-word",
+     "sayyora"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "maʼno"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "aʼlo"
+    ],
+    [
+     13,
+     17,
+     "cyrillic-word",
+     "quyoş"
+    ],
+    [
+     19,
+     23,
+     "cyrillic-word",
+     "oila"
+    ],
+    [
+     25,
+     32,
+     "cyrillic-word",
+     "militsiya"
+    ],
+    [
+     34,
+     40,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     42,
+     46,
+     "cyrillic-word",
+     "iyun"
+    ],
+    [
+     48,
+     54,
+     "cyrillic-word",
+     "sayyora"
     ]
    ]
   }

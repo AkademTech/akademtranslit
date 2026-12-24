@@ -49,6 +49,8 @@ This library does separate jobs, and keeping them separate is the point:
 - **Documents** (`akademtranslit.documents`) — the text of a DOCX, PPTX, XLSX,
   ODT, ODP, ODS, EPUB, HTML page, subtitles or a file of translations converted,
   with the rest of the file as it is.
+- **Words** — the word of a list that a form belongs to (`stems`), and where a
+  word may be divided at the end of a line (`syllables`, `hyphenate`).
 
 ## Install
 
@@ -485,6 +487,8 @@ a text, and `convert_name` (0.12.0) reads it by the rules of names:
 'Али Каримов И'
 >>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
 ('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
+>>> convert_name("Vasilyeva Olga I, MBA", target="cyrillic"), convert("Vasilyeva Olga I, MBA", target="cyrillic")
+('Васильева Ольга И, MBA', 'Василева Олга I, МБА')
 
 ```
 
@@ -496,6 +500,8 @@ hyphen); only these points differ:
 | --- | --- | --- |
 | A Russian name that begins with `E` | `Elena` → `Елена` | `Элена` |
 | Any other one, as before | `Elbek` → `Элбек` | `Элбек` |
+| The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
+| `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
@@ -504,17 +510,34 @@ hyphen); only these points differ:
 
 The Russian names are a closed list of 24 beginnings, `RUSSIAN_E_NAMES` in
 `tables.py`: `Elena Ekaterin Evgen Egor Elizavet Efim Evdokiy Evdokim Elisey
-Elisee Emelyan Eremey Eremin Ermola Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
+Elisee Emelyan Eremey Eremin Ermol Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
 Esenin Elagin Esipov`. A word that begins so has `Е`, and the beginning is spelled
 as Russian spells it (`Eltsin` → `Ельцин`, `Emelyanov` → `Емельянов`); with
 `Ye` (`Yelena`) the result is the same.
+
+The `ь` of a Russian name is not in its Latin spelling. It is written (0.13.0):
+
+- before `-yev`, `-yeva`, `-yevich` and `-yevna` after a consonant: `Grigoryevna` →
+  `Григорьевна`. After a vowel there is none: `Hojiyev` → `Ҳожиев`;
+- before `-yov` and `-yova` after `v` and `b`: `Solovyov` → `Соловьёв`, but
+  `Kovalyov` → `Ковалёв`;
+- in `-lsk-`, `-lshansk-` and `-lshevsk-`: `Belskiy` → `Бельский`;
+- in the names of a closed list, whole: `Olga Natalya Tatyana Darya Sofya Marya Ilya
+  Ilyich Ilich Ilyin Ilyina Ilyinichna Kuzma Kuzmin Kuzmina Kuzmich Dyachenko
+  Kovalchuk`; as a beginning: `Lukyan- Ulyan- Tretyak- Dyak- Melnik-`; and at the
+  end of `Igor Lyubov Gogol Ravil Shamil Kamil Marsel Emil Rafael`. `Komil`,
+  `Maryam` and `Ilyos` are other names, and have none.
+
+A case ending may follow (`Vasilyevaga` → `Васильевага`, `Olganing`). Before one, the
+`ь` that ends a name goes, as it does in the names of the months: `Игорь`, `Игорга`.
 
 This is a rule, and it does not guess. **It does not replace the spelling in a
 passport**: where a document has the name in the other alphabet, take it from
 there. What the rule cannot know:
 
-- the `ь` that the Latin spelling does not have: `Igor` → `Игор`, `Tatyana` →
-  `Татяна`;
+- a `ь` that is in none of the rules above: `Ilyinskiy` → `Илйинский`;
+- which of two names is meant: `Ilich` is always `Ильич`, and `Kamil` `Камиль`;
+- a degree in another spelling (`PHD`, `Ph.D.`), whose letters are converted;
 - whether the initial `E.` is `Е.` or `Э.`: it is `Э.`;
 - a name with a letter Uzbek does not have stays as it is (`Victor`, `McDonald`),
   and so do two letters or more of `I`, `V` and `X`, even if they are a surname
@@ -1192,6 +1215,11 @@ fix:
 - A `look-alike` letter may have been typed for `oʻ`/`gʻ` or `ö`/`ğ`, but it
   may also be the real letter of a foreign word (`Nókis`).
 
+There is no code for a letter of another alphabet: a foreign word is not a
+mistake in Uzbek text. `Facebook`, `Straße` and, since 0.13.0, `STRAẞE` and
+`ǅemal` are not findings (the capital `ẞ` and `ǅ ǈ ǋ ǲ` were `decomposed`
+before, with `STRASSE` and `ǆemal` as the suggestion).
+
 To report some codes only, pass `codes` (0.7.0): a list, tuple, set or
 frozenset of codes of the table (`akademtranslit.checks.CODES`).
 `validate_counts` takes the same arguments and returns how many findings
@@ -1307,6 +1335,19 @@ word. The word itself may be in any of the three orthographies.
 
 ```
 
+**A verb must be in the list as its `-moq` word.** The stem alone (`bor`,
+`yoz`) is read as a noun, and the forms of the verb are not found:
+
+```python
+>>> stems("bordik", {"bormoq"}), stems("bordik", {"bor"})
+(['bormoq'], [])
+>>> is_form("yozmadim", "yozmoq"), is_form("yozmadim", "yoz")
+(True, False)
+
+```
+
+If your list has verbs in another shape, add `moq` to their stems first.
+
 - The result is a list, the longest stem first; the word itself, if the list
   has it, comes before them. There can be several: `ishlar` is a form of
   `ish` and of `ishlamoq`, and the letters do not say which is meant.
@@ -1315,8 +1356,14 @@ word. The word itself may be in any of the three orthographies.
   the forms of a verb, with its voices (`yozilgan`), participles and nouns of
   action (`yozish`, `saylov`, `saylovchi`). `derived=True` also reads those
   that make a new word: `aqlli` and `aqlsiz` are then forms of `aql`,
-  `kitobcha` of `kitob`. They follow a misspelt word as easily (`xamkor`, for
-  `hamkor`, is `xam` + `kor`): use them to link words, not to check them.
+  `kitobcha` of `kitob`, `onajon` of `ona`. They follow a misspelt word as
+  easily (`xamkor`, for `hamkor`, is `xam` + `kor`): use them to link words,
+  not to check them.
+- A second verb written in one word with the first is read since 0.13.0:
+  `-ol-` (`topolmadim`, `oʻqiyolmadi`), `-aver-`, `-yver-` (`kelaveradi`,
+  `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
+  `borarkan`), and `topuvdi`, `topmovdi`. Only in the literary spelling:
+  `topvordi`, `boʻvotti`, `topalmadim` and `oʻqiolmadi` are forms of nothing.
 - What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
   a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
   `dohiysi`, `obroʻyi`. What only some words take is a closed list in
@@ -1329,13 +1376,97 @@ word. The word itself may be in any of the three orthographies.
   `normalize("kitoblar")` is not `normalize("kitob")`. To find the forms of a
   word, index the stems beside the key.
 
-Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.2 % lead to
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.3 % lead to
 another word of the set (70.8 % with `derived=True`). The rest are mostly
 stems themselves, abbreviations and names. In 300 of the links, chosen at
 random and read by hand, 6 were wrong (2.0 %): a word that only begins and
 ends as a form does, such as `arini` (`ari` + `ni`) read as `ar` + `i` + `ni`.
 Short stems are wrong more often. `tools/evaluate_forms.py` counts and draws
 the links again.
+
+### Divide words at the end of a line
+
+`syllables` divides a word, and `hyphenate` puts soft hyphens into the words
+of a text: characters (U+00AD) that a browser, a PDF or a text processor shows
+as a hyphen where a line ends, and nowhere else (0.13.0). Both read all three
+orthographies.
+
+```python
+>>> from akademtranslit import hyphenate, syllables
+>>> syllables("maktab"), syllables("sanʼat"), syllables("ўқитувчи"), syllables("şahar")
+(['mak', 'tab'], ['sanʼ', 'at'], ['ў', 'қи', 'тув', 'чи'], ['şa', 'har'])
+>>> syllables("yaproq"), syllables("diagramma"), syllables("singil"), syllables("darslik")
+(None, None, None, None)
+>>> hyphenate("Kutubxonamizda yangi daftarlar bor.") == "Ku\u00adtub\u00adxo\u00adna\u00admiz\u00adda yangi daf\u00adtar\u00adlar bor."
+True
+>>> hyphenate("Кутубхонамизда янги дафтарлар бор.", "-")
+'Ку-туб-хо-на-миз-да янги даф-тар-лар бор.'
+
+```
+
+**No answer is better than a wrong one.** The letters do not always tell where
+a word is parted, and there `syllables` gives `None`:
+
+| Between two vowels | Why | Examples |
+| --- | --- | --- |
+| `b p d t g k f v gʻ q x s z sh ch` before `r` or `l` | parted in some words and not in others | `yap-roq`, but `dia-gramma` |
+| `ng` | one sound or two | `si-ngil`, but `men-ga` |
+| three consonants or more | after the second or after the first | `qirq-lik`, but `silin-drik` |
+
+It also gives `None` for a word of one vowel, and for what is not one word in
+one of the orthographies: with a letter Uzbek does not have (`Washington`), of
+two alphabets, with a digit or a hyphen.
+
+`hyphenate` does not need the whole word: it marks the places that are certain
+and leaves out the others.
+
+- `ilmdan` is `ilm-dan` and `doʻstga` is `doʻst-ga`, since no syllable begins
+  with `md` or `tg`; `darslik` has no mark, since one may begin with `sl`.
+- One letter is never left alone at the end of a line or at its beginning:
+  `oila` is `oi-la`, and `aka` has no mark.
+- Protected spans stay as they are (`protect` is that of `convert`), and so do
+  abbreviations (`AQSH`, `BMTga`), words with a digit, `@names`, `#tags`, words
+  with a letter Uzbek does not have, and a word that has a soft hyphen already.
+  The parts of a word with a hyphen are read as words.
+- A place inside a Cyrillic letter is none: `милиция` is `ми-лиция`, where the
+  1995 spelling has `mi-lit-si-ya`.
+
+**Convert first, then hyphenate.** `convert` keeps soft hyphens, but it reads
+what is on each side of one as a word, and the rules for a whole word do not
+work then:
+
+```python
+>>> from akademtranslit import convert
+>>> hyphenate(convert("konsert", target="cyrillic"), "-")
+'кон-церт'
+>>> convert(hyphenate("konsert"), target="cyrillic").replace("\u00ad", "-")
+'кон-серт'
+
+```
+
+If a text has soft hyphens already, take them out before `convert`
+(`text.replace("\u00ad", "")`) and before `normalize`, whose key is otherwise
+that of another word. `validate` reports them as `invisible`.
+
+**Known limitation.** A word with `sh` or `ch` that shows no orthography is
+read as 1995, where they are one letter: `mushaf` alone gives `mu-shaf`, also if
+it is the `mus-haf` of the 2026 alphabet. In a text with a word of 2026
+`hyphenate` leaves such a word as it is.
+
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`, abbreviations
+among them: `syllables` divides 63.1 %, and `hyphenate` marks a place in 89.6 %.
+On a spelling list of 87,775 words, which is not in the repository, they are
+67.1 % and 93.8 %, and in 400 of its divided words, chosen at random and read
+by hand, no place was wrong.
+
+**Patterns for TeX and LibreOffice.** [`hyphenation/`](hyphenation/README.md)
+has the same rules as Liang patterns, for each of the three orthographies: TeX
+files and `.dic` files, made by `tools/make_hyphenation.py`. A small reader of
+such patterns gives the places of `hyphenate` on all of those words, and others
+only in abbreviations (`bmt-da`), which patterns cannot tell from words; in
+Cyrillic 0.04 % of the places are missing. LuaTeX and LibreOffice divide 20,000
+of the words, chosen at random, exactly as that reader does. They are in the
+repository and in the source distribution, not in the installed package.
 
 ### Suggest spellings (Python only)
 
@@ -1423,6 +1554,7 @@ akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore C
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
+akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
 akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                          [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 ```
@@ -1453,6 +1585,8 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
+- `hyphenate` (0.13.0) writes the text with soft hyphens where its words may be
+  divided, or with `--mark TEXT` there: `--mark -` shows the places.
 - `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
   ODP, ODS or EPUB, into the file `OUT` (see "Documents"). An `IN` whose name ends
   with `.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po` or `.json` is read as that
@@ -1521,7 +1655,7 @@ Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
 (0.11.0), 47 KB (gzipped) beside the main module, and so are the forms of a
-word, `akademtranslit/forms` (0.12.0), 5 KB. The main module loads neither.
+word, `akademtranslit/forms` (0.12.0), 6 KB. The main module loads neither.
 
 ## Supported orthographies
 
@@ -1825,10 +1959,12 @@ the whole data, from which the table was made:
 | 0.5.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.10.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+| 0.13.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 
-The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
-next one (0.9.0 was measured), and the numbers of 0.11.0 and 0.12.0,
-measured, are those of 0.10.0.
+Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
+those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
+the numbers of 0.11.0 and 0.12.0 are those of 0.10.0 (both were measured).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1853,6 +1989,8 @@ the table does to words it has not seen:
 | 0.5.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 | 0.10.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.10.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
+| 0.13.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.13.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -2378,7 +2516,7 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
-`skip_english` is off by default; so does one that changes only what
+`skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
 part of the rules: a new table is a new value. Store it next to converted
@@ -2400,7 +2538,7 @@ text to know which rules produced it.
   `russian_spans`, and `convert_detailed` in short (the result of each
   record, and the confidence and reasons of those with a reason); from
   0.9.0 also `convert` with `dates=False`; from 0.12.0 also `convert_name`
-  to each of the three orthographies.
+  to each of the three orthographies; from 0.13.0 also `hyphenate`.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

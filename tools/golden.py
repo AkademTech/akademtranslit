@@ -29,14 +29,17 @@ inputs. A library with ``convert_detailed`` (0.8.0 on) also gets
 ``russian_spans`` (``[[start, end], ...]``) and ``convert_detailed_to_*``
 (``convert_detailed(text, target=...)`` in short, :func:`detailed`), still
 schema 2. A library whose ``convert`` takes ``dates`` (0.9.0 on) also gets
-``convert_nodates_to_*`` (``convert(text, target=..., dates=False)``).
+``convert_nodates_to_*`` (``convert(text, target=..., dates=False)``), one
+with ``convert_name`` (0.12.0 on) ``convert_name_to_*``, and one with
+``hyphenate`` (0.13.0 on) ``hyphenate`` (``hyphenate(text, "|")``).
 Any other library gets schema 1 with
 the fields it always had, so ``--src`` with an older release's ``src/``
 rewrites that release's file byte for byte when an input is added.
 
 ``--check`` also checks the rules version: two consecutive golden files that
-record one (0.3.0 on) and differ in the output of a conversion function must
-differ in ``rules_version`` too. :func:`rules_version_problems` does that and
+record one (0.3.0 on) and differ in the output of ``convert``, ``to_latin`` or
+``to_cyrillic`` must differ in ``rules_version`` too (``convert_name`` is not
+one of the three; 0.13.0). :func:`rules_version_problems` does that and
 can be called on its own.
 
 Not part of the installed package. The library is imported from ``src/``, and
@@ -66,10 +69,13 @@ lib = None
 
 # The fields that hold the output of convert, to_latin and to_cyrillic: the
 # ones RULES_VERSION answers for. convert_detailed_* (0.8.0) holds the
-# reasons too, which are not output: it is not one of them.
+# reasons too, which are not output, and convert_name_* is the output of
+# another function, convert_name, whose rules are the release's: neither is
+# one of them (convert_name_* since 0.13.0).
 CONVERSION_FIELDS = ("to_cyrillic", "to_latin_1995", "to_latin_2026")
 CONVERSION_FIELD_PREFIX = "convert_"
 DETAILED_FIELD_PREFIX = "convert_detailed_to_"
+NAME_FIELD_PREFIX = "convert_name_to_"
 
 SCHEMA_1 = "akademtranslit-golden/1"
 SCHEMA_2 = "akademtranslit-golden/2"
@@ -172,7 +178,10 @@ def fields() -> dict:
         if hasattr(lib, "convert_name"):
             # 0.12.0: the text read as the name of a person.
             for target in ORTHOGRAPHIES:
-                out[f"convert_name_to_{target}"] = lambda text, t=target: lib.convert_name(text, target=t)
+                out[f"{NAME_FIELD_PREFIX}{target}"] = lambda text, t=target: lib.convert_name(text, target=t)
+        if hasattr(lib, "hyphenate"):
+            # 0.13.0: with a mark that shows.
+            out["hyphenate"] = lambda text: lib.hyphenate(text, "|")
     return out
 
 
@@ -279,7 +288,7 @@ def write() -> int:
 
 
 def _is_conversion_field(name: str) -> bool:
-    if name.startswith(DETAILED_FIELD_PREFIX):
+    if name.startswith((DETAILED_FIELD_PREFIX, NAME_FIELD_PREFIX)):
         return False
     return name in CONVERSION_FIELDS or name.startswith(CONVERSION_FIELD_PREFIX)
 
@@ -294,8 +303,9 @@ def rules_version_problems(directory: Path) -> list:
     Only files with a ``rules_version`` take part, in the order of their
     ``library_version``. For each pair of consecutive ones, if a conversion
     field (``to_cyrillic``, ``to_latin_1995``, ``to_latin_2026``,
-    ``convert_*``) differs on an input both have, their ``rules_version`` must
-    differ too. Returns one message per pair that breaks this; none is ``[]``.
+    ``convert_*`` but ``convert_detailed_*`` and ``convert_name_*``) differs on
+    an input both have, their ``rules_version`` must differ too. Returns one
+    message per pair that breaks this; none is ``[]``.
     """
     docs = []
     for path in sorted(Path(directory).glob("golden-*.json")):

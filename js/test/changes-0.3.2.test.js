@@ -13,6 +13,7 @@ import * as lib from "../src/index.js";
 import { CYRILLIC, LATIN_1995, LATIN_2026, normalize, toAscii, toLatin } from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
 import { cyrillicWordToLatin1995, dates, isRomanNumeral } from "../src/rules.js";
+import { linear } from "./support.js";
 
 // Python writes Cyrillic with the table of stems by default (0.4.0); with the
 // table given, the port does the same, and the tables here are Python's.
@@ -517,20 +518,10 @@ test("Roman numerals: the new counted words", () => {
   }
 });
 
-test("Roman numerals: series take linear time", () => {
-  const start = performance.now();
-  for (const text of ["I, ".repeat(10_000) + "II", "I va ".repeat(10_000) + "II", "V–".repeat(10_000) + "VI", "I, ".repeat(10_000) + "V"]) {
-    convert(text, LATIN_1995, CYRILLIC);
+test("Roman numerals: series take linear time", async () => {
+  for (const [one, last] of [["I, ", "II"], ["I va ", "II"], ["V–", "VI"], ["I, ", "V"], ["V – ", "VI"], ["I VA ", "II"]]) {
+    await linear((n) => one.repeat(n) + last, (text) => convert(text, LATIN_1995, CYRILLIC), 5_000);
   }
-  assert.ok(performance.now() - start < 1000);
-});
-
-test("Roman numerals: series with a spaced dash or VA in capitals take linear time", () => {
-  const start = performance.now();
-  for (const text of ["V – ".repeat(10_000) + "VI", "I VA ".repeat(10_000) + "II"]) {
-    convert(text, LATIN_1995, CYRILLIC);
-  }
-  assert.ok(performance.now() - start < 1000);
 });
 
 // --- TRANSLIT-26: month names: sentabr, oktabr; the Cyrillic ь restored -----------------
@@ -775,11 +766,9 @@ test("dates: a Cyrillic date with a hyphen comes back without it", () => {
   }
 });
 
-test("dates: linear time", () => {
-  const text = "1".repeat(200_000) + "-йил " + "1-".repeat(100_000) + "1 ".repeat(100_000);
-  const start = performance.now();
-  for (const target of [CYRILLIC, LATIN_1995]) dates(text, target);
-  assert.ok(performance.now() - start < 1000);
+test("dates: linear time", async () => {
+  const make = (n) => "11".repeat(n) + "-йил " + "1-".repeat(n) + "1 ".repeat(n);
+  for (const target of [CYRILLIC, LATIN_1995]) await linear(make, (text) => dates(text, target), 50_000);
 });
 
 // --- TRANSLIT-25: a word-final ц is s -------------------------------------------------
@@ -841,11 +830,10 @@ test("ц: normalize keeps its key", () => {
   assert.equal(cyrillicWordToLatin1995("марганец"), "marganets");
 });
 
-test("ц: linear time", () => {
-  const start = performance.now();
-  convert("ц".repeat(200_000), CYRILLIC, LATIN_1995);
-  convert("а" + "цлар".repeat(50_000), CYRILLIC, LATIN_1995);
-  assert.ok(performance.now() - start < 1000);
+test("ц: linear time", async () => {
+  for (const one of ["ц", "цлар"]) {
+    await linear((n) => "а" + one.repeat(n / one.length), (text) => convert(text, CYRILLIC, LATIN_1995), 100_000);
+  }
 });
 
 // --- toAscii: U+2011 is a hyphen ------------------------------------------------------

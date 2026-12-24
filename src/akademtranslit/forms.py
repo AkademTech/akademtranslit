@@ -19,7 +19,10 @@ horse or a noun.
 
 Two levels. By default only the suffixes that change a word are read: the
 plural, the possessives, the cases, the predicate, the comparative, and every
-form of a verb, its voices, participles and nouns of action with them. With
+form of a verb, its voices, participles and nouns of action with them, and
+since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
+``kelaveradi``, ``topgandi``, ``borarkan``), in their literary spelling: not
+``topvordi``, nor ``oʻqiolmadi``. With
 ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
 (``xam`` + ``kor``), so they are for linking words, not for checking them.
@@ -61,9 +64,12 @@ GRAMMAR = """
 @case ning>K ni>K niki>B Ga>C da>D dan>C Gacha>C
 @tail dir>E dirlar>E mi>M Gina>F dek>E day>E chalik>E man>E san>E miz>E
 @person man>S san>S miz>S siz>S
-@past m>S ng>S k>S ngiz>S lar>S mi>E ki>E oq/yoq>E
+@past m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E oq/yoq>E
 @before im/m>MQ ing/ng>MQ i/si>MQ imiz/miz>MQ ingiz/ngiz>MQ
 @voice il/l in/n ish/sh tir/t dir/-
+@tense ib/b>IB ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP di>DI Gan>PT sa>SA sin>SI ar/r>AR mas>MS
+@joint ol/yol>OL aver/yver>VR uvdi/->DI movdi>DI Gulik>E gusida>D
+@was midi>DI mikan>EK
 
 N roq>R rogʻ>L lar>P @possessive @case @tail
 R lar>P @case @tail siz>E
@@ -96,33 +102,44 @@ Z i>Q
 3 ov>4 ovlon>4 ala>4
 4 @possessive @case @tail
 
-V @voice>W ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W @voice>W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-G @form
+V @voice>W ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+G @form -/yver>VM
+OL ma>NO a>AO ish>OS @tense
+OS ma>NO a>AO @tense
+NO y>AY yin>E @tense
+VR ish>VS ma>G2 @form mas>MS
+VS ma>G2 @form mas>MS
+VM ish>G2 @form
+G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
 Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
 ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
-AD lar>S mi>E ki>E oq/yoq>E
-DI @past
-SA m>S ng>S k>S ngiz>S lar>S mi>E ki>E gina>E
+AO di>AD digan>PT @person
+AD lar>S mi>E mikan>E ki>E oq/yoq>E
+DI @past mikan>E
+SA m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
 SI lar>S mi>E ki>E
 IB @person di>S dilar>S mi>E oq>E
-AR di>DI @person lar>S dir>S mi>E ki>E
-MS dan>O2 di>DI lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+AR di>DI kan>EK @was @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI kan>EK @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+EK @person lar>S
 MQ dan>E
 PR @person lar>S dir>S mi>E ki>E
-PT lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
+PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
 YP @person ti>YT
-YT lar>S mi>E ki>E
+YT lar>S mi>E mikan>E ki>E
 GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
 GL @possessive>GQ
 GQ cha>E Ga>E Gacha>E
 O2 oq>E
 S mi>E ki>E
-OV v>VN vchi>VN
-DE yil>W yin>W yish>VN
+OV v>VN vchi>VN vdi>DI
+DE yil>W yin>W yish>VN yish>W
+DY ya>E
+MY iki>K
 CG giz>W
 CQ qiz>W
 CK kaz>W
@@ -137,7 +154,7 @@ CS sat>W
 DERIVED = """
 @make lik>N2 lig>L chi>N2 li>N2 siz>N2 chan>N2 chil>N2 mand>N2 simon>N2 iy/viy>N2 dosh>N2 kor>N2 dor>N2 zor>N2 \
 xona>N2 bon>N2 boz>N2 kash>N2 parvar>N2 parast>N2 shunos>N2 furush>N2 noma>N2 goh>N2 la>V lash>V lan>V lo>OV
-N @make cha>N2
+N @make cha>N2 jon>N2
 N2 @make cha>N2 roq>R rogʻ>L lar>P @possessive @case @tail
 VN @make
 V Gich>N2 uvchan/->N2
@@ -147,7 +164,7 @@ OV vchan>N2
 """
 
 # The states where a word may end.
-ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS PR PT YT O2 S N2".split())
+ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS EK VR VM PR PT YT O2 S N2".split())
 
 # --- closed classes: each a list, not a rule -----------------------------------
 #
@@ -157,6 +174,9 @@ ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS PR PT 
 
 #: u, bu, shu, oʻsha: an n before the cases (unga, shunda, bunday).
 PRONOUNS = frozenset(("u", "bu", "shu", "oʻsha"))
+
+#: men, sen: the n of -niki falls in with theirs, meniki (0.13.0).
+MY_PRONOUNS = frozenset(("men", "sen"))
 
 #: Nouns whose last vowel goes before a possessive: shahar, shahrim.
 DROPPED = {
@@ -452,11 +472,12 @@ _CLASSES = (
     (Y_WORDS, "X"),
     (Y_WORDS | {Y_MAVZU}, "Y"),
     (I_WORDS, "Z"),
+    (MY_PRONOUNS, "MY"),
 )
 
 
 def _verb(reader: _Reader, head: str, at: int) -> bool:
-    if head in DE_YE and reader.reads(at, "DE"):
+    if head in DE_YE and reader.reads(at, "DE") or head == "de" and reader.reads(at, "DY"):  # deyilgan, deya
         return True
     for state in CAUSATIVES.get(head, ()):
         if reader.reads(at, state):
@@ -490,6 +511,12 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     ['ishlamoq', 'ish']
     >>> stems("aqlli", words), stems("aqlli", words, derived=True)
     ([], ['aql'])
+
+    A verb must be in ``words`` as its ``-moq`` word: the stem alone is read
+    as a noun, and the forms of the verb are not found.
+
+    >>> stems("bordik", {"bormoq"}), stems("bordik", {"bor"})
+    (['bormoq'], [])
 
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than

@@ -51,14 +51,18 @@ module imports it. `tests/test_privacy.py` pins both.
   `foreign_word` and `roman_numeral_suffix`; from 0.12.0,
   `technical_abbreviation` and `kept_and_suffix`, and for `convert_name`
   `name_words`, `name_word_to_cyrillic` and `name_numeral`. It uses `tables`,
-  `re` and `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
-  `detection.js` imports `rules.js`).
-- `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
+  `re`, `unicodedata` and `detection._is_latin_letter` (in JS,
+  `unicode.isLatinLetter`, since `detection.js` imports `rules.js`).
+- `lexicon.py` (0.4.0) has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
-  and `validate`. `lexicon_data.py` is the table made from lex.uz and the
-  medical stems (`evaluation/`), written
-  by `tools/build_lexicon.py`; `lexicon.builtin()` reads it on first use. It
-  uses `rules` (`STEM_SUFFIXES`).
+  and `validate`. A `Lexicon` holds the stems (`entries`; one with a `+`
+  takes suffixes only), the first parts of compounds (`prefixes`, 0.5.0) and
+  foreign names (`names`, 0.8.0), which are found whole, before the stems and
+  the rules. `lexicon_data.py` is the table made
+  from lex.uz, the medical stems, the review and the names (`evaluation/`),
+  written by `tools/build_lexicon.py`, with `js/src/lexicon.js` beside it;
+  `lexicon.builtin()` reads it on first use. It uses `rules`
+  (`STEM_SUFFIXES`, `map_word`, `latin_1995_word_to_2026`) and `tables`.
 - `normalize.py` has `normalize`, `fold_cyrillic`, `fold_latin_2026` and
   `is_cyrillic`. It uses `rules`, `tables`, `re` and `unicodedata`.
 - `collation.py` has `sort_key` (uses `rules.map_words`, `tables`, `tags`,
@@ -88,8 +92,9 @@ module imports it. `tests/test_privacy.py` pins both.
   of Uzbek (`_uzbek`); a passage that these leave out may be a name or an
   address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. The tables and
   the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the passages out
-  after the Russian ones (kind `english`), from any source.
-  `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
+  after the Russian ones (kind `english`), from any source. It uses `re`,
+  `rules` (`_words`, `word_class`) and the sentences and quotes of
+  `russian.py`. `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
   and on sentences made of the words of lex.uz.
 - `documents.py`, `markup.py` and `archive.py` (0.11.0) convert documents;
   see "Documents" below. The package does not import them.
@@ -110,8 +115,8 @@ module imports it. `tests/test_privacy.py` pins both.
   construction; the tests check it on every golden input.
 - `checks.py` has `validate`, `validate_counts`, `migration_report` and
   `CODES`, the codes of `validate`. It uses `apostrophes` (`_INVISIBLE_RE`),
-  `detection`, `protect` (`_spans`, `_settings`), `rules` (`_WORD_RE`, `word_class`,
-  `canonicalize_marks`), `scripts` (`_fold_word`), `tables`, `tags`
+  `detection`, `lexicon` (`resolve`), `protect` (`_spans`, `_settings`),
+  `rules` (`_WORD_RE`, `word_class`, `canonicalize_marks`), `scripts` (`_fold_word`), `tables`, `tags`
   (`_orthography`), `re` and `unicodedata`. It also calls `convert`, which it
   imports from the package inside the function that calls it, because the
   package imports `checks.py`.
@@ -133,7 +138,14 @@ module imports it. `tests/test_privacy.py` pins both.
   its spans, tables and dates. `rules.name_words` gives the words without the
   marks before them, `_auto_sources` their orthography, and `_steps` with
   `rules.name_word_to_cyrillic` (`tables.RUSSIAN_E_NAMES`) converts them;
-  `rules.name_numeral` keeps the numerals.
+  `rules.name_numeral` keeps the numerals and `rules.name_degree` the degrees
+  (`tables.DEGREES`). `name_word_to_cyrillic` also writes the `ь` of Russian
+  names (0.13.0): that of the closed lists `RUSSIAN_NAMES` (whole words, with
+  a case ending) and `RUSSIAN_BEGINNINGS`, that before `-yev` and `-yov`,
+  which `_SOFT_ENDING_RE` finds in the Latin word, and that of `-lsk-` in the
+  Cyrillic one. `rules.name_soft_sign` adds the one that ends a name
+  (`RUSSIAN_SOFT_NAMES`) to the whole word, as `month_soft_sign` does for a
+  month, so that `IGORga` has none.
 - `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
@@ -145,9 +157,12 @@ module imports it. `tests/test_privacy.py` pins both.
 - `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
   has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
   each state, with the suffixes that may follow and the state each leads to;
-  `DERIVED` adds the suffixes that make a new word. The port has the same
-  text, and a test compares the two. What only some words take is a closed
-  class, a set or a dict beside the grammar. `_heads` goes over the places
+  `DERIVED` adds the suffixes that make a new word. A second verb in one
+  word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
+  for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
+  The port has the same text, and a test compares the two. What only some
+  words take is a closed class, a set or a dict beside the grammar. `_heads`
+  goes over the places
   where the word can be cut, asks the list for the stem there, in the
   spelling the suffix gives it (`_stems_at`), and only then reads the
   suffixes (`_Reader`, which keeps what it has read, so the time grows with
@@ -156,6 +171,23 @@ module imports it. `tests/test_privacy.py` pins both.
   it: without the derived suffixes it mended fewer slips in the measurement
   of 0.12.0, and with them it would know more misspelt words.
   `tools/evaluate_forms.py` measures it.
+- `hyphenation.py` (0.13.0; `js/src/hyphenation.js`) has `syllables` and
+  `hyphenate`. `_sounds` reads a word of any orthography as letters of
+  `latin_1995`, a tuple for each character (`ё` is `y` and `o`, `ь` nothing);
+  for Cyrillic it asks `rules.cyrillic_letters_to_latin_1995`, which is
+  `convert_cyrillic_word` before its letters are joined. `_cut` has the rules
+  between two vowels, and `cuts` gives the places as offsets into the word,
+  `None` where there is no answer. With `certain`, as `hyphenate` asks, three
+  consonants are parted before the last one if `may_open` says that the last two
+  begin no syllable. `hyphenate` takes its words from `rules._words` between the
+  spans of `protect`, and looks at the character on each side of a word.
+  `tools/make_hyphenation.py` writes the same rules as Liang patterns into
+  `hyphenation/`: level 1 allows a place, 2 takes it back where the letters do
+  not tell, 3 is for a digraph, and 8 forbids a single letter. The `.dic` files
+  also have the beginnings of patterns with what ends in them (`for_libhyphen`),
+  since libhyphen takes one pattern at each letter. It has a reader of patterns,
+  with which the tests compare the files and `hyphenate` (`marked`), and
+  `--measure` does so on `evaluation/lexuz-2026-12/`.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
@@ -618,8 +650,13 @@ the pieces of text between the protected spans:
    compares the word in NFC (which may change its length) with the
    suggestion: it is `wrong-mark` if a changed character is `ʻ` or `ʼ`,
    `mark-form` if it is another form of a mark, and otherwise `decomposed`,
-   for the whole word, because only NFC changes it (U+212A KELVIN SIGN). So
-   the codes cover every Latin word that its suggestion changes.
+   for the whole word, if NFC changes it (U+212A KELVIN SIGN). So
+   the codes cover every Latin word that its suggestion changes. The
+   suggestion is made from lower case, and five capitals do not come back
+   from it (`_CASE_LOST`: `ẞ`, and `ǅ ǈ ǋ ǲ`, which are neither case): they
+   are held by a letter without a case (`_NO_CASE`) while the word is read,
+   and put back in the suggestion (0.13.0). Before, such a word differed
+   from its own suggestion and was `decomposed`.
 
 The findings are sorted by `(start, end, code)`.
 
@@ -829,10 +866,10 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 47 names in `__all__` in `__init__.py`, the 9 in
+- The public API is the 49 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1424 fixed inputs,
+- `golden/` holds the output of the public functions on 1441 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files
@@ -845,7 +882,9 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
   `russian_spans` and `convert_detailed_to_*`, which `--check` does not
   count as conversion output, since it holds the reasons too), from 0.9.0
   40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
-  (`convert_name_to_*`), the tag results and `RULES_VERSION`.
+  (`convert_name_to_*`, which are not counted either, since 0.13.0:
+  `RULES_VERSION` is of `convert`, `to_latin` and `to_cyrillic`), from 0.13.0
+  44 (`hyphenate`, with `|` for a mark), the tag results and `RULES_VERSION`.
   `tools/golden.py` writes them (`--write`, from another `src/` with `--src`),
   checks them against `src/` and checks that a change to conversion output
   comes with a new rules version (`--check`), and lists what changed between
@@ -896,7 +935,25 @@ run and no install is needed.
   (0.11.0: `english_spans` and `skip_english`, and the measurement);
   `test_changes_0_12_0.py` (0.12.0: the technical abbreviations and names, in
   every direction, and the names that `english_spans` finds);
-  `test_names.py` (0.12.0: `convert_name`, on invented names).
+  `test_names.py` (0.12.0: `convert_name`; 0.13.0: the `ь`, on the names of
+  `name_samples.py`);
+  `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
+  case loses).
+- The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
+  and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
+  `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
+  (`WordList`, `suggest_spelling`); `test_forms.py` (`stems` and `is_form` on
+  the words of `form_samples.py`, and that the grammar is whole).
+- Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
+  texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool
+  that makes them, and the patterns against `hyphenate`).
+- Time: `timing.py` has `linear`, which the tests of time use: a
+  text eight times as long may take 24 times as long, and no more (0.13.0):
+  quadratic work takes 64 times. The two sizes
+  are timed in turn, by the time the processor spent on this process (on
+  Windows by the clock) and without the garbage collector, and the least of
+  each counts, so that neither other programs nor other tests fail one.
+  `js/test/support.js` has the same, but for the garbage collector.
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
@@ -904,7 +961,7 @@ run and no install is needed.
   nothing but the texts, the alternative texts and the language tags changes,
   and that the runs join to `convert` of the paragraph. It changes documents
   at random, with a fixed seed, and only a `DocumentError` may come out; it
-  times long inputs of many kinds. `test_workbooks.py` and `test_pages.py`
+  compares the time of long inputs of many kinds with that of shorter ones. `test_workbooks.py` and `test_pages.py`
   (0.12.0) do the same with `workbook_samples.py` and `page_samples.py`; in the
   second each page has what it becomes, written by hand, and `html.parser`
   reads it before and after. `test_texts.py` has the text files of
@@ -923,6 +980,12 @@ run and no install is needed.
   test `normalize`, a word list or `convert_name`; the check itself needs PyICU
   and is not run by the tests).
 
+The measurements of the README are made by `tools/evaluate.py` (conversion, on
+the word pairs of `evaluation/lexuz-2026-12/`), `evaluate_russian.py`,
+`evaluate_english.py` and `evaluate_forms.py`; `tools/bench.py` measures the
+speed. The tests do not run them. `tools/check_classifiers.py` checks the
+classifiers of `pyproject.toml`, in CI.
+
 ## Build and release
 
 - `pyproject.toml` builds with setuptools. The version is read from
@@ -930,8 +993,8 @@ run and no install is needed.
   ships with it, and there are no runtime dependencies. `[project.scripts]`
   installs the console script `akademtranslit`, which runs
   `akademtranslit.cli:main`. `MANIFEST.in` adds
-  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/`, `tools/` and
-  the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
+  the changelog, `PRIVACY.md`, `docs/`, `hyphenation/`, `tests/`, `golden/`,
+  `tools/` and the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
   sdist, and leaves `js/` out.
 - `ci.yml` runs on pushes to `main` and on pull requests: the tests and the
   golden check on Ubuntu with Python 3.9 to 3.14 and on Windows
@@ -989,6 +1052,24 @@ checked on every code point against `unicode-<version>.json`. The fixtures
 hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
 golden file leaves out) on every golden and trap input, and the 100
 sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
+
+`englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:
+UTF-16 offsets inside, code points outside. The words and names it knows are
+in the tables fixture, and `english-<version>.json` has Python's passages for
+the sentences of `evaluation/english-2026-12/`.
+
+`stems` and `isForm` (0.12.0) are the entry `akademtranslit/forms`
+(`js/src/forms.js`), which `index.js` does not import: a site that only
+converts does not load the grammar. The grammar is one text, the same in both
+ports; what stands beside it (`ENDS` and the closed classes) is written out in
+JavaScript too, and `js/test/forms.test.js` compares each with
+`forms-<version>.json`, which has the grammar, the classes and Python's
+answers for the words of `tests/form_samples.py`.
+
+`syllables` and `hyphenate` (0.13.0) are in `index.js`, since a site that shows
+text needs them beside `convert`. `hyphenation-<version>.json` has Python's
+answers for the samples of the tests and every 60th word of lex.uz in the three
+orthographies.
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
 (`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `texts.js`,
