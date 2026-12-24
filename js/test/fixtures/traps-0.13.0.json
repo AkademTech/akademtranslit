@@ -1,6 +1,6 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.12.0",
+ "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
  "inputs_sha256": "6182a8015b98b7d4d0e91f4ae1c9aca24b70500183d204f85603aa88910f8a5a",
  "made_by": "js/tools/make-fixtures.py",
@@ -15847,21 +15847,8 @@
     ],
     "fold_homoglyphs": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "validate_cyrillic": [],
-    "validate_latin_1995": [
-     [
-      15,
-      20,
-      "decomposed",
-      "ǆemal"
-     ]
-    ],
+    "validate_latin_1995": [],
     "validate_latin_2026": [
-     [
-      15,
-      20,
-      "decomposed",
-      "ǆemal"
-     ],
      [
       32,
       35,
@@ -15972,21 +15959,8 @@
      ]
     ],
     "validate_cyrillic_protect_false": [],
-    "validate_latin_1995_protect_false": [
-     [
-      15,
-      20,
-      "decomposed",
-      "ǆemal"
-     ]
-    ],
+    "validate_latin_1995_protect_false": [],
     "validate_latin_2026_protect_false": [
-     [
-      15,
-      20,
-      "decomposed",
-      "ǆemal"
-     ],
      [
       32,
       35,
@@ -16043,12 +16017,9 @@
     "validate_cyrillic_lexicon_false": [],
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
-    "validate_counts_latin_1995": {
-     "decomposed": 1
-    },
+    "validate_counts_latin_1995": {},
     "validate_latin_1995_codes_shown": [],
     "validate_counts_latin_2026": {
-     "decomposed": 1,
      "digraph": 1
     },
     "validate_latin_2026_codes_shown": [
@@ -16616,14 +16587,7 @@
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.7",
-     "check": [
-      [
-       15,
-       20,
-       "decomposed",
-       "ǆemal"
-      ]
-     ],
+     "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
     "migration_report_protect_false": {
@@ -16632,14 +16596,7 @@
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.7",
-     "check": [
-      [
-       15,
-       20,
-       "decomposed",
-       "ǆemal"
-      ]
-     ],
+     "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
     "str_lower": "strasse straße ǆemal i̇stanbul ŉ i̇sh",
@@ -17497,22 +17454,8 @@
     ],
     "fold_homoglyphs": "ǅamol ǄAMOL ǆamol",
     "validate_cyrillic": [],
-    "validate_latin_1995": [
-     [
-      0,
-      5,
-      "decomposed",
-      "ǆamol"
-     ]
-    ],
-    "validate_latin_2026": [
-     [
-      0,
-      5,
-      "decomposed",
-      "ǆamol"
-     ]
-    ],
+    "validate_latin_1995": [],
+    "validate_latin_2026": [],
     "convert_fold_to_cyrillic": "ǅamol ǄAMOL ǆamol",
     "convert_fold_to_latin_1995": "ǅamol ǄAMOL ǆamol",
     "convert_fold_to_latin_2026": "ǅamol ǄAMOL ǆamol",
@@ -17598,22 +17541,8 @@
      ]
     ],
     "validate_cyrillic_protect_false": [],
-    "validate_latin_1995_protect_false": [
-     [
-      0,
-      5,
-      "decomposed",
-      "ǆamol"
-     ]
-    ],
-    "validate_latin_2026_protect_false": [
-     [
-      0,
-      5,
-      "decomposed",
-      "ǆamol"
-     ]
-    ],
+    "validate_latin_1995_protect_false": [],
+    "validate_latin_2026_protect_false": [],
     "validate_tag_cyrillic": [],
     "sort_key_tag_latin_2026": [
      1454,
@@ -17645,13 +17574,9 @@
     "validate_cyrillic_lexicon_false": [],
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
-    "validate_counts_latin_1995": {
-     "decomposed": 1
-    },
+    "validate_counts_latin_1995": {},
     "validate_latin_1995_codes_shown": [],
-    "validate_counts_latin_2026": {
-     "decomposed": 1
-    },
+    "validate_counts_latin_2026": {},
     "validate_latin_2026_codes_shown": [],
     "convert_detailed_full_to_cyrillic": [
      [
@@ -17922,14 +17847,7 @@
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.7",
-     "check": [
-      [
-       0,
-       5,
-       "decomposed",
-       "ǆamol"
-      ]
-     ],
+     "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
     "migration_report_protect_false": {
@@ -17938,14 +17856,7 @@
      "protected": 0,
      "round_trip": true,
      "rules_version": "uz-2026-alphabet+project-2026.12.7",
-     "check": [
-      [
-       0,
-       5,
-       "decomposed",
-       "ǆamol"
-      ]
-     ],
+     "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
     "str_lower": "ǆamol ǆamol ǆamol",
@@ -95406,12 +95317,6 @@
       "ā"
      ],
      [
-      40,
-      41,
-      "decomposed",
-      "SS"
-     ],
-     [
       54,
       57,
       "cyrillic-word",
@@ -95490,12 +95395,6 @@
       38,
       "decomposed",
       "ā"
-     ],
-     [
-      40,
-      41,
-      "decomposed",
-      "SS"
      ],
      [
       54,
@@ -95808,12 +95707,6 @@
       "ā"
      ],
      [
-      40,
-      41,
-      "decomposed",
-      "SS"
-     ],
-     [
       54,
       57,
       "cyrillic-word",
@@ -95892,12 +95785,6 @@
       38,
       "decomposed",
       "ā"
-     ],
-     [
-      40,
-      41,
-      "decomposed",
-      "SS"
      ],
      [
       54,
@@ -96117,7 +96004,7 @@
     ],
     "validate_counts_latin_1995": {
      "invisible": 1,
-     "decomposed": 3,
+     "decomposed": 2,
      "mixed-script": 3,
      "cyrillic-word": 7
     },
@@ -96185,7 +96072,7 @@
     ],
     "validate_counts_latin_2026": {
      "invisible": 1,
-     "decomposed": 3,
+     "decomposed": 2,
      "mixed-script": 3,
      "cyrillic-word": 7
     },
@@ -98304,12 +98191,6 @@
        "ā"
       ],
       [
-       40,
-       41,
-       "decomposed",
-       "SS"
-      ],
-      [
        54,
        57,
        "cyrillic-word",
@@ -98396,12 +98277,6 @@
        38,
        "decomposed",
        "ā"
-      ],
-      [
-       40,
-       41,
-       "decomposed",
-       "SS"
       ],
       [
        54,
@@ -123058,18 +122933,6 @@
       "ѷ"
      ],
      [
-      32,
-      34,
-      "decomposed",
-      "ǆa"
-     ],
-     [
-      35,
-      37,
-      "decomposed",
-      "SSA"
-     ],
-     [
       47,
       49,
       "decomposed",
@@ -123130,18 +122993,6 @@
       31,
       "cyrillic-word",
       "ѷ"
-     ],
-     [
-      32,
-      34,
-      "decomposed",
-      "ǆa"
-     ],
-     [
-      35,
-      37,
-      "decomposed",
-      "SSA"
      ],
      [
       47,
@@ -123379,18 +123230,6 @@
       "ѷ"
      ],
      [
-      32,
-      34,
-      "decomposed",
-      "ǆa"
-     ],
-     [
-      35,
-      37,
-      "decomposed",
-      "SSA"
-     ],
-     [
       47,
       49,
       "decomposed",
@@ -123451,18 +123290,6 @@
       31,
       "cyrillic-word",
       "ѷ"
-     ],
-     [
-      32,
-      34,
-      "decomposed",
-      "ǆa"
-     ],
-     [
-      35,
-      37,
-      "decomposed",
-      "SSA"
      ],
      [
       47,
@@ -123555,7 +123382,7 @@
     },
     "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
-     "decomposed": 3,
+     "decomposed": 1,
      "cyrillic-word": 9
     },
     "validate_latin_1995_codes_shown": [
@@ -123615,7 +123442,7 @@
      ]
     ],
     "validate_counts_latin_2026": {
-     "decomposed": 3,
+     "decomposed": 1,
      "cyrillic-word": 9
     },
     "validate_latin_2026_codes_shown": [
@@ -125295,18 +125122,6 @@
        "ѷ"
       ],
       [
-       32,
-       34,
-       "decomposed",
-       "ǆa"
-      ],
-      [
-       35,
-       37,
-       "decomposed",
-       "SSA"
-      ],
-      [
        47,
        49,
        "decomposed",
@@ -125375,18 +125190,6 @@
        31,
        "cyrillic-word",
        "ѷ"
-      ],
-      [
-       32,
-       34,
-       "decomposed",
-       "ǆa"
-      ],
-      [
-       35,
-       37,
-       "decomposed",
-       "SSA"
       ],
       [
        47,

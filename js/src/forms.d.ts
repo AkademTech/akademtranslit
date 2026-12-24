@@ -15,6 +15,8 @@ export interface FormsOptions {
 /**
  * The words of the list that a word may be a form of, the longest stem first;
  * the word itself, if the list has it, comes before them (Python's stems).
+ * A verb must be in the list as its -moq word: "bordik" is found with
+ * new Set(["bormoq"]), and not with new Set(["bor"]).
  * The word may be in any of the three orthographies. A TypeError when word is
  * not a string or words has no has().
  */

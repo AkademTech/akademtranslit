@@ -16,7 +16,7 @@ import * as lib from "../src/index.js";
 import * as documents from "../src/documents.js";
 import { lexicon } from "../src/lexicon.js";
 import { Part } from "../src/parts.js";
-import { readFixture } from "./support.js";
+import { cpuTime, linear, readFixture } from "./support.js";
 
 const { DocumentError, convertDocument, documentFormat } = documents;
 
@@ -513,10 +513,19 @@ test("maxUnpacked: the sum of the sizes", async () => {
 });
 
 test("a bomb is not unpacked: reading stops at the size it says", async () => {
-  const data = changed(isImage, { packed: new Uint8Array(deflateRawSync(new Uint8Array(50_000_000), { level: 9 })), size: 100 });
-  const start = performance.now();
-  await assert.rejects(convertDocument(data), { code: "too-large" });
-  assert.ok(performance.now() - start < 1000);
+  // Not in a number of seconds (0.13.0): 200 MB take less than twice the time
+  // of 20 MB, the shortest of five runs of each; unpacked, they took ten times.
+  const bomb = (size) =>
+    changed(isImage, { packed: new Uint8Array(deflateRawSync(new Uint8Array(size), { level: 9 })), size: 100 });
+  const bombs = [bomb(20_000_000), bomb(200_000_000)];
+  const best = [Infinity, Infinity];
+  for (let turn = 0; turn < 5; turn++) {
+    for (const [n, data] of bombs.entries()) {
+      const run = () => assert.rejects(convertDocument(data), { code: "too-large" });
+      best[n] = Math.min(best[n], await cpuTime(run));
+    }
+  }
+  assert.ok(best[1] < 2 * Math.max(best[0], 1), `${best[0].toFixed(1)} ms, ${best[1].toFixed(1)} ms`);
 });
 
 test("only a DocumentError gets out: bytes and texts changed at random", async () => {
@@ -780,21 +789,10 @@ const LONG = {
   "open fields": (n) => `<w:p>${'<w:r><w:fldChar w:fldCharType="begin"/></w:r>'.repeat(n / 16)}</w:p>`,
 };
 
-test("convertDocument is linear: eight times the text, less than 40 times the time", async () => {
-  const time = async (make, size, times) => {
-    const data = zip(docx(make(size)), { level: 1 });
-    let best = Infinity;
-    for (let n = 0; n < times; n++) {
-      const start = performance.now();
-      await convertDocument(data).catch((error) => assert.ok(error instanceof DocumentError));
-      best = Math.min(best, performance.now() - start);
-    }
-    return best;
-  };
+test("convertDocument takes linear time", async () => {
+  const run = (data) => convertDocument(data).catch((error) => assert.ok(error instanceof DocumentError));
   for (const [name, make] of Object.entries(LONG)) {
-    const short = await time(make, 48_000, 3);
-    const long = await time(make, 384_000, 1);
-    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+    await linear((n) => zip(docx(make(n)), { level: 1 }), run, 48_000, name);
   }
 });
 
@@ -819,22 +817,10 @@ const LONG_BOOKS = {
   },
 };
 
-test("a workbook is linear: eight times the text, less than 40 times the time", async () => {
-  const time = async (make, size, times) => {
-    const data = zip(make(size), { level: 1 });
-    let best = Infinity;
-    for (let n = 0; n < times; n++) {
-      const start = performance.now();
-      const { report } = await convertDocument(data);
-      best = Math.min(best, performance.now() - start);
-      assert.equal(report.format, "xlsx");
-    }
-    return best;
-  };
+test("a workbook takes linear time", async () => {
+  const run = async (data) => assert.equal((await convertDocument(data)).report.format, "xlsx");
   for (const [name, make] of Object.entries(LONG_BOOKS)) {
-    const short = await time(make, 48_000, 3);
-    const long = await time(make, 384_000, 1);
-    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+    await linear((n) => zip(make(n), { level: 1 }), run, 48_000, name);
   }
 });
 
@@ -845,21 +831,10 @@ const LONG_PAGES = {
   instructions: "<?php ?>", declarations: "<!a>", spaces: "<p   =   ", runs: "ш<i>",
 };
 
-test("a page is linear: eight times the text, less than 40 times the time", async () => {
-  const time = async (one, size, times) => {
-    const data = encoder.encode(one.repeat(size / one.length));
-    let best = Infinity;
-    for (let n = 0; n < times; n++) {
-      const start = performance.now();
-      await convertDocument(data, "auto", "latin_2026", { format: "html" });
-      best = Math.min(best, performance.now() - start);
-    }
-    return best;
-  };
+test("a page takes linear time", async () => {
+  const run = (data) => convertDocument(data, "auto", "latin_2026", { format: "html" });
   for (const [name, one] of Object.entries(LONG_PAGES)) {
-    const short = await time(one, 48_000, 3);
-    const long = await time(one, 384_000, 1);
-    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+    await linear((n) => encoder.encode(one.repeat(n / one.length)), run, 48_000, name);
   }
 });
 
@@ -880,21 +855,11 @@ const LONG_TEXTS = {
   "json names": ["json", "$t(@:$", '"', '"'],
 };
 
-test("a text file is linear: eight times the text, less than 40 times the time", async () => {
-  const time = async ([format, one, before = "", after = ""], size, times) => {
-    const data = encoder.encode(before + one.repeat(size / one.length) + after);
-    let best = Infinity;
-    for (let n = 0; n < times; n++) {
-      const start = performance.now();
-      await convertDocument(data, "auto", "latin_2026", { format }).catch((error) => assert.equal(error.code, "damaged"));
-      best = Math.min(best, performance.now() - start);
-    }
-    return best;
-  };
-  for (const [name, one] of Object.entries(LONG_TEXTS)) {
-    const short = await time(one, 48_000, 3);
-    const long = await time(one, 384_000, 1);
-    assert.ok(long < 40 * Math.max(short, 1), `${name}: ${short} ms, ${long} ms`);
+test("a text file takes linear time", async () => {
+  for (const [name, [format, one, before = "", after = ""]] of Object.entries(LONG_TEXTS)) {
+    const run = (data) =>
+      convertDocument(data, "auto", "latin_2026", { format }).catch((error) => assert.equal(error.code, "damaged"));
+    await linear((n) => encoder.encode(before + one.repeat(n / one.length) + after), run, 48_000, name);
   }
 });
 

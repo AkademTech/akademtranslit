@@ -1192,6 +1192,11 @@ fix:
 - A `look-alike` letter may have been typed for `oʻ`/`gʻ` or `ö`/`ğ`, but it
   may also be the real letter of a foreign word (`Nókis`).
 
+There is no code for a letter of another alphabet: a foreign word is not a
+mistake in Uzbek text. `Facebook`, `Straße` and, since 0.13.0, `STRAẞE` and
+`ǅemal` are not findings (the capital `ẞ` and `ǅ ǈ ǋ ǲ` were `decomposed`
+before, with `STRASSE` and `ǆemal` as the suggestion).
+
 To report some codes only, pass `codes` (0.7.0): a list, tuple, set or
 frozenset of codes of the table (`akademtranslit.checks.CODES`).
 `validate_counts` takes the same arguments and returns how many findings
@@ -1306,6 +1311,19 @@ word. The word itself may be in any of the three orthographies.
 (True, False, False)
 
 ```
+
+**A verb must be in the list as its `-moq` word.** The stem alone (`bor`,
+`yoz`) is read as a noun, and the forms of the verb are not found:
+
+```python
+>>> stems("bordik", {"bormoq"}), stems("bordik", {"bor"})
+(['bormoq'], [])
+>>> is_form("yozmadim", "yozmoq"), is_form("yozmadim", "yoz")
+(True, False)
+
+```
+
+If your list has verbs in another shape, add `moq` to their stems first.
 
 - The result is a list, the longest stem first; the word itself, if the list
   has it, comes before them. There can be several: `ishlar` is a form of
@@ -1825,10 +1843,12 @@ the whole data, from which the table was made:
 | 0.5.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.10.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+| 0.13.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 
-The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
-next one (0.9.0 was measured), and the numbers of 0.11.0 and 0.12.0,
-measured, are those of 0.10.0.
+Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
+those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
+the numbers of 0.11.0 and 0.12.0, measured, are those of 0.10.0 and 0.13.0.
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1853,6 +1873,8 @@ the table does to words it has not seen:
 | 0.5.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 | 0.10.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.10.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
+| 0.13.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.13.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -2378,7 +2400,7 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
-`skip_english` is off by default; so does one that changes only what
+`skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
 part of the rules: a new table is a new value. Store it next to converted

@@ -109,6 +109,15 @@ _LETTER_FORMS = frozenset(chr(c) for c in (0x014D, 0x01D2, 0x0219, 0x014C, 0x01D
 # The letters of latin_2026 that latin_1995 writes with two characters.
 _NEW_LETTERS = frozenset("şçğöŞÇĞÖ")
 
+# The Latin capitals that lower() and then upper() do not give back: the
+# capital ß, and the letters of two with the first in capital (0.13.0). Words
+# are converted in lower case, so _check_word puts a Latin letter without case
+# (LATIN LETTER TWO WITH STROKE) in their place, and them back after.
+_CASE_LOST = "\u01c5\u01c8\u01cb\u01f2\u1e9e"  # Dž, Lj, Nj, Dz in one letter; SHARP S
+_CASE_LOST_RE = re.compile(f"[{_CASE_LOST}]")
+_NO_CASE = "\u01bb"
+_HELD_RE = re.compile(f"[{_CASE_LOST}{_NO_CASE}]")
+
 _MARKS = frozenset(APOSTROPHE_VARIANTS)
 _CANONICAL_MARKS = frozenset((TURNED_COMMA, TUTUQ))
 
@@ -205,7 +214,10 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True, codes=N
     Two of them call for a reader, not a fix: a ``"digraph"`` may be left
     from 1995, a real s and h (``Ishoq``, ``ashob``) or a foreign name
     (``Chrome``); and a ``"look-alike"`` letter may be a real one, in a
-    foreign word.
+    foreign word. A foreign word has no code of its own: ``Facebook``,
+    ``Straße`` and, since 0.13.0, ``STRAẞE`` are no findings (until then the
+    capital ``ẞ``, and ``ǅ ǈ ǋ ǲ``, were ``"decomposed"``, which they are
+    not).
 
     >>> validate("Toshkent shahri", "latin_2026")
     [(0, 8, 'digraph', 'Toşkent'), (9, 15, 'digraph', 'şahri')]
@@ -399,6 +411,12 @@ def _check_word(word: str, orthography: str, lexicon=False, before: str = ""):
     is the end of what comes before the word."""
     if _only_marks(word):
         return None
+    if _CASE_LOST_RE.search(word):
+        held = iter(_HELD_RE.findall(word))
+        finding = _check_word(_HELD_RE.sub(_NO_CASE, word), orthography, lexicon, before)
+        if finding is None or finding[1] is None:
+            return finding
+        return finding[0], _HELD_RE.sub(lambda _: next(held), finding[1])
     kind = word_class(word)
     script = orthography
     if orthography == CYRILLIC:
@@ -448,9 +466,11 @@ def _check_word(word: str, orthography: str, lexicon=False, before: str = ""):
             return WRONG_MARK, suggestion
         if changed & _MARKS:
             return MARK_FORM, suggestion
-        # Only NFC changes the word: a compatibility character such as
-        # U+212A KELVIN SIGN.
-        return DECOMPOSED, suggestion
+        if composed != word:
+            # Only NFC changes the word: a compatibility character such as
+            # U+212A KELVIN SIGN.
+            return DECOMPOSED, suggestion
+        # Else its case: a Greek capital that has no way back (0.13.0).
     return None
 
 

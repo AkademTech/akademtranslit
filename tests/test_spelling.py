@@ -6,11 +6,10 @@ none.
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 from akademtranslit import Change, Protect, Suggestion, WordList, apply_spelling, suggest_spelling, spelling
+from timing import linear
 
 WORDS = WordList([
     "patsiyent", "nitroglitserin", "braxiotsefal", "aʼzo", "taʼqib", "taʼmirlash", "maʼlumot", "reyestr",
@@ -255,12 +254,13 @@ def test_a_word_longer_than_any_of_the_list():
 def test_a_long_word_takes_linear_time():
     """A "word" of 100,000 letters took 20 s and 8 GB: each two of its fixes
     were tried."""
-    for piece in ("a", "ae", "as", "nitrogliserin", "kitob", "chilik"):
-        text = (piece * 100_000)[:100_000]
-        start = time.perf_counter()
+
+    def both(text):
         assert suggest_spelling(text, WORDS) == []
         assert not WORDS.known(text)
-        assert time.perf_counter() - start < 2, piece
+
+    for piece in ("a", "ae", "as", "nitrogliserin", "kitob", "chilik"):
+        linear(lambda n: (piece * n)[:n], both, 50_000)
 
 
 def test_the_module_and_the_package_export_the_same_names():

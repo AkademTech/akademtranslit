@@ -10838,6 +10838,30 @@
     "latin"
    ],
    "text": "RAM KARIMOV, Victor Toshev, Oktabr Zoom"
+  },
+  {
+   "id": "c1425",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "STRAẞE, SCHLOẞ va Straße"
+  },
+  {
+   "id": "c1426",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "ǅemal, ǈuba, ǋiva va ǲado"
+  },
+  {
+   "id": "c1427",
+   "tags": [
+    "normalize-letters",
+    "latin"
+   ],
+   "text": "ẞaʼno Oʻẞ"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

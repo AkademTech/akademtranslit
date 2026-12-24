@@ -6,12 +6,11 @@ here is invented.
 
 from __future__ import annotations
 
-import time
-
 import pytest
 
 from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, convert_name
 from akademtranslit.tables import APOSTROPHE_VARIANTS, RUSSIAN_E_NAMES, RUSSIAN_E_SPELLINGS
+from timing import linear
 
 # The list as it was decided (0120b), and its Cyrillic.
 LISTED = {
@@ -196,13 +195,4 @@ def test_arguments():
 
 @pytest.mark.parametrize("piece", ["'Ali' ", "'", "\u02bc", "Elena ", "I. ", "'a", "a'", "I"])
 def test_names_are_linear(piece):
-    def seconds(size):
-        text = (piece * (size // len(piece) + 1))[:size]
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            convert_name(text, target=CYRILLIC)
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    assert seconds(80_000) < 40 * max(seconds(10_000), 0.0005)
+    linear(lambda n: (piece * n)[:n], lambda text: convert_name(text, target=CYRILLIC), 20_000)

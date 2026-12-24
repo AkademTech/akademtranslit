@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.13.0 — 2026-12-24
+
+**The rules of `convert` do not change:** `RULES_VERSION` is still
+`uz-2026-alphabet+project-2026.12.7`.
+
+### Fixed
+
+- **`validate` on a word with `ẞ`, `ǅ`, `ǈ`, `ǋ` or `ǲ`.** These capitals do not
+  come back from lower case, so such a word differed from its own suggestion and
+  was `decomposed`, with another word to write: `STRASSE` for `STRAẞE`. A foreign
+  word is no finding, and now these are none either. What else is wrong in such a
+  word is still found, and the suggestion keeps its letters (`Oʼẞ` → `Oʻẞ`).
+
+### Documentation
+
+- `stems` and `is_form`: a verb has to be in the list as its `-moq` word.
+  `bordik` is found with `{"bormoq"}`, and not with `{"bor"}`.
+- The architecture document names every module, port file and tool.
+
+### Tests
+
+- The tests of time compare a text with one half as long, by the time of the
+  processor, and have no limit in seconds any more: they no longer fail on a busy
+  machine.
+- `tools/golden.py --check` does not ask for a new `RULES_VERSION` when only
+  `convert_name` changes: it is the version of `convert`, `to_latin` and
+  `to_cyrillic`.
+
 ## 0.12.0 — 2026-12-24
 
 Workbooks, books, web pages, subtitles and files of translations are converted

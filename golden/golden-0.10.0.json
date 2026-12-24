@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
+ "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
  "library_version": "0.10.0",
  "results": {
   "c0001": {
@@ -170832,6 +170832,597 @@
      26,
      "digraph",
      "Toşev"
+    ]
+   ]
+  },
+  "c1425": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "STRAẞE",
+     ", ",
+     "SCHLOẞ",
+     " ",
+     "ва",
+     " ",
+     "Straße"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "STRAẞE",
+     ", ",
+     "SCHLOẞ",
+     " ",
+     "va",
+     " ",
+     "Straße"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "STRAẞE",
+     ", ",
+     "SCHLOẞ",
+     " ",
+     "va",
+     " ",
+     "Straße"
+    ]
+   },
+   "convert_fold_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_fold_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_fold_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_cyrillic_to_cyrillic": "STRASSE, SCHLOSS va Straße",
+   "convert_from_cyrillic_to_latin_1995": "STRASSE, SCHLOSS va Straße",
+   "convert_from_cyrillic_to_latin_2026": "STRASSE, SÇLOSS va Straße",
+   "convert_from_latin_1995_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_from_latin_1995_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_1995_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_2026_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_from_latin_2026_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_from_latin_2026_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "convert_nodates_to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "convert_nodates_to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "convert_nodates_to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "STRAẞE, SCHLOẞ va Straße",
+   "fold_homoglyphs": "STRAẞE, SCHLOẞ va Straße",
+   "is_cyrillic": false,
+   "normalize": "strasse schloss va strasse",
+   "normalize_apostrophes_ascii": "STRAẞE, SCHLOẞ va Straße",
+   "normalize_apostrophes_unicode": "STRAẞE, SCHLOẞ va Straße",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "STRAẞE",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SCHLOẞ",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Straße",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "STRAẞE, SCHLOẞ va Straße",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1116,
+    1114,
+    1097,
+    1223,
+    1101,
+    0,
+    1115,
+    1099,
+    1104,
+    1108,
+    1111,
+    1223,
+    0,
+    1118,
+    1097,
+    0,
+    1115,
+    1116,
+    1114,
+    1097,
+    1223,
+    1101
+   ],
+   "sort_key_latin_1995": [
+    28,
+    29,
+    27,
+    11,
+    1223,
+    14,
+    0,
+    28,
+    38,
+    21,
+    24,
+    1223,
+    0,
+    31,
+    11,
+    0,
+    28,
+    29,
+    27,
+    11,
+    1223,
+    14
+   ],
+   "sort_key_latin_2026": [
+    30,
+    33,
+    29,
+    11,
+    1223,
+    14,
+    0,
+    30,
+    1099,
+    18,
+    22,
+    25,
+    1223,
+    0,
+    35,
+    11,
+    0,
+    30,
+    33,
+    29,
+    11,
+    1223,
+    14
+   ],
+   "to_ascii": "STRAE, SCHLO va Strae",
+   "to_cyrillic": "STRAẞE, SCHLOẞ ва Straße",
+   "to_latin_1995": "STRAẞE, SCHLOẞ va Straße",
+   "to_latin_2026": "STRAẞE, SCHLOẞ va Straße",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     6,
+     "decomposed",
+     "STRASSE"
+    ],
+    [
+     8,
+     14,
+     "decomposed",
+     "SCHLOSS"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     6,
+     "decomposed",
+     "STRASSE"
+    ],
+    [
+     8,
+     14,
+     "digraph",
+     "SÇLOSS"
+    ]
+   ]
+  },
+  "c1426": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "ǅemal",
+     ", ",
+     "ǈuba",
+     ", ",
+     "ǋiva",
+     " ",
+     "ва",
+     " ",
+     "ǲado"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "ǅemal",
+     ", ",
+     "ǈuba",
+     ", ",
+     "ǋiva",
+     " ",
+     "va",
+     " ",
+     "ǲado"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "ǅemal",
+     ", ",
+     "ǈuba",
+     ", ",
+     "ǋiva",
+     " ",
+     "va",
+     " ",
+     "ǲado"
+    ]
+   },
+   "convert_fold_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_fold_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_fold_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_cyrillic_to_cyrillic": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_cyrillic_to_latin_1995": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_cyrillic_to_latin_2026": "ǆemal, ǉuba, ǌiva va ǳado",
+   "convert_from_latin_1995_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_from_latin_1995_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_1995_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_2026_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_from_latin_2026_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_from_latin_2026_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_nodates_to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "convert_nodates_to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "convert_nodates_to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ǅemal, ǈuba, ǋiva va ǲado",
+   "fold_homoglyphs": "ǅemal, ǈuba, ǋiva va ǲado",
+   "is_cyrillic": false,
+   "normalize": "dzemal ljuba njiva va dzado",
+   "normalize_apostrophes_ascii": "ǅemal, ǈuba, ǋiva va ǲado",
+   "normalize_apostrophes_unicode": "ǅemal, ǈuba, ǋiva va ǲado",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ǅemal",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ǈuba",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ǋiva",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ǲado",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "ǅemal, ǈuba, ǋiva va ǲado",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1454,
+    1101,
+    1109,
+    1097,
+    1108,
+    0,
+    1457,
+    1117,
+    1098,
+    1097,
+    0,
+    1460,
+    1105,
+    1118,
+    1097,
+    0,
+    1118,
+    1097,
+    0,
+    1499,
+    1097,
+    1100,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    1454,
+    14,
+    22,
+    11,
+    21,
+    0,
+    1457,
+    30,
+    12,
+    11,
+    0,
+    1460,
+    18,
+    31,
+    11,
+    0,
+    31,
+    11,
+    0,
+    1499,
+    11,
+    13,
+    24
+   ],
+   "sort_key_latin_2026": [
+    1454,
+    14,
+    23,
+    11,
+    22,
+    0,
+    1457,
+    34,
+    12,
+    11,
+    0,
+    1460,
+    19,
+    35,
+    11,
+    0,
+    35,
+    11,
+    0,
+    1499,
+    11,
+    13,
+    25
+   ],
+   "to_ascii": "Dzemal, Ljuba, Njiva va Dzado",
+   "to_cyrillic": "ǅemal, ǈuba, ǋiva ва ǲado",
+   "to_latin_1995": "ǅemal, ǈuba, ǋiva va ǲado",
+   "to_latin_2026": "ǅemal, ǈuba, ǋiva va ǲado",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "decomposed",
+     "ǆemal"
+    ],
+    [
+     7,
+     11,
+     "decomposed",
+     "ǉuba"
+    ],
+    [
+     13,
+     17,
+     "decomposed",
+     "ǌiva"
+    ],
+    [
+     21,
+     25,
+     "decomposed",
+     "ǳado"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "decomposed",
+     "ǆemal"
+    ],
+    [
+     7,
+     11,
+     "decomposed",
+     "ǉuba"
+    ],
+    [
+     13,
+     17,
+     "decomposed",
+     "ǌiva"
+    ],
+    [
+     21,
+     25,
+     "decomposed",
+     "ǳado"
+    ]
+   ]
+  },
+  "c1427": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "ẞaʼno",
+     " ",
+     "Oʻẞ"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "ẞaʼno",
+     " ",
+     "Oʻẞ"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "ẞaʼno",
+     " ",
+     "Oʻẞ"
+    ]
+   },
+   "convert_fold_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_fold_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_fold_to_latin_2026": "ẞaʼno Oʻẞ",
+   "convert_from_cyrillic_to_cyrillic": "SSaʼno OʻSS",
+   "convert_from_cyrillic_to_latin_1995": "SSaʼno OʻSS",
+   "convert_from_cyrillic_to_latin_2026": "SSaʼno ÖSS",
+   "convert_from_latin_1995_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_from_latin_1995_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_from_latin_1995_to_latin_2026": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_from_latin_2026_to_latin_2026": "ẞaʼno Oʻẞ",
+   "convert_nodates_to_cyrillic": "ẞaʼno Oʻẞ",
+   "convert_nodates_to_latin_1995": "ẞaʼno Oʻẞ",
+   "convert_nodates_to_latin_2026": "ẞaʼno Oʻẞ",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ẞaʼno Oʻẞ",
+   "fold_homoglyphs": "ẞaʼno Oʻẞ",
+   "is_cyrillic": false,
+   "normalize": "ssano oss",
+   "normalize_apostrophes_ascii": "ẞa'no O'ẞ",
+   "normalize_apostrophes_unicode": "ẞaʼno Oʻẞ",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ẞaʼno",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Oʻẞ",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "ẞaʼno Oʻẞ",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1223,
+    1097,
+    1110,
+    1111,
+    0,
+    1111,
+    1223
+   ],
+   "sort_key_latin_1995": [
+    1223,
+    11,
+    39,
+    23,
+    24,
+    0,
+    35,
+    1223
+   ],
+   "sort_key_latin_2026": [
+    1223,
+    11,
+    39,
+    24,
+    25,
+    0,
+    25,
+    1223
+   ],
+   "to_ascii": "ano O",
+   "to_cyrillic": "ẞaʼno Oʻẞ",
+   "to_latin_1995": "ẞaʼno Oʻẞ",
+   "to_latin_2026": "ẞaʼno Oʻẞ",
+   "validate_cyrillic": [
+    [
+     6,
+     9,
+     "latin-1995-word",
+     "ЎСС"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "wrong-mark",
+     "SSaʼno"
+    ],
+    [
+     6,
+     9,
+     "decomposed",
+     "OʻSS"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "wrong-mark",
+     "SSaʼno"
+    ],
+    [
+     6,
+     9,
+     "latin-1995-word",
+     "ÖSS"
     ]
    ]
   }

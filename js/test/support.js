@@ -195,6 +195,30 @@ export function extraFields(terms) {
   };
 }
 
+/** The processor time of ``run()``, in milliseconds; ``run`` may be async. */
+export async function cpuTime(run) {
+  const start = process.cpuUsage();
+  await run();
+  const { user, system } = process.cpuUsage(start);
+  return (user + system) / 1000;
+}
+
+/**
+ * ``run(make(2 * size))`` takes at most three times as long as
+ * ``run(make(size))`` (0.13.0): tests/timing.py, which says why a ratio and
+ * not a limit in seconds, and why the time of the processor. ``make`` is not
+ * timed; ``run`` may be async.
+ */
+export async function linear(make, run, size, name = "") {
+  const inputs = [make(size), make(2 * size)];
+  const best = [Infinity, Infinity];
+  for (let turn = 1; turn <= 12; turn++) {
+    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await cpuTime(() => run(given)));
+    if (turn >= 3 && best[1] <= 3 * Math.max(best[0], 1)) return;
+  }
+  throw new Error(`${name} size ${size}: ${best[0].toFixed(1)} ms; size ${2 * size}: ${best[1].toFixed(1)} ms`);
+}
+
 /** Python's name for a JavaScript error: ValueError is RangeError here. */
 export function pythonError(error) {
   if (error instanceof RangeError) return "ValueError";

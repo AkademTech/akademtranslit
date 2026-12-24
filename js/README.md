@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.12.0, the same as the Python library, without its spelling
+Version 0.13.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0. Not on npm: `"private":
 true` until a decision to publish.
@@ -17,16 +17,16 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.12.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,232 / 61,232 values (43 fields x 1,424 inputs) |
+| `golden/golden-0.13.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,361 / 61,361 values (43 fields x 1,427 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,848 / 2,848 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 52,688 / 52,688 |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,854 / 2,854 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 52,799 / 52,799 |
 | the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
 | 78 inputs made for the places where JavaScript differs from Python, through all of the above, and 72 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `isalnum`, `re`'s `\w`, `\d`, `\s`, `unicodedata.combining`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | `russianSpans` and `toLatin(..., { skipRussian: true })` on the 100 sentences of `evaluation/russian-2026-12/` (`test/changes-0.9.0.test.js`) | 200 / 200 |
-| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,272 calls, all |
-| the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
+| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,362 calls, all |
+| the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed, each at two lengths (`test/linear.test.js`) | the same results; twice the length takes less than three times as long |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
 | the changes of 0.4.1 (`ts` before `-simon` and `-siz`, the shorter stems and the medical stems of the table, five words after a Roman numeral, `.int`), with the tables of `tests/test_changes_0_4_1.py`, and every medical stem of `evaluation/medical-2026-12/` (`test/changes-0.4.1.test.js`) | all equal |
@@ -40,6 +40,7 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.10.0 (`normalize` folds the letters Uzbek does not have to ASCII and drops the signs of romanization; `validate` on `İ`), with the tables of `tests/test_changes_0_10_0.py`, the 510 Latin letters and 128 table letters as a property, and the key of each letter of eight blocks against Python's (`test/changes-0.10.0.test.js`) | all equal |
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
 | the changes of 0.12.0 for text (the technical abbreviations and names that stay in every direction; `foldHomoglyphs` and `validate` on `PDFга`; `toAscii`; network paths; the names that `englishSpans` finds; `convertName`), with the tables of `tests/test_changes_0_12_0.py` and `tests/test_names.py` (`test/changes-0.12.0.test.js`, `test/names.test.js`) | all equal |
+| the change of 0.13.0 in `validate` (the capitals that lower case loses, `ẞ ǅ ǈ ǋ ǲ`), with the tables of `tests/test_changes_0_13_0.py` (`test/changes-0.13.0.test.js`) | all equal |
 | `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
@@ -162,6 +163,7 @@ does not import. The list is yours: a `Set`, a `Map` or anything with `has()`.
 import { isForm, stems } from "./akademtranslit/js/src/forms.js";
 
 stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
+stems("bordik", new Set(["bormoq"])); // ["bormoq"]: a verb is in the list as its -moq word
 stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```

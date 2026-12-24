@@ -25,6 +25,7 @@ import {
 } from "../src/protect.js";
 import { APOSTROPHE_VARIANTS } from "../src/tables.js";
 import { ASCII_ALNUM_CI_BODY, NOT_S, SPACE_BODY, W_BODY, ci, escapeRegExp, pyCount } from "../src/unicode.js";
+import { linear } from "./support.js";
 
 // --- 0.3.0, as it was ------------------------------------------------------------------
 
@@ -222,26 +223,25 @@ test("0.3.1: findToken matches 0.3.0", () => {
 // that no label before it reaches; and of the two for the token, the first has
 // no sign of a token, the second has one at the end of the word.
 
-const LIMIT = 1.0; // seconds
+//
+// The limit was one second; since 0.13.0 it is a ratio (linear in support.js).
 
 const TIMED = [
-  ["a URL and 200 000 closing brackets", "https://akademtech.org/a" + ")".repeat(200000), [
+  ["a URL and closing brackets", (n) => "https://akademtech.org/a" + ")".repeat(n), 200_000, (n) => [
     ["https://akademtech.org/a", "url"],
-    [")".repeat(200000), null],
+    [")".repeat(n), null],
   ]],
-  ["% and 80 000 zeros", "%" + "0".repeat(80000) + "!", null],
-  ["40 000 labels and no ending", "a.".repeat(40000) + "a", null],
-  ["40 000 labels and an ending out of reach", "a.".repeat(40000) + "a-.uz", null],
-  ["80 000 apostrophes in a word", "a'".repeat(80000), null],
-  ["60 000 apostrophe pairs, then a digit", "a''".repeat(60000) + "1", null],
+  ["% and zeros", (n) => "%" + "0".repeat(n) + "!", 80_000, null],
+  ["labels and no ending", (n) => "a.".repeat(n) + "a", 40_000, null],
+  ["labels and an ending out of reach", (n) => "a.".repeat(n) + "a-.uz", 40_000, null],
+  ["apostrophes in a word", (n) => "a'".repeat(n), 80_000, null],
+  ["apostrophe pairs, then a digit", (n) => "a''".repeat(n) + "1", 60_000, null],
 ];
 
-for (const [name, text, expected] of TIMED) {
-  test(`0.3.1: linear time: ${name}`, () => {
-    const start = performance.now();
-    const pieces = lib.segments(text);
-    const elapsed = (performance.now() - start) / 1000;
-    assert.ok(elapsed < LIMIT, `${name}: ${elapsed.toFixed(2)} s`);
-    assert.deepEqual(pieces, expected ?? [[text, null]]);
+for (const [name, make, size, expected] of TIMED) {
+  test(`0.3.1: linear time: ${name}`, async () => {
+    const text = make(size);
+    assert.deepEqual(lib.segments(text), expected === null ? [[text, null]] : expected(size));
+    await linear(make, lib.segments, size);
   });
 }

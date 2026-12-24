@@ -46,6 +46,7 @@ from akademtranslit import (
 )
 from akademtranslit import english
 from akademtranslit.cli import main
+from timing import linear
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -282,20 +283,7 @@ LONG = {
 
 @pytest.mark.parametrize("name", LONG)
 def test_english_spans_is_linear(name):
-    """Eight times the text takes less than 40 times the time (64 for a
-    quadratic algorithm; the shortest of three runs)."""
-    import time
-
-    def seconds(size):
-        text = (LONG[name] * (size // len(LONG[name]) + 1))[:size]
-        best = None
-        for _ in range(3):
-            start = time.perf_counter()
-            english_spans(text)
-            best = min(best or 1e9, time.perf_counter() - start)
-        return best
-
-    assert seconds(160_000) < 40 * max(seconds(20_000), 0.0005)
+    linear(lambda n: (LONG[name] * n)[:n], english_spans, 40_000)
 
 
 def test_golden_0_11_0_is_0_10_0():

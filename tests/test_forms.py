@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import re
-import time
 
 import pytest
 
 from akademtranslit import WordList, convert, is_form, normalize, stems
 from akademtranslit import forms
 from form_samples import DERIVED_FORMS, FORMS, OTHERS
+from timing import linear
+
+#: What a word is repeated of, for the time.
+TAILS = ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz")
+
 
 @pytest.mark.parametrize("form, stem", FORMS)
 def test_a_form(form, stem):
@@ -119,16 +123,28 @@ def test_the_grammar_is_whole():
         assert all(forms._key(word) == word for word in words)
 
 
-def test_the_time_is_linear():
-    """A long word is not read; the time for many words grows as their
-    number, and a word that every suffix fits takes no longer than its
-    letters."""
+@pytest.mark.parametrize("tail", TAILS)
+def test_the_time_is_linear(tail):
+    """A long word is not read; and a word that every suffix fits, with a list
+    that has every beginning of it, takes no longer than its letters: 60 of
+    them at most three times as long as 30 (0.13.0: until then, all of the
+    words below ten seconds)."""
+
+    def make(letters):
+        word = ("ish" + tail * letters)[:letters]
+        return word, {word[:n] for n in range(2, letters)} | {word[:n] + "moq" for n in range(2, letters)}
+
+    def read(given):
+        for _ in range(20):
+            stems(*given, derived=True)
+
+    assert 60 <= forms.MAX_WORD
+    linear(make, read, 30)
+
+
+def test_a_long_word_takes_linear_time():
+    """It is not read: a form of itself only."""
     words = {"kitob", "ishmoq"}
-    start = time.perf_counter()
-    assert stems("kitob" + "lar" * 100_000, words, derived=True) == []
-    assert stems("a" * 1_000_000, words, derived=True) == []
-    for tail in ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz"):
-        word = ("ish" + tail * 40)[: forms.MAX_WORD]
-        for _ in range(50):
-            stems(word, {word[:n] for n in range(2, 60)} | {word[:n] + "moq" for n in range(2, 60)}, derived=True)
-    assert time.perf_counter() - start < 10
+    for one in ("lar", "a", "olma", "aver"):
+        assert stems("kitob" + one * 100_000, words, derived=True) == []
+        linear(lambda n: "kitob" + one * n, lambda word: stems(word, words, derived=True), 100_000)

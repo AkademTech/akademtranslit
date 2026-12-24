@@ -13,7 +13,6 @@ import json
 import random
 import re
 import sys
-import time
 import zipfile
 from html.entities import html5
 from html.parser import HTMLParser
@@ -28,6 +27,7 @@ from akademtranslit.pages import _REFERENCES, _WITH_NO_END, unescape_html
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from page_samples import BOOK, PAGES, REFUSED, SAMPLES, epub, package, page  # noqa: E402
+from timing import linear  # noqa: E402
 from workbook_samples import zipped  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -246,17 +246,9 @@ def test_pages_are_linear(name):
         "instructions": "<?php ?>", "declarations": "<!a>", "spaces": "<p   =   ", "numbers": "0", "runs": "ш<i>",
     }[name]
 
-    def seconds(size):
-        before = {"script comments": "<script>", "attributes": "", "numbers": "&#"}.get(name, "")
-        data = (before + one * (size // len(one))).encode("utf-8")
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            convert_document(data, format="html")
-            best = min(best, time.perf_counter() - start)
-        return best
-
-    assert seconds(240_000) < 40 * max(seconds(30_000), 0.0005)
+    before = {"script comments": "<script>", "attributes": "", "numbers": "&#"}.get(name, "")
+    linear(lambda n: (before + one * (n // len(one))).encode("utf-8"),
+           lambda data: convert_document(data, format="html"), 60_000)
 
 
 def test_only_a_document_error_gets_out_of_a_book():

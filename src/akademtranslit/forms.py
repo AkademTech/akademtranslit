@@ -491,6 +491,12 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     >>> stems("aqlli", words), stems("aqlli", words, derived=True)
     ([], ['aql'])
 
+    A verb must be in ``words`` as its ``-moq`` word: the stem alone is read
+    as a noun, and the forms of the verb are not found.
+
+    >>> stems("bordik", {"bormoq"}), stems("bordik", {"bor"})
+    (['bormoq'], [])
+
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than
     :data:`MAX_WORD` characters is a form of itself only.

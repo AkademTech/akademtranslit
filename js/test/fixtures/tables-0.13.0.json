@@ -1,8 +1,8 @@
 {
  "schema": "akademtranslit-js-fixture-tables/1",
- "library_version": "0.12.0",
+ "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
+ "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [

@@ -104,6 +104,7 @@ from akademtranslit.rules import (
     foreign_word,
     word_class,
 )
+from timing import linear
 
 REPO = Path(__file__).resolve().parent.parent
 PLACES = REPO / "evaluation" / "places-2026-12"
@@ -692,21 +693,20 @@ def test_the_pairing_from_latin_2026_and_auto():
     assert convert("'Sogʻ boʻl' dedi", CYRILLIC, LATIN_1995) == "'Sogʻ boʻl' dedi"  # Latin in Cyrillic text
 
 
-def test_the_pairing_takes_linear_time():
-    """One line of 40,000 quotes that open, each with marks after it; one quote that
-    opens and 100,000 marks; 20,000 lines: each mark is looked at a fixed number of
+@pytest.mark.parametrize("make, size", [
+    (lambda n: "'bo'g'a " * n + "'bog'", 20_000),
+    (lambda n: "'bo" + "gʻ " * n + "bog'", 50_000),
+    (lambda n: "'Sogʻ boʻl' dedi\n" * n + "'bog'", 10_000),
+])
+def test_the_pairing_takes_linear_time(make, size):
+    """One line of 20,000 quotes that open, each with marks after it; one quote that
+    opens and 50,000 marks; 10,000 lines: each mark is looked at a fixed number of
     times."""
-    import time
 
-    texts = (
-        "'bo'g'a " * 40_000 + "'bog'",
-        "'bo" + "gʻ " * 100_000 + "bog'",
-        "'Sogʻ boʻl' dedi\n" * 20_000 + "'bog'",
-    )
-    start = time.perf_counter()
-    for text in texts:
+    def pair(text):
         assert _closing_quote(text, len(text) - 4, len(text))
-    assert time.perf_counter() - start < 1
+
+    linear(make, pair, size)
 
 
 # --- G: from latin_1995, a word with a letter the 1995 alphabet has not is foreign --------------

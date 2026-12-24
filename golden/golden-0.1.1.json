@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
+ "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9969,6 +9969,27 @@
    "to_cyrillic": "РАМ КАРИМОВ, Виcтор Тошев, Октабр Зоом",
    "to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
    "to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom"
+  },
+  "c1425": {
+   "detect_script": "latin_1995",
+   "normalize": "stra e schlo va stra e",
+   "to_cyrillic": "СТРАSSЕ, СЧЛОSS ва Страßе",
+   "to_latin_1995": "STRASSE, SCHLOSS va Straße",
+   "to_latin_2026": "STRASSE, SÇLOSS va Straße"
+  },
+  "c1426": {
+   "detect_script": "latin_1995",
+   "normalize": "d emal ljuba njiva va dzado",
+   "to_cyrillic": "ǆемал, ǉуба, ǌива ва ǳадо",
+   "to_latin_1995": "ǆemal, ǉuba, ǌiva va ǳado",
+   "to_latin_2026": "ǆemal, ǉuba, ǌiva va ǳado"
+  },
+  "c1427": {
+   "detect_script": "latin_1995",
+   "normalize": "ano o",
+   "to_cyrillic": "SSаъно ЎSS",
+   "to_latin_1995": "SSaʼno OʻSS",
+   "to_latin_2026": "SSaʼno ÖSS"
   }
  },
  "schema": "akademtranslit-golden/1"

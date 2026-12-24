@@ -10,13 +10,13 @@ for the JavaScript port.
 from __future__ import annotations
 
 import json
-import time
 from pathlib import Path
 
 import pytest
 
 from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, convert, normalize, to_ascii, to_cyrillic, to_latin
 from akademtranslit.rules import cyrillic_word_to_latin_1995, dates, is_roman_numeral
+from timing import linear
 
 LATIN = (LATIN_1995, LATIN_2026)
 NBSP, NB_HYPHEN = "\N{NO-BREAK SPACE}", "\N{NON-BREAKING HYPHEN}"
@@ -520,18 +520,12 @@ def test_the_new_counted_words(latin, cyrillic, source):
     assert convert(in_2026, LATIN_2026, CYRILLIC) == cyrillic
 
 
-def test_series_take_linear_time():
-    start = time.perf_counter()
-    for text in ("I, " * 10_000 + "II", "I va " * 10_000 + "II", "V–" * 10_000 + "VI", "I, " * 10_000 + "V"):
-        convert(text, LATIN_1995, CYRILLIC)
-    assert time.perf_counter() - start < 1
+SERIES = (("I, ", "II"), ("I va ", "II"), ("V–", "VI"), ("I, ", "V"), ("V – ", "VI"), ("I VA ", "II"))
 
 
-def test_series_with_a_spaced_dash_or_va_in_capitals_take_linear_time():
-    start = time.perf_counter()
-    for text in ("V – " * 10_000 + "VI", "I VA " * 10_000 + "II"):
-        convert(text, LATIN_1995, CYRILLIC)
-    assert time.perf_counter() - start < 1
+@pytest.mark.parametrize("one, last", SERIES)
+def test_series_take_linear_time(one, last):
+    linear(lambda n: one * n + last, lambda text: convert(text, LATIN_1995, CYRILLIC), 5_000)
 
 
 # --- TRANSLIT-26: month names: sentabr, oktabr; the Cyrillic ь restored -----------------
@@ -809,12 +803,9 @@ def test_a_cyrillic_date_with_a_hyphen_comes_back_without_it(latin):
     assert convert(convert(text, CYRILLIC, latin), latin, CYRILLIC) == "Тошкент давлат университети, 2026 йил"
 
 
-def test_dates_take_linear_time():
-    text = "1" * 200_000 + "-йил " + "1-" * 100_000 + "1 " * 100_000
-    start = time.perf_counter()
-    for target in (CYRILLIC, LATIN_1995):
-        dates(text, target)
-    assert time.perf_counter() - start < 1
+@pytest.mark.parametrize("target", (CYRILLIC, LATIN_1995))
+def test_dates_take_linear_time(target):
+    linear(lambda n: "11" * n + "-йил " + "1-" * n + "1 " * n, lambda text: dates(text, target), 50_000)
 
 
 # --- TRANSLIT-25: a word-final ц is s -------------------------------------------------
@@ -880,11 +871,9 @@ def test_normalize_keeps_its_key_for_ts():
     assert cyrillic_word_to_latin_1995("марганец") == "marganets"
 
 
-def test_ts_takes_linear_time():
-    start = time.perf_counter()
-    convert("ц" * 200_000, CYRILLIC, LATIN_1995)
-    convert("а" + "цлар" * 50_000, CYRILLIC, LATIN_1995)
-    assert time.perf_counter() - start < 1
+@pytest.mark.parametrize("one", ("ц", "цлар"))
+def test_ts_takes_linear_time(one):
+    linear(lambda n: "а" + one * (n // len(one)), lambda text: convert(text, CYRILLIC, LATIN_1995), 100_000)
 
 
 # --- the golden inputs added in 0.3.2 ---------------------------------------------------

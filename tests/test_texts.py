@@ -12,7 +12,6 @@ import json
 import random
 import re
 import sys
-import time
 from pathlib import Path
 
 import pytest
@@ -23,6 +22,7 @@ from akademtranslit.documents import TEXT_FORMATS, DocumentError, convert_docume
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from text_samples import REFUSED, TEXTS  # noqa: E402
+from timing import linear  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 TIME = "00:00:01.000 --> 00:00:02.000"
@@ -252,16 +252,10 @@ LONG = {
 def test_text_files_are_linear(name):
     format, one, before, after = LONG[name]
 
-    def seconds(size):
-        data = (before + one * (size // len(one)) + after).encode("utf-8")
-        best = 1e9
-        for _ in range(3):
-            start = time.perf_counter()
-            try:
-                convert_document(data, format=format)
-            except DocumentError:
-                pass
-            best = min(best, time.perf_counter() - start)
-        return best
+    def run(data):
+        try:
+            convert_document(data, format=format)
+        except DocumentError:
+            pass
 
-    assert seconds(240_000) < 40 * max(seconds(30_000), 0.0005)
+    linear(lambda n: (before + one * (n // len(one)) + after).encode("utf-8"), run, 60_000)
