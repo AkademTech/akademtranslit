@@ -2,6 +2,10 @@
 
 ## 0.13.0 — 2026-12-24
 
+Words can be divided at the end of a line: `syllables`, `hyphenate`, and patterns
+for TeX and LibreOffice. `convert_name` writes the `ь` of Russian names, and
+`stems` reads a second verb in one word with the first.
+
 **The rules of `convert` do not change:** `RULES_VERSION` is still
 `uz-2026-alphabet+project-2026.12.7`. `convert_name` writes some names otherwise.
 
@@ -20,12 +24,12 @@
 - **Hyphenation patterns** for TeX and LibreOffice in `hyphenation/`, for each
   orthography, made from the same rules by `tools/make_hyphenation.py`. On the
   103,449 words of `evaluation/lexuz-2026-12/` they divide no word where
-  `hyphenate` does not; in Cyrillic they miss 0.04 % of its places. They were
-  checked with a small reader of such patterns, not in the programs themselves. In
-  the source distribution, not in the wheel.
+  `hyphenate` does not, but for abbreviations with a suffix, which patterns cannot
+  tell from words; in Cyrillic they miss 0.04 % of its places. They were checked
+  with a small reader of such patterns, not in the programs themselves. In the
+  source distribution, not in the wheel.
 - The command `akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]`.
 - The JavaScript port has `syllables` and `hyphenate` in its main module.
-- The golden files have the field `hyphenate` from this release on.
 
 ### Changed
 
@@ -59,6 +63,17 @@
   was `decomposed`, with another word to write: `STRASSE` for `STRAẞE`. A foreign
   word is no finding, and now these are none either. What else is wrong in such a
   word is still found, and the suggestion keeps its letters (`Oʼẞ` → `Oʻẞ`).
+
+### Golden
+
+- **Golden diff 0.12.0 → 0.13.0, of the 1424 inputs of 0.12.0: 2**, both in
+  `convert_name_to_cyrillic`: c1128 (`Rafael` → `Рафаэль`) and c1172 (`PhD` stays).
+  Nothing in the fields of conversion, `tags` 0 / 57, `scripts` 0 / 6.
+- 17 inputs are added (c1425 to c1441): capitals that lower case loses, Russian
+  names, and words to divide. Of these, 3 differ from 0.12.0 in `validate_*`
+  and 7 in `convert_name_to_cyrillic`, as described above. A new field,
+  `hyphenate`: 44 fields. The golden files of 0.1.1 to 0.12.0 are made again from
+  their tags with the new inputs; their results on the old ones do not change.
 
 ### Documentation
 

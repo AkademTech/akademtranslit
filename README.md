@@ -49,6 +49,8 @@ This library does separate jobs, and keeping them separate is the point:
 - **Documents** (`akademtranslit.documents`) — the text of a DOCX, PPTX, XLSX,
   ODT, ODP, ODS, EPUB, HTML page, subtitles or a file of translations converted,
   with the rest of the file as it is.
+- **Words** — the word of a list that a form belongs to (`stems`), and where a
+  word may be divided at the end of a line (`syllables`, `hyphenate`).
 
 ## Install
 
@@ -1460,9 +1462,10 @@ by hand, no place was wrong.
 **Patterns for TeX and LibreOffice.** [`hyphenation/`](hyphenation/README.md)
 has the same rules as Liang patterns, for each of the three orthographies: TeX
 files and `.dic` files, made by `tools/make_hyphenation.py`. A small reader of
-such patterns gives the places of `hyphenate` on all of those words, and no
-others in a word; in Cyrillic 0.04 % of the places are missing. They were not
-tried in TeX or LibreOffice themselves. They are in the repository and in the
+such patterns gives the places of `hyphenate` on all of those words, and others
+only in abbreviations (`bmt-da`), which patterns cannot tell from words; in
+Cyrillic 0.04 % of the places are missing. They were not tried in TeX or
+LibreOffice themselves. They are in the repository and in the
 source distribution, not in the installed package.
 
 ### Suggest spellings (Python only)
@@ -1961,7 +1964,7 @@ the whole data, from which the table was made:
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
-the numbers of 0.11.0 and 0.12.0, measured, are those of 0.10.0 and 0.13.0.
+the numbers of 0.11.0 and 0.12.0 are those of 0.10.0 (both were measured).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
