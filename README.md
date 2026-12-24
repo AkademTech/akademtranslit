@@ -2399,7 +2399,8 @@ text to know which rules produced it.
   `RULES_VERSION`; from 0.8.0 also `convert` with `fold=True`,
   `russian_spans`, and `convert_detailed` in short (the result of each
   record, and the confidence and reasons of those with a reason); from
-  0.9.0 also `convert` with `dates=False`.
+  0.9.0 also `convert` with `dates=False`; from 0.12.0 also `convert_name`
+  to each of the three orthographies.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

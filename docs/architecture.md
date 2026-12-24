@@ -49,8 +49,9 @@ module imports it. `tests/test_privacy.py` pins both.
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
   `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
   `foreign_word` and `roman_numeral_suffix`; from 0.12.0,
-  `technical_abbreviation` and `kept_and_suffix`. It uses `tables`, `re` and
-  `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
+  `technical_abbreviation` and `kept_and_suffix`, and for `convert_name`
+  `name_words`, `name_word_to_cyrillic` and `name_numeral`. It uses `tables`,
+  `re` and `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
   `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
@@ -844,11 +845,11 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
   `russian_spans` and `convert_detailed_to_*`, which `--check` does not
   count as conversion output, since it holds the reasons too), from 0.9.0
   40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
-  (`convert_name_to_*`), the tag results and `RULES_VERSION`. `tools/golden.py` writes them
-  (`--write`, from another `src/` with `--src`), checks them against `src/`
-  and checks that a change to conversion output comes with a new rules
-  version (`--check`), and lists what changed between two releases
-  (`--diff`). `tests/test_golden.py` and CI run the check.
+  (`convert_name_to_*`), the tag results and `RULES_VERSION`.
+  `tools/golden.py` writes them (`--write`, from another `src/` with `--src`),
+  checks them against `src/` and checks that a change to conversion output
+  comes with a new rules version (`--check`), and lists what changed between
+  two releases (`--diff`). `tests/test_golden.py` and CI run the check.
 - Some code outside this repository imports module-level names, including
   private ones such as `normalize._MARKS`. `tests/test_public_api_compat.py`
   copies those import statements verbatim and checks that they still work;
@@ -919,8 +920,8 @@ run and no install is needed.
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
   `cldr/tools/check_cldr.py` takes, and which inputs it leaves out: those that
-  test `normalize`, a word list or `convert_name`; the check itself needs PyICU and is not
-  run by the tests).
+  test `normalize`, a word list or `convert_name`; the check itself needs PyICU
+  and is not run by the tests).
 
 ## Build and release
 
