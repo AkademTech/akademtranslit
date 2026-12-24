@@ -79,6 +79,13 @@ FORMS = [
     ("topgulik", "topmoq"), ("yegulik", "yemoq"),
     ("deyishadi", "demoq"), ("deyishdi", "demoq"), ("yeyishadi", "yemoq"), ("deya", "demoq"),
     ("meniki", "men"), ("seniki", "sen"), ("menikimi", "men"),
+    # 0.14.0: many who are addressed, -sizlar and -ngizlar
+    ("yozasizlar", "yozmoq"), ("oʻqiysizlar", "oʻqimoq"), ("yozmaysizlar", "yozmoq"), ("yozasizlarmi", "yozmoq"),
+    ("yozdingizlar", "yozmoq"), ("yozmadingizlar", "yozmoq"), ("yozdingizlarmi", "yozmoq"), ("yozsangizlar", "yozmoq"),
+    ("yozgansizlar", "yozmoq"), ("yozibsizlar", "yozmoq"), ("yozyapsizlar", "yozmoq"), ("yozmoqdasizlar", "yozmoq"),
+    ("yozarsizlar", "yozmoq"), ("yozmoqchisizlar", "yozmoq"), ("yozolmaysizlar", "yozmoq"), ("ishlatilasizlar", "ishlatmoq"),
+    ("yozarkansizlar", "yozmoq"), ("yozgandingizlar", "yozmoq"), ("yozganmisizlar", "yozmoq"),
+    ("talabamisizlar", "talaba"),
 ]
 
 # With derived=True only.
@@ -110,4 +117,6 @@ OTHERS = [
     ("borarekan", "bormoq"), ("topganedi", "topmoq"), ("deishdi", "demoq"), ("meninki", "men"),
     ("topola", "topmoq"), ("topmaolmadi", "topmoq"), ("topolmaolmadi", "topmoq"),
     ("kelavermayvermadi", "kelmoq"),
+    # 0.14.0: the bare imperative is not read, nor -lar in a place of its own
+    ("yoz", "yozmoq"), ("yozma", "yoz"), ("yozasizlarlar", "yozmoq"), ("yozdinglarngiz", "yozmoq"), ("yozasizingizlar", "yozmoq"),
 ]

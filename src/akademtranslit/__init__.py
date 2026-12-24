@@ -83,7 +83,16 @@ from .rules import (
     word_class,
 )
 from .scripts import _folded, fold_homoglyphs, homoglyph_spans, script_spans
-from .spelling import Change, Suggestion, WordList, apply_spelling, suggest_spelling
+from .spelling import (
+    Budget,
+    Change,
+    Suggestion,
+    WordList,
+    apply_spelling,
+    cyrillic_spelling,
+    suggest_near,
+    suggest_spelling,
+)
 from .tables import (
     APOSTROPHE_VARIANTS,
     ASCII_CAPITALS,
@@ -105,6 +114,7 @@ from .tags import _orthography, script_for_tag, tag_for_script
 __version__ = "0.14.0"
 
 __all__ = [
+    "Budget",
     "CYRILLIC",
     "CYRILLIC_ALPHABET",
     "Change",
@@ -128,6 +138,7 @@ __all__ = [
     "convert_detailed",
     "convert_name",
     "cyrillic_language",
+    "cyrillic_spelling",
     "detect_script",
     "english_spans",
     "fold_cyrillic",
@@ -146,6 +157,7 @@ __all__ = [
     "segments",
     "sort_key",
     "stems",
+    "suggest_near",
     "suggest_spelling",
     "syllables",
     "tag_for_script",

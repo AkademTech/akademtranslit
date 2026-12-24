@@ -8,7 +8,18 @@ from __future__ import annotations
 
 import pytest
 
-from akademtranslit import Change, Protect, Suggestion, WordList, apply_spelling, suggest_spelling, spelling
+from akademtranslit import (
+    Budget,
+    Change,
+    Protect,
+    Suggestion,
+    WordList,
+    apply_spelling,
+    cyrillic_spelling,
+    spelling,
+    suggest_near,
+    suggest_spelling,
+)
 from timing import linear
 
 WORDS = WordList([
@@ -261,6 +272,245 @@ def test_a_long_word_takes_linear_time():
 
     for piece in ("a", "ae", "as", "nitrogliserin", "kitob", "chilik"):
         linear(lambda n: (piece * n)[:n], both, 50_000)
+
+
+# --- mistakes (0.14.0) --------------------------------------------------------------------
+
+MISTAKES = {
+    "kitop": "kitob", "xol": "hol", "qishlok": "qishloq", "vazirliq": "vazirlik", "xechqachon": "hech qachon",
+    "oʻqmoq": "oʻqimoq", "uzbekiston": "O'zbekiston", "xam": "ham", "Tugri": "toʻgʻri", "status": "status",
+}
+
+
+@pytest.mark.parametrize("word, right", [
+    ("kitop", "kitob"), ("kitoplar", "kitoblar"), ("Kitoplar", "Kitoblar"), ("KITOPNING", "KITOBNING"),
+    ("kitopi", "kitobi"), ("tugri", "toʻgʻri"), ("tugrisi", "toʻgʻrisi"),
+    ("xamda", "hamda"), ("xolda", "holda"),
+    # k, q and g after the right stem are not those after the wrong one
+    ("qishlokdan", "qishloqdan"), ("qishlokka", "qishloqqa"), ("qishlogim", "qishlogʻim"),
+    ("vazirliqqa", "vazirlikka"), ("vazirligʻi", "vazirligi"),
+    # a verb, as its -moq word
+    ("oʻqmoq", "oʻqimoq"), ("oʻqdi", "oʻqidi"), ("o'qmadingiz", "oʻqimadingiz"),
+    # the capitals and the spaces of the table
+    ("uzbekiston", "Oʻzbekiston"), ("uzbekistonda", "Oʻzbekistonda"), ("UZBEKISTONDA", "OʻZBEKISTONDA"),
+    ("Xechqachon", "Hech qachon"),
+])
+def test_a_mistake_of_the_table(word, right):
+    found = suggest_spelling(word, WORDS, mistakes=MISTAKES)
+    assert found == [Suggestion(0, len(word), word, (right,), ("mistake",))]
+    assert apply_spelling(word, WORDS, mistakes=MISTAKES) == (right, [Change(0, len(word), word, right, "mistake")])
+
+
+def test_a_word_that_is_no_mistake():
+    """A known word is one only if it is in the table itself; suffixes that make another
+    word, and those that do not fit the right stem, are not read."""
+    for word in ("kitob", "kitopxona", "oʻqib", "status", "statusi", "xama", "китоп", "kitöp"):
+        assert suggest_spelling(word, WORDS, mistakes=MISTAKES) == [], word
+    words = WORDS | WordList(["xoli", "bormoq"])
+    assert suggestions("xoli xolni", words, mistakes=MISTAKES) == {"xolni": ("holni",)}
+    assert suggestions("bordi", words, mistakes={"bor": "bo'r"}) == {}  # a form of bormoq
+    assert suggestions("kitob", words, mistakes={"kitob": "daftar"}) == {"kitob": ("daftar",)}
+
+
+def test_the_table_comes_before_the_fixes():
+    assert suggestions("patsient taqib", mistakes={"patsient": "bemor"}) == {"patsient": ("bemor",), "taqib": ("taʼqib",)}
+    text = "Kitoplar https://x.uz/kitop taqib-kitop 2kitop"
+    assert apply_spelling(text, WORDS, mistakes=MISTAKES)[0] == "Kitoblar https://x.uz/kitop taʼqib-kitob 2kitop"
+    for nothing in (None, {}):
+        assert suggest_spelling(text, WORDS, mistakes=nothing) == suggest_spelling(text, WORDS)
+
+
+def test_what_a_table_may_be():
+    for mistakes in ("kitop", ["kitop"], {("kitop", "kitob")}, {"kitop": 1}, {1: "kitob"}, {"kitop": None}):
+        with pytest.raises(TypeError, match="mistakes"):
+            suggest_spelling("kitop", WORDS, mistakes=mistakes)
+    for mistakes in ({"": "kitob"}, {"kitop": ""}, {"kitop": " "}):
+        with pytest.raises(ValueError, match="empty"):
+            suggest_spelling("kitop", WORDS, mistakes=mistakes)
+
+
+# --- suggest_near (0.14.0) ------------------------------------------------------------------
+
+NEAR = WordList([
+    "hafta", "mutaxassis", "kutubxona", "yetkazmoq", "milliy", "universitet", "ijtimoiy", "kelmoq", "boʻlmoq", "kitob",
+    "toʻgʻri", "shahar", "sanʼat", "qishloq", "patsiyent", "nitroglitserin", "taʼqib", "bahor", "xona", "obuna", "sud", "suv",
+    "sut", "metall", "daftar", "keng",
+])
+
+
+@pytest.mark.parametrize("word, right", [
+    ("xafta", "hafta"), ("Xaftada", "Haftada"), ("XAFTA", "HAFTA"), ("shaxarda", "shaharda"), ("shaxri", "shahri"),
+    ("mutaxasis", "mutaxassis"), ("kutubxonna", "kutubxona"), ("etkazib", "yetkazib"), ("ijtimoi", "ijtimoiy"),
+    ("patsient", "patsiyent"), ("nitrogliserin", "nitroglitserin"), ("taqib", "taʼqib"), ("sanat", "sanʼat"), ("obʼuna", "obuna"),
+    ("kelyabdi", "kelyapti"), ("kelayapti", "kelyapti"), ("boʻmadi", "boʻlmadi"),
+    ("kitop", "kitob"), ("kishloq", "qishloq"), ("toʻgri", "toʻgʻri"), ("to'g'iri", "toʻgʻri"), ("ken", "keng"),
+    ("universtet", "universitet"), ("ijtimoy", "ijtimoiy"),
+    ("daaftar", "daftar"), ("dafttar", "daftar"), ("dfatar", "daftar"), ("dafatr", "daftar"),
+])
+def test_a_near_spelling(word, right):
+    assert suggest_near(word, NEAR, most=1) == [right]
+
+
+def test_near_spellings_in_order():
+    """By the kind of the mistake; of one kind, a word of the list before one with suffixes."""
+    words = WordList(["hola", "xolla", "xala", "xoa", "xol"])
+    assert suggest_near("xola", words, most=4) == ["hola", "xolla", "xala", "xoa"]
+    assert suggest_near("xola", words) == ["hola", "xolla", "xala"]
+    # masal + ga is tried before masalaga, and has more letters in its suffixes
+    assert suggest_near("masalka", WordList(["masal", "masalqa"])) == ["masalqa", "masalga"]
+    # Not near: a consonant that is missing, two mistakes, letters of another sound.
+    for word in ("kitoga", "xattob", "sub", "kitodga"):
+        assert suggest_near(word, NEAR) == [], word
+
+
+def test_a_form_of_a_short_stem_is_known():
+    """dedi is right with demoq in the list, and is suggested for nothing."""
+    words = WordList(["demoq", "yemoq", "ot", "dekan", "didi", "oʻt", "tedi"])
+    for word in ("dedi", "degan", "yeydi", "otlar", "Otlarga"):
+        assert suggest_near(word, words) == [], word
+    for word in ("ddedi", "dedii"):
+        assert suggest_near(word, WordList(["demoq"])) == []
+    assert suggestions("dedi", words, mistakes={"de": "da"}) == {}
+
+
+def test_how_many():
+    words = WordList(["kal", "qol", "gal", "qil", "qal"])
+    every = suggest_near("kol", words, most=9)
+    assert set(every) == {"qol", "kal"}
+    assert suggest_near("kol", words, most=1) == every[:1] and suggest_near("kol", words) == every
+    for most in (0, -1):
+        with pytest.raises(ValueError):
+            suggest_near("kol", words, most=most)
+    for most in ("1", 1.0, None, True):
+        with pytest.raises(TypeError):
+            suggest_near("kol", words, most=most)
+
+
+@pytest.mark.parametrize("word", [
+    "hafta", "Haftalarda", "keldi", "keladi",  # known, the last two as forms of kelmoq
+    "хафта", "xaftağa", "wafta", "xaftá", "xafta2", "xafta-xafta", "xafta kuni", "https://xafta.uz", "", "ʼ", " ", "-", "x", "b",
+    "xafta" * 13,
+])
+def test_what_has_no_near_spelling(word):
+    budget = Budget(1000)
+    assert suggest_near(word, NEAR, budget=budget) == [] and budget.left == 1000
+
+
+def test_a_budget_for_a_text():
+    budget = Budget(100_000)
+    alone = {}
+    for word in ("xafta", "kitop", "kompyuter", "universtet"):
+        before = budget.left
+        assert suggest_near(word, NEAR, budget=budget) == suggest_near(word, NEAR)
+        alone[word] = before - budget.left
+    assert all(0 < spent < 120 for spent in alone.values())
+    # Enough for a word and no more; one less, and it has no suggestion, nor has the next.
+    for word, spent in alone.items():
+        budget = Budget(spent)
+        assert suggest_near(word, NEAR, budget=budget) == suggest_near(word, NEAR) and budget.left == 0
+        budget = Budget(spent - 1)
+        assert suggest_near(word, NEAR, budget=budget) == [] and budget.left == 0
+        assert suggest_near("xafta", NEAR, budget=budget) == []
+    # A number is for the one word.
+    assert suggest_near("kitop", NEAR, budget=alone["kitop"]) == ["kitob"]
+    assert suggest_near("kitop", NEAR, budget=alone["kitop"] - 1) == [] == suggest_near("kitop", NEAR, budget=0)
+    assert repr(Budget(5)) == "Budget(5)"
+    for left in ("5", 5.0, None, True):
+        with pytest.raises(TypeError):
+            Budget(left)
+        if left is not None:
+            with pytest.raises(TypeError):
+                suggest_near("xafta", NEAR, budget=left)
+    with pytest.raises(ValueError):
+        Budget(-1)
+
+
+def test_what_suggest_near_takes():
+    for word in (None, 5, b"xafta"):
+        with pytest.raises(TypeError, match="word must be a str"):
+            suggest_near(word, NEAR)
+    for words in (["hafta"], {"hafta"}, None):
+        with pytest.raises(TypeError, match="must be a WordList"):
+            suggest_near("xafta", words)
+
+
+def test_the_spellings_that_are_tried():
+    """Each once, not the word, and one mistake away; their number grows with the word's length."""
+    for word in ("xafta", "mutaxasis", "oʻqituvchi", "gʻoʻza", "ʼa", "aa", "sanʼat", "shchsh", "a" * 64, "gʻ" * 32, "xh" * 32, "bcd" * 21):
+        kinds = spelling._near(word)
+        every = [one for kind in kinds for one in kind]
+        assert len(kinds) == 4 and len(set(every)) == len(every) and word not in every and "" not in every
+        assert all(abs(len(one) - len(word)) <= 2 for one in every)
+        assert len(every) <= 14 * len(word) + 10
+
+
+# --- cyrillic_spelling (0.14.0) ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize("word, right", [
+    ("албом", "альбом"), ("албомлар", "альбомлар"), ("Албомлар", "Альбомлар"), ("култура", "культура"), ("компютер", "компьютер"),
+    ("нефт", "нефть"), ("статя", "статья"), ("модел", "модель"),
+    ("аксия", "акция"), ("консертда", "концертда"), ("сирк", "цирк"), ("сентнер", "центнер"),
+    ("патсиент", "пациент"), ("милитсия", "милиция"), ("Операция", None), ("оператсия", "операция"),
+    # right as they are
+    ("альбом", None), ("акция", None), ("китоб", None), ("нефтни", None), ("кетса", None), ("ҳаётсиз", None), ("объект", None), ("сана", None),
+    ("мўъжиза", None), ("маъно", None), ("эълон", None), ("сентябрда", None),
+    # an abbreviation, a heading, too short, not a word in Cyrillic
+    ("АТС", None), ("АТСнинг", None), ("АЛБОМ", None), ("ат", None), ("", None), ("albom", None), ("албoм", None), ("албом-китоб", None),
+    ("албом ", None), ("албом1", None), ("їдпатсиент", None),
+    # Russian, and what the letters do not tell
+    ("производятся", None), ("Братск", None), ("гигантская", None), ("отсутствие", None), ("соответствия", None),
+    ("електр", None), ("обьект", None), ("обект", None),
+])
+def test_cyrillic_spelling(word, right):
+    assert cyrillic_spelling(word) == right
+    if right is not None:
+        assert cyrillic_spelling(right) is None
+
+
+def test_cyrillic_spelling_adds_letters_only():
+    """On all the words of the table of stems with those letters left out."""
+    from akademtranslit import to_cyrillic
+    from akademtranslit.lexicon_data import ENTRIES
+
+    done = 0
+    for entry in ENTRIES.splitlines():
+        right = to_cyrillic(entry.split()[0].rstrip("+"))
+        for wrong in {right.replace("ь", ""), right.replace("ц", "с"), right.replace("ц", "тс")}:
+            found = cyrillic_spelling(wrong)
+            if found is None:
+                continue
+            done += 1
+            assert len(wrong) >= 3 and spelling._as_said(found) == spelling._as_said(wrong)
+            assert all(found.count(letter) >= wrong.count(letter) for letter in "ьъцэ")
+    assert done > 1000
+
+
+def test_cyrillic_spelling_takes_a_str():
+    for word in (None, 5, b"xafta"):
+        with pytest.raises(TypeError):
+            cyrillic_spelling(word)
+
+
+# --- the time (0.14.0) --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("piece", ["a", "xh", "ʼ", "gʻ", "sh", "yabdi", "ayap", "kitop", "lar", "siz", "ingizlar"])
+def test_the_new_functions_are_linear(piece):
+    """A long word is not looked into; and a text of many words takes as long as its words."""
+    mistakes = dict(MISTAKES, **{"a": "b"})
+
+    def both(text):
+        assert suggest_near(text, NEAR) == []
+        suggest_spelling(text, NEAR, mistakes=mistakes)
+        apply_spelling(text[:60] + " " + text, NEAR, mistakes=mistakes)
+
+    linear(lambda n: (piece * n)[:n], both, 50_000)
+
+
+@pytest.mark.parametrize("piece", ["албом", "тс", "ь", "ц", "аксия", "е", "ъь", "лар"])
+def test_cyrillic_spelling_is_linear(piece):
+    linear(lambda n: (piece * n)[:n], cyrillic_spelling, 20_000)
 
 
 def test_the_module_and_the_package_export_the_same_names():

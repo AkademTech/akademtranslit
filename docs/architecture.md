@@ -150,10 +150,25 @@ module imports it. `tests/test_privacy.py` pins both.
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
   `_settings`), `rules` (`_WORD_RE`, `word_class`, `canonicalize_marks`,
-  `foreign_word`, `STEM_SUFFIXES`), `tables` and `unicodedata`;
-  `WordList.from_file` reads the lines it is given (an open text file or
-  any iterable), and `Suggestion` and `Change` are immutable records
-  (`_Record`, with `__slots__`) rather than dataclasses.
+  `foreign_word`, `STEM_SUFFIXES`), `forms` (`_heads`), `tables` and
+  `unicodedata`; `WordList.from_file` reads the lines it is given (an open text
+  file or any iterable), and `Suggestion` and `Change` are immutable records
+  (`_Record`, with `__slots__`) rather than dataclasses. Since 0.14.0:
+  - `mistakes`, the caller's table. `_corrected` finds the wrong stem of a word
+    with the grammar of `forms`, puts the right one in its place, and gives the
+    word only if it is a form of the right stem by the same grammar. The library
+    has no such table and is not to get one: which mistakes are made depends on
+    the texts.
+  - `suggest_near`. `_near` makes the spellings that are one mistake away, in
+    four lists from the likeliest kind to the least, and the word list is asked
+    about each list whole, until there are enough. `_reading` is `known` with
+    the verbs of `forms`; the number of letters it leaves to the suffixes sorts
+    what is found in one list. A missing consonant is not tried: it would be some
+    20 more spellings for each place in the word. `Budget` counts the questions,
+    so the work has a limit that does not depend on the speed of the computer.
+  - `cyrillic_spelling`, a word converted into Latin and back with the table of
+    stems. `_as_said` compares the two without the four letters, and nothing but
+    more of them is let through.
 - `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
   has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
   each state, with the suffixes that may follow and the state each leads to;
@@ -894,7 +909,7 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 49 names in `__all__` in `__init__.py`, the 11 in
+- The public API is the 52 names in `__all__` in `__init__.py`, the 11 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
 - `golden/` holds the output of the public functions on 1441 fixed inputs,
@@ -970,7 +985,8 @@ run and no install is needed.
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
-  (`WordList`, `suggest_spelling`); `test_forms.py` (`stems` and `is_form` on
+  (`WordList`, `suggest_spelling`; 0.14.0: `mistakes`, `suggest_near`,
+  `cyrillic_spelling`); `test_forms.py` (`stems` and `is_form` on
   the words of `form_samples.py`, and that the grammar is whole).
 - Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
   texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool
@@ -1065,7 +1081,7 @@ it, and `convert`, `toCyrillic`, `validate` and `validateCounts` take it as
 `options.lexicon`.
 The JS tests that compare with Python's output pass it, since Python uses it
 by default; `options-<version>.json` holds Python's `lexicon=False` output,
-which the port gives without it. The spelling suggestions of 0.5.0
+which the port gives without it. The spelling suggestions of 0.5.0 and 0.14.0
 (`spelling.py`) are not ported: `js/test/api.test.js` lists their names as
 Python only.
 

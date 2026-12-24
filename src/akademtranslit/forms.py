@@ -22,7 +22,9 @@ plural, the possessives, the cases, the predicate, the comparative, and every
 form of a verb, its voices, participles and nouns of action with them, and
 since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
 ``kelaveradi``, ``topgandi``, ``borarkan``), in their literary spelling: not
-``topvordi``, nor ``oʻqiolmadi``. With
+``topvordi``, nor ``oʻqiolmadi``; since 0.14.0 the plural of address too
+(``yozasizlar``, ``yozdingizlar``). The imperative without a suffix is not
+read: ``yoz`` is also the summer, and ``yozma`` mostly an adjective. With
 ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
 (``xam`` + ``kor``), so they are for linking words, not for checking them.
@@ -63,8 +65,8 @@ GRAMMAR = """
 @possessive im/m>Q ing/ng>Q i/si>Q imiz/miz>Q ingiz/ngiz>Q
 @case ning>K ni>K niki>B Ga>C da>D dan>C Gacha>C
 @tail dir>E dirlar>E mi>M Gina>F dek>E day>E chalik>E man>E san>E miz>E
-@person man>S san>S miz>S siz>S
-@past m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E oq/yoq>E
+@person man>S san>S miz>S siz>S sizlar>S
+@past m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E ki>E oq/yoq>E
 @before im/m>MQ ing/ng>MQ i/si>MQ imiz/miz>MQ ingiz/ngiz>MQ
 @voice il/l in/n ish/sh tir/t dir/-
 @tense ib/b>IB ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP di>DI Gan>PT sa>SA sin>SI ar/r>AR mas>MS
@@ -83,7 +85,7 @@ C @tail siz>E oq/yoq>E
 D gi>GI lik>GI lig>L @tail siz>E oq/yoq>E
 B lar>P @case @tail
 F @possessive @case dir>E mi>M
-M man>E san>E miz>E siz>E
+M man>E san>E miz>E siz>E sizlar>E
 E
 
 U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F
@@ -120,7 +122,7 @@ AY di>AD digan>PT @person
 AO di>AD digan>PT @person
 AD lar>S mi>E mikan>E ki>E oq/yoq>E
 DI @past mikan>E
-SA m>S ng>S k>S ngiz>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
+SA m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
 SI lar>S mi>E ki>E
 IB @person di>S dilar>S mi>E oq>E
 AR di>DI kan>EK @was @person lar>S dir>S mi>E ki>E
@@ -128,7 +130,7 @@ MS dan>O2 di>DI kan>EK @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
 EK @person lar>S
 MQ dan>E
 PR @person lar>S dir>S mi>E ki>E
-PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
+PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E sizlar>E ki>E cha>E
 YP @person ti>YT
 YT lar>S mi>E mikan>E ki>E
 GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ

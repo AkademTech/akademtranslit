@@ -7133,6 +7133,7 @@
   }
  },
  "all": [
+  "Budget",
   "CYRILLIC",
   "CYRILLIC_ALPHABET",
   "Change",
@@ -7156,6 +7157,7 @@
   "convert_detailed",
   "convert_name",
   "cyrillic_language",
+  "cyrillic_spelling",
   "detect_script",
   "english_spans",
   "fold_cyrillic",
@@ -7174,6 +7176,7 @@
   "segments",
   "sort_key",
   "stems",
+  "suggest_near",
   "suggest_spelling",
   "syllables",
   "tag_for_script",

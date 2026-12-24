@@ -1411,14 +1411,19 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
   `borarkan`), and `topuvdi`, `topmovdi`. Only in the literary spelling:
   `topvordi`, `boʻvotti`, `topalmadim` and `oʻqiolmadi` are forms of nothing.
+- The plural of address, `-sizlar` and `-ngizlar`, is read since 0.14.0:
+  `yozasizlar`, `yozdingizlar`, `yozgansizlar` are forms of `yozmoq`. After a
+  noun it is not: `bolasizlar` are most often those without a child.
 - What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
   a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
   `dohiysi`, `obroʻyi`. What only some words take is a closed list in
   `forms.py`: numerals (`beshov`, `ikkinchi`), words of time and place
   (`kuzgi`, `ichki`), the causatives of single verbs (`koʻrsatmoq`).
 - A particle that the rules write with a hyphen is read with it only:
-  `keldi-ku` is a form of `kelmoq`, `keldiku` is not. Nor is `yozma`, which
-  is mostly an adjective.
+  `keldi-ku` is a form of `kelmoq`, `keldiku` is not.
+- The imperative without a suffix is not read: `yoz` is also a word of its own
+  (summer), as many bare stems are, and `yozma` is mostly an adjective.
+  `yozing` and `yozsin` are forms of `yozmoq`.
 - **The search key does not change.** `normalize` reads no suffixes:
   `normalize("kitoblar")` is not `normalize("kitob")`. To find the forms of a
   word, index the stems beside the key.
@@ -1554,7 +1559,7 @@ it yours as a `WordList`.
   `len()` and `in` work. `known(word)` is true for a word of the list, and
   for one that begins with a word of the list of three letters or more
   followed only by Uzbek suffixes (`kitoblar`).
-- **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5)`**
+- **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5, mistakes=None)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
   not one with a Cyrillic or a 2026 letter, a digit beside it, or a letter
@@ -1573,6 +1578,62 @@ it yours as a `WordList`.
   and returns the text and a list of `Change(start, end, old, new, rule)`,
   in the order of the text; a word with two suggestions or more is left as
   it is.
+
+**Your own table of mistakes.** `mistakes` is a dict of the wrong spellings you
+know, each with the right one (0.14.0); the library has none. A word of the
+table is suggested as the table says, and so is a word that the list does not
+know whose stem is in it, with its suffixes. The rule is then `mistake`. A verb
+is in the table as its `-moq` word.
+
+```python
+>>> mistakes = {"kitop": "kitob", "qishlok": "qishloq", "oʻqmoq": "oʻqimoq"}
+>>> suggest_spelling("Kitoplar", words, mistakes=mistakes)
+[Suggestion(start=0, end=8, word='Kitoplar', suggestions=('Kitoblar',), rules=('mistake',))]
+>>> apply_spelling("qishlokka kitop, taqib, oʻqdi", words, mistakes=mistakes)[0]
+'qishloqqa kitob, taʼqib, oʻqidi'
+
+```
+
+**A word near an unknown one.** `suggest_near(word, words, *, most=3,
+budget=None)` gives the spellings the list knows that differ from one word by
+one mistake, the likeliest first (0.14.0): `x` for `h`; a consonant once for
+twice, `e` for `ye`, `s` for `ts`, a tutuq left out; letters whose sounds are
+near (`k` and `q`, `b` and `p`, `o` and `a`), a vowel left out; a letter too
+many, or two that changed places. A word the list knows, itself or by its stem
+as `stems` reads it, has none; nor has a word of another orthography or with a
+letter Uzbek does not have. A consonant that is missing and is not one of a pair
+is not looked for, nor are two mistakes.
+
+```python
+>>> from akademtranslit import Budget, suggest_near
+>>> words = WordList(["hafta", "mutaxassis", "universitet", "kitob", "kelmoq"])
+>>> [suggest_near(word, words) for word in ("Xaftada", "mutaxasis", "universtet", "kelyabdi", "kitob")]
+[['Haftada'], ['mutaxassis'], ['universitet'], ['kelyapti'], []]
+
+```
+
+A word takes about 1 ms with a list of 87,000 words. For a whole text give all
+its calls one `Budget(n)`: it counts the spellings that the list is asked about,
+up to about 100 for a word, and when it runs out the answers are empty.
+
+**A word in Cyrillic.** `cyrillic_spelling(word)` gives a word that lacks a
+`ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
+library cannot tell to be wrong (0.14.0). It needs no list: it knows the
+loanwords of the
+[table of stems](#words-the-letters-cannot-tell-the-table-of-stems-040).
+
+```python
+>>> from akademtranslit import cyrillic_spelling
+>>> [cyrillic_spelling(word) for word in ("албом", "Аксия", "патсиентлар", "альбом", "АТС")]
+['альбом', 'Акция', 'пациентлар', None, None]
+
+```
+
+It adds those letters and changes nothing else, so `обьект` (for `объект`) is
+`None`. So is a word with a capital after its first letter, which may be an
+abbreviation: give the words of a heading in lowercase. A word with `тс` that is
+two parts of a compound, or an abbreviation in lowercase, can be read wrong
+(`соатсозлик`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without

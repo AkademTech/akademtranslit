@@ -69,9 +69,19 @@ const NAMES = {
 };
 
 // The names of Python's __all__ that the port does not have: the spelling
-// suggestions of 0.5.0 (akademtranslit.spelling) are Python only. Since 0.9.0
-// the port has russian_spans and convert_detailed with Word and REASONS (0.8.0).
-const PYTHON_ONLY = new Set(["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]);
+// suggestions of 0.5.0 and 0.14.0 (akademtranslit.spelling) are Python only.
+// Since 0.9.0 the port has russian_spans and convert_detailed with Word and
+// REASONS (0.8.0).
+const PYTHON_ONLY = new Set([
+  "Budget",
+  "Change",
+  "Suggestion",
+  "WordList",
+  "apply_spelling",
+  "cyrillic_spelling",
+  "suggest_near",
+  "suggest_spelling",
+]);
 // Those that are a module of their own, akademtranslit/forms (0.12.0).
 const OWN_MODULE = new Set(["is_form", "stems"]);
 

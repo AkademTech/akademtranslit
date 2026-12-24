@@ -203,6 +203,7 @@ import { isForm, stems } from "./akademtranslit/js/src/forms.js";
 stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
 stems("bordik", new Set(["bormoq"])); // ["bormoq"]: a verb is in the list as its -moq word
 stems("borolmadi", new Set(["bormoq"])); // ["bormoq"] (0.13.0)
+stems("bordingizlar", new Set(["bormoq"])); // ["bormoq"] (0.14.0)
 stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```
@@ -216,9 +217,10 @@ docstrings and its [README](../README.md); the port does the same.
 
 ## The API, from Python
 
-The exports are Python's `__all__`, but the spelling suggestions of 0.5.0
-(`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling`),
-which are Python only, and nothing else (`test/api.test.js`):
+The exports are Python's `__all__`, but the spelling suggestions
+(`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling` of
+0.5.0; `Budget`, `suggest_near`, `cyrillic_spelling` of 0.14.0), which are
+Python only, and nothing else (`test/api.test.js`):
 
 - functions in camelCase: `convert`, `convertDetailed`, `convertName`, `toCyrillic`,
   `toLatin`, `toAscii`, `normalize`, `normalizeApostrophes`,
