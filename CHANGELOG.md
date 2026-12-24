@@ -80,6 +80,9 @@ for TeX and LibreOffice. `convert_name` writes the `ь` of Russian names, and
 - `stems` and `is_form`: a verb has to be in the list as its `-moq` word.
   `bordik` is found with `{"bormoq"}`, and not with `{"bor"}`.
 - The architecture document names every module, port file and tool.
+- `js/README.md`: the port needs Chrome 92, Firefox 90 or Safari 16.4. It said
+  Chrome 85 and Firefox 78, too low for `Array.prototype.at` and private class
+  fields, which earlier releases use too.
 
 ### Tests
 

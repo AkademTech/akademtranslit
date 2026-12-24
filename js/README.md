@@ -301,8 +301,9 @@ the RegExp flags `i` and `u` and spell out the letters where Python's
 
 `src/` has only relative `.js` imports and no Node built-ins
 (`test/api.test.js` checks it), so it runs as is in a module Worker. It needs
-RegExp lookbehind and `\p{…}`, `String.prototype.replaceAll` and `??`:
-Chrome 85, Firefox 78, Safari 16.4 or later. Documents need more (see
+RegExp lookbehind and `\p{…}`, `Array.prototype.at`, private class fields and
+`??=`: Chrome 92, Firefox 90, Safari 16.4 or later. (Until 0.13.0 this said Chrome
+85 and Firefox 78, which was too low.) Documents need more (see
 "Documents" above).
 
 ## Speed
