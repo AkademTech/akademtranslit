@@ -17,7 +17,7 @@ import pytest
 import akademtranslit
 from akademtranslit import RULES_VERSION, __version__
 from akademtranslit.cli import main
-from akademtranslit.documents import convert_document
+from akademtranslit.documents import convert_document, document_texts
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -468,6 +468,43 @@ def test_document_errors(run, document, tmp_path):
     code, _, err = run(["document", document("Тошкент"), str(out), "--to", "klingon"])
     assert code == 2 and "argument --to: unknown orthography: 'klingon'" in err
     assert not out.exists()
+
+
+# --- texts (0.14.0) -----------------------------------------------------------------
+
+
+def test_texts(run, document):
+    """A line for each paragraph; nothing is written but standard output."""
+    source = document("Тошкент  шаҳри", "", "xafta\u00a0kuni ", "1991")
+    before = Path(source).read_bytes()
+    assert run(["texts", source]) == (0, "Тошкент шаҳри\nxafta\u00a0kuni\n", "")
+    code, out, err = run(["texts", source, "--json"])
+    assert (code, err) == (0, "") and json.loads(out) == ["Тошкент  шаҳри", "xafta\u00a0kuni "]
+    assert json.loads(out) == document_texts(before) and Path(source).read_bytes() == before
+
+
+def test_texts_of_a_file_told_by_its_name(run, tmp_path):
+    """A line end, a control character and U+2028 in a text do not make a line of their own."""
+    page = tmp_path / "in.HTML"
+    page.write_bytes("<p>Birinchi\n  qator<br>ikkinchi\x1b[2J\u2028uchinchi</p><p>Yangi xafta".encode("utf-8"))
+    assert run(["texts", str(page)]) == (0, "Birinchi qator ikkinchi [2J uchinchi\nYangi xafta\n", "")
+    messages = tmp_path / "in.json"
+    messages.write_bytes(b'{"a": "xafta\\n\\ud800 kuni", "b": 1}')
+    assert run(["texts", str(messages)]) == (0, "xafta \ufffc kuni\n", "")
+    messages.write_bytes(b"[1]")
+    assert run(["texts", str(messages)]) == (0, "", "") and run(["texts", str(messages), "--json"]) == (0, "[]\n", "")
+
+
+def test_texts_errors(run, document, tmp_path):
+    code, out, err = run(["texts", str(tmp_path / "no.docx")])
+    assert (code, out) == (2, "") and "cannot read" in err
+    text = tmp_path / "in.txt"
+    text.write_bytes(b"xafta")
+    code, out, err = run(["texts", str(text)])
+    assert (code, out) == (2, "") and f"cannot read {text} as a document: not-a-document: not a DOCX" in err
+    code, out, err = run(["texts", document("&\x1b[2J;", name="bad.docx")])
+    assert (code, out) == (2, "") and "damaged: word/document.xml: " in err and "\x1b" not in err
+    assert run(["texts"])[0] == 2
 
 
 # --- errors -----------------------------------------------------------------------

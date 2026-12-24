@@ -1,6 +1,7 @@
 // DOCX, PPTX, ODT and ODP documents converted (0.11.0), and XLSX, ODS, EPUB,
-// HTML, subtitles and files of translations (0.12.0). A port of
-// src/akademtranslit/documents.py; the docstrings there are the documentation.
+// HTML, subtitles and files of translations (0.12.0); their texts read, and
+// words in them replaced (0.14.0). A port of src/akademtranslit/documents.py;
+// the docstrings there are the documentation.
 //
 // An entry of its own, "akademtranslit/documents": index.js does not load it.
 
@@ -12,7 +13,8 @@ import { CONTENT_TYPES, Conversion, MANIFEST, ODF, OOXML, Part, RELATIONS, inPar
 import { Sheet, Workbook, recalculate, workbookTables } from "./spreadsheets.js";
 import { LATIN_2026 } from "./tables.js";
 import { textFile } from "./texts.js";
-import { readOptions, repr, typeName } from "./unicode.js";
+import { readOptions, repr, requireArgument, typeName } from "./unicode.js";
+import { Reading, Replacement, readReplacements } from "./words.js";
 
 export { DocumentError, MAX_ENTRIES };
 
@@ -406,6 +408,10 @@ async function converted(entries, limit, conversion, inner = false) {
     if (kind.format === "xlsx" && book.formulas && parts.has(kind.main)) recalculate(parts.get(kind.main));
     warnings.push(...book.warnings(book.hasNotes() ? await sheetsOf(kind, book, names) : new Map()));
   }
+  if (conversion.collects && !inner) {
+    const texts = [...parts.values()].flatMap(inOrder);
+    conversion.texts = book === null ? texts : [...new Set(texts)]; // a text of a workbook is one, however many cells have it
+  }
   const changed = new Map();
   if ([...parts.values()].some((part) => part.changes.length) || [...files.values()].some((data) => data !== null)) {
     for (const name of names.keys()) {
@@ -420,12 +426,16 @@ async function converted(entries, limit, conversion, inner = false) {
   return { kind, changed, warnings };
 }
 
+/** The texts of a part, in the order in which they begin: a paragraph ends after the text box that is in it. */
+const inOrder = (part) => [...part.texts].sort((a, b) => a[0] - b[0]).map(([, text]) => text);
+
 /** The bytes of a text file converted: those given when no text changes. */
 function convertedText(format, bytes, limit, conversion) {
   if (bytes.length > limit) throw new DocumentError("too-large", `${bytes.length} bytes; at most ${limit}`);
   const text = decoded(bytes);
   if (text === null) throw new DocumentError("not-utf-8", "the file is not UTF-8");
   const part = format === "html" ? htmlPage(text, conversion) : textFile(format, text, conversion);
+  if (conversion.collects) conversion.texts = inOrder(part);
   return part.changes.length ? new TextEncoder().encode(part.result()) : bytes;
 }
 
@@ -463,7 +473,30 @@ export async function documentFormat(data) {
   }
 }
 
+/**
+ * {data, format, parts, warnings}, a promise: the new bytes, the names of the
+ * parts that changed. What every function that reads a document does.
+ */
+async function run(data, conversion, maxUnpacked, format) {
+  const limit = readLimit(maxUnpacked);
+  if (format !== null && !FORMATS.includes(format)) {
+    throw new RangeError(`unknown format: ${repr(format)}; the formats are ${FORMATS.join(", ")}`);
+  }
+  const bytes = bytesOf(data);
+  if (TEXT_FORMATS.includes(format)) {
+    return { data: convertedText(format, bytes, limit, conversion), format, parts: [], warnings: [] };
+  }
+  const entries = readArchive(bytes, limit);
+  const { kind, changed, warnings } = await converted(entries, limit, conversion);
+  if (format !== null && format !== kind.format) {
+    throw new DocumentError("unsupported-format", `the file is ${kind.format}, not ${format}`);
+  }
+  const made = changed.size ? await writeArchive(entries, changed) : bytes;
+  return { data: made, format: kind.format, parts: [...changed.keys()], warnings };
+}
+
 const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates", "maxUnpacked", "format"];
+const READING_OPTIONS = ["maxUnpacked", "format"];
 
 /**
  * Convert ``data``, a Uint8Array with a DOCX, PPTX, XLSX, ODT, ODP, ODS
@@ -481,35 +514,54 @@ export async function convertDocument(data, source = "auto", target = LATIN_2026
     ...others
   } = readOptions(options, OPTIONS, "convertDocument");
   const conversion = new Conversion(readArguments(source, target, { ...others, skipEnglish }, "convertDocument"));
-  const limit = readLimit(maxUnpacked);
-  if (format !== null && !FORMATS.includes(format)) {
-    throw new RangeError(`unknown format: ${repr(format)}; the formats are ${FORMATS.join(", ")}`);
-  }
-  const bytes = bytesOf(data);
-  let found = format;
-  let made = bytes;
-  let changed = new Map();
-  let warnings = [];
-  if (TEXT_FORMATS.includes(format)) {
-    made = convertedText(format, bytes, limit, conversion);
-  } else {
-    const entries = readArchive(bytes, limit);
-    let kind;
-    ({ kind, changed, warnings } = await converted(entries, limit, conversion));
-    if (format !== null && format !== kind.format) {
-      throw new DocumentError("unsupported-format", `the file is ${kind.format}, not ${format}`);
-    }
-    found = kind.format;
-    if (changed.size) made = await writeArchive(entries, changed);
-  }
+  const made = await run(data, conversion, maxUnpacked, format);
   const report = {
-    format: found,
-    parts: [...changed.keys()],
+    format: made.format,
+    parts: made.parts,
     paragraphs: conversion.paragraphs,
     words: conversion.words,
     changed: conversion.changed,
     ambiguous: Object.fromEntries(conversion.ambiguous),
-    warnings,
+    warnings: made.warnings,
   };
-  return { data: made, report };
+  return { data: made.data, report };
+}
+
+/**
+ * A promise of the paragraphs of a document, strings in the order of the file,
+ * as convertDocument() reads them (0.14.0; Python's document_texts): each text
+ * with a word in it, whole however many runs it is cut into, once where
+ * convertDocument() counts it once. Not what is marked as deleted, nor
+ * instructions of fields or formulas. ``options``: format and maxUnpacked, as
+ * for convertDocument().
+ */
+export async function documentTexts(data, options = undefined) {
+  const { maxUnpacked = MAX_UNPACKED, format = null } = readOptions(options, READING_OPTIONS, "documentTexts");
+  const reading = new Reading();
+  await run(data, reading, maxUnpacked, format);
+  return reading.texts;
+}
+
+/**
+ * Write one word for another in a document: a promise of {data, report}
+ * (0.14.0; Python's replace_in_document, whose docstring says what is replaced
+ * and what report has). ``words`` is an object, word -> what to write for it. A
+ * word is replaced where it stands whole and in this spelling, capitals and
+ * apostrophes included, outside protected spans; the rest of the file stays
+ * byte for byte, its language tags too. ``options``: format and maxUnpacked.
+ */
+export async function replaceInDocument(data, words, options = undefined) {
+  const { maxUnpacked = MAX_UNPACKED, format = null } = readOptions(options, READING_OPTIONS, "replaceInDocument");
+  const replacement = new Replacement(readReplacements(requireArgument(words, "words", "replaceInDocument")));
+  const made = await run(data, replacement, maxUnpacked, format);
+  const report = {
+    format: made.format,
+    parts: made.parts,
+    paragraphs: replacement.paragraphs,
+    words: replacement.words,
+    changed: replacement.changed,
+    replaced: Object.fromEntries(replacement.replaced),
+    warnings: made.warnings,
+  };
+  return { data: made.data, report };
 }

@@ -276,7 +276,7 @@ class _Page(_Part):
 
     def flush(self) -> None:
         """The paragraph ends."""
-        self.convert(self.blocks[-1].deleted)
+        self.convert(self.blocks[-1].deleted, True)
         self.convert(self.blocks[-1].main)
 
     def between(self, text: str) -> None:

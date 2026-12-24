@@ -18,7 +18,7 @@ import { lexicon } from "../src/lexicon.js";
 import { Part } from "../src/parts.js";
 import { cpuTime, linear, readFixture } from "./support.js";
 
-const { DocumentError, convertDocument, documentFormat } = documents;
+const { DocumentError, convertDocument, documentFormat, documentTexts, replaceInDocument } = documents;
 
 const version = lib.VERSION.replaceAll(".", "\\.");
 const { cases, texts } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
@@ -195,6 +195,144 @@ for (const { id, format, target, text, converted, report, error } of texts) {
   });
 }
 
+// --- the texts read, and words replaced (0.14.0), against Python -----------------------------------------
+
+for (const item of good) {
+  test(`${item.id}: Python's texts, and its words replaced`, async () => {
+    const archive = zip(item.parts);
+    const { words, texts: expected, changed: written, report } = item.replaced;
+    assert.deepEqual(await documentTexts(archive), expected);
+    const made = await replaceInDocument(archive, words);
+    assert.equal(JSON.stringify(made.report), JSON.stringify(report));
+    const before = unzip(archive);
+    const after = unzip(made.data);
+    assert.deepEqual(after.map((entry) => entry.name), before.map((entry) => entry.name));
+    after.forEach((entry, n) => {
+      const text = written[entry.name];
+      if (text === undefined) assert.deepEqual(entry.packed, before[n].packed, entry.name);
+      else if (typeof text === "string") assert.equal(decoder.decode(entry.data), text, entry.name);
+      else assert.deepEqual(unzip(entry.data).map((one) => [one.name, decoder.decode(one.data)]), Object.entries(text), entry.name);
+    });
+    assert.deepEqual((await replaceInDocument(archive, {})).data, archive);
+  });
+}
+
+for (const { id, format, text, error, replaced } of texts) {
+  test(`${format} ${id}: Python's texts, and its words replaced`, async () => {
+    const data = encoder.encode(text);
+    if (error !== undefined) {
+      for (const promise of [documentTexts(data, { format }), replaceInDocument(data, { а: "б" }, { format })]) {
+        await assert.rejects(promise, (found) => {
+          assert.deepEqual({ code: found.code, message: found.message }, error);
+          return found instanceof DocumentError;
+        });
+      }
+      return;
+    }
+    assert.deepEqual(await documentTexts(data, { format }), replaced.texts);
+    const made = await replaceInDocument(data, replaced.words, { format });
+    assert.equal(decoder.decode(made.data), replaced.changed);
+    assert.equal(JSON.stringify(made.report), JSON.stringify(replaced.report));
+    assert.deepEqual((await replaceInDocument(data, {}, { format })).data, data);
+  });
+}
+
+test("the samples that convertDocument refuses: the same code and message", async () => {
+  for (const item of cases.filter(({ error }) => error !== undefined)) {
+    // max_unpacked is the one option of a sample that these functions have too.
+    const { maxUnpacked } = optionsOf(item);
+    const archive = zip(item.parts);
+    for (const promise of [documentTexts(archive, { maxUnpacked }), replaceInDocument(archive, { а: "б" }, { maxUnpacked })]) {
+      await assert.rejects(promise, (error) => {
+        assert.deepEqual({ code: error.code, message: error.message }, item.error, item.id);
+        return error instanceof DocumentError;
+      });
+    }
+  }
+});
+
+const replacedIn = async (html, words) => {
+  const { data, report } = await replaceInDocument(encoder.encode(html), words, { format: "html" });
+  return [decoder.decode(data), report.replaced];
+};
+
+test("a word is replaced where it stands whole, in this spelling, outside protected spans", async () => {
+  const words = { xafta: "hafta" };
+  assert.deepEqual(await replacedIn("<p>xafta Xafta xaftalik xafta-xafta «xafta» xafta.</p>", words), [
+    "<p>hafta Xafta xaftalik hafta-hafta «hafta» hafta.</p>", { xafta: 5 },
+  ]);
+  for (const text of [
+    "xafta2", "2xafta", "xafta_a", "a_xafta", "xafta\u0301", "xafta\u{10400}", "\u{10400}xafta", "\u{1D7CE}xafta", "xafta\u00ADlik", "a\u200Dxafta",
+    "https://xafta.uz/xafta", "a@xafta.uz", "o\u2018xafta",
+  ]) {
+    assert.deepEqual(await replacedIn(`<p>${text}</p>`, words), [`<p>${text}</p>`, {}], text);
+  }
+  assert.equal((await replacedIn("<p>\u{1F600}xafta\u{1F600} \u00ADxafta\u00AD</p>", words))[0], "<p>\u{1F600}hafta\u{1F600} \u00ADhafta\u00AD</p>");
+  assert.equal((await replacedIn("<p>‘xafta’</p>", words))[0], "<p>‘hafta’</p>");
+  // Each word is looked at once; all three orthographies; one that stays is no change.
+  assert.equal((await replacedIn("<p>bir ikki хафта şahar</p>", { bir: "ikki", ikki: "bir", хафта: "ҳафта", şahar: "şahr" }))[0], "<p>ikki bir ҳафта şahr</p>");
+  assert.deepEqual(await replacedIn("<p>xafta</p>", { xafta: "xafta" }), ["<p>xafta</p>", {}]);
+  // Over elements: the letters that are the same stay where they are.
+  assert.equal((await replacedIn("<p><b>xaf</b><i>ta</i></p>", words))[0], "<p><b>haf</b><i>ta</i></p>");
+});
+
+test("words: an object of strings that are not empty", async () => {
+  const data = encoder.encode("<p>xafta</p>");
+  const refused = (words, type) => assert.rejects(replaceInDocument(data, words, { format: "html" }), (error) => error instanceof type && !(error instanceof DocumentError));
+  for (const words of [undefined, null, "xafta", 1, ["xafta"], new Map([["xafta", "hafta"]]), new Date(0), { xafta: 1 }, { xafta: null }, { xafta: ["a"] }]) {
+    await refused(words, TypeError);
+  }
+  for (const words of [{ "": "a" }, { " ": "a" }, { xafta: "" }, { xafta: "\u00A0" }, { xafta: "a\nb" }, { xafta: "a\0" }, { xafta: "\uD800" }, { xafta: "a\u2028" }, { xafta: "\uFFFF" }]) {
+    await refused(words, RangeError);
+  }
+  const bare = Object.assign(Object.create(null), { xafta: "hafta" });
+  assert.deepEqual((await replaceInDocument(data, bare, { format: "html" })).report.replaced, { xafta: 1 });
+  // A name that every object has is a word as any other.
+  assert.deepEqual(await replacedIn("<p>constructor toString</p>", { a: "b" }), ["<p>constructor toString</p>", {}]);
+  assert.deepEqual(await replacedIn("<p>constructor</p>", { constructor: "yasovchi" }), ["<p>yasovchi</p>", { constructor: 1 }]);
+});
+
+test("the options of documentTexts and replaceInDocument: format and maxUnpacked", async () => {
+  const data = encoder.encode("<p>xafta</p>");
+  for (const call of [(...args) => documentTexts(...args), (file, options) => replaceInDocument(file, { xafta: "hafta" }, options)]) {
+    await assert.rejects(call(data), (error) => error.code === "not-a-document");
+    await assert.rejects(call(data, { format: "html", maxUnpacked: 5 }), (error) => error.code === "too-large");
+    await assert.rejects(call(data, { format: "htm" }), RangeError);
+    await assert.rejects(call(data, { format: "html", lexicon }), TypeError);
+    await assert.rejects(call(data, { format: "html", maxUnpacked: "5" }), TypeError);
+    await assert.rejects(call("<p>xafta</p>", { format: "html" }), TypeError);
+  }
+});
+
+test("words cut at random over runs: the runs join to the text with its words replaced", async () => {
+  const next = random(1225);
+  const alphabet = Array.from("abdeхйў-");
+  const lines = Array.from({ length: 1500 }, () =>
+    Array.from({ length: 1 + Math.floor(next() * 14) }, () => (next() < 0.25 ? " " : alphabet[Math.floor(next() * alphabet.length)])).join(""));
+  const cut = lines.map((text) => {
+    const pieces = [""];
+    for (const ch of text) {
+      if (pieces.at(-1) && next() < 0.5) pieces.push("");
+      pieces[pieces.length - 1] += ch;
+    }
+    return pieces;
+  });
+  const words = {};
+  for (const line of lines) {
+    for (const word of line.split(/[ -]+/u)) {
+      if (word && next() < 0.7) words[word] = ["ab", word.slice(1) || "q", `${word}lar`, `x${word}`, "bdeў"][Math.floor(next() * 5)];
+    }
+  }
+  const archive = zip(docx(cut.map((pieces) => p(...pieces)).join("")));
+  const { data } = await replaceInDocument(archive, words);
+  const after = paragraphs(data);
+  assert.equal(after.length, cut.length);
+  after.forEach((found, n) => {
+    assert.equal(found.length, cut[n].length);
+    assert.equal(found.join(""), lines[n].replace(/[^ -]+/gu, (word) => (Object.hasOwn(words, word) ? words[word] : word)), lines[n]);
+  });
+});
+
 // --- a paragraph is converted whole --------------------------------------------------------------
 
 const DOCX = byId.get("docx-same").parts;
@@ -370,6 +508,7 @@ test("the names of references: those of pages.py", async () => {
 test("the exports of akademtranslit/documents, and their declarations", () => {
   assert.deepEqual(Object.keys(documents).sort(), [
     "DocumentError", "FORMATS", "MAX_ENTRIES", "MAX_UNPACKED", "TEXT_FORMATS", "WARNINGS", "convertDocument", "documentFormat",
+    "documentTexts", "replaceInDocument",
   ]);
   const dts = readFileSync(new URL("../src/documents.d.ts", import.meta.url), "utf8");
   for (const name of Object.keys(documents)) {
@@ -397,7 +536,7 @@ test("index.js does not load the documents", () => {
   };
   visit("index.js");
   assert.ok(seen.has("convert.js"));
-  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "texts.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
+  for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "texts.js", "words.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
 });
 
 test("arguments: convert()'s, skipEnglish true unless given, maxUnpacked", async () => {

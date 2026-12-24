@@ -12,10 +12,11 @@
     akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
     akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                              [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
+    akademtranslit texts     IN [--json]
 
-Each command but ``document`` reads ``FILE``, or standard input when it is
-``-`` or not given, as UTF-8, and writes UTF-8 to standard output; line ends
-come out as they went in. Nothing else is read or written. ``SCRIPT`` is one
+Each command but ``document`` and ``texts`` reads ``FILE``, or standard input
+when it is ``-`` or not given, as UTF-8, and writes UTF-8 to standard output;
+line ends come out as they went in. Nothing else is read or written. ``SCRIPT`` is one
 of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 
 * ``convert`` writes :func:`~akademtranslit.convert` of the text (``--from``
@@ -48,12 +49,16 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
   one that is ``IN`` is always an error. English passages are kept unless
   ``--no-skip-english`` is given. The format, the numbers of words, the
   ambiguous words and the warnings go to standard error.
+* ``texts`` (0.14.0) writes :func:`~akademtranslit.documents.document_texts` of
+  a document, which is read as by ``document``, to standard output: a line for
+  each paragraph, with one space for each run of spaces, line ends and control
+  characters in it. ``--json`` writes a list of the paragraphs as they are.
 
 ``--json`` writes a JSON document instead. Exit codes: 0; 1 when
 ``validate`` finds something, or when ``report`` finds a text that does not
 come back from ``latin_2026`` or anything but ``separator`` to check; 2 for
 an error (a file that cannot be read or written, input that is not UTF-8, a
-document that cannot be converted, an unknown orthography or code,
+document that cannot be read as one, an unknown orthography or code,
 ``--codes`` with no code). The library's warnings go to
 standard error as ``akademtranslit: warning: ...``.
 
@@ -70,7 +75,7 @@ from os.path import samefile
 
 from . import SCRIPTS, Protect, __version__, convert, hyphenate, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
-from .documents import DocumentError, convert_document
+from .documents import DocumentError, convert_document, document_texts
 from .hyphenation import SOFT_HYPHEN
 from .tables import RULES_VERSION
 from .tags import _orthography
@@ -84,6 +89,9 @@ _BY_NAME = {"html": "html", "htm": "html", "xhtml": "html", "srt": "srt", "vtt":
 
 # The codes whose found text and suggestion are written as code points.
 _BY_CODE_POINT = ("invisible", "decomposed")
+
+# What is a space in a line of ``texts``: line ends and control characters.
+_BLANKS = dict.fromkeys([*range(0x20), *range(0x7F, 0xA0), 0x2028, 0x2029], " ")
 
 
 def main(argv=None) -> int:
@@ -110,11 +118,10 @@ def _parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND", required=True)
 
-    def command(name, run, summary, files=False):
+    def command(name, run, summary, document=False):
         sub = commands.add_parser(name, help=summary, description=summary)
-        if files:
+        if document:
             sub.add_argument("file", metavar="IN", help="the document to read")
-            sub.add_argument("out", metavar="OUT", help="the file to write")
         else:
             sub.add_argument(
                 "file", nargs="?", default=STDIN, metavar="FILE", help="a file, or - for standard input (the default)"
@@ -185,13 +192,17 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_argument("--mark", default=SOFT_HYPHEN, metavar="TEXT", help="what to write there (default: a soft hyphen, U+00AD)")
     sub.add_argument("--no-protect", action="store_true", help="divide the words of URLs, e-mail addresses and the like too")
 
-    sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", files=True)
+    sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", document=True)
+    sub.add_argument("out", metavar="OUT", help="the file to write")
     conversion(sub)
     sub.add_argument(
         "--skip-english", action=argparse.BooleanOptionalAction, default=True,
         help="keep the passages that look English as they are",
     )
     sub.add_argument("--force", action="store_true", help="write over OUT if it exists")
+
+    sub = command("texts", _texts, "write the paragraphs of a document, one in a line (0.14.0)", document=True)
+    sub.add_argument("--json", action="store_true", help="write JSON, with the paragraphs as they are")
     return parser
 
 
@@ -318,8 +329,7 @@ def _document(parser, args, caught) -> int:
         try:
             result = convert_document(
                 data, source, target, protect=protect, lexicon=not args.no_lexicon, fold=args.fold,
-                dates=not args.no_dates, skip_english=args.skip_english,
-                format=_BY_NAME.get(args.file.rpartition(".")[2].lower()),
+                dates=not args.no_dates, skip_english=args.skip_english, format=_format(args.file),
             )
         except DocumentError as exc:
             parser.error(f"cannot convert {args.file}: {exc.code}: {_printable(str(exc))}")
@@ -338,6 +348,31 @@ def _document(parser, args, caught) -> int:
     lines += [_warning(**warning) for warning in report["warnings"]]
     sys.stderr.write("".join(_printable(line) + "\n" for line in lines))
     return 0
+
+
+def _texts(parser, args, caught) -> int:
+    data = _read_bytes(parser, args.file)
+    try:
+        texts = document_texts(data, format=_format(args.file))
+    except DocumentError as exc:
+        parser.error(f"cannot read {args.file} as a document: {exc.code}: {_printable(str(exc))}")
+    if args.json:
+        _write_json(texts)
+    else:
+        _write("".join(_line(text) + "\n" for text in texts))
+    return 0
+
+
+def _line(text: str) -> str:
+    """``text`` in one line, with one space for each run of blanks. A
+    no-break space is a character as any other."""
+    return " ".join(word for word in text.translate(_BLANKS).split(" ") if word)
+
+
+def _format(name: str):
+    """The ``format`` argument for a file of that name: a text file is told
+    by the end of it, and any other by what is in it."""
+    return _BY_NAME.get(name.rpartition(".")[2].lower())
 
 
 def _warning(code, part, sheet=None, texts=()) -> str:

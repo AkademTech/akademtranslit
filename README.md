@@ -1165,6 +1165,53 @@ mentions a person. A workbook of 100,000 cells takes 6 s when each has a text of
 its own and 0.6 s when they have 2,000 texts between them (Python 3.12, Apple
 Silicon), with about 0.2 GB of memory at most.
 
+#### The texts of a document, and words in them
+
+To check the spelling of a document, a program has to read its text, and then
+to write the corrections into it. `document_texts` (0.14.0) gives the
+paragraphs of any document that `convert_document` reads, each whole, however
+many pieces it is cut into; `replace_in_document` (0.14.0) writes one word for
+another, and leaves the rest of the file as it is, byte for byte:
+
+```python
+>>> from akademtranslit.documents import document_texts, replace_in_document
+>>> page = "<h1>Yangi reja</h1><p>Kelgusi <b>xaf</b>ta, xaftalik reja</p>".encode()
+>>> document_texts(page, format="html")
+['Yangi reja', 'Kelgusi xafta, xaftalik reja']
+>>> result = replace_in_document(page, {"xafta": "hafta"}, format="html")
+>>> result.data.decode()
+'<h1>Yangi reja</h1><p>Kelgusi <b>haf</b>ta, xaftalik reja</p>'
+>>> result.report["replaced"]
+{'xafta': 1}
+
+```
+
+`words` is a dict, word → what to write for it, in any of the three
+orthographies. A word is replaced where it stands whole and in exactly this
+spelling: `xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a
+hyphen is a word (`xafta-xafta` is two), so a key with a hyphen or a space is
+never found. Links, e-mail addresses and the other protected spans stay. An
+empty word, or an empty text to write for it, is a `ValueError`.
+
+- The texts are those that `convert_document` converts, counted as there: a
+  text box, which Word writes twice, once, and a text of a workbook once,
+  however many cells have it. What is marked as deleted is not in the list and
+  not replaced. Neither are the instructions of fields and formulas.
+- The parts of a document come in the order in which the file has them, which
+  for the slides of a PPTX or the pages of an EPUB is not always that of
+  reading.
+- The report has what that of `convert_document` has, but for `ambiguous`;
+  `changed` counts the words replaced, and `replaced` has each of them with
+  how often. A word that is not there was not found.
+- In a workbook, a formula that looks for the text of a cell changes with the
+  cell (see "Workbooks"), and Excel is asked to calculate the formulas again.
+  That and the texts are all that changes.
+- Language tags stay. The result can go into `convert_document`, and what
+  `convert_document` gives can go into either function.
+
+On the command line, `akademtranslit texts IN` writes the paragraphs, one in a
+line.
+
 ### Check a text
 
 `validate(text, orthography)` lists what in a text does not belong to the
@@ -1557,11 +1604,12 @@ akademtranslit normalize [FILE]
 akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
 akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                          [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
+akademtranslit texts     IN [--json]
 ```
 
-Each command but `document` reads `FILE`, or standard input when it is `-`
-or not given, as UTF-8, and writes UTF-8 to standard output. Line ends come
-out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
+Each command but `document` and `texts` reads `FILE`, or standard input when it
+is `-` or not given, as UTF-8, and writes UTF-8 to standard output. Line ends
+come out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 `latin_1995`, `latin_2026` or a language tag for one of them.
 
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
@@ -1595,8 +1643,11 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
   given. The report goes to standard error: the counts, each ambiguous word
   with how often it comes, and each warning, with the sheet and the texts it
   is about.
+- `texts` (0.14.0) writes the paragraphs of the document `IN`, which is read as
+  by `document`, to standard output: one in a line, with one space for each run
+  of spaces and line ends in it. `--json` writes a list of them as they are.
 
-`--json` writes the findings, the counts or the report as JSON instead. `--no-protect`
+`--json` writes the findings, the counts, the report or the texts as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.
 `--no-lexicon` writes Cyrillic, and suggests it, by the rules alone, without
 the table of stems (`lexicon=False`).
@@ -1607,7 +1658,7 @@ error as `akademtranslit: warning: ...`.
 | --- | --- |
 | 0 | done; nothing found |
 | 1 | `validate` found something; or `report` found that the text does not come back, or something to check besides `separator` |
-| 2 | an error: a file that cannot be read or written, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code, a document that cannot be converted (the message has the code), an `OUT` that exists |
+| 2 | an error: a file that cannot be read or written, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code, a document that cannot be read as one (the message has the code), an `OUT` that exists |
 
 ```console
 $ printf "Oʻzbekiston Respublikasi\nma'no https://shahar.uz\n" > matn.txt
@@ -1648,13 +1699,13 @@ spelling suggestions of 0.5.0, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 13 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 20 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 47 KB (gzipped) beside the main module, and so are the forms of a
+(0.11.0), 50 KB (gzipped) beside the main module, and so are the forms of a
 word, `akademtranslit/forms` (0.12.0), 6 KB. The main module loads neither.
 
 ## Supported orthographies

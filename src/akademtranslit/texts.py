@@ -61,6 +61,8 @@ class _File(_Part):
         if match is None:
             return False
         script = self.conversion.script
+        if script is None:
+            return True
         name = {"Cyrl": "cyrillic", "Latn": "latin"}[script]
         if match.group(1):
             if match.group(1).lower() != script.lower():

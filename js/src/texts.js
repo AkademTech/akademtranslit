@@ -42,6 +42,7 @@ class File extends Part {
     const match = LOCALE_RE.exec(this.text.slice(start, end));
     if (match === null) return false;
     const { script } = this.conversion;
+    if (script === null) return true;
     const name = script === "Cyrl" ? "cyrillic" : "latin";
     const [, code, modifier] = match;
     if (code) {

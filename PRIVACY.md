@@ -14,11 +14,15 @@ not a service.
   written. The authors, dates and other properties in it stay as they are:
   converting a document does not remove personal data from it. This holds for
   every kind of file (workbooks, books, pages, subtitles, translations; since
-  0.12.0), with the comments in it.
+  0.12.0), with the comments in it, and for `document_texts` and
+  `replace_in_document` (0.14.0) as well.
+- `document_texts` gives the program the text of the document, with that of its
+  comments and notes. `akademtranslit texts` writes it to standard output.
 - The report of `convert_document` has words of the document: those that are
   `ambiguous`, and since 0.12.0 the `texts` and the name of the `sheet` of a
-  warning. The command-line tool writes them to standard error. Where the
-  document is confidential, so is its report.
+  warning. The command-line tool writes them to standard error. The report of
+  `replace_in_document` has the words that were `replaced`. Where the document is
+  confidential, so is its report.
 - The only message it emits is a `FutureWarning` when a language tag names no
   orthography (see the README). Python's `warnings` module handles it; it
   contains the tag, never the text being converted.

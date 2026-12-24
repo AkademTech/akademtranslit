@@ -94,6 +94,23 @@ export interface DocumentResult {
   report: DocumentReport;
 }
 
+/** The options of documentTexts() and replaceInDocument(): as for convertDocument() (0.14.0). */
+export type ReadingOptions = Pick<DocumentOptions, "format" | "maxUnpacked">;
+
+/** What replaceInDocument() did (Python's report, with its keys in its order; 0.14.0). */
+export interface ReplacementReport extends Omit<DocumentReport, "ambiguous"> {
+  /** How many words were replaced. */
+  changed: number;
+  /** Each of them -> how many times. A word that is not here was not found, or had to stay. */
+  replaced: { [word: string]: number };
+}
+
+/** The result of replaceInDocument(): the new document, and what was done (0.14.0). */
+export interface ReplacementResult {
+  data: Uint8Array;
+  report: ReplacementReport;
+}
+
 /** A file that convertDocument() does not convert; code says why. */
 export declare class DocumentError extends RangeError {
   constructor(code: DocumentErrorCode, message: string);
@@ -126,6 +143,31 @@ export declare function convertDocument(
   target?: Orthography,
   options?: DocumentOptions,
 ): Promise<DocumentResult>;
+
+/**
+ * The paragraphs of a document, in the order of the file (Python's
+ * document_texts, 0.14.0): each text with a word in it, whole however many runs
+ * it is cut into, where convertDocument() counts it once. Not what is marked
+ * as deleted, nor the instructions of fields or formulas. The promise is
+ * rejected as that of convertDocument().
+ */
+export declare function documentTexts(data: Uint8Array, options?: ReadingOptions): Promise<string[]>;
+
+/**
+ * Write one word for another in a document (Python's replace_in_document,
+ * 0.14.0). ``words`` is a plain object, word -> what to write for it. A word is
+ * replaced where it stands whole and in this spelling, capitals and
+ * apostrophes included, outside protected spans; the rest of the file stays
+ * byte for byte, its language tags too. The promise is rejected as that of
+ * convertDocument(); with a TypeError when ``words`` is not a plain object of
+ * strings, and a RangeError when one of them is empty or what is to be written
+ * has a line end or a control character.
+ */
+export declare function replaceInDocument(
+  data: Uint8Array,
+  words: { readonly [word: string]: string },
+  options?: ReadingOptions,
+): Promise<ReplacementResult>;
 
 /**
  * The format of a document, or null for bytes that convertDocument() does not

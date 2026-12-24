@@ -4,6 +4,9 @@
 it; the heads of both say what is converted. :class:`_Conversion` has the
 arguments and the counts of one document, :class:`_Part` reads one XML part,
 and the tables at the end, ``_OOXML`` and ``_ODF``, say what each element is.
+What is done with a text is in the class of the conversion alone
+(:class:`_Rewriting`): :mod:`akademtranslit.words` has two more, which replace
+words and which only read (0.14.0).
 """
 
 from __future__ import annotations
@@ -153,65 +156,57 @@ def _remembered(function):
     return call
 
 
-class _Conversion:
-    """The arguments of one :func:`convert_document`, read, and its counts."""
+def _has_words(whole: str) -> bool:
+    """True if a text has a word, and is read: see ``_MOST_MARKS``."""
+    return _LETTER_RE.search(whole) is not None and (whole.isascii() or not _too_many_marks(whole))
 
-    def __init__(self, arguments: tuple):
-        self.arguments = arguments
-        self.source, self.target, _, table, self.fold, *_ = arguments
-        self.transforms = {script: _remembered(_steps(script, self.target, table)) for script in SCRIPTS}
-        self.notes = _remembered(to_cyrillic_notes)
-        self.script = "Cyrl" if self.target == CYRILLIC else "Latn"
+
+class _Rewriting:
+    """What a :class:`_Part` asks about each text of one document, and the
+    counts of the report: :meth:`changes` gives what is written in it. Here
+    nothing changes."""
+
+    #: The script that a language tag of Uzbek gets; ``None``: the tags stay.
+    script = None
+    #: Whether a text that is marked as deleted is read.
+    deleted = True
+    #: Whether the texts are kept, in ``_Part.texts``.
+    collects = False
+
+    def __init__(self):
         self.paragraphs = self.words = self.changed = 0
-        self.ambiguous: dict = {}
 
     def changes(self, whole: str, ends: list, counted: bool = True) -> list:
-        """What converting ``whole`` changes in it, as ``(start, end, new)``
-        in order, none over two of the pieces that end at ``ends``.
-        ``counted``: whether its words go into the counts of the report."""
-        if whole.isascii():
-            if _LETTER_RE.search(whole) is None:
-                return []
-        elif _too_many_marks(whole) or (_LETTER_RE.search(whole) is None and _composed(whole) == whole):
-            return []
-        source, target, settings, table, fold, skip_russian, skip_english, dates = self.arguments
-        records: list = []
-        _convert_text(
-            whole, source, target, settings, table, True, fold, skip_russian, records, dates, skip_english,
-            self.transforms, self.notes,
-        )
-        out = []
-        words = piece = 0
-        for start, end, text, result, confidence, _, _ in records:
-            if counted and _LETTER_RE.search(text) is not None:
-                words += 1
-                self.changed += result != text
-                if confidence == AMBIGUOUS:
-                    self.ambiguous[text] = self.ambiguous.get(text, 0) + 1
-            if result == text:
-                continue
-            if len(result) == len(text) and _LETTER_RE.search(text) is None:
-                # The signs before the word of a date: only the one that changes is
-                # written, since another may be a reference (&hearts; 1991-yil).
-                out += ((start + k, start + k + 1, ch) for k, ch in enumerate(result) if ch != text[k])
-                continue
-            while ends[piece] <= start:
-                piece += 1
-            if end <= ends[piece]:
-                out.append((start, end, result))
-                continue
-            last = piece
-            while ends[last] < end:
-                last += 1
-            places = [place - start for place in ends[piece:last]]
-            done = cut = 0
-            for place, stop in zip(places + [len(text)], self._cuts(text, result, places) + [len(result)]):
-                if text[done:place] != result[cut:stop]:
-                    out.append((start + done, start + place, result[cut:stop]))
-                done, cut = place, stop
-        self.words += words
-        self.paragraphs += words > 0
-        return out
+        """What changes in ``whole``, as ``(start, end, new)`` in order, none
+        over two of the pieces that end at ``ends``. ``counted``: whether its
+        words go into the counts of the report."""
+        return []
+
+    def uncount(self, whole: str, found: list) -> None:
+        """``whole`` was counted, and stays as it is: ``found``, all that was
+        to change in it, does not."""
+        self.changed -= sum(_LETTER_RE.search(whole[start:end]) is not None for start, end, _ in found)
+
+    def put(self, out: list, ends: list, piece: int, start: int, text: str, result: str) -> int:
+        """Add to ``out`` what writes ``result`` for ``text``, the word at
+        ``start``: a change for each piece, from the one numbered ``piece`` on,
+        that has a part of it. The number of the first of them."""
+        end = start + len(text)
+        while ends[piece] <= start:
+            piece += 1
+        if end <= ends[piece]:
+            out.append((start, end, result))
+            return piece
+        last = piece
+        while ends[last] < end:
+            last += 1
+        places = [place - start for place in ends[piece:last]]
+        done = cut = 0
+        for place, stop in zip(places + [len(text)], self._cuts(text, result, places) + [len(result)]):
+            if text[done:place] != result[cut:stop]:
+                out.append((start + done, start + place, result[cut:stop]))
+            done, cut = place, stop
+        return piece
 
     def _cuts(self, text: str, result: str, places: list) -> list:
         """Where in ``result`` each part of ``text``, a word cut at
@@ -223,7 +218,7 @@ class _Conversion:
         that has a cut is taken: the letter goes whole to the first part."""
         if len(text) > _LONGEST:
             return [len(result)] * len(places)
-        text, result, read = self._reading(text, result)
+        text, result, read = self.reading(text, result)
         found: dict = {}
         out = []
         last = 0
@@ -247,7 +242,58 @@ class _Conversion:
             out.append(last)
         return out
 
-    def _reading(self, text: str, result: str) -> tuple:
+    def reading(self, text: str, result: str) -> tuple:
+        """``(text, result, read)``: a word and its result as :meth:`_cuts`
+        compares them, and the function that converts a part of the word."""
+        return text, result, str
+
+
+class _Conversion(_Rewriting):
+    """The arguments of one :func:`convert_document`, read, and its counts."""
+
+    def __init__(self, arguments: tuple):
+        super().__init__()
+        self.arguments = arguments
+        self.source, self.target, _, table, self.fold, *_ = arguments
+        self.transforms = {script: _remembered(_steps(script, self.target, table)) for script in SCRIPTS}
+        self.notes = _remembered(to_cyrillic_notes)
+        self.script = "Cyrl" if self.target == CYRILLIC else "Latn"
+        self.ambiguous: dict = {}
+
+    def changes(self, whole: str, ends: list, counted: bool = True) -> list:
+        """What converting ``whole`` changes in it: see :class:`_Rewriting`."""
+        if whole.isascii():
+            if _LETTER_RE.search(whole) is None:
+                return []
+        elif _too_many_marks(whole) or (_LETTER_RE.search(whole) is None and _composed(whole) == whole):
+            return []
+        source, target, settings, table, fold, skip_russian, skip_english, dates = self.arguments
+        records: list = []
+        _convert_text(
+            whole, source, target, settings, table, True, fold, skip_russian, records, dates, skip_english,
+            self.transforms, self.notes,
+        )
+        out = []
+        words = piece = 0
+        for start, _, text, result, confidence, _, _ in records:
+            if counted and _LETTER_RE.search(text) is not None:
+                words += 1
+                self.changed += result != text
+                if confidence == AMBIGUOUS:
+                    self.ambiguous[text] = self.ambiguous.get(text, 0) + 1
+            if result == text:
+                continue
+            if len(result) == len(text) and _LETTER_RE.search(text) is None:
+                # The signs before the word of a date: only the one that changes is
+                # written, since another may be a reference (&hearts; 1991-yil).
+                out += ((start + k, start + k + 1, ch) for k, ch in enumerate(result) if ch != text[k])
+                continue
+            piece = self.put(out, ends, piece, start, text, result)
+        self.words += words
+        self.paragraphs += words > 0
+        return out
+
+    def reading(self, text: str, result: str) -> tuple:
         """``(text, result, read)``: the word and its result in lower case
         when that keeps their lengths, and the function that converts a part
         of the word as the word was read."""
@@ -305,7 +351,9 @@ class _Block:
 class _Part:
     """One XML part: :meth:`read` goes over it once, and leaves in
     ``changes`` and ``tags`` what is to be written in place of what, as
-    ``(start, end, new)``: texts, and the script of language tags."""
+    ``(start, end, new)``: texts, and the script of language tags; and in
+    ``texts``, if the conversion collects them, the texts that are counted, as
+    ``(where it begins, text)``."""
 
     def __init__(self, text: str, openers: dict, inside=None, conversion=None, prompts: bool = False):
         self.text = text
@@ -333,6 +381,7 @@ class _Part:
         self.strict = False  # whether the attributes of every tag are read
         self.changes: list = []
         self.tags: list = []
+        self.texts: list = []
         self.found: dict = {}
 
     def read(self) -> None:
@@ -396,7 +445,7 @@ class _Part:
         if self.mode == _DELETED:
             block.deleted.append(item)
         else:
-            self.convert(block.deleted)
+            self.convert(block.deleted, True)
             block.main.append(item)
 
     def gap(self, text: str) -> None:
@@ -406,7 +455,7 @@ class _Part:
             if block.removed:
                 block.deleted.append((text, None))
             else:
-                self.convert(block.deleted)
+                self.convert(block.deleted, True)
                 block.main.append((text, None))
 
     def value(self, start: int, end: int) -> None:
@@ -419,9 +468,13 @@ class _Part:
         text, places = self.unescape(self.text[start:end])
         return text, (start, places, _IN_VALUE, _KEEPS, len(text))
 
-    def convert(self, items: list) -> None:
-        """Convert the texts of ``items`` together, and empty it."""
+    def convert(self, items: list, deleted: bool = False) -> None:
+        """Convert the texts of ``items`` together, and empty it. ``deleted``:
+        they are marked as deleted."""
         if not items:
+            return
+        if deleted and not self.conversion.deleted:
+            items.clear()
             return
         ends = []
         size = 0
@@ -430,7 +483,10 @@ class _Part:
             ends.append(size)
         whole = "".join(text for text, _ in items)
         piece = 0
-        for start, end, new in self.conversion.changes(whole, ends, not self.versions or self.is_first(whole)):
+        counted = not self.versions or self.is_first(whole)
+        if counted and self.conversion.collects:
+            self.collect(next((node[0] for _, node in items if node is not None), 0), whole)
+        for start, end, new in self.conversion.changes(whole, ends, counted):
             while ends[piece] <= start:
                 piece += 1
             text, node = items[piece]
@@ -438,6 +494,11 @@ class _Part:
                 base = ends[piece] - len(text)
                 self.change(node, start - base, end - base, new, whole[start:end])
         items.clear()
+
+    def collect(self, at: int, whole: str) -> None:
+        """Keep ``whole``, a text that begins at ``at``, if it has a word."""
+        if _has_words(whole):
+            self.texts.append((at, whole))
 
     def is_first(self, whole: str) -> bool:
         """False if ``whole``, a text in an ``mc:AlternateContent``, is the
@@ -482,9 +543,10 @@ class _Part:
 
     def tag(self, start: int, end: int) -> None:
         """The language tag ``text[start:end]``: the script of an Uzbek one."""
-        match = _LANGUAGE_RE.fullmatch(self.text, start, end)
-        if match is not None and match.group(1).lower() != self.conversion.script.lower():
-            self.tags.append((match.start(1), match.end(1), self.conversion.script))
+        script = self.conversion.script
+        match = _LANGUAGE_RE.fullmatch(self.text, start, end) if script is not None else None
+        if match is not None and match.group(1).lower() != script.lower():
+            self.tags.append((match.start(1), match.end(1), script))
 
     def attribute(self, wanted: str, start: int, end: int):
         """The value of the attribute ``wanted``, a name with the known
@@ -534,7 +596,7 @@ def _text_block(part, name, start, end):
 def _end_block(part):
     block = part.blocks.pop()
     part.mode = block.mode
-    part.convert(block.deleted)
+    part.convert(block.deleted, True)
     part.convert(block.main)
 
 
@@ -844,6 +906,8 @@ def _in_paragraph(name: str):
 
 
 def _odf_language(part, name, start, end):
+    if part.conversion.script is None:
+        return
     language = None
     found = []
     for attribute, a, b in attributes(part.text, start, end):

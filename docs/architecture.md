@@ -29,7 +29,7 @@ command-line tool are described further down.
 Everything is in `src/akademtranslit/`. The library's only imports from
 outside the package are `re`, `unicodedata` and `warnings`, and `zlib` in
 `archive.py`, and it opens no file: `WordList.from_file` takes the lines of a
-file its caller has opened, and `convert_document` the bytes of one.
+file its caller has opened, and the functions of `documents.py` the bytes of one.
 The command-line tool (`cli.py`, `__main__.py`) also
 imports `argparse`, `json`, `sys` and `samefile` of `os.path`, and no library
 module imports it. `tests/test_privacy.py` pins both.
@@ -749,6 +749,24 @@ each with its port in `js/src/`:
 - `pages.py` (0.12.0) reads HTML, and the parts of an EPUB, and is loaded for
   them only.
 - `texts.py` (0.12.0) reads SRT, WebVTT, PO and JSON, and is loaded for them only.
+- `words.py` (0.14.0) has what `document_texts` and `replace_in_document` do with
+  a text, and is loaded for them only.
+
+A `_Part` asks one object about each text: a `_Rewriting`, whose `changes` gives
+what is written in it, and which has the counts of the report. `_Conversion`,
+for `convert_document`, is one. In its place `words.py` has `_Reading`, which
+changes nothing and keeps the texts (`collects`), and `_Replacement`, which looks
+each word up in a dict. So the three functions read the same texts by the same
+code, and `documents._run` does the rest for all of them. Two attributes tell a
+part what else to do: with `script` `None` the language tags stay, and with
+`deleted` false a text marked as deleted is passed over. `_Replacement` cuts a
+text into words as `suggest_spelling` does, so what that finds is what is
+replaced; and a word with a letter, a digit or a combining mark beside it, also
+behind a soft hyphen, is a part of a longer one and stays.
+`test_document_words.py` has the properties, on every sample of the other tests:
+the texts are as many as `convert_document` counts, the words too; after a
+replacement the texts are those of before with the words replaced; and the
+words put back give the file of before.
 
 `_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
 each with its place in the part, and of gaps, which stand for a tab, a break
@@ -876,7 +894,7 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 49 names in `__all__` in `__init__.py`, the 9 in
+- The public API is the 49 names in `__all__` in `__init__.py`, the 11 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
 - `golden/` holds the output of the public functions on 1441 fixed inputs,
@@ -1083,12 +1101,13 @@ orthographies.
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
 (`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `texts.js`,
-`markup.js`, `archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
+`words.js`, `markup.js`, `archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
 a stream (`DecompressionStream`, `CompressionStream`, format `deflate-raw`).
 `documents-<version>.json` has the parts of the samples of
 `tests/document_samples.py`, `workbook_samples.py`, `page_samples.py` and
 `text_samples.py` as text, of which the test makes the ZIP files,
-with the converted parts and the report, or the error, of Python. The packed
+with the converted parts and the report, or the error, of Python, and since
+0.14.0 its texts, and the parts and the report after a replacement. The packed
 bytes are not compared: two versions of zlib may pack one
 part in two ways. A deflate stream with bytes after its end is damaged in
 Python; a platform may let it pass.

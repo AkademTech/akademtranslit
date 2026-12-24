@@ -45,6 +45,7 @@ Every number below is the output of a test in this directory, run on Node
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |
 | `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
+| `documentTexts` and `replaceInDocument` (0.14.0) on the same documents and files, with two of every three words of each replaced (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -133,7 +134,7 @@ DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
 and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
-those only it needs are 47 KB gzipped (18 KB in 0.11.0).
+those only it needs are 50 KB gzipped.
 
 ```js
 import { convertDocument, documentFormat } from "./akademtranslit/js/src/documents.js";
@@ -150,7 +151,23 @@ of Python's `convert_document`: see "Documents" in the
 [library's README](../README.md#documents). The document
 is converted where the code runs; it is not sent anywhere.
 
-- Both functions give a promise, since the ZIP file is unpacked and packed
+`documentTexts` gives the paragraphs of a document, and `replaceInDocument`
+writes one word for another in it (0.14.0; Python's `document_texts` and
+`replace_in_document`):
+
+```js
+import { documentTexts, replaceInDocument } from "./akademtranslit/js/src/documents.js";
+
+await documentTexts(bytes); // ["Yangi reja", "Kelgusi xafta, xaftalik reja"]
+const { data, report } = await replaceInDocument(bytes, { xafta: "hafta" });
+// report: { format, parts, paragraphs, words, changed, replaced: { xafta: 1 }, warnings }
+```
+
+Their options are `format` and `maxUnpacked`. The words are a plain object, not
+a `Map`; a value that is not a string is a `TypeError`, an empty one a
+`RangeError`.
+
+- All these functions give a promise, since the ZIP file is unpacked and packed
   with the `DecompressionStream` and `CompressionStream` of the platform.
   They have to know the format `"deflate-raw"`, so `engines` asks for Node
   20.12 or later. CI runs the tests on Node 20.12 and 24 (since 0.12.0), and
