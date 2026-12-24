@@ -17,15 +17,15 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.13.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,361 / 61,361 values (43 fields x 1,427 inputs) |
+| `golden/golden-0.13.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,705 / 61,705 values (43 fields x 1,435 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,854 / 2,854 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 52,799 / 52,799 |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,870 / 2,870 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 53,095 / 53,095 |
 | the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
 | 78 inputs made for the places where JavaScript differs from Python, through all of the above, and 72 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `isalnum`, `re`'s `\w`, `\d`, `\s`, `unicodedata.combining`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | `russianSpans` and `toLatin(..., { skipRussian: true })` on the 100 sentences of `evaluation/russian-2026-12/` (`test/changes-0.9.0.test.js`) | 200 / 200 |
-| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,362 calls, all |
+| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,602 calls, all |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed, each at two lengths (`test/linear.test.js`) | the same results; twice the length takes less than three times as long |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
@@ -41,6 +41,7 @@ Every number below is the output of a test in this directory, run on Node
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
 | the changes of 0.12.0 for text (the technical abbreviations and names that stay in every direction; `foldHomoglyphs` and `validate` on `PDFга`; `toAscii`; network paths; the names that `englishSpans` finds; `convertName`), with the tables of `tests/test_changes_0_12_0.py` and `tests/test_names.py` (`test/changes-0.12.0.test.js`, `test/names.test.js`) | all equal |
 | the change of 0.13.0 in `validate` (the capitals that lower case loses, `ẞ ǅ ǈ ǋ ǲ`), with the tables of `tests/test_changes_0_13_0.py` (`test/changes-0.13.0.test.js`) | all equal |
+| `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 

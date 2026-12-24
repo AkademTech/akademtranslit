@@ -485,6 +485,8 @@ a text, and `convert_name` (0.12.0) reads it by the rules of names:
 'Али Каримов И'
 >>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
 ('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
+>>> convert_name("Vasilyeva Olga I, MBA", target="cyrillic"), convert("Vasilyeva Olga I, MBA", target="cyrillic")
+('Васильева Ольга И, MBA', 'Василева Олга I, МБА')
 
 ```
 
@@ -496,6 +498,8 @@ hyphen); only these points differ:
 | --- | --- | --- |
 | A Russian name that begins with `E` | `Elena` → `Елена` | `Элена` |
 | Any other one, as before | `Elbek` → `Элбек` | `Элбек` |
+| The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
+| `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
@@ -504,17 +508,34 @@ hyphen); only these points differ:
 
 The Russian names are a closed list of 24 beginnings, `RUSSIAN_E_NAMES` in
 `tables.py`: `Elena Ekaterin Evgen Egor Elizavet Efim Evdokiy Evdokim Elisey
-Elisee Emelyan Eremey Eremin Ermola Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
+Elisee Emelyan Eremey Eremin Ermol Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
 Esenin Elagin Esipov`. A word that begins so has `Е`, and the beginning is spelled
 as Russian spells it (`Eltsin` → `Ельцин`, `Emelyanov` → `Емельянов`); with
 `Ye` (`Yelena`) the result is the same.
+
+The `ь` of a Russian name is not in its Latin spelling. It is written (0.13.0):
+
+- before `-yev`, `-yeva`, `-yevich` and `-yevna` after a consonant: `Grigoryevna` →
+  `Григорьевна`. After a vowel there is none: `Hojiyev` → `Ҳожиев`;
+- before `-yov` and `-yova` after `v` and `b`: `Solovyov` → `Соловьёв`, but
+  `Kovalyov` → `Ковалёв`;
+- in `-lsk-`, `-lshansk-` and `-lshevsk-`: `Belskiy` → `Бельский`;
+- in the names of a closed list, whole: `Olga Natalya Tatyana Darya Sofya Marya Ilya
+  Ilyich Ilich Ilyin Ilyina Ilyinichna Kuzma Kuzmin Kuzmina Kuzmich Dyachenko
+  Kovalchuk`; as a beginning: `Lukyan- Ulyan- Tretyak- Dyak- Melnik-`; and at the
+  end of `Igor Lyubov Gogol Ravil Shamil Kamil Marsel Emil Rafael`. `Komil`,
+  `Maryam` and `Ilyos` are other names, and have none.
+
+A case ending may follow (`Vasilyevaga` → `Васильевага`, `Olganing`). Before one, the
+`ь` that ends a name goes, as it does in the names of the months: `Игорь`, `Игорга`.
 
 This is a rule, and it does not guess. **It does not replace the spelling in a
 passport**: where a document has the name in the other alphabet, take it from
 there. What the rule cannot know:
 
-- the `ь` that the Latin spelling does not have: `Igor` → `Игор`, `Tatyana` →
-  `Татяна`;
+- a `ь` that is in none of the rules above: `Ilyinskiy` → `Илйинский`;
+- which of two names is meant: `Ilich` is always `Ильич`, and `Kamil` `Камиль`;
+- a degree in another spelling (`PHD`, `Ph.D.`), whose letters are converted;
 - whether the initial `E.` is `Е.` or `Э.`: it is `Э.`;
 - a name with a letter Uzbek does not have stays as it is (`Victor`, `McDonald`),
   and so do two letters or more of `I`, `V` and `X`, even if they are a surname

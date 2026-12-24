@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
+ "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -41262,6 +41262,192 @@
     "rules_version": "uz-2026-alphabet+project-2026.12.7",
     "check": [],
     "result": "ẞaʼno Oʻẞ"
+   }
+  },
+  "c1428": {
+   "protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Grigoryevna Tatyana Vasilyeva"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Grigoryevna Tatyana Vasilyeva"
+   }
+  },
+  "c1429": {
+   "protect": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç"
+   },
+   "no_protect": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç"
+   }
+  },
+  "c1430": {
+   "protect": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma"
+   },
+   "no_protect": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma"
+   }
+  },
+  "c1431": {
+   "protect": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Hojiyev Ziyoyev Komil Ilyos öğli"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Hojiyev Ziyoyev Komil Ilyos öğli"
+   }
+  },
+  "c1432": {
+   "protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Muravyovaga Afanasyevning Ermolovdan"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Muravyovaga Afanasyevning Ermolovdan"
+   }
+  },
+  "c1433": {
+   "protect": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL"
+   }
+  },
+  "c1434": {
+   "protect": {
+    "words": 6,
+    "changed": 1,
+    "protected": 1,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Karimov I, PhD; Toşmatova E. DSc, MBA"
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Karimov I, PhD; Toşmatova E. DSc, MBA"
+   }
+  },
+  "c1435": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      9,
+      "latin-2026-word",
+      "Olshanskiy"
+     ],
+     [
+      28,
+      33,
+      "latin-2026-word",
+      "Shamil"
+     ]
+    ],
+    "result": "Olşanskiy Ravil, Yemelyanov Şamil"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      9,
+      "latin-2026-word",
+      "Olshanskiy"
+     ],
+     [
+      28,
+      33,
+      "latin-2026-word",
+      "Shamil"
+     ]
+    ],
+    "result": "Olşanskiy Ravil, Yemelyanov Şamil"
    }
   }
  }

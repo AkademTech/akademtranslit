@@ -45,6 +45,9 @@ The library is imported from ``src/`` of this repository, as
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
     ``evaluation/lexuz-2026-12`` among its frequent words.
+``names-<version>.json``
+    ``convert_name`` on the names of ``tests/name_samples.py``, in three cases,
+    with endings and in both Latin alphabets (0.13.0).
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -86,6 +89,7 @@ import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+import name_samples  # noqa: E402  tests/name_samples.py
 import page_samples  # noqa: E402  tests/page_samples.py
 import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
@@ -951,6 +955,14 @@ def documents() -> dict:
     word_forms = header("forms", json.dumps([row[0] for row in found["results"]], ensure_ascii=False).encode("utf-8"))
     word_forms.update(found)
 
+    # 0.13.0: the names of people.
+    given = name_cases()
+    names = header("names", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    names["results"] = [
+        [name, *(lib.convert_name(name, source, target) for source, target in NAME_DIRECTIONS)] for name in given
+    ]
+    names["directions"] = [list(direction) for direction in NAME_DIRECTIONS]
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
@@ -963,6 +975,7 @@ def documents() -> dict:
     return {
         f"documents-{version}.json": dump(converted),
         f"migration-{version}.json": dump(migration),
+        f"names-{version}.json": dump(names, compact=True),
         f"options-{version}.json": dump(options, compact=True),
         f"traps-{version}.json": dump(traps),
         f"tables-{version}.json": dump(table_doc),
@@ -971,6 +984,20 @@ def documents() -> dict:
         f"forms-{version}.json": dump(word_forms, compact=True),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
+
+
+#: The source and target of each result of names-<version>.json.
+NAME_DIRECTIONS = (("auto", "cyrillic"), ("latin_1995", "cyrillic"), ("auto", "latin_2026"), ("auto", "latin_1995"))
+
+
+def name_cases() -> list:
+    """The names of tests/name_samples.py, in three cases, with endings, in
+    the 2026 alphabet and in Cyrillic (0.13.0)."""
+    out = []
+    for name, cyrillic in name_samples.PAIRS + name_samples.OTHERS:
+        out += [name, name.upper(), name.lower(), lib.to_latin(name, "latin_2026"), cyrillic]
+        out += [name + ending for ending in ("a", "ga", "ka", "ning", "ni", "da", "dan", "lar", "larga", "m", "skiy", "ov")]
+    return list(dict.fromkeys(out))
 
 
 def sentence_rows(data: bytes) -> list:

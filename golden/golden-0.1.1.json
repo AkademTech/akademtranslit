@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
+ "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9990,6 +9990,62 @@
    "to_cyrillic": "SSаъно ЎSS",
    "to_latin_1995": "SSaʼno OʻSS",
    "to_latin_2026": "SSaʼno ÖSS"
+  },
+  "c1428": {
+   "detect_script": "latin_1995",
+   "normalize": "grigoryevna tatyana vasilyeva",
+   "to_cyrillic": "Григоревна Татяна Василева",
+   "to_latin_1995": "Grigoryevna Tatyana Vasilyeva",
+   "to_latin_2026": "Grigoryevna Tatyana Vasilyeva"
+  },
+  "c1429": {
+   "detect_script": "latin_1995",
+   "normalize": "solovyov ilya ilyich kovalyov igor savelyevich",
+   "to_cyrillic": "Соловёв Иля Илйич, Ковалёв Игор Савелевич",
+   "to_latin_1995": "Solovyov Ilya Ilyich, Kovalyov Igor Savelyevich",
+   "to_latin_2026": "Solovyov Ilya Ilyiç, Kovalyov Igor Savelyeviç"
+  },
+  "c1430": {
+   "detect_script": "latin_1995",
+   "normalize": "belskiy olga olshanskaya darya podolskiy kuzma",
+   "to_cyrillic": "Белский Олга, Олшанская Даря, Подолский Кузма",
+   "to_latin_1995": "Belskiy Olga, Olshanskaya Darya, Podolskiy Kuzma",
+   "to_latin_2026": "Belskiy Olga, Olşanskaya Darya, Podolskiy Kuzma"
+  },
+  "c1431": {
+   "detect_script": "latin_1995",
+   "normalize": "hojiyev ziyoyev komil ilyos ogli",
+   "to_cyrillic": "Ҳожиев Зиёев Комил Илёс ўғли",
+   "to_latin_1995": "Hojiyev Ziyoyev Komil Ilyos oʻgʻli",
+   "to_latin_2026": "Hojiyev Ziyoyev Komil Ilyos öğli"
+  },
+  "c1432": {
+   "detect_script": "latin_1995",
+   "normalize": "muravyovaga afanasyevning ermolovdan",
+   "to_cyrillic": "Муравёвага Афанасевнинг Эрмоловдан",
+   "to_latin_1995": "Muravyovaga Afanasyevning Ermolovdan",
+   "to_latin_2026": "Muravyovaga Afanasyevning Ermolovdan"
+  },
+  "c1433": {
+   "detect_script": "latin_1995",
+   "normalize": "vasilyeva natalya igorevich gogol",
+   "to_cyrillic": "ВАСИЛЕВА НАТАЛЯ, ИГОРЕВИЧ, ГОГОЛ",
+   "to_latin_1995": "VASILYEVA NATALYA, IGOREVICH, GOGOL",
+   "to_latin_2026": "VASILYEVA NATALYA, IGOREVIÇ, GOGOL"
+  },
+  "c1434": {
+   "detect_script": "latin_1995",
+   "normalize": "karimov i phd toshmatova e dsc mba",
+   "to_cyrillic": "Каримов И, Пҳд; Тошматова Э. Дсc, МБА",
+   "to_latin_1995": "Karimov I, Phd; Toshmatova E. Dsc, MBA",
+   "to_latin_2026": "Karimov I, Phd; Toşmatova E. Dsc, MBA"
+  },
+  "c1435": {
+   "detect_script": "latin_2026",
+   "normalize": "olshanskiy ravil yemelyanov shamil",
+   "to_cyrillic": "Олшанский Равил, Емелянов Шамил",
+   "to_latin_1995": "Olshanskiy Ravil, Yemelyanov Shamil",
+   "to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil"
   }
  },
  "schema": "akademtranslit-golden/1"

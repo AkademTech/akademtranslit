@@ -52,7 +52,9 @@ import {
   lexiconWordToCyrillic,
   mapWord,
   monthSoftSign,
+  nameDegree,
   nameNumeral,
+  nameSoftSign,
   nameWordToCyrillic,
   nameWords,
   namesALetter,
@@ -741,8 +743,9 @@ export function toCyrillic(text, options = undefined) {
 /**
  * Convert the name of a person, which is not read as a text is (0.12.0; see
  * __init__.py, convert_name): the listed Russian names begin with Е in
- * Cyrillic, a mark before a word is dropped, one letter is an initial, and
- * nothing is protected or looked up in a table. No options.
+ * Cyrillic and have their ь (0.13.0), a mark before a word is dropped, one
+ * letter is an initial, PhD, DSc, MD and MBA stay, and nothing is protected
+ * or looked up in a table. No options.
  */
 export function convertName(name, source = "auto", target = LATIN_2026) {
   requireString(name, "name", "convertName");
@@ -755,11 +758,11 @@ export function convertName(name, source = "auto", target = LATIN_2026) {
   const convertWord = (word) => {
     const script = sources.get(word) ?? source;
     if (script === CYRILLIC) return mapWord(word, transforms[script]);
+    const kept = target === CYRILLIC ? (nameDegree(word) ?? nameNumeral(word)) : null;
+    if (kept !== null) return kept[0] + mapWord(kept[1], transforms[script]);
     if (foreignWord(word) || (source === LATIN_1995 && foreignInLatin1995(word))) return word;
-    if (target !== CYRILLIC) return mapWord(word, transforms[script]);
-    const numeral = nameNumeral(word);
-    if (numeral !== null) return numeral[0] + mapWord(numeral[1], transforms[script]);
-    return monthSoftSign(word, mapWord(word, transforms[script]));
+    const converted = mapWord(word, transforms[script]);
+    return target === CYRILLIC ? nameSoftSign(word, converted) : converted;
   };
   return nameWords(text, source !== CYRILLIC)
     .map(([between, word]) => between + (word === null ? "" : convertWord(word)))

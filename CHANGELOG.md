@@ -3,7 +3,23 @@
 ## 0.13.0 — 2026-12-24
 
 **The rules of `convert` do not change:** `RULES_VERSION` is still
-`uz-2026-alphabet+project-2026.12.7`.
+`uz-2026-alphabet+project-2026.12.7`. `convert_name` writes some names otherwise.
+
+### Changed
+
+- **`convert_name` writes the `ь` of Russian names in Cyrillic**, which their Latin
+  spelling does not show: before `-yev`, `-yeva`, `-yevich` and `-yevna` after a
+  consonant (`Grigoryevna` → `Григорьевна`, was `Григоревна`), before `-yov` and
+  `-yova` after `v` and `b` (`Solovyov` → `Соловьёв`), in `-lsk-`, `-lshansk-` and
+  `-lshevsk-` (`Belskiy` → `Бельский`), and in the names of a closed list (`Olga`,
+  `Igor`, `Tatyana`, `Kuzmin`, `Melnikov`, `Kamil`...). Case endings may follow.
+  `Hojiyev`, `Kovalyov`, `Komil`, `Maryam` and `Ilyos` are as before. Of a list of
+  10,980 Uzbek first names one changes, `Ilich`, which the closed list has.
+  README, "The names of people".
+- **`Ermolov` begins with `Е`**: the beginning `ermola` of the list is `ermol`.
+- **`PhD`, `DSc`, `MD` and `MBA` stay in Latin** in `convert_name`: `Karimov I, PhD` →
+  `Каримов И, PhD`, was `ПҳД`.
+- `convert_name` to either Latin alphabet, and `convert`, are as before.
 
 ### Fixed
 

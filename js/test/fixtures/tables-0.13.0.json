@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-tables/1",
  "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "3a6d25b79ea9928248dd6a435d30eafeec1f3a539c78bc3f6c9c9a0b7d45d82c",
+ "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [
@@ -228,6 +228,12 @@
     917504,
     921599
    ]
+  ],
+  "DEGREES": [
+   "PhD",
+   "DSc",
+   "MD",
+   "MBA"
   ],
   "HOMOGLYPHS": [
    [
@@ -636,6 +642,28 @@
    ]
   ],
   "RULES_VERSION": "uz-2026-alphabet+project-2026.12.7",
+  "RUSSIAN_BEGINNINGS": [
+   [
+    "лукян",
+    "лукьян"
+   ],
+   [
+    "улян",
+    "ульян"
+   ],
+   [
+    "третяк",
+    "третьяк"
+   ],
+   [
+    "дяк",
+    "дьяк"
+   ],
+   [
+    "мелник",
+    "мельник"
+   ]
+  ],
   "RUSSIAN_E_NAMES": [
    "elena",
    "ekaterin",
@@ -650,7 +678,7 @@
    "emelyan",
    "eremey",
    "eremin",
-   "ermola",
+   "ermol",
    "ermak",
    "erofe",
    "efrem",
@@ -675,6 +703,91 @@
     "емелян",
     "емельян"
    ]
+  ],
+  "RUSSIAN_NAMES": [
+   [
+    "olga",
+    "ольга"
+   ],
+   [
+    "natalya",
+    "наталья"
+   ],
+   [
+    "tatyana",
+    "татьяна"
+   ],
+   [
+    "darya",
+    "дарья"
+   ],
+   [
+    "sofya",
+    "софья"
+   ],
+   [
+    "marya",
+    "марья"
+   ],
+   [
+    "ilya",
+    "илья"
+   ],
+   [
+    "ilyich",
+    "ильич"
+   ],
+   [
+    "ilich",
+    "ильич"
+   ],
+   [
+    "ilyin",
+    "ильин"
+   ],
+   [
+    "ilyina",
+    "ильина"
+   ],
+   [
+    "ilyinichna",
+    "ильинична"
+   ],
+   [
+    "kuzma",
+    "кузьма"
+   ],
+   [
+    "kuzmin",
+    "кузьмин"
+   ],
+   [
+    "kuzmina",
+    "кузьмина"
+   ],
+   [
+    "kuzmich",
+    "кузьмич"
+   ],
+   [
+    "dyachenko",
+    "дьяченко"
+   ],
+   [
+    "kovalchuk",
+    "ковальчук"
+   ]
+  ],
+  "RUSSIAN_SOFT_NAMES": [
+   "игор",
+   "любов",
+   "гогол",
+   "равил",
+   "шамил",
+   "камил",
+   "марсел",
+   "эмил",
+   "рафаэл"
   ],
   "SCRIPTS": [
    "cyrillic",

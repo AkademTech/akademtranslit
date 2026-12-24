@@ -105,6 +105,22 @@ def test_the_golden_inputs():
         assert old[i]["validate_latin_1995"] and not new[i]["validate_latin_1995"]
 
 
+def test_the_golden_fields_of_convert_are_those_of_0_12_0():
+    """On every input, the new ones too. ``convert_name`` changes in Cyrillic
+    only: two inputs of 0.12.0 (a name and a degree), and the names added."""
+    old, new = (json.loads((GOLDEN / f"golden-{version}.json").read_bytes().decode("utf-8"))
+                for version in ("0.12.0", "0.13.0"))
+    assert old["rules_version"] == new["rules_version"] == "uz-2026-alphabet+project-2026.12.7"
+    changed = {}
+    for i, row in old["results"].items():
+        for field, value in row.items():
+            if new["results"][i][field] != value:
+                changed.setdefault(field, []).append(i)
+    names = changed.pop("convert_name_to_cyrillic")
+    assert set(changed) == {f"validate_{orthography}" for orthography in SCRIPTS}
+    assert [i for i in names if i <= "c1424"] == ["c1128", "c1172"]
+
+
 def test_a_changed_convert_name_does_not_need_a_new_rules_version(tmp_path):
     """RULES_VERSION answers for convert, to_latin and to_cyrillic."""
     spec = importlib.util.spec_from_file_location("golden_tool", GOLDEN.parent / "tools" / "golden.py")

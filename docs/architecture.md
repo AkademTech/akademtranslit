@@ -138,7 +138,14 @@ module imports it. `tests/test_privacy.py` pins both.
   its spans, tables and dates. `rules.name_words` gives the words without the
   marks before them, `_auto_sources` their orthography, and `_steps` with
   `rules.name_word_to_cyrillic` (`tables.RUSSIAN_E_NAMES`) converts them;
-  `rules.name_numeral` keeps the numerals.
+  `rules.name_numeral` keeps the numerals and `rules.name_degree` the degrees
+  (`tables.DEGREES`). `name_word_to_cyrillic` also writes the `ь` of Russian
+  names (0.13.0): that of the closed lists `RUSSIAN_NAMES` (whole words, with
+  a case ending) and `RUSSIAN_BEGINNINGS`, that before `-yev` and `-yov`,
+  which `_SOFT_ENDING_RE` finds in the Latin word, and that of `-lsk-` in the
+  Cyrillic one. `rules.name_soft_sign` adds the one that ends a name
+  (`RUSSIAN_SOFT_NAMES`) to the whole word, as `month_soft_sign` does for a
+  month, so that `IGORga` has none.
 - `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
@@ -842,7 +849,7 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 - The public API is the 47 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1427 fixed inputs,
+- `golden/` holds the output of the public functions on 1435 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files
@@ -908,7 +915,8 @@ run and no install is needed.
   (0.11.0: `english_spans` and `skip_english`, and the measurement);
   `test_changes_0_12_0.py` (0.12.0: the technical abbreviations and names, in
   every direction, and the names that `english_spans` finds);
-  `test_names.py` (0.12.0: `convert_name`, on invented names);
+  `test_names.py` (0.12.0: `convert_name`; 0.13.0: the `ь`, on the names of
+  `name_samples.py`);
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,

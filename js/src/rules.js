@@ -9,6 +9,7 @@ import {
   CYRILLIC_LAST,
   CYRILLIC_TO_LATIN_1995,
   CYRILLIC_VOWELS,
+  DEGREES,
   LATIN_1995,
   LATIN_1995_ALPHABET,
   LATIN_1995_TO_2026_STEPS,
@@ -18,8 +19,11 @@ import {
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
+  RUSSIAN_BEGINNINGS,
   RUSSIAN_E_NAMES,
   RUSSIAN_E_SPELLINGS,
+  RUSSIAN_NAMES,
+  RUSSIAN_SOFT_NAMES,
   TECHNICAL_ABBREVIATIONS,
   TECHNICAL_NAMES,
   TS_LOANWORD_STEMS,
@@ -1235,19 +1239,67 @@ export function nameWords(text, closing) {
   return out;
 }
 
+// See rules.py: the case endings that a name may have, the end of a surname or
+// patronymic before which Russian writes ь, and the ь of -lsk-, -lshansk- and
+// -lshevsk-, in Cyrillic.
+const NAME_ENDING = "(?:lar)?(?:ning|ni|[gk]a|dan?)?";
+const NAME_ENDING_RE = new RegExp(`^${NAME_ENDING}$`, "u");
+const SOFT_ENDING_RE = new RegExp(
+  `(?:(?:[bdfgjklmnprstvxz]|[sc]h)(?=yev)|[bv](?=yov))(ye(?:v(?:a|ich|na)?)${NAME_ENDING}|yova?${NAME_ENDING})$`,
+  "u",
+);
+const SOFT_L = [["лск", "льск"], ["лшанск", "льшанск"], ["лшевск", "льшевск"]];
+
 /**
- * latin1995WordToCyrillic() for a word of a name: one that begins as a Russian
- * name of RUSSIAN_E_NAMES, with y before it or not, is spelled as in Russian.
+ * latin1995WordToCyrillic() for a word of a name, with what Russian names have
+ * and their Latin spelling does not show: Е of RUSSIAN_E_NAMES, with y before
+ * it or not, and (0.13.0) the ь of RUSSIAN_NAMES and RUSSIAN_BEGINNINGS,
+ * before -yev after a consonant and -yov after v and b, and in -lsk-. See
+ * rules.py, name_word_to_cyrillic.
  */
 export function nameWordToCyrillic(word) {
-  let cyrillic = latin1995WordToCyrillic(word);
-  const from = word.startsWith("ye") ? 1 : 0;
-  if (!RUSSIAN_E_NAMES.some((name) => word.startsWith(name, from))) return cyrillic;
-  cyrillic = ("е" + cyrillic.slice(1)).replaceAll("еэ", "ее");
-  for (const [byLetters, spelling] of RUSSIAN_E_SPELLINGS) {
-    if (cyrillic.startsWith(byLetters)) return spelling + cyrillic.slice(byLetters.length);
+  for (const [name, spelling] of RUSSIAN_NAMES) {
+    if (word.startsWith(name) && NAME_ENDING_RE.test(word.slice(name.length))) {
+      return spelling + latin1995WordToCyrillic(word.slice(name.length));
+    }
   }
+  let cyrillic = latin1995WordToCyrillic(word);
+  let spellings = RUSSIAN_BEGINNINGS;
+  const from = word.startsWith("ye") ? 1 : 0;
+  if (RUSSIAN_E_NAMES.some((name) => word.startsWith(name, from))) {
+    cyrillic = ("е" + cyrillic.slice(1)).replaceAll("еэ", "ее");
+    spellings = RUSSIAN_E_SPELLINGS;
+  }
+  const listed = spellings.find(([byLetters]) => cyrillic.startsWith(byLetters));
+  if (listed !== undefined) cyrillic = listed[1] + cyrillic.slice(listed[0].length);
+  const ending = SOFT_ENDING_RE.exec(word);
+  // A vowel before it: Lyev is Лев.
+  if (ending !== null && /[aeiou]/u.test(word.slice(0, word.length - ending[1].length))) {
+    const at = cyrillic.length - latin1995WordToCyrillic(ending[1]).length;
+    cyrillic = cyrillic.slice(0, at) + "ь" + cyrillic.slice(at);
+  }
+  for (const [byLetters, spelling] of SOFT_L) cyrillic = cyrillic.replaceAll(byLetters, spelling);
   return cyrillic;
+}
+
+/**
+ * monthSoftSign() for a word of a name: the names of RUSSIAN_SOFT_NAMES get
+ * their ь too, alone and not before a suffix (0.13.0).
+ */
+export function nameSoftSign(word, cyrillic) {
+  if (RUSSIAN_SOFT_NAMES.includes(cyrillic.toLowerCase())) return cyrillic + (isUpper(cyrillic.at(-1)) ? "Ь" : "ь");
+  return monthSoftSign(word, cyrillic);
+}
+
+/**
+ * [degree, suffix] when ``word`` is one of DEGREES, alone (the suffix is "")
+ * or with a case ending, null otherwise (0.13.0).
+ */
+export function nameDegree(word) {
+  for (const degree of DEGREES) {
+    if (word.startsWith(degree) && NAME_ENDING_RE.test(word.slice(degree.length))) return [degree, word.slice(degree.length)];
+  }
+  return null;
 }
 
 /**

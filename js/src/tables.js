@@ -287,7 +287,7 @@ export const TECHNICAL_NAMES = freeze([
  */
 export const RUSSIAN_E_NAMES = freeze([
   "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
-  "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+  "eremey", "eremin", "ermol", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
   "esipov",
 ]);
 
@@ -297,6 +297,47 @@ export const RUSSIAN_E_SPELLINGS = freeze([
   freeze(["елцин", "ельцин"]),
   freeze(["емелян", "емельян"]),
 ]);
+
+/**
+ * Russian names with a ь that the Latin spelling does not show and no rule of
+ * convertName() finds (0.13.0): the name in lowercase latin_1995 and its
+ * Cyrillic. Whole words, alone or with a case ending: see tables.py.
+ */
+export const RUSSIAN_NAMES = freeze([
+  freeze(["olga", "ольга"]),
+  freeze(["natalya", "наталья"]),
+  freeze(["tatyana", "татьяна"]),
+  freeze(["darya", "дарья"]),
+  freeze(["sofya", "софья"]),
+  freeze(["marya", "марья"]),
+  freeze(["ilya", "илья"]),
+  freeze(["ilyich", "ильич"]),
+  freeze(["ilich", "ильич"]),
+  freeze(["ilyin", "ильин"]),
+  freeze(["ilyina", "ильина"]),
+  freeze(["ilyinichna", "ильинична"]),
+  freeze(["kuzma", "кузьма"]),
+  freeze(["kuzmin", "кузьмин"]),
+  freeze(["kuzmina", "кузьмина"]),
+  freeze(["kuzmich", "кузьмич"]),
+  freeze(["dyachenko", "дьяченко"]),
+  freeze(["kovalchuk", "ковальчук"]),
+]);
+
+/** Beginnings with such a ь (0.13.0): what the rules give, and the spelling. */
+export const RUSSIAN_BEGINNINGS = freeze([
+  freeze(["лукян", "лукьян"]),
+  freeze(["улян", "ульян"]),
+  freeze(["третяк", "третьяк"]),
+  freeze(["дяк", "дьяк"]),
+  freeze(["мелник", "мельник"]),
+]);
+
+/** The names that end in such a ь (0.13.0), as the rules write them, without it. */
+export const RUSSIAN_SOFT_NAMES = freeze(["игор", "любов", "гогол", "равил", "шамил", "камил", "марсел", "эмил", "рафаэл"]);
+
+/** The academic degrees that stay as they are beside a name (0.13.0), in this spelling only. */
+export const DEGREES = freeze(["PhD", "DSc", "MD", "MBA"]);
 
 // --- alphabets -----------------------------------------------------------------
 

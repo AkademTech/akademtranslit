@@ -7,11 +7,11 @@ import { test } from "node:test";
 
 import { CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, convertName } from "../src/index.js";
 import { APOSTROPHE_VARIANTS, RUSSIAN_E_NAMES } from "../src/tables.js";
-import { readFixture } from "./support.js";
+import { linear, readFixture } from "./support.js";
 
 const LISTED = [
   "Елена", "Екатерин", "Евген", "Егор", "Елизавет", "Ефим", "Евдокий", "Евдоким", "Елисей", "Елисее", "Емельян", "Еремей",
-  "Еремин", "Ермола", "Ермак", "Ерофе", "Ефрем", "Ефросин", "Ершов", "Евсе", "Ельцин", "Есенин", "Елагин", "Есипов",
+  "Еремин", "Ермол", "Ермак", "Ерофе", "Ефрем", "Ефросин", "Ершов", "Евсе", "Ельцин", "Есенин", "Елагин", "Есипов",
 ];
 
 const cyrillic = (name) => convertName(name, "auto", CYRILLIC);
@@ -87,6 +87,41 @@ test("convertName: initials in every direction", () => {
 test("convertName: Python's results on the names of the traps", () => {
   const trap = readFixture(/^traps-/u).cases.find(({ id }) => id === "j078");
   assert.equal(convertName(trap.text, LATIN_1995, CYRILLIC), trap.results.convert_name_latin_1995_to_cyrillic);
+});
+
+test("convertName: the ь of Russian names, and degrees (0.13.0)", () => {
+  for (const [name, expected] of [
+    ["Grigoryevna Tatyana", "Григорьевна Татьяна"],
+    ["Hojiyev Ziyoyev", "Ҳожиев Зиёев"],
+    ["Solovyov Kovalyov", "Соловьёв Ковалёв"],
+    ["Belskiy Olshanskiy Olshevskaya", "Бельский Ольшанский Ольшевская"],
+    ["Igor Igorevich Kuzmin", "Игорь Игоревич Кузьмин"],
+    ["Kamil Komil Jamil", "Камиль Комил Жамил"],
+    ["Maryam Marya Ilyos Ilya", "Марям Марья Илёс Илья"],
+    ["Vasilyevaga IGORga KUZMINga", "Васильевага ИГОРга КУЗЬМИНга"],
+    ["Karimov I, PhD", "Каримов И, PhD"],
+    ["Ol\u015Fanskiy \u015Eamil", "Ольшанский Шамиль"],
+  ]) {
+    assert.equal(cyrillic(name), expected, name);
+  }
+  assert.equal(convert("Vasilyev Igor", "auto", CYRILLIC), "Василев Игор");
+});
+
+test("convertName: Python's results on tests/name_samples.py, in every case and with endings", () => {
+  const { directions, results } = readFixture(/^names-/u);
+  assert.ok(results.length > 2000);
+  const misses = [];
+  for (const [name, ...expected] of results) {
+    const found = directions.map(([source, target]) => convertName(name, source, target));
+    if (JSON.stringify(found) !== JSON.stringify(expected)) misses.push([name, expected, found]);
+  }
+  assert.deepEqual(misses, []);
+});
+
+test("convertName takes linear time", async () => {
+  for (const piece of ["Elena ", "I. ", "'a", "lyev", "lyevlar", "vyova", "lsk", "PhD", "olga"]) {
+    await linear((n) => piece.repeat(n / piece.length), (text) => cyrillic(text), 40_000, piece);
+  }
 });
 
 test("convertName: arguments", () => {

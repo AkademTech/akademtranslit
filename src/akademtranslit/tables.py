@@ -377,9 +377,10 @@ TECHNICAL_NAMES = (
 #: begins a word is ``Э``, as in Uzbek names (``Elbek``, ``Erkin``, ``Eldor``,
 #: ``Eshmat``). In lowercase ``latin_1995``. The list is closed, and
 #: ``convert`` does not use it: a text has Uzbek words that begin so.
+#: ``ermol`` was ``ermola`` in 0.12.0 (``Ermolov``).
 RUSSIAN_E_NAMES = (
     "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
-    "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+    "eremey", "eremin", "ermol", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
     "esipov",
 )
 
@@ -387,6 +388,36 @@ RUSSIAN_E_NAMES = (
 #: the rules give, with its ``е``, and the spelling (``Eltsin``, ``Eltsina``,
 #: ``Emelyanov``).
 RUSSIAN_E_SPELLINGS = (("елтсин", "ельцин"), ("елцин", "ельцин"), ("емелян", "емельян"))
+
+#: Russian names with a ``ь`` that the Latin spelling does not show and no rule
+#: of :func:`akademtranslit.convert_name` finds (0.13.0): the name in lowercase
+#: ``latin_1995`` and its Cyrillic. Whole words, alone or with a case ending
+#: (``Olgaga`` -> ``Ольгага``): Uzbek names begin as some of them do
+#: (``Maryam``, ``Kuzmamat``). The list is closed.
+RUSSIAN_NAMES = (
+    ("olga", "ольга"), ("natalya", "наталья"), ("tatyana", "татьяна"), ("darya", "дарья"), ("sofya", "софья"),
+    ("marya", "марья"), ("ilya", "илья"), ("ilyich", "ильич"), ("ilich", "ильич"), ("ilyin", "ильин"),
+    ("ilyina", "ильина"), ("ilyinichna", "ильинична"), ("kuzma", "кузьма"), ("kuzmin", "кузьмин"),
+    ("kuzmina", "кузьмина"), ("kuzmich", "кузьмич"), ("dyachenko", "дьяченко"), ("kovalchuk", "ковальчук"),
+)
+
+#: Beginnings with such a ``ь`` (0.13.0), as in :data:`RUSSIAN_E_SPELLINGS`:
+#: what the rules give, and the spelling (``Ulyana``, ``Ulyanov``,
+#: ``Melnikova``). No Uzbek name begins so.
+RUSSIAN_BEGINNINGS = (
+    ("лукян", "лукьян"), ("улян", "ульян"), ("третяк", "третьяк"), ("дяк", "дьяк"), ("мелник", "мельник"),
+)
+
+#: The names that end in a ``ь`` the Latin spelling does not show (0.13.0), as
+#: the rules write them, without it: ``Igor``, ``Lyubov``, ``Gogol``,
+#: ``Ravil``, ``Shamil``, ``Kamil``, ``Marsel``, ``Emil``, ``Rafael``. The name
+#: alone gets the ``ь``; before a suffix there is none, as in the names of the
+#: months (``Игорь``, ``Игорга``). ``Komil`` and ``Jamil`` are other names.
+RUSSIAN_SOFT_NAMES = ("игор", "любов", "гогол", "равил", "шамил", "камил", "марсел", "эмил", "рафаэл")
+
+#: The academic degrees that stay as they are beside a name (0.13.0):
+#: ``Karimov I, PhD`` -> ``Каримов И, PhD``. In this spelling only.
+DEGREES = ("PhD", "DSc", "MD", "MBA")
 
 # --- alphabets -----------------------------------------------------------------
 #
