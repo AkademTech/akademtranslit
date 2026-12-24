@@ -48,10 +48,13 @@ for the abbreviations and names below.
 ### Fixed
 
 - **Exponential time.** From 0.5.0 on, `chilik` repeated right after a Roman
-  numeral (`XXIchilikchilik...`) or a term of `Protect` took twice as long with
-  each repetition, in Python and in JavaScript: 0.04 s for 16 of them, so more
-  than an hour for a word of 200 characters. It is linear now, and gives the same
-  results. If you convert text that others send, update.
+  numeral (`XXIchilikchilik...`), a protected token (`ChatGPT`, `SpO2`), a term
+  of `Protect` or a word of a `WordList` took twice as long with each repetition,
+  in Python and in JavaScript: 0.04 s for 16 of them, so more than an hour for a
+  word of 200 characters. With the default options it reached `convert` in every
+  direction, `validate`, `to_ascii`, `migration_report` and `suggest_spelling`.
+  It is linear now, and gives the same results. If you read text that others
+  send, update.
 - `suggest_spelling` took cubic time on a very long word (100,000 letters: 20 s
   and 8 GB). A word more than 40 letters longer than the longest of the list is
   left out.
