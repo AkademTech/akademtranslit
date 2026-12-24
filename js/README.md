@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.13.0, the same as the Python library, without its spelling
+Version 0.14.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0. Not on npm: `"private":
 true` until a decision to publish.
@@ -17,7 +17,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.13.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 63,404 / 63,404 values (44 fields x 1,441 inputs) |
+| `golden/golden-0.14.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 63,404 / 63,404 values (44 fields x 1,441 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,882 / 2,882 |
 | calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 53,317 / 53,317 |
@@ -41,6 +41,7 @@ Every number below is the output of a test in this directory, run on Node
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
 | the changes of 0.12.0 for text (the technical abbreviations and names that stay in every direction; `foldHomoglyphs` and `validate` on `PDFга`; `toAscii`; network paths; the names that `englishSpans` finds; `convertName`), with the tables of `tests/test_changes_0_12_0.py` and `tests/test_names.py` (`test/changes-0.12.0.test.js`, `test/names.test.js`) | all equal |
 | the change of 0.13.0 in `validate` (the capitals that lower case loses, `ẞ ǅ ǈ ǋ ǲ`), with the tables of `tests/test_changes_0_13_0.py` (`test/changes-0.13.0.test.js`) | all equal |
+| the change of 0.14.0 in the table (the loanwords, and the words that stay), with the tables of `tests/test_changes_0_14_0.py` (`test/changes-0.14.0.test.js`) | all equal |
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |
 | `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
@@ -100,14 +101,15 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,082 stems that the
-letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль), with
+The Python library writes Cyrillic with a table of 1,812 stems that the
+letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; since 0.14.0
+`budjet` → бюджет, `neft` → нефть), with
 the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,
-since 0.8.0, with official foreign names, 24 since 0.9.0 (`Botsvana` →
+since 0.8.0, with official foreign names, 25 since 0.14.0 (`Botsvana` →
 Ботсвана, `Polsha` → Польша; see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 39 KB, 13 KB gzipped,
+`package.json`), which `index.js` does not import: 63 KB, 20 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic`, `validate` and `validateCounts`:
 

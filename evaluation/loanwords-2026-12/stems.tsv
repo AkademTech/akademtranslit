@@ -1,0 +1,743 @@
+# The Latin -> Cyrillic table: loanword stems chosen by AkademTranslit, December 2026.
+# The last source for tools/build_lexicon.py, over all the others. A "+" after a stem: it takes suffixes only.
+# cyrl_suffix: the Cyrillic before a suffix, where it is another (the final soft sign goes).
+# same, other: how often evaluation/lexuz-2026-12 writes the words of the stem so, and otherwise; empty for common
+# words that are rare there.
+stem	cyrl	cyrl_suffix	same	other
+budjet	бюджет		64480	3
+apellatsiya	апелляция		1468	0
+apellatsion	апелляцион		0	0
+kostum	костюм		448	0
+aluminiy	алюминий		320	0
+regulator	регулятор		419	0
+rejissor	режиссёр		330	0
+kinorejissor	кинорежиссёр		18	0
+glukoza	глюкоза		118	4
+izoglukoza	изоглюкоза		14	0
+glukozamin	глюкозамин		4	0
+parashut	парашют		71	0
+dirijor	дирижёр		57	0
+miniatura	миниатюра		50	0
+inflatsiya	инфляция		64	0
+inflatsion	инфляцион		31	0
+izolatsiya	изоляция		45	0
+stajor	стажёр		44	0
+translatsiya	трансляция		16	0
+gilzoteka	гильзотека		0	0
+batalon	батальон		14	0
+pavilon	павильон		13	0
+medalon	медальон		19	0
+loson	лосьон		10	0
+gilotina	гильотина		20	0
+illustratsiya	иллюстрация		14	0
+illustrator	иллюстратор		3	0
+manipulatsiya	манипуляция		11	0
+kalkulatsiya	калькуляция		10	0
+ventilatsiya	вентиляция		12	9
+duym+	дюйм		27	0
+suflor	суфлёр		3	0
+distribyutor	дистрибьютор		222	99
+neft	нефть	нефт	3985	476
+model	модель	модел	3886	83
+dvigatel	двигатель	двигател	2594	110
+inventar	инвентарь	инвентар	2162	119
+rol+	роль	рол	1087	6
+dizel	дизель	дизел	659	91
+poludizel	полудизель	полудизел	22	0
+biodizel	биодизель	биодизел	7	3
+portfel	портфель	портфел	600	18
+tekstil	текстиль	текстил	358	243
+medal	медаль	медал	545	48
+aerozol	аэрозоль	аэрозол	172	56
+parol+	пароль	парол	189	28
+rul+	руль	рул	107	69
+tabel	табель	табел	159	9
+rentabel	рентабель	рентабел	545	0
+norentabel	норентабель	норентабел	60	12
+gospital	госпиталь	госпитал	301	42
+tonnel	тоннель	тоннел	130	14
+nikel	никель	никел	117	29
+emal+	эмаль	эмал	106	25
+losos	лосось	лосос	112	9
+gel+	гель	гел	105	12
+formaldegid	формальдегид		75	16
+benzaldegid	бензальдегид		4	0
+kobalt	кобальт		63	28
+alyans	альянс		59	20
+maz+	мазь	маз	57	0
+italyan	итальян		53	0
+konsol	консоль	консол	946	10
+pulpa+	пульпа		41	16
+shampun	шампунь	шампун	43	13
+alfa+	альфа		39	15
+palma+	пальма		38	11
+folga+	фольга		35	17
+galvanik	гальваник		40	14
+kafel	кафель	кафел	70	20
+oftalm	офтальм		798	91
+mikroftalm	микрофтальм		37	8
+endoftalm	эндофтальм		23	8
+panoftalm	панофтальм		2	0
+migren+	мигрень	мигрен	39	5
+vulva+	вульва		36	8
+kartel	картель	картел	35	5
+talk+	тальк		29	9
+kontrol+	контроль	контрол	25	10
+palpatsiya	пальпация		28	6
+pulsoksimetr	пульсоксиметр		27	12
+shpatel	шпатель	шпател	29	3
+akvarel	акварель	акварел	17	12
+kanifol	канифоль	канифол	22	6
+latun+	латунь	латун	15	10
+golf+	гольф		23	3
+alveol	альвеол		23	18
+alveolyar	альвеоляр		15	10
+selderey	сельдерей		20	5
+shtepsel	штепсель	штепсел	22	3
+rezba+	резьба		27	25
+tyulen+	тюлень	тюлен	16	5
+telfer+	тельфер		13	7
+guash+	гуашь	гуаш	10	8
+vestibyul	вестибюль	вестибюл	40	3
+analget	анальгет		15	6
+etilenglikol	этиленгликоль	этиленгликол	11	4
+mergel+	мергель	мергел	11	4
+sulfit	сульфит		17	2
+sulfanil	сульфанил		10	4
+sulfonamid	сульфонамид		8	3
+sulfonat	сульфонат		2	0
+sulfoksid	сульфоксид		0	0
+etnofolklor	этнофольклор		14	0
+kolrabi	кольраби		7	6
+pulverizator	пульверизатор		9	4
+slesar	слесарь	слесар	16	2
+voltmetr	вольтметр		11	2
+balneolog	бальнеолог		8	4
+byustgalter	бюстгальтер		8	4
+aviamodel	авиамодель	авиамодел	6	3
+siren+	сирень	сирен	6	2
+kelvin+	кельвин		7	0
+infiltr	инфильтр		34	0
+salpingit	сальпингит		6	0
+kizelgur	кизельгур		3	2
+yakor+	якорь	якор	3	2
+gelmint	гельминт		24	6
+melxior	мельхиор		4	0
+nyuton+	ньютон		4	0
+palmitin	пальмитин		4	0
+pergidrol	пергидроль	пергидрол	3	0
+shpilka	шпилька		3	0
+shtolnya	штольня		3	0
+algologiya	альгология		2	0
+entalpiya	энтальпия		2	0
+imbir+	имбирь	имбир	2	0
+kitel+	китель	кител	2	0
+kolpit+	кольпит		2	0
+rashpil	рашпиль	рашпил	2	0
+multimetr	мультиметр		9	2
+multiservis	мультисервис		17	17
+multifokal	мультифокал		8	0
+multiparametr	мультипараметр		3	0
+kartofel	картофель	картофел	3	0
+vafel	вафель	вафел	2	0
+belarus	беларусь	беларус	15	0
+salnik+	сальник		19	15
+kalmar+	кальмар		8	4
+penyuar	пеньюар		15	4
+psevdobulbar	псевдобульбар		23	0
+obtekatel	обтекатель	обтекател	13	0
+fulminant	фульминант		8	2
+malnutritiv	мальнутритив		6	0
+malformatsiya	мальформация		24	30
+udilshik	удильшик		8	0
+valvuloplastika	вальвулопластика		16	0
+motodeltaplan	мотодельтаплан		3	0
+gilosh+	гильош		16	2
+mishyak	мишьяк		9	5
+servikalgiya	цервикальгия		2	0
+torakalgiya	торакальгия		2	0
+kalson+	кальсон		17	4
+kvars	кварц		171	36
+kvarsit	кварцит		15	4
+parsial	парциал		38	6
+traksiya	тракция		30	0
+distraksiya	дистракция		22	0
+rezeksion	резекцион		22	0
+intervension	интервенцион		96	76
+intension	интенцион		15	0
+konfeksion	конфекцион		13	0
+konsept	концепт		192	0
+shtangensirkul	штангенциркуль	штангенциркул	12	11
+slans+	сланц		14	3
+pansir	панцирь	панцир	43	10
+kanser	канцер		36	0
+prekanseroz	преканцероз		4	0
+sukat+	цукат		5	0
+serebrovaskulyar	цереброваскуляр		133	17
+elektroensefalogramma	электроэнцефалограмма		89	0
+ensefalotsele	энцефалоцеле		28	6
+leykoensefal	лейкоэнцефал		9	4
+gers+	герц		7	0
+gorchitsa	горчица		3	0
+petlitsa	петлица		4	0
+ustritsa	устрица		6	0
+kapelnitsa	капельница		4	0
+difraksion	дифракцион		4	0
+adsorbsiya	адсорбция		3	0
+absorbsion	абсорбцион		3	0
+absorbsiya	абсорбция		0	0
+rezorbsiya	резорбция		4	0
+liposaksiya	липосакция		4	0
+gemifassial	гемифасциал		4	0
+fassial	фасциал		4	0
+fassikulyatsiya	фасцикуляция		5	0
+sistostomiya	цистостомия		22	0
+sistektomiya	цистэктомия		18	0
+sistolitotripsiya	цистолитотрипсия		6	0
+sistotsele	цистоцеле		7	3
+sistometriya	цистометрия		2	0
+sitopeniya	цитопения		8	0
+sitotoksik	цитотоксик		2	0
+siliar	цилиар		31	8
+sitral	цитрал		2	0
+siferblat	циферблат		6	0
+siprofloksatsin	ципрофлоксацин		5	0
+setirizin	цетиризин		4	0
+sipermetrin	циперметрин		0	0
+kalsifikatsiya	кальцификация		12	0
+mikrokalsit	микрокальцит		14	3
+limfodisseksiya	лимфодиссекция		6	0
+trepanopunksiya	трепанопункция		4	0
+koinfeksiya	коинфекция		4	0
+gepatokarsinoma	гепатокарцинома		4	0
+trombokonsentrat	тромбоконцентрат		5	0
+ossillyatsiya	осцилляция		2	0
+evisseratsiya	эвисцерация		8	2
+omentektomiya	оментэктомия		28	0
+nekrektomiya	некрэктомия		22	0
+miomektomiya	миомэктомия		22	0
+lobektomiya	лобэктомия		24	24
+bilobektomiya	билобэктомия		4	0
+gastrektomiya	гастрэктомия		8	0
+prostatektomiya	простатэктомия		8	2
+adenomektomiya	аденомэктомия		6	0
+simpatektomiya	симпатэктомия		8	0
+gemorroidektomiya	геморроидэктомия		30	0
+gemigepatektomiya	гемигепатэктомия		6	0
+nefrureterektomiya	нефруретерэктомия		16	0
+kapsulektomiya	капсулэктомия		0	0
+sektorektomiya	секторэктомия		6	0
+ezofagektomiya	эзофагэктомия		4	0
+vulvektomiya	вульвэктомия		2	4
+ovarektomiya	оварэктомия		6	0
+temporalektomiya	темпоралэктомия		20	0
+noadyuvant	ноадъювант		302	0
+rentgenendobiliar	рентгенэндобилиар		14	0
+xolenergik	холенэргик		4	0
+metiletilketon	метилэтилкетон		7	0
+litoekstraksiya	литоэкстракция		12	0
+komplaens	комплаенс		34	2
+sendvich	сэндвич		69	60
+renking	рэнкинг		8	0
+glemping	глэмпинг		7	4
+radioyod	радиойод		23	8
+konslager	концлагерь	концлагер	47	0
+kronsirkul	кронциркуль	кронциркул	9	0
+abduksiya	абдукция
+abssissa	абсцисса
+abstinensiya	абстиненция
+abstraksionist	абстракционист
+abstraksionizm	абстракционизм
+abstraksiya	абстракция
+abzas+	абзац
+adveksiya	адвекция
+adyulter	адюльтер
+adyunkt	адъюнкт
+adyutant	адъютант
+aerofotosyomka	аэрофотосъёмка
+aerogel	аэрогель	аэрогел
+aerosyomka	аэросъёмка
+agrikultura	агрикультура
+akropol	акрополь	акропол
+akselbant	аксельбант
+aksidensiya	акциденция
+aksolotl	аксолотль	аксолотл
+albatros	альбатрос
+albedo	альбедо
+albinos	альбинос
+albit+	альбит
+albuminuriya	альбуминурия
+aldosteron	альдостерон
+alginat	альгинат
+almandin	альмандин
+alpaka	альпака
+alpari	альпари
+alteratsiya	альтерация
+alternatsiya	альтернация
+altimetr	альтиметр
+altruist	альтруист
+altruizm	альтруизм
+ampervoltmetr	ампервольтметр
+analgin	анальгин
+analgiya	анальгия
+antiklinal	антиклиналь	антиклинал
+antresol	антресоль	антресол
+appersepsiya	апперцепция
+artel+	артель	артел
+artikl	артикль	артикл
+artralgiya	артральгия
+atsetilsellyuloza	ацетилцеллюлоза
+attraksiya	аттракция
+audiyensiya	аудиенция
+autoinfeksiya	аутоинфекция
+aval+	аваль	авал
+avanssena	авансцена
+aviaeskadrilya	авиаэскадрилья
+avianoses	авианосец
+aviasyomka	авиасъёмка
+badya+	бадья
+balneoterapiya	бальнеотерапия
+banyan	баньян
+barrel	баррель	баррел
+bekgraund	бэкграунд
+bekkerel	беккерель	беккерел
+belflyor	бельфлёр
+belgiya	бельгия
+belkanto	бельканто
+belveder	бельведер
+bemol+	бемоль	бемол
+beshamel	бешамель	бешамел
+betel+	бетель	бетел
+biolyuminessensiya	биолюминесценция
+bolonya	болонья
+brashpil	брашпиль	брашпил
+brilyant	брильянт
+brometil	бромэтил
+broneavtomobil	бронеавтомобиль	бронеавтомобил
+bronenoses	броненосец
+budilnik	будильник
+bugel+	бугель	бугел
+buldog	бульдог
+bushel	бушель	бушел
+bussol	буссоль	буссол
+byennale	бьеннале
+charlston	чарльстон
+cheremuxa	черёмуха
+daktil	дактиль	дактил
+daltonik	дальтоник
+daltonizm	дальтонизм
+deduksiya	дедукция
+degelmintizatsiya	дегельминтизация
+dekalsinatsiya	декальцинация
+dekolte	декольте
+dekonstruksiya	деконструкция
+deskripsiya	дескрипция
+desorbsiya	десорбция
+diafilm	диафильм
+difraksiya	дифракция
+diksiya	дикция
+dipol+	диполь	дипол
+disproporsiya	диспропорция
+dissiplina	дисциплина
+divergensiya	дивергенция
+dizyunksiya	дизъюнкция
+djentlmen	джентльмен
+djoul+	джоуль	джоул
+dubl+	дубль	дубл
+duel+	дуэль	дуэл
+dyakon	дьякон
+dyugon	дюгонь	дюгон
+dyural	дюраль	дюрал
+edelveys	эдельвейс
+ekssentrisitet	эксцентриситет
+ekssess	эксцесс
+ekzaltatsiya	экзальтация
+ekzistensialist	экзистенциалист
+ekzistensializm	экзистенциализм
+ekzistensiya	экзистенция
+elektrolyuminessensiya	электролюминесценция
+elektropech	электропечь	электропеч
+elf+	эльф
+emulsin	эмульсин
+endshpil	эндшпиль	эндшпил
+ensefalografiya	энцефалография
+ensefalogramma	энцефалограмма
+ensiklika	энциклика
+ensiklopedist	энциклопедист
+ensiklopedizm	энциклопедизм
+ereksiya	эрекция
+eskadrilya	эскадрилья
+esmines	эсминец
+etilsellyuloza	этилцеллюлоза
+evolventa	эвольвента
+fals+	фальц
+falset	фальцет
+falsifikator	фальсификатор
+falsifikatsiya	фальсификация
+falstart	фальстарт
+feldfebel	фельдфебель	фельдфебел
+feldmarshal	фельдмаршал
+fentezi	фэнтези
+fenxel	фенхель	фенхел
+ferromarganes	ферромарганец
+ferz+	ферзь	ферз
+fiksiya	фикция
+fizkultura	физкультура
+flanel	фланель	фланел
+flanes	фланец
+fleshbek	флешбэк
+flyuoressensiya	флюоресценция
+foksteryer	фокстерьер
+folksvagen	фольксваген
+fortepyano	фортепьяно
+forzas	форзац
+fosforessensiya	фосфоресценция
+fotolyuminessensiya	фотолюминесценция
+fotosyomka	фотосъёмка
+fransiy	франций
+frikadelka	фрикаделька
+fris+	фриц
+gafel+	гафель	гафел
+galtel	галтель	галтел
+galvanizatsiya	гальванизация
+galvanizm	гальванизм
+galvanometr	гальванометр
+galvanoplastika	гальванопластика
+galvanotexnika	гальванотехника
+gamiltonian	гамильтониан
+gaubitsa	гаубица
+gavan+	гавань	гаван
+gazoyl	газойль	газойл
+general-adyutant	генерал-адъютант
+general-feldmarshal	генерал-фельдмаршал
+gersog	герцог
+geshtalt	гештальт
+gidrozol	гидрозоль	гидрозол
+gilbert	гильберт
+gildiya	гильдия
+gilyotina	гильотина
+giperalgeziya	гиперальгезия
+glagolitsa	глаголица
+golfstrim	гольфстрим
+golshteyn	гольштейн
+gomindan	гоминьдан
+gril+	гриль	грил
+grizayl	гризайль	гризайл
+idalgo	идальго
+ilmenit	ильменит
+indulgensiya	индульгенция
+injeksiya	инжекция
+intelligensiya	интеллигенция
+intensiya	интенция
+interferensiya	интерференция
+introspeksiya	интроспекция
+inyektor	инъектор
+jenshen	женьшень	женьшен
+kadensiya	каденция
+kadril	кадриль	кадрил
+kaldera	кальдера
+kalomel	каломель	каломел
+kalsinatsiya	кальцинация
+kalvinizm	кальвинизм
+kalyan	кальян
+kamarilya	камарилья
+kamed+	камедь	камед
+kansler	канцлер
+kanyon	каньон
+kapelmeyster	капельмейстер
+kapitel	капитель	капител
+kapsyul	капсюль	капсюл
+kaputsin	капуцин
+karser	карцер
+karsinologiya	карцинология
+kartech	картечь	картеч
+kastanyet	кастаньет
+kastryulka	кастрюлька
+katapulta	катапульта
+kavalkada	кавалькада
+kegelban	кегельбан
+kervel	кервель	кервел
+kilogers	килогерц
+kilvater	кильватер
+kinosyomka	киносъёмка
+kinovar	киноварь	киновар
+kirillitsa	кириллица
+kislitsa	кислица
+koksidioz	кокцидиоз
+kokteyl	коктейль	коктейл
+kolt+	кольт
+kolxitsin	колхицин
+kommersializatsiya	коммерциализация
+kommersiya	коммерция
+kompanyon	компаньон
+kompleksiya	комплекция
+kongruensiya	конгруэнция
+konstebl	констебль	констебл
+konsyerj	консьерж
+kontralto	контральто
+konveksiya	конвекция
+konyugatsiya	конъюгация
+konyunksiya	конъюнкция
+korol+	король	корол
+korrespondensiya	корреспонденция
+kozir+	козирь	козир
+kremen	кремень	кремен
+kreml+	кремль	кремл
+krendel	крендель	крендел
+krep-diagonal	креп-диагональ	креп-диагонал
+krol+	кроль	крол
+krupye	крупье
+kulbit	кульбит
+kulminatsiya	кульминация
+kult+	культ
+kulturizm	культуризм
+kulturolog	культуролог
+kulturologiya	культурология
+kvintessensiya	квинтэссенция
+lanset	ланцет
+leykoplastir	лейкопластирь	лейкопластир
+leysin	лейцин
+litoral	литораль	литорал
+litsensiat	лиценциат
+lokomobil	локомобиль	локомобил
+lord-kansler	лорд-канцлер
+losyon	лосьон
+lyuminessensiya	люминесценция
+mademuazel	мадемуазель	мадемуазел
+magnitostriksiya	магнитострикция
+makrel	макрель	макрел
+makrosyomka	макросъёмка
+malva+	мальва
+manyak	маньяк
+margansovka	марганцовка
+marsipan	марципан
+megapiksel	мегапиксель	мегапиксел
+menestrel	менестрель	менестрел
+menshevizm	меньшевизм
+meriya	мэрия
+mezalyans	мезальянс
+mezomeriya	мезомерия
+mikromodul	микромодуль	микромодул
+mikrosyomka	микросъёмка
+millivolt	милливольт
+minonoses	миноносец
+mittelshpil	миттельшпиль	миттельшпил
+mizanssena	мизансцена
+monastir	монастирь	монастир
+monokl	монокль	монокл
+moral+	мораль	морал
+mulda+	мульда
+multik	мультик
+multimillioner	мультимиллионер
+multipleksor	мультиплексор
+multiplet	мультиплет
+multivibrator	мультивибратор
+mundial	мундиаль	мундиал
+narsissizm	нарциссизм
+nastursiya	настурция
+nekropol	некрополь	некропол
+nelma+	нельма
+nippel	ниппель	ниппел
+nostalgiya	ностальгия
+okkultizm	оккультизм
+okun+	окунь	окун
+opalessensiya	опалесценция
+opunsiya	опунция
+ordinares	ординарец
+ossillogramma	осциллограмма
+ossillyator	осциллятор
+otelyer	отельер
+palmetta	пальметта
+paparatssi	папарацци
+parsellyatsiya	парцелляция
+paskvil	пасквиль	пасквил
+passakalya	пассакалья
+pastoral	пастораль	пасторал
+pasyans	пасьянс
+pelagial	пелагиаль	пелагиал
+pelmen	пельмень	пельмен
+penalti	пенальти
+pereklyuchatel	переключатель	переключател
+peristaltika	перистальтика
+persepsiya	перцепция
+pitsa+	пицца
+pitssa	пицца
+pitsseriya	пиццерия
+plebissit	плебисцит
+pochtalyon	почтальон
+podyomnik	подъёмник
+polimeriya	полимерия
+polioensefalit	полиоэнцефалит
+polsha	польша
+pornofilm	порнофильм
+portye	портье
+portyera	портьера
+potensiya	потенция
+povest	повесть	повест
+predoxranitel	предохранитель	предохранител
+prevyu	превью
+prins+	принц
+prinsessa	принцесса
+propilenglikol	пропиленгликоль	пропиленгликол
+proteksionist	протекционист
+proteksionizm	протекционизм
+proteksiya	протекция
+protuberanes	протуберанец
+provinsial	провинциал
+proyavitel	проявитель	проявител
+pudel+	пудель	пудел
+pulsator	пульсатор
+pulsometr	пульсометр
+pulverizatsiya	пульверизация
+pyedestal	пьедестал
+radiodetal	радиодеталь	радиодетал
+ranes+	ранец
+realgar	реальгар
+reevakuatsiya	реэвакуация
+referensiya	референция
+reket+	рэкет
+reminissensiya	реминисценция
+rep+	рэп
+restriksiya	рестрикция
+retensiya	ретенция
+retsepsiya	рецепция
+reyxskansler	рейхсканцлер
+rezolventa	резольвента
+rezorsin	резорцин
+rigel+	ригель	ригел
+ritsar	рицарь	рицар
+riturnel	ритурнель	ритурнел
+rumpel	румпель	румпел
+salmonella	сальмонелла
+salsa+	сальса
+salvarsan	сальварсан
+sapfa+	цапфа
+sapropel	сапропель	сапропел
+sedra+	цедра
+selestin	целестин
+selibat	целибат
+selsin	сельсин
+senogenez	ценогенез
+sentensiya	сентенция
+sentrizm	центризм
+sentroplan	центроплан
+senyor	сеньор
+senz+	ценз
+seppelin	цеппелин
+serezin	церезин
+seriy+	церий
+serussit	церуссит
+setse+	цеце
+seysmostansiya	сейсмостанция
+seytnot	цейтнот
+sezura	цезура
+shagren	шагрень	шагрен
+shal+	шаль	шал
+shampinyon	шампиньон
+shansonye	шансонье
+shekel	шекель	шекел
+shelf+	шельф
+shinel	шинель	шинел
+shinyon	шиньон
+shnitsel	шницель	шницел
+shpil+	шпиль	шпил
+shpris	шприц
+shrapnel	шрапнель	шрапнел
+shtil+	штиль	штил
+shtixel	штихель	штихел
+sifra+	цифра
+sigan+	циган
+sikada	цикада
+sikuta	цикута
+silvin	сильвин
+sinerariya	цинерария
+sinizm	цинизм
+sinklinal	синклиналь	синклинал
+sinniya	цинния
+sinsitiy	синцитий
+sinyor	синьор
+sirkon	циркон
+sistein	цистеин
+sistitserkoz	цистицеркоз
+sitata	цитата
+sitodiagnostika	цитодиагностика
+sitoliz	цитолиз
+sitomorfologiya	цитоморфология
+sitopatologiya	цитопатология
+sitoplazma	цитоплазма
+sitoximiya	цитохимия
+sitoxrom	цитохром
+sitozin	цитозин
+sitra+	цитра
+sitrin	цитрин
+sitron	цитрон
+sitsero	цицеро
+sivilist	цивилист
+sivilizator	цивилизатор
+skald+	скальд
+skalp+	скальп
+skerso	скерцо
+skulptor	скульптор
+smalta	смальта
+sobol+	соболь	собол
+solvatatsiya	сольватация
+solvent	сольвент
+spaniyel	спаниель	спаниел
+spetseffekt	спецэффект
+ssena+	сцена
+ssenograf	сценограф
+ssintillyatsiya	сцинтилляция
+stanitsa	станица
+stapel	стапель	стапел
+sterlyad	стерлядь	стерляд
+subkultura	субкультура
+sublitoral	сублитораль	сублиторал
+sugsvang	цугцванг
+sunami	цунами
+surepitsa	сурепица
+svetofiltr	светофильтр
+syomka	съёмка
+telesyomka	телесъёмка
+terset	терцет
+tersiya	терция
+teryer	терьер
+toksikoinfeksiya	токсикоинфекция
+tradeskansiya	традесканция
+transduksiya	трансдукция
+transkripsiya	транскрипция
+transsendent	трансцендент
+trelyaj	трельяж
+troll+	тролль	тролл
+tunes+	тунец
+turel+	турель	турел
+tyulpan	тюльпан
+ultimatum	ультиматум
+util+	утиль	утил
+uvelichitel	увеличитель	увеличител
+vaksinoprofilaktika	вакцинопрофилактика
+vaksinoterapiya	вакцинотерапия
+vakuol	вакуоль	вакуол
+valdshnep	вальдшнеп
+valeryana	валерьяна
+valeryanka	валерьянка
+vals+	вальс
+velbot	вельбот
+velvet	вельвет
+venepunksiya	венепункция
+venzel	вензель	вензел
+verf+	верфь	верф
+vermishel	вермишель	вермишел
+vitse-kansler	вице-канцлер
+viviseksiya	вивисекция
+vixuxol	вихухоль	вихухол
+vizir+	визирь	визир
+vodevil	водевиль	водевил
+volost	волость	волост
+voltaj	вольтаж
+voltampermetr	вольтамперметр
+vual+	вуаль	вуал
+vulgarizm	вульгаризм
+vyetnam	вьетнам
+xalkopirit	халькопирит
+xalkozin	халькозин
+xemilyuminessensiya	хемилюминесценция

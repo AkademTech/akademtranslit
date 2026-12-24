@@ -17,12 +17,20 @@ how often it occurs ("occurrences"). Prints three Markdown tables:
    with a table built by ``tools/build_lexicon.py`` without them -- the
    accuracy on words the table has not seen -- and the forms that the rules
    alone write right and that table writes wrong. Both tables have the
-   medical stems (``evaluation/medical-2026-12/``, 0.4.1) and the review
-   (``evaluation/lexicon-review-2026-12/``, 0.5.0), which are not held out,
-   and the prefixes of compound words, as the library's table has them.
+   medical stems (``evaluation/medical-2026-12/``, 0.4.1), the review
+   (``evaluation/lexicon-review-2026-12/``, 0.5.0) and the loanwords
+   (``evaluation/loanwords-2026-12/``, 0.14.0), which are not held out, and
+   the prefixes of compound words, as the library's table has them. The
+   loanwords were chosen by looking at the errors on all of this data, so
+   since 0.14.0 this table says less about words the table has not seen.
 3. Latin -> Cyrillic by the kind of difference that the baseline makes
    (the data's ``diff`` column, made with 0.3.2): how many of those forms
    ``src/`` writes right.
+
+After the first table it prints the occurrences that ``latin_1995`` ->
+Cyrillic has wrong, of all rows and of the words without the abbreviations
+(0.14.0), and how few a table could have wrong at best: a Latin form that
+lex.uz writes in two ways in Cyrillic can be right for one of them only.
 
 Without ``--baseline`` the baseline is what the data records of 0.3.2: its
 ``lib_same`` and ``to_cyrl_ok`` columns. ``lib_same`` compares with the marks
@@ -100,6 +108,22 @@ def table(title: str, rows: list) -> None:
         print(f"| {label} | {cells(to_latin)} | {cells(to_cyrillic)} |")
 
 
+def wrong(indexed: list, rows: list) -> None:
+    """The occurrences wrong in latin_1995 -> Cyrillic for each of ``rows``,
+    (label, right) pairs, and at best: of all the pairs, and of the words."""
+    print("\nOccurrences wrong, latin_1995 -> Cyrillic:")
+    for title, chosen in (("all", indexed), ("words, without the abbreviations",
+                                             [(i, p) for i, p in indexed if p.kind == "word"])):
+        whole = sum(p.count for _, p in chosen)
+        best = Counter()
+        for _, p in chosen:
+            best[p.latn] = max(best[p.latn], p.count)
+        counts = [(label, whole - score(chosen, right)[2]) for label, right in rows]
+        counts.append(("at best", whole - sum(best.values())))
+        print(f"- {title}, of {whole:,}: "
+              + "; ".join(f"{label} {n:,} ({1 - n / whole:.3%} right)" for label, n in counts))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--baseline", metavar="PATH", help="a release to compare with: a wheel or a src/ directory")
@@ -152,8 +176,9 @@ def main(argv=None) -> int:
 
     medical = bl.read_medical()
     review = bl.read_review()
+    loanwords = bl.read_loanwords()
     prefixes = bl.read_prefixes()
-    shipped = bl.build(pairs, medical=medical, review=review)
+    shipped = bl.build(pairs, medical=medical, review=review, loanwords=loanwords)
     shipped_table = bl.table_of(shipped["entries"], prefixes)
     shipped_right = with_table(shipped_table)
     version = lib.__version__
@@ -164,9 +189,10 @@ def main(argv=None) -> int:
         (f"{version}, lexicon=False", score(indexed, now_latin), score(indexed, rules_cyrillic)),
         (f"{version}", score(indexed, now_latin), score(indexed, shipped_right)),
     ])
+    wrong(indexed, [(base_label, base_cyrillic), (f"{version}, lexicon=False", rules_cyrillic), (version, shipped_right)])
 
     held = [(i, p) for i, p in indexed if bl.holdout(p.stem)]
-    train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem), medical=medical, review=review)
+    train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem), medical=medical, review=review, loanwords=loanwords)
     train_right = with_table(bl.table_of(train["entries"], prefixes))
     stems = {p.stem for p in pairs}
     held_stems = {p.stem for _, p in held}

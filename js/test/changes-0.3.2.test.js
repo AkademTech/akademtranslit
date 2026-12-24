@@ -815,7 +815,8 @@ test("ц: Cyrillic to latin_2026", () => {
 
 test("ц: Latin to Cyrillic does not change (known loss: marganes -> марганес)", () => {
   assert.equal(toCyrillic("marganes"), "марганес");
-  assert.equal(toCyrillic("neneslar va shpris"), "ненеслар ва шприс");
+  assert.equal(toCyrillic("neneslar va shpris", { lexicon: null }), "ненеслар ва шприс");
+  assert.equal(toCyrillic("neneslar va shpris"), "ненеслар ва шприц"); // a loanword of the table (0.14.0)
   assert.equal(toCyrillic("litsey, botsman"), "лицей, боцман");
 });
 

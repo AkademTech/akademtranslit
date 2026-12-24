@@ -35,7 +35,7 @@ and 245 (0.9.0) of the 249.
 
 The names the Latin → Cyrillic table takes from `classifier-check.tsv`:
 the classifier's official Cyrillic, which no rule of the 1995 Latin can
-give back.
+give back; and one from lex.uz.
 
 - 0.8.0 — the `ts-or-s` rows (4): the Latin name writes `ts` or `s` for the
   letters тс or с, and the rules write ц.
@@ -44,6 +44,9 @@ give back.
   (`Polsha` → `Польша`, `Pitkern` → `Питкэрн`); and two `other` rows,
   `Fransiya` and `Shveysariya`, whose official Cyrillic writes ц for the
   Latin s (`Франция`, `Швейцария`).
+- 0.14.0 — `Sent-Kits` on its own, not from the classifier: lex.uz writes
+  `Сент-Китс` (8 times in 7 documents, `evaluation/lexuz-2026-12/`), and the
+  rules read its `ts` as ц.
 
 The four other `other` rows stay with the rules: the official name is
 another form of it (`БРУНЕЙ-ДОРУССАЛОМ`, `СЕНТ-ВИНСЕНТ ВА ГРЕНАДИН`), has a
@@ -54,4 +57,4 @@ as `'` (`КОТ Д'ИВУАР`).
 | --- | --- |
 | `latin_1995` | the name as one writes it in a sentence, first letters capital (`va`, `oroli` small) |
 | `cyrillic` | its Cyrillic, the classifier's letters in the same case |
-| `source` | `classifier-2016` |
+| `source` | `classifier-2016`, or `lexuz-2026-12` for `Sent-Kits` |

@@ -20,21 +20,21 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
     return before === alone ? `${key} ${alone}\n` : `${key} ${alone} ${before}\n`;
   });
   assert.equal(lines.join(""), body);
-  assert.ok(lexicon.size > 1000);
-  assert.equal(lexicon.source, "lexuz-core-2026-12-06+medical-2026-12+review-2026-12");
+  assert.equal(lexicon.size, 1812);
+  assert.equal(lexicon.source, "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12");
   assert.equal(python.match(/^SOURCE = "(.*)"$/mu)[1], lexicon.source);
   // The prefixes of compound words (0.5.0): PREFIXES = (...) in Python.
   const tuple = python.slice(python.indexOf("PREFIXES = (\n"), python.indexOf(")\n", python.indexOf("PREFIXES = (\n")));
   assert.deepEqual([...lexicon.prefixes], [...tuple.matchAll(/"([^"]+)",/gu)].map((m) => m[1]));
   assert.equal(lexicon.prefixes.length, 49);
-  // The official names (0.8.0; 24 since 0.9.0): PROPER_NAMES = (...) in Python.
+  // The official names (0.8.0; 25 since 0.14.0): PROPER_NAMES = (...) in Python.
   const at = python.indexOf("PROPER_NAMES = (\n");
   const names = python.slice(at, python.indexOf("\n)\n", at));
   assert.deepEqual(
     lexicon.names.map((pair) => [...pair]),
     [...names.matchAll(/\("([^"]+)", "([^"]+)"\),/gu)].map((m) => [m[1], m[2]]),
   );
-  assert.equal(lexicon.names.length, 24);
+  assert.equal(lexicon.names.length, 25);
 });
 
 test("Lexicon", () => {
@@ -89,7 +89,8 @@ test("the table on words of lex.uz", () => {
     ["kompyuterlar", "компьютерлар"],
     ["obyektlarining", "объектларининг"],
     ["rekonstruksiya", "реконструкция"],
-    ["neft", "нефт"],
+    ["neft", "нефть"], // a loanword (0.14.0)
+    ["neftni", "нефтни"],
     ["sexrli", "сехрли"],
     ["yulduz", "юлдуз"],
     ["sex", "цех"],

@@ -1624,7 +1624,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.7
+rules: uz-2026-alphabet+project-2026.12.8
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1819,10 +1819,11 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,082 stems, made from the words that
-lex.uz writes in both scripts, since 0.4.1 from a list of medical stems, and
+library keeps them as data: a table of 1,812 stems, made from the words that
+lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
-words. Converting to Cyrillic uses it by default;
+words, and since 0.14.0 from a list of loanwords. Converting to Cyrillic uses
+it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -1839,9 +1840,10 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). Fifteen stems take suffixes only, because
-as the start of any word they would change another one: `sex` → `цех` and
-`sexlar` → `цехлар`, but `sexrli` → `сехрли`.
+(`kompyuterlar` → `компьютерлар`). 114 stems take suffixes only, because
+as the start of any word they could change another one: `sex` → `цех` and
+`sexlar` → `цехлар`, but `sexrli` → `сехрли`; `maz` → `мазь`, but `mazmun` →
+`мазмун`.
 
 `tools/build_lexicon.py` makes the table from `evaluation/lexuz-2026-12/`
 (see the README there): 105,832 word forms that lex.uz writes in Cyrillic
@@ -1851,8 +1853,9 @@ it takes one when at least 90 % of the occurrences of its forms agree on its
 Cyrillic, alone and before a suffix, and a form that agrees is in at least 3
 documents; an abbreviation makes no entry but counts in the vote; and it
 leaves out a stem that would change a word of another stem that the rules
-get right. So `neft` stays `нефт`: lex.uz writes нефть 3,014 times and нефт
-476 times; and `mat` stays `мат` (235 times, against мать 5). Since 0.4.1 an
+get right. So `mat` stays `мат` (235 times, against мать 5); and lex.uz alone
+gives no entry for `neft`, which it writes нефть 3,014 times and нефт 476 times
+(the loanwords below do). Since 0.4.1 an
 entry that is a shorter stem and suffixes gives way to the shorter stem
 when it passes the same checks and changes no word the table wrote right:
 the data have `aksenti` (акценти) but not `aksent`, and the table has
@@ -1875,10 +1878,9 @@ other Cyrillic, lex.uz's stays. So 14 stems come from the list: `konsult` →
 
 The third source (0.5.0) is `evaluation/lexicon-review-2026-12/review.tsv`
 (see the README there), AkademTranslit's review of the table, December
-2026, which `tools/build_lexicon.py` applies last, over the table of the
-other two. It takes out six stems, whatever source gives them: `tasir`
-(таьсир, from misspelt lex.uz pairs, which wrote `tasir-tusur`
-таьсир-тусур) and five that lex.uz pairs written without the tutuq gave
+2026, which `tools/build_lexicon.py` applies over the table of the other two.
+It takes out six stems, whatever source gives them: `tasir` (таьсир, from
+misspelt lex.uz pairs, which wrote `tasir-tusur` таьсир-тусур) and five that lex.uz pairs written without the tutuq gave
 (`mamuriy` маьмурий, for `maʼmuriy`; `taminot`, `tamirlash`, `qatiy`,
 `suniy`). It makes two take suffixes only: `senti` (центи began
 `sentimental`) and `pult` (пульт began `pultopar`, `pul` + `topar`). And it
@@ -1890,6 +1892,24 @@ is spelt in Russian (`atelye` → `ателье`, `premyer` → `премьер`
 longer word (`sinklin` keeps `sink` → `цинк` out of `sinklinal`, `konkistador`
 keeps `konki` → `коньки` out of `konkistadorlar`). Uzbek compounds with `ye`
 (`oqyelka`, `gulyetim`) keep `е`.
+
+The fourth source (0.14.0) is `evaluation/loanwords-2026-12/stems.tsv` (see the
+README there): 737 stems of loanwords with their Cyrillic, AkademTranslit's
+choice, December 2026. They come over all the others, and none of the checks
+above is asked, since these are the words the checks keep out: words whose
+usual Latin is not the 1995 spelling of the Cyrillic (`budjet`), words that
+lex.uz writes in two ways (`neft`), and common words that are rare there
+(`abzas`, `gersog`):
+
+```python
+>>> to_cyrillic("budjet, apellatsiya, neft, model, abzas, kvars, meriya")
+'бюджет, апелляция, нефть, модель, абзац, кварц, мэрия'
+>>> to_cyrillic("modelning, modellar, neftni, albomlar")
+'моделнинг, моделлар, нефтни, альбомлар'
+>>> to_cyrillic("mazmun, rolik, gelos, polimeriya, Los-Anjeles")
+'мазмун, ролик, гелос, полимерия, Лос-Анжелес'
+
+```
 
 The table also has the first parts of 49 compound loanwords (0.5.0;
 `prefixes.tsv` there): `aero`, `avto`, `foto`, `kino`, `tele`, `ultra` and
@@ -1918,7 +1938,8 @@ countries of the world (State Customs Committee, 2016) whose official
 Cyrillic no rule gives back -- four since 0.8.0, with `тс` or `с` where the
 rules write `ц`, and 20 since 0.9.0, with a `ь`, `э` or `й` that the Latin
 does not show, or `ц` for a Latin `s` (`Polsha` → `Польша`, `Pitkern` →
-`Питкэрн`, `Fransiya` → `Франция`). A name is found
+`Питкэрн`, `Fransiya` → `Франция`) -- and, since 0.14.0, `Sent-Kits` on its
+own (`Сент-Китс`, as lex.uz writes it). A name is found
 whole -- all its words, with the space or hyphen between each two -- as the
 table writes it, first letters capital, or all in capitals, and its last word
 may have Uzbek suffixes after it. Read as `latin_2026`, it is found as
@@ -1961,10 +1982,21 @@ the whole data, from which the table was made:
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.13.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
+| 0.14.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
 the numbers of 0.11.0 and 0.12.0 are those of 0.10.0 (both were measured).
+
+The step of 0.14.0 is the loanwords: without the abbreviations, 13,214 of
+31,416,125 occurrences are wrong, where 0.13.0 had 89,878, more than two thirds of
+them `budjet` and its forms. No table can get below 7,529, since lex.uz itself
+writes some words in two ways. 143 forms (2,583 occurrences) that 0.13.0 wrote as
+lex.uz does now differ from it: in 107 of them (2,225 occurrences) lex.uz has the
+new spelling more often (нефть 3,014 times, нефт 476), in 16 (267) as often or less
+(дистрибьютор 19, дистрибютор 65), and in 20 (91) it has that form in the old
+spelling only (лобектомиялар, next to лобэктомия).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1991,6 +2023,12 @@ the table does to words it has not seen:
 | 0.10.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 | 0.13.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.13.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
+| 0.14.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.14.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
+
+The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
+the errors on all of this data, so the last row says less about words that the
+table has not seen than the rows before it.
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -1998,16 +2036,16 @@ rules. It has the medical stems, the review and the first parts of compounds
 all the same, which are not held out; the forms it writes wrong that the
 rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
-неоадювант (0.4.0: none; 0.4.1: the first three). On the whole data, the
-table writes 107 forms (1,518 occurrences) wrong that the rules write right
-(0.4.1: 105, 1,497): the less common spelling of a stem the table has, such
-as автомобил (371 times, against автомобиль 16,367) and, of the medical
-stems, серебрал (49, against церебрал 249). What is still wrong in 0.4.0 is
-mostly not the
-table's to fix: forms in fewer than 3 documents (611), the less common of two
-Cyrillic forms of one Latin form (457), a Latin spelling that is not the
-library's (260, such as `budjet` for бюджет), abbreviations (113) and
-hyphenated words (102). The Cyrillic → Latin direction does not use the
+неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
+loanwords too, 37 forms in 796 occurrences, нефт (476) first. On the whole
+data, the table writes 250 forms (4,101 occurrences) wrong that the rules write
+right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518): the less common spelling of a stem
+the table has, such as автомобил (371 times, against автомобиль 16,367) and, of
+the medical stems, серебрал (49, against церебрал 249). What is still wrong in
+0.4.0 is mostly not the table's to fix: forms in fewer than 3 documents (611),
+the less common of two Cyrillic forms of one Latin form (457), a Latin spelling
+that is not the library's (260, such as `budjet` for бюджет, which 0.14.0 has),
+abbreviations (113) and hyphenated words (102). The Cyrillic → Latin direction does not use the
 table; it changes there only by the two rules above.
 
 ### Dates and month names
@@ -2498,7 +2536,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.7'
+'uz-2026-alphabet+project-2026.12.8'
 
 ```
 
@@ -2514,7 +2552,8 @@ quote that closes a word after `o` or `g` and the official names,
 `2026.12.5`, 0.9.0, with 20 more official names, the closing mark in
 Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
-names that stay as they are, is `2026.12.7`. A release that changes none of
+names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
+the table of stems, is `2026.12.8`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

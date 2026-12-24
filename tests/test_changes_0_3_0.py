@@ -537,7 +537,8 @@ E_AFTER_A_VOWEL = [
     ("aeroport", "аэропорт"),
     ("poeziya", "поэзия"),
     ("POEZIYA", "ПОЭЗИЯ"),
-    ("duel", "дуэл"),
+    ("duel", "дуэль"),  # the ь since 0.14.0
+    ("duelda", "дуэлда"),
     ("koeffitsiyent", "коэффициент"),
     ("reemigratsiya", "реэмиграция"),
     ("siluet", "силуэт"),

@@ -121,6 +121,9 @@ NAMES_0_9_0 = (
     "Shveysariya", "Syerra-Leone", "Tayvan", "Vyetnam", "Xerd va Makdonald",
 )
 
+#: Four of them are stems of the table too since 0.14.0, so in lowercase as well.
+LOANWORDS_0_14_0 = ("belarus", "belgiya", "polsha", "vyetnam")
+
 # (text, source, 0.9.0, 0.8.0), to Cyrillic with the table.
 NAMES = [
     ("Polsha", LATIN_1995, "Польша", "Полша"),
@@ -159,19 +162,21 @@ NOT_NAMES = [
     ("men oroli", LATIN_1995, "мен ороли"),  # neither as the table writes it nor in capitals
     ("Men  oroli", LATIN_1995, "Мен  ороли"),  # two spaces
     ("malta", LATIN_1995, "малта"),
-    ("polsha", LATIN_1995, "полша"),
+    ("shveysariya", LATIN_1995, "швейсария"),
     ("Polsha", LATIN_2026, "Полсҳа"),  # read as latin_2026, sh is s and h
     ("Polsha bilan şartnoma", "auto", "Полсҳа билан шартнома"),  # the same: a 2026 text
-    ("Polshax", LATIN_1995, "Полшах"),  # not a suffix
+    ("Maltax", LATIN_1995, "Малтах"),  # not a suffix
     ("Polsha Тошкент шаҳри", "auto", "Polsha Тошкент шаҳри"),  # a Latin word in Cyrillic text
 ]
 
 
 def _names_0_8_0() -> Lexicon:
-    """The table of 0.8.0: the stems and prefixes of lexicon=True, its four names."""
+    """The table of 0.8.0: the stems and prefixes of lexicon=True, but the four
+    names that are loanwords of the table too since 0.14.0, and its four names."""
     from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
 
-    return Lexicon(ENTRIES, SOURCE, PREFIXES, [pair for pair in builtin().names if pair[0] in NAMES_0_8_0])
+    lines = [line for line in ENTRIES.splitlines(True) if line.split()[0] not in LOANWORDS_0_14_0]
+    return Lexicon("".join(lines), SOURCE, PREFIXES, [pair for pair in builtin().names if pair[0] in NAMES_0_8_0])
 
 
 @pytest.mark.parametrize("text, source, new, old", NAMES)
@@ -206,15 +211,17 @@ def test_the_table_of_24_names():
 
     stems = Lexicon(ENTRIES, SOURCE, PREFIXES)  # no names
     rows = _rows()
-    assert builtin().names == tuple(rows) and len(rows) == 24
-    assert sorted(latin for latin, _ in rows) == sorted(NAMES_0_8_0 + NAMES_0_9_0)
+    assert builtin().names == tuple(rows) and len(rows) == 25  # 0.14.0: Sent-Kits
+    assert sorted(latin for latin, _ in rows) == sorted((*NAMES_0_8_0, *NAMES_0_9_0, "Sent-Kits"))
     for latin, cyrillic in rows:
         spelled_2026 = convert(latin, LATIN_1995, LATIN_2026)
         for text, source in ((latin, LATIN_1995), (spelled_2026, LATIN_2026), (latin, "auto")):
             assert convert(text, source, CYRILLIC) == cyrillic, (text, source)
             assert convert(text.upper(), source, CYRILLIC) == cyrillic.upper(), (text, source)
             assert convert(text + "da", source, CYRILLIC) == cyrillic + "да", (text, source)
-        assert convert(latin, LATIN_1995, CYRILLIC, lexicon=stems) != cyrillic
+        by_stems = convert(latin, LATIN_1995, CYRILLIC, lexicon=stems) == cyrillic
+        assert by_stems == (latin.lower() in LOANWORDS_0_14_0), latin
+    assert convert("polsha, Polshax, belarusning", LATIN_1995, CYRILLIC) == "польша, Польшах, беларуснинг"
 
 
 def test_name_forms_in_latin_2026():
@@ -248,7 +255,10 @@ def test_build_lexicon_step_9_takes_the_20(tmp_path):
     bl.lib = akademtranslit
     from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
 
-    table = Lexicon(ENTRIES, SOURCE, PREFIXES)  # the table of steps 1-8, as main() passes it
+    # The table of steps 1-8, as main() passes it: without the loanwords of step 10 (0.14.0).
+    loanwords = {entry[0] for entry in bl.read_loanwords()}
+    lines = [line for line in ENTRIES.splitlines(True) if line.split()[0].rstrip("+") not in loanwords]
+    table = Lexicon("".join(lines), SOURCE, PREFIXES)
     names = bl.read_names(table=table)
     assert [latin for latin, _ in names if latin in NAMES_0_9_0] == list(NAMES_0_9_0)
     head = "# names\nlatin_1995\tcyrillic\tsource\n"

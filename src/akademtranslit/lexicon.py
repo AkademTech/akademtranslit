@@ -6,14 +6,15 @@ The 1995 Latin alphabet has no letter for ``ц`` after a consonant, ``ъ``,
 which words have them, so they write реконструксия, обект, автомобил for
 ``rekonstruksiya``, ``obyekt``, ``avtomobil``. Those are data, not rules: the
 table has the stems that lex.uz writes otherwise, the same way in both
-scripts, with their Cyrillic; since 0.4.1, medical stems from a list; and,
+scripts, with their Cyrillic; since 0.4.1, medical stems from a list;
 since 0.5.0, what a review of the table took out, added or made take
-suffixes only.
+suffixes only; and, since 0.14.0, loanwords from a list (``budjet`` ->
+``бюджет``, ``neft`` -> ``нефть``), over all of these.
 
 ``tools/build_lexicon.py`` makes the table, :mod:`akademtranslit.lexicon_data`,
-from ``evaluation/lexuz-2026-12/``, ``evaluation/medical-2026-12/`` and
-``evaluation/lexicon-review-2026-12/``; its docstring and the READMEs there
-say how. Converting to Cyrillic uses it by
+from ``evaluation/lexuz-2026-12/``, ``evaluation/medical-2026-12/``,
+``evaluation/lexicon-review-2026-12/`` and ``evaluation/loanwords-2026-12/``;
+its docstring and the READMEs there say how. Converting to Cyrillic uses it by
 default (``lexicon=True``); ``lexicon=False`` gives the rules alone.
 
 One entry per stem, not per word form: the stem alone and before a suffix,
@@ -36,7 +37,8 @@ rule gives back (``evaluation/places-2026-12/proper-names.tsv``): since
 ``ц`` (``Botsvana`` -> ``Ботсвана``, ``San-Tome va Prinsipi`` -> ``Сан-Томе
 ва Принсипи``); since 0.9.0, those with ``ь``, ``э`` or ``й`` that the Latin
 does not show, and ``ц`` for a Latin ``s`` (``Polsha`` -> ``Польша``,
-``Pitkern`` -> ``Питкэрн``, ``Fransiya`` -> ``Франция``). A name is found
+``Pitkern`` -> ``Питкэрн``, ``Fransiya`` -> ``Франция``); since 0.14.0,
+``Sent-Kits`` on its own, as lex.uz writes it. A name is found
 whole, as it is written or in capitals, before the stems and the rules (see
 :meth:`Lexicon.name_forms`).
 """

@@ -261,7 +261,7 @@ def test_x2_round_trip(text, via):
         ("levofloksatsin", "левофлоксацин"),
         ("ofloksatsin", "офлоксацин"),
         ("moksifloksatsin", "моксифлоксацин"),
-        ("siprofloksatsin", "сипрофлоксацин"),   # only the ts; the s- is not restored
+        ("siprofloksatsin", "ципрофлоксацин"),   # a loanword of the table (0.14.0): the s- too
         ("levofloksatsinni", "левофлоксацинни"),
         ("amikatsin", "амикацин"),
         ("leytsin", "лейцин"),

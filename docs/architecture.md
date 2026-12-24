@@ -59,7 +59,7 @@ module imports it. `tests/test_privacy.py` pins both.
   takes suffixes only), the first parts of compounds (`prefixes`, 0.5.0) and
   foreign names (`names`, 0.8.0), which are found whole, before the stems and
   the rules. `lexicon_data.py` is the table made
-  from lex.uz, the medical stems, the review and the names (`evaluation/`),
+  from lex.uz, the medical stems, the review, the loanwords and the names (`evaluation/`),
   written by `tools/build_lexicon.py`, with `js/src/lexicon.js` beside it;
   `lexicon.builtin()` reads it on first use. It uses `rules`
   (`STEM_SUFFIXES`, `map_word`, `latin_1995_word_to_2026`) and `tables`.
@@ -442,7 +442,17 @@ stems:
   name's Cyrillic word (`apply_case`) and its suffix as `map_word` writes
   it; the other per-word rules do not see it. `tools/build_lexicon.py` step
   9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`
-  (24 names since 0.9.0).
+  (24 names since 0.9.0, 25 since 0.14.0).
+- The loanwords of the table (0.14.0): `evaluation/loanwords-2026-12/stems.tsv`,
+  which `tools/build_lexicon.py` applies as step 10 (`add_loanwords`), after
+  the names are checked against the table of steps 1-8. Each row takes the
+  place of an entry for the same stem, as it is given, and no check of the
+  other steps is asked: they are what kept these words out. A row with a
+  hyphen makes no entry, since a word is converted part by part. The rows
+  `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
+  prefixes `poli` and `mezo`. `--report` lists the lex.uz pairs that the
+  step makes wrong; the README has their number. The library reads the table
+  as before.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its

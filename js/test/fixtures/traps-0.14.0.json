@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.13.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.7",
+ "library_version": "0.14.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.8",
  "inputs_sha256": "6182a8015b98b7d4d0e91f4ae1c9aca24b70500183d204f85603aa88910f8a5a",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
@@ -657,7 +657,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -666,7 +666,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -1202,7 +1202,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -1211,7 +1211,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -1931,7 +1931,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        29,
@@ -1947,7 +1947,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        29,
@@ -2605,7 +2605,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -2627,7 +2627,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -3584,7 +3584,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -3624,7 +3624,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -4065,7 +4065,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -4074,7 +4074,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -4564,7 +4564,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -4586,7 +4586,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -5354,7 +5354,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -5376,7 +5376,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -6266,7 +6266,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -6294,7 +6294,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -6917,7 +6917,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -6933,7 +6933,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -8947,7 +8947,7 @@
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
     },
@@ -8956,7 +8956,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        55,
@@ -10981,7 +10981,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        27,
@@ -10997,7 +10997,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        27,
@@ -11889,7 +11889,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        16,
@@ -11905,7 +11905,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        16,
@@ -12302,7 +12302,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -12311,7 +12311,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -13343,7 +13343,7 @@
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -13352,7 +13352,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -14300,7 +14300,7 @@
      "changed": 0,
      "protected": 2,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "https://x.uzmatn https://y.uz﻿matn"
     },
@@ -14309,7 +14309,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        30,
@@ -15658,7 +15658,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -15667,7 +15667,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -16605,7 +16605,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
@@ -16614,7 +16614,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
@@ -17344,7 +17344,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -17353,7 +17353,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -17867,7 +17867,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
@@ -17876,7 +17876,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
@@ -17891,7 +17891,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "kelvin kasr k",
-    "to_cyrillic": "Келвин КАСР К",
+    "to_cyrillic": "Кельвин КАСР К",
     "to_latin_1995": "Kelvin KASR K",
     "to_latin_2026": "Kelvin KASR K",
     "sort_key_cyrillic": [
@@ -17946,10 +17946,10 @@
     "convert_from_cyrillic_to_cyrillic": "Kelvin KASR K",
     "convert_from_cyrillic_to_latin_1995": "Kelvin KASR K",
     "convert_from_cyrillic_to_latin_2026": "Kelvin KASR K",
-    "convert_from_latin_1995_to_cyrillic": "Келвин КАСР К",
+    "convert_from_latin_1995_to_cyrillic": "Кельвин КАСР К",
     "convert_from_latin_1995_to_latin_1995": "Kelvin KASR K",
     "convert_from_latin_1995_to_latin_2026": "Kelvin KASR K",
-    "convert_from_latin_2026_to_cyrillic": "Келвин КАСР К",
+    "convert_from_latin_2026_to_cyrillic": "Кельвин КАСР К",
     "convert_from_latin_2026_to_latin_1995": "Kelvin KASR K",
     "convert_from_latin_2026_to_latin_2026": "Kelvin KASR K",
     "fold_cyrillic": "Kelvin KASR K",
@@ -18025,14 +18025,22 @@
       "K"
      ]
     ],
-    "convert_fold_to_cyrillic": "Келвин КАСР К",
+    "convert_fold_to_cyrillic": "Кельвин КАСР К",
     "convert_fold_to_latin_1995": "Kelvin KASR K",
     "convert_fold_to_latin_2026": "Kelvin KASR K",
     "russian_spans": [],
     "convert_detailed_to_cyrillic": {
-     "reasons": [],
+     "reasons": [
+      [
+       0,
+       "certain",
+       [
+        "lexicon"
+       ]
+      ]
+     ],
      "results": [
-      "Келвин",
+      "Кельвин",
       " ",
       "КАСР",
       " ",
@@ -18059,20 +18067,20 @@
       "K"
      ]
     },
-    "convert_nodates_to_cyrillic": "Келвин КАСР К",
+    "convert_nodates_to_cyrillic": "Кельвин КАСР К",
     "convert_nodates_to_latin_1995": "Kelvin KASR K",
     "convert_nodates_to_latin_2026": "Kelvin KASR K",
     "convert_name_to_cyrillic": "Келвин КАСР К",
     "convert_name_to_latin_1995": "Kelvin KASR K",
     "convert_name_to_latin_2026": "Kelvin KASR K",
     "hyphenate": "Kel|vin KASR K",
-    "convert_auto_to_cyrillic_protect_false": "Келвин КАСР К",
+    "convert_auto_to_cyrillic_protect_false": "Кельвин КАСР К",
     "convert_auto_to_latin_1995_protect_false": "Kelvin KASR K",
     "convert_auto_to_latin_2026_protect_false": "Kelvin KASR K",
-    "convert_terms_to_cyrillic": "Келвин КАСР К",
-    "convert_tags_latin_1995_to_cyrillic": "Келвин КАСР К",
+    "convert_terms_to_cyrillic": "Кельвин КАСР К",
+    "convert_tags_latin_1995_to_cyrillic": "Кельвин КАСР К",
     "to_latin_tag_latin_1995": "Kelvin KASR K",
-    "to_cyrillic_protect_false": "Келвин КАСР К",
+    "to_cyrillic_protect_false": "Кельвин КАСР К",
     "segments_protect_false": [
      [
       "Kelvin KASR K",
@@ -18085,7 +18093,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "Келвин КАСР К",
+    "convert_terms_ci_to_cyrillic": "Кельвин КАСР К",
     "segments_terms_ci": [
      [
       "Kelvin KASR K",
@@ -18190,9 +18198,11 @@
      [
       0,
       6,
-      "Келвин",
+      "Кельвин",
       "certain",
-      [],
+      [
+       "lexicon"
+      ],
       []
      ],
      [
@@ -18270,8 +18280,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "Келвин КАСР К",
-    "convert_skip_english_to_cyrillic": "Келвин КАСР К",
+    "convert_skip_russian_to_cyrillic": "Кельвин КАСР К",
+    "convert_skip_english_to_cyrillic": "Кельвин КАСР К",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -18454,7 +18464,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -18482,7 +18492,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -20069,7 +20079,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}"
     },
@@ -20078,7 +20088,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}"
     },
@@ -22221,7 +22231,7 @@
      "changed": 2,
      "protected": 7,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -22230,7 +22240,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -24309,7 +24319,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -24318,7 +24328,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -26647,7 +26657,7 @@
      "changed": 0,
      "protected": 8,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -26656,7 +26666,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -28253,7 +28263,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -28262,7 +28272,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -31409,7 +31419,7 @@
      "changed": 4,
      "protected": 10,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        35,
@@ -31431,7 +31441,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        35,
@@ -32539,7 +32549,7 @@
      "changed": 1,
      "protected": 1,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        11,
@@ -32555,7 +32565,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        11,
@@ -33988,7 +33998,7 @@
      "changed": 7,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -34016,7 +34026,7 @@
      "changed": 7,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -34709,7 +34719,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -34731,7 +34741,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -35446,7 +35456,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -35455,7 +35465,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -36025,7 +36035,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        13,
@@ -36041,7 +36051,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        13,
@@ -36765,7 +36775,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -36781,7 +36791,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -37178,7 +37188,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -37187,7 +37197,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -37871,7 +37881,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -37893,7 +37903,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -38875,7 +38885,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -38903,7 +38913,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -39961,7 +39971,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -39995,7 +40005,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -40458,7 +40468,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -40474,7 +40484,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -40947,7 +40957,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -40956,7 +40966,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -41078,7 +41088,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": ""
     },
@@ -41087,7 +41097,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": ""
     },
@@ -42191,7 +42201,7 @@
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz"
     },
@@ -42200,7 +42210,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        8,
@@ -43743,7 +43753,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -43752,7 +43762,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -44249,7 +44259,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -44271,7 +44281,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -45104,7 +45114,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -45138,7 +45148,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -45802,7 +45812,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -45824,7 +45834,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -46627,7 +46637,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -46649,7 +46659,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -47877,7 +47887,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -47886,7 +47896,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -48789,7 +48799,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -48805,7 +48815,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -49841,7 +49851,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -49850,7 +49860,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -50865,7 +50875,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -50905,7 +50915,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -51721,7 +51731,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        36,
@@ -51737,7 +51747,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        36,
@@ -53785,7 +53795,7 @@
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -53794,7 +53804,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -58561,7 +58571,7 @@
      "changed": 0,
      "protected": 19,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        138,
@@ -58577,7 +58587,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        138,
@@ -61299,7 +61309,7 @@
      "changed": 3,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -61327,7 +61337,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -63241,7 +63251,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi"
     },
@@ -63250,7 +63260,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi"
     },
@@ -66115,7 +66125,7 @@
      "changed": 4,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        84,
@@ -66143,7 +66153,7 @@
      "changed": 4,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        84,
@@ -69002,7 +69012,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -69048,7 +69058,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        31,
@@ -73075,7 +73085,7 @@
      "changed": 0,
      "protected": 18,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning"
     },
@@ -73084,7 +73094,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        143,
@@ -74965,7 +74975,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda"
     },
@@ -74974,7 +74984,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda"
     },
@@ -77590,7 +77600,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -77654,7 +77664,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -80076,7 +80086,7 @@
      "changed": 2,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        66,
@@ -80104,7 +80114,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        35,
@@ -83430,7 +83440,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -83542,7 +83552,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        2,
@@ -86515,7 +86525,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -86621,7 +86631,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -87854,7 +87864,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ"
     },
@@ -87863,7 +87873,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ"
     },
@@ -89740,7 +89750,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -89828,7 +89838,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -91243,7 +91253,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        7,
@@ -91271,7 +91281,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        7,
@@ -92947,7 +92957,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
     },
@@ -92956,7 +92966,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
     },
@@ -94848,7 +94858,7 @@
      "changed": 8,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
     },
@@ -94857,7 +94867,7 @@
      "changed": 8,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
     },
@@ -98210,7 +98220,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -98298,7 +98308,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -101923,7 +101933,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind."
     },
@@ -101932,7 +101942,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind."
     },
@@ -105557,7 +105567,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip."
     },
@@ -105566,7 +105576,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip."
     },
@@ -110125,7 +110135,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -110189,7 +110199,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -113483,7 +113493,7 @@
      "changed": 2,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -113511,7 +113521,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        10,
@@ -116956,7 +116966,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -116996,7 +117006,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        6,
@@ -120396,7 +120406,7 @@
      "changed": 1,
      "protected": 2,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        3,
@@ -120472,7 +120482,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        3,
@@ -122589,7 +122599,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b"
     },
@@ -122598,7 +122608,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [],
      "result": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b"
     },
@@ -125143,7 +125153,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -125213,7 +125223,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        0,
@@ -127744,7 +127754,7 @@
      "changed": 1,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        19,
@@ -127778,7 +127788,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "rules_version": "uz-2026-alphabet+project-2026.12.8",
      "check": [
       [
        19,
@@ -128681,7 +128691,7 @@
     "changed": 0,
     "protected": 0,
     "round_trip": true,
-    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "rules_version": "uz-2026-alphabet+project-2026.12.8",
     "check": [],
     "result": ""
    }
