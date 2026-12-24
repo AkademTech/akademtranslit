@@ -1,0 +1,415 @@
+// The forms of a word: which words of a list one word may be a form of (0.12.0).
+// A port of src/akademtranslit/forms.py; see the docstrings and the comments
+// there. The grammar is the same text, and a test compares it and the lists.
+
+import {
+  canonicalizeMarks,
+  convertCyrillicWord,
+  CYRILLIC_WORD,
+  LATIN_2026_WORD,
+  latin2026WordTo1995,
+  O_FORM_WORD,
+  wordClass,
+} from "./rules.js";
+import { cpLength, readOptions, requireString, typeName } from "./unicode.js";
+
+/** The longest word that is read, in characters. */
+export const MAX_WORD = 64;
+
+// A line is a state, then what may follow in it, as suffix>state; a/b is a
+// suffix after a consonant and after a vowel, G is k after k, q after q and g
+// after anything else, a name with @ stands for the line of that name.
+export const GRAMMAR = `
+@possessive im/m>Q ing/ng>Q i/si>Q imiz/miz>Q ingiz/ngiz>Q
+@case ning>K ni>K niki>B Ga>C da>D dan>C Gacha>C
+@tail dir>E dirlar>E mi>M Gina>F dek>E day>E chalik>E man>E san>E miz>E
+@person man>S san>S miz>S siz>S
+@past m>S ng>S k>S ngiz>S lar>S mi>E ki>E oq/yoq>E
+@before im/m>MQ ing/ng>MQ i/si>MQ imiz/miz>MQ ingiz/ngiz>MQ
+@voice il/l in/n ish/sh tir/t dir/-
+
+N roq>R rogʻ>L lar>P @possessive @case @tail
+R lar>P @case @tail siz>E
+L @possessive
+P @possessive @case @tail siz>E cha>E
+GI lar>P @possessive @case @tail siz>E cha>E
+VN lar>P @possessive @case @tail siz>E cha>E
+Q @case @tail siz>E cha>E
+K @tail siz>E
+C @tail siz>E oq/yoq>E
+D gi>GI lik>GI lig>L @tail siz>E oq/yoq>E
+B lar>P @case @tail
+F @possessive @case dir>E mi>M
+M man>E san>E miz>E siz>E
+E
+
+U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F
+A lar>P @possessive @case @tail oq/yoq>E
+T gi>GI
+I ki>GI
+J qi>GI
+O oq/yoq>E
+H ki>E
+Y yim>Q ying>Q yimiz>Q yingiz>Q
+X yi>Q
+Z i>Q
+
+1 inchi/nchi>GI ta>2 tacha>E lab>E larcha>E
+2 lar>P @possessive @case @tail
+3 ov>4 ovlon>4 ala>4
+4 @possessive @case @tail
+
+V @voice>W ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+G @form
+@form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
+Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
+ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
+AY di>AD digan>PT @person
+AD lar>S mi>E ki>E oq/yoq>E
+DI @past
+SA m>S ng>S k>S ngiz>S lar>S mi>E ki>E gina>E
+SI lar>S mi>E ki>E
+IB @person di>S dilar>S mi>E oq>E
+AR di>DI @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+MQ dan>E
+PR @person lar>S dir>S mi>E ki>E
+PT lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
+YP @person ti>YT
+YT lar>S mi>E ki>E
+GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
+GL @possessive>GQ
+GQ cha>E Ga>E Gacha>E
+O2 oq>E
+S mi>E ki>E
+OV v>VN vchi>VN
+DE yil>W yin>W yish>VN
+CG giz>W
+CQ qiz>W
+CK kaz>W
+CY qaz>W
+CI ir>W
+CA ar>W
+CS sat>W
+`;
+
+// With derived: what may follow besides.
+export const DERIVED = `
+@make lik>N2 lig>L chi>N2 li>N2 siz>N2 chan>N2 chil>N2 mand>N2 simon>N2 iy/viy>N2 dosh>N2 kor>N2 dor>N2 zor>N2 \
+xona>N2 bon>N2 boz>N2 kash>N2 parvar>N2 parast>N2 shunos>N2 furush>N2 noma>N2 goh>N2 la>V lash>V lan>V lo>OV
+N @make cha>N2
+N2 @make cha>N2 roq>R rogʻ>L lar>P @possessive @case @tail
+VN @make
+V Gich>N2 uvchan/->N2
+W Gich>N2 uvchan/->N2
+W2 Gich>N2 uvchan/->N2
+OV vchan>N2
+`;
+
+// The closed classes: what each is, and why, is in forms.py.
+const ENDS = new Set([
+  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "F", "GI", "IB", "K", "M", "MS", "N2",
+  "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SI", "VN", "YT",
+]);
+const PRONOUNS = new Set([
+  "bu", "oʻsha", "shu", "u",
+]);
+const Y_WORDS = new Set([
+  "avzo", "mavqe", "obroʻ", "parvo",
+]);
+const I_WORDS = new Set([
+  "manba", "nuqta", "tarjima",
+]);
+const KEEPS = new Set([
+  "axloq", "huquq", "idrok", "ishtirok", "ishtiyoq", "ittifoq", "ravnaq",
+]);
+const CHANGES = new Set([
+  "bek", "yoʻq",
+]);
+const GI_WORDS = new Set([
+  "avval", "bahor", "bugun", "burun", "buyon", "erta", "hafta", "hozir", "ilgari", "indin",
+  "kecha", "kechqurun", "keyin", "kun", "kunduz", "kuz", "oldin", "oqshom", "oxir", "oy", "qadim",
+  "soʻng", "tong", "tun", "yil", "yoz", "yuqori",
+]);
+const KI_WORDS = new Set([
+  "chet", "dastlab", "ertalab", "ich", "kech", "ost", "past", "qish", "ust",
+]);
+const QI_WORDS = new Set([
+  "sirt", "tash",
+]);
+const OQ_WORDS = new Set([
+  "avval", "bilan", "bugun", "darhol", "erta", "hozir", "ilgari", "kecha", "keyin", "oldin",
+]);
+const THAT_WORDS = new Set([
+  "aniq", "iborat", "joiz", "kerak", "lozim", "maʼlum", "mumkin", "ravshan", "tabiiy", "zarur",
+]);
+const NUMERALS = new Set([
+  "besh", "bir", "ellik", "ikki", "milliard", "million", "ming", "olti", "oltmish", "oʻn",
+  "oʻttiz", "qirq", "sakkiz", "sakson", "toʻqqiz", "toʻqson", "toʻrt", "trillion", "uch",
+  "yetmish", "yetti", "yigirma", "yuz",
+]);
+const NOUNS_IN_MOQ = new Set([
+  "barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq",
+]);
+const DE_YE = new Set([
+  "de", "ye",
+]);
+const DROPPED = new Map([
+  ["bagʻir", "bagʻr"], ["boʻyin", "boʻyn"], ["burun", "burn"], ["egin", "egn"],
+  ["koʻngil", "koʻngl"], ["ogʻiz", "ogʻz"], ["oʻgʻil", "oʻgʻl"], ["oʻrin", "oʻrn"],
+  ["qorin", "qorn"], ["qoʻyin", "qoʻyn"], ["shahar", "shahr"], ["singil", "singl"],
+  ["yarim", "yarm"],
+]);
+const COLLECTIVES = new Map([
+  ["ikk", "ikki"], ["uch", "uch"], ["toʻrt", "toʻrt"], ["besh", "besh"], ["olt", "olti"],
+  ["yett", "yetti"], ["sakkiz", "sakkiz"], ["toʻqqiz", "toʻqqiz"], ["oʻn", "oʻn"],
+]);
+const CAUSATIVES = new Map([
+  ["bit", ["CI", "CK"]], ["chiq", ["CA"]], ["kech", ["CI"]], ["koʻch", ["CI"]],
+  ["koʻr", ["CS", "CG"]], ["osh", ["CI"]], ["oʻch", ["CI"]], ["oʻt", ["CK"]], ["pish", ["CI"]],
+  ["qayt", ["CA"]], ["qoch", ["CI"]], ["qot", ["CI"]], ["tush", ["CI"]], ["uch", ["CI"]],
+  ["yet", ["CK"]], ["yot", ["CQ"]], ["yur", ["CG"]], ["yut", ["CY"]],
+]);
+const KEEPS_END = ["bank", "park", "blok"];
+const HYPHENATED = ["chi", "a", "ya", "ku", "u", "yu", "da"];
+const Y_MAVZU = "mavzu";
+const BITTA = "bitta";
+const CHA_LETTERS = 4;
+
+const VOWELS = new Set("aeiou");
+const TURNED = "\u02bb";
+const MARKS = new Set(["\u02bb", "\u02bc"]);
+const POSSESSIVES = new Set(["im", "ing", "i", "imiz", "ingiz"]);
+const VERB = "moq";
+
+/** The closed classes that add suffixes, with the state of each. */
+const CLASSES = [
+  [GI_WORDS, "T"],
+  [KI_WORDS, "I"],
+  [QI_WORDS, "J"],
+  [OQ_WORDS, "O"],
+  [THAT_WORDS, "H"],
+  [NUMERALS, "1"],
+  [Y_WORDS, "X"],
+  [new Set([...Y_WORDS, Y_MAVZU]), "Y"],
+  [I_WORDS, "Z"],
+];
+
+/** The lists, for the test that compares them with Python's. */
+export const CLOSED = {
+  BITTA,
+  CAUSATIVES,
+  CHANGES,
+  CHA_LETTERS,
+  COLLECTIVES,
+  DE_YE,
+  DROPPED,
+  ENDS,
+  GI_WORDS,
+  HYPHENATED,
+  I_WORDS,
+  KEEPS,
+  KEEPS_END,
+  KI_WORDS,
+  NOUNS_IN_MOQ,
+  NUMERALS,
+  OQ_WORDS,
+  PRONOUNS,
+  QI_WORDS,
+  THAT_WORDS,
+  Y_MAVZU,
+  Y_WORDS,
+};
+
+/** A grammar as a map of its states: [after a consonant, after a vowel, next state] for each suffix. */
+function parse(text) {
+  const groups = new Map();
+  const states = new Map();
+  const read = (items) =>
+    items.flatMap((item) => {
+      const [name, after = ""] = item.split(">");
+      if (name.startsWith("@")) return groups.get(name).map(([a, b, then]) => [a, b, after || then]);
+      const [a, b = a] = name.split("/");
+      return [[a === "-" ? null : a, b === "-" ? null : b, after]];
+    });
+  const lines = text.split("\n").filter(Boolean).map((line) => line.split(" "));
+  for (const [name, ...items] of lines) if (name.startsWith("@")) groups.set(name, read(items));
+  for (const [name, ...items] of lines) {
+    if (!name.startsWith("@")) states.set(name, [...(states.get(name) ?? []), ...read(items)]);
+  }
+  return states;
+}
+
+let tables;
+
+function statesOf(derived) {
+  tables ??= [parse(GRAMMAR), parse(GRAMMAR + DERIVED)];
+  return tables[derived ? 1 : 0];
+}
+
+function partKey(part) {
+  const kind = wordClass(part);
+  if (kind === CYRILLIC_WORD) return convertCyrillicWord(part);
+  if (kind === LATIN_2026_WORD || kind === O_FORM_WORD) return latin2026WordTo1995(part);
+  return part;
+}
+
+/** The word as the lists have it: lowercase, NFC, the marks of the library, in latin_1995. */
+function keyOf(word) {
+  return canonicalizeMarks(word.toLowerCase().normalize("NFC")).split("-").map(partKey).join("-");
+}
+
+function letters(word) {
+  let n = 0;
+  for (const ch of word) if (!MARKS.has(ch)) n += 1;
+  return n;
+}
+
+/** word.slice(0, end) ends in a vowel (o with its mark is one). */
+function vowelAt(word, end) {
+  return VOWELS.has(word[end - 1]) || (word[end - 1] === TURNED && word[end - 2] === "o");
+}
+
+/** A noun that ends in k or q changes it to g or g with its mark before a possessive. */
+function softens(head) {
+  if (CHANGES.has(head)) return true;
+  const last = head.slice(head.lastIndexOf("-") + 1);
+  return (
+    vowelAt(head, head.length - 1) &&
+    [...last].filter((ch) => VOWELS.has(ch)).length > 1 &&
+    !KEEPS.has(last) &&
+    !KEEPS_END.some((end) => last.endsWith(end))
+  );
+}
+
+/** The suffixes of one word. What it has read it does not read again. */
+class Reader {
+  constructor(word, states) {
+    this.word = word;
+    this.states = states;
+    this.seen = new Map();
+  }
+
+  /** The rest of the word from ``at`` is suffixes, from ``state`` on, that lead to a state where a word may end. */
+  reads(at, state) {
+    if (at === this.word.length) return ENDS.has(state);
+    const key = `${at} ${state}`;
+    let found = this.seen.get(key);
+    if (found === undefined) {
+      const before = this.word[at - 1];
+      found = this.follows(at, state, before === "k" || before === "q");
+      this.seen.set(key, found);
+    }
+    return found;
+  }
+
+  /** As reads(), without the memory: the first suffix after a word may have limits that depend on the word. */
+  follows(at, state, noPossessive = false, noCha = false) {
+    const { word } = this;
+    const vowel = vowelAt(word, at);
+    const before = word[at - 1];
+    const iy = before === "y" && word[at - 2] === "i";
+    for (const [consonantSpelling, vowelSpelling, after] of this.states.get(state)) {
+      let piece = vowel ? vowelSpelling : consonantSpelling;
+      if (piece === null) continue;
+      if ((after === "Q" || after === "GQ" || after === "MQ") && POSSESSIVES.has(consonantSpelling)) {
+        if (noPossessive) continue;
+        if (iy && piece === "i") piece = "si";
+      } else if (piece[0] === "G") {
+        piece = (before === "k" || before === "q" ? before : "g") + piece.slice(1);
+      } else if (noCha && piece === "cha") {
+        continue;
+      }
+      if (word.startsWith(piece, at) && this.reads(at + piece.length, after)) return true;
+    }
+    return false;
+  }
+}
+
+function isNoun(reader, head, at) {
+  if (PRONOUNS.has(head)) return reader.reads(at, "U");
+  const size = letters(head);
+  if (size < 2 || (size === 2 && !VOWELS.has(head[0]))) return false;
+  const { word } = reader;
+  if (head.endsWith("ni") && word.startsWith("ng", at)) return false;
+  if (head.endsWith("ll") && word.startsWith("ar", at) && reader.reads(at + 2, "P")) return true;
+  if (head.endsWith("da") && word.startsWith("gi", at) && reader.reads(at, "D")) return true;
+  for (const [names, state] of CLASSES) if (names.has(head) && reader.reads(at, state)) return true;
+  const last = head.at(-1);
+  const noPossessive = DROPPED.has(head) || Y_WORDS.has(head) || ((last === "k" || last === "q") && softens(head));
+  return reader.follows(at, "N", noPossessive, size < CHA_LETTERS);
+}
+
+function isVerb(reader, head, at) {
+  if (DE_YE.has(head) && reader.reads(at, "DE")) return true;
+  if ((CAUSATIVES.get(head) ?? []).some((state) => reader.reads(at, state))) return true;
+  return reader.follows(at, "V");
+}
+
+/** The words of ``words`` that end at ``at`` in the word of ``reader``. */
+function stemsAt(reader, head, at, words) {
+  const out = [];
+  if (words.has(head) && isNoun(reader, head, at)) out.push(head);
+  const last = head.at(-1);
+  if (last === "g" || (last === TURNED && head.at(-2) === "g")) {
+    const whole = last === "g" ? `${head.slice(0, -1)}k` : `${head.slice(0, -2)}q`;
+    if (words.has(whole) && softens(whole) && reader.reads(at, "L")) out.push(whole);
+  }
+  for (const [whole, short] of DROPPED) {
+    if (head === short && words.has(whole) && reader.reads(at, "L")) out.push(whole);
+  }
+  const numeral = COLLECTIVES.get(head);
+  if (numeral !== undefined && words.has(numeral) && reader.reads(at, "3")) out.push(numeral);
+  if (letters(head) < 2) return out;
+  let stem = head + VERB;
+  if (words.has(stem) && !NOUNS_IN_MOQ.has(stem) && isVerb(reader, head, at)) out.push(stem);
+  if (reader.word[at] === "v" && (last === "o" || last === "u")) {
+    stem = head.slice(0, -1) + (last === "o" ? "a" : "i") + VERB;
+    if (words.has(stem) && reader.reads(at, "OV")) out.push(stem);
+  }
+  return out;
+}
+
+/** The words of ``words`` that ``word``, a key, is a form of: the longest first. */
+function headsOf(word, words, derived) {
+  const found = words.has(word) ? [word] : [];
+  if (cpLength(word) > MAX_WORD) return found;
+  const reader = new Reader(word, statesOf(derived));
+  const bitta = word.startsWith(BITTA) && words.has("bir") && reader.reads(5, "2");
+  for (let at = word.length - 1; at > 0; at -= 1) {
+    if (!MARKS.has(word[at])) found.push(...stemsAt(reader, word.slice(0, at), at, words));
+    if (at === 5 && bitta) found.push("bir");
+  }
+  if (bitta && word.length === 5) found.push("bir");
+  return [...new Set(found)];
+}
+
+/** What ``words`` may be: a Set, a Map, or anything with has(). */
+function checkedWords(words) {
+  if (words === null || typeof words !== "object" || typeof words.has !== "function") {
+    throw new TypeError(`stems(): words must have a has() method, as a Set does, not ${typeName(words)}`);
+  }
+  return words;
+}
+
+function find(word, words, derived) {
+  const out = headsOf(word, words, derived);
+  const at = word.lastIndexOf("-");
+  if (at >= 0 && HYPHENATED.includes(word.slice(at + 1))) out.push(...headsOf(word.slice(0, at), words, derived));
+  return [...new Set(out)];
+}
+
+/** The words of ``words`` that ``word`` may be a form of, the longest stem first (Python's stems). */
+export function stems(word, words, options) {
+  const { derived = false } = readOptions(options, ["derived"], "stems");
+  return find(keyOf(requireString(word, "word", "stems")), checkedWords(words), derived);
+}
+
+/** True if ``word`` may be a form of ``stem``, or is it (Python's is_form). */
+export function isForm(word, stem, options) {
+  const { derived = false } = readOptions(options, ["derived"], "isForm");
+  const key = keyOf(requireString(stem, "stem", "isForm"));
+  return find(keyOf(requireString(word, "word", "isForm")), new Set([key]), derived).includes(key);
+}

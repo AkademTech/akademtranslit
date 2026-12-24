@@ -24,6 +24,10 @@ word of that file, so the plain and the salted ones test ``of``, ``and`` and
 the signs beside them, and the named ones the strong words. The cells of the
 other files of ``evaluation/`` are read as texts of their own.
 
+``holdout.tsv`` (0.12.0) is a closed set, which the rule was not chosen on:
+50 English texts and 30 Uzbek ones, each a line of its own. An English text
+counts when a passage is found in it, and *whole* when it is all found.
+
 Not part of the installed package; the library is imported from ``src/``.
 """
 
@@ -39,6 +43,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
+HOLDOUT = DATA.with_name("holdout.tsv")
 WORDS = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 #: The other files with Uzbek words, and their columns in Latin letters.
 OTHER = {
@@ -130,6 +135,20 @@ def measure(rows: list) -> dict:
             false_by_kind[kind] += false_signal
         out.append((row, spans, found, false_signal))
     return {"rows": out, "counts": counts, "found": found_by_kind, "false": false_by_kind}
+
+
+def measure_holdout(path: Path = HOLDOUT) -> dict:
+    """The counts of ``path``, whose rows are an id, ``en`` or ``uz`` and a text:
+    ``{"en", "found", "whole", "uz", "false"}``."""
+    out = dict.fromkeys(("en", "found", "whole", "uz", "false"), 0)
+    lines = [line for line in path.read_text(encoding="utf-8").split("\n") if line and not line.startswith("#")]
+    for line in lines[1:]:
+        _, kind, text = line.split("\t")
+        spans = lib.english_spans(text)
+        out[kind] += 1
+        out["found" if kind == "en" else "false"] += bool(spans)
+        out["whole"] += kind == "en" and spans == [(0, len(text))]
+    return out
 
 
 def read_words() -> tuple:
@@ -224,6 +243,9 @@ def main(argv=None) -> int:
         if args.rows or missed or false_signal:
             mark = "MISSED " if missed else "FALSE  " if false_signal else ""
             print(f"  {mark}{row['id']} {row['kind']}: {row['text']} -> {[row['text'][a:b] for a, b in spans]}")
+    closed = measure_holdout()
+    print(f"{HOLDOUT.name}: found in {closed['found']} of {closed['en']} English texts, {closed['whole']} whole; "
+          f"false signals in {closed['false']} of {closed['uz']} Uzbek texts")
     cells = other_cells()
     made = {"cells of the other files": (len(cells), false_signals(cells))}
     with ProcessPoolExecutor(len(SORTS)) as pool:

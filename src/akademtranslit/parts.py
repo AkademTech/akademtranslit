@@ -1,0 +1,919 @@
+"""The XML parts of a document: what holds text, and how it is converted (0.11.0).
+
+:mod:`akademtranslit.documents` and :mod:`akademtranslit.spreadsheets` use
+it; the heads of both say what is converted. :class:`_Conversion` has the
+arguments and the counts of one document, :class:`_Part` reads one XML part,
+and the tables at the end, ``_OOXML`` and ``_ODF``, say what each element is.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+
+from . import _convert_text, _steps
+from .archive import DocumentError
+from .detailed import AMBIGUOUS, to_cyrillic_notes
+from .markup import CDATA, EMPTY, END, MarkupError, Namespaces, attributes, escape, tokens, unescape
+from .rules import (
+    CYRILLIC_WORD,
+    LATIN_1995_WORD,
+    LATIN_2026_WORD,
+    O_FORM_WORD,
+    map_word,
+    word_class,
+)
+from .scripts import fold_homoglyphs
+from .tables import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS
+
+_LETTER_RE = re.compile(r"[^\W\d_]")
+
+# --- names ------------------------------------------------------------------------------
+
+_TRANSITIONAL = "http://schemas.openxmlformats.org/"
+_STRICT = "http://purl.oclc.org/ooxml/"
+_MICROSOFT = "http://schemas.microsoft.com/office/"
+_OASIS = "urn:oasis:names:tc:opendocument:xmlns:"
+
+# The namespaces whose elements matter, each with the prefix the tables below use.
+_KNOWN = {
+    _TRANSITIONAL + "wordprocessingml/2006/main": "w",
+    _STRICT + "wordprocessingml/main": "w",
+    _TRANSITIONAL + "drawingml/2006/main": "a",
+    _STRICT + "drawingml/main": "a",
+    _TRANSITIONAL + "presentationml/2006/main": "p",
+    _STRICT + "presentationml/main": "p",
+    _TRANSITIONAL + "drawingml/2006/wordprocessingDrawing": "wp",
+    _STRICT + "drawingml/wordprocessingDrawing": "wp",
+    _TRANSITIONAL + "drawingml/2006/picture": "pic",
+    _STRICT + "drawingml/picture": "pic",
+    _TRANSITIONAL + "drawingml/2006/chart": "c",
+    _STRICT + "drawingml/chart": "c",
+    _TRANSITIONAL + "drawingml/2006/chartDrawing": "cdr",
+    _STRICT + "drawingml/chartDrawing": "cdr",
+    _TRANSITIONAL + "officeDocument/2006/math": "m",
+    _STRICT + "officeDocument/math": "m",
+    _MICROSOFT + "drawing/2014/chartex": "cx",
+    _MICROSOFT + "word/2010/wordprocessingShape": "wps",
+    _MICROSOFT + "word/2010/wordprocessingGroup": "wpg",
+    _MICROSOFT + "word/2012/wordml": "w15",
+    _TRANSITIONAL + "spreadsheetml/2006/main": "x",
+    _STRICT + "spreadsheetml/main": "x",
+    _TRANSITIONAL + "drawingml/2006/spreadsheetDrawing": "xdr",
+    _STRICT + "drawingml/spreadsheetDrawing": "xdr",
+    _MICROSOFT + "spreadsheetml/2009/9/main": "x14",
+    _MICROSOFT + "spreadsheetml/2010/11/main": "x15",
+    _MICROSOFT + "spreadsheetml/2011/1/ac": "x12ac",
+    _MICROSOFT + "spreadsheetml/2018/threadedcomments": "tc",
+    _MICROSOFT + "excel/2006/main": "xm",
+    _TRANSITIONAL + "officeDocument/2006/relationships": "r",
+    _STRICT + "officeDocument/relationships": "r",
+    _TRANSITIONAL + "package/2006/relationships": "rel",
+    _TRANSITIONAL + "package/2006/metadata/core-properties": "cp",
+    _TRANSITIONAL + "package/2006/content-types": "ct",
+    _TRANSITIONAL + "markup-compatibility/2006": "mc",
+    "http://purl.org/dc/elements/1.1/": "dc",
+    "http://www.w3.org/1998/Math/MathML": "math",
+    _OASIS + "text:1.0": "text",
+    _OASIS + "office:1.0": "office",
+    _OASIS + "drawing:1.0": "draw",
+    _OASIS + "dr3d:1.0": "dr3d",
+    _OASIS + "table:1.0": "table",
+    _OASIS + "presentation:1.0": "presentation",
+    _OASIS + "svg-compatible:1.0": "svg",
+    _OASIS + "xsl-fo-compatible:1.0": "fo",
+    _OASIS + "style:1.0": "style",
+    _OASIS + "form:1.0": "form",
+    _OASIS + "meta:1.0": "meta",
+    _OASIS + "manifest:1.0": "manifest",
+    "urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0": "calcext",
+    "http://openoffice.org/2009/table": "tableooo",
+    "http://www.idpf.org/2007/opf": "opf",
+    "http://www.daisy.org/z3986/2005/ncx/": "ncx",
+    _OASIS + "container": "ocf",
+    "http://www.w3.org/2001/04/xmlenc#": "enc",
+}
+
+# The fields of Word whose result is not text of the author: a date, the
+# number of a page, the name of a person or of a file, a merged value.
+_KEPT_FIELDS = frozenset(
+    "DATE TIME CREATEDATE SAVEDATE PRINTDATE EDITTIME PAGE NUMPAGES SECTIONPAGES PAGEREF AUTHOR LASTSAVEDBY "
+    "USERNAME USERINITIALS USERADDRESS FILENAME TEMPLATE MERGEFIELD".split()
+)
+
+# --- one paragraph ----------------------------------------------------------------------
+
+# A word longer than this is not cut between its runs: all of it goes to the
+# first, so that the time stays linear. No Uzbek word is so long.
+_LONGEST = 64
+
+# How source="auto" may read a word that shows its orthography, by its class
+# (rules.word_class); the others are latin_1995 or latin_2026 by the text.
+_READINGS = {
+    CYRILLIC_WORD: (CYRILLIC,),
+    LATIN_2026_WORD: (LATIN_2026,),
+    LATIN_1995_WORD: (LATIN_1995,),
+    O_FORM_WORD: (LATIN_2026,),
+}
+
+
+# NFC takes quadratic time to put a long run of combining marks in order, so a
+# text with more than _MOST_MARKS marks (category M) in a row, which no
+# language has, is left as it is. The expression finds where to look: a mark is
+# no letter, digit or space.
+_MOST_MARKS = 100
+_MARKS_RE = re.compile(r"[^\w\s]{%d,}" % (_MOST_MARKS + 1))
+
+
+def _too_many_marks(text: str) -> bool:
+    if len(text) > _MOST_MARKS:
+        for run in _MARKS_RE.finditer(text):
+            count = 0
+            for ch in run.group():
+                count = count + 1 if unicodedata.category(ch)[0] == "M" else 0
+                if count > _MOST_MARKS:
+                    return True
+    return False
+
+
+def _composed(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+def _remembered(function):
+    """``function`` with what it gave for each of its arguments kept: the
+    words of a document come again. It goes when the document is done."""
+    given: dict = {}
+
+    def call(*arguments):
+        if arguments not in given:
+            given[arguments] = function(*arguments)
+        return given[arguments]
+
+    return call
+
+
+class _Conversion:
+    """The arguments of one :func:`convert_document`, read, and its counts."""
+
+    def __init__(self, arguments: tuple):
+        self.arguments = arguments
+        self.source, self.target, _, table, self.fold, *_ = arguments
+        self.transforms = {script: _remembered(_steps(script, self.target, table)) for script in SCRIPTS}
+        self.notes = _remembered(to_cyrillic_notes)
+        self.script = "Cyrl" if self.target == CYRILLIC else "Latn"
+        self.paragraphs = self.words = self.changed = 0
+        self.ambiguous: dict = {}
+
+    def changes(self, whole: str, ends: list, counted: bool = True) -> list:
+        """What converting ``whole`` changes in it, as ``(start, end, new)``
+        in order, none over two of the pieces that end at ``ends``.
+        ``counted``: whether its words go into the counts of the report."""
+        if whole.isascii():
+            if _LETTER_RE.search(whole) is None:
+                return []
+        elif _too_many_marks(whole) or (_LETTER_RE.search(whole) is None and _composed(whole) == whole):
+            return []
+        source, target, settings, table, fold, skip_russian, skip_english, dates = self.arguments
+        records: list = []
+        _convert_text(
+            whole, source, target, settings, table, True, fold, skip_russian, records, dates, skip_english,
+            self.transforms, self.notes,
+        )
+        out = []
+        words = piece = 0
+        for start, end, text, result, confidence, _, _ in records:
+            if counted and _LETTER_RE.search(text) is not None:
+                words += 1
+                self.changed += result != text
+                if confidence == AMBIGUOUS:
+                    self.ambiguous[text] = self.ambiguous.get(text, 0) + 1
+            if result == text:
+                continue
+            if len(result) == len(text) and _LETTER_RE.search(text) is None:
+                # The signs before the word of a date: only the one that changes is
+                # written, since another may be a reference (&hearts; 1991-yil).
+                out += ((start + k, start + k + 1, ch) for k, ch in enumerate(result) if ch != text[k])
+                continue
+            while ends[piece] <= start:
+                piece += 1
+            if end <= ends[piece]:
+                out.append((start, end, result))
+                continue
+            last = piece
+            while ends[last] < end:
+                last += 1
+            places = [place - start for place in ends[piece:last]]
+            done = cut = 0
+            for place, stop in zip(places + [len(text)], self._cuts(text, result, places) + [len(result)]):
+                if text[done:place] != result[cut:stop]:
+                    out.append((start + done, start + place, result[cut:stop]))
+                done, cut = place, stop
+        self.words += words
+        self.paragraphs += words > 0
+        return out
+
+    def _cuts(self, text: str, result: str, places: list) -> list:
+        """Where in ``result`` each part of ``text``, a word cut at
+        ``places``, ends.
+
+        A cut is where the letters before it, as they are or converted, begin
+        the result, or those after it, converted, end it. Where neither is
+        so, the place is inside a letter (``s`` | ``h``), and the next place
+        that has a cut is taken: the letter goes whole to the first part."""
+        if len(text) > _LONGEST:
+            return [len(result)] * len(places)
+        text, result, read = self._reading(text, result)
+        found: dict = {}
+        out = []
+        last = 0
+        for place in places:
+            stop = len(result)
+            for cut in range(place, len(text)):
+                if cut not in found:
+                    found[cut] = None
+                    for head in (text[:cut], read(text[:cut])):
+                        if result.startswith(head):
+                            found[cut] = len(head)
+                            break
+                    else:
+                        tail = read(text[cut:])
+                        if result.endswith(tail):
+                            found[cut] = len(result) - len(tail)
+                if found[cut] is not None:
+                    stop = found[cut]
+                    break
+            last = max(last, stop)
+            out.append(last)
+        return out
+
+    def _reading(self, text: str, result: str) -> tuple:
+        """``(text, result, read)``: the word and its result in lower case
+        when that keeps their lengths, and the function that converts a part
+        of the word as the word was read."""
+        if self.fold and _composed(text) == text:
+            text = fold_homoglyphs(text)
+        lower, lower_result = text.lower(), result.lower()
+        if len(lower) == len(text) and len(lower_result) == len(result):
+            text, result = lower, lower_result
+        if self.source == "auto":
+            scripts = _READINGS.get(word_class(_composed(text)), (LATIN_1995, LATIN_2026))
+        else:
+            scripts = (self.source,)
+
+        def reader(script: str):
+            transform = self.transforms[script]
+            return lambda part: map_word(_composed(part), transform)
+
+        for script in scripts:
+            if reader(script)(text) == result:
+                return text, result, reader(script)
+        return text, result, reader(scripts[0])
+
+
+# --- one part ---------------------------------------------------------------------------
+
+# What the text between two tags is: text of the paragraph, text of it that is
+# marked as deleted, or the instruction of a field. None: nothing to convert.
+_TEXT, _DELETED, _INSTRUCTION = "text", "deleted", "instruction"
+
+# How a text is written back: as it is in a CDATA section, with the escapes of
+# a text, or with those of the value of an attribute.
+_AS_IS, _IN_TEXT, _IN_VALUE = range(3)
+
+# What a program does with a space at the edge of a text: keeps it; or drops it, and
+# a new one is written as a no-break space (Word). A greater number: drops it, and
+# the start tag that ends there gets xml:space="preserve" (Excel, where a formula
+# may look for the text).
+_KEEPS, _STRIPS = range(2)
+
+
+class _Block:
+    """The texts of a paragraph, or of anything else converted on its own, as
+    ``(text, node)``: ``node`` says where the text is (see ``_Part.change``),
+    or is ``None`` for what stands for a tab, a break or an object."""
+
+    __slots__ = ("main", "deleted", "removed", "mode")
+
+    def __init__(self, mode):
+        self.main: list = []
+        self.deleted: list = []
+        self.removed = 0  # how many w:del and w:moveFrom are open
+        self.mode = mode  # what was read before it
+
+
+class _Part:
+    """One XML part: :meth:`read` goes over it once, and leaves in
+    ``changes`` and ``tags`` what is to be written in place of what, as
+    ``(start, end, new)``: texts, and the script of language tags."""
+
+    def __init__(self, text: str, openers: dict, inside=None, conversion=None, prompts: bool = False):
+        self.text = text
+        self.openers = openers
+        self.inside = inside
+        self.conversion = conversion
+        self.prompts = prompts
+        self.names = Namespaces(_KNOWN)
+        self.parents: list = []
+        self.blocks: list = []
+        self.saved: list = []
+        self.mode = None
+        self.strips = _KEEPS
+        self.preserved = 0  # the last start tag that got xml:space, where it ends
+        self.fields: list = []
+        self.shapes: list = []
+        self.hidden = 0  # in a field that is kept, or in a prompt
+        self.numbers = 0  # in the numbers of a chart
+        self.versions: list = []  # the mc:AlternateContent that are open, see _version
+        self.bound = False
+        self.unescape = unescape  # how a text is read: with more escapes in Excel
+        self.at = 0  # where the element that ends now ends
+        self.sheet = None  # of a workbook, see spreadsheets.py
+        self.declared = False  # whether a <!DOCTYPE is passed over
+        self.strict = False  # whether the attributes of every tag are read
+        self.changes: list = []
+        self.tags: list = []
+        self.found: dict = {}
+
+    def read(self) -> None:
+        text, names, parents = self.text, self.names, self.parents
+        opened: list = []
+        endings: list = []
+        root = False
+        for kind, start, end, name in tokens(text, self.declared):
+            if kind <= CDATA:
+                if self.mode is not None:
+                    self.add(kind, start, end)
+                continue
+            if kind == END:
+                if not opened or opened.pop() != name:
+                    raise MarkupError("an end tag that does not match")
+                parents.pop()
+                ending, before = endings.pop()
+                if ending is not None:
+                    self.at = end
+                    ending(self)
+                if before is not None:
+                    names.restore(before)
+                continue
+            if not opened:
+                if root:
+                    raise MarkupError("more than one root element")
+                root = True
+            if self.strict and text.find("=", start, end) >= 0:
+                found = [attribute for attribute, _, _ in attributes(text, start, end)]
+                if len(found) > 1 and len(set(found)) < len(found):
+                    raise MarkupError("an attribute twice")
+            before = names.declare(text, start, end) if text.find("xmlns", start, end) >= 0 else None
+            known = names.name(name)
+            opener = self.openers.get(known)
+            if opener is None and self.mode is not None and self.inside is not None:
+                opener = self.inside(known)
+            ending = None if opener is None else opener(self, known, start, end)
+            if kind == EMPTY:
+                if ending is not None:
+                    self.at = end
+                    ending(self)
+                if before is not None:
+                    names.restore(before)
+            else:
+                opened.append(name)
+                parents.append(known)
+                endings.append((ending, before))
+        if opened or not root:
+            raise MarkupError("an element with no end" if opened else "no element")
+
+    def add(self, kind: int, start: int, end: int) -> None:
+        """The text ``text[start:end]``, for the block that is open."""
+        raw = self.text[start:end]
+        if self.mode == _INSTRUCTION:
+            if self.fields:  # a mark inside the instruction may have ended it
+                self.fields[-1][0].append(raw)
+            return
+        text, places = (raw, None) if kind == CDATA else self.unescape(raw)
+        item = text, (start, places, _AS_IS if kind == CDATA else _IN_TEXT, self.strips, len(text))
+        block = self.blocks[-1]
+        if self.mode == _DELETED:
+            block.deleted.append(item)
+        else:
+            self.convert(block.deleted)
+            block.main.append(item)
+
+    def gap(self, text: str) -> None:
+        """An element that stands for ``text`` between two texts."""
+        if self.blocks:
+            block = self.blocks[-1]
+            if block.removed:
+                block.deleted.append((text, None))
+            else:
+                self.convert(block.deleted)
+                block.main.append((text, None))
+
+    def value(self, start: int, end: int) -> None:
+        """The value of an attribute, a text on its own."""
+        if start < end:
+            self.convert([self.item(start, end)])
+
+    def item(self, start: int, end: int) -> tuple:
+        """The value ``text[start:end]`` of an attribute, as a block has a text."""
+        text, places = self.unescape(self.text[start:end])
+        return text, (start, places, _IN_VALUE, _KEEPS, len(text))
+
+    def convert(self, items: list) -> None:
+        """Convert the texts of ``items`` together, and empty it."""
+        if not items:
+            return
+        ends = []
+        size = 0
+        for text, _ in items:
+            size += len(text)
+            ends.append(size)
+        whole = "".join(text for text, _ in items)
+        piece = 0
+        for start, end, new in self.conversion.changes(whole, ends, not self.versions or self.is_first(whole)):
+            while ends[piece] <= start:
+                piece += 1
+            text, node = items[piece]
+            if node is not None:
+                base = ends[piece] - len(text)
+                self.change(node, start - base, end - base, new, whole[start:end])
+        items.clear()
+
+    def is_first(self, whole: str) -> bool:
+        """False if ``whole``, a text in an ``mc:AlternateContent``, is the
+        text of an earlier version of the same content once more."""
+        first = True
+        for version, seen in self.versions[:_VERSIONS]:
+            most, last, times = seen.get(whole, (0, version, 0))
+            times = times + 1 if last == version else 1
+            seen[whole] = max(most, times), version, times
+            first = first and times > most
+        return first
+
+    def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
+        """``new`` for ``old``, the characters ``start`` to ``end`` of a text."""
+        at, places, form, strips, size = node
+        if strips > _STRIPS:
+            lost = (start == 0 and new[:1] == " " != old[:1]) or (end == size and new[-1:] == " " != old[-1:])
+            if lost and self.preserved != strips:
+                self.preserved = strips
+                self.changes.append(self.preserving(strips))
+        elif strips:
+            # Word drops a space at the edge of this text; see the module.
+            if start == 0 and new[:1] == " " and old[0] != " ":
+                new = "\N{NO-BREAK SPACE}" + new[1:]
+            if end == size and new[-1:] == " " and old[-1] != " ":
+                new = new[:-1] + "\N{NO-BREAK SPACE}"
+        if places is not None:
+            start, end = places[start], places[end]
+        self.changes.append((at + start, at + end, self.written(new, form)))
+
+    def preserving(self, end: int) -> tuple:
+        """The change that gives the start tag before ``end`` an
+        ``xml:space="preserve"``: in place of the value it has, if any."""
+        for name, a, b in attributes(self.text, self.text.rfind("<", 0, end), end):
+            if name == "xml:space":
+                return a, b, "preserve"
+        return end - 1, end - 1, ' xml:space="preserve"'
+
+    def written(self, new: str, form: int) -> str:
+        """``new`` with the escapes that its place needs."""
+        return new if form == _AS_IS else escape(new, form == _IN_VALUE)
+
+    def tag(self, start: int, end: int) -> None:
+        """The language tag ``text[start:end]``: the script of an Uzbek one."""
+        match = _LANGUAGE_RE.fullmatch(self.text, start, end)
+        if match is not None and match.group(1).lower() != self.conversion.script.lower():
+            self.tags.append((match.start(1), match.end(1), self.conversion.script))
+
+    def attribute(self, wanted: str, start: int, end: int):
+        """The value of the attribute ``wanted``, a name with the known
+        prefix, of the start tag ``text[start:end]``, or ``None``."""
+        for name, a, b in attributes(self.text, start, end):
+            if self.names.name(name, True) == wanted:
+                return unescape(self.text[a:b])[0]
+        return None
+
+    def result(self) -> str:
+        """The part with its changes. Two over one another would write a broken
+        file: they are refused."""
+        out = []
+        at = 0
+        for start, end, new in sorted(self.changes + self.tags):
+            if not at <= start <= end:
+                raise DocumentError("damaged", f"two changes over one another at {start}")
+            out += (self.text[at:start], new)
+            at = end
+        out.append(self.text[at:])
+        return "".join(out)
+
+
+# --- what an element does ------------------------------------------------------------------
+#
+# opener(part, name, start, end), for the start tag text[start:end] of the
+# element name; it returns what is called with the part when the element ends,
+# or None.
+
+_LANGUAGE_RE = re.compile("uz-(Cyrl|Latn)(?:-UZ)?", re.IGNORECASE)
+
+
+def _paragraph(part, name, start, end):
+    """A paragraph whose text is in elements of its own (w:t, a:t)."""
+    part.blocks.append(_Block(part.mode))
+    part.mode = None
+    return _end_block
+
+
+def _text_block(part, name, start, end):
+    """An element whose own text is converted on its own."""
+    part.blocks.append(_Block(part.mode))
+    part.mode, part.strips = _TEXT, _KEEPS
+    return _end_block
+
+
+def _end_block(part):
+    block = part.blocks.pop()
+    part.mode = block.mode
+    part.convert(block.deleted)
+    part.convert(block.main)
+
+
+def _run_text(part, name, start, end):
+    if not part.blocks:
+        return None
+    if part.hidden:
+        part.gap(" ")
+        return None
+    part.mode = _DELETED if name == "w:delText" or part.blocks[-1].removed else _TEXT
+    part.strips = _KEEPS if name == "a:t" or part.text.find("preserve", start, end) >= 0 else _STRIPS
+    return _end_text
+
+
+def _end_text(part):
+    part.mode = None
+
+
+def _gap(text: str):
+    def opener(part, name, start, end):
+        part.gap(text)
+
+    return opener
+
+
+def _run_tab(part, name, start, end):
+    """w:tab is a tab in a run, and the place of a tab stop in w:tabs."""
+    if part.parents and part.parents[-1] == "w:r":
+        part.gap("\t")
+
+
+def _removed(part, name, start, end):
+    if not part.blocks:
+        return None
+    block = part.blocks[-1]
+    block.removed += 1
+
+    def ending(part):
+        block.removed -= 1
+
+    return ending
+
+
+def _hide(part, name, start, end):
+    """An element whose text is kept: a field of a slide."""
+    part.gap(" ")
+    part.hidden += 1
+    return _show
+
+
+def _show(part):
+    part.hidden -= 1
+
+
+_FIELD_NAME_RE = re.compile("[^ \t\r\n\\\\]+")
+
+
+def _is_kept(instruction: str) -> bool:
+    """True if a field with this instruction, whose first word is the name of
+    the field, keeps its result."""
+    name = _FIELD_NAME_RE.search(instruction)
+    return name is not None and name.group().upper() in _KEPT_FIELDS
+
+
+def _simple_field(part, name, start, end):
+    if _is_kept(part.attribute("w:instr", start, end) or ""):
+        return _hide(part, name, start, end)
+    return None
+
+
+def _field_mark(part, name, start, end):
+    """w:fldChar: a field is its instruction, then its result, and may be in
+    another's. ``fields`` has ``[texts of the instruction, whether it is still
+    read, whether the text is hidden]`` for each that is open."""
+    kind = part.attribute("w:fldCharType", start, end)
+    if kind == "begin":
+        part.fields.append([[], True, True])
+        part.hidden += 1
+    elif kind == "separate" and part.fields and part.fields[-1][1]:
+        field = part.fields[-1]
+        field[1] = False
+        field[2] = _is_kept("".join(field[0]))
+        part.hidden -= not field[2]
+    elif kind == "end" and part.fields:
+        part.hidden -= part.fields.pop()[2]
+
+
+def _instruction(part, name, start, end):
+    if part.fields and part.fields[-1][1]:
+        part.mode = _INSTRUCTION
+        return _end_text
+    return None
+
+
+def _shape(part, name, start, end):
+    part.shapes.append(0)
+    return _end_shape
+
+
+def _end_shape(part):
+    part.hidden -= part.shapes.pop()
+
+
+def _placeholder(part, name, start, end):
+    """p:ph: the shape is a placeholder. In a layout or a master, its text is a prompt."""
+    if part.prompts and part.shapes and not part.shapes[-1]:
+        part.shapes[-1] = 1
+        part.hidden += 1
+
+
+# mc:AlternateContent has the same content in two versions or more: mc:Choice
+# for the programs that know its elements, mc:Fallback for the others. A text
+# box is written so. All of them are converted, and a text that an earlier one
+# has is counted once. part.versions has, for each that is open, the number of
+# the version now read and, for each text, how often it came in the version
+# that has it most, the last version it came in and how often there. In one
+# another they are told apart to this depth, so that the time stays linear.
+_VERSIONS = 8
+
+
+def _versions(part, name, start, end):
+    part.versions.append([0, {}])
+    return _end_versions
+
+
+def _end_versions(part):
+    part.versions.pop()
+
+
+def _version(part, name, start, end):
+    if part.versions:
+        part.versions[-1][0] += 1
+
+
+def _numbers(part, name, start, end):
+    part.numbers += 1
+    return _end_numbers
+
+
+def _end_numbers(part):
+    part.numbers -= 1
+
+
+def _chart_text(part, name, start, end):
+    return None if part.numbers else _text_block(part, name, start, end)
+
+
+def _described(part, name, start, end):
+    """The alternative text of a picture or a shape."""
+    for attribute, a, b in attributes(part.text, start, end):
+        if attribute in ("descr", "title"):
+            part.value(a, b)
+
+
+def _caption(part, name, start, end):
+    """The title and the description of a table of Word."""
+    for attribute, a, b in attributes(part.text, start, end):
+        if part.names.name(attribute, True) == "w:val":
+            part.value(a, b)
+
+
+def _language(part, name, start, end):
+    if part.text.find("uz-", start, end) >= 0:
+        for attribute, a, b in attributes(part.text, start, end):
+            if part.names.name(attribute, True) in ("w:val", "w:eastAsia", "w:bidi", "lang", "altLang"):
+                part.tag(a, b)
+
+
+def _binding(part, name, start, end):
+    part.bound = True
+
+
+_OBJECT = _gap(" ")
+
+# WordprocessingML, PresentationML, DrawingML, charts and the core properties.
+_OOXML = {
+    "w:p": _paragraph,
+    "a:p": _paragraph,
+    "w:t": _run_text,
+    "a:t": _run_text,
+    "w:delText": _run_text,
+    "w:tab": _run_tab,
+    "w:ptab": _gap("\t"),
+    "w:br": _gap("\n"),
+    "w:cr": _gap("\n"),
+    "a:br": _gap("\n"),
+    "w:noBreakHyphen": _gap("-"),
+    "w:sym": _OBJECT,
+    "w:drawing": _OBJECT,
+    "w:pict": _OBJECT,
+    "w:object": _OBJECT,
+    "m:oMath": _OBJECT,
+    "w:footnoteReference": _OBJECT,
+    "w:endnoteReference": _OBJECT,
+    "w:commentReference": _OBJECT,
+    "w:footnoteRef": _OBJECT,
+    "w:endnoteRef": _OBJECT,
+    "w:annotationRef": _OBJECT,
+    "w:del": _removed,
+    "w:moveFrom": _removed,
+    "w:fldSimple": _simple_field,
+    "w:fldChar": _field_mark,
+    "w:instrText": _instruction,
+    "a:fld": _hide,
+    "p:sp": _shape,
+    "p:pic": _shape,
+    "p:graphicFrame": _shape,
+    "p:cxnSp": _shape,
+    "p:ph": _placeholder,
+    "p:text": _text_block,
+    "c:v": _chart_text,
+    "cx:v": _chart_text,
+    "cx:pt": _chart_text,
+    "c:numCache": _numbers,
+    "c:numLit": _numbers,
+    "cx:numDim": _numbers,
+    "wp:docPr": _described,
+    "pic:cNvPr": _described,
+    "p:cNvPr": _described,
+    "wps:cNvPr": _described,
+    "wpg:cNvPr": _described,
+    "cdr:cNvPr": _described,
+    "w:tblCaption": _caption,
+    "w:tblDescription": _caption,
+    "w:lang": _language,
+    "w:themeFontLang": _language,
+    "a:rPr": _language,
+    "a:defRPr": _language,
+    "a:endParaRPr": _language,
+    "w:dataBinding": _binding,
+    "w15:dataBinding": _binding,
+    "mc:AlternateContent": _versions,
+    "mc:Choice": _version,
+    "mc:Fallback": _version,
+    "dc:title": _text_block,
+    "dc:subject": _text_block,
+    "dc:description": _text_block,
+    "cp:keywords": _text_block,
+    "cp:value": _text_block,
+}
+
+
+def _odf_gap(text: str):
+    def opener(part, name, start, end):
+        if part.mode is not None:
+            part.gap(text)
+
+    return opener
+
+
+def _odf_object(part, name, start, end):
+    """An element in a paragraph whose own text is not text of it: a frame, a
+    note, a date. What is in it is read as if it were outside."""
+    if part.mode is None:
+        return None
+    part.gap(" ")
+    part.saved.append(part.mode)
+    part.mode = None
+    return _end_object
+
+
+def _end_object(part):
+    part.mode = part.saved.pop()
+
+
+def _odf_paragraph(part, name, start, end):
+    return None if part.hidden else _text_block(part, name, start, end)
+
+
+# The placeholders of a master whose text is shown on the slides: no prompts.
+_SHOWN_CLASSES = frozenset(("header", "footer", "date-time", "page-number"))
+
+
+def _is_prompt(part, start, end) -> bool:
+    """True if a frame of a master holds a prompt: it has a class (``title``,
+    ``outline``, ``notes``...) but not one of :data:`_SHOWN_CLASSES`, or is
+    marked as a placeholder and has none. LibreOffice does not mark the
+    placeholders of an ODP it makes from a PPTX: they have the class alone."""
+    kind = part.attribute("presentation:class", start, end)
+    if kind is not None:
+        return kind not in _SHOWN_CLASSES
+    return part.attribute("presentation:placeholder", start, end) == "true"
+
+
+def _odf_frame(part, name, start, end):
+    """draw:frame and draw:custom-shape: an object, and in the masters of a
+    presentation, where it is a placeholder, a prompt ("Click to edit"), as
+    p:ph in PPTX (0.12.0)."""
+    ending = _odf_object(part, name, start, end)
+    if not part.prompts or not _is_prompt(part, start, end):
+        return ending
+    part.hidden += 1
+
+    def shown(part):
+        part.hidden -= 1
+        if ending is not None:
+            ending(part)
+
+    return shown
+
+
+def _in_paragraph(name: str):
+    """In a paragraph of ODF, the elements of the text namespace that are not
+    in the table, and those of a namespace not known, hold text of it; any
+    other is an object."""
+    return None if name.startswith(("text:", "?:")) else _odf_object
+
+
+def _odf_language(part, name, start, end):
+    language = None
+    found = []
+    for attribute, a, b in attributes(part.text, start, end):
+        attribute = part.names.name(attribute, True)
+        if attribute == "fo:language":
+            language = part.text[a:b]
+        elif attribute == "fo:script" and part.text[a:b] in ("Cyrl", "Latn"):
+            found.append((a, b, part.conversion.script))
+        elif attribute == "style:rfc-language-tag":
+            part.tag(a, b)
+    if language == "uz":
+        part.tags += [item for item in found if part.text[item[0]:item[1]] != item[2]]
+
+
+# OpenDocument: content.xml, styles.xml and meta.xml.
+_ODF = {
+    "text:p": _odf_paragraph,
+    "text:h": _odf_paragraph,
+    "draw:frame": _odf_frame,
+    "draw:custom-shape": _odf_frame,
+    "svg:title": _text_block,
+    "svg:desc": _text_block,
+    "table:title": _text_block,
+    "table:desc": _text_block,
+    "text:tab": _odf_gap("\t"),
+    "text:line-break": _odf_gap("\n"),
+    "text:s": _odf_gap(" "),
+    "style:text-properties": _odf_language,
+    "dc:title": _text_block,
+    "dc:subject": _text_block,
+    "dc:description": _text_block,
+    "meta:keyword": _text_block,
+    **dict.fromkeys(
+        ["text:" + name for name in (
+            "note page-number page-count date time creation-date creation-time modification-date modification-time "
+            "print-date print-time editing-duration author-name author-initials initial-creator creator printed-by "
+            "file-name template-name sender-firstname sender-lastname sender-initials sender-email sender-company "
+            "sender-position sender-title sender-street sender-city sender-postal-code sender-country "
+            "sender-state-or-province sender-phone-private sender-phone-work sender-fax database-display "
+            "database-name bibliography-mark script"
+        ).split()],
+        _odf_object,
+    ),
+}
+
+
+def _content_type(part, name, start, end):
+    key = part.attribute("PartName" if name == "ct:Override" else "Extension", start, end)
+    kind = part.attribute("ContentType", start, end)
+    if key and kind:
+        part.found[name, key.lower()] = kind.lower()
+
+
+_CONTENT_TYPES = {"ct:Override": _content_type, "ct:Default": _content_type}
+
+
+def _file_entry(part, name, start, end):
+    path = part.attribute("manifest:full-path", start, end)
+    part.found[path] = part.attribute("manifest:media-type", start, end)
+
+
+def _encryption(part, name, start, end):
+    raise DocumentError("encrypted", "an ODF document with a password")
+
+
+def _relation(part, name, start, end):
+    if part.attribute("TargetMode", start, end) != "External":
+        part.found[part.attribute("Id", start, end)] = part.attribute("Target", start, end) or ""
+
+
+_RELATIONS = {"rel:Relationship": _relation}
+
+_MANIFEST = {"manifest:file-entry": _file_entry, "manifest:encryption-data": _encryption}

@@ -50,6 +50,31 @@ UZBEK_WORDS = frozenset(
     "keyin har uning ular shuningdek \u015funingdek barcha bar\u00e7a degan deb".split()
 )
 
+#: English words of the names of organisations, of addresses and of documents
+#: (0.12.0): a closed list, for the passages with no function word
+#: (``Limited Liability Company``, ``12 Garden Street``). None of them is an
+#: Uzbek word: Uzbek has ``universitet``, ``shartnoma``, ``koʻcha``. A few are
+#: in the texts of ``evaluation/`` all the same, in the English names there
+#: (``limited``, ``trade``, ``road``); words that Uzbek has taken as they are
+#: (``bank``, ``park``, ``order``, ``total``, ``form``) are not here.
+NAME_WORDS = frozenset(
+    "limited liability company corporation llc inc jsc enterprise association foundation organization "
+    "organisation council commission committee ministry department division branch authority agency institute "
+    "university college academy school faculty hospital society federation chamber headquarters joint venture "
+    "partnership development trade business affairs internal national international government republic museum "
+    "airport center centre union board state customs foreign training management engineering languages teachers "
+    "supreme registered street road avenue lane square boulevard building floor apartment suite room district "
+    "town village county province address postal united kingdom states north south east uzbekistan tashkent "
+    "samarkand bukhara fergana karakalpakstan contract agreement certificate license licence invoice report "
+    "statement application request approval approved annual number date name surname signature signed stamp page "
+    "annex appendix rules decree resolution minutes attorney issued valid amount goods terms confidential notice "
+    "rights reserved keywords director manager chief deputy head chairman president secretary accountant minister "
+    "officer engineer private european asian fund telephone textile sales administration tourism children".split()
+)
+
+#: Those of them that name a street: with a number, an address.
+STREET_WORDS = frozenset(("street", "road", "avenue", "lane", "square", "boulevard"))
+
 #: The words a passage must have to be read as English.
 MIN_WORDS = 3
 
@@ -97,6 +122,9 @@ _UZBEK_LETTER_RE = re.compile("q(?!u|$)|[\u015f\u00e7\u011f\u00f6]")
 # first letter x: signs of Uzbek that some English words have too.
 _DOUBT_RE = re.compile("[^\\W\\d_]{2}(?:[b-df-hj-np-tv-xz]i|ga|da|dan)$|^x[^\\W\\d_]")
 
+# In a name, a sign of Uzbek in a capitalized word too: Yangi, Samarqand.
+_UZBEK_SIGNS = (_UZBEK_END_RE, _UZBEK_MARK_RE, _UZBEK_LETTER_RE, _DOUBT_RE)
+
 # Abbreviations in capitals that are Uzbek function words in lowercase.
 _NOT_WORDS = frozenset(("VA", "BU", "ESA", "DEB", "HAR"))
 
@@ -115,9 +143,13 @@ _LONGEST_ABBREVIATION = max(map(len, _ABBREVIATIONS))
 _GOES_ON = frozenset(",;:/-\u2010\u2011\u2012\u2013\u2014")
 
 _LATIN_RE = re.compile("[A-Za-z]")
+_DIGIT_RE = re.compile("[0-9]")
+
+# The end of an ordinal, after its number: 3rd floor.
+_ORDINALS = frozenset(("st", "nd", "rd", "th"))
 
 # What _read finds.
-ENGLISH, UZBEK, SHORT, OTHER = "english", "uzbek", "short", "other"
+ENGLISH, NAME, UZBEK, SHORT, OTHER = "english", "name", "uzbek", "short", "other"
 
 
 def english_spans(text: str) -> list:
@@ -156,6 +188,17 @@ def english_spans(text: str) -> list:
     A capitalized word is a sign of Uzbek by its ending alone: names stay in
     English text. A passage all in capitals is read as in lowercase.
 
+    A name with no function word is found by the words of :data:`NAME_WORDS`
+    (0.12.0), a short closed list: ``Limited Liability Company``. The passage
+    has one of them, none of its other words looks Uzbek, a capitalized one
+    either (``Yangi``, ``Samarqand``), and more than half of its words are
+    signs of English, those of the list included; or it is an address, with a
+    word for a street and a number (``12 Garden Street``). A word in lowercase
+    that is no sign is not the last one, and there is at most one in four. A
+    name may have two words, both signs, when it is a sentence of its own
+    (``Annual report``); in quotes or brackets it has three or more, and
+    between Cyrillic words none is looked for.
+
     >>> text = "Maqola «The role of water in the region» deb nomlangan."
     >>> [text[a:b] for a, b in english_spans(text)]
     ['The role of water in the region']
@@ -165,13 +208,15 @@ def english_spans(text: str) -> list:
     English, each English quote is a passage. A sentence of one or two words
     between two English ones is a passage too (``Results.``).
 
-    A heuristic, not language identification: a name or a title with no
-    function word (``Limited Liability Company``) is missed; name it in
-    ``Protect(terms=...)`` to keep it. Of the 80 English passages of
-    ``evaluation/english-2026-12``, it finds 57, and nothing in the Uzbek
-    texts there.
+    A heuristic, not language identification: a title with no function word
+    and none of the words of names (``Digital games for children``) is missed;
+    name it in ``Protect(terms=...)`` to keep it. Of the 80 English passages
+    of ``evaluation/english-2026-12``, it finds 68, and nothing in the
+    Uzbek texts there.
 
-    >>> english_spans("Limited Liability Company")
+    >>> [text[a:b] for text in ["Limited Liability Company", "12 Garden Street"] for a, b in english_spans(text)]
+    ['Limited Liability Company', '12 Garden Street']
+    >>> english_spans("Digital games")
     []
     """
     if _LATIN_RE.search(text) is None:
@@ -195,14 +240,14 @@ def _line(text: str, start: int, end: int) -> list:
     first = start
     for match in _words(text, start, end):
         if word_class(match.group()) == CYRILLIC_WORD:
-            spans += _stretch(text, first, match.start())
+            spans += _stretch(text, first, match.start(), False)
             first = match.end()
-    return spans + _stretch(text, first, end)
+    return spans + _stretch(text, first, end, first == start)
 
 
-def _stretch(text: str, start: int, end: int) -> list:
-    """The English passages of ``text[start:end]``, a line or a part of one
-    with no Cyrillic word."""
+def _stretch(text: str, start: int, end: int, whole: bool) -> list:
+    """The English passages of ``text[start:end]``, a line (``whole``) or a
+    part of one with no Cyrillic word."""
     if _LATIN_RE.search(text, start, end) is None:
         return []
     quotes = _quotes(text, start, end, _QUOTE_PAIRS)
@@ -213,11 +258,11 @@ def _stretch(text: str, start: int, end: int) -> list:
             outside.append((last, o + 1))
             last = c
         outside.append((last, b))
-        read.append((a, b, inner, _read(text, outside)))
+        read.append((a, b, inner, _read(text, outside, 2 if whole else 0)))
     kinds = _joined([kind for _, _, _, kind in read])
     spans = []
     for (a, b, inner, _), kind in zip(read, kinds):
-        if kind == ENGLISH:
+        if kind in (ENGLISH, NAME):
             # The sentence, but for a quote with a sign of Uzbek.
             last = a
             for o, c in inner:
@@ -227,14 +272,15 @@ def _stretch(text: str, start: int, end: int) -> list:
             spans += _trimmed(text, last, b)
         else:
             for o, c in inner:
-                if _read(text, [(o + 1, c)]) == ENGLISH:
+                if _read(text, [(o + 1, c)], MIN_WORDS) in (ENGLISH, NAME):
                     spans += _trimmed(text, o + 1, c)
     return spans
 
 
 def _joined(kinds: list) -> list:
     """``kinds``, of the sentences of a line in order, with each run of
-    ``SHORT`` ones between two ``ENGLISH`` ones made ``ENGLISH``."""
+    ``SHORT`` ones between two ``ENGLISH`` ones made ``ENGLISH``; a
+    ``NAME`` may be among them."""
     out = list(kinds)
     last = None
     for i, kind in enumerate(kinds):
@@ -242,7 +288,7 @@ def _joined(kinds: list) -> list:
             if last is not None:
                 out[last:i] = [ENGLISH] * (i - last)
             last = i
-        elif kind != SHORT:
+        elif kind not in (SHORT, NAME):
             last = None
     return out
 
@@ -298,16 +344,68 @@ def _uzbek(word: str, capitals: bool = False) -> bool:
     return any(sign.search(lower) is not None for sign in (_UZBEK_END_RE, _UZBEK_MARK_RE, _UZBEK_LETTER_RE))
 
 
-def _read(text: str, parts: list) -> str:
+def _read(text: str, parts: list, least: int = 0) -> str:
     """What the parts ``(start, end)`` of ``text``, read together, are:
-    ``ENGLISH``, ``UZBEK`` (a sign of Uzbek), ``SHORT`` (fewer than
+    ``ENGLISH``, ``NAME`` (an English name of ``least`` words or more, when
+    ``least`` is not 0), ``UZBEK`` (a sign of Uzbek), ``SHORT`` (fewer than
     :data:`MIN_WORDS` words) or ``OTHER`` (see :func:`english_spans`)."""
-    words = [match.group() for a, b in parts for match in _words(text, a, b)]
+    found = [match for a, b in parts for match in _words(text, a, b)]
+    words = [match.group() for match in found]
     # A word in capitals among others that are not is an abbreviation, not a
     # function word: WHO, IT, US.
     capitals = all(word.isupper() for word in words)
     if any(_uzbek(word, capitals) for word in words):
         return UZBEK
+    kind = _sentence(words, capitals)
+    if kind != ENGLISH and least and len(words) > 1:
+        # 3rd: the letters after a number are the end of an ordinal.
+        ordinals = {n for n, match in enumerate(found)
+                    if match.group().lower() in _ORDINALS and _DIGIT_RE.match(text, max(match.start() - 1, 0))}
+        number = any(_DIGIT_RE.search(text, a, b) is not None for a, b in parts)
+        if _name(words, capitals, ordinals, number, least):
+            return NAME
+    return kind
+
+
+def _name(words: list, capitals: bool, ordinals: set, number: bool, least: int) -> bool:
+    """True if ``words``, a passage with no sign of Uzbek, are an English
+    name of ``least`` words or more, or an address (see
+    :func:`english_spans`). ``ordinals`` has the places of the words that end
+    an ordinal; ``number``: the passage has a number."""
+    count = signs = names = loose = 0
+    street = last_is_loose = uzbek = False
+    for n, word in enumerate(words):
+        lower = word.lower()
+        plain = capitals or len(word) == 1 or not word.isupper()
+        last_is_loose = False
+        if lower in NAME_WORDS:
+            names += 1
+            street = street or lower in STREET_WORDS
+        elif n in ordinals or _ENGLISH_SPELLING_RE.search(lower) is not None:
+            pass
+        elif plain and (lower in STRONG_WORDS or lower in LINKING_WORDS or lower in HELPER_WORDS):
+            pass
+        elif len(word) == 1:
+            continue  # an initial, or a letter of P.O.
+        else:
+            count += 1
+            uzbek = uzbek or any(sign.search(lower) is not None for sign in _UZBEK_SIGNS)
+            if not capitals and word[0].islower():
+                loose += 1
+                last_is_loose = True
+            continue
+        count += 1
+        signs += 1
+    if not names or last_is_loose or loose * 4 > count:
+        return False
+    if street and number and count > 1:
+        return True
+    return not uzbek and count >= least and (signs * 2 > count if count > 2 else signs == count == 2)
+
+
+def _sentence(words: list, capitals: bool) -> str:
+    """Whether ``words``, a passage with no sign of Uzbek, are English by
+    their function words: ``ENGLISH``, ``SHORT`` or ``OTHER``."""
     if len(words) < MIN_WORDS:
         return SHORT
     strong = set()

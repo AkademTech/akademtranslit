@@ -17,7 +17,7 @@
 // passed to convert(), toCyrillic(), validate() and validateCounts() as
 // options.lexicon.
 
-export const VERSION = "0.11.0";
+export const VERSION = "0.12.0";
 
 export {
   CYRILLIC,
@@ -33,7 +33,7 @@ export {
   TUTUQ,
 } from "./tables.js";
 export { Protect, segments } from "./protect.js";
-export { convert, convertDetailed, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
+export { convert, convertDetailed, convertName, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
 export { REASONS, Word } from "./detailed.js";
 export { russianSpans } from "./russian.js";
 export { englishSpans } from "./english.js";

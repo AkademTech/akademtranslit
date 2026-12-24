@@ -48,8 +48,10 @@ module imports it. `tests/test_privacy.py` pins both.
   from 0.3.2, the rules that look at a whole word or at the text around it:
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
   `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
-  `foreign_word` and `roman_numeral_suffix`. It uses `tables`, `re` and
-  `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
+  `foreign_word` and `roman_numeral_suffix`; from 0.12.0,
+  `technical_abbreviation` and `kept_and_suffix`, and for `convert_name`
+  `name_words`, `name_word_to_cyrillic` and `name_numeral`. It uses `tables`,
+  `re` and `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
   `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
   `resolve`, which reads the `lexicon` argument of `convert`, `to_cyrillic`
@@ -83,8 +85,9 @@ module imports it. `tests/test_privacy.py` pins both.
   with the quotes of `russian.py` and brackets, and sentences that go on
   after an initial or an abbreviation. `_read` counts the signs of English
   in a sentence or a quote (function words, spellings) and stops at a sign
-  of Uzbek (`_uzbek`); the tables and the limits are at the top of the
-  module, with why. `convert(..., skip_english=True)` cuts the passages out
+  of Uzbek (`_uzbek`); a passage that these leave out may be a name or an
+  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. The tables and
+  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the passages out
   after the Russian ones (kind `english`), from any source.
   `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
   and on sentences made of the words of lex.uz.
@@ -122,10 +125,15 @@ module imports it. `tests/test_privacy.py` pins both.
   called the public function. It uses `tables`, `re` and `warnings`.
 - `__init__.py` is the public API: it re-exports the public names, defines
   `__version__` and `__all__`, and holds `detect_script`, `convert`,
-  `to_latin`, `to_cyrillic`, `to_ascii`, the `_PIPELINES` table and
-  `_auto_sources`, which decides how `source="auto"` reads each word. It
-  uses `unicodedata` for NFC in `convert` and `detect_script` and for
-  `to_ascii`.
+  `convert_name`, `to_latin`, `to_cyrillic`, `to_ascii`, the `_PIPELINES`
+  table and `_auto_sources`, which decides how `source="auto"` reads each
+  word. It uses `unicodedata` for NFC in `convert`, `convert_name` and
+  `detect_script`.
+- `convert_name` (0.12.0) does not go through `_convert_text`: it has none of
+  its spans, tables and dates. `rules.name_words` gives the words without the
+  marks before them, `_auto_sources` their orthography, and `_steps` with
+  `rules.name_word_to_cyrillic` (`tables.RUSSIAN_E_NAMES`) converts them;
+  `rules.name_numeral` keeps the numerals.
 - `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
@@ -134,6 +142,20 @@ module imports it. `tests/test_privacy.py` pins both.
   `WordList.from_file` reads the lines it is given (an open text file or
   any iterable), and `Suggestion` and `Change` are immutable records
   (`_Record`, with `__slots__`) rather than dataclasses.
+- `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
+  has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
+  each state, with the suffixes that may follow and the state each leads to;
+  `DERIVED` adds the suffixes that make a new word. The port has the same
+  text, and a test compares the two. What only some words take is a closed
+  class, a set or a dict beside the grammar. `_heads` goes over the places
+  where the word can be cut, asks the list for the stem there, in the
+  spelling the suffix gives it (`_stems_at`), and only then reads the
+  suffixes (`_Reader`, which keeps what it has read, so the time grows with
+  the length of the word; `MAX_WORD`). It uses `rules` (`word_class` and the
+  conversions of one word) and `unicodedata`. `WordList.known` does not use
+  it: without the derived suffixes it mended fewer slips in the measurement
+  of 0.12.0, and with them it would know more misspelt words.
+  `tools/evaluate_forms.py` measures it.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
@@ -217,8 +239,12 @@ one kind are joined. Each finder takes time linear in the text; from 0.3.1
 `to_ascii` calls `to_latin` with `variant="latin_1995"`, applies
 `ASCII_SCHEME`, writes capital `Ş` and `Ç` by `ASCII_CAPITALS` (`SH`, `CH`
 beside a capital, `Sh`, `Ch` otherwise, judged on the characters around them),
-removes the apostrophe marks, decomposes with NFKD and keeps only ASCII
-characters.
+removes the apostrophe marks and hands the rest to `normalize.ascii_letters`
+(0.12.0): NFKD, then the tables of `normalize` for the letters Uzbek does not
+have, in the case of the letter (two letters are both capitals beside a
+capital), `?` for a letter of no table, and nothing for any other character that
+is not ASCII. The signs of romanization, `ъ`, `ь` and the palochka are signs, not
+lost letters.
 
 `map_words` does the tokenising and the casing:
 
@@ -425,7 +451,13 @@ In 0.5.0:
 - `convert`: a word read from a Latin orthography to Cyrillic that
   `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
   of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
-  suffix; and a word read
+  suffix; and since 0.12.0, first of all and in every direction, so does one
+  that `rules.technical_abbreviation` splits into an abbreviation of
+  `tables.TECHNICAL_ABBREVIATIONS`, a name of `tables.TECHNICAL_NAMES` or the
+  part beside an abbreviation (`TCP/IP`), and what follows it. It sees the
+  digit after the word (`MP3` with `protect=False`) and the text before it, at
+  most `rules._REACH` characters, also from the piece before a protected span
+  (`before`). A word read
   from a Latin orthography with `w`, a `c` not before `h`, or another Latin
   letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
   input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
@@ -543,7 +575,10 @@ other marks, and in `cyrillic` every mark, are not counted. The key is
   the two tests of `script_class`), keeps the alphabet with more letters in
   it, and replaces each letter of the other by its pair in `HOMOGLYPHS`. A tie,
   or a letter without a pair, leaves the word as it is. In a Latin word it
-  also writes s with comma below as `ş`. `homoglyph_spans` gives
+  also writes s with comma below as `ş`. A word that `rules.kept_and_suffix`
+  splits into a technical abbreviation, a name or a Roman numeral and a suffix
+  (0.12.0) is read as two words, so `PPTнинг` stays; the text before it is read
+  as already folded, so folding twice changes nothing. `homoglyph_spans` gives
   `(start, stop, word)` for each word it changes, and `fold_homoglyphs`
   splices them in. `convert(..., fold=True)` (0.8.0; `to_latin`,
   `to_cyrillic`, the command line's `convert --fold`) runs it on each piece
@@ -568,7 +603,9 @@ the pieces of text between the protected spans:
    is a `decomposed` finding if NFC changes the run;
 3. each word of `_WORD_RE`, unless it is made of marks only, goes to
    `_check_word`, which returns the first row of the table in the README
-   ("Check a text") that applies, or nothing. The row is chosen by
+   ("Check a text") that applies, or nothing. Of a word that
+   `rules.kept_and_suffix` splits (`PDFга`, `IIIда`; 0.12.0) it checks the
+   suffix only, and puts the kept part before the suggestion. The row is chosen by
    `word_class` and by the characters of the word (the look-alikes of `ö`
    and `ğ`, the other forms of `ö` and `ş`, `sh`, `ch`, `sʼh`); the
    suggestion is `convert` of the word with `protect=False`. In 1995 text a
@@ -630,8 +667,8 @@ from the document.
 
 ## Documents
 
-A DOCX, PPTX, ODT or ODP is a ZIP file of XML parts. Three modules, each with
-its port in `js/src/`:
+A DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB is a ZIP file of XML parts. Seven modules,
+each with its port in `js/src/`:
 
 - `archive.py` reads the ZIP file, checks it and writes it. It uses `zlib`
   only. `zipfile` is not used, because an entry that does not change keeps
@@ -647,22 +684,31 @@ its port in `js/src/`:
   never puts it together again: the parts are changed by replacing pieces of
   their text. It is no general XML parser: it checks what the converter
   relies on (tags that match, one root, attributes with quotes, known
-  references) and refuses a declaration (`<!DOCTYPE`), so no entity is ever
+  references) and refuses a declaration (`<!DOCTYPE`; in the contents of an
+  EPUB, where old files have one, it is passed over), so no entity is ever
   defined or expanded and nothing outside is read. `Namespaces` gives each name
   the prefix the tables use, whatever prefix the part has. Each regular
   expression is linear.
-- `documents.py` has the tables: the content types of the parts that are read
-  (`_MAIN_TYPES`, `_TEXT_TYPES`, `_PROMPT_TYPES`; in ODF `content.xml`,
-  `styles.xml` and `meta.xml`), and an opener for each element that matters
-  (`_OOXML`, `_ODF`). Any other element is passed over: what is in it is read
-  as if it were not there. But in a paragraph of ODF an element of another
-  known namespace, such as a frame, is an object.
+- `parts.py` (in `documents.py` until 0.12.0) reads one part. It has an opener
+  for each element that matters (`_OOXML`, `_ODF`). Any other element is
+  passed over: what is in it is read as if it were not there. But in a
+  paragraph of ODF an element of another known namespace, such as a frame, is
+  an object.
+- `documents.py` has the public functions and the content types of the parts
+  that are read (`_MAIN_TYPES`, `_TEXT_TYPES`, `_PROMPT_TYPES`,
+  `_SHEET_TYPES`; in ODF `content.xml`, `styles.xml` and `meta.xml`).
+- `spreadsheets.py` (0.12.0) has what a workbook needs besides, and is loaded
+  for one only.
+- `pages.py` (0.12.0) reads HTML, and the parts of an EPUB, and is loaded for
+  them only.
+- `texts.py` (0.12.0) reads SRT, WebVTT, PO and JSON, and is loaded for them only.
 
 `_Part` goes over a part once. A paragraph is a `_Block`: a list of texts,
 each with its place in the part, and of gaps, which stand for a tab, a break
 or an object and end a word. Deleted and moved text (`w:del`, `w:moveFrom`) is
 a stream of its own in the block. A text box in a paragraph is a block inside
-a block. When the block ends, `_Conversion.changes` converts the joined text
+a block; it is in `mc:AlternateContent` twice, and `_Part.is_first` tells the
+second text from the first, so that it is counted once (0.12.0). When the block ends, `_Conversion.changes` converts the joined text
 with `_convert_text` and its `records`, as `convert_detailed` does, so each
 word comes with its place; a word in one piece is replaced in it, and a word
 over several is cut by `_cuts`: at each place, the letters before it,
@@ -672,6 +718,15 @@ pieces join to `convert` of the paragraph, but for one character: a space at
 the edge of a `w:t` without `xml:space="preserve"`, which Word trims, is
 written as U+00A0.
 
+Before a part that changed is written, `documents._written` reads it once more
+(`_Part.strict`): it has to be well-formed, with no attribute twice in a tag, and
+`_Part.result` refuses changes that lie over one another. A fault of the library
+is so a `DocumentError` (`damaged`), not a file that Word or Excel cannot open.
+This costs 3.5 % of the time of a DOCX of 100,000 words, and 6 % of a workbook of
+100,000 texts. A space at the edge of a text of a workbook needs
+`xml:space="preserve"` in its tag: `_Part.preserving` puts it there once, or
+changes the value that is there.
+
 Only a word that changes is written again; the escapes of the text around it
 stay. If no text of the document changes, the bytes given are returned, with
 their language tags; if one does, the script of every Uzbek tag becomes the
@@ -680,21 +735,107 @@ target's.
 A document has the same words many times, so `_Conversion` keeps what each
 step gave for each word (`transforms` and `to_cyrillic_notes` of
 `_convert_text`) until the document is done: 100,000 words into Cyrillic took
-4.1 s with it and 7.3 s without. Two inputs would take quadratic time and are cut short: a word
+4.1 s with it and 7.3 s without (0.11.0). Two inputs would take quadratic time and are cut short: a word
 of more than 64 characters is not cut (it goes whole to the first piece), and
 a paragraph with more than 100 combining marks in a row is left as it is,
 since NFC sorts them in quadratic time.
 
+### Workbooks
+
+In a workbook a text is looked up by others, so `_Workbook` stands between the
+parts and `_Conversion`. It converts each text once, on its own, and gives the
+same changes wherever the text is; runs with formats take the changes of the
+whole text through `_cuts`, as in a paragraph. The work has three steps.
+
+1. **Read.** Every part is read once. Texts of cells, names of columns, items
+   and fields of pivot tables, values of lists go into the map (`cells`) and are
+   converted on the spot. What looks for one (a formula, a filter, a rule) is put
+   by, in `later`, with its place.
+2. **Clash.** The columns of a table, the fields of the pivot tables and the
+   items of a field must differ, without regard to case. Two that would become
+   one are kept, both, in the whole workbook, and the parts are read again from
+   their texts, with those texts not changed. Keeping a text may make a new clash
+   with a text that becomes it, so this goes on until nothing is added, or after
+   ten rounds keeps every name that changes.
+3. **Settle.** The readers of `later` run: `_formula` goes over a formula mark by
+   mark, with a stack of the functions that are open, so that the format in
+   `TEXT(A1,"йил")` is told from a text; `_columns` reads `Table[Column]` with its
+   escapes. A text is changed when it is one of the map, whole, or is but for case,
+   with the sign of a criterion before it or without. Another text that conversion
+   would change is named in `formula-text`.
+
+`_xHHHH_`, the escape of SpreadsheetML, is read as the character it stands
+for, and never made: a text whose conversion would look like one is kept.
+A space that comes to the edge of a `t` gets `xml:space="preserve"`, and not the
+no-break space of Word, since the formula that looks for the text has a plain
+one. `calcPr` gets `fullCalcOnLoad="1"` when anything changed and there is a
+formula: with `xml:space` the only change that is not of a text.
+
+The workbook of a chart is found through the relations of the chart part, and
+converted by the same function, one level deep, with what is left of
+`max_unpacked`. Its texts are not counted, since the chart has them. If it
+cannot be converted, it stays, with the warning it had before 0.12.0.
+
+### Pages
+
+HTML is not XML, so `_Page` does not use `markup.tokens`: it finds the tags with
+the rules of the HTML standard for their ends (quotes, values without them,
+comments, `script` with a comment in it), and never puts the page together
+again. It keeps the paragraphs, the cuts and the counts of `_Part`. Reading a
+page is never an error: `test_pages.py` changes pages at random and expects a
+result for each.
+
+It does not build the tree that a browser builds. Three things are known of the
+elements that are open: whether one of them hides the text (`code`, `pre`),
+whether the place is in `svg` or `math`, where `/>` ends an element, and whether
+it is in `del`. An end tag ends the last open element of its name with those in
+it, so a `code` that has no end tag hides the text up to the end of the block it
+is in. The tags of a sentence (`b`, `a`, `span`, and any that is not in a table
+of `pages.py`) are not followed at all: they do not end a word.
+
+References are read with the 217 names that can be a part of a word, or stand
+beside one (letters, apostrophes, quotes, dashes, spaces), and by number. Any
+other of the 2,125 names is read as U+FFFC, which ends a word and is not
+changed. `test_pages.py` compares the names with `html.entities`.
+
+In an EPUB, `META-INF/container.xml` names the package documents, and their
+lists the pages; a path is looked for among the names of the archive and never
+used as one. `META-INF/encryption.xml` may name the two methods that hide a font.
+Any other means DRM.
+
+### Text files
+
+A text file has no mark that says what it is, so `format` has to
+(`TEXT_FORMATS`), and `document_format` gives `None` for it. The command line
+goes by the end of the name.
+
+`texts.py` has a reader for each kind, a `_Part` whose `read` finds the texts and
+whose `written` knows the escapes. They take a file whole or refuse it
+(`damaged`, with the line), since a file that is not of its format would be
+converted in the wrong places without a word: JSON by its grammar, with a list
+of what is open in place of a recursion; PO by its tokens; subtitles by a first
+time, or `WEBVTT`. No expression goes over a string of JSON or PO in one step:
+each stops at the next escape or quote.
+
+The strings of a `msgstr` and the lines of a subtitle are pieces of one text, as
+runs are of a paragraph. The break between two lines is a space of that text;
+where a date makes it a hyphen, the hyphen is written before the break
+(`22`, `сентябрь` → `22-`, `sentabr`). An escape that stands for no character of
+the text (`\x41` of PO, a lone surrogate) is read as U+FFFC, and stays.
+
+Of the signs between two words, only the one that changes is written: the space
+in `&hearts; 1991-yil` and the reference before it are one piece of text to
+`_convert_text`, and the reference has to stay.
+
 ## Stability and compatibility
 
-- The public API is the 44 names in `__all__` in `__init__.py`, the 8 in
+- The public API is the 47 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1374 fixed inputs,
+- `golden/` holds the output of the public functions on 1424 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
-  `tag-inputs.json` (both append-only), one file per release
-  (`golden-0.1.1.json`, `golden-0.2.0.json`, `golden-0.3.0.json`,
-  `golden-0.3.1.json`, `golden-0.3.2.json`; when inputs are added, the files
+  `tag-inputs.json` (both append-only), one file per release from
+  `golden-0.1.1.json` on (when inputs are added, the files
   of earlier releases are made again from their tagged code with `--src`),
   and
   `SHA256SUMS`. From 0.3.0 the files have schema 2: 30 fields (listed in
@@ -703,12 +844,12 @@ since NFC sorts them in quadratic time.
   orthographies among them), from 0.8.0 37 (`convert_fold_to_*`,
   `russian_spans` and `convert_detailed_to_*`, which `--check` does not
   count as conversion output, since it holds the reasons too), from 0.9.0
-  40 (`convert_nodates_to_*`, `dates=False`),
-  the tag results and `RULES_VERSION`. `tools/golden.py` writes them
-  (`--write`, from another `src/` with `--src`), checks them against `src/`
-  and checks that a change to conversion output comes with a new rules
-  version (`--check`), and lists what changed between two releases
-  (`--diff`). `tests/test_golden.py` and CI run the check.
+  40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
+  (`convert_name_to_*`), the tag results and `RULES_VERSION`.
+  `tools/golden.py` writes them (`--write`, from another `src/` with `--src`),
+  checks them against `src/` and checks that a change to conversion output
+  comes with a new rules version (`--check`), and lists what changed between
+  two releases (`--diff`). `tests/test_golden.py` and CI run the check.
 - Some code outside this repository imports module-level names, including
   private ones such as `normalize._MARKS`. `tests/test_public_api_compat.py`
   copies those import statements verbatim and checks that they still work;
@@ -752,22 +893,35 @@ run and no install is needed.
   letters Uzbek does not have: each letter of four Latin blocks with an ASCII
   base and of both tables as a property, the letters of 29 Cyrillic
   alphabets, and the signs; `validate` on `İ`); `test_changes_0_11_0.py`
-  (0.11.0: `english_spans` and `skip_english`, and the measurement).
+  (0.11.0: `english_spans` and `skip_english`, and the measurement);
+  `test_changes_0_12_0.py` (0.12.0: the technical abbreviations and names, in
+  every direction, and the names that `english_spans` finds);
+  `test_names.py` (0.12.0: `convert_name`, on invented names).
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
-  47 samples of `document_samples.py`, which are XML written by hand with
+  samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
   it checks, with `zipfile`, `ElementTree` and expressions of its own, that
   nothing but the texts, the alternative texts and the language tags changes,
   and that the runs join to `convert` of the paragraph. It changes documents
   at random, with a fixed seed, and only a `DocumentError` may come out; it
-  times eleven kinds of long input.
+  times long inputs of many kinds. `test_workbooks.py` and `test_pages.py`
+  (0.12.0) do the same with `workbook_samples.py` and `page_samples.py`; in the
+  second each page has what it becomes, written by hand, and `html.parser`
+  reads it before and after. `test_texts.py` has the text files of
+  `text_samples.py`, and asks `json` which of 4,000 broken files are JSON.
+  `test_written_parts.py` looks at what is written: `program_workbooks.py`
+  makes workbooks at random in the forms that openpyxl, LibreOffice and Excel
+  write (every state of `calcPr`, texts with spaces at their edges), the samples
+  of every kind are changed at random, and the tags of each part are those it had.
+  The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
-  `cldr/tools/check_cldr.py` takes; the check itself needs PyICU and is not
-  run by the tests).
+  `cldr/tools/check_cldr.py` takes, and which inputs it leaves out: those that
+  test `normalize`, a word list or `convert_name`; the check itself needs PyICU
+  and is not run by the tests).
 
 ## Build and release
 
@@ -776,15 +930,20 @@ run and no install is needed.
   ships with it, and there are no runtime dependencies. `[project.scripts]`
   installs the console script `akademtranslit`, which runs
   `akademtranslit.cli:main`. `MANIFEST.in` adds
-  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/` and `tools/` to
-  the sdist, and leaves `js/` out.
+  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/`, `tools/` and
+  the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
+  sdist, and leaves `js/` out.
 - `ci.yml` runs on pushes to `main` and on pull requests: the tests and the
-  golden check on Ubuntu with Python 3.9 to 3.14 and on macOS and Windows
-  with 3.14, the JavaScript port's tests on Node 24 after a check that its
+  golden check on Ubuntu with Python 3.9 to 3.14 and on Windows
+  with 3.14, the JavaScript port's tests on Node 20.12, the oldest that
+  `engines` allows, and on Node 24, after a check that its
   fixtures match the library (`js/tools/make-fixtures.py --check` on
   Python 3.12, the minor version that made them), and a build job that
   validates the classifiers, builds the sdist
   and wheel, runs `twine check --strict` and tests the wheel in Python 3.9.
+- `macos.yml` runs the tests and the golden check on macOS with Python 3.14
+  once a week, and by hand. It is not in `ci.yml`, so that no pull request
+  waits for a macOS runner.
 - `release.yml` runs on `v*` tags. Its build job checks that the tag matches
   `__version__` and repeats the golden, classifier, build, `twine check` and
   wheel steps; it builds with `SOURCE_DATE_EPOCH` set to the time of the
@@ -797,7 +956,7 @@ run and no install is needed.
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists
   every golden file, not only those two (the README checks it with
   `--ignore-missing`). Run by hand, the workflow only builds.
-- Actions are pinned to commit hashes, and both workflows default to
+- Actions are pinned to commit hashes, and the workflows default to
   read-only repository permissions.
 
 ## The JavaScript port
@@ -832,11 +991,12 @@ golden file leaves out) on every golden and trap input, and the 100
 sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
-(`js/src/documents.js`, `markup.js`, `archive.js`), which `index.js` does not
-import. `convertDocument` is async, because the platform has `deflate` only as
+(`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `texts.js`,
+`markup.js`, `archive.js`), which `index.js` does not import. `convertDocument` is async, because the platform has `deflate` only as
 a stream (`DecompressionStream`, `CompressionStream`, format `deflate-raw`).
 `documents-<version>.json` has the parts of the samples of
-`tests/document_samples.py` as text, of which the test makes the ZIP files,
+`tests/document_samples.py`, `workbook_samples.py`, `page_samples.py` and
+`text_samples.py` as text, of which the test makes the ZIP files,
 with the converted parts and the report, or the error, of Python. The packed
 bytes are not compared: two versions of zlib may pack one
 part in two ways. A deflate stream with bytes after its end is damaged in

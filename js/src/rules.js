@@ -18,19 +18,26 @@ import {
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
+  RUSSIAN_E_NAMES,
+  RUSSIAN_E_SPELLINGS,
+  TECHNICAL_ABBREVIATIONS,
+  TECHNICAL_NAMES,
   TS_LOANWORD_STEMS,
   TURNED_COMMA,
   TUTUQ,
 } from "./tables.js";
 import {
   LETTER,
+  W_BODY,
   cpLength,
   escapeRegExp,
   hasCase,
   isAlpha,
   isLatinLetter,
+  isLowerText,
   isSpace,
   isUpper,
+  isUpperText,
   repr,
   typeName,
 } from "./unicode.js";
@@ -644,9 +651,10 @@ const LATIN_MONTHS_WITH_YA = [["sentabr", 4], ["oktabr", 3]];
 const LATIN_MAVQE_YI = ["mavqeyi", 5];
 
 // Uzbek suffixes as they follow a stem in latin_1995 (see rules.py,
-// STEM_SUFFIXES). Sticky and anchored at the end: Python's fullmatch(word, pos).
+// STEM_SUFFIXES; chilik is chi and lik). Sticky and anchored at the end:
+// Python's fullmatch(word, pos).
 const STEM_SUFFIXES_RE = new RegExp(
-  "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*" +
+  "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*" +
     "(?:lar)?" +
     "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?" +
     "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?" +
@@ -1195,6 +1203,180 @@ export function romanNumeralSuffix(word) {
   const m = ROMAN_SUFFIX_RE.exec(word);
   if (m === null || !isRomanNumeral(m[1]) || !stemSuffixes(m[2], 0)) return null;
   return [m[1], m[2]];
+}
+
+// --- the names of people (convertName(), 0.12.0) ----------------------------------
+
+const ENDS_ALPHANUMERIC = /[\p{L}\p{N}]$/u;
+
+/**
+ * The words of a name: [between, word] for each, where ``between`` is the text
+ * since the word before, and at the end [rest, null]. The marks right before a
+ * word are dropped, and the quotes that close around that one word; marks
+ * after a letter or a digit stay (see rules.py, name_words).
+ */
+export function nameWords(text, closing) {
+  const out = [];
+  let last = 0;
+  for (const match of words(text, closing)) {
+    const start = match.index;
+    if ([...match[0]].every((ch) => MARKS.has(ch))) continue;
+    let first = start;
+    while (first > last && MARKS.has(text[first - 1])) first -= 1;
+    if (first && !MARKS.has(text[first - 1]) && ENDS_ALPHANUMERIC.test(codePointBefore(text, first))) first = start;
+    out.push([text.slice(last, first), match[0]]);
+    last = start + match[0].length;
+    for (let i = start - 1; i >= first; i--) {
+      if (last === text.length || !(QUOTE_PAIRS.get(text[i]) ?? text[i]).includes(text[last])) break;
+      last += 1;
+    }
+  }
+  out.push([text.slice(last), null]);
+  return out;
+}
+
+/**
+ * latin1995WordToCyrillic() for a word of a name: one that begins as a Russian
+ * name of RUSSIAN_E_NAMES, with y before it or not, is spelled as in Russian.
+ */
+export function nameWordToCyrillic(word) {
+  let cyrillic = latin1995WordToCyrillic(word);
+  const from = word.startsWith("ye") ? 1 : 0;
+  if (!RUSSIAN_E_NAMES.some((name) => word.startsWith(name, from))) return cyrillic;
+  cyrillic = ("е" + cyrillic.slice(1)).replaceAll("еэ", "ее");
+  for (const [byLetters, spelling] of RUSSIAN_E_SPELLINGS) {
+    if (cyrillic.startsWith(byLetters)) return spelling + cyrillic.slice(byLetters.length);
+  }
+  return cyrillic;
+}
+
+/**
+ * [numeral, suffix] when ``word`` is a Roman numeral in a name, alone (the
+ * suffix is "") or with an Uzbek suffix, null otherwise: two letters or more,
+ * I, V and X only, since one letter is an initial and LI, DI are names.
+ */
+export function nameNumeral(word) {
+  if (/^[IVX]{2,}$/u.test(word) && isRomanNumeral(word)) return [word, ""];
+  return romanNumeralSuffix(word);
+}
+
+// See rules.py: a word that begins with one of TECHNICAL_ABBREVIATIONS, the
+// longest first, the marks after it, and the rest of the word.
+const TECHNICAL = new Set(TECHNICAL_ABBREVIATIONS);
+const anyOf = (names) => "(?:" + [...names].sort((a, b) => b.length - a.length).join("|") + ")";
+const LETTERS_ONLY = /^[A-Za-z]+$/u;
+const beginsWith = (names) => new RegExp(`^(${anyOf(names)})(${APOS_CLASS}*)(.*)$`, "su");
+const TECHNICAL_RE = beginsWith(TECHNICAL_ABBREVIATIONS.filter((name) => LETTERS_ONLY.test(name)));
+// MP3 and MP4: the word is MP, and the digits follow it.
+const TECHNICAL_BEFORE_DIGITS = new Set(
+  TECHNICAL_ABBREVIATIONS.filter((name) => /[0-9]$/u.test(name)).map((name) => name.replace(/[0-9]+$/u, "")),
+);
+const DIGITS_AT_RE = /[0-9]+/uy;
+// In capitals with a suffix in capitals, these are Uzbek words too: ROMLAR, RAMI.
+const TECHNICAL_OR_UZBEK = ["ROM", "RAM"];
+
+// The same for TECHNICAL_NAMES of one word. Wi-Fi is two: Fi is one only after
+// Wi and a hyphen.
+const NAME_RE = beginsWith(TECHNICAL_NAMES.filter((name) => LETTERS_ONLY.test(name)));
+const NAME_ENDS = new Map(
+  TECHNICAL_NAMES.filter((name) => name.includes("-")).map((name) => name.split("-")).map(([first, end]) => [end, first]),
+);
+const NAME_END_RE = beginsWith(NAME_ENDS.keys());
+
+// A part in capitals beside an abbreviation (TCP/IP, PDF/A), and one with a suffix.
+const PART_RE = /^[A-Z]{1,4}$/u;
+const PART_WITH_SUFFIX_RE = new RegExp(`^([A-Z]{2,4})(${APOS_CLASS}*)(.+)$`, "su");
+
+// What joins the two, and the text before the part: a whole word that is one of the list.
+const HYPHENS = "\\-\\u2010\\u2011";
+const JOINT_AT_END_RE = new RegExp(`[/${HYPHENS}]$`, "u");
+const NOT_IN_A_WORD = `(?:^|[^${W_BODY}${escapeRegExp(APOSTROPHE_VARIANTS.join(""))}])`;
+const AFTER_TECHNICAL_RE = new RegExp(`${NOT_IN_A_WORD}${anyOf(TECHNICAL)}[/${HYPHENS}]$`, "u");
+const AFTER_NAME_RE = new Map(
+  [...NAME_ENDS].map(([end, first]) => [end, new RegExp(`${NOT_IN_A_WORD}${first}[${HYPHENS}]$`, "u")]),
+);
+/** How much of the text before a word technicalAbbreviation() reads, in UTF-16 units. */
+export const REACH = Math.max(...TECHNICAL_ABBREVIATIONS.map((name) => name.length)) + 3;
+
+/** ``kept`` and the marks after it, as the library writes them: ʼ, and ʻ after G. */
+const withMarks = (kept, marks) =>
+  marks ? kept + canonicalizeMarks(kept.toLowerCase() + marks).slice(kept.length) : kept;
+
+/** True if STEM_SUFFIXES matches the whole of ``suffix``, in either alphabet and in any case. */
+function isSuffix(suffix, script) {
+  let lower = canonicalizeMarks(suffix.toLowerCase());
+  if (CYRILLIC_RE.test(lower)) lower = convertCyrillicWord(lower);
+  else if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
+  return stemSuffixes(lower, 0);
+}
+
+/** [kept, suffix] of a match of a name, the marks and the rest, or null if the rest is no suffix in lowercase. */
+function nameAndSuffix([, kept, marks, suffix], script) {
+  if (suffix && !(isLowerText(suffix) && isSuffix(suffix, script))) return null;
+  return [withMarks(kept, marks), suffix];
+}
+
+/**
+ * [kept, suffix] when conversion keeps ``word``, read in ``script``, or the
+ * start of it, as it is, null otherwise (0.12.0): one of
+ * TECHNICAL_ABBREVIATIONS or TECHNICAL_NAMES, alone or with a suffix after it
+ * (PDFga -> PDFга, Googleda -> Googleда), or a part in capitals beside an
+ * abbreviation (TCP/IP, PDF/A). ``word`` is the end of ``text.slice(0, end)``;
+ * what follows it is read for MP3 and MP4, and what comes before it, in
+ * ``text`` and before that in ``before``, for TCP/IP and Wi-Fi. See rules.py,
+ * technical_abbreviation.
+ */
+export function technicalAbbreviation(word, script, text = "", end = 0, before = "") {
+  if (!(word[0] >= "A" && word[0] <= "Z")) return null;
+  if (isUpperText(word.slice(0, 3))) {
+    if (TECHNICAL_BEFORE_DIGITS.has(word)) {
+      DIGITS_AT_RE.lastIndex = end;
+      const digits = DIGITS_AT_RE.exec(text);
+      if (digits !== null && TECHNICAL.has(word + digits[0])) return [word, ""];
+    }
+    const m = TECHNICAL_RE.exec(word);
+    if (m !== null) {
+      const [, name, marks, suffix] = m;
+      if (suffix === "s") return [word, ""];
+      if (suffix === "" || isLowerText(suffix)) return [withMarks(name, marks), suffix];
+      if (isUpperText(suffix) && !TECHNICAL_OR_UZBEK.includes(name) && isSuffix(suffix, script)) {
+        return [withMarks(name, marks), suffix];
+      }
+    }
+  } else {
+    const m = NAME_RE.exec(word);
+    if (m !== null) return nameAndSuffix(m, script);
+  }
+  // What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
+  const start = Math.max(end - word.length, 0);
+  const left = start >= REACH ? text.slice(start - REACH, start) : (before + text.slice(0, start)).slice(-REACH);
+  if (!JOINT_AT_END_RE.test(left)) return null;
+  const named = NAME_END_RE.exec(word);
+  if (named !== null && AFTER_NAME_RE.get(named[1]).test(left)) return nameAndSuffix(named, script);
+  const whole = PART_RE.test(word);
+  const part = whole ? null : PART_WITH_SUFFIX_RE.exec(word);
+  if ((!whole && part === null) || !AFTER_TECHNICAL_RE.test(left)) return null;
+  return whole ? [word, ""] : nameAndSuffix(part, script);
+}
+
+// A Roman numeral as romanNumeralSuffix reads it, and the letters after it.
+const ROMAN_AND_LETTERS_RE = new RegExp(`^([IVX]{2,})(${LETTER}+)$`, "u");
+const CYRILLIC_ONLY_RE = new RegExp(`^${CYRILLIC_CLASS}+$`, "u");
+
+/**
+ * technicalAbbreviation() of ``word``, or the numeral and the Cyrillic suffix
+ * of a word such as IIIда, which conversion to Cyrillic writes too, null
+ * otherwise (0.12.0). foldHomoglyphs() and validate() read the two parts of
+ * such a word on their own. See rules.py, kept_and_suffix.
+ */
+export function keptAndSuffix(word, script, text = "", end = 0, before = "") {
+  const found = technicalAbbreviation(word, script, text, end, before);
+  if (found !== null) return found;
+  const m = ROMAN_AND_LETTERS_RE.exec(word);
+  if (m === null || !isRomanNumeral(m[1])) return null;
+  const [, numeral, suffix] = m;
+  if (!(isLowerText(suffix) && CYRILLIC_ONLY_RE.test(suffix))) return null;
+  return isSuffix(suffix, script) ? [numeral, suffix] : null;
 }
 
 // The hyphens after which a lone е or e is the e of e-ilova: U+002D, U+2010, U+2011.

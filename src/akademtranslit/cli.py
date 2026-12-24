@@ -3,14 +3,14 @@
 ::
 
     akademtranslit [--version] COMMAND ...
-    akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                             [--no-dates] [--skip-english]
+    akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                             [--no-lexicon] [--fold] [--no-dates] [--skip-english]
     akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                              [--no-protect] [--no-lexicon] [--json]
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
-    akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                             [--no-dates] [--no-skip-english] [--force]
+    akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                             [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 
 Each command but ``document`` reads ``FILE``, or standard input when it is
 ``-`` or not given, as UTF-8, and writes UTF-8 to standard output; line ends
@@ -20,7 +20,10 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 * ``convert`` writes :func:`~akademtranslit.convert` of the text (``--from``
   is ``auto`` and ``--to`` is ``latin_2026`` unless given); ``--fold``
   (0.8.0) is its ``fold=True``, ``--no-dates`` (0.9.0) its ``dates=False``
-  and ``--skip-english`` (0.11.0) its ``skip_english=True``.
+  and ``--skip-english`` (0.11.0) its ``skip_english=True``. ``--keep WORD``
+  (0.12.0), once for each word, is ``protect=Protect(terms=[WORD, ...])``:
+  ``--keep AKADEMTECH`` keeps the name, and converts the suffix after it.
+  With ``--no-protect`` the words of ``--keep`` are all that is protected.
 * ``validate`` writes one line per finding of
   :func:`~akademtranslit.validate`, ``NAME:LINE:COLUMN: CODE: FOUND``, with
   ``-> SUGGESTION`` when there is one; lines and columns count from 1,
@@ -34,8 +37,9 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
   line.
 * ``report`` writes :func:`~akademtranslit.migration_report` of the text.
 * ``normalize`` writes :func:`~akademtranslit.normalize` of each line.
-* ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP)
-  and writes :func:`~akademtranslit.documents.convert_document` of it to
+* ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
+  and XLSX, ODS or EPUB since 0.12.0, or a text file, which is told by the end
+  of its name: ``.html``, ``.srt``, ``.vtt``, ``.po``, ``.json``) and writes :func:`~akademtranslit.documents.convert_document` of it to
   ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
   one that is ``IN`` is always an error. English passages are kept unless
   ``--no-skip-english`` is given. The format, the numbers of words, the
@@ -60,7 +64,7 @@ import sys
 import warnings
 from os.path import samefile
 
-from . import SCRIPTS, __version__, convert, migration_report, normalize, validate, validate_counts
+from . import SCRIPTS, Protect, __version__, convert, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
 from .documents import DocumentError, convert_document
 from .tables import RULES_VERSION
@@ -69,6 +73,9 @@ from .tags import _orthography
 PROG = "akademtranslit"
 STDIN = "-"
 STDIN_NAME = "<stdin>"
+
+# The end of a file's name -> its format, for the text files.
+_BY_NAME = {"html": "html", "htm": "html", "xhtml": "html", "srt": "srt", "vtt": "vtt", "po": "po", "json": "json"}
 
 # The codes whose found text and suggestion are written as code points.
 _BY_CODE_POINT = ("invisible", "decomposed")
@@ -122,6 +129,10 @@ def _parser() -> argparse.ArgumentParser:
         )
         sub.add_argument("--no-protect", action="store_true", help="convert URLs, e-mail addresses and the like too")
         sub.add_argument(
+            "--keep", action="append", default=[], metavar="WORD",
+            help="keep WORD, such as the name of a company, as it is; may be given more than once (0.12.0)",
+        )
+        sub.add_argument(
             "--no-lexicon", action="store_true", help="write Cyrillic by the rules alone, without the table of stems"
         )
         sub.add_argument(
@@ -165,7 +176,7 @@ def _parser() -> argparse.ArgumentParser:
 
     command("normalize", _normalize, "write the search key of each line")
 
-    sub = command("document", _document, "convert a DOCX, PPTX, ODT or ODP document (0.11.0)", files=True)
+    sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", files=True)
     conversion(sub)
     sub.add_argument(
         "--skip-english", action=argparse.BooleanOptionalAction, default=True,
@@ -195,14 +206,28 @@ def _some_codes(value: str) -> tuple:
 # --- the commands -----------------------------------------------------------------
 
 
+def _protected(args):
+    """The ``protect`` argument that ``--no-protect`` and ``--keep`` give:
+    with both, the words of ``--keep`` are all that is protected."""
+    if not args.keep:
+        return not args.no_protect
+    if not args.no_protect:
+        return Protect(terms=args.keep)
+    return Protect(
+        urls=False, emails=False, dois=False, placeholders=False, markup=False, paths=False, tokens=False,
+        terms=args.keep,
+    )
+
+
 def _convert(parser, args, caught) -> int:
     with _Calls(parser, caught):
         source = _script(args.source, "--from", auto=True)
         target = _script(args.target, "--to")
+        protect = _protected(args)
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
         result = convert(
-            text, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon, fold=args.fold,
+            text, source, target, protect=protect, lexicon=not args.no_lexicon, fold=args.fold,
             dates=not args.no_dates, skip_english=args.skip_english,
         )
     _write(result)
@@ -265,6 +290,7 @@ def _document(parser, args, caught) -> int:
     with _Calls(parser, caught):
         source = _script(args.source, "--from", auto=True)
         target = _script(args.target, "--to")
+        protect = _protected(args)
     try:
         same = samefile(args.file, args.out)
     except OSError:  # one of them does not exist
@@ -275,8 +301,9 @@ def _document(parser, args, caught) -> int:
     with _Calls(parser, caught):
         try:
             result = convert_document(
-                data, source, target, protect=not args.no_protect, lexicon=not args.no_lexicon, fold=args.fold,
+                data, source, target, protect=protect, lexicon=not args.no_lexicon, fold=args.fold,
                 dates=not args.no_dates, skip_english=args.skip_english,
+                format=_BY_NAME.get(args.file.rpartition(".")[2].lower()),
             )
         except DocumentError as exc:
             parser.error(f"cannot convert {args.file}: {exc.code}: {_printable(str(exc))}")
@@ -292,9 +319,15 @@ def _document(parser, args, caught) -> int:
     lines.append(f"ambiguous: {sum(report['ambiguous'].values())}")
     lines += [f"  {word}: {number}" for word, number in report["ambiguous"].items()]
     lines.append(f"warnings: {len(report['warnings'])}")
-    lines += [f"  {warning['code']}: {warning['part']}" for warning in report["warnings"]]
+    lines += [_warning(**warning) for warning in report["warnings"]]
     sys.stderr.write("".join(_printable(line) + "\n" for line in lines))
     return 0
+
+
+def _warning(code, part, sheet=None, texts=()) -> str:
+    """``CODE: PART (SHEET): TEXT, TEXT``, with what the warning has."""
+    where = part if sheet is None else f"{part} ({sheet})"
+    return f"  {code}: {where}" + (": " + ", ".join(texts) if texts else "")
 
 
 # --- input, output and the library -------------------------------------------------

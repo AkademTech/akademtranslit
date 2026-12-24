@@ -8,13 +8,17 @@ AkademTranslit release (the ``golden/`` folder of the repository, or the
 release assets). Of several golden files, the one of the highest version is
 taken. Inputs tagged ``normalize-letters`` or ``normalize-signs`` (0.10.0:
 letters of other alphabets, Karakalpak, signs of romanization) test only
-``normalize`` and are not Uzbek text: they are left out.
+``normalize`` and are not Uzbek text, and those tagged
+``technical-abbreviations`` or ``names`` (0.12.0) test only a word list or
+``convert_name``: they are left out.
 
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
 a dependency of the library itself. From 0.3.0 the library's output is taken
 with ``protect=False``: the transforms protect nothing. From 0.4.0 its
 Cyrillic is taken with ``lexicon=False`` too: a transform has no word list.
+From 0.12.0 it is taken without the closed list of technical abbreviations
+that stay in Latin (``PDF``, ``HTML``) for the same reason.
 
 What it checks:
 
@@ -242,13 +246,14 @@ def explain_latin(text: str, got: str, lib: str, trans) -> str:
 
 
 # Inputs that test only normalize (0.10.0: letters of other alphabets,
-# Karakalpak, signs of romanization) are not Uzbek text.
-NORMALIZE_ONLY = frozenset({"normalize-letters", "normalize-signs"})
+# Karakalpak, signs of romanization) are not Uzbek text; those of 0.12.0 test
+# only the closed list of technical abbreviations, and names for convert_name.
+LEFT_OUT = frozenset({"normalize-letters", "normalize-signs", "technical-abbreviations", "names"})
 
 
 def uzbek_cases(inputs: dict) -> list[dict]:
-    """The golden inputs the check reads: all but those that test only normalize."""
-    return [c for c in inputs["cases"] if not NORMALIZE_ONLY & set(c["tags"])]
+    """The golden inputs the check reads: all but those that test only normalize or a word list."""
+    return [c for c in inputs["cases"] if not LEFT_OUT & set(c["tags"])]
 
 
 def main() -> int:
@@ -270,6 +275,11 @@ def main() -> int:
     # compared with the library's rules alone: lexicon=False, from
     # akademtranslit 0.4.0 (its Latin -> Cyrillic table of stems).
     rules_only = {"lexicon": False} if "lexicon" in inspect.signature(at.convert).parameters else {}
+    # Nor has it the list of technical abbreviations that the library keeps in
+    # Latin (akademtranslit 0.12.0: PDF, HTML). No argument of convert turns
+    # that list off, so the rule is taken out here, for this process.
+    if hasattr(at, "technical_abbreviation"):
+        at.technical_abbreviation = lambda *_args: None
 
     def lib_row(text: str, r: dict) -> dict:
         if not unprotected:

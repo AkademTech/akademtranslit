@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.6";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.7";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -253,6 +253,49 @@ export const HOMOGLYPHS = pairs([
   ["X", String.fromCodePoint(0x0425)], // CYRILLIC CAPITAL LETTER HA
   ["Y", String.fromCodePoint(0x0423)], // CYRILLIC CAPITAL LETTER U
   ["Ö", String.fromCodePoint(0x04e6)], // CYRILLIC CAPITAL LETTER O WITH DIAERESIS
+]);
+
+// --- technical abbreviations ---------------------------------------------------
+
+/**
+ * The abbreviations that conversion keeps as they are, in every direction, in
+ * capitals only (0.12.0): see tables.py for what is in the list and what is not.
+ */
+export const TECHNICAL_ABBREVIATIONS = freeze([
+  "PDF", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX", "ODT", "ODS", "ODP", "RTF", "CSV",
+  "XML", "HTML", "XHTML", "CSS", "JSON", "YAML", "SQL", "PHP",
+  "HTTP", "HTTPS", "FTP", "SFTP", "SSH", "SSL", "TLS", "TCP", "UDP", "DNS", "URL", "URI", "API", "SDK",
+  "USB", "HDMI", "VGA", "CPU", "GPU", "RAM", "ROM", "SSD", "HDD", "BIOS",
+  "PNG", "JPG", "JPEG", "GIF", "SVG", "TIFF", "BMP", "WEBP", "AVI", "MKV", "WAV", "MP3", "MP4", "ZIP", "RAR",
+  "EPUB",
+  "ISBN", "ISSN", "DOI", "ORCID",
+  "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+]);
+
+/**
+ * The names that conversion keeps as they are (0.12.0), in this spelling only,
+ * alone or before an Uzbek suffix, which is converted: see tables.py.
+ */
+export const TECHNICAL_NAMES = freeze([
+  "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
+  "Bing",
+]);
+
+/**
+ * How the Russian names begin that convertName() writes with Е in Cyrillic
+ * (0.12.0), in lowercase latin_1995: see tables.py.
+ */
+export const RUSSIAN_E_NAMES = freeze([
+  "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
+  "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+  "esipov",
+]);
+
+/** Of these, those that Russian does not write letter by letter: what the rules give, and the spelling. */
+export const RUSSIAN_E_SPELLINGS = freeze([
+  freeze(["елтсин", "ельцин"]),
+  freeze(["елцин", "ельцин"]),
+  freeze(["емелян", "емельян"]),
 ]);
 
 // --- alphabets -----------------------------------------------------------------

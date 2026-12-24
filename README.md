@@ -46,6 +46,9 @@ This library does separate jobs, and keeping them separate is the point:
   nobody should ever display. Use it for search, deduplication and equality.
 - **Sorting** (`sort_key`) — the alphabetical order of each orthography, which
   code-point order gets wrong in all three.
+- **Documents** (`akademtranslit.documents`) — the text of a DOCX, PPTX, XLSX,
+  ODT, ODP, ODS, EPUB, HTML page, subtitles or a file of translations converted,
+  with the rest of the file as it is.
 
 ## Install
 
@@ -104,7 +107,7 @@ So one foreign word does not turn a 1995 text into 2026, and the words of a
 A Latin word in Cyrillic text is converted when it shows its orthography. A
 text is mostly Cyrillic when it has a Cyrillic word and no more Latin words
 than Cyrillic ones; converted to Cyrillic, it keeps the Latin words that show
-nothing as they are, so names such as Google stay:
+nothing as they are, so a name such as Telegram stays:
 
 ```python
 >>> to_cyrillic("Тошкент ŞAHAR")
@@ -153,7 +156,7 @@ the text around them:
 | `doi` | `10.`, 4–9 digits, `/` and the rest up to a space, with `doi:` if it is there | `doi:10.1234/chashma.2026.01` |
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
-| `path` | `/`, `./`, `../`, `~/` or `C:\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `hisobot.docx` |
+| `path` | `/`, `./`, `../`, `~/`, `C:\` or (0.12.0) `\\server\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `\\SERVER\Papka\fayl`, `hisobot.docx` |
 | `term` | a string you name, exactly, as a whole word or before an Uzbek suffix (with `case_insensitive=True` also in any other case, but then as a whole word only); not after a letter and `ʻ` or `ʼ` | `Protect(terms=("AslMatn",))` |
 | `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after a digit or two capitals is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
@@ -196,11 +199,13 @@ Uzbek part:
 Any other token is whole, as before 0.5.0: where a token ends in a
 lowercase letter, or in one capital after a lowercase letter, its end
 cannot be told from a suffix. `eLearning` and `eKundalik` are names, not
-`eLearn` + `ing` and `eKunda` + `lik`:
+`eLearn` + `ing` and `eKunda` + `lik`. Only `WiFi`, `GitHub` and `LinkedIn`,
+which the library knows (0.12.0; see "Technical abbreviations and names"
+below), take a suffix:
 
 ```python
 >>> to_cyrillic("eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida")
-'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida'
+'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFiда'
 >>> to_cyrillic("WiFi, HbA1c, SpO2'da")
 "WiFi, HbA1c, SpO2'da"
 
@@ -216,9 +221,9 @@ suffix only through a term:
 ```python
 >>> to_cyrillic("NIHSSga")
 'НИҲССга'
->>> to_cyrillic("NIHSSga, mmHgga, WiFida, AslMatnning",
-...             protect=Protect(terms=("NIHSS", "mmHg", "WiFi", "AslMatn")))
-'NIHSSга, mmHgга, WiFiда, AslMatnнинг'
+>>> to_cyrillic("NIHSSga, mmHgga, iPhoneda, AslMatnning",
+...             protect=Protect(terms=("NIHSS", "mmHg", "iPhone", "AslMatn")))
+'NIHSSга, mmHgга, iPhoneда, AslMatnнинг'
 
 ```
 
@@ -245,6 +250,56 @@ and `ch` is Uzbek:
 Its suffix is converted only with a term: `to_cyrillic("Facebookda",
 protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
 unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
+
+**Technical abbreviations and names** (0.12.0). The names of file formats,
+protocols, hardware and identifiers of a closed list of 73 stay as they are in
+every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
+`ҲТМЛ`, `ХЛСХ`, but `DOCXga`):
+
+```python
+>>> to_cyrillic("PDFga, HTML va XLSX, USB-kabel, DOCXda, PDF'ni")
+'PDFга, HTML ва XLSX, USB-кабель, DOCXда, PDFʼни'
+>>> to_latin("SSHda PDFга, TCP/IPнинг")
+'SSHda PDFga, TCP/IPning'
+>>> to_cyrillic("SMS, SIM, ID, MCHJ, BMT")
+'СМС, СИМ, ИД, МЧЖ, БМТ'
+
+```
+
+The list is `TECHNICAL_ABBREVIATIONS` in `tables.py`. It is read in capitals
+only (`pdf` gives `пдф`). An abbreviation whose Cyrillic form is in wide use
+too is not in it (`SMS SIM ATM POS ISO LED QR IP IT TV ID PIN`), nor are
+Uzbek ones; keep another with `Protect(terms=...)`. In a heading in capitals
+`ROM` is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
+
+After an abbreviation of the list and `/` or a hyphen, one more part of up to
+four Latin capitals stays too, also before a suffix if it has two or more. Any
+other part is converted, so an Uzbek word of four capitals there is the price
+of it: `PDF-FAYL` stays.
+
+```python
+>>> to_cyrillic("TCP/IPda, PDF/A, USB-A, PDF-fayl")
+'TCP/IPда, PDF/A, USB-A, PDF-файл'
+
+```
+
+Thirteen names stay as well, in exactly this spelling, and a suffix after one
+is converted: `Wi-Fi WiFi Bluetooth Google Gmail Yahoo Skype Zoom GitHub
+LinkedIn Apple Adobe Bing` (`TECHNICAL_NAMES`). The rules give no word for
+them (`Гоогле`). `Telegram` and `Instagram`, which Cyrillic writes in its own
+letters, are not in the list:
+
+```python
+>>> to_cyrillic("Google, Googleda, Wi-Fida, GitHubning, Telegram, google")
+'Google, Googleда, Wi-Fiда, GitHubнинг, Телеграм, гоогле'
+
+```
+
+A word such as `PDFга`, with one of these or a Roman numeral (`IIIда`) and a
+Cyrillic suffix, is in two alphabets on purpose. `validate` and
+`migration_report` check the suffix only, so what the library writes passes its
+own check, and `fold=True` replaces no letter of the two unless one of them has
+letters of both alphabets itself. `script_spans` still calls the word `mixed`.
 
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
@@ -327,7 +382,8 @@ by a dictionary:
   like a token and is left unconverted.
 - A token that ends in a lowercase letter, or in one capital after a
   lowercase letter, keeps an Uzbek suffix after it unconverted, as before
-  0.5.0: `iPhoneni`, `PhDga`. Name the token as a term,
+  0.5.0: `iPhoneni`, `PhDga` (but `WiFi`, `GitHub` and `LinkedIn` do not, since
+  0.12.0). Name the token as a term,
   `Protect(terms=("iPhone",))`, to have the suffix converted: `iPhoneни`.
 
 ### Name the orthography with a language tag
@@ -416,6 +472,56 @@ reports its `sh` as a `digraph`. `AQSh` and `MChJ` come back as `AQSH` and
 `MCHJ` (see Case, under "Guarantees, and their limits"), so the report lists
 them as `round-trip`.
 
+### The names of people
+
+`convert` reads a text. The name in a field of a form, a table or a card is not
+a text, and `convert_name` (0.12.0) reads it by the rules of names:
+
+```python
+>>> from akademtranslit import convert_name
+>>> convert_name("Elena Egorova", target="cyrillic")
+'Елена Егорова'
+>>> convert_name("ʻAli Karimov I", target="cyrillic")
+'Али Каримов И'
+>>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
+('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
+
+```
+
+`source` and `target` are those of `convert`, and there are no other arguments.
+The letters and their case are as in `convert` (`oʻgʻli`, `qizi`, a surname with a
+hyphen); only these points differ:
+
+| In a name | `convert_name` | `convert` |
+| --- | --- | --- |
+| A Russian name that begins with `E` | `Elena` → `Елена` | `Элена` |
+| Any other one, as before | `Elbek` → `Элбек` | `Элбек` |
+| A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
+| The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
+| One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
+| `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
+| No technical abbreviations and names, no protected spans, no dates | `RAM KARIMOV` → `РАМ КАРИМОВ` | `RAM КАРИМОВ` |
+
+The Russian names are a closed list of 24 beginnings, `RUSSIAN_E_NAMES` in
+`tables.py`: `Elena Ekaterin Evgen Egor Elizavet Efim Evdokiy Evdokim Elisey
+Elisee Emelyan Eremey Eremin Ermola Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
+Esenin Elagin Esipov`. A word that begins so has `Е`, and the beginning is spelled
+as Russian spells it (`Eltsin` → `Ельцин`, `Emelyanov` → `Емельянов`); with
+`Ye` (`Yelena`) the result is the same.
+
+This is a rule, and it does not guess. **It does not replace the spelling in a
+passport**: where a document has the name in the other alphabet, take it from
+there. What the rule cannot know:
+
+- the `ь` that the Latin spelling does not have: `Igor` → `Игор`, `Tatyana` →
+  `Татяна`;
+- whether the initial `E.` is `Е.` or `Э.`: it is `Э.`;
+- a name with a letter Uzbek does not have stays as it is (`Victor`, `McDonald`),
+  and so do two letters or more of `I`, `V` and `X`, even if they are a surname
+  (`XI`);
+- quotes around more than one word: `'Ali Karimov'` loses only the first;
+- the way back: `Елена` is `Yelena` in Latin.
+
 ### ASCII for names and logins
 
 `to_ascii` writes a name in plain ASCII, for logins, file names and systems
@@ -433,8 +539,24 @@ spans, so `McDonald` keeps its case. Then it writes `oʻ` and `gʻ` as `o` and
 `g`, and any `ş ç ğ ö` still there as `sh ch g o`; a capital `Ş` or `Ç` is
 `SH` or `CH` when the character before or after it is a capital, `Sh` or `Ch`
 otherwise. It removes the tutuq belgisi and the other apostrophe marks, takes
-the accents off other letters (`é` → `e`), and removes whatever is still not
-ASCII. Case, spaces, digits and ASCII punctuation stay. A date that Latin
+the accents off other letters (`é` → `e`), and writes the letters that Uzbek
+does not have as the key of `normalize` does (0.12.0; see "Build a cross-script
+search key"): those of Karakalpak, Kazakh, Turkish, Polish and others. A letter
+that no table has, of Greek or Chinese for example, becomes `?`, one for each,
+so a name that lost letters shows it: look for `?` in the result before you
+use it as a login or a file name. Before 0.12.0 both kinds were removed without
+a sign (`Nkis`, `rgench`):
+
+```python
+>>> to_ascii("Нөкис"), to_ascii("Үргенч"), to_ascii("Łódź")
+('Nokis', 'Urgench', 'Lodz')
+>>> to_ascii("Ελένη Каримова")
+'????? Karimova'
+
+```
+
+A sign that is not ASCII, such as `«` or `—`, is removed as before. Case,
+spaces, digits and ASCII punctuation stay. A date that Latin
 writes with U+2011 NON-BREAKING HYPHEN (from U+00A0 NO-BREAK SPACE in
 Cyrillic; see "Dates and month names") keeps a plain hyphen, from 0.3.2, and
 U+00A0 is a space:
@@ -747,22 +869,39 @@ look English, and `skip_english=True` of `convert`, `convert_detailed`,
 
 ```
 
-A passage is a sentence, or the inside of a quote or of brackets in one; it
+A passage is a sentence, or the inside of a quote or of brackets in one. It
 is English when it has three words or more, enough of the small words of
 English (`the`, `of`, `with`, `were`, …) and of its spellings (`w`, `th`,
 `tion`, …) among them, and no sign of Uzbek: a word such as `va` or `uchun`,
-an ending such as `-lari`, a letter or a mark that English has not. The rule
-is in the docstring of `english_spans`. It is a heuristic with no
+an ending such as `-lari`, a letter or a mark that English has not. A name
+with no such small word is found by a closed list of 150 words of names,
+addresses and documents (since 0.12.0), as the second column of a form has
+them:
+
+```python
+>>> for text in ["LIMITED LIABILITY COMPANY", "Tashkent State University", "12 Garden Street"]:
+...     print(to_cyrillic(text, skip_english=True))
+LIMITED LIABILITY COMPANY
+Tashkent State University
+12 Garden Street
+
+```
+
+The rule is in the docstring of `english_spans`. It is a heuristic with no
 dictionary, and it would rather miss an English passage than keep an Uzbek
 one. On `evaluation/english-2026-12/`, 170 short texts written for it, it
-finds 57 of 80 English passages (19 of 20 sentences of abstracts, 8 of 10
-quotes, 3 of 8 references) and marks none of the 90 Uzbek texts, nor any of
-120,000 sentences made of the words of lex.uz; its limits were chosen on
-these texts. It is off by default in text, and on in documents (see the next
-section).
+finds 68 of 80 English passages (19 of 20 sentences of abstracts, 14 of 14
+names, 9 of 10 quotes, 3 of 8 references; 57 of 80 in 0.11.0) and marks none
+of the 90 Uzbek texts, nor any of 120,000 sentences made of the words of
+lex.uz; its limits were chosen on these texts. On a closed set, measured once
+when the rule was finished, it finds a passage in 41 of 50 English texts, 38
+of them whole (26 and 25 in 0.11.0), and in none of 30 Uzbek ones. It is off
+by default in text, and on in documents (see the next section).
 
-**A short English name may be missed.** One with no small word, or with too
-few, is converted. Name it in `Protect(terms=...)` to keep it:
+**A short English name may be missed.** In an Uzbek sentence, a name is
+looked for in quotes and brackets only; elsewhere it is converted, as is one
+with none of the words that the rule knows. Name it in `Protect(terms=...)`
+to keep it:
 
 ```python
 >>> from akademtranslit import Protect
@@ -783,10 +922,12 @@ englishSpans("Maqola nashr etildi. The article describes the history of the city
 convert("Maqola nashr etildi. The article describes the history of the city.", "auto", "cyrillic", {"skipEnglish": true}); // "Мақола нашр этилди. The article describes the history of the city."
 ```
 
-### Documents: DOCX, PPTX, ODT and ODP
+### Documents
 
-`akademtranslit.documents` (0.11.0) converts the text of a document and
-leaves its format as it is. It takes the bytes of a file and returns bytes:
+`akademtranslit.documents` (0.11.0) converts the text of a document (DOCX,
+PPTX, ODT, ODP) or, since 0.12.0, of a workbook (XLSX, ODS), a book (EPUB), a
+web page (HTML), subtitles (SRT, WebVTT) or a file of translations (PO, JSON),
+and leaves its format as it is. It takes the bytes of a file and returns bytes:
 
 ```python
 from pathlib import Path
@@ -819,8 +960,11 @@ keeps its compressed bytes. The tests check it on every sample.
 | --- | --- |
 | DOCX | the text, with tables and text boxes; headers and footers; footnotes, endnotes and comments; building blocks; charts and diagrams; deleted and moved text of tracked changes, on its own |
 | PPTX | slides, their notes and comments; charts and diagrams; layouts and masters, but not the prompts of their placeholders ("Click to add a title") |
-| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables |
-| all | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
+| XLSX, ODS | the texts of cells; comments; shapes and charts; headers and footers; messages of data validation; and what looks for the text of a cell (see "Workbooks" below) |
+| EPUB, HTML | the text of the pages, and the values that are read out or shown; the contents, the title and the description of the book (see "Books and web pages" below) |
+| SRT, WebVTT, PO, JSON | the text of the subtitles, the translations, the values (see "Subtitles and translations" below) |
+| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0): the frames and shapes there with a class such as `title` or `outline`, while the text of a header, a footer, a date and a page number is converted |
+| all but EPUB and the text files | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
 
@@ -829,9 +973,10 @@ keeps its compressed bytes. The tests check it on every sample.
   value (those of a link, a table of contents or a reference to a place in
   the document are converted);
 - formulas; the names of authors, styles, bookmarks and files; `customXml`;
-- the files in a document: the workbook of a chart keeps its text, and the
-  chart may go back to it when its data is edited; the charts of ODT and ODP
-  are such files too;
+- the files in a document, the charts of ODT and ODP among them; but the
+  workbook of a chart in a DOCX or PPTX is converted with the chart (since
+  0.12.0), so that it does not go back to the old text when its data is
+  edited;
 - the text of list numbers (`1-боб`), of WordArt and of a watermark; the
   items of a drop-down list and the titles of content controls; the custom
   properties of a document; the declarations of headers and footers in ODP;
@@ -840,7 +985,10 @@ keeps its compressed bytes. The tests check it on every sample.
 `result.report` has the `format`, the names of the `parts` that changed, the
 number of `paragraphs`, of `words` and of those `changed`, the `ambiguous`
 words with how often each comes (as `convert_detailed` calls them), and
-`warnings`, each a `code` and the `part` it is about:
+`warnings`. A text box of Word is in the file twice, for the programs that
+know it and for the others: both change, and it is counted once (since
+0.12.0). In a workbook each text is counted once, however many cells have it.
+Each warning has a `code` and the `part` it is about:
 
 | Warning | What it means |
 | --- | --- |
@@ -849,22 +997,25 @@ words with how often each comes (as `convert_detailed` calls them), and
 | `embedded-file` | a file in the document, not converted |
 | `not-utf-8` | a part in another encoding, left as it is |
 | `data-binding` | a control whose text comes from `customXml`: Word may write the old text again |
+| `formula-text` | a formula, a filter or a rule looks for `texts` that no cell has whole (`"Тош*"`): they stay, and may not find what they did |
+| `sheet-name` | the name of a `sheet` that the target would write in another way: it stays |
+| `kept-text` | `texts` of a workbook that stay as they are, everywhere in it: two names would become one, or the text too long for Excel |
 
 A file that cannot be converted raises `DocumentError`, a `ValueError` whose
 `code` says why, and no part of it is returned:
 
 | Code | The file is |
 | --- | --- |
-| `not-a-document` | not a ZIP file |
-| `old-format` | an OLE file: DOC, PPT or another file of Office 97–2003, or a DOCX or PPTX with a password; save it as DOCX or PPTX without one |
-| `encrypted` | an ODT or ODP with a password, or a ZIP file with an encrypted entry |
-| `unsupported-format` | a ZIP file of something else, such as XLSX or ODS, or a ZIP64 file |
-| `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name |
+| `not-a-document` | not a ZIP file; a text file, such as HTML, when `format` does not say what it is |
+| `old-format` | an OLE file: DOC, XLS, PPT or another file of Office 97–2003, or a DOCX, XLSX or PPTX with a password; save it as DOCX, XLSX or PPTX without one |
+| `encrypted` | an ODT, ODP or ODS with a password, an EPUB with DRM, or a ZIP file with an encrypted entry |
+| `unsupported-format` | a ZIP file of something else, such as XLSB, a ZIP64 file, or not of the `format` given |
+| `damaged` | cut or broken: a wrong checksum, a tag that does not close, a declaration (`<!DOCTYPE`), two entries with one name; JSON or PO that cannot be read, subtitles with no time (the message has the line) |
+| `not-utf-8` | a text file in another encoding, or an HTML page or a PO file that names another |
 | `too-large` | larger unpacked than `max_unpacked` (512 MiB unless you give it), of more than 20,000 entries, or with an entry longer than it says |
 
-`document_format(data)` tells the format, or `None`. Spreadsheets are not
-converted: a text in a formula, `COUNTIF(A:A;"Тошкент")`, has to change with
-the cells it counts, or the result is wrong without a word.
+`document_format(data)` tells the format, or `None`; for a text file `None`
+too, since what is in it does not say what it is.
 
 Limits to know. A word is cut between two pieces where its letters are, but a
 letter that comes of two (`s` and `h` in two pieces) goes whole to the first.
@@ -873,10 +1024,123 @@ Where a date gets a space at the edge of a piece that Word would trim
 the words have other lengths: look at the result before you print it. The
 authors, the dates and the other properties of the document stay in it. The
 document is unpacked in memory, and no file is written; one of 100,000 words
-takes 1.6 to 3.5 s (Python 3.12, Apple Silicon).
+takes 1.2 to 2.7 s (Python 3.12, Apple Silicon).
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).
+
+#### Workbooks
+
+The text of a cell is not only read, it is looked up: `COUNTIF(A:A;"Тошкент")`
+counts the cells whose text it is, and with the cells converted and the formula
+not, it gives 0 without a word. So in an XLSX or ODS (0.12.0) each text is
+converted on its own, one text gives one result in the whole workbook, and
+these change together:
+
+| Where | What changes |
+| --- | --- |
+| a formula | a text in quotes that is, whole, the text of a cell, of a column or of a list, also after `=`, `<>` or another sign: `COUNTIF(A:A;"<>Тошкент")`; upper and lower case are the same, as they are to Excel |
+| a table | the name of a column with its header cell, and `Савдо[Сони]` in the formulas |
+| data validation | the values of a list, `"Ҳа,Йўқ"` |
+| filters, conditional formats | the values they look for |
+| pivot tables, slicers | the fields and the items, as they are saved |
+| charts | the names and the categories, as they are saved |
+| the saved result of a formula | its text; and Excel is asked to calculate all formulas when it opens the workbook |
+
+These stay: the names of sheets, ranges, tables and functions; links to
+other files; numbers and dates, and their formats; the names of a data cube.
+
+Three warnings say where to look, with the sheet and the first ten texts:
+`formula-text`, `sheet-name` and `kept-text`. A part of a text (`"Тош*"`,
+`LEFT(A1;3)="Тош"`) is not changed, since `Тош` may be another word: write it
+again by hand. `INDIRECT` is in `formula-text` too, when the workbook has a name
+that it may look for. A formula may also depend on the letters in a way that no
+warning finds: `LEN` and `MID` count `ш` and `sh` differently, and a lookup in a
+sorted column (`VLOOKUP` without `FALSE`, `MATCH` without `0`) needs it sorted
+again, since the alphabets have different orders.
+
+#### Books and web pages
+
+An HTML page is converted when `format` says that it is one; on the command
+line, when the name of the file ends with `.html`, `.htm` or `.xhtml`:
+
+```python
+>>> from akademtranslit.documents import convert_document
+>>> page = '<p title="Шаҳар"><b>Тош</b>кент &mdash; <code>шаҳар</code><p>Чирчиқ'
+>>> convert_document(page.encode(), format="html").data.decode()
+'<p title="Şahar"><b>Toş</b>kent &mdash; <code>шаҳар</code><p>Çirçiq'
+
+```
+
+The page is read as a browser reads it: an element that does not end, a value
+with no quotes, an old element are no errors, and stay byte for byte. So do
+all tags and the references (`&mdash;`) of words that do not change.
+
+| | Converted | Not converted |
+| --- | --- | --- |
+| text | all, a paragraph whole: `<b>`, `<a>`, `<span>` and the like do not end a word | `script`, `style`, `code`, `pre`, `kbd`, `samp`, `var`, `math`, comments, and a `textarea` with `code`, `lang` or `language` in its class |
+| values | `title`, `alt`, `aria-label`, `placeholder`, `<meta name="description">` | any other: addresses, `id`, `class`, `value`, `data-…`, `og:title`, `keywords` |
+| language | `lang` and `xml:lang` of Uzbek: `uz-Cyrl` ↔ `uz-Latn` | `uz` with no script, other languages |
+
+In an EPUB, the pages that its package lists are converted in the same way,
+and the contents (`nav` and `ncx`), the title, the description and the
+language of the book. Its authors, publisher and subjects stay, and so do
+pictures in files of their own (SVG). `mimetype` stays first and not packed.
+A book with DRM is `encrypted`; one whose fonts only are is converted.
+
+Limits. A page has to be UTF-8; to one that does not name its encoding, add
+`<meta charset="utf-8">`. Text that a script puts in the page is not in the
+file. A template (`{{ name }}`, `<?php … ?>`) keeps its marks, but a form may
+send other text: an `<option>` with no `value` sends what it shows. Where a tag,
+a comment or a `script` has no end, the rest of the file is a part of it, and
+stays. A page of 1,000,000 characters takes 1.4 s (Python 3.12, Apple Silicon).
+
+#### Subtitles and translations
+
+SRT, WebVTT, PO and JSON files (0.12.0) are read when `format` says `"srt"`,
+`"vtt"`, `"po"` or `"json"`; on the command line, by the end of the name. What
+is in a text file is never guessed.
+
+```python
+>>> srt = "1\n00:00:01,000 --> 00:00:03,000\n{\\an8}<i>Тош</i>кент\nшаҳри\n"
+>>> print(convert_document(srt.encode(), format="srt").data.decode(), end="")
+1
+00:00:01,000 --> 00:00:03,000
+{\an8}<i>Toş</i>kent
+şahri
+>>> po = 'msgid "%d шаҳар"\nmsgid_plural "%d шаҳар"\nmsgstr[0] "%d шаҳар"\n'
+>>> print(convert_document(po.encode(), format="po").data.decode(), end="")
+msgid "%d шаҳар"
+msgid_plural "%d шаҳар"
+msgstr[0] "%d şahar"
+>>> messages = '{ "шаҳар": "Шаҳар: {name}" }'
+>>> convert_document(messages.encode(), format="json").data.decode()
+'{ "шаҳар": "Şahar: {name}" }'
+
+```
+
+| | Converted | Not converted |
+| --- | --- | --- |
+| SRT, WebVTT | the text of each subtitle: its lines are read as one sentence, and each keeps its words | numbers, times and the place after them, `<i>`, `<font …>`, `<v Name>`, `{\an8}`; in WebVTT the header, the names of cues, `NOTE`, `STYLE`, `REGION` |
+| PO | every `msgstr`, with the forms of the plural; `Language` in the header: `uz_Cyrl` ↔ `uz_Latn`, `uz@cyrillic` ↔ `uz@latin`, and `uz` becomes `uz@cyrillic` | `msgid`, `msgctxt`, comments, entries in comments (`#~`), the rest of the header |
+| JSON | every string that is a value | keys; a value that is only a tag, such as `uz-Latn`, but its script changes; all that a key with `@` has (the notes of ARB), but the script in `@@locale` changes |
+
+`%s`, `%(name)s`, `{name}`, `{{ name }}`, ICU messages and HTML in a text are
+kept, as `protect` keeps them in any text, and in JSON also the names of other
+messages: `$t(key)`, `$NAME$`, `@:key`. The order, the spaces and the escapes
+stay; a word that a JSON file writes as `\u0448…` is written so again.
+
+Limits. Every value of a JSON file is read as a text for people: do not convert
+one with codes, colors or file names among its values (`"icon": "home"`) to
+Cyrillic. `protect=False` converts `%s` too. The name of a speaker in
+`<v Name>` stays. SRT files are often in Windows-1251: save them as UTF-8
+first. 20,000 texts of six words take 1.6 to 2.3 s in each format.
+
+Not converted in a workbook: macros and what they look for (`macro`); old
+form controls and WordArt; the names in a query or a scenario; a comment that
+mentions a person. A workbook of 100,000 cells takes 6 s when each has a text of
+its own and 0.6 s when they have 2,000 texts between them (Python 3.12, Apple
+Silicon), with about 0.2 GB of memory at most.
 
 ### Check a text
 
@@ -909,8 +1173,8 @@ a code.
 | --- | --- | --- | --- |
 | `invisible` | all | a run of the characters `strip_invisible` removes (soft hyphen, zero-width space, …) | `""` |
 | `decomposed` | all | text that NFC writes differently: mostly a letter and the combining marks after it (`O` and U+0308); rarely, in Latin text, a word with a compatibility character, such as U+212A KELVIN SIGN for `K` | the NFC form: `Ö`, or the word |
-| `mixed-script` | all | a word with Cyrillic and Latin letters | the word after `fold_homoglyphs`, or `None` when that leaves it as it is |
-| `cyrillic-word` | Latin | a Cyrillic word | the word converted |
+| `mixed-script` | all | a word with Cyrillic and Latin letters, but not a Roman numeral, a technical abbreviation or a name of the lists with a Cyrillic suffix (`IIIда`, `PDFга`; since 0.12.0) | the word after `fold_homoglyphs`, or `None` when that leaves it as it is |
+| `cyrillic-word` | Latin | a Cyrillic word, or a Cyrillic suffix after one of those (`PDFга`) | the word converted |
 | `latin-1995-word` | Cyrillic, 2026 | `oʻ` or `gʻ`; in 2026 text also `sʼh` | the word converted |
 | `latin-2026-word` | Cyrillic, 1995 | `ş ç ğ ö`; in Cyrillic text also their other forms | the word converted |
 | `look-alike` | Latin | o with breve, acute or tilde, g with macron or acute, in place of `ö`/`oʻ` and `ğ`/`gʻ` | the word with `ö ğ` (2026) or `oʻ gʻ` (1995) |
@@ -1024,6 +1288,55 @@ target, options)`, with the options of `convert`, gives an array of frozen
 alternatives }`, the same records as Python's, `start` and `end` in code
 points; `REASONS` is exported too.
 
+### Find the word a form belongs to
+
+`stems` gives the words of a list that a word may be a form of, and `is_form`
+asks it of two words (0.12.0). The library ships no list: give it yours, a
+set, a dict or a `WordList`, in lowercase `latin_1995`, a verb as its `-moq`
+word. The word itself may be in any of the three orthographies.
+
+```python
+>>> from akademtranslit import is_form, stems
+>>> words = {"universitet", "vazirlik", "shahar", "oʻqimoq", "saylamoq", "metall", "aql"}
+>>> stems("universitetlarimizdan", words), stems("Вазирлигининг", words), stems("şahrida", words)
+(['universitet'], ['vazirlik'], ['shahar'])
+>>> stems("oʻqiyman", words), stems("saylovchilar", words), stems("metallar", words)
+(['oʻqimoq'], ['saylamoq'], ['metall'])
+>>> is_form("vazirligining", "vazirlik"), is_form("gulxan", "gul"), is_form("boshqa", "bosh")
+(True, False, False)
+
+```
+
+- The result is a list, the longest stem first; the word itself, if the list
+  has it, comes before them. There can be several: `ishlar` is a form of
+  `ish` and of `ishlamoq`, and the letters do not say which is meant.
+- By default only the suffixes that change a word are read: the plural, the
+  possessives, the cases, the predicate (`talabaman`), the comparative, and
+  the forms of a verb, with its voices (`yozilgan`), participles and nouns of
+  action (`yozish`, `saylov`, `saylovchi`). `derived=True` also reads those
+  that make a new word: `aqlli` and `aqlsiz` are then forms of `aql`,
+  `kitobcha` of `kitob`. They follow a misspelt word as easily (`xamkor`, for
+  `hamkor`, is `xam` + `kor`): use them to link words, not to check them.
+- What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
+  a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
+  `dohiysi`, `obroʻyi`. What only some words take is a closed list in
+  `forms.py`: numerals (`beshov`, `ikkinchi`), words of time and place
+  (`kuzgi`, `ichki`), the causatives of single verbs (`koʻrsatmoq`).
+- A particle that the rules write with a hyphen is read with it only:
+  `keldi-ku` is a form of `kelmoq`, `keldiku` is not. Nor is `yozma`, which
+  is mostly an adjective.
+- **The search key does not change.** `normalize` reads no suffixes:
+  `normalize("kitoblar")` is not `normalize("kitob")`. To find the forms of a
+  word, index the stems beside the key.
+
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.2 % lead to
+another word of the set (70.8 % with `derived=True`). The rest are mostly
+stems themselves, abbreviations and names. In 300 of the links, chosen at
+random and read by hand, 6 were wrong (2.0 %): a word that only begins and
+ends as a form does, such as `arini` (`ari` + `ni`) read as `ar` + `i` + `ni`.
+Short stems are wrong more often. `tools/evaluate_forms.py` counts and draws
+the links again.
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell
@@ -1068,7 +1381,8 @@ it yours as a `WordList`.
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
   not one with a Cyrillic or a 2026 letter, a digit beside it, or a letter
   Uzbek does not have (`c`, `w`, `ó`, as conversion reads them), and not
-  one the list knows. It tries one or two fixes -- `ye` (`e` after
+  one the list knows; nor one more than 40 characters longer than the longest
+  word of the list (0.12.0), the room for its suffixes. It tries one or two fixes -- `ye` (`e` after
   `a e i o u`), `ts` (`s` after a vowel, not the `s` of `sh`), `tutuq` (`ʼ`
   between a vowel and a consonant, not `y`, not beside `oʻ`, `gʻ` or another
   mark, only in a word of `tutuq_min_length` letters or more) -- and
@@ -1103,14 +1417,14 @@ runs the same tool.
 
 ```text
 akademtranslit [--version] COMMAND ...
-akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                         [--no-dates] [--skip-english]
+akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                         [--no-lexicon] [--fold] [--no-dates] [--skip-english]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
-akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--no-lexicon] [--fold]
-                         [--no-dates] [--no-skip-english] [--force]
+akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+                         [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 ```
 
 Each command but `document` reads `FILE`, or standard input when it is `-`
@@ -1121,7 +1435,11 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
   to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`,
   `--no-dates` (0.9.0) is `dates=False`, `--skip-english` (0.11.0) is
-  `skip_english=True`.
+  `skip_english=True`. `--keep WORD` (0.12.0) keeps a word as it is, such as
+  the name of a company, and converts the suffix after it; give it once for
+  each word (`--keep AKADEMTECH --keep AslMatn`). It is
+  `Protect(terms=[...])`, and with `--no-protect` its words are all that is
+  protected.
 - `validate` writes one line per finding of `validate`:
   `FILE:LINE:COLUMN: CODE: FOUND -> SUGGESTION`, without the arrow when there
   is no suggestion. Lines and columns count from 1, columns in characters.
@@ -1135,12 +1453,14 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
-- `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, ODT or ODP,
-  into the file `OUT` (see "Documents"). It writes over an `OUT` that exists
-  only with `--force`, and never over `IN`. The options are those of
+- `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
+  ODP, ODS or EPUB, into the file `OUT` (see "Documents"). An `IN` whose name ends
+  with `.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po` or `.json` is read as that
+  text file (0.12.0). It writes over an `OUT` that exists only with `--force`, and never over `IN`. The options are those of
   `convert`, but English passages are kept unless `--no-skip-english` is
   given. The report goes to standard error: the counts, each ambiguous word
-  with how often it comes, and each warning.
+  with how often it comes, and each warning, with the sheet and the texts it
+  is about.
 
 `--json` writes the findings, the counts or the report as JSON instead. `--no-protect`
 converts and checks URLs, e-mail addresses and the other protected spans too.
@@ -1170,7 +1490,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.6
+rules: uz-2026-alphabet+project-2026.12.7
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1194,13 +1514,14 @@ spelling suggestions of 0.5.0, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 12 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 13 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 18 KB (gzipped) beside the main module, which does not load it.
+(0.11.0), 47 KB (gzipped) beside the main module, and so are the forms of a
+word, `akademtranslit/forms` (0.12.0), 5 KB. The main module loads neither.
 
 ## Supported orthographies
 
@@ -1506,8 +1827,8 @@ the whole data, from which the table was made:
 | 0.10.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 
 The numbers of 0.6.0 to 0.9.0 are those of 0.5.0, in this table and in the
-next one (0.9.0 was measured), and the numbers of 0.11.0, measured, are those
-of 0.10.0.
+next one (0.9.0 was measured), and the numbers of 0.11.0 and 0.12.0,
+measured, are those of 0.10.0.
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -1991,13 +2312,18 @@ Each is a choice, not an accident; the tests hold the library to it.
   is an open question. `Men oroli` with its suffixes is the name (`Men
   orolida` → `Мэн оролида`), even in a sentence that begins with the
   pronoun `Men` and goes on with `oroli...`.
-- **An abbreviation or a name, then an apostrophe and a suffix.** `PDF'ga`
+- **An abbreviation or a name, then an apostrophe and a suffix.** `BMT'ga`
   and `Botsvanaʼga` are read by the rules for now, as one word with the
-  tutuq belgisi in it: `ПДФЪга`, `Боцванаъга` (a name of the table is not
-  found with a mark after it). How the Cyrillic text should write such a
-  word -- the abbreviation kept in Latin or written in Cyrillic, the mark
-  kept or dropped -- is an open question; until it is settled, keep such a
-  word as it is written with `Protect(terms=...)`.
+  tutuq belgisi in it: `БМТЪга`, `Боцванаъга` (a name of the table is not
+  found with a mark after it). Whether the Cyrillic text should keep the
+  mark or drop it is an open question; until it is settled, keep such a
+  word as it is written with `Protect(terms=...)`. After a technical
+  abbreviation or name, which stays in Latin (0.12.0), the mark stays: `PDF'ga`
+  → `PDFʼга`.
+- **A part beside a technical abbreviation.** The rule sees capitals, not
+  words: `PDF-FAYL` stays, though `FAYL` is Uzbek, and `PDF/A-2b` gives
+  `PDF/A-2б`, since it keeps one part and no more. `Google` and the other names
+  are read in their own spelling only: `GOOGLE` gives `ГООГЛЕ`.
 - **`e-` and a hyphen.** `e-pochta` and `e-hukumat` give `е-почта` and
   `е-ҳукумат`: the prefix is the Cyrillic `е` with its hyphen, as official
   texts write it. This is on purpose.
@@ -2014,15 +2340,15 @@ Each is a choice, not an accident; the tests hold the library to it.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
   `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)
-  keeps the passages `english_spans` finds: 57 of 80 of its test set, and
-  none of 90 Uzbek texts (see "English passages"). A short name or title with
-  no small word of English, such as `Limited Liability Company`, is missed;
-  keep it with `Protect(terms=...)`.
+  keeps the passages `english_spans` finds: 68 of 80 of its test set, and
+  none of 90 Uzbek texts (see "English passages"). A name in an Uzbek
+  sentence, outside quotes, and a title with no small word of English are
+  missed; keep them with `Protect(terms=...)`.
 - **Documents.** What `convert_document` does not convert, and the two places
   where a paragraph differs from `convert`, are listed under "Documents".
 
 **The 2026 spelling rules.** Law No. O'RQ-1184 fixes the 2026 alphabet.
-Detailed spelling rules for it have not been adopted yet (November 2026). Until
+Detailed spelling rules for it have not been adopted yet (December 2026). Until
 they are, the library applies the 1995 rules with the four letters replaced,
 and writes a real s + h without the separator. When official rules are
 published, the outputs they change will change in a minor release, with a
@@ -2034,7 +2360,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.6'
+'uz-2026-alphabet+project-2026.12.7'
 
 ```
 
@@ -2047,9 +2373,10 @@ number in the month follows: 0.3.0 was `2026.11`, 0.3.2 `2026.11.2`, 0.4.0,
 with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
 0.6.1, with the quote marks around a word, `2026.12.4`, 0.8.0, with the
 quote that closes a word after `o` or `g` and the official names,
-`2026.12.5`, and 0.9.0, with 20 more official names, the closing mark in
+`2026.12.5`, 0.9.0, with 20 more official names, the closing mark in
 Cyrillic, the quote that pairs on its line and the foreign words of
-`latin_1995`, is `2026.12.6`. A release that changes none of
+`latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
+names that stay as they are, is `2026.12.7`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
@@ -2072,7 +2399,8 @@ text to know which rules produced it.
   `RULES_VERSION`; from 0.8.0 also `convert` with `fold=True`,
   `russian_spans`, and `convert_detailed` in short (the result of each
   record, and the confidence and reasons of those with a reason); from
-  0.9.0 also `convert` with `dates=False`.
+  0.9.0 also `convert` with `dates=False`; from 0.12.0 also `convert_name`
+  to each of the three orthographies.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:
@@ -2148,15 +2476,10 @@ must give `ŞOŞIMOVA` and not `Şoşimova`, and `OʻZBEKISTON` must give
 `ЎЗБЕКИСТОН`; and case per letter unit, where `MChJ` must give `MÇJ`), the
 cross-script normalization contract, sorting, and the golden vectors. The
 examples in this README and in the docstrings run as tests.
-`tests/test_regressions.py`, `tests/test_changes_0_2_0.py`,
-`tests/test_changes_0_3_0.py`, `tests/test_changes_0_3_2.py`,
-`tests/test_changes_0_4_0.py` and, for the table of stems and the official
-spellings, `tests/test_lexicon.py` and `tests/test_official_spellings.py`;
-for protected spans, for words and
-homoglyphs, for `validate` and `migration_report` and for the command line,
-`tests/test_protect.py`, `tests/test_scripts.py`, `tests/test_checks.py` and
-`tests/test_cli.py` pin every behaviour change since 0.1.0; see
-[CHANGELOG.md](CHANGELOG.md).
+`tests/test_regressions.py` and the `tests/test_changes_*.py` of each release
+pin every behaviour change since 0.1.0 (see [CHANGELOG.md](CHANGELOG.md));
+the other files of `tests/` are each about one part of the library, and
+[docs/architecture.md](docs/architecture.md) says which.
 
 How the package is put together: [docs/architecture.md](docs/architecture.md).
 

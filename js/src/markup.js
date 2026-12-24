@@ -28,7 +28,7 @@ const ENTITIES = new Map([
 export class MarkupError extends Error {}
 
 /** The name that starts at ``at``, or "". */
-function nameAt(text, at) {
+export function nameAt(text, at) {
   NAME_RE.lastIndex = at;
   return NAME_RE.exec(text)?.[0] ?? "";
 }
@@ -51,7 +51,7 @@ export function trimmed(text) {
  * The tags and the texts of ``text``, in order, as [kind, start, end, name]
  * (see markup.py, tokens).
  */
-export function* tokens(text) {
+export function* tokens(text, declared = false) {
   const size = text.length;
   // The next " and ', looked for again only once they are passed.
   let double = -1;
@@ -78,6 +78,14 @@ export function* tokens(text) {
         end = text.indexOf("]]>", start + 9) + 2;
         if (end < 2) throw new MarkupError("a CDATA section with no end");
         if (end - 2 > start + 9) yield [CDATA, start + 9, end - 2, null];
+      } else if (declared && text.startsWith("<!DOCTYPE", start)) {
+        end = text.indexOf(">", start);
+        const subset = text.indexOf("[", start);
+        if (subset >= 0 && subset < end) {
+          end = text.indexOf("]", start);
+          if (end >= 0) end = text.indexOf(">", end);
+        }
+        if (end < 0) throw new MarkupError("a declaration with no end");
       } else {
         throw new MarkupError("a declaration (<!DOCTYPE)");
       }

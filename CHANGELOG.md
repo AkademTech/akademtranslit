@@ -1,5 +1,138 @@
 # Changelog
 
+## 0.12.0 — 2026-12-24
+
+Workbooks, books, web pages, subtitles and files of translations are converted
+with their format as it is: XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO and JSON,
+beside the DOCX, PPTX, ODT and ODP of 0.11.0. `stems` finds the word of a list
+that a form belongs to. `convert_name` reads the name of a person. Technical
+abbreviations stay in Latin in Cyrillic text (`PDFга`), and `english_spans`
+finds names.
+
+**The rules change:** `RULES_VERSION` is `uz-2026-alphabet+project-2026.12.7`,
+for the abbreviations and names below.
+
+### Changed
+
+- **Technical abbreviations stay as they are, in every direction.** The 73 of a
+  closed list (`PDF`, `HTML`, `XLSX`, `USB`...), in capitals, are kept, and the
+  suffix after one is converted: `PDFga` gives `PDFга`, and not `ПДФга`, and
+  `SSH` stays `SSH` in the 2026 alphabet. So does one part of up to four
+  capitals after it and `/` or a hyphen (`TCP/IP`, `PDF/A`), and 13 names in
+  their own spelling (`Google`, `Wi-Fi`, `GitHub`...). Other abbreviations
+  (`AQSH`, `BMT`) are converted as before. README, "Technical abbreviations and
+  names".
+- **`PDFга` is one word of two alphabets on purpose**: `validate` and
+  `migration_report` check only the suffix of such a word, and of `IIIда`, which
+  were `mixed-script`; `fold_homoglyphs` and `fold=True` leave the abbreviation
+  as it is (`PPTнинг` was `RRTning`).
+- **`to_ascii` loses no letter unseen.** A letter that Uzbek does not have is
+  written as in the key of `normalize` (`Нөкис` → `Nokis`, was `Nkis`), and one of
+  no table (Greek, Chinese) is `?`. `ASCII_SCHEME` and `ASCII_CAPITALS` are the
+  same.
+- **A network path is protected**: `\\SERVER\Papka\fayl`, with `paths`.
+- **`english_spans` finds names and addresses with no small word** (`Limited
+  Liability Company`), by a closed list of 150 words: 68 of the 80 passages of
+  its test set (57 in 0.11.0), and nothing in its 90 Uzbek texts. On 80 texts
+  it had not seen, measured once, when the rule was finished: a passage in 41 of
+  50, whole in 38 (26 and 25 in 0.11.0), and nothing in 30 Uzbek ones. It
+  changes what `skip_english=True` keeps, and so what `convert_document` keeps,
+  where it is on unless you say otherwise.
+- **Documents.** A text box of Word, which is in the file twice, is counted once
+  in the report. The prompts of the placeholders in the masters of an ODP stay,
+  as those of a PPTX do, also in one that LibreOffice made from a PPTX. The
+  workbook of a chart in a DOCX or PPTX is converted with the chart, and is no
+  longer an `embedded-file` warning. A changed part is read once more before it
+  is written: a fault of the library is a `DocumentError`, not a broken file.
+
+### Fixed
+
+- **Exponential time.** From 0.5.0 on, `chilik` repeated right after a Roman
+  numeral (`XXIchilikchilik...`), a protected token (`ChatGPT`, `SpO2`), a term
+  of `Protect` or a word of a `WordList` took twice as long with each repetition,
+  in Python and in JavaScript: 0.04 s for 16 of them, so more than an hour for a
+  word of 200 characters. With the default options it reached `convert` in every
+  direction, `validate`, `to_ascii`, `migration_report` and `suggest_spelling`.
+  It is linear now, and gives the same results. If you read text that others
+  send, update.
+- `suggest_spelling` took cubic time on a very long word (100,000 letters: 20 s
+  and 8 GB). A word more than 40 letters longer than the longest of the list is
+  left out.
+
+### Added
+
+- **`convert_name(name, source="auto", target="latin_2026")`**: the name of a
+  person is not a text. The Russian names of a closed list of 24 beginnings have
+  `Е` in Cyrillic (`Elena` → `Елена`, `Elbek` → `Элбек`), a mark before a word is
+  dropped (`ʻAli` → `Али`), one letter is an initial (`Karimov I` → `Каримов И`),
+  and no table, list or protected span is used. It does not guess, and does not
+  replace the spelling in a passport. README, "The names of people".
+- **XLSX and ODS** in `convert_document`. A text in a workbook is looked up by
+  formulas, filters and lists, so each is converted once and gives the same
+  everywhere; a text in a formula changes when it is, whole, the text of a cell,
+  and `Table[Column]` with its header. Excel is asked to calculate again. What
+  looks for a part of a text, or for the name of a sheet, stays, and three new
+  warnings name it: `formula-text`, `sheet-name`, `kept-text`, with the `sheet`
+  and the `texts`. README, "Workbooks".
+- **EPUB**: the pages, the contents, the title, the description and the language.
+  A book with DRM is refused (`encrypted`).
+- **HTML, SRT, WebVTT, PO, JSON**, when the new argument `format` names one
+  (`TEXT_FORMATS`): what is in a text file is never guessed. All but the words
+  that change stays byte for byte. README, "Books and web pages" and
+  "Subtitles and translations". A text file in another encoding is the new error
+  `not-utf-8`.
+- **`stems(word, words)` and `is_form(word, stem)`**: the words of your list that
+  a word may be a form of (`vazirligining` → `vazirlik`), by a closed grammar of
+  suffixes, in any of the three orthographies. `derived=True` reads the suffixes
+  that make a new word too. The library ships no list. Of the 103,449 words of
+  `evaluation/lexuz-2026-12/`, 64.2 % lead to another of them; of 300 links drawn
+  at random and read by hand, 6 were wrong.
+- **`--keep WORD`** of `convert` and `document` on the command line: a word that
+  stays as it is, such as the name of a company. `document` tells a text file by
+  the end of its name (`.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po`, `.json`).
+
+### Golden
+
+- **Golden diff 0.11.0 → 0.12.0: 3 of 1374 inputs in the fields of
+  conversion**, all to Cyrillic: `c1032` (`ДОИ:` → `DOI:`), `c1066` (`ИСБН` →
+  `ISBN`) and `c1183` (`Гоогле` → `Google`, read from a Latin alphabet that is
+  given); **46 in `to_ascii`**, each with letters that were lost before. `tags`
+  0 / 57, `scripts` 0 / 6. Three fields are new, `convert_name_to_*`. 50 inputs
+  are added, `c1375` to `c1424`, and the files of the earlier releases are made
+  again with them, from their code.
+- The accuracy measured by `tools/evaluate.py` is that of 0.10.0.
+- The CLDR data (`cldr/`) and the inputs of its check do not change:
+  `cldr/tools/check_cldr.py` leaves out the inputs that need a list of words, and
+  the names.
+
+### JavaScript
+
+- All of the above, but for the command line and `suggest_spelling`:
+  `convertName`, `stems` and `isForm` (these two in an entry of their own,
+  `akademtranslit/forms`), and `convertDocument` with the option `format`. Its
+  converted parts, reports and errors are Python's.
+- Gzipped, the main module is 80 KB (73 KB in 0.11.0), what only documents need
+  47 KB (18 KB) and `forms.js` 5 KB. The main module loads neither.
+
+### Development
+
+- The package has 28 files, 572 KB (416 KB in 0.11.0); packed as a wheel is, 194
+  KB (143 KB). New modules: `forms.py`, `parts.py` (from `documents.py`),
+  `spreadsheets.py`, `pages.py`, `texts.py`. `import akademtranslit` loads none
+  of the last four.
+- `tests/test_forms.py`, `test_workbooks.py`, `test_written_parts.py`,
+  `test_pages.py`, `test_texts.py`, `test_names.py` and `test_changes_0_12_0.py`,
+  with their samples, all invented; `program_workbooks.py` makes workbooks in the
+  forms of openpyxl, LibreOffice and Excel. Files of every kind are changed at
+  random, in both languages, and give a result or a `DocumentError`; the changed
+  parts of a document are read again, and have the tags they had. The golden
+  inputs that a DOCX, XLSX, HTML, PO, JSON, SRT or WebVTT can hold are put into
+  one, and come out as `convert` of them.
+- `tools/evaluate_forms.py`; `tools/evaluate_english.py` measures
+  `evaluation/english-2026-12/holdout.tsv` too.
+- CI runs the port on Node 20.12 as well as 24, and macOS once a week.
+- `.gitleaks.toml` allows the name of a golden field in the fixture of options.
+
 ## 0.11.0 — 2026-12-24
 
 Documents: DOCX, PPTX, ODT and ODP are converted with their format as it is,

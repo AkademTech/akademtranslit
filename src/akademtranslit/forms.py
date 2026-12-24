@@ -1,0 +1,518 @@
+"""The forms of a word: which words of a list one word may be a form of (0.12.0).
+
+Uzbek adds suffixes to a stem, one after another and in a fixed order:
+``universitet`` + ``lar`` + ``i`` + ``dan``. :func:`stems` reads a word from
+its end by a closed grammar of those suffixes and gives the words of a list
+that they may follow; :func:`is_form` asks it of two words.
+
+    >>> stems("universitetlari", {"universitet", "kitob"})
+    ['universitet']
+    >>> stems("oʻqiyman", {"oʻqimoq"})
+    ['oʻqimoq']
+    >>> is_form("vazirligining", "vazirlik"), is_form("gulxan", "gul")
+    (True, False)
+
+The caller gives the list: the library ships none. A verb is in it as its
+``-moq`` word (``oʻqimoq``). The result says what the letters allow, not what
+the word means in its text: ``otlar`` is a form of ``ot`` whether it is a
+horse or a noun.
+
+Two levels. By default only the suffixes that change a word are read: the
+plural, the possessives, the cases, the predicate, the comparative, and every
+form of a verb, its voices, participles and nouns of action with them. With
+``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
+``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
+(``xam`` + ``kor``), so they are for linking words, not for checking them.
+
+This is not the search key: :func:`~akademtranslit.normalize` does not read
+suffixes, and nothing here changes it.
+"""
+
+from __future__ import annotations
+
+import unicodedata
+
+from .rules import (
+    CYRILLIC_WORD,
+    LATIN_2026_WORD,
+    O_FORM_WORD,
+    canonicalize_marks,
+    convert_cyrillic_word,
+    latin_2026_word_to_1995,
+    word_class,
+)
+
+__all__ = ["is_form", "stems"]
+
+#: The longest word that is read, in characters: a longer one is a form of
+#: itself only.
+MAX_WORD = 64
+
+# The grammar: a line is a state, then what may follow in it, as
+# suffix>state. a/b is a suffix after a consonant and after a vowel (oʻ is
+# one), "-" where it does not follow; G is k after k, q after q and g after
+# anything else. A name with @ stands for the suffixes of the line of that
+# name. Where the text ends in a state of ENDS, it is a form.
+#
+# The JavaScript port has the same text (js/src/forms.js); a test compares
+# them.
+GRAMMAR = """
+@possessive im/m>Q ing/ng>Q i/si>Q imiz/miz>Q ingiz/ngiz>Q
+@case ning>K ni>K niki>B Ga>C da>D dan>C Gacha>C
+@tail dir>E dirlar>E mi>M Gina>F dek>E day>E chalik>E man>E san>E miz>E
+@person man>S san>S miz>S siz>S
+@past m>S ng>S k>S ngiz>S lar>S mi>E ki>E oq/yoq>E
+@before im/m>MQ ing/ng>MQ i/si>MQ imiz/miz>MQ ingiz/ngiz>MQ
+@voice il/l in/n ish/sh tir/t dir/-
+
+N roq>R rogʻ>L lar>P @possessive @case @tail
+R lar>P @case @tail siz>E
+L @possessive
+P @possessive @case @tail siz>E cha>E
+GI lar>P @possessive @case @tail siz>E cha>E
+VN lar>P @possessive @case @tail siz>E cha>E
+Q @case @tail siz>E cha>E
+K @tail siz>E
+C @tail siz>E oq/yoq>E
+D gi>GI lik>GI lig>L @tail siz>E oq/yoq>E
+B lar>P @case @tail
+F @possessive @case dir>E mi>M
+M man>E san>E miz>E siz>E
+E
+
+U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F
+A lar>P @possessive @case @tail oq/yoq>E
+T gi>GI
+I ki>GI
+J qi>GI
+O oq/yoq>E
+H ki>E
+Y yim>Q ying>Q yimiz>Q yingiz>Q
+X yi>Q
+Z i>Q
+
+1 inchi/nchi>GI ta>2 tacha>E lab>E larcha>E
+2 lar>P @possessive @case @tail
+3 ov>4 ovlon>4 ala>4
+4 @possessive @case @tail
+
+V @voice>W ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W2 ma>G @form mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+G @form
+@form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
+Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
+ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
+AY di>AD digan>PT @person
+AD lar>S mi>E ki>E oq/yoq>E
+DI @past
+SA m>S ng>S k>S ngiz>S lar>S mi>E ki>E gina>E
+SI lar>S mi>E ki>E
+IB @person di>S dilar>S mi>E oq>E
+AR di>DI @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+MQ dan>E
+PR @person lar>S dir>S mi>E ki>E
+PT lik>GI lig>L lar>P @possessive @case @tail siz>E ki>E cha>E
+YP @person ti>YT
+YT lar>S mi>E ki>E
+GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
+GL @possessive>GQ
+GQ cha>E Ga>E Gacha>E
+O2 oq>E
+S mi>E ki>E
+OV v>VN vchi>VN
+DE yil>W yin>W yish>VN
+CG giz>W
+CQ qiz>W
+CK kaz>W
+CY qaz>W
+CI ir>W
+CA ar>W
+CS sat>W
+"""
+
+# With derived=True: what may follow a noun besides, what may follow the nouns
+# of a verb and what a verb makes. N2 is the noun that they make.
+DERIVED = """
+@make lik>N2 lig>L chi>N2 li>N2 siz>N2 chan>N2 chil>N2 mand>N2 simon>N2 iy/viy>N2 dosh>N2 kor>N2 dor>N2 zor>N2 \
+xona>N2 bon>N2 boz>N2 kash>N2 parvar>N2 parast>N2 shunos>N2 furush>N2 noma>N2 goh>N2 la>V lash>V lan>V lo>OV
+N @make cha>N2
+N2 @make cha>N2 roq>R rogʻ>L lar>P @possessive @case @tail
+VN @make
+V Gich>N2 uvchan/->N2
+W Gich>N2 uvchan/->N2
+W2 Gich>N2 uvchan/->N2
+OV vchan>N2
+"""
+
+# The states where a word may end.
+ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS PR PT YT O2 S N2".split())
+
+# --- closed classes: each a list, not a rule -----------------------------------
+#
+# Where a class comes from the counts of evaluation/lexuz-2026-12, the
+# evidence is a spelling found 20 times or more and ten times as often as its
+# rival; every word was read by hand.
+
+#: u, bu, shu, oʻsha: an n before the cases (unga, shunda, bunday).
+PRONOUNS = frozenset(("u", "bu", "shu", "oʻsha"))
+
+#: Nouns whose last vowel goes before a possessive: shahar, shahrim.
+DROPPED = {
+    "bagʻir": "bagʻr", "boʻyin": "boʻyn", "burun": "burn", "egin": "egn", "koʻngil": "koʻngl",
+    "ogʻiz": "ogʻz", "oʻgʻil": "oʻgʻl", "oʻrin": "oʻrn", "qorin": "qorn", "qoʻyin": "qoʻyn",
+    "shahar": "shahr", "singil": "singl", "yarim": "yarm",
+}
+
+#: Words that take y before a possessive: obroʻyim. Those of the first list
+#: take it in the third person too, obroʻyi, and mavzu does not, mavzusi.
+Y_WORDS = frozenset(("parvo", "obroʻ", "mavqe", "avzo"))
+Y_MAVZU = "mavzu"
+
+#: Words that take -i after their vowel too: manbai, nuqtai nazar.
+I_WORDS = frozenset(("manba", "nuqta", "tarjima"))
+
+#: Words of two syllables or more that keep their k or q before a possessive
+#: (huquqi), as a word of one syllable does (haqi) and one that ends in two
+#: consonants (ocherki). Any other changes it: vazirligi, qishlogʻi.
+KEEPS = frozenset(("axloq", "huquq", "idrok", "ishtirok", "ishtiyoq", "ittifoq", "ravnaq"))
+#: Words that a longer one may end in, with the same: texnoparki, eksimbanki.
+KEEPS_END = ("bank", "park", "blok")
+#: Words of one syllable that change it: begi, yoʻgʻi.
+CHANGES = frozenset(("bek", "yoʻq"))
+
+#: Words of time and place that take -gi themselves, and those that take -ki
+#: and -qi.
+GI_WORDS = frozenset((
+    "avval", "bahor", "bugun", "burun", "buyon", "erta", "hafta", "hozir", "ilgari", "indin", "kecha", "kechqurun",
+    "keyin", "kun", "kunduz", "kuz", "oldin", "oqshom", "oxir", "oy", "qadim", "soʻng", "tong", "tun", "yil", "yoz",
+    "yuqori",
+))
+KI_WORDS = frozenset(("chet", "dastlab", "ertalab", "ich", "kech", "ost", "past", "qish", "ust"))
+QI_WORDS = frozenset(("sirt", "tash"))
+
+#: Adverbs that take -oq, -yoq themselves (bilanoq); after a suffix it may
+#: follow any word. (On any bare word it would read quloq as qul + oq.)
+OQ_WORDS = frozenset((
+    "avval", "bilan", "bugun", "darhol", "erta", "hozir", "ilgari", "kecha", "keyin", "oldin",
+))
+#: Predicates that take -ki themselves (maʼlumki), as every finite verb does.
+#: (On any bare word it would read kulki as kul + ki.)
+THAT_WORDS = frozenset(("aniq", "iborat", "joiz", "kerak", "lozim", "maʼlum", "mumkin", "ravshan", "tabiiy", "zarur"))
+
+#: The numerals: beshinchi, beshta, yuztacha, minglab; and those that take
+#: -ov, -ala, without their last vowel (ikkov, uchala).
+NUMERALS = frozenset((
+    "bir", "ikki", "uch", "toʻrt", "besh", "olti", "yetti", "sakkiz", "toʻqqiz", "oʻn", "yigirma", "oʻttiz", "qirq",
+    "ellik", "oltmish", "yetmish", "sakson", "toʻqson", "yuz", "ming", "million", "milliard", "trillion",
+))
+COLLECTIVES = {
+    "ikk": "ikki", "uch": "uch", "toʻrt": "toʻrt", "besh": "besh", "olt": "olti", "yett": "yetti",
+    "sakkiz": "sakkiz", "toʻqqiz": "toʻqqiz", "oʻn": "oʻn",
+}
+#: bir + ta.
+BITTA = "bitta"
+
+#: Verbs with a causative of their own (oʻtkazmoq, tushirmoq, koʻrsatmoq):
+#: the stem and the states of its suffixes.
+CAUSATIVES = {
+    "bit": ("CI", "CK"), "chiq": ("CA",), "kech": ("CI",), "koʻch": ("CI",), "koʻr": ("CS", "CG"), "osh": ("CI",),
+    "oʻch": ("CI",), "oʻt": ("CK",), "pish": ("CI",), "qayt": ("CA",), "qoch": ("CI",), "qot": ("CI",),
+    "tush": ("CI",), "uch": ("CI",), "yet": ("CK",), "yot": ("CQ",), "yur": ("CG",), "yut": ("CY",),
+}
+#: Nouns that end in -moq as the verbs of a list do: tomoq is not to + moq.
+NOUNS_IN_MOQ = frozenset(("barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq"))
+#: demoq and yemoq: deyilgan, yeyish.
+DE_YE = frozenset(("de", "ye"))
+
+#: The particles that are written with a hyphen: sen-chi, oldi-yu.
+HYPHENATED = ("chi", "a", "ya", "ku", "u", "yu", "da")
+
+#: The letters that a noun must have for the diminutive -cha to follow it
+#: (kitobcha; not kul + cha, bar + cha).
+CHA_LETTERS = 4
+
+_VOWELS = "aeiou"
+_TURNED = "\u02bb"
+_MARKS = "\u02bb\u02bc"
+_POSSESSIVES = frozenset(("im", "ing", "i", "imiz", "ingiz"))
+
+_VERB = "moq"
+
+
+def _parse(text: str) -> dict:
+    """``text`` as ``{state: ((after a consonant, after a vowel, next
+    state), ...)}``, the names with ``@`` replaced; the suffixes of two lines
+    of one state are its suffixes."""
+    groups, states = {}, {}
+
+    def read(items):
+        out = []
+        for item in items:
+            name, _, after = item.partition(">")
+            if name.startswith("@"):
+                out.extend((a, b, after or then) for a, b, then in groups[name])
+                continue
+            a, slash, b = name.partition("/")
+            b = b if slash else a
+            out.append((None if a == "-" else a, None if b == "-" else b, after))
+        return tuple(out)
+
+    lines = [line.split() for line in text.split("\n") if line]
+    # The groups first: a state may use one that stands below it.
+    for name, *items in lines:
+        if name.startswith("@"):
+            groups[name] = read(items)
+    for name, *items in lines:
+        if not name.startswith("@"):
+            states[name] = states.get(name, ()) + read(items)
+    return states
+
+
+_STATES: list = []
+
+
+def _states(derived: bool) -> dict:
+    """The table of :data:`GRAMMAR`, or of it and :data:`DERIVED`; both are
+    made at the first call."""
+    if not _STATES:
+        _STATES.extend((_parse(GRAMMAR), _parse(GRAMMAR + DERIVED)))
+    return _STATES[1 if derived else 0]
+
+
+def _key(word: str) -> str:
+    """``word`` as the lists have it: lowercase, NFC, the marks of the
+    library, in ``latin_1995``; each part of a hyphenated word is read in its
+    own orthography."""
+    word = canonicalize_marks(unicodedata.normalize("NFC", word.lower()))
+    return "-".join(_part_key(part) for part in word.split("-"))
+
+
+def _part_key(part: str) -> str:
+    kind = word_class(part)
+    if kind == CYRILLIC_WORD:
+        return convert_cyrillic_word(part)
+    if kind in (LATIN_2026_WORD, O_FORM_WORD):
+        return latin_2026_word_to_1995(part)
+    return part
+
+
+def _letters(word: str) -> int:
+    return sum(ch not in _MARKS for ch in word)
+
+
+def _vowel_at(word: str, end: int) -> bool:
+    """``word[:end]`` ends in a vowel (``oʻ`` is one)."""
+    return word[end - 1:end] in _VOWELS or word[max(0, end - 2):end] == "o" + _TURNED
+
+
+def _softens(head: str) -> bool:
+    """A noun that ends in ``k`` or ``q`` changes it to ``g`` or ``gʻ``
+    before a possessive."""
+    if head in CHANGES:
+        return True
+    last = head[head.rfind("-") + 1:]
+    return (_vowel_at(head, len(head) - 1) and sum(ch in _VOWELS for ch in last) > 1 and last not in KEEPS
+            and not last.endswith(KEEPS_END))
+
+
+class _Reader:
+    """The suffixes of one word: which of its ends a state of the grammar
+    reads. What it has read it does not read again, so the time for a word
+    grows with its length."""
+
+    __slots__ = ("word", "states", "seen")
+
+    def __init__(self, word: str, states: dict) -> None:
+        self.word = word
+        self.states = states
+        self.seen: dict = {}
+
+    def reads(self, at: int, state: str) -> bool:
+        """``word[at:]`` is suffixes, from ``state`` on, that lead to a state
+        where a word may end."""
+        if at == len(self.word):
+            return state in ENDS
+        key = (at, state)
+        found = self.seen.get(key)
+        if found is None:
+            # What ends in k or q here is a suffix (-lik, -roq): it takes a
+            # possessive as -lig, -rogʻ, which have a place of their own.
+            found = self.seen[key] = self.follows(at, state, self.word[at - 1] in "kq")
+        return found
+
+    def follows(self, at: int, state: str, no_possessive: bool = False, no_cha: bool = False) -> bool:
+        """As :meth:`reads`, without the memory: the first suffix after a
+        word may have limits that depend on the word."""
+        word = self.word
+        vowel = _vowel_at(word, at)
+        before = word[at - 1:at]
+        iy = word[max(0, at - 2):at] == "iy"
+        for consonant_spelling, vowel_spelling, after in self.states[state]:
+            piece = vowel_spelling if vowel else consonant_spelling
+            if piece is None:
+                continue
+            if after in ("Q", "GQ", "MQ") and consonant_spelling in _POSSESSIVES:
+                if no_possessive:
+                    continue
+                if iy and piece == "i":  # dohiysi
+                    piece = "si"
+            elif piece[0] == "G":
+                piece = (before if before in "kq" else "g") + piece[1:]
+            elif no_cha and piece == "cha":
+                continue
+            if word.startswith(piece, at) and self.reads(at + len(piece), after):
+                return True
+        return False
+
+
+def _heads(word: str, words, derived: bool, least: int = 0) -> list:
+    """The words of ``words`` that ``word``, a key, is a form of, each as
+    ``(its letters in word, the word)``: the longest first."""
+    found = [(len(word), word)] if word in words else []
+    if len(word) > MAX_WORD:
+        return found
+    reader = _Reader(word, _states(derived))
+    for at in range(len(word) - 1, 0, -1):
+        head = word[:at]
+        if word[at] in _MARKS or _letters(head) < least:
+            continue
+        for stem in _stems_at(reader, head, at, words, derived):
+            found.append((at, stem))
+    if word.startswith(BITTA) and least < 4 and "bir" in words and reader.reads(5, "2"):
+        found.append((5, "bir"))
+    if len(found) < 2:
+        return found
+    # The same word may be found at two places: ending in -moq, it is a word
+    # of its own and the stem of a verb.
+    once, out = set(), []
+    for at, stem in sorted(found, key=lambda item: -item[0]):
+        if stem not in once:
+            once.add(stem)
+            out.append((at, stem))
+    return out
+
+
+def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
+    """The words of ``words`` that end at ``at`` in the word of ``reader``,
+    as ``head`` or in the spelling that a suffix gives them."""
+    if head in words and _noun(reader, head, at, derived):
+        yield head
+    last = head[-1]
+    if last == "g" or last == _TURNED and head[-2:-1] == "g":  # vazirligi, qishlogʻi
+        whole = head[:-1] + "k" if last == "g" else head[:-2] + "q"
+        if whole in words and _softens(whole) and reader.reads(at, "L"):
+            yield whole
+    for whole, short in DROPPED.items():  # shahri
+        if head == short and whole in words and reader.reads(at, "L"):
+            yield whole
+    if head in COLLECTIVES and COLLECTIVES[head] in words and reader.reads(at, "3"):  # ikkov
+        yield COLLECTIVES[head]
+    if _letters(head) < 2:
+        return
+    stem = head + _VERB
+    if stem in words and stem not in NOUNS_IN_MOQ and _verb(reader, head, at):
+        yield stem
+    if reader.word.startswith("v", at) and last in "ou":  # saylovchi, oʻquvchi
+        stem = head[:-1] + ("a" if last == "o" else "i") + _VERB
+        if stem in words and reader.reads(at, "OV"):
+            yield stem
+
+
+def _noun(reader: _Reader, head: str, at: int, derived: bool) -> bool:
+    if head in PRONOUNS:
+        return reader.reads(at, "U")
+    letters = _letters(head)
+    if letters < 2 or letters == 2 and head[0] not in _VOWELS:
+        return False  # ha + m, ta + yoq; not ot + lar
+    word = reader.word
+    if head.endswith("ni") and word.startswith("ng", at):
+        return False  # -ning is one suffix: kitobning is not kitobni + ng
+    if head.endswith("ll") and word.startswith("ar", at) and reader.reads(at + 2, "P"):  # metallar
+        return True
+    if head.endswith("da") and word.startswith("gi", at) and reader.reads(at, "D"):  # haqidagi
+        return True
+    for name, state in _CLASSES:
+        if head in name and reader.reads(at, state):
+            return True
+    if head in DROPPED or head in Y_WORDS or head[-1] in "kq" and _softens(head):
+        return reader.follows(at, "N", no_possessive=True, no_cha=letters < CHA_LETTERS)
+    return reader.follows(at, "N", no_cha=letters < CHA_LETTERS)
+
+
+# The closed classes that add suffixes, with the state of each.
+_CLASSES = (
+    (GI_WORDS, "T"),
+    (KI_WORDS, "I"),
+    (QI_WORDS, "J"),
+    (OQ_WORDS, "O"),
+    (THAT_WORDS, "H"),
+    (NUMERALS, "1"),
+    (Y_WORDS, "X"),
+    (Y_WORDS | {Y_MAVZU}, "Y"),
+    (I_WORDS, "Z"),
+)
+
+
+def _verb(reader: _Reader, head: str, at: int) -> bool:
+    if head in DE_YE and reader.reads(at, "DE"):
+        return True
+    for state in CAUSATIVES.get(head, ()):
+        if reader.reads(at, state):
+            return True
+    # Without the memory: a verb in -k takes -ib as it is (chiqib).
+    return reader.follows(at, "V")
+
+
+def _checked(word, name: str) -> str:
+    if not isinstance(word, str):
+        raise TypeError(f"{name} must be a str, not {type(word).__name__}")
+    return _key(word)
+
+
+def stems(word: str, words, *, derived: bool = False) -> list:
+    """The words of ``words`` that ``word`` may be a form of, the longest
+    stem first; ``word`` itself, if ``words`` has it, comes before them.
+
+    ``words`` is anything that answers ``in``: a
+    :class:`~akademtranslit.WordList`, a set, a dict. Its words are in
+    lowercase ``latin_1995`` with the marks of the library
+    (:func:`~akademtranslit.spelling.normalize_word`), a verb as its ``-moq``
+    word. ``word`` may be in any of the three orthographies.
+
+    >>> words = {"kitob", "vazirlik", "shahar", "saylamoq", "metall", "yozmoq", "aql"}
+    >>> stems("Китобларимиздан", words), stems("vazirligi", words), stems("şahrimiz", words)
+    (['kitob'], ['vazirlik'], ['shahar'])
+    >>> stems("saylovchilarning", words), stems("metallar", words), stems("yozilmagan", words)
+    (['saylamoq'], ['metall'], ['yozmoq'])
+    >>> stems("ishlar", {"ish", "ishlamoq"})
+    ['ishlamoq', 'ish']
+    >>> stems("aqlli", words), stems("aqlli", words, derived=True)
+    ([], ['aql'])
+
+    A particle written with a hyphen is left out (``keldi-ku``); one that the
+    rules write with a hyphen is not read without it. A word of more than
+    :data:`MAX_WORD` characters is a form of itself only.
+    """
+    key = _checked(word, "word")
+    if isinstance(words, str) or not hasattr(words, "__contains__"):
+        raise TypeError(f"words must be a collection of words, not {type(words).__name__}")
+    out = [stem for _, stem in _heads(key, words, derived)]
+    head, hyphen, particle = key.rpartition("-")
+    if hyphen and particle in HYPHENATED:
+        out.extend(stem for _, stem in _heads(head, words, derived) if stem not in out)
+    return out
+
+
+def is_form(word: str, stem: str, *, derived: bool = False) -> bool:
+    """``word`` may be a form of ``stem``: of itself, too. Both may be in any
+    of the three orthographies; a verb is given as its ``-moq`` word.
+
+    >>> is_form("universitetlarida", "университет"), is_form("yozdim", "yozmoq")
+    (True, True)
+    >>> is_form("otash", "ot"), is_form("boshqa", "bosh"), is_form("kulcha", "kul")
+    (False, False, False)
+    """
+    key = _checked(stem, "stem")
+    return key in stems(word, {key}, derived=derived)

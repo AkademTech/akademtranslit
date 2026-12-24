@@ -45,7 +45,8 @@ The kinds:
     printf directives (``%s``, ``%d``, ``%1$s``, ``%(name)s``) not right after
     a letter or digit, so ``50%dan`` stays text, and ``{{ ... }}``.
 ``path``
-    Starts with ``/``, ``./``, ``../``, ``~/`` or a drive such as ``C:\\`` at
+    Starts with ``/``, ``./``, ``../``, ``~/``, a drive such as ``C:\\`` or
+    the name of a server between backslashes, ``\\\\SERVER\\`` (0.12.0), at
     the start of the text or after whitespace, an opening bracket or a quote,
     and runs to the next whitespace (trailing punctuation as for a URL); or a
     file name with one of a fixed list of extensions (``hisobot.docx``).
@@ -83,9 +84,11 @@ A token is split only where the split is plain: before all the lowercase
 letters at its end, when what is left ends in a digit (``SpO2`` + ``dagi``,
 ``SpO2`` + ``i``) or in two capitals, a capital after a capital or a digit
 (``ChatGPT`` + ``da``, ``iOS`` + ``da``, ``3D`` + ``da``), and is still a
-token. Any other token is whole, its suffix too, as before 0.5.0:
-``iPhoneni``, ``YouTubeda``, ``eLearning``, ``eKundalik``, ``PhDga``,
-``mmHgga``, ``WiFida``. A term is followed by its suffix up to the end of
+token; and after a name of
+:data:`~akademtranslit.tables.TECHNICAL_NAMES` (``GitHub`` + ``da``,
+``WiFi`` + ``da``; 0.12.0). Any other token is whole, its suffix too, as
+before 0.5.0: ``iPhoneni``, ``YouTubeda``, ``eLearning``, ``eKundalik``,
+``PhDga``, ``mmHgga``. A term is followed by its suffix up to the end of
 the word, and the word is not the term's otherwise; a suffix of one letter
 (``i``) follows a term only after a digit or a capital ``A``-``Z`` that
 does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). With
@@ -108,7 +111,7 @@ from __future__ import annotations
 import re
 
 from .rules import STEM_SUFFIXES
-from .tables import APOSTROPHE_VARIANTS
+from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES
 
 URL = "url"
 EMAIL = "email"
@@ -647,8 +650,9 @@ _PRINTF = _Pattern(
     PLACEHOLDER,
 )
 
+# The last start is a network path, \\SERVER\, with a name between (0.12.0).
 _PATH = _Pattern(
-    r"(?<![^\s(\[{\"'«“‘„])(?:\.{1,2}/|~/|/|[A-Za-z]:\\)(?P<tail>\S+)",
+    r"(?<![^\s(\[{\"'«“‘„])(?:\.{1,2}/|~/|/|[A-Za-z]:\\|\\\\[\w.?$-]+\\)(?P<tail>\S+)",
     PATH,
 )
 
@@ -732,6 +736,7 @@ _ASCII_LOWER = frozenset("abcdefghijklmnopqrstuvwxyz")
 _ASCII_UPPER = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 _ASCII_DIGITS = frozenset("0123456789")
 _L_RE = re.compile(_L)
+_NAME_RE = re.compile("|".join(name for name in TECHNICAL_NAMES if name.isalpha()))
 
 
 def _suffix_after(text: str, head_end: int, end: int) -> bool:
@@ -758,8 +763,13 @@ def _token_head(chunk: str) -> int:
     what is left ends in a digit or in a capital after a capital or a digit,
     and is still a token: ``SpO2dagi`` is ``SpO2`` and ``dagi``,
     ``ChatGPTda`` ``ChatGPT`` and ``da``, ``3Dda`` ``3D`` and ``da``.
-    ``iPhoneni``, ``eLearning``, ``PhDga`` and ``WiFida`` are whole."""
+    ``iPhoneni``, ``eLearning`` and ``PhDga`` are whole. A name of
+    :data:`~akademtranslit.tables.TECHNICAL_NAMES` is protected without its
+    suffix too (0.12.0): ``GitHubda`` is ``GitHub`` and ``da``."""
     n = len(chunk)
+    name = _NAME_RE.match(chunk)
+    if name is not None and STEM_SUFFIXES.fullmatch(chunk, name.end()) is not None:
+        return name.end()
     cut = n
     while cut > 0 and chunk[cut - 1] in _ASCII_LOWER:
         cut -= 1

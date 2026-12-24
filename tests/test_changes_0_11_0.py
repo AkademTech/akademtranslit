@@ -81,8 +81,9 @@ ENGLISH = [
     ("The old house", []),
     ("From the house", ["From the house"]),
     ("University of Cambridge", ["University of Cambridge"]),
-    ("Union of Teachers", []),
-    ("Limited Liability Company", []),
+    ("Digital Games", []),
+    ("Union of Teachers", ["Union of Teachers"]),  # 0.12.0, and the next: words of names
+    ("Limited Liability Company", ["Limited Liability Company"]),
     # In capitals; a word in capitals among others is an abbreviation.
     ("THE HISTORY OF THE CITY", ["THE HISTORY OF THE CITY"]),
     ("THE HISTORY OF QASHQADARYO", []),
@@ -145,10 +146,10 @@ def test_the_evaluation_set():
     """The numbers of evaluation/english-2026-12/README.md, README and docs."""
     result = evaluate_english.measure(ROWS)
     assert sum(result["counts"].values()) == 170
-    assert (sum(result["found"].values()), sum(result["counts"].values()) - result["counts"]["uz"]) == (57, 80)
+    assert (sum(result["found"].values()), sum(result["counts"].values()) - result["counts"]["uz"]) == (68, 80)  # 57 before 0.12.0
     assert result["found"] == {
-        "en-abstract": 19, "en-name": 9, "en-address": 3, "en-reference": 3, "en-title": 10, "en-sentence": 5,
-        "en-quote": 8,
+        "en-abstract": 19, "en-name": 14, "en-address": 6, "en-reference": 3, "en-title": 11, "en-sentence": 6,
+        "en-quote": 9,
     }
     assert result["false"] == {"uz": 0, "en-quote": 0}
 
@@ -243,7 +244,7 @@ def test_the_reason():
     assert all(w.result == w.source and w.confidence == "certain" and w.alternatives == () for w in skipped)
 
 
-def test_short_names_are_kept_with_terms():
+def test_names_in_an_uzbek_sentence_are_kept_with_terms():
     text = "Limited Liability Company nomi"
     assert found(text) == []
     protect = Protect(terms=["Limited Liability Company"])
@@ -309,4 +310,4 @@ def test_golden_0_11_0_is_0_10_0():
 
 def test_the_readme_of_the_set_has_the_numbers():
     text = (REPO / "evaluation" / "english-2026-12" / "README.md").read_text(encoding="utf-8")
-    assert re.search(r"\| English passages found \| 57 of 80 \(71 %\) \|", text)
+    assert re.search(r"\| English passages found \| 68 of 80 \(85 %\) \|", text)

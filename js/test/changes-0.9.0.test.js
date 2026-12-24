@@ -450,9 +450,9 @@ test("D: skipRussian", () => {
     }
   }
   // The passages do not count for auto.
-  const mixed = "Мы ещё не закончили работу. Google Kanal";
+  const mixed = "Мы ещё не закончили работу. Telegram Kanal";
   assert.equal(convert(mixed, "auto", CYRILLIC), mixed);
-  assert.equal(convert(mixed, "auto", CYRILLIC, { skipRussian: true }), "Мы ещё не закончили работу. Гоогле Канал");
+  assert.equal(convert(mixed, "auto", CYRILLIC, { skipRussian: true }), "Мы ещё не закончили работу. Телеграм Канал");
   for (const bad of [null, 1, "yes"]) {
     assert.throws(() => convert("a", "auto", LATIN_2026, { skipRussian: bad }), TypeError);
     assert.throws(() => toLatin("a", LATIN_2026, { skipRussian: bad }), TypeError);

@@ -11,7 +11,7 @@
 /**
  * A file that convertDocument() does not convert. ``code`` says why:
  * "not-a-document", "old-format", "encrypted", "unsupported-format",
- * "damaged" or "too-large" (see archive.py, DocumentError).
+ * "damaged", "not-utf-8" or "too-large" (see archive.py, DocumentError).
  */
 export class DocumentError extends RangeError {
   constructor(code, message) {
@@ -94,11 +94,11 @@ export function readArchive(data, maxUnpacked) {
   if (signature === OLE) {
     throw new DocumentError(
       "old-format",
-      "an OLE file: an old .doc or .ppt, or a document with a password; save it as DOCX or PPTX",
+      "an OLE file: an old .doc, .xls or .ppt, or a document with a password; save it as DOCX, XLSX or PPTX",
     );
   }
   if (signature !== LOCAL && signature !== END) {
-    throw new DocumentError("not-a-document", "not a DOCX, PPTX, ODT or ODP file");
+    throw new DocumentError("not-a-document", "not a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB file");
   }
   const end = endRecord(data);
   const [count, length, first] = [u16(data, end + 10), u32(data, end + 12), u32(data, end + 16)];

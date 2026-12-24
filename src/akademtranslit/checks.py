@@ -29,8 +29,10 @@ from .rules import (
     LATIN_1995_WORD,
     LATIN_2026_WORD,
     O_FORM_WORD,
+    _REACH,
     _words,
     canonicalize_marks,
+    kept_and_suffix,
     word_class,
 )
 from .scripts import _fold_word
@@ -114,8 +116,9 @@ _CANONICAL_MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _S_TUTUQ_H = "s" + TUTUQ + "h"
 
 
-def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=False) -> str:
-    """``convert(text, source, target, protect=False, lexicon=lexicon)``. A
+def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=False, before="") -> str:
+    """``convert(text, source, target, protect=False, lexicon=lexicon)``, of a
+    word with ``before``, the end of what comes before it (0.12.0). A
     word with a letter that Uzbek Latin does not have (``c``, ``w``, ``ó``...;
     :func:`~akademtranslit.rules.foreign_word`) is kept as it is only with
     ``keep_foreign``, as
@@ -125,7 +128,7 @@ def _convert(text: str, source: str, target: str, lexicon=False, keep_foreign=Fa
     # The package imports this module, so it is looked up when called.
     from . import _convert_text
 
-    return _convert_text(text, source, target, _settings(False), _lexicon(lexicon), keep_foreign)
+    return _convert_text(text, source, target, _settings(False), _lexicon(lexicon), keep_foreign, before=before)
 
 
 def validate(text: str, orthography: str, *, protect=True, lexicon=True, codes=None) -> list:
@@ -175,8 +178,13 @@ def validate(text: str, orthography: str, *, protect=True, lexicon=True, codes=N
       ``"latin-2026-word"``: a word with ``ş ç ğ ö`` or another form of
       them; the suggestion is the word in Cyrillic.
 
-    Other Latin words (``Google``) are not findings. In ``latin_1995`` and
-    ``latin_2026`` text, after ``"mixed-script"``:
+    Other Latin words (``Google``) are not findings. Of a word that
+    :func:`~akademtranslit.convert` keeps the start of -- an abbreviation or
+    a name of the lists, or a Roman numeral, before a suffix -- only the
+    suffix is checked (0.12.0): ``PDFга`` and ``IIIда`` are no findings in
+    ``cyrillic`` text, and are ``"cyrillic-word"`` in Latin text; ``SSH`` has
+    no ``"digraph"``. In ``latin_1995`` and ``latin_2026`` text, after
+    ``"mixed-script"``:
 
     * ``"cyrillic-word"``: a Cyrillic word, converted;
     * ``"latin-1995-word"`` (2026 text): ``oʻ``, ``gʻ`` or ``sʼh``;
@@ -253,7 +261,7 @@ def _validate(text: str, orthography: str, protect, lexicon, codes) -> list:
         found.extend((a + i, a + j, DECOMPOSED, composed) for i, j, composed in _decomposed(piece))
         # A quote that closes a word after o or g, in Latin text (0.8.0).
         for match in _words(piece, closing=orthography != CYRILLIC):
-            finding = _check_word(match.group(), orthography, lexicon)
+            finding = _check_word(match.group(), orthography, lexicon, _before(text, a + match.start()))
             if finding is not None:
                 found.append((a + match.start(), a + match.end()) + finding)
     found.sort(key=lambda finding: finding[:3])
@@ -335,14 +343,15 @@ def migration_report(text: str, *, protect=True) -> dict:
             if _only_marks(word):
                 continue
             words += 1
-            new = _convert(word, LATIN_1995, LATIN_2026, keep_foreign=True)
-            old = _convert(word, LATIN_1995, LATIN_1995, keep_foreign=True)
+            start, end = a + match.start(), a + match.end()
+            before = _before(text, start)
+            new = _convert(word, LATIN_1995, LATIN_2026, keep_foreign=True, before=before)
+            old = _convert(word, LATIN_1995, LATIN_1995, keep_foreign=True, before=before)
             if new != old:
                 changed += 1
-            start, end = a + match.start(), a + match.end()
             if (start, end) in found:
                 continue
-            again = _convert(new, LATIN_2026, LATIN_1995, keep_foreign=True)
+            again = _convert(new, LATIN_2026, LATIN_1995, keep_foreign=True, before=before)
             if again != old:
                 check.append((start, end, ROUND_TRIP, again))
             elif _S_TUTUQ_H in canonicalize_marks(word.lower()):
@@ -378,14 +387,27 @@ def _only_marks(word: str) -> bool:
     return all(ch in _MARKS for ch in word)
 
 
-def _check_word(word: str, orthography: str, lexicon=False):
+def _before(text: str, start: int) -> str:
+    """The end of ``text[:start]``, as much of it as the rule for a part
+    beside an abbreviation reads (:func:`~akademtranslit.rules.technical_abbreviation`)."""
+    return text[max(start - _REACH, 0):start]
+
+
+def _check_word(word: str, orthography: str, lexicon=False, before: str = ""):
     """``(code, suggestion)`` for one word, or ``None``. ``lexicon`` is the
-    argument of :func:`validate`, for the suggestion in Cyrillic."""
+    argument of :func:`validate`, for the suggestion in Cyrillic; ``before``
+    is the end of what comes before the word."""
     if _only_marks(word):
         return None
     kind = word_class(word)
+    script = orthography
+    if orthography == CYRILLIC:
+        script = LATIN_2026 if kind in (LATIN_2026_WORD, O_FORM_WORD) else LATIN_1995
+    kept = kept_and_suffix(word, script, word, len(word), before)
+    if kept is not None:
+        return _check_suffix(word, *kept, orthography, lexicon, before)
     if kind == CYRILLIC_WORD and any(_is_latin_letter(ch) for ch in word):
-        folded = _fold_word(word)
+        folded = _fold_word(word, before)
         return MIXED_SCRIPT, (folded if folded != word else None)
     if orthography == CYRILLIC:
         if kind not in (LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD):
@@ -430,3 +452,26 @@ def _check_word(word: str, orthography: str, lexicon=False):
         # U+212A KELVIN SIGN.
         return DECOMPOSED, suggestion
     return None
+
+
+def _check_suffix(word: str, kept: str, suffix: str, orthography: str, lexicon, before: str):
+    """:func:`_check_word` of a word that conversion keeps, or keeps the
+    start of (0.12.0): ``kept`` is that part, with its marks as conversion
+    writes them, and only ``suffix`` is a word to check. So ``SSH`` is no
+    ``digraph``, and ``PDFга`` is what conversion writes in Cyrillic text, and
+    has a Cyrillic suffix in Latin text."""
+    if orthography == LATIN_2026:
+        kept = kept.replace(TURNED_COMMA, TUTUQ)
+    part = word[:len(word) - len(suffix)]
+    if suffix:
+        finding = _check_word(suffix, orthography, lexicon)
+        if finding is not None:
+            code, suggestion = finding
+            if code == MIXED_SCRIPT:
+                folded = _fold_word(word, before)
+                return code, (folded if folded != word else None)
+            return code, (part if orthography == CYRILLIC else kept) + suggestion
+    if part == kept or orthography == CYRILLIC:
+        return None
+    changed = {ch for ch, new in zip(part, kept) if ch != new}
+    return (WRONG_MARK if changed & _CANONICAL_MARKS else MARK_FORM), kept + suffix

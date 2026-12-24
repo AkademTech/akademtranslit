@@ -116,10 +116,15 @@ from .tables import (
     LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
+    LATIN_2026,
     LATIN_2026_ALPHABET,
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
+    RUSSIAN_E_NAMES,
+    RUSSIAN_E_SPELLINGS,
+    TECHNICAL_ABBREVIATIONS,
+    TECHNICAL_NAMES,
     TS_LOANWORD_STEMS,
     TURNED_COMMA,
     TUTUQ,
@@ -914,8 +919,10 @@ _LATIN_MONTHS_WITH_YA = (("sentabr", 4), ("oktabr", 3))
 #: stem marked to take suffixes only is found in a word only when the rest of
 #: the word matches it (``sex`` in ``sexlar``, not in ``sexrli``). Not a
 #: grammar of Uzbek: the suffixes of the nouns that the table holds.
+#: ``chilik`` is ``chi`` and ``lik``: as one of the group too, a run of n of
+#: them was read in 2**n ways before the match failed (0.12.0).
 STEM_SUFFIXES = re.compile(
-    "(?:lik|ligi|li|siz|chi|chilik|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+    "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
     "(?:lar)?"
     "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?"
     "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
@@ -1352,6 +1359,232 @@ def roman_numeral_suffix(word: str):
     if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:
         return None
     return m.group(1), m.group(2)
+
+
+# --- the names of people ----------------------------------------------------------
+#
+# What akademtranslit.convert_name does as convert does not (0.12.0).
+
+
+def name_words(text: str, closing: bool):
+    """The words of a name: ``(between, match)`` for each, where ``between``
+    is the text since the word before, and at the end ``(rest, None)``.
+
+    They are the words of :func:`_words`, without the marks right before a
+    word: no Uzbek name begins with one (``ʻAli`` is ``Ali``). Marks after a
+    letter or a digit are inside a word and stay. When the marks are the
+    quotes that open around one word, those that close it go too: ``'Ali'``.
+    """
+    last = 0
+    for match in _words(text, closing=closing):
+        start, end = match.start(), match.end()
+        if all(ch in _MARKS for ch in match.group()):
+            continue
+        first = start
+        while first > last and text[first - 1] in _MARKS:
+            first -= 1
+        if first and text[first - 1] not in _MARKS and text[first - 1].isalnum():
+            first = start
+        yield text[last:first], match
+        last = end
+        for mark in reversed(text[first:start]):
+            if last == len(text) or text[last] not in QUOTE_PAIRS.get(mark, mark):
+                break
+            last += 1
+    yield text[last:], None
+
+
+def name_word_to_cyrillic(word: str) -> str:
+    """:func:`latin_1995_word_to_cyrillic` for a word of a name: one that
+    begins as a Russian name of :data:`~akademtranslit.tables.RUSSIAN_E_NAMES`
+    has ``е``, not ``э``, there and after another ``е`` (``Eliseev`` ->
+    ``Елисеев``). With ``y`` before it (``Yeliseev``) it is the same name."""
+    cyrillic = latin_1995_word_to_cyrillic(word)
+    if not word.startswith(RUSSIAN_E_NAMES, 1 if word.startswith("ye") else 0):
+        return cyrillic
+    cyrillic = ("е" + cyrillic[1:]).replace("еэ", "ее")
+    for by_letters, spelling in RUSSIAN_E_SPELLINGS:
+        if cyrillic.startswith(by_letters):
+            return spelling + cyrillic[len(by_letters):]
+    return cyrillic
+
+
+def name_numeral(word: str):
+    """``(numeral, suffix)`` when ``word`` is a Roman numeral in a name, alone
+    (``Karimov II``; the suffix is ``""``) or with an Uzbek suffix
+    (:func:`roman_numeral_suffix`); ``None`` otherwise. It has two letters or
+    more, ``I``, ``V`` and ``X`` only: one letter is an initial, and ``LI``,
+    ``DI`` and ``MIX`` in capitals are names."""
+    if len(word) > 1 and _ROMAN_ONE_LETTER.issuperset(word) and is_roman_numeral(word):
+        return word, ""
+    return roman_numeral_suffix(word)
+
+
+# A word that begins with one of TECHNICAL_ABBREVIATIONS, the longest first
+# (DOCX before DOC), the marks after it, and the rest of the word.
+_TECHNICAL = frozenset(TECHNICAL_ABBREVIATIONS)
+
+
+def _any_of(names) -> str:
+    return "(?:" + "|".join(sorted(names, key=lambda name: (-len(name), name))) + ")"
+
+
+_TECHNICAL_RE = re.compile(
+    "(" + _any_of(name for name in _TECHNICAL if name.isalpha()) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL
+)
+# MP3 and MP4: a digit ends the word, so the word is MP, and the digits follow it.
+_TECHNICAL_BEFORE_DIGITS = frozenset(name.rstrip("0123456789") for name in _TECHNICAL if not name.isalpha())
+_DIGITS_RE = re.compile("[0-9]+")
+# In capitals with a suffix in capitals, these are Uzbek words too: ROMLAR, RAMI.
+_TECHNICAL_OR_UZBEK = ("ROM", "RAM")
+
+# The same for TECHNICAL_NAMES of one word. Wi-Fi is two: Fi is one only after
+# Wi and a hyphen.
+_NAME_RE = re.compile(
+    "(" + _any_of(name for name in TECHNICAL_NAMES if name.isalpha()) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL
+)
+_NAME_ENDS = {name.partition("-")[2]: name.partition("-")[0] for name in TECHNICAL_NAMES if "-" in name}
+_NAME_END_RE = re.compile("(" + _any_of(_NAME_ENDS) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
+
+# A part in capitals beside an abbreviation (TCP/IP, PDF/A), of at most four
+# letters; before a suffix in lowercase, of two or more: PDF-Ali has a name.
+_PART_RE = re.compile("[A-Z]{1,4}")
+_PART_WITH_SUFFIX_RE = re.compile("([A-Z]{2,4})(" + _APOS_CLASS + "*)(.+)", re.DOTALL)
+
+# What joins the two, and the text before the part: a whole word that is one
+# of the list. The reach is one character more than the longest of them and
+# the joint, so that what comes before it is seen too.
+_HYPHENS = "-\N{HYPHEN}\N{NON-BREAKING HYPHEN}"
+_JOINTS = frozenset("/" + _HYPHENS)
+_NOT_IN_A_WORD = "(?:^|[^\\w" + re.escape("".join(APOSTROPHE_VARIANTS)) + "])"
+_AFTER_TECHNICAL_RE = re.compile(_NOT_IN_A_WORD + _any_of(_TECHNICAL) + "[/" + _HYPHENS[1:] + "-]\\Z")
+_AFTER_NAME_RE = {
+    end: re.compile(_NOT_IN_A_WORD + first + "[" + _HYPHENS[1:] + "-]\\Z") for end, first in _NAME_ENDS.items()
+}
+_REACH = max(map(len, _TECHNICAL)) + 2
+
+
+def _with_marks(kept: str, marks: str) -> str:
+    """``kept`` and the marks after it, as :func:`canonicalize_marks` writes them."""
+    return kept + canonicalize_marks(kept.lower() + marks)[len(kept):] if marks else kept
+
+
+def _is_suffix(suffix: str, script: str) -> bool:
+    """True if :data:`STEM_SUFFIXES` matches the whole of ``suffix``, in
+    either alphabet; its case is not looked at."""
+    lower = canonicalize_marks(suffix.lower())
+    if any(CYRILLIC_FIRST <= ord(ch) <= CYRILLIC_LAST for ch in lower):
+        lower = convert_cyrillic_word(lower)
+    elif script == LATIN_2026:
+        lower = latin_2026_word_to_1995(lower)
+    return STEM_SUFFIXES.fullmatch(lower) is not None
+
+
+def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0, before: str = ""):
+    """``(kept, suffix)`` when conversion keeps ``word``, read in ``script``,
+    or the start of it, as it is: one of
+    :data:`~akademtranslit.tables.TECHNICAL_ABBREVIATIONS` or
+    :data:`~akademtranslit.tables.TECHNICAL_NAMES`, alone or with a suffix
+    after it, or a part beside an abbreviation; ``None`` otherwise (0.12.0).
+    ``word`` is the end of ``text[:end]``; what follows it is read for
+    ``MP3`` and ``MP4``, and what comes before it, in ``text`` and before
+    that in ``before``, for ``TCP/IP`` and ``Wi-Fi``.
+
+    Every direction keeps the abbreviation and converts the suffix:
+    ``PDFga`` -> ``PDFга`` and back, and ``SSHda`` stays in the 2026
+    alphabet, where the rules would write ``SŞda``. The parts of a word that
+    a hyphen joins are words of their own (``PDF-fayl`` -> ``PDF-файл``). The
+    abbreviation is in capitals. The suffix, in either alphabet, is
+
+    * any lowercase letters (``PDFlashtirish`` -> ``PDFлаштириш``), but for a
+      lone ``s``, the English plural, which stays (``APIs``); or
+    * capitals that :data:`STEM_SUFFIXES` matches whole, in a heading in
+      capitals (``PDFLARGA`` -> ``PDFЛАРГА``), but not after ``ROM`` and
+      ``RAM``, which are then Uzbek words (``ROMLAR`` -> ``РОМЛАР``).
+
+    A name is in the spelling of the list, and its suffix is one that
+    :data:`STEM_SUFFIXES` matches whole, in lowercase: ``Googleda`` ->
+    ``Googleда``, but ``Bingo`` -> ``Бинго``.
+
+    After an abbreviation of the list and ``/`` or a hyphen, a part of one to
+    four Latin capitals (``A``-``Z``) stays too: ``TCP/IP``, ``PDF/A``,
+    ``USB-A``; so do two to four of them before a suffix as after a name
+    (``TCP/IPda`` -> ``TCP/IPда``). The abbreviation is the whole of the part
+    before, and only the next part counts: ``TCP/IP/IT`` -> ``TCP/IP/ИТ``. An
+    Uzbek word of four letters or fewer, in capitals, is not told from such a
+    part: ``PDF-FAYL`` stays, a known limit.
+
+    A mark before the suffix stays, as :func:`canonicalize_marks` writes it:
+    ``PDF'ga`` -> ``PDFʼга`` (``ʻ`` after a ``G``), as in Latin.
+    Anything else after the abbreviation makes it another word, which the
+    rules convert (``PDFGen``, ``RAMAZON``). ``ROM`` alone in a heading is
+    the abbreviation, not ``rom``: a known limit.
+    """
+    if not "A" <= word[:1] <= "Z":
+        return None
+    if word[:3].isupper():
+        if word in _TECHNICAL_BEFORE_DIGITS:
+            digits = _DIGITS_RE.match(text, end)
+            if digits is not None and word + digits.group() in _TECHNICAL:
+                return word, ""
+        m = _TECHNICAL_RE.fullmatch(word)
+        if m is not None:
+            kept, marks, suffix = m.groups()
+            if suffix == "s":
+                return word, ""
+            if not suffix or suffix.islower():
+                return _with_marks(kept, marks), suffix
+            if suffix.isupper() and not kept.startswith(_TECHNICAL_OR_UZBEK) and _is_suffix(suffix, script):
+                return _with_marks(kept, marks), suffix
+    else:
+        m = _NAME_RE.fullmatch(word)
+        if m is not None:
+            return _name_and_suffix(m, script)
+    # What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
+    start = max(end - len(word), 0)
+    if (text[start - 1] if start else before[-1:]) not in _JOINTS:
+        return None
+    left = (before + text[max(start - _REACH, 0):start])[-_REACH:]
+    m = _NAME_END_RE.fullmatch(word)
+    if m is not None and _AFTER_NAME_RE[m.group(1)].search(left) is not None:
+        return _name_and_suffix(m, script)
+    whole = _PART_RE.fullmatch(word) is not None
+    m = None if whole else _PART_WITH_SUFFIX_RE.fullmatch(word)
+    if not (whole or m is not None) or _AFTER_TECHNICAL_RE.search(left) is None:
+        return None
+    return (word, "") if whole else _name_and_suffix(m, script)
+
+
+def _name_and_suffix(m, script: str):
+    """``(kept, suffix)`` of a match of a name, the marks after it and the
+    rest of the word, or ``None`` if the rest is no suffix in lowercase."""
+    kept, marks, suffix = m.groups()
+    if suffix and not (suffix.islower() and _is_suffix(suffix, script)):
+        return None
+    return _with_marks(kept, marks), suffix
+
+
+# A Roman numeral as roman_numeral_suffix reads it, and the letters after it.
+_ROMAN_AND_LETTERS_RE = re.compile("([IVX]{2,})([^\\W\\d_]+)")
+
+
+def kept_and_suffix(word: str, script: str, text: str = "", end: int = 0, before: str = ""):
+    """:func:`technical_abbreviation` of ``word``, or the numeral and the
+    Cyrillic suffix of a word such as ``IIIда``, which conversion to Cyrillic
+    writes too (:func:`roman_numeral_suffix`); ``None`` otherwise (0.12.0).
+    :func:`~akademtranslit.fold_homoglyphs` and
+    :func:`~akademtranslit.validate` read the two parts of such a word on
+    their own: that they are in two alphabets is no slip."""
+    found = technical_abbreviation(word, script, text, end, before)
+    if found is not None:
+        return found
+    m = _ROMAN_AND_LETTERS_RE.fullmatch(word)
+    if m is None or not is_roman_numeral(m.group(1)):
+        return None
+    numeral, suffix = m.groups()
+    if not (suffix.islower() and all(CYRILLIC_FIRST <= ord(ch) <= CYRILLIC_LAST for ch in suffix)):
+        return None
+    return (numeral, suffix) if _is_suffix(suffix, script) else None
 
 
 # The month names that Cyrillic writes with ь when they stand alone (январь,

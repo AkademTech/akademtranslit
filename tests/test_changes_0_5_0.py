@@ -303,6 +303,9 @@ TOKEN_SUFFIXES = [
     ("COVID19ga", "COVID19га"),
     ("AkademIDning", "AkademIDнинг"),
     ("ChatGPTi", "ChatGPTи"),
+    # The names of tables.TECHNICAL_NAMES (0.12.0; whole before).
+    ("GitHubda", "GitHubда"),
+    ("WiFida", "WiFiда"),
 ]
 
 # Any other token is whole, its suffix too, as 0.4.1 has it: one that ends in a
@@ -316,14 +319,13 @@ WHOLE_TOKENS = [
     "eSim",
     "iPhoneni",
     "YouTubeda",
-    "GitHubda",
     "eGovda",
     "AkademTechda",
     "PhDga",
     "pHda",
     "mmHgga",
     "WiFi",
-    "WiFida",
+    "HiFida",
     "IgGga",
     # No suffix, a suffix after an apostrophe, a capital in the suffix.
     "HiFi",
@@ -618,14 +620,17 @@ def _mixed(word: str) -> bool:
     return {_script_of(ch) for ch in word} - {None} == {"L", "C"}
 
 
-def _a_suffix_after_latin(word: str, text: str) -> bool:
+def _a_suffix_after_latin(word: str, text: str, before: str = "") -> bool:
     """Latin and then a Cyrillic suffix: a token or a term of ``text`` (B1),
-    or a Roman numeral (B2)."""
+    a Roman numeral (B2), or a technical abbreviation or name, which may be
+    beside another in the text ``before`` (0.12.0)."""
     cut = next(i for i, ch in enumerate(word) if _script_of(ch) == "C")
     head, tail = word[:cut], word[cut:]
     if any(_script_of(ch) == "L" for ch in tail):
         return False
-    if rules.roman_numeral_suffix(head + convert(tail, source=CYRILLIC, target=LATIN_1995)) is not None:
+    latin = head + convert(tail, source=CYRILLIC, target=LATIN_1995)
+    kept = rules.technical_abbreviation(latin, LATIN_1995, latin, len(latin), before)
+    if rules.roman_numeral_suffix(latin) is not None or kept is not None:
         return True
     return (head, "token") in segments(text) or (head, "term") in segments(text)
 
@@ -644,8 +649,9 @@ def test_no_word_of_latin_text_comes_out_in_both_scripts():
         sources = ["auto"] + [o for o in LATIN if o in case["tags"]]
         for source in sources:
             out = convert(text, source=source, target=CYRILLIC)
-            for word in rules._WORD_RE.findall(out):
-                assert not _mixed(word) or _a_suffix_after_latin(word, text), (case["id"], source, word)
+            for found in rules._WORD_RE.finditer(out):
+                word = found.group()
+                assert not _mixed(word) or _a_suffix_after_latin(word, text, out[:found.start()]), (case["id"], source, word)
     assert checked > 700
     for text in ("SpO2dagi XIXda Facebookda", "COVID-19ga WHOning web-sayt", "Nókis qońır-da Straße İstanbulda"):
         words = rules._WORD_RE.findall(to_cyrillic(text))

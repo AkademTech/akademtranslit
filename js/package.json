@@ -1,6 +1,6 @@
 {
   "name": "akademtranslit",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Uzbek transliteration across Cyrillic, 1995 Latin and 2026 Latin: the JavaScript port of the Python library, byte for byte on its golden vectors",
   "private": true,
   "license": "MIT",
@@ -33,6 +33,10 @@
     "./documents": {
       "types": "./src/documents.d.ts",
       "default": "./src/documents.js"
+    },
+    "./forms": {
+      "types": "./src/forms.d.ts",
+      "default": "./src/forms.js"
     },
     "./package.json": "./package.json"
   },

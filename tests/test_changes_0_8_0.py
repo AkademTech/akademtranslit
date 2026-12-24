@@ -456,9 +456,9 @@ def test_skip_russian_from_latin_changes_nothing():
 def test_the_passages_do_not_count_for_auto():
     """As protected spans: with source auto, the words of a skipped passage
     are not counted when the rest is read."""
-    text = "Мы ещё не закончили работу. Google Kanal"
+    text = "Мы ещё не закончили работу. Telegram Kanal"
     assert convert(text, target=CYRILLIC) == text  # mostly Cyrillic: the Latin words stay
-    assert convert(text, target=CYRILLIC, skip_russian=True) == "Мы ещё не закончили работу. Гоогле Канал"
+    assert convert(text, target=CYRILLIC, skip_russian=True) == "Мы ещё не закончили работу. Телеграм Канал"
 
 
 def test_skip_russian_takes_true_or_false():

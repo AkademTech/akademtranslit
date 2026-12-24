@@ -3,7 +3,7 @@
 
 import { CYRILLIC_CLASS, cyrillicWordToLatin1995, mapRuns } from "./rules.js";
 import { APOSTROPHE_VARIANTS, CYRILLIC_FIRST, CYRILLIC_LAST, TURNED_COMMA, TUTUQ } from "./tables.js";
-import { requireString, strip } from "./unicode.js";
+import { isAlpha, isUpper, requireString, strip } from "./unicode.js";
 
 // Residual Cyrillic fold, applied after the real transliteration has run.
 // Anything in U+0400-U+052F that it does not cover is dropped.
@@ -190,6 +190,53 @@ export function normalize(text) {
   text = text.replace(NON_ALNUM_RE, " ");
   // Python: \s+ -> " ", then strip(); only ASCII spaces remain at this point.
   return strip(text.replace(SPACES_RE, " "));
+}
+
+// What toAscii() writes for a Cyrillic letter that the conversion to Latin has
+// left (0.12.0), as the key has it; ӏ and ҍ are signs, as ъ and ь are.
+const ASCII_CYRILLIC = new Map([
+  // A letter and a mark is a Cyrillic letter in that map: ӑ is а, so a.
+  ...[...CYRILLIC_LETTERS_FOLD].map(([ch, letter]) => [ch, CYRILLIC_FOLD.get(letter) ?? letter]),
+  ...CYRILLIC_FOLD,
+  ["ӏ", ""],
+  ["ҍ", ""],
+]);
+
+/** What toAscii() writes for a letter that it cannot write in ASCII (0.12.0). */
+export const LOST_LETTER = "?";
+
+/**
+ * ``text`` with the letters of ``table``, lowercase, in either case. A capital
+ * that becomes two letters is written by the characters around it, as
+ * ASCII_CAPITALS are (see normalize.py, _cased_letters).
+ */
+function casedLetters(text, table) {
+  const chars = Array.from(text);
+  return chars
+    .map((ch, i) => {
+      const same = table.get(ch);
+      if (same !== undefined) return same;
+      const lower = table.get(ch.toLowerCase());
+      if (lower === undefined) return ch;
+      const besideACapital = (i > 0 && isUpper(chars[i - 1])) || (i + 1 < chars.length && isUpper(chars[i + 1]));
+      return besideACapital ? lower.toUpperCase() : lower.slice(0, 1).toUpperCase() + lower.slice(1);
+    })
+    .join("");
+}
+
+const NOT_ASCII_RE = /[^\x00-\x7F]/gu;
+
+/**
+ * The last step of toAscii() (0.12.0): ``text``, converted to Latin and without
+ * its apostrophes, in ASCII. A letter that Uzbek does not have is the letter
+ * normalize() writes for it, in its own case; one in no table there is
+ * LOST_LETTER; what is no letter, and the signs of SIGNS, are removed. See
+ * normalize.py, ascii_letters.
+ */
+export function asciiLetters(text) {
+  text = casedLetters(text, ASCII_CYRILLIC).normalize("NFKD").replace(DIACRITICS_RE, "");
+  text = casedLetters(text, LATIN_LETTERS);
+  return text.replace(NOT_ASCII_RE, (ch) => (isAlpha(ch) && !SIGNS.has(ch) ? LOST_LETTER : ""));
 }
 
 /** True if ``text`` contains any character in U+0400-U+052F. */

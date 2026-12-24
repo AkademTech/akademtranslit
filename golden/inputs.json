@@ -10438,6 +10438,406 @@
     "mixed"
    ],
    "text": "5′10″"
+  },
+  {
+   "id": "c1375",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFga"
+  },
+  {
+   "id": "c1376",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF-fayl, USB-kabel va URL-manzil"
+  },
+  {
+   "id": "c1377",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP"
+  },
+  {
+   "id": "c1378",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
+  },
+  {
+   "id": "c1379",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB"
+  },
+  {
+   "id": "c1380",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT"
+  },
+  {
+   "id": "c1381",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SMS SIM ATM POS ISO LED QR IP IT TV ID PIN"
+  },
+  {
+   "id": "c1382",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "MCHJ, BMT va OTMda"
+  },
+  {
+   "id": "c1383",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTMLlar, JSONni, URLdagi, APIlarning, GPSsiz"
+  },
+  {
+   "id": "c1384",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "DOCXga, CSVda, WEBPni"
+  },
+  {
+   "id": "c1385",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF'ga, DOCXʼni, PNG’ga"
+  },
+  {
+   "id": "c1386",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "MP3ga va MP4-fayl, HTML5da"
+  },
+  {
+   "id": "c1387",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFLARGA OʻTKAZISH, USBDA"
+  },
+  {
+   "id": "c1388",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFlashtirish, APIchi, APIs"
+  },
+  {
+   "id": "c1389",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "pdf, Pdfga, Html, usb-kabel"
+  },
+  {
+   "id": "c1390",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "ROMLAR, RAMI, RAMAZON, ROMda"
+  },
+  {
+   "id": "c1391",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "HTTP/HTTPS, TCP/IP, PDF/A"
+  },
+  {
+   "id": "c1392",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDFgaça, XMLga ögirish"
+  },
+  {
+   "id": "c1393",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "PDFга, HTMLни ва USB-кабель"
+  },
+  {
+   "id": "c1394",
+   "tags": [
+    "technical-abbreviations",
+    "cyrillic"
+   ],
+   "text": "ПДФ, ҲТМЛ ва ХЛСХ"
+  },
+  {
+   "id": "c1395",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "Файлни PDF форматида юборинг, USBга ёзинг"
+  },
+  {
+   "id": "c1396",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "‘PNG’ va 'JPG' fayllar"
+  },
+  {
+   "id": "c1397",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SSH orqali ulanish, SSHga, SSHNING"
+  },
+  {
+   "id": "c1398",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SSH orqali ulaniş, SSHdagi şifr"
+  },
+  {
+   "id": "c1399",
+   "tags": [
+    "technical-abbreviations",
+    "cyrillic"
+   ],
+   "text": "ПДФ ва ТСП/ИП"
+  },
+  {
+   "id": "c1400",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "PPTнинг, PHPда, SSHга, CSSНИНГ"
+  },
+  {
+   "id": "c1401",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "XXIда, IIIнинг ва SpO2даги"
+  },
+  {
+   "id": "c1402",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT"
+  },
+  {
+   "id": "c1403",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "TCP/IPнинг PDF/A нусхаси"
+  },
+  {
+   "id": "c1404",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF-FAYL, PDF-fayl, PDF/Ada"
+  },
+  {
+   "id": "c1405",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Wi-Fi, Wi-Fida, WiFida, WI-FI"
+  },
+  {
+   "id": "c1406",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing"
+  },
+  {
+   "id": "c1407",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Googleda, GitHubga, Zoomning, Skypeʼni"
+  },
+  {
+   "id": "c1408",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "Googleда, Wi-Fiнинг ва LinkedInга"
+  },
+  {
+   "id": "c1409",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "google, Bingo, Zoomer, Telegram, Instagram"
+  },
+  {
+   "id": "c1410",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Fayl \\\\SERVER\\Papka\\hisobot da"
+  },
+  {
+   "id": "c1411",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Elena Egorova"
+  },
+  {
+   "id": "c1412",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "ʻAli Karimov I"
+  },
+  {
+   "id": "c1413",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Elbek Eshmatov Erkin oʻgʻli"
+  },
+  {
+   "id": "c1414",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Yelena Yefimova, Evdokiya Eltsina"
+  },
+  {
+   "id": "c1415",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "EGOROVA EKATERINA V."
+  },
+  {
+   "id": "c1416",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Karimova-Eliseeva Unsiya Eldor qizi"
+  },
+  {
+   "id": "c1417",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Toshmatov Sh. Ch."
+  },
+  {
+   "id": "c1418",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "KARIMOV YU. YA. Oʻ."
+  },
+  {
+   "id": "c1419",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Erşov Ömon Ş. Ç. Ö."
+  },
+  {
+   "id": "c1420",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "Emelyanov X. V., LI VIKTOR, Karimov II"
+  },
+  {
+   "id": "c1421",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "'Ali' Karimov, `Vali Isʼhoqov, A'zam G'aniyev"
+  },
+  {
+   "id": "c1422",
+   "tags": [
+    "names",
+    "cyrillic"
+   ],
+   "text": "Эшматов Ш. Ў. И"
+  },
+  {
+   "id": "c1423",
+   "tags": [
+    "names",
+    "cyrillic"
+   ],
+   "text": "ʼАли Егоров Ю. Я. Ч."
+  },
+  {
+   "id": "c1424",
+   "tags": [
+    "names",
+    "latin"
+   ],
+   "text": "RAM KARIMOV, Victor Toshev, Oktabr Zoom"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

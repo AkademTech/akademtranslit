@@ -21,6 +21,7 @@ from akademtranslit.documents import convert_document
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import workbook_samples  # noqa: E402
 from document_samples import docx, p  # noqa: E402
 
 SAMPLE = "Oʻzbekiston Respublikasi\nToshkent shahri, Isʼhoq va MChJning\nma'no https://shahar.uz\n"
@@ -335,6 +336,29 @@ def test_document_writes_what_convert_document_gives(run, document, tmp_path):
         assert out.read_bytes() == convert_document(data, target="cyrillic", **options).data, flags
 
 
+def test_keep(run, document, tmp_path):
+    """``--keep`` (0.12.0): each word as it is, and its suffix converted."""
+    text = "AKADEMTECH va AslMatnning sayti: https://shahar.uz, SHAHAR"
+    assert run(["convert", "--to", "cyrillic"], text.encode())[1] == (
+        "АКАДЕМТЕЧ ва AslMatnning сайти: https://shahar.uz, ШАҲАР")
+    keep = ["--keep", "AKADEMTECH", "--keep=AslMatn"]
+    kept = "AKADEMTECH ва AslMatnнинг сайти: https://shahar.uz, ШАҲАР"
+    assert run(["convert", "--to", "cyrillic", *keep], text.encode())[1] == kept
+    assert run(["convert", "--to", "cyrillic", "--no-protect", *keep], text.encode())[1] == (
+        "AKADEMTECH ва AslMatnнинг сайти: ҳттпс://шаҳар.уз, ШАҲАР")
+    out = tmp_path / "out.docx"
+    assert run(["document", document(text), str(out), "--to", "cyrillic", *keep])[0] == 0
+    assert _texts(out) == [kept]
+
+
+def test_keep_takes_no_empty_word(run, document, tmp_path):
+    out = tmp_path / "out.docx"
+    for argv in (["convert", "--keep", ""], ["document", document("Тошкент"), str(out), "--keep", ""]):
+        code, written, err = run(argv, b"x")
+        assert (code, written) == (2, "") and "a term must not be empty" in err
+    assert not out.exists()
+
+
 def test_document_no_skip_english(run, document, tmp_path):
     source, out = document(ENGLISH), tmp_path / "out.docx"
     assert run(["document", source, str(out), "--to", "cyrillic", "--no-skip-english"])[0] == 0
@@ -352,6 +376,43 @@ def test_document_writes_the_report_to_standard_error(run, document, tmp_path):
         "  embedded-file: word/embeddings/a\\x1b[2J.bin\n  macro: word/vbaProject.bin\n"
     )
     assert warning.startswith("'uz-Latn' names no orthography")
+
+
+def test_a_workbook(run, tmp_path):
+    """A warning with the sheet and the texts it is about (0.12.0)."""
+    book = workbook_samples.xlsx(
+        workbook_samples.workbook("Варақ"),
+        [workbook_samples.sheet(workbook_samples.cells(0) + workbook_samples.formula("B1", 'COUNTIF(A:A,"Тош*")+COUNTIF(A:A,"Қар*")', "1"))],
+        workbook_samples.shared("Тошкент"),
+    )
+    source = tmp_path / "in.xlsx"
+    source.write_bytes(workbook_samples.zipped(book))
+    assert run(["document", str(source), str(tmp_path / "out.xlsx")]) == (
+        0, "",
+        "format: xlsx\nwords: 1\nchanged: 1\nambiguous: 0\nwarnings: 2\n  sheet-name: xl/workbook.xml (Варақ)\n"
+        "  formula-text: xl/worksheets/sheet1.xml (Варақ): Тош*, Қар*\n",
+    )
+
+
+def test_a_page_is_told_by_its_name(run, tmp_path):
+    """An HTML file (0.12.0); under another name it is no document."""
+    for name, code in (("in.html", 0), ("in.HTM", 0), ("in.xhtml", 0), ("in.txt", 2)):
+        (tmp_path / name).write_bytes("<p>Тош<b>кент".encode("utf-8"))
+        out = tmp_path / (name + ".out")
+        assert run(["document", str(tmp_path / name), str(out)])[0] == code
+        assert not out.exists() if code else out.read_bytes() == "<p>Toş<b>kent".encode("utf-8")
+
+
+def test_the_other_text_files_are_told_by_their_names(run, tmp_path):
+    """0.12.0: .srt, .vtt, .po and .json."""
+    for name, text in (
+        ("a.srt", "1\n00:00:01,000 --> 00:00:02,000\n{}\n"), ("a.vtt", "WEBVTT\n\n00:01.000 --> 00:02.000\n{}\n"),
+        ("a.po", 'msgid "шаҳар"\nmsgstr "{}"\n'), ("a.JSON", '{{"шаҳар": "{}"}}'),
+    ):
+        (tmp_path / name).write_bytes(text.format("Шаҳар").encode("utf-8"))
+        out = tmp_path / (name + ".out")
+        assert run(["document", str(tmp_path / name), str(out)])[0] == 0
+        assert out.read_bytes() == text.format("Şahar").encode("utf-8")
 
 
 def test_document_does_not_write_over_a_file(run, document, tmp_path):

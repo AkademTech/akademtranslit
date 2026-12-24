@@ -57,7 +57,6 @@ _TYPES = (
     ("ppt/notesSlides/", _OFFICE + "presentationml.notesSlide+xml"),
     ("ppt/comments/modern", "application/vnd.ms-powerpoint.comments+xml"),
     ("ppt/comments/", _OFFICE + "presentationml.comments+xml"),
-    ("xl/workbook", _OFFICE + "spreadsheetml.sheet.main+xml"),
     ("word/charts/chartex", "application/vnd.ms-office.chartex+xml"),
     ("word/charts/", _OFFICE + "drawingml.chart+xml"),
     ("ppt/charts/", _OFFICE + "drawingml.chart+xml"),
@@ -140,6 +139,15 @@ def field(kind: str) -> str:
 
 def instruction(text: str) -> str:
     return f'<w:r><w:instrText xml:space="preserve">{text}</w:instrText></w:r>'
+
+
+def alternate(*versions) -> str:
+    """The same content in two versions or more, the last one for any program."""
+    *choices, fallback = versions
+    return (
+        "<mc:AlternateContent>" + "".join(f'<mc:Choice Requires="wps">{choice}</mc:Choice>' for choice in choices)
+        + f"<mc:Fallback>{fallback}</mc:Fallback></mc:AlternateContent>"
+    )
 
 
 CYRILLIC_RUNS = (
@@ -238,6 +246,13 @@ SAMPLES = [
         + p("Шаҳар") + "</w:tc><w:tc>" + p("1 234") + "</w:tc></w:tr></w:tbl>"
         "<w:p>" + runs("Формула ") + "<m:oMath><m:r><m:t>Ў=тезлик</m:t></m:r></m:oMath>" + runs(" эса") + "</w:p>",
         namespaces=f"{WP} {WPS} {MC} {V} {M}")),
+    Sample("docx-versions", "mc:AlternateContent: every version is converted, and what an earlier one has is counted once", docx(
+        "<w:p><w:r>" + alternate(p("Қути"), p("Қути")) + "</w:r></w:p>"
+        # The second version has the text twice, and one that the first has not.
+        "<w:p><w:r>" + alternate(p("Сув") + p("дарё"), p("дарё") + p("Сув") + p("Сув") + p("кўл")) + "</w:r></w:p>"
+        # One in another, and three versions.
+        "<w:p><w:r>" + alternate(alternate(p("боғ"), p("боғ")), alternate(p("боғ"), p("боғ"))) + "</w:r></w:p>"
+        "<w:p><w:r>" + alternate(p("йўл"), p("йўл"), p("йўл")) + "</w:r></w:p>" + p("Қути"), namespaces=MC)),
     Sample("docx-fields", "fields: links and contents converted, instructions, dates, pages and names kept", docx(
         "<w:p>" + field("begin") + instruction(' HYPERLINK "https://example.uz/ҳужжат" ') + field("separate")
         + runs("ҳуж", "жатга ҳавола") + field("end") + runs(" бор") + "</w:p>"
@@ -370,6 +385,32 @@ SAMPLES = [
         "presentation",
         '<draw:page draw:name="Биринчи"><draw:frame presentation:class="title"><draw:text-box><text:p>Ўзбек тили</text:p></draw:text-box></draw:frame>'
         "<presentation:notes><draw:frame><draw:text-box><text:p>Эслатма</text:p></draw:text-box></draw:frame></presentation:notes></draw:page>")),
+    Sample("odp-prompts", "the prompts of the placeholders in the masters of an ODP stay; an empty placeholder of a slide has no text", odf(
+        "presentation",
+        '<draw:page><draw:frame presentation:class="title" presentation:placeholder="true"><draw:text-box/></draw:frame>'
+        "<draw:frame><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame></draw:page>",
+        ("styles.xml", f'<office:document-styles {ODF}><office:master-styles><style:master-page>'
+         '<draw:frame presentation:class="title" presentation:placeholder="true"><draw:text-box><text:p>Сарлавҳани <text:span>'
+         "таҳрирлаш</text:span> учун босинг</text:p><text:list><text:list-item><text:p>Иккинчи даража</text:p></text:list-item></text:list>"
+         "</draw:text-box><svg:title>Сарлавҳа ўрни</svg:title></draw:frame>"
+         '<draw:frame presentation:placeholder="false"><draw:text-box><text:p>Ширкат номи</text:p></draw:text-box></draw:frame>'
+         "<presentation:notes><draw:frame presentation:class=\"notes\" presentation:placeholder=\"true\"><draw:text-box>"
+         "<text:p>Изоҳ учун босинг</text:p></draw:text-box></draw:frame><text:p>Йиғилиш</text:p></presentation:notes>"
+         "</style:master-page></office:master-styles></office:document-styles>"))),
+    Sample("odp-classes", "the masters LibreOffice makes from a PPTX: frames and shapes with a class and no placeholder attribute", odf(
+        "presentation",
+        '<draw:page><draw:frame presentation:class="title"><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame>'
+        '<draw:custom-shape presentation:class="subtitle"><text:p>Ўзбекистон</text:p></draw:custom-shape></draw:page>',
+        ("styles.xml", f'<office:document-styles {ODF}><office:master-styles><style:master-page>'
+         + "".join(
+             f'<draw:frame presentation:class="{kind}"><draw:text-box><text:p>{text}</text:p></draw:text-box></draw:frame>'
+             for kind, text in (("title", "Сарлавҳа намунаси"), ("outline", "Матн намунаси"), ("text", "Иккинчи намуна"),
+                                ("header", "Юқори сатр"), ("footer", "Қуйи сатр"), ("date-time", "24 декабрь"),
+                                ("page-number", "Бет 1")))
+         + '<draw:custom-shape draw:name="Шакл" presentation:class="subtitle"><text:p>Кичик сарлавҳа намунаси</text:p></draw:custom-shape>'
+         "<draw:custom-shape><text:p>Ширкат номи</text:p></draw:custom-shape>"
+         '<presentation:notes><draw:frame presentation:class="notes"><draw:text-box><text:p>Изоҳ намунаси</text:p></draw:text-box></draw:frame>'
+         "</presentation:notes></style:master-page></office:master-styles></office:document-styles>"))),
     # --- what is refused ---------------------------------------------------------------------------------------------
     Sample("bad-doctype", "a declaration in a part", ooxml(("word/document.xml", f'<!DOCTYPE a [<!ENTITY b "в">]>{body(p("&b;"))[57:]}'))),
     Sample("bad-tags", "tags that do not match", ooxml(("word/document.xml", f"<w:document {W}><w:p></w:r></w:document>"))),
@@ -383,8 +424,8 @@ SAMPLES = [
     Sample("bad-styles", "a part with no text that is not well-formed", docx(p("Матн"), ("word/styles.xml", "<w:styles>"))),
     Sample("bad-main", "no main part", [("[Content_Types].xml", content_types(["word/document.xml"]))]),
     Sample("bad-odt", "an ODT with no content.xml", [("mimetype", "application/vnd.oasis.opendocument.text")]),
-    Sample("other-xlsx", "a workbook", ooxml(("xl/workbook.xml", "<workbook/>"))),
-    Sample("other-ods", "an ODF spreadsheet", odf("spreadsheet", "")),
+    Sample("other-xlsb", "a binary workbook", ooxml(("xl/workbook.bin", "xlsb"))),
+    Sample("other-odg", "an ODF drawing", odf("graphics", "")),
     Sample("other-zip", "a ZIP file of something else", [("матн.txt", "Матн")]),
     Sample("other-password", "an ODT with a password", odf("text", "", ("META-INF/manifest.xml",
         f'<manifest:manifest xmlns:manifest="{OASIS}manifest:1.0"><manifest:file-entry manifest:full-path="content.xml"><manifest:encryption-data/></manifest:file-entry></manifest:manifest>'))),

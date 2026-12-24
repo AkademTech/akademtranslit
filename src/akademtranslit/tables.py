@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.6"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.7"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -333,6 +333,60 @@ HOMOGLYPHS = (
     ("Y", chr(0x0423)),  # CYRILLIC CAPITAL LETTER U
     ("Ö", chr(0x04E6)),  # CYRILLIC CAPITAL LETTER O WITH DIAERESIS
 )
+
+# --- technical abbreviations ---------------------------------------------------
+#
+# Names of file formats, protocols, hardware and identifiers that Uzbek
+# Cyrillic text writes in Latin too. Letter by letter they come out as
+# nothing a reader knows (XLSX, HTML and SQL as ХЛСХ, ҲТМЛ and СҚЛ), while
+# those with a c or a w (DOCX, CSV, WEBP) stayed as they were, as words with
+# a letter Uzbek does not have. The list is closed: an abbreviation whose
+# Cyrillic form is also in wide use is not in it and is converted by the
+# rules (SMS SIM ATM POS ISO LED QR IP IT TV ID PIN), and so are the Uzbek
+# ones (MCHJ BMT OTM).
+
+#: The abbreviations that conversion keeps as they are (0.12.0), in capitals
+#: only: ``PDF``, not ``pdf`` or ``Pdf``. What follows one in the same word is
+#: converted (``PDFga`` -> ``PDFга``):
+#: :func:`akademtranslit.rules.technical_abbreviation`. Every direction reads
+#: the list: the ``SH`` of ``SSH`` is no ``Ş`` in the 2026 alphabet.
+TECHNICAL_ABBREVIATIONS = (
+    "PDF", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX", "ODT", "ODS", "ODP", "RTF", "CSV",
+    "XML", "HTML", "XHTML", "CSS", "JSON", "YAML", "SQL", "PHP",
+    "HTTP", "HTTPS", "FTP", "SFTP", "SSH", "SSL", "TLS", "TCP", "UDP", "DNS", "URL", "URI", "API", "SDK",
+    "USB", "HDMI", "VGA", "CPU", "GPU", "RAM", "ROM", "SSD", "HDD", "BIOS",
+    "PNG", "JPG", "JPEG", "GIF", "SVG", "TIFF", "BMP", "WEBP", "AVI", "MKV", "WAV", "MP3", "MP4", "ZIP",
+    "RAR", "EPUB",
+    "ISBN", "ISSN", "DOI", "ORCID",
+    "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+)
+
+#: The names that conversion keeps as they are (0.12.0), in this spelling only
+#: (not ``google`` or ``GOOGLE``), alone or before an Uzbek suffix, which is
+#: converted: ``Googleda`` -> ``Googleда``. Letter by letter they come out as
+#: ``Гоогле`` and ``Wi-Фи``. The list is closed: a name whose Cyrillic form is
+#: in wide use is not in it (``Telegram`` -> ``Телеграм``, ``Instagram``).
+TECHNICAL_NAMES = (
+    "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
+    "Bing",
+)
+
+#: How the Russian names begin that :func:`akademtranslit.convert_name` writes
+#: with ``Е`` in Cyrillic when their Latin spelling has ``E`` (0.12.0):
+#: ``Elena`` -> ``Елена``, ``Egorova`` -> ``Егорова``. Every other ``E`` that
+#: begins a word is ``Э``, as in Uzbek names (``Elbek``, ``Erkin``, ``Eldor``,
+#: ``Eshmat``). In lowercase ``latin_1995``. The list is closed, and
+#: ``convert`` does not use it: a text has Uzbek words that begin so.
+RUSSIAN_E_NAMES = (
+    "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
+    "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+    "esipov",
+)
+
+#: Of these, the beginnings that Russian does not write letter by letter: what
+#: the rules give, with its ``е``, and the spelling (``Eltsin``, ``Eltsina``,
+#: ``Emelyanov``).
+RUSSIAN_E_SPELLINGS = (("елтсин", "ельцин"), ("елцин", "ельцин"), ("емелян", "емельян"))
 
 # --- alphabets -----------------------------------------------------------------
 #

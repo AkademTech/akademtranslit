@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "1681d8271414ad7028b2bb47d2765f69ca79e8d1ec751a527cea96aa60ae0755",
+ "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9619,6 +9619,356 @@
    "to_cyrillic": "5′10″",
    "to_latin_1995": "5′10″",
    "to_latin_2026": "5′10″"
+  },
+  "c1375": {
+   "detect_script": "latin_1995",
+   "normalize": "pdfga",
+   "to_cyrillic": "Пдфга",
+   "to_latin_1995": "Pdfga",
+   "to_latin_2026": "Pdfga"
+  },
+  "c1376": {
+   "detect_script": "latin_1995",
+   "normalize": "pdf fayl usb kabel va url manzil",
+   "to_cyrillic": "ПДФ-файл, УСБ-кабел ва УРЛ-манзил",
+   "to_latin_1995": "PDF-fayl, USB-kabel va URL-manzil",
+   "to_latin_2026": "PDF-fayl, USB-kabel va URL-manzil"
+  },
+  "c1377": {
+   "detect_script": "latin_1995",
+   "normalize": "pdf doc docx xls xlsx ppt pptx odt ods odp rtf csv xml html xhtml css json yaml sql php",
+   "to_cyrillic": "ПДФ ДОC ДОCХ ХЛС ХЛСХ ППТ ППТХ ОДТ ОДС ОДП РТФ CСВ ХМЛ ҲТМЛ ХҲТМЛ CСС ЖСОН ЯМЛ СҚЛ ПҲП",
+   "to_latin_1995": "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP",
+   "to_latin_2026": "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP"
+  },
+  "c1378": {
+   "detect_script": "latin_1995",
+   "normalize": "http https ftp sftp ssh ssl tls tcp udp dns url uri api sdk usb hdmi vga cpu gpu ram rom ssd hdd bios",
+   "to_cyrillic": "ҲТТП ҲТТПС ФТП СФТП СШ ССЛ ТЛС ТCП УДП ДНС УРЛ УРИ АПИ СДК УСБ ҲДМИ ВГА CПУ ГПУ РАМ РОМ ССД ҲДД БИОС",
+   "to_latin_1995": "HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS",
+   "to_latin_2026": "HTTP HTTPS FTP SFTP SŞ SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
+  },
+  "c1379": {
+   "detect_script": "latin_1995",
+   "normalize": "png jpg jpeg gif svg tiff bmp webp avi mkv wav mp3 mp4 zip rar epub",
+   "to_cyrillic": "ПНГ ЖПГ ЖПЕГ ГИФ СВГ ТИФФ БМП WЕБП АВИ МКВ WАВ МП3 МП4 ЗИП РАР ЭПУБ",
+   "to_latin_1995": "PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB",
+   "to_latin_2026": "PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB"
+  },
+  "c1380": {
+   "detect_script": "latin_1995",
+   "normalize": "isbn issn doi orcid gps gsm lte vpn nfc rfid imei iban swift",
+   "to_cyrillic": "ИСБН ИССН ДОИ ОРCИД ГПС ГСМ ЛТЕ ВПН НФC РФИД ИМЕИ ИБАН СWИФТ",
+   "to_latin_1995": "ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT",
+   "to_latin_2026": "ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT"
+  },
+  "c1381": {
+   "detect_script": "latin_1995",
+   "normalize": "sms sim atm pos iso led qr ip it tv id pin",
+   "to_cyrillic": "СМС СИМ АТМ ПОС ИСО ЛЕД ҚР ИП ИТ ТВ ИД ПИН",
+   "to_latin_1995": "SMS SIM ATM POS ISO LED QR IP IT TV ID PIN",
+   "to_latin_2026": "SMS SIM ATM POS ISO LED QR IP IT TV ID PIN"
+  },
+  "c1382": {
+   "detect_script": "latin_1995",
+   "normalize": "mchj bmt va otmda",
+   "to_cyrillic": "МЧЖ, БМТ ва Отмда",
+   "to_latin_1995": "MCHJ, BMT va Otmda",
+   "to_latin_2026": "MÇJ, BMT va Otmda"
+  },
+  "c1383": {
+   "detect_script": "latin_1995",
+   "normalize": "htmllar jsonni urldagi apilarning gpssiz",
+   "to_cyrillic": "Ҳтмллар, Жсонни, Урлдаги, Апиларнинг, Гпссиз",
+   "to_latin_1995": "Htmllar, Jsonni, Urldagi, Apilarning, Gpssiz",
+   "to_latin_2026": "Htmllar, Jsonni, Urldagi, Apilarning, Gpssiz"
+  },
+  "c1384": {
+   "detect_script": "latin_1995",
+   "normalize": "docxga csvda webpni",
+   "to_cyrillic": "Доcхга, Cсвда, Wебпни",
+   "to_latin_1995": "Docxga, Csvda, Webpni",
+   "to_latin_2026": "Docxga, Csvda, Webpni"
+  },
+  "c1385": {
+   "detect_script": "latin_1995",
+   "normalize": "pdfga docxni pngga",
+   "to_cyrillic": "Пдфъга, Доcхъни, Пнғга",
+   "to_latin_1995": "Pdfʼga, Docxʼni, Pngʻga",
+   "to_latin_2026": "Pdfʼga, Docxʼni, Pnğga"
+  },
+  "c1386": {
+   "detect_script": "latin_1995",
+   "normalize": "mp3ga va mp4 fayl html5da",
+   "to_cyrillic": "МП3га ва МП4-файл, ҲТМЛ5да",
+   "to_latin_1995": "MP3ga va MP4-fayl, HTML5da",
+   "to_latin_2026": "MP3ga va MP4-fayl, HTML5da"
+  },
+  "c1387": {
+   "detect_script": "latin_1995",
+   "normalize": "pdflarga otkazish usbda",
+   "to_cyrillic": "ПДФЛАРГА ЎТКАЗИШ, УСБДА",
+   "to_latin_1995": "PDFLARGA OʻTKAZISH, USBDA",
+   "to_latin_2026": "PDFLARGA ÖTKAZIŞ, USBDA"
+  },
+  "c1388": {
+   "detect_script": "latin_1995",
+   "normalize": "pdflashtirish apichi apis",
+   "to_cyrillic": "Пдфлаштириш, Апичи, Апис",
+   "to_latin_1995": "Pdflashtirish, Apichi, Apis",
+   "to_latin_2026": "Pdflaştiriş, Apiçi, Apis"
+  },
+  "c1389": {
+   "detect_script": "latin_1995",
+   "normalize": "pdf pdfga html usb kabel",
+   "to_cyrillic": "пдф, Пдфга, Ҳтмл, усб-кабел",
+   "to_latin_1995": "pdf, Pdfga, Html, usb-kabel",
+   "to_latin_2026": "pdf, Pdfga, Html, usb-kabel"
+  },
+  "c1390": {
+   "detect_script": "latin_1995",
+   "normalize": "romlar rami ramazon romda",
+   "to_cyrillic": "РОМЛАР, РАМИ, РАМАЗОН, Ромда",
+   "to_latin_1995": "ROMLAR, RAMI, RAMAZON, Romda",
+   "to_latin_2026": "ROMLAR, RAMI, RAMAZON, Romda"
+  },
+  "c1391": {
+   "detect_script": "latin_1995",
+   "normalize": "http https tcp ip pdf a",
+   "to_cyrillic": "ҲТТП/ҲТТПС, ТCП/ИП, ПДФ/А",
+   "to_latin_1995": "HTTP/HTTPS, TCP/IP, PDF/A",
+   "to_latin_2026": "HTTP/HTTPS, TCP/IP, PDF/A"
+  },
+  "c1392": {
+   "detect_script": "latin_2026",
+   "normalize": "pdfgacha xmlga ogirish",
+   "to_cyrillic": "Пдфгача, Хмлга ўгирисҳ",
+   "to_latin_1995": "Pdfgacha, Xmlga oʻgirisʼh",
+   "to_latin_2026": "Pdfgaça, Xmlga ögirish"
+  },
+  "c1393": {
+   "detect_script": "cyrillic",
+   "normalize": "pdfga htmlni va usb kabel",
+   "to_cyrillic": "Pdfга, Htmlни ва USB-кабель",
+   "to_latin_1995": "Pdfga, Htmlni va USB-kabel",
+   "to_latin_2026": "Pdfga, Htmlni va USB-kabel"
+  },
+  "c1394": {
+   "detect_script": "cyrillic",
+   "normalize": "pdf html va xlsx",
+   "to_cyrillic": "ПДФ, ҲТМЛ ва ХЛСХ",
+   "to_latin_1995": "PDF, HTML va XLSX",
+   "to_latin_2026": "PDF, HTML va XLSX"
+  },
+  "c1395": {
+   "detect_script": "cyrillic",
+   "normalize": "faylni pdf formatida yuboring usbga yozing",
+   "to_cyrillic": "Файлни PDF форматида юборинг, Usbга ёзинг",
+   "to_latin_1995": "Faylni PDF formatida yuboring, Usbga yozing",
+   "to_latin_2026": "Faylni PDF formatida yuboring, Usbga yozing"
+  },
+  "c1396": {
+   "detect_script": "latin_1995",
+   "normalize": "png va jpg fayllar",
+   "to_cyrillic": "‘ПНҒ ва 'ЖПҒ файллар",
+   "to_latin_1995": "‘PNGʻ va 'JPGʻ fayllar",
+   "to_latin_2026": "‘PNĞ va 'JPĞ fayllar"
+  },
+  "c1397": {
+   "detect_script": "latin_1995",
+   "normalize": "ssh orqali ulanish sshga sshning",
+   "to_cyrillic": "СШ орқали уланиш, Сшга, СШНИНГ",
+   "to_latin_1995": "SSH orqali ulanish, Sshga, SSHNING",
+   "to_latin_2026": "SŞ orqali ulaniş, Sşga, SŞNING"
+  },
+  "c1398": {
+   "detect_script": "latin_2026",
+   "normalize": "ssh orqali ulanish sshdagi shifr",
+   "to_cyrillic": "ССҲ орқали уланиш, Ссҳдаги шифр",
+   "to_latin_1995": "SSʼH orqali ulanish, Ssʼhdagi shifr",
+   "to_latin_2026": "SSH orqali ulaniş, Sshdagi şifr"
+  },
+  "c1399": {
+   "detect_script": "cyrillic",
+   "normalize": "pdf va tsp ip",
+   "to_cyrillic": "ПДФ ва ТСП/ИП",
+   "to_latin_1995": "PDF va TSP/IP",
+   "to_latin_2026": "PDF va TSP/IP"
+  },
+  "c1400": {
+   "detect_script": "cyrillic",
+   "normalize": "pptning phpda sshga cssning",
+   "to_cyrillic": "Pptнинг, Phpда, Sshга, CSSНИНГ",
+   "to_latin_1995": "Pptning, Phpda, Sshga, CSSNING",
+   "to_latin_2026": "Pptning, Phpda, Sşga, CSSNING"
+  },
+  "c1401": {
+   "detect_script": "cyrillic",
+   "normalize": "xxida iiining va spo2dagi",
+   "to_cyrillic": "Xxiда, Iiiнинг ва Spo2даги",
+   "to_latin_1995": "Xxida, Iiining va Spo2dagi",
+   "to_latin_2026": "Xxida, Iiining va Spo2dagi"
+  },
+  "c1402": {
+   "detect_script": "latin_1995",
+   "normalize": "tcp ipda pdf x usb a tcp ip it",
+   "to_cyrillic": "ТCП/Ипда, ПДФ/Х, УСБ-А, ТCП/ИП/ИТ",
+   "to_latin_1995": "TCP/Ipda, PDF/X, USB-A, TCP/IP/IT",
+   "to_latin_2026": "TCP/Ipda, PDF/X, USB-A, TCP/IP/IT"
+  },
+  "c1403": {
+   "detect_script": "cyrillic",
+   "normalize": "tcp ipning pdf a nusxasi",
+   "to_cyrillic": "TCP/Ipнинг PDF/A нусхаси",
+   "to_latin_1995": "TCP/Ipning PDF/A nusxasi",
+   "to_latin_2026": "TCP/Ipning PDF/A nusxasi"
+  },
+  "c1404": {
+   "detect_script": "latin_1995",
+   "normalize": "pdf fayl pdf fayl pdf ada",
+   "to_cyrillic": "ПДФ-ФАЙЛ, ПДФ-файл, ПДФ/Ада",
+   "to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada"
+  },
+  "c1405": {
+   "detect_script": "latin_1995",
+   "normalize": "wi fi wi fida wifida wi fi",
+   "to_cyrillic": "Wи-Фи, Wи-Фида, Wифида, WИ-ФИ",
+   "to_latin_1995": "Wi-Fi, Wi-Fida, Wifida, WI-FI",
+   "to_latin_2026": "Wi-Fi, Wi-Fida, Wifida, WI-FI"
+  },
+  "c1406": {
+   "detect_script": "latin_1995",
+   "normalize": "bluetooth google gmail yahoo skype zoom github linkedin apple adobe bing",
+   "to_cyrillic": "Блуетоотҳ Гоогле Гмаил Яҳоо Скйпе Зоом Гитҳуб Линкедин Аппле Адобе Бинг",
+   "to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom Github Linkedin Apple Adobe Bing",
+   "to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom Github Linkedin Apple Adobe Bing"
+  },
+  "c1407": {
+   "detect_script": "latin_1995",
+   "normalize": "googleda githubga zoomning skypeni",
+   "to_cyrillic": "Гоогледа, Гитҳубга, Зоомнинг, Скйпеъни",
+   "to_latin_1995": "Googleda, Githubga, Zoomning, Skypeʼni",
+   "to_latin_2026": "Googleda, Githubga, Zoomning, Skypeʼni"
+  },
+  "c1408": {
+   "detect_script": "cyrillic",
+   "normalize": "googleda wi fining va linkedinga",
+   "to_cyrillic": "Googleда, Wi-Fiнинг ва Linkedinга",
+   "to_latin_1995": "Googleda, Wi-Fining va Linkedinga",
+   "to_latin_2026": "Googleda, Wi-Fining va Linkedinga"
+  },
+  "c1409": {
+   "detect_script": "latin_1995",
+   "normalize": "google bingo zoomer telegram instagram",
+   "to_cyrillic": "гоогле, Бинго, Зоомер, Телеграм, Инстаграм",
+   "to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram"
+  },
+  "c1410": {
+   "detect_script": "latin_1995",
+   "normalize": "fayl server papka hisobot da",
+   "to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
+   "to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da"
+  },
+  "c1411": {
+   "detect_script": "latin_1995",
+   "normalize": "elena egorova",
+   "to_cyrillic": "Элена Эгорова",
+   "to_latin_1995": "Elena Egorova",
+   "to_latin_2026": "Elena Egorova"
+  },
+  "c1412": {
+   "detect_script": "latin_1995",
+   "normalize": "ali karimov i",
+   "to_cyrillic": "Ъали Каримов И",
+   "to_latin_1995": "ʼali Karimov I",
+   "to_latin_2026": "ʼali Karimov I"
+  },
+  "c1413": {
+   "detect_script": "latin_1995",
+   "normalize": "elbek eshmatov erkin ogli",
+   "to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "to_latin_2026": "Elbek Eşmatov Erkin öğli"
+  },
+  "c1414": {
+   "detect_script": "latin_1995",
+   "normalize": "yelena yefimova evdokiya eltsina",
+   "to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina"
+  },
+  "c1415": {
+   "detect_script": "latin_1995",
+   "normalize": "egorova ekaterina v",
+   "to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "to_latin_1995": "EGOROVA EKATERINA V.",
+   "to_latin_2026": "EGOROVA EKATERINA V."
+  },
+  "c1416": {
+   "detect_script": "latin_1995",
+   "normalize": "karimova eliseeva unsiya eldor qizi",
+   "to_cyrillic": "Каримова-Элисеева Унсия Элдор қизи",
+   "to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi"
+  },
+  "c1417": {
+   "detect_script": "latin_1995",
+   "normalize": "toshmatov sh ch",
+   "to_cyrillic": "Тошматов Ш. Ч.",
+   "to_latin_1995": "Toshmatov Sh. Ch.",
+   "to_latin_2026": "Toşmatov Ş. Ç."
+  },
+  "c1418": {
+   "detect_script": "latin_1995",
+   "normalize": "karimov yu ya o",
+   "to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "to_latin_2026": "KARIMOV YU. YA. Ö."
+  },
+  "c1419": {
+   "detect_script": "latin_2026",
+   "normalize": "ershov omon sh ch o",
+   "to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "to_latin_2026": "Erşov Ömon Ş. Ç. Ö."
+  },
+  "c1420": {
+   "detect_script": "latin_1995",
+   "normalize": "emelyanov x v li viktor karimov ii",
+   "to_cyrillic": "Эмелянов Х. В., ЛИ ВИКТОР, Каримов ИИ",
+   "to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II"
+  },
+  "c1421": {
+   "detect_script": "latin_1995",
+   "normalize": "ali karimov vali ishoqov azam ganiyev",
+   "to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev"
+  },
+  "c1422": {
+   "detect_script": "cyrillic",
+   "normalize": "eshmatov sh o i",
+   "to_cyrillic": "Эшматов Ш. Ў. И",
+   "to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "to_latin_2026": "Eşmatov Ş. Ö. I"
+  },
+  "c1423": {
+   "detect_script": "cyrillic",
+   "normalize": "ali yegorov yu ya ch",
+   "to_cyrillic": "ʼали Егоров Ю. Я. Ч.",
+   "to_latin_1995": "ʼali Yegorov Yu. Ya. Ch.",
+   "to_latin_2026": "ʼali Yegorov Yu. Ya. Ç."
+  },
+  "c1424": {
+   "detect_script": "latin_1995",
+   "normalize": "ram karimov victor toshev oktabr zoom",
+   "to_cyrillic": "РАМ КАРИМОВ, Виcтор Тошев, Октабр Зоом",
+   "to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom"
   }
  },
  "schema": "akademtranslit-golden/1"

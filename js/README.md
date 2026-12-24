@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.11.0, the same as the Python library, without its spelling
+Version 0.12.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0. Not on npm: `"private":
 true` until a decision to publish.
@@ -17,15 +17,15 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.11.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 54,960 / 54,960 values (40 fields x 1,374 inputs) |
+| `golden/golden-0.12.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,232 / 61,232 values (43 fields x 1,424 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,748 / 2,748 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 50,838 / 50,838 |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,848 / 2,848 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 52,688 / 52,688 |
 | the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
-| 73 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
+| 78 inputs made for the places where JavaScript differs from Python, through all of the above, and 72 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `isalnum`, `re`'s `\w`, `\d`, `\s`, `unicodedata.combining`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | `russianSpans` and `toLatin(..., { skipRussian: true })` on the 100 sentences of `evaluation/russian-2026-12/` (`test/changes-0.9.0.test.js`) | 200 / 200 |
-| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 47,352 calls, all |
+| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,272 calls, all |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
@@ -39,7 +39,8 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them; in Cyrillic, a closing `ʻ` or `ʼ` written by the mark that opens the word; a quote that pairs with its closing mark on its line; from `latin_1995`, a word with a letter the 1995 alphabet has not, foreign; the option `dates`; `russianSpans`, `skipRussian` and `convertDetailed`, with the tables of `tests/test_changes_0_8_0.py` for them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
 | the changes of 0.10.0 (`normalize` folds the letters Uzbek does not have to ASCII and drops the signs of romanization; `validate` on `İ`), with the tables of `tests/test_changes_0_10_0.py`, the 510 Latin letters and 128 table letters as a property, and the key of each letter of eight blocks against Python's (`test/changes-0.10.0.test.js`) | all equal |
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
-| `convertDocument` on the 47 documents of `tests/document_samples.py`, 32 converted and 15 refused: every part, unpacked, the report and the errors as Python's; and the golden inputs cut into runs at random places, the runs joined against `convert` (`test/documents.test.js`) | all equal |
+| the changes of 0.12.0 for text (the technical abbreviations and names that stay in every direction; `foldHomoglyphs` and `validate` on `PDFга`; `toAscii`; network paths; the names that `englishSpans` finds; `convertName`), with the tables of `tests/test_changes_0_12_0.py` and `tests/test_names.py` (`test/changes-0.12.0.test.js`, `test/names.test.js`) | all equal |
+| `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -86,7 +87,7 @@ since 0.8.0, with official foreign names, 24 since 0.9.0 (`Botsvana` →
 Ботсвана, `Polsha` → Польша; see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 37 KB, 12 KB gzipped,
+`package.json`), which `index.js` does not import: 39 KB, 13 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic`, `validate` and `validateCounts`:
 
@@ -106,10 +107,11 @@ spot.
 
 ### Documents
 
-DOCX, PPTX, ODT and ODP (0.11.0) are converted by a module of their own,
+DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
+and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
-those only it needs are 18 KB gzipped.
+those only it needs are 47 KB gzipped (18 KB in 0.11.0).
 
 ```js
 import { convertDocument, documentFormat } from "./akademtranslit/js/src/documents.js";
@@ -123,23 +125,50 @@ const { data, report } = await convertDocument(bytes, "auto", "cyrillic", { lexi
 
 What it converts and what it does not, the warnings and the errors are those
 of Python's `convert_document`: see "Documents" in the
-[library's README](../README.md#documents-docx-pptx-odt-and-odp). The document
+[library's README](../README.md#documents). The document
 is converted where the code runs; it is not sent anywhere.
 
 - Both functions give a promise, since the ZIP file is unpacked and packed
   with the `DecompressionStream` and `CompressionStream` of the platform.
   They have to know the format `"deflate-raw"`, so `engines` asks for Node
-  20.12 or later. The tests run on Node 24, and not in a browser.
+  20.12 or later. CI runs the tests on Node 20.12 and 24 (since 0.12.0), and
+  not in a browser.
+- To keep the name of a company or a product as it is, name it, as in
+  `convert`: `convertDocument(bytes, "auto", "cyrillic", { lexicon, protect:
+  new Protect({ terms: ["AKADEMTECH"] }) })`, with `Protect` from
+  `src/index.js`. Its suffix is converted.
 - `data` is a `Uint8Array` (a `Buffer` is one). It is copied at the start, so
   it may change while the promise is pending.
 - The options are those of `convert`, with `skipEnglish` `true` unless given,
   and `maxUnpacked`, the most bytes the document may have unpacked (512 MiB
   unless given). Give a smaller one in a browser if memory is short.
+- A text file is read when `format` says what it is (0.12.0): `convertDocument(
+  bytes, "auto", "latin_2026", { format: "html" })`, or `"srt"`, `"vtt"`, `"po"`,
+  `"json"`. It takes the bytes of a file, not a page that is open in the
+  browser.
 - A file that cannot be converted rejects with a `DocumentError`, a
   `RangeError` with a `code`.
 - The converted parts are those of Python byte for byte once unpacked; the
   packed bytes of a part that changed may differ, as they do between two
   versions of zlib.
+
+### Word forms
+
+`stems` and `isForm` (0.12.0) are a module of their own,
+`src/forms.js` (`akademtranslit/forms` in `package.json`), which `index.js`
+does not import. The list is yours: a `Set`, a `Map` or anything with `has()`.
+
+```js
+import { isForm, stems } from "./akademtranslit/js/src/forms.js";
+
+stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
+stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
+isForm("shahrimizda", "shahar"); // true
+```
+
+The results are those of Python's `stems` and `is_form`: see "Find the word a
+form belongs to" in the
+[library's README](../README.md#find-the-word-a-form-belongs-to).
 
 What each function does is documented once, in the Python library's
 docstrings and its [README](../README.md); the port does the same.
@@ -150,7 +179,7 @@ The exports are Python's `__all__`, but the spelling suggestions of 0.5.0
 (`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling`),
 which are Python only, and nothing else (`test/api.test.js`):
 
-- functions in camelCase: `convert`, `convertDetailed`, `toCyrillic`,
+- functions in camelCase: `convert`, `convertDetailed`, `convertName`, `toCyrillic`,
   `toLatin`, `toAscii`, `normalize`, `normalizeApostrophes`,
   `detectScript`, `scriptClass`, `scriptSpans`, `segments`, `isCyrillic`,
   `cyrillicLanguage`, `russianSpans`, `englishSpans`, `foldCyrillic`, `foldHomoglyphs`,
@@ -175,6 +204,7 @@ leaving it out is Python's `lexicon=False` (see "The table of stems"):
 ```js
 convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon, fold = false, skipRussian = false, skipEnglish = false, dates = true } = {})
 convertDetailed(text, source = "auto", target = "latin_2026", { protect, lexicon, fold, skipRussian, skipEnglish, dates })
+convertName(name, source = "auto", target = "latin_2026")   // 0.12.0, no options
 toLatin(text, variant = "latin_2026", { protect, fold, skipRussian, skipEnglish, dates })
 toCyrillic(text, { protect, lexicon, fold, skipEnglish, dates })
 russianSpans(text)
@@ -262,9 +292,11 @@ Silicon Mac, Node 24.16 and Python 3.12.13, on the same text:
 | 100,000 | 0.060 s | 0.080 s |
 | 1,000,000 | 0.544 s | 0.846 s |
 
-A DOCX of 100,000 words (0.11.0), best of three runs, takes 0.7 to 1.3 s in
-JavaScript and 1.6 to 3.5 s in Python, the most to Cyrillic with the table of
-stems.
+A DOCX of 100,000 words, best of three runs, takes 0.5 to 0.9 s in JavaScript
+and 1.2 to 2.7 s in Python (0.12.0), the most to Cyrillic with the table of
+stems. From Cyrillic to `latin_2026`, a page of 1,000,000 characters takes 0.5 s
+in JavaScript and 1.4 s in Python, and a workbook of 100,000 cells, each with
+two words of its own, 1.7 s in JavaScript.
 
 ## Tests
 

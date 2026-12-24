@@ -33,10 +33,18 @@ The library is imported from ``src/`` of this repository, as
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
 ``documents-<version>.json``
-    The documents of ``tests/document_samples.py`` (0.11.0): the parts of
-    each, the arguments, and what ``convert_document`` makes of them: the
-    parts that changed and the report, or the code and the message of the
-    error. The parts as text, since the two languages compress differently.
+    The documents of ``tests/document_samples.py`` (0.11.0), and the workbooks
+    of ``tests/workbook_samples.py`` and ``tests/program_workbooks.py`` and the
+    books of ``tests/page_samples.py`` (0.12.0): the parts of each, the
+    arguments, and what ``convert_document``
+    makes of them: the parts that changed and the report, or the code and the
+    message of the error. The parts as text, since the two languages compress
+    differently. ``texts`` has the files that are texts: HTML pages, and those
+    of ``tests/text_samples.py`` (0.12.0).
+``forms-<version>.json``
+    ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
+    of ``tests/form_samples.py``, and the stems of every 40th word of
+    ``evaluation/lexuz-2026-12`` among its frequent words.
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -50,6 +58,7 @@ SHA-256 of the inputs it was made from.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import importlib
 import io
@@ -66,6 +75,7 @@ REPO = JS.parent
 FIXTURES = JS / "test" / "fixtures"
 INPUTS = REPO / "golden" / "inputs.json"
 SENTENCES = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
+LEXUZ = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 ENGLISH_SENTENCES = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 
 sys.path.insert(0, str(REPO / "src"))
@@ -74,7 +84,13 @@ sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
+import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
+import page_samples  # noqa: E402  tests/page_samples.py
+import program_workbooks  # noqa: E402  tests/program_workbooks.py
+import text_samples  # noqa: E402  tests/text_samples.py
+import workbook_samples  # noqa: E402  tests/workbook_samples.py
+from akademtranslit import forms as lib_forms  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
 
 golden.lib = lib
@@ -261,6 +277,9 @@ def extra_fields() -> dict:
         out[f"convert_skip_english_to_{target}"] = lambda text, t=target: lib.convert(text, target=t, skip_english=True)
     out["to_latin_skip_russian_latin_1995"] = lambda text: lib.to_latin(text, "latin_1995", skip_russian=True)
     out["english_spans"] = lib.english_spans
+    # 0.12.0: convert_name from an orthography that is given.
+    for source, target in (("latin_1995", "cyrillic"), ("latin_2026", "cyrillic"), ("cyrillic", "latin_2026")):
+        out[f"convert_name_{source}_to_{target}"] = lambda text, s=source, t=target: lib.convert_name(text, s, t)
     return out
 
 
@@ -439,6 +458,27 @@ TRAPS = [
     ("j073", "She said " + chr(0x201C) + "don" + chr(0x2019) + "t go with the o" + chr(0x02BB) + "quvchi" + chr(0x201D)
      + " and he" + chr(0x2019) + "d (O" + chr(0x0308) + "zbek va tojik) been there with \"the king of https://x.uz/a\".",
      "English passages: a quote and brackets with a sign of Uzbek left out, marks in English words, a URL"),
+    # 0.12.0: technical abbreviations and names, and to_ascii of letters Uzbek does not have.
+    ("j074", chr(0x1F600) + " TCP/IPда, " + chr(0x1D400) + "TCP/IP TCP/" + chr(0x1D400) + " TCP/IP" + chr(0x0301)
+     + " MP3/A MP3/AB" + chr(0x0301) + " HTML5/IPга MP4" + chr(0x2010) + "AVI" + chr(0x2011) + "IT Wi" + chr(0x2011)
+     + "Fiда Wi-Fi" + chr(0x0301),
+     "an abbreviation and the part beside it: astral letters, a mark that does not compose, digits, the three hyphens"),
+    ("j075", "Bu PDF" + chr(0x2019) + "ga PDF" + chr(0x0301) + "ga PDFg" + chr(0x0430) + " " + chr(0x0420) + "DFга T"
+     + chr(0x0421) + "P/IPнинг GitHubга GitHub" + chr(0x02BC) + "da LinkedInlar GOOGLE Googleda" + chr(0x0301)
+     + " IIIда XXIнинг XXIning " + chr(0x2162) + "да SSHning SS" + chr(0x02BC) + "H",
+     "the kept part and its suffix: marks, homoglyphs in each, Roman numerals, in every orthography"),
+    ("j076", "\\\\SERVER\\Papka\\fayl " + chr(0xAB) + "\\\\a.b-c$\\d" + chr(0xBB) + " \\\\" + chr(0x0131) + "s\\x \\\\"
+     + chr(0x1D400) + "\\x \\\\\\a \\\\a b\\c " + chr(0x85) + "\\\\a\\" + chr(0x85) + "b",
+     "network paths: signs in the name of a server, letters outside ASCII and the BMP, U+0085"),
+    ("j077", "Нөкис ҮРГЕНЧ Љу ЉУ Њ" + chr(0x1D400) + " " + chr(0x1D400) + "Љ ӐБ Ӏ ѷ " + chr(0x01C5) + "a " + chr(0x1E9E)
+     + "A " + chr(0xFB01) + "l " + chr(0x65E5) + chr(0x10400) + " " + chr(0x20000) + chr(0x0301) + " Ø" + chr(0x0301)
+     + "b " + chr(0x02BE) + "a " + chr(0x00AA) + chr(0x00B2) + chr(0x00BD) + chr(0x2162),
+     "to_ascii: letters of the tables by the capitals beside them, letters of no table, numbers"),
+    # 0.12.0: convert_name.
+    ("j078", chr(0x02BB) * 2 + "Elena" + chr(0x02BB) + " " + chr(0x2018) + "Egorova" + chr(0x2019) + "-ERŞOV"
+     + chr(0xA0) + "V. " + chr(0x1D400) + "'Ali " + chr(0x1F600) + "'Olgo' Emelyan" + chr(0x0301) + "ov 3'Ali _'Ali "
+     + chr(0x02BC) + " " + chr(0x02BC) + "'Eltsina`, ELISEENKO YEFIM I." + chr(0x02BC) + "O" + chr(0x02BC),
+     "a name: marks before a word and quotes around it, after an astral letter, a digit and _, listed Russian names"),
 ]
 
 
@@ -470,6 +510,12 @@ CALLS = [
     {"call": "convert", "args": ["https://x.uz Toshkent"], "kwargs": {"target": "cyrillic",
                                                                       "protect": {"Protect": {"urls": False}}}},
     {"call": "convert", "args": [""], "kwargs": {"target": "cyrillic"}},
+    {"call": "convert_name", "args": ["Elena", "auto2"], "kwargs": {}},
+    {"call": "convert_name", "args": ["Elena"], "kwargs": {"target": "auto"}},
+    {"call": "convert_name", "args": ["Elena"], "kwargs": {"target": 5}},
+    {"call": "convert_name", "args": ["Elena", "uz-Latn", "uz-Cyrl"], "kwargs": {}},
+    {"call": "convert_name", "args": [""], "kwargs": {"target": "cyrillic"}},
+    {"call": "convert_name", "args": [5], "kwargs": {}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "cyrillic"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-Cyrl"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-latn-1995"}},
@@ -596,6 +642,16 @@ def letter_keys() -> dict:
     }
 
 
+def letter_ascii() -> dict:
+    """``to_ascii`` of the same letters, among small letters and among capitals (0.12.0)."""
+    return {
+        chr(cp): [lib.to_ascii(f"b{chr(cp)}b"), lib.to_ascii(f"B{chr(cp)}B")]
+        for first, last in LETTER_BLOCKS
+        for cp in range(first, last + 1)
+        if chr(cp).isalpha()
+    }
+
+
 def tables() -> dict:
     # By module name: the package's normalize() hides the module of that name.
     module = lambda name: importlib.import_module(f"akademtranslit.{name}")  # noqa: E731
@@ -636,7 +692,7 @@ def tables() -> dict:
             name: jsonable(getattr(english, name))
             for name in (
                 "STRONG_WORDS", "LINKING_WORDS", "HELPER_WORDS", "UZBEK_WORDS", "MIN_WORDS", "MIN_SIGNS",
-                "WORDS_PER_SIGN", "SIGNS_PER_DOUBT",
+                "WORDS_PER_SIGN", "SIGNS_PER_DOUBT", "NAME_WORDS", "STREET_WORDS",
             )
         },
         "detailed": {
@@ -652,6 +708,8 @@ def tables() -> dict:
             "_LATIN_LETTERS": jsonable(normalize._LATIN_LETTERS),
             "_SIGNS": jsonable(normalize._SIGNS),
             "keys": letter_keys(),
+            # 0.12.0
+            "ascii": letter_ascii(),
         },
         "apostrophes": {"STYLES": jsonable(apostrophes.STYLES)},
         "detection": {
@@ -738,12 +796,18 @@ def unicode_tables() -> dict:
 # --- documents ----------------------------------------------------------------------------
 
 
+def unpacked_texts(data: bytes) -> dict:
+    with zipfile.ZipFile(io.BytesIO(data)) as file:
+        return {info.filename: file.read(info).decode("utf-8") for info in file.infolist()}
+
+
 def document_cases() -> list:
-    """Each sample of tests/document_samples.py, with what the library makes
-    of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
+    """Each sample of tests/document_samples.py, workbook_samples.py,
+    program_workbooks.py and page_samples.py, with what the library makes of
+    it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
     each byte."""
     out = []
-    for sample in document_samples.SAMPLES:
+    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES:
         case = {
             "id": sample.id,
             "about": sample.about,
@@ -766,12 +830,63 @@ def document_cases() -> list:
         else:
             case["report"] = result.report
             with zipfile.ZipFile(io.BytesIO(result.data)) as file:
-                case["changed"] = {name: file.read(name).decode("utf-8") for name in result.report["parts"]}
+                # The workbook of a chart, a ZIP file: the parts of it.
+                case["changed"] = {
+                    name: unpacked_texts(file.read(name)) if name.endswith(".xlsx") else file.read(name).decode("utf-8")
+                    for name in result.report["parts"]
+                }
+        out.append(case)
+    return out
+
+
+def text_cases() -> list:
+    """The files that are texts, converted with ``format`` given."""
+    out = []
+    given = [(name, "html", target, text) for name, target, text, _ in page_samples.PAGES]
+    given += [sample[:4] for sample in text_samples.TEXTS]
+    given += [(name, format, "latin_2026", text) for name, format, text, _, _ in text_samples.REFUSED]
+    for name, format, target, text in given:
+        case = {"id": name, "format": format, "target": target, "text": text}
+        try:
+            result = convert_document(text.encode("utf-8"), target=target, format=format)
+        except DocumentError as error:
+            case["error"] = {"code": error.code, "message": str(error)}
+        else:
+            case.update(converted=result.data.decode("utf-8"), report=result.report)
         out.append(case)
     return out
 
 
 # --- files --------------------------------------------------------------------------------
+
+
+def form_cases() -> dict:
+    """The grammar of ``akademtranslit.forms`` and what it finds."""
+    names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "ENDS", "GI_WORDS",
+             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
+             "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
+    samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS
+    counts = {}
+    for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n"):
+        cells = line.split("\t")
+        if len(cells) > 3 and cells[2] == "word":
+            counts[cells[1]] = counts.get(cells[1], 0) + int(cells[3])
+    # The frequent words, and a verb for each that ends as only a verb does.
+    words = {word for word, count in counts.items() if count >= 500}
+    words |= {word[: -len(end)] + "moq" for word in words for end in ("adi", "ydi", "moqda") if word.endswith(end)}
+    words |= {stem for _, stem in samples}
+    asked = sorted(counts)[::40] + [word for word, _ in samples]
+    asked += [lib.to_cyrillic(word) for word, _ in samples] + [lib.to_latin(word) for word, _ in samples]
+    asked += ["", "-", "ʻ", "sen-chi", "oldi-yu", "YOZDIM-KU", "ilmiy-tadqiqotlar", "a" * 65, chr(0x1D400) + "lar"]
+    return {
+        "max_word": lib_forms.MAX_WORD,
+        "grammar": lib_forms.GRAMMAR,
+        "derived": lib_forms.DERIVED,
+        "lists": {name: jsonable(getattr(lib_forms, name)) for name in names},
+        "pairs": [[a, b, lib.is_form(a, b), lib.is_form(a, b, derived=True)] for a, b in samples],
+        "words": sorted(words),
+        "results": [[word, lib.stems(word, words), lib.stems(word, words, derived=True)] for word in asked],
+    }
 
 
 def documents() -> dict:
@@ -831,11 +946,19 @@ def documents() -> dict:
         for row in sentence_rows(sentences)
     }
 
+    # 0.12.0: the forms of a word.
+    found = form_cases()
+    word_forms = header("forms", json.dumps([row[0] for row in found["results"]], ensure_ascii=False).encode("utf-8"))
+    word_forms.update(found)
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
+    texts = text_cases()
+    given += [[case[key] for key in ("id", "format", "target", "text")] for case in texts]
     converted = header("documents", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     converted["cases"] = cases
+    converted["texts"] = texts
 
     return {
         f"documents-{version}.json": dump(converted),
@@ -845,6 +968,7 @@ def documents() -> dict:
         f"tables-{version}.json": dump(table_doc),
         f"russian-{version}.json": dump(russian),
         f"english-{version}.json": dump(english),
+        f"forms-{version}.json": dump(word_forms, compact=True),
         f"unicode-{unicodedata.unidata_version}.json": dump(unicode_tables(), compact=True),
     }
 

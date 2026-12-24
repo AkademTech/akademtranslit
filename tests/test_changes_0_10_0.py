@@ -583,7 +583,7 @@ SAME_AT_0_9_0 = {
 
 
 def test_the_new_golden_inputs():
-    cases = [case for case in _golden("inputs.json")["cases"] if int(case["id"][1:]) > 1318]
+    cases = [case for case in _golden("inputs.json")["cases"] if 1318 < int(case["id"][1:]) < 1375]
     assert [case["id"] for case in cases] == [f"c{n}" for n in range(1319, 1375)]
     assert [case["text"] for case in cases] == [text for text, _ in NEW_INPUTS]
     assert all(len(case["tags"]) == 2 for case in cases)

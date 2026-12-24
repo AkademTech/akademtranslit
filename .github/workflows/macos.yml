@@ -1,0 +1,27 @@
+# The tests on macOS, once a week and by hand, apart from ci.yml: a runner for
+# macOS is waited for long, and a pull request does not have to wait for it.
+name: macOS
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (macos-latest, Python 3.14)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: false
+      - name: Test suite
+        run: uv run --no-project --python 3.14 --with pytest -- python -m pytest
+      - name: Golden vectors
+        run: uv run --no-project --python 3.14 -- python tools/golden.py --check

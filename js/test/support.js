@@ -68,6 +68,8 @@ export const FIELDS = {
   ...Object.fromEntries(
     ORTHOGRAPHIES.map((t) => [`convert_nodates_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, dates: false })]),
   ),
+  // 0.12.0: the text read as the name of a person.
+  ...Object.fromEntries(ORTHOGRAPHIES.map((t) => [`convert_name_to_${t}`, (text) => lib.convertName(text, "auto", t)])),
 };
 
 /**
@@ -179,6 +181,10 @@ export function extraFields(terms) {
         [`convert_skip_english_to_${t}`, (text) => lib.convert(text, "auto", t, { lexicon, skipEnglish: true })],
       ]),
     ),
+    // 0.12.0: convertName from an orthography that is given.
+    convert_name_latin_1995_to_cyrillic: (text) => lib.convertName(text, "latin_1995", "cyrillic"),
+    convert_name_latin_2026_to_cyrillic: (text) => lib.convertName(text, "latin_2026", "cyrillic"),
+    convert_name_cyrillic_to_latin_2026: (text) => lib.convertName(text, "cyrillic", "latin_2026"),
     english_spans: (text) => lib.englishSpans(text),
     to_latin_skip_russian_latin_1995: (text) => lib.toLatin(text, "latin_1995", { skipRussian: true }),
     migration_report: (text) => lib.migrationReport(text),

@@ -7,8 +7,9 @@ tag and each text is, and the new text is put in its place.
 No regular expression here can go back over the text: each search looks for
 one character or one fixed string from where the last one ended, so the time
 is linear in the length of the part, whatever is in it. A ``<!DOCTYPE`` and
-any other declaration is refused, so no entity is ever read or expanded but
-the five of XML and the references to a character.
+any other declaration is refused (in an EPUB, where old files have one, the
+``<!DOCTYPE`` is passed over), so no entity is ever read or expanded but the
+five of XML and the references to a character.
 """
 
 from __future__ import annotations
@@ -29,13 +30,14 @@ class MarkupError(ValueError):
     """Text that is not well-formed XML, or has a declaration."""
 
 
-def tokens(text: str):
+def tokens(text: str, declared: bool = False):
     """The tags and the texts of ``text``, in order, as ``(kind, start, end,
     name)``. For ``TEXT`` and ``CDATA``, ``text[start:end]`` is the text (of
     a CDATA section, without its marks) and ``name`` is ``None``; for a tag,
     ``START``, ``EMPTY`` (``<a/>``) or ``END``, it is the tag, with ``<`` and
     ``>``, and ``name`` its name as written. Comments, processing
-    instructions and the XML declaration are left out."""
+    instructions and the XML declaration are left out, and with ``declared``
+    a ``<!DOCTYPE``, which is an error without."""
     size = len(text)
     find = text.find
     # The next " and ', looked for again only once they are passed.
@@ -66,6 +68,13 @@ def tokens(text: str):
                     raise MarkupError("a CDATA section with no end")
                 if end - 2 > start + 9:
                     yield CDATA, start + 9, end - 2, None
+            elif declared and text.startswith("<!DOCTYPE", start):
+                end = find(">", start)
+                if find("[", start, end) >= 0:
+                    end = find("]", start)
+                    end = find(">", end) if end >= 0 else -1
+                if end < 0:
+                    raise MarkupError("a declaration with no end")
             else:
                 raise MarkupError("a declaration (<!DOCTYPE)")
         elif mark == "?":

@@ -28,7 +28,10 @@ each mark by itself, so the check explains such inputs by these rules (below)
 and leaves words in quotes out of the collation word lists. With 0.8.0 the
 library also reads a mark after `o` or `g` that closes a quote opened before
 the same word as a quote, and with 0.9.0 one that closes a quote opened earlier
-on its line; the check explains such inputs by that rule (below).
+on its line; the check explains such inputs by that rule (below). With 0.12.0
+the library keeps a closed list of technical abbreviations in Latin (`PDF`,
+`HTML`); a transform has no word list, so the check takes the library's output
+without that list, and its inputs and results stay as they were.
 
 Law of the Republic of Uzbekistan No. ZRU-1184 (OʻRQ-1184; signed
 21 October 2026, in force 22 April 2027; https://lex.uz/docs/-8548754)

@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-english/1",
- "library_version": "0.11.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.6",
+ "library_version": "0.12.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.7",
  "inputs_sha256": "c1dc977f053a185ec09bfda01ee97e39db544d5201caabe5b21ef47fd9342d16",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
@@ -235,12 +235,22 @@
    "to_cyrillic_skip_english": "University of Cambridge"
   },
   "e027": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "World Ҳеалтҳ Организатион"
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "to_cyrillic_skip_english": "World Health Organization"
   },
   "e028": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Лимитед Лиабилитй Company"
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "to_cyrillic_skip_english": "Limited Liability Company"
   },
   "e029": {
    "english_spans": [
@@ -261,12 +271,22 @@
    "to_cyrillic_skip_english": "Chamber of Commerce and Industry"
   },
   "e031": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Стате Committee он Statistics"
+   "english_spans": [
+    [
+     0,
+     29
+    ]
+   ],
+   "to_cyrillic_skip_english": "State Committee on Statistics"
   },
   "e032": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Ташкент Стате Университй"
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "to_cyrillic_skip_english": "Tashkent State University"
   },
   "e033": {
    "english_spans": [
@@ -278,12 +298,22 @@
    "to_cyrillic_skip_english": "School of Law and Public Policy"
   },
   "e034": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Унион оф Ёунг Теачерс"
+   "english_spans": [
+    [
+     0,
+     23
+    ]
+   ],
+   "to_cyrillic_skip_english": "Union of Young Teachers"
   },
   "e035": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "12 Гарден Стреэт, Спрингфиэлд, Унитед Кингдом"
+   "english_spans": [
+    [
+     0,
+     45
+    ]
+   ],
+   "to_cyrillic_skip_english": "12 Garden Street, Springfield, United Kingdom"
   },
   "e036": {
    "english_spans": [
@@ -295,8 +325,13 @@
    "to_cyrillic_skip_english": "Department of Physics, University of Newtown, 5 College Road, Newtown"
   },
   "e037": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Office 14, 3рд флоор, 27 Навои Авенуэ, Ташкент, 100011, Узбекистан"
+   "english_spans": [
+    [
+     0,
+     67
+    ]
+   ],
+   "to_cyrillic_skip_english": "Office 14, 3rd floor, 27 Navoi Avenue, Tashkent, 100011, Uzbekistan"
   },
   "e038": {
    "english_spans": [
@@ -317,8 +352,13 @@
    "to_cyrillic_skip_english": "Center for Water Research, 40 Lake View, West Harbour"
   },
   "e040": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "П.О. Бох 77, Ҳилл Town, New Province"
+   "english_spans": [
+    [
+     0,
+     36
+    ]
+   ],
+   "to_cyrillic_skip_english": "P.O. Box 77, Hill Town, New Province"
   },
   "e041": {
    "english_spans": [
@@ -348,8 +388,17 @@
    "to_cyrillic_skip_english": "White K. et al. Water quality in mountain rivers // Hydrology and Ecology. – 2015. – No. 4. – P. 12–19."
   },
   "e044": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Black Р. (2011). Теачинг реадинг то ёунг чилдрен. Newtown: Счоол Боокс."
+   "english_spans": [
+    [
+     17,
+     52
+    ],
+    [
+     53,
+     75
+    ]
+   ],
+   "to_cyrillic_skip_english": "Black Р. (2011). Teaching reading to young children. Newtown: School Books."
   },
   "e045": {
    "english_spans": [
@@ -462,8 +511,13 @@
    "to_cyrillic_skip_english": "Теачинг Энглиш тҳроугҳ гамес"
   },
   "e060": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Keywords: education, фамилй, традитион, виллаге счоол"
+   "english_spans": [
+    [
+     0,
+     54
+    ]
+   ],
+   "to_cyrillic_skip_english": "Keywords: education, family, tradition, village school"
   },
   "e061": {
    "english_spans": [
@@ -524,8 +578,13 @@
    "to_cyrillic_skip_english": "Click the button and wait while the file is loading."
   },
   "e068": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Алл ригҳц ресервед."
+   "english_spans": [
+    [
+     0,
+     20
+    ]
+   ],
+   "to_cyrillic_skip_english": "All rights reserved."
   },
   "e069": {
    "english_spans": [],
@@ -617,8 +676,13 @@
    "to_cyrillic_skip_english": "Дастурда «Water фор Лифе» лойиҳаси ҳақида ҳам гапирилди."
   },
   "e080": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Компания номи [Лимитед Лиабилитй Company] тўлиқ ёзилсин."
+   "english_spans": [
+    [
+     16,
+     41
+    ]
+   ],
+   "to_cyrillic_skip_english": "Компания номи [Limited Liability Company] тўлиқ ёзилсин."
   },
   "e081": {
    "english_spans": [],
@@ -662,7 +726,7 @@
   },
   "e091": {
    "english_spans": [],
-   "to_cyrillic_skip_english": "Гоогле Чроме браузери орқали киринг."
+   "to_cyrillic_skip_english": "Google Чроме браузери орқали киринг."
   },
   "e092": {
    "english_spans": [],
