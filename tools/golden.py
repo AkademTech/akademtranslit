@@ -169,6 +169,10 @@ def fields() -> dict:
                 out[f"convert_nodates_to_{target}"] = (
                     lambda text, t=target: lib.convert(text, target=t, dates=False)
                 )
+        if hasattr(lib, "convert_name"):
+            # 0.12.0: the text read as the name of a person.
+            for target in ORTHOGRAPHIES:
+                out[f"convert_name_to_{target}"] = lambda text, t=target: lib.convert_name(text, target=t)
     return out
 
 

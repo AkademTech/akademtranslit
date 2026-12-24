@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
+ "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
  "library_version": "0.9.0",
  "results": {
   "c0001": {
@@ -167885,6 +167885,2969 @@
    "validate_cyrillic": [],
    "validate_latin_1995": [],
    "validate_latin_2026": []
+  },
+  "c1411": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Элена",
+     " ",
+     "Эгорова"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Elena",
+     " ",
+     "Egorova"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Elena",
+     " ",
+     "Egorova"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Элена Эгорова",
+   "convert_fold_to_latin_1995": "Elena Egorova",
+   "convert_fold_to_latin_2026": "Elena Egorova",
+   "convert_from_cyrillic_to_cyrillic": "Elena Egorova",
+   "convert_from_cyrillic_to_latin_1995": "Elena Egorova",
+   "convert_from_cyrillic_to_latin_2026": "Elena Egorova",
+   "convert_from_latin_1995_to_cyrillic": "Элена Эгорова",
+   "convert_from_latin_1995_to_latin_1995": "Elena Egorova",
+   "convert_from_latin_1995_to_latin_2026": "Elena Egorova",
+   "convert_from_latin_2026_to_cyrillic": "Элена Эгорова",
+   "convert_from_latin_2026_to_latin_1995": "Elena Egorova",
+   "convert_from_latin_2026_to_latin_2026": "Elena Egorova",
+   "convert_nodates_to_cyrillic": "Элена Эгорова",
+   "convert_nodates_to_latin_1995": "Elena Egorova",
+   "convert_nodates_to_latin_2026": "Elena Egorova",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Elena Egorova",
+   "fold_homoglyphs": "Elena Egorova",
+   "is_cyrillic": false,
+   "normalize": "elena egorova",
+   "normalize_apostrophes_ascii": "Elena Egorova",
+   "normalize_apostrophes_unicode": "Elena Egorova",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Elena",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Egorova",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Elena Egorova",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1101,
+    1108,
+    1101,
+    1110,
+    1097,
+    0,
+    1101,
+    1103,
+    1111,
+    1114,
+    1111,
+    1118,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    14,
+    21,
+    14,
+    23,
+    11,
+    0,
+    14,
+    16,
+    24,
+    27,
+    24,
+    31,
+    11
+   ],
+   "sort_key_latin_2026": [
+    14,
+    22,
+    14,
+    24,
+    11,
+    0,
+    14,
+    16,
+    25,
+    29,
+    25,
+    35,
+    11
+   ],
+   "to_ascii": "Elena Egorova",
+   "to_cyrillic": "Элена Эгорова",
+   "to_latin_1995": "Elena Egorova",
+   "to_latin_2026": "Elena Egorova",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1412": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "ʻ",
+     "Али",
+     " ",
+     "Каримов",
+     " ",
+     "I"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "ʻ",
+     "Ali",
+     " ",
+     "Karimov",
+     " ",
+     "I"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "ʻ",
+     "Ali",
+     " ",
+     "Karimov",
+     " ",
+     "I"
+    ]
+   },
+   "convert_fold_to_cyrillic": "ʻАли Каримов I",
+   "convert_fold_to_latin_1995": "ʻAli Karimov I",
+   "convert_fold_to_latin_2026": "ʻAli Karimov I",
+   "convert_from_cyrillic_to_cyrillic": "ʻAli Karimov I",
+   "convert_from_cyrillic_to_latin_1995": "ʻAli Karimov I",
+   "convert_from_cyrillic_to_latin_2026": "ʻAli Karimov I",
+   "convert_from_latin_1995_to_cyrillic": "ʻАли Каримов I",
+   "convert_from_latin_1995_to_latin_1995": "ʻAli Karimov I",
+   "convert_from_latin_1995_to_latin_2026": "ʻAli Karimov I",
+   "convert_from_latin_2026_to_cyrillic": "ʻАли Каримов I",
+   "convert_from_latin_2026_to_latin_1995": "ʻAli Karimov I",
+   "convert_from_latin_2026_to_latin_2026": "ʻAli Karimov I",
+   "convert_nodates_to_cyrillic": "ʻАли Каримов I",
+   "convert_nodates_to_latin_1995": "ʻAli Karimov I",
+   "convert_nodates_to_latin_2026": "ʻAli Karimov I",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "ʻAli Karimov I",
+   "fold_homoglyphs": "ʻAli Karimov I",
+   "is_cyrillic": false,
+   "normalize": "ali karimov i",
+   "normalize_apostrophes_ascii": "ʻAli Karimov I",
+   "normalize_apostrophes_unicode": "ʻAli Karimov I",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "ʻ",
+     null
+    ],
+    [
+     "Ali",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Karimov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "I",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "ʻAli Karimov I",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1097,
+    1108,
+    1105,
+    0,
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    11,
+    21,
+    18,
+    0,
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    18
+   ],
+   "sort_key_latin_2026": [
+    11,
+    22,
+    19,
+    0,
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    19
+   ],
+   "to_ascii": "Ali Karimov I",
+   "to_cyrillic": "ʻАли Каримов I",
+   "to_latin_1995": "ʻAli Karimov I",
+   "to_latin_2026": "ʻAli Karimov I",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1413": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Элбек",
+     " ",
+     "Эшматов",
+     " ",
+     "Эркин",
+     " ",
+     "ўғли"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Elbek",
+     " ",
+     "Eshmatov",
+     " ",
+     "Erkin",
+     " ",
+     "oʻgʻli"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Elbek",
+     " ",
+     "Eşmatov",
+     " ",
+     "Erkin",
+     " ",
+     "öğli"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "convert_fold_to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_fold_to_latin_2026": "Elbek Eşmatov Erkin öğli",
+   "convert_from_cyrillic_to_cyrillic": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_from_cyrillic_to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_from_cyrillic_to_latin_2026": "Elbek Eşmatov Erkin öğli",
+   "convert_from_latin_1995_to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "convert_from_latin_1995_to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_from_latin_1995_to_latin_2026": "Elbek Eşmatov Erkin öğli",
+   "convert_from_latin_2026_to_cyrillic": "Элбек Эсҳматов Эркин ўғли",
+   "convert_from_latin_2026_to_latin_1995": "Elbek Esʼhmatov Erkin oʻgʻli",
+   "convert_from_latin_2026_to_latin_2026": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_nodates_to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "convert_nodates_to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "convert_nodates_to_latin_2026": "Elbek Eşmatov Erkin öğli",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Elbek Eshmatov Erkin oʻgʻli",
+   "fold_homoglyphs": "Elbek Eshmatov Erkin oʻgʻli",
+   "is_cyrillic": false,
+   "normalize": "elbek eshmatov erkin ogli",
+   "normalize_apostrophes_ascii": "Elbek Eshmatov Erkin o'g'li",
+   "normalize_apostrophes_unicode": "Elbek Eshmatov Erkin oʻgʻli",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Elbek",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Eshmatov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Erkin",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oʻgʻli",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "Elbek Eshmatov Erkin oʻgʻli",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1101,
+    1108,
+    1098,
+    1101,
+    1107,
+    0,
+    1101,
+    1115,
+    1104,
+    1109,
+    1097,
+    1116,
+    1111,
+    1118,
+    0,
+    1101,
+    1114,
+    1107,
+    1105,
+    1110,
+    0,
+    1111,
+    1103,
+    1108,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    14,
+    21,
+    12,
+    14,
+    20,
+    0,
+    14,
+    37,
+    22,
+    11,
+    29,
+    24,
+    31,
+    0,
+    14,
+    27,
+    20,
+    18,
+    23,
+    0,
+    35,
+    36,
+    21,
+    18
+   ],
+   "sort_key_latin_2026": [
+    14,
+    22,
+    12,
+    14,
+    21,
+    0,
+    14,
+    30,
+    18,
+    23,
+    11,
+    33,
+    25,
+    35,
+    0,
+    14,
+    29,
+    21,
+    19,
+    24,
+    0,
+    25,
+    16,
+    22,
+    19
+   ],
+   "to_ascii": "Elbek Eshmatov Erkin ogli",
+   "to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "to_latin_2026": "Elbek Eşmatov Erkin öğli",
+   "validate_cyrillic": [
+    [
+     21,
+     27,
+     "latin-1995-word",
+     "ўғли"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     6,
+     14,
+     "digraph",
+     "Eşmatov"
+    ],
+    [
+     21,
+     27,
+     "latin-1995-word",
+     "öğli"
+    ]
+   ]
+  },
+  "c1414": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [
+     [
+      6,
+      "ambiguous",
+      [
+       "ts-split"
+      ]
+     ]
+    ],
+    "results": [
+     "Елена",
+     " ",
+     "Ефимова",
+     ", ",
+     "Эвдокия",
+     " ",
+     "Элцина"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Yelena",
+     " ",
+     "Yefimova",
+     ", ",
+     "Evdokiya",
+     " ",
+     "Eltsina"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Yelena",
+     " ",
+     "Yefimova",
+     ", ",
+     "Evdokiya",
+     " ",
+     "Eltsina"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "convert_fold_to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_fold_to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_cyrillic_to_cyrillic": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_cyrillic_to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_cyrillic_to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_latin_1995_to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "convert_from_latin_1995_to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_latin_1995_to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_latin_2026_to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "convert_from_latin_2026_to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_from_latin_2026_to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_nodates_to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "convert_nodates_to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "convert_nodates_to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Yelena Yefimova, Evdokiya Eltsina",
+   "fold_homoglyphs": "Yelena Yefimova, Evdokiya Eltsina",
+   "is_cyrillic": false,
+   "normalize": "yelena yefimova evdokiya eltsina",
+   "normalize_apostrophes_ascii": "Yelena Yefimova, Evdokiya Eltsina",
+   "normalize_apostrophes_unicode": "Yelena Yefimova, Evdokiya Eltsina",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Yelena",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Yefimova",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Evdokiya",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Eltsina",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Yelena Yefimova, Evdokiya Eltsina",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1121,
+    1101,
+    1108,
+    1101,
+    1110,
+    1097,
+    0,
+    1121,
+    1101,
+    1102,
+    1105,
+    1109,
+    1111,
+    1118,
+    1097,
+    0,
+    1101,
+    1118,
+    1100,
+    1111,
+    1107,
+    1105,
+    1121,
+    1097,
+    0,
+    1101,
+    1108,
+    1116,
+    1115,
+    1105,
+    1110,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    33,
+    14,
+    21,
+    14,
+    23,
+    11,
+    0,
+    33,
+    14,
+    15,
+    18,
+    22,
+    24,
+    31,
+    11,
+    0,
+    14,
+    31,
+    13,
+    24,
+    20,
+    18,
+    33,
+    11,
+    0,
+    14,
+    21,
+    29,
+    28,
+    18,
+    23,
+    11
+   ],
+   "sort_key_latin_2026": [
+    37,
+    14,
+    22,
+    14,
+    24,
+    11,
+    0,
+    37,
+    14,
+    15,
+    19,
+    23,
+    25,
+    35,
+    11,
+    0,
+    14,
+    35,
+    13,
+    25,
+    21,
+    19,
+    37,
+    11,
+    0,
+    14,
+    22,
+    33,
+    30,
+    19,
+    24,
+    11
+   ],
+   "to_ascii": "Yelena Yefimova, Evdokiya Eltsina",
+   "to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1415": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "ЭГОРОВА",
+     " ",
+     "ЭКАТЕРИНА",
+     " ",
+     "В",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "EGOROVA",
+     " ",
+     "EKATERINA",
+     " ",
+     "V",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "EGOROVA",
+     " ",
+     "EKATERINA",
+     " ",
+     "V",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "convert_fold_to_latin_1995": "EGOROVA EKATERINA V.",
+   "convert_fold_to_latin_2026": "EGOROVA EKATERINA V.",
+   "convert_from_cyrillic_to_cyrillic": "EGOROVA EKATERINA V.",
+   "convert_from_cyrillic_to_latin_1995": "EGOROVA EKATERINA V.",
+   "convert_from_cyrillic_to_latin_2026": "EGOROVA EKATERINA V.",
+   "convert_from_latin_1995_to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "convert_from_latin_1995_to_latin_1995": "EGOROVA EKATERINA V.",
+   "convert_from_latin_1995_to_latin_2026": "EGOROVA EKATERINA V.",
+   "convert_from_latin_2026_to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "convert_from_latin_2026_to_latin_1995": "EGOROVA EKATERINA V.",
+   "convert_from_latin_2026_to_latin_2026": "EGOROVA EKATERINA V.",
+   "convert_nodates_to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "convert_nodates_to_latin_1995": "EGOROVA EKATERINA V.",
+   "convert_nodates_to_latin_2026": "EGOROVA EKATERINA V.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "EGOROVA EKATERINA V.",
+   "fold_homoglyphs": "EGOROVA EKATERINA V.",
+   "is_cyrillic": false,
+   "normalize": "egorova ekaterina v",
+   "normalize_apostrophes_ascii": "EGOROVA EKATERINA V.",
+   "normalize_apostrophes_unicode": "EGOROVA EKATERINA V.",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "EGOROVA",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "EKATERINA",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "V",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "EGOROVA EKATERINA V.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1101,
+    1103,
+    1111,
+    1114,
+    1111,
+    1118,
+    1097,
+    0,
+    1101,
+    1107,
+    1097,
+    1116,
+    1101,
+    1114,
+    1105,
+    1110,
+    1097,
+    0,
+    1118
+   ],
+   "sort_key_latin_1995": [
+    14,
+    16,
+    24,
+    27,
+    24,
+    31,
+    11,
+    0,
+    14,
+    20,
+    11,
+    29,
+    14,
+    27,
+    18,
+    23,
+    11,
+    0,
+    31
+   ],
+   "sort_key_latin_2026": [
+    14,
+    16,
+    25,
+    29,
+    25,
+    35,
+    11,
+    0,
+    14,
+    21,
+    11,
+    33,
+    14,
+    29,
+    19,
+    24,
+    11,
+    0,
+    35
+   ],
+   "to_ascii": "EGOROVA EKATERINA V.",
+   "to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "to_latin_1995": "EGOROVA EKATERINA V.",
+   "to_latin_2026": "EGOROVA EKATERINA V.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1416": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [
+     [
+      4,
+      "certain",
+      [
+       "lexicon"
+      ]
+     ]
+    ],
+    "results": [
+     "Каримова",
+     "-",
+     "Элисеева",
+     " ",
+     "Унция",
+     " ",
+     "Элдор",
+     " ",
+     "қизи"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Karimova",
+     "-",
+     "Eliseeva",
+     " ",
+     "Unsiya",
+     " ",
+     "Eldor",
+     " ",
+     "qizi"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Karimova",
+     "-",
+     "Eliseeva",
+     " ",
+     "Unsiya",
+     " ",
+     "Eldor",
+     " ",
+     "qizi"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Каримова-Элисеева Унция Элдор қизи",
+   "convert_fold_to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_fold_to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_cyrillic_to_cyrillic": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_cyrillic_to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_cyrillic_to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_latin_1995_to_cyrillic": "Каримова-Элисеева Унция Элдор қизи",
+   "convert_from_latin_1995_to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_latin_1995_to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_latin_2026_to_cyrillic": "Каримова-Элисеева Унция Элдор қизи",
+   "convert_from_latin_2026_to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_from_latin_2026_to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_nodates_to_cyrillic": "Каримова-Элисеева Унция Элдор қизи",
+   "convert_nodates_to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "convert_nodates_to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "fold_homoglyphs": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "is_cyrillic": false,
+   "normalize": "karimova eliseeva unsiya eldor qizi",
+   "normalize_apostrophes_ascii": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "normalize_apostrophes_unicode": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Karimova",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Eliseeva",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Unsiya",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Eldor",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "qizi",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Karimova-Eliseeva Unsiya Eldor qizi",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    1097,
+    1101,
+    1108,
+    1105,
+    1115,
+    1101,
+    1101,
+    1118,
+    1097,
+    0,
+    1117,
+    1110,
+    1115,
+    1105,
+    1121,
+    1097,
+    0,
+    1101,
+    1108,
+    1100,
+    1111,
+    1114,
+    0,
+    1113,
+    1105,
+    1122,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    11,
+    14,
+    21,
+    18,
+    28,
+    14,
+    14,
+    31,
+    11,
+    0,
+    30,
+    23,
+    28,
+    18,
+    33,
+    11,
+    0,
+    14,
+    21,
+    13,
+    24,
+    27,
+    0,
+    26,
+    18,
+    34,
+    18
+   ],
+   "sort_key_latin_2026": [
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    11,
+    14,
+    22,
+    19,
+    30,
+    14,
+    14,
+    35,
+    11,
+    0,
+    34,
+    24,
+    30,
+    19,
+    37,
+    11,
+    0,
+    14,
+    22,
+    13,
+    25,
+    29,
+    0,
+    28,
+    19,
+    38,
+    19
+   ],
+   "to_ascii": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "to_cyrillic": "Каримова-Элисеева Унция Элдор қизи",
+   "to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1417": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Тошматов",
+     " ",
+     "Ш",
+     ". ",
+     "Ч",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Toshmatov",
+     " ",
+     "Sh",
+     ". ",
+     "Ch",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Toşmatov",
+     " ",
+     "Ş",
+     ". ",
+     "Ç",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "Тошматов Ш. Ч.",
+   "convert_fold_to_latin_1995": "Toshmatov Sh. Ch.",
+   "convert_fold_to_latin_2026": "Toşmatov Ş. Ç.",
+   "convert_from_cyrillic_to_cyrillic": "Toshmatov Sh. Ch.",
+   "convert_from_cyrillic_to_latin_1995": "Toshmatov Sh. Ch.",
+   "convert_from_cyrillic_to_latin_2026": "Toşmatov Ş. Ç.",
+   "convert_from_latin_1995_to_cyrillic": "Тошматов Ш. Ч.",
+   "convert_from_latin_1995_to_latin_1995": "Toshmatov Sh. Ch.",
+   "convert_from_latin_1995_to_latin_2026": "Toşmatov Ş. Ç.",
+   "convert_from_latin_2026_to_cyrillic": "Тосҳматов Сҳ. Ч.",
+   "convert_from_latin_2026_to_latin_1995": "Tosʼhmatov Sʼh. Ch.",
+   "convert_from_latin_2026_to_latin_2026": "Toshmatov Sh. Ch.",
+   "convert_nodates_to_cyrillic": "Тошматов Ш. Ч.",
+   "convert_nodates_to_latin_1995": "Toshmatov Sh. Ch.",
+   "convert_nodates_to_latin_2026": "Toşmatov Ş. Ç.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Toshmatov Sh. Ch.",
+   "fold_homoglyphs": "Toshmatov Sh. Ch.",
+   "is_cyrillic": false,
+   "normalize": "toshmatov sh ch",
+   "normalize_apostrophes_ascii": "Toshmatov Sh. Ch.",
+   "normalize_apostrophes_unicode": "Toshmatov Sh. Ch.",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Toshmatov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Sh",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Ch",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Toshmatov Sh. Ch.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1116,
+    1111,
+    1115,
+    1104,
+    1109,
+    1097,
+    1116,
+    1111,
+    1118,
+    0,
+    1115,
+    1104,
+    0,
+    1099,
+    1104
+   ],
+   "sort_key_latin_1995": [
+    29,
+    24,
+    37,
+    22,
+    11,
+    29,
+    24,
+    31,
+    0,
+    37,
+    0,
+    38
+   ],
+   "sort_key_latin_2026": [
+    33,
+    25,
+    30,
+    18,
+    23,
+    11,
+    33,
+    25,
+    35,
+    0,
+    30,
+    18,
+    0,
+    1099,
+    18
+   ],
+   "to_ascii": "Toshmatov Sh. Ch.",
+   "to_cyrillic": "Тошматов Ш. Ч.",
+   "to_latin_1995": "Toshmatov Sh. Ch.",
+   "to_latin_2026": "Toşmatov Ş. Ç.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     0,
+     9,
+     "digraph",
+     "Toşmatov"
+    ],
+    [
+     10,
+     12,
+     "digraph",
+     "Ş"
+    ],
+    [
+     14,
+     16,
+     "digraph",
+     "Ç"
+    ]
+   ]
+  },
+  "c1418": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "КАРИМОВ",
+     " ",
+     "Ю",
+     ". ",
+     "Я",
+     ". ",
+     "Ў",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "KARIMOV",
+     " ",
+     "YU",
+     ". ",
+     "YA",
+     ". ",
+     "Oʻ",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "KARIMOV",
+     " ",
+     "YU",
+     ". ",
+     "YA",
+     ". ",
+     "Ö",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "convert_fold_to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "convert_fold_to_latin_2026": "KARIMOV YU. YA. Ö.",
+   "convert_from_cyrillic_to_cyrillic": "KARIMOV YU. YA. Oʻ.",
+   "convert_from_cyrillic_to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "convert_from_cyrillic_to_latin_2026": "KARIMOV YU. YA. Ö.",
+   "convert_from_latin_1995_to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "convert_from_latin_1995_to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "convert_from_latin_1995_to_latin_2026": "KARIMOV YU. YA. Ö.",
+   "convert_from_latin_2026_to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "convert_from_latin_2026_to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "convert_from_latin_2026_to_latin_2026": "KARIMOV YU. YA. Oʻ.",
+   "convert_nodates_to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "convert_nodates_to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "convert_nodates_to_latin_2026": "KARIMOV YU. YA. Ö.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "KARIMOV YU. YA. Oʻ.",
+   "fold_homoglyphs": "KARIMOV YU. YA. Oʻ.",
+   "is_cyrillic": false,
+   "normalize": "karimov yu ya o",
+   "normalize_apostrophes_ascii": "KARIMOV YU. YA. O'.",
+   "normalize_apostrophes_unicode": "KARIMOV YU. YA. Oʻ.",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "KARIMOV",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "YU",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "YA",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Oʻ",
+     "latin_1995"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "KARIMOV YU. YA. Oʻ.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1121,
+    1117,
+    0,
+    1121,
+    1097,
+    0,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    33,
+    30,
+    0,
+    33,
+    11,
+    0,
+    35
+   ],
+   "sort_key_latin_2026": [
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    37,
+    34,
+    0,
+    37,
+    11,
+    0,
+    25
+   ],
+   "to_ascii": "KARIMOV YU. YA. O.",
+   "to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "to_latin_2026": "KARIMOV YU. YA. Ö.",
+   "validate_cyrillic": [
+    [
+     16,
+     18,
+     "latin-1995-word",
+     "Ў"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     16,
+     18,
+     "latin-1995-word",
+     "Ö"
+    ]
+   ]
+  },
+  "c1419": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Эршов",
+     " ",
+     "Ўмон",
+     " ",
+     "Ш",
+     ". ",
+     "Ч",
+     ". ",
+     "Ў",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Ershov",
+     " ",
+     "Oʻmon",
+     " ",
+     "Sh",
+     ". ",
+     "Ch",
+     ". ",
+     "Oʻ",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Erşov",
+     " ",
+     "Ömon",
+     " ",
+     "Ş",
+     ". ",
+     "Ç",
+     ". ",
+     "Ö",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "convert_fold_to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "convert_fold_to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_cyrillic_to_cyrillic": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_cyrillic_to_latin_1995": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_cyrillic_to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_latin_1995_to_cyrillic": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_latin_1995_to_latin_1995": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_latin_1995_to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_from_latin_2026_to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "convert_from_latin_2026_to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "convert_from_latin_2026_to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "convert_nodates_to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "convert_nodates_to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "convert_nodates_to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "Erşov Ömon Ş. Ç. Ö.",
+   "fold_homoglyphs": "Erşov Ömon Ş. Ç. Ö.",
+   "is_cyrillic": false,
+   "normalize": "ershov omon sh ch o",
+   "normalize_apostrophes_ascii": "Erşov Ömon Ş. Ç. Ö.",
+   "normalize_apostrophes_unicode": "Erşov Ömon Ş. Ç. Ö.",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Erşov",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ömon",
+     "latin_2026"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ş",
+     "latin_2026"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Ç",
+     "latin_2026"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Ö",
+     "latin_2026"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Erşov Ömon Ş. Ç. Ö.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1101,
+    1114,
+    1351,
+    1111,
+    1118,
+    0,
+    1246,
+    1109,
+    1111,
+    1110,
+    0,
+    1351,
+    0,
+    1231,
+    0,
+    1246
+   ],
+   "sort_key_latin_1995": [
+    14,
+    27,
+    1351,
+    24,
+    31,
+    0,
+    1246,
+    22,
+    24,
+    23,
+    0,
+    1351,
+    0,
+    1231,
+    0,
+    1246
+   ],
+   "sort_key_latin_2026": [
+    14,
+    29,
+    31,
+    25,
+    35,
+    0,
+    26,
+    23,
+    25,
+    24,
+    0,
+    31,
+    0,
+    32,
+    0,
+    26
+   ],
+   "to_ascii": "Ershov Omon Sh. Ch. O.",
+   "to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "to_latin_2026": "Erşov Ömon Ş. Ç. Ö.",
+   "validate_cyrillic": [
+    [
+     0,
+     5,
+     "latin-2026-word",
+     "Эршов"
+    ],
+    [
+     6,
+     10,
+     "latin-2026-word",
+     "Ўмон"
+    ],
+    [
+     11,
+     12,
+     "latin-2026-word",
+     "Ш"
+    ],
+    [
+     14,
+     15,
+     "latin-2026-word",
+     "Ч"
+    ],
+    [
+     17,
+     18,
+     "latin-2026-word",
+     "Ў"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "latin-2026-word",
+     "Ershov"
+    ],
+    [
+     6,
+     10,
+     "latin-2026-word",
+     "Oʻmon"
+    ],
+    [
+     11,
+     12,
+     "latin-2026-word",
+     "Sh"
+    ],
+    [
+     14,
+     15,
+     "latin-2026-word",
+     "Ch"
+    ],
+    [
+     17,
+     18,
+     "latin-2026-word",
+     "Oʻ"
+    ]
+   ],
+   "validate_latin_2026": []
+  },
+  "c1420": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Эмелянов",
+     " ",
+     "Х",
+     ". ",
+     "В",
+     "., ",
+     "LI",
+     " ",
+     "ВИКТОР",
+     ", ",
+     "Каримов",
+     " ",
+     "II"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Emelyanov",
+     " ",
+     "X",
+     ". ",
+     "V",
+     "., ",
+     "LI",
+     " ",
+     "VIKTOR",
+     ", ",
+     "Karimov",
+     " ",
+     "II"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Emelyanov",
+     " ",
+     "X",
+     ". ",
+     "V",
+     "., ",
+     "LI",
+     " ",
+     "VIKTOR",
+     ", ",
+     "Karimov",
+     " ",
+     "II"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Эмелянов Х. В., LI ВИКТОР, Каримов II",
+   "convert_fold_to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_fold_to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_cyrillic_to_cyrillic": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_cyrillic_to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_cyrillic_to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_latin_1995_to_cyrillic": "Эмелянов Х. В., LI ВИКТОР, Каримов II",
+   "convert_from_latin_1995_to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_latin_1995_to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_latin_2026_to_cyrillic": "Эмелянов Х. В., LI ВИКТОР, Каримов II",
+   "convert_from_latin_2026_to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_from_latin_2026_to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_nodates_to_cyrillic": "Эмелянов Х. В., LI ВИКТОР, Каримов II",
+   "convert_nodates_to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "convert_nodates_to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "fold_homoglyphs": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "is_cyrillic": false,
+   "normalize": "emelyanov x v li viktor karimov ii",
+   "normalize_apostrophes_ascii": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "normalize_apostrophes_unicode": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Emelyanov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "X",
+     "latin"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "V",
+     "latin"
+    ],
+    [
+     "., ",
+     null
+    ],
+    [
+     "LI",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "VIKTOR",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Karimov",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "II",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Emelyanov X. V., LI VIKTOR, Karimov II",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1101,
+    1109,
+    1101,
+    1108,
+    1121,
+    1097,
+    1110,
+    1111,
+    1118,
+    0,
+    1120,
+    0,
+    1118,
+    0,
+    1108,
+    1105,
+    0,
+    1118,
+    1105,
+    1107,
+    1116,
+    1111,
+    1114,
+    0,
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1105,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    14,
+    22,
+    14,
+    21,
+    33,
+    11,
+    23,
+    24,
+    31,
+    0,
+    32,
+    0,
+    31,
+    0,
+    21,
+    18,
+    0,
+    31,
+    18,
+    20,
+    29,
+    24,
+    27,
+    0,
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    18,
+    18
+   ],
+   "sort_key_latin_2026": [
+    14,
+    23,
+    14,
+    22,
+    37,
+    11,
+    24,
+    25,
+    35,
+    0,
+    36,
+    0,
+    35,
+    0,
+    22,
+    19,
+    0,
+    35,
+    19,
+    21,
+    33,
+    25,
+    29,
+    0,
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    19,
+    19
+   ],
+   "to_ascii": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "to_cyrillic": "Эмелянов Х. В., LI ВИКТОР, Каримов II",
+   "to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1421": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "'",
+     "Али",
+     "' ",
+     "Каримов",
+     ", `",
+     "Вали",
+     " ",
+     "Исҳоқов",
+     ", ",
+     "Аъзам",
+     " ",
+     "Ғаниев"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "'",
+     "Ali",
+     "' ",
+     "Karimov",
+     ", `",
+     "Vali",
+     " ",
+     "Isʼhoqov",
+     ", ",
+     "Aʼzam",
+     " ",
+     "Gʻaniyev"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "'",
+     "Ali",
+     "' ",
+     "Karimov",
+     ", `",
+     "Vali",
+     " ",
+     "Ishoqov",
+     ", ",
+     "Aʼzam",
+     " ",
+     "Ğaniyev"
+    ]
+   },
+   "convert_fold_to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "convert_fold_to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_fold_to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev",
+   "convert_from_cyrillic_to_cyrillic": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_from_cyrillic_to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_from_cyrillic_to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev",
+   "convert_from_latin_1995_to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "convert_from_latin_1995_to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_from_latin_1995_to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev",
+   "convert_from_latin_2026_to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "convert_from_latin_2026_to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_from_latin_2026_to_latin_2026": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_nodates_to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "convert_nodates_to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "convert_nodates_to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "'Ali' Karimov, `Vali Isʼhoqov, A'zam G'aniyev",
+   "fold_homoglyphs": "'Ali' Karimov, `Vali Isʼhoqov, A'zam G'aniyev",
+   "is_cyrillic": false,
+   "normalize": "ali karimov vali ishoqov azam ganiyev",
+   "normalize_apostrophes_ascii": "'Ali' Karimov, `Vali Is'hoqov, A'zam G'aniyev",
+   "normalize_apostrophes_unicode": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "'",
+     null
+    ],
+    [
+     "Ali",
+     "latin"
+    ],
+    [
+     "' ",
+     null
+    ],
+    [
+     "Karimov",
+     "latin"
+    ],
+    [
+     ", `",
+     null
+    ],
+    [
+     "Vali",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Isʼhoqov",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "A'zam",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "G'aniyev",
+     "latin_1995"
+    ]
+   ],
+   "segments": [
+    [
+     "'Ali' Karimov, `Vali Isʼhoqov, A'zam G'aniyev",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1097,
+    1108,
+    1105,
+    0,
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1118,
+    1097,
+    1108,
+    1105,
+    0,
+    1105,
+    1115,
+    1104,
+    1111,
+    1113,
+    1111,
+    1118,
+    0,
+    1097,
+    1122,
+    1097,
+    1109,
+    0,
+    1103,
+    1097,
+    1110,
+    1105,
+    1121,
+    1101,
+    1118
+   ],
+   "sort_key_latin_1995": [
+    11,
+    21,
+    18,
+    0,
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    31,
+    11,
+    21,
+    18,
+    0,
+    18,
+    28,
+    39,
+    17,
+    24,
+    26,
+    24,
+    31,
+    0,
+    11,
+    39,
+    34,
+    11,
+    22,
+    0,
+    36,
+    11,
+    23,
+    18,
+    33,
+    14,
+    31
+   ],
+   "sort_key_latin_2026": [
+    11,
+    22,
+    19,
+    0,
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    35,
+    11,
+    22,
+    19,
+    0,
+    19,
+    30,
+    39,
+    18,
+    25,
+    28,
+    25,
+    35,
+    0,
+    11,
+    39,
+    38,
+    11,
+    23,
+    0,
+    16,
+    11,
+    24,
+    19,
+    37,
+    14,
+    35
+   ],
+   "to_ascii": "Ali Karimov, Vali Ishoqov, Azam Ganiyev",
+   "to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev",
+   "validate_cyrillic": [
+    [
+     37,
+     45,
+     "latin-1995-word",
+     "Ғаниев"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     31,
+     36,
+     "mark-form",
+     "Aʼzam"
+    ],
+    [
+     37,
+     45,
+     "mark-form",
+     "Gʻaniyev"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     21,
+     29,
+     "latin-1995-word",
+     "Ishoqov"
+    ],
+    [
+     31,
+     36,
+     "mark-form",
+     "Aʼzam"
+    ],
+    [
+     37,
+     45,
+     "latin-1995-word",
+     "Ğaniyev"
+    ]
+   ]
+  },
+  "c1422": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Эшматов",
+     " ",
+     "Ш",
+     ". ",
+     "Ў",
+     ". ",
+     "И"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Eshmatov",
+     " ",
+     "Sh",
+     ". ",
+     "Oʻ",
+     ". ",
+     "I"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Eşmatov",
+     " ",
+     "Ş",
+     ". ",
+     "Ö",
+     ". ",
+     "I"
+    ]
+   },
+   "convert_fold_to_cyrillic": "Эшматов Ш. Ў. И",
+   "convert_fold_to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "convert_fold_to_latin_2026": "Eşmatov Ş. Ö. I",
+   "convert_from_cyrillic_to_cyrillic": "Эшматов Ш. Ў. И",
+   "convert_from_cyrillic_to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "convert_from_cyrillic_to_latin_2026": "Eşmatov Ş. Ö. I",
+   "convert_from_latin_1995_to_cyrillic": "Эшматов Ш. Ў. И",
+   "convert_from_latin_1995_to_latin_1995": "Эшматов Ш. Ў. И",
+   "convert_from_latin_1995_to_latin_2026": "Эшматов Ш. Ў. И",
+   "convert_from_latin_2026_to_cyrillic": "Эшматов Ш. Ў. И",
+   "convert_from_latin_2026_to_latin_1995": "Эшматов Ш. Ў. И",
+   "convert_from_latin_2026_to_latin_2026": "Эшматов Ш. Ў. И",
+   "convert_nodates_to_cyrillic": "Эшматов Ш. Ў. И",
+   "convert_nodates_to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "convert_nodates_to_latin_2026": "Eşmatov Ş. Ö. I",
+   "cyrillic_language": "uz",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "shmatov . . ",
+   "fold_homoglyphs": "Эшматов Ш. Ў. И",
+   "is_cyrillic": true,
+   "normalize": "eshmatov sh o i",
+   "normalize_apostrophes_ascii": "Эшматов Ш. Ў. И",
+   "normalize_apostrophes_unicode": "Эшматов Ш. Ў. И",
+   "russian_spans": [],
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Эшматов",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ш",
+     "cyrillic"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Ў",
+     "cyrillic"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "И",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "Эшматов Ш. Ў. И",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    39,
+    36,
+    24,
+    11,
+    30,
+    26,
+    13,
+    0,
+    36,
+    0,
+    42,
+    0,
+    20
+   ],
+   "sort_key_latin_1995": [
+    2101,
+    2096,
+    2084,
+    2072,
+    2090,
+    2086,
+    2074,
+    0,
+    2096,
+    0,
+    2118,
+    0,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    2101,
+    2096,
+    2084,
+    2072,
+    2090,
+    2086,
+    2074,
+    0,
+    2096,
+    0,
+    2118,
+    0,
+    2080
+   ],
+   "to_ascii": "Eshmatov Sh. O. I",
+   "to_cyrillic": "Эшматов Ш. Ў. И",
+   "to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "to_latin_2026": "Eşmatov Ş. Ö. I",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Eshmatov"
+    ],
+    [
+     8,
+     9,
+     "cyrillic-word",
+     "Sh"
+    ],
+    [
+     11,
+     12,
+     "cyrillic-word",
+     "Oʻ"
+    ],
+    [
+     14,
+     15,
+     "cyrillic-word",
+     "I"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     7,
+     "cyrillic-word",
+     "Eşmatov"
+    ],
+    [
+     8,
+     9,
+     "cyrillic-word",
+     "Ş"
+    ],
+    [
+     11,
+     12,
+     "cyrillic-word",
+     "Ö"
+    ],
+    [
+     14,
+     15,
+     "cyrillic-word",
+     "I"
+    ]
+   ]
+  },
+  "c1423": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "ʼ",
+     "Али",
+     " ",
+     "Егоров",
+     " ",
+     "Ю",
+     ". ",
+     "Я",
+     ". ",
+     "Ч",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "ʼ",
+     "Ali",
+     " ",
+     "Yegorov",
+     " ",
+     "Yu",
+     ". ",
+     "Ya",
+     ". ",
+     "Ch",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "ʼ",
+     "Ali",
+     " ",
+     "Yegorov",
+     " ",
+     "Yu",
+     ". ",
+     "Ya",
+     ". ",
+     "Ç",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_fold_to_latin_1995": "ʼAli Yegorov Yu. Ya. Ch.",
+   "convert_fold_to_latin_2026": "ʼAli Yegorov Yu. Ya. Ç.",
+   "convert_from_cyrillic_to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_cyrillic_to_latin_1995": "ʼAli Yegorov Yu. Ya. Ch.",
+   "convert_from_cyrillic_to_latin_2026": "ʼAli Yegorov Yu. Ya. Ç.",
+   "convert_from_latin_1995_to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_latin_1995_to_latin_1995": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_latin_1995_to_latin_2026": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_latin_2026_to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_latin_2026_to_latin_1995": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_from_latin_2026_to_latin_2026": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_nodates_to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "convert_nodates_to_latin_1995": "ʼAli Yegorov Yu. Ya. Ch.",
+   "convert_nodates_to_latin_2026": "ʼAli Yegorov Yu. Ya. Ç.",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "ʼli gorov . . .",
+   "fold_homoglyphs": "ʼАли Егоров Ю. Я. Ч.",
+   "is_cyrillic": true,
+   "normalize": "ali yegorov yu ya ch",
+   "normalize_apostrophes_ascii": "ʼАли Егоров Ю. Я. Ч.",
+   "normalize_apostrophes_unicode": "ʼАли Егоров Ю. Я. Ч.",
+   "russian_spans": [],
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "ʼ",
+     null
+    ],
+    [
+     "Али",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Егоров",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Ю",
+     "cyrillic"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Я",
+     "cyrillic"
+    ],
+    [
+     ". ",
+     null
+    ],
+    [
+     "Ч",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "ʼАли Егоров Ю. Я. Ч.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    11,
+    23,
+    20,
+    0,
+    16,
+    14,
+    26,
+    28,
+    26,
+    13,
+    0,
+    40,
+    0,
+    41,
+    0,
+    35
+   ],
+   "sort_key_latin_1995": [
+    2072,
+    2083,
+    2080,
+    0,
+    2077,
+    2075,
+    2086,
+    2088,
+    2086,
+    2074,
+    0,
+    2102,
+    0,
+    2103,
+    0,
+    2095
+   ],
+   "sort_key_latin_2026": [
+    2072,
+    2083,
+    2080,
+    0,
+    2077,
+    2075,
+    2086,
+    2088,
+    2086,
+    2074,
+    0,
+    2102,
+    0,
+    2103,
+    0,
+    2095
+   ],
+   "to_ascii": "Ali Yegorov Yu. Ya. Ch.",
+   "to_cyrillic": "ʼАли Егоров Ю. Я. Ч.",
+   "to_latin_1995": "ʼAli Yegorov Yu. Ya. Ch.",
+   "to_latin_2026": "ʼAli Yegorov Yu. Ya. Ç.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     1,
+     4,
+     "cyrillic-word",
+     "Ali"
+    ],
+    [
+     5,
+     11,
+     "cyrillic-word",
+     "Yegorov"
+    ],
+    [
+     12,
+     13,
+     "cyrillic-word",
+     "Yu"
+    ],
+    [
+     15,
+     16,
+     "cyrillic-word",
+     "Ya"
+    ],
+    [
+     18,
+     19,
+     "cyrillic-word",
+     "Ch"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     1,
+     4,
+     "cyrillic-word",
+     "Ali"
+    ],
+    [
+     5,
+     11,
+     "cyrillic-word",
+     "Yegorov"
+    ],
+    [
+     12,
+     13,
+     "cyrillic-word",
+     "Yu"
+    ],
+    [
+     15,
+     16,
+     "cyrillic-word",
+     "Ya"
+    ],
+    [
+     18,
+     19,
+     "cyrillic-word",
+     "Ç"
+    ]
+   ]
+  },
+  "c1424": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [
+     [
+      4,
+      "ambiguous",
+      [
+       "foreign-letter-c-w"
+      ]
+     ]
+    ],
+    "results": [
+     "РАМ",
+     " ",
+     "КАРИМОВ",
+     ", ",
+     "Victor",
+     " ",
+     "Тошев",
+     ", ",
+     "Октябрь",
+     " ",
+     "Зоом"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [
+     [
+      4,
+      "ambiguous",
+      [
+       "foreign-letter-c-w"
+      ]
+     ]
+    ],
+    "results": [
+     "RAM",
+     " ",
+     "KARIMOV",
+     ", ",
+     "Victor",
+     " ",
+     "Toshev",
+     ", ",
+     "Oktabr",
+     " ",
+     "Zoom"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [
+     [
+      4,
+      "ambiguous",
+      [
+       "foreign-letter-c-w"
+      ]
+     ]
+    ],
+    "results": [
+     "RAM",
+     " ",
+     "KARIMOV",
+     ", ",
+     "Victor",
+     " ",
+     "Toşev",
+     ", ",
+     "Oktabr",
+     " ",
+     "Zoom"
+    ]
+   },
+   "convert_fold_to_cyrillic": "РАМ КАРИМОВ, Victor Тошев, Октябрь Зоом",
+   "convert_fold_to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_fold_to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom",
+   "convert_from_cyrillic_to_cyrillic": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_from_cyrillic_to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_from_cyrillic_to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom",
+   "convert_from_latin_1995_to_cyrillic": "РАМ КАРИМОВ, Victor Тошев, Октябрь Зоом",
+   "convert_from_latin_1995_to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_from_latin_1995_to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom",
+   "convert_from_latin_2026_to_cyrillic": "РАМ КАРИМОВ, Victor Тосҳев, Октябрь Зоом",
+   "convert_from_latin_2026_to_latin_1995": "RAM KARIMOV, Victor Tosʼhev, Oktabr Zoom",
+   "convert_from_latin_2026_to_latin_2026": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_nodates_to_cyrillic": "РАМ КАРИМОВ, Victor Тошев, Октябрь Зоом",
+   "convert_nodates_to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "convert_nodates_to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "fold_homoglyphs": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "is_cyrillic": false,
+   "normalize": "ram karimov victor toshev oktabr zoom",
+   "normalize_apostrophes_ascii": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "normalize_apostrophes_unicode": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "RAM",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "KARIMOV",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Victor",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Toshev",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Oktabr",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Zoom",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1114,
+    1097,
+    1109,
+    0,
+    1107,
+    1097,
+    1114,
+    1105,
+    1109,
+    1111,
+    1118,
+    0,
+    1118,
+    1105,
+    1099,
+    1116,
+    1111,
+    1114,
+    0,
+    1116,
+    1111,
+    1115,
+    1104,
+    1101,
+    1118,
+    0,
+    1111,
+    1107,
+    1116,
+    1097,
+    1098,
+    1114,
+    0,
+    1122,
+    1111,
+    1111,
+    1109
+   ],
+   "sort_key_latin_1995": [
+    27,
+    11,
+    22,
+    0,
+    20,
+    11,
+    27,
+    18,
+    22,
+    24,
+    31,
+    0,
+    31,
+    18,
+    1099,
+    29,
+    24,
+    27,
+    0,
+    29,
+    24,
+    37,
+    14,
+    31,
+    0,
+    24,
+    20,
+    29,
+    11,
+    12,
+    27,
+    0,
+    34,
+    24,
+    24,
+    22
+   ],
+   "sort_key_latin_2026": [
+    29,
+    11,
+    23,
+    0,
+    21,
+    11,
+    29,
+    19,
+    23,
+    25,
+    35,
+    0,
+    35,
+    19,
+    1099,
+    33,
+    25,
+    29,
+    0,
+    33,
+    25,
+    30,
+    18,
+    14,
+    35,
+    0,
+    25,
+    21,
+    33,
+    11,
+    12,
+    29,
+    0,
+    38,
+    25,
+    25,
+    23
+   ],
+   "to_ascii": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "to_cyrillic": "РАМ КАРИМОВ, Victor Тошев, Октябрь Зоом",
+   "to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     20,
+     26,
+     "digraph",
+     "Toşev"
+    ]
+   ]
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.12.6",

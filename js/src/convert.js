@@ -1,6 +1,6 @@
-// convert(), toLatin(), toCyrillic(), toAscii() and detectScript(). A port of
-// the functions in src/akademtranslit/__init__.py; the docstrings there are
-// the documentation.
+// convert(), convertName(), toLatin(), toCyrillic(), toAscii() and
+// detectScript(). A port of the functions in src/akademtranslit/__init__.py;
+// the docstrings there are the documentation.
 
 import { orthography, SCRIPTS_REPR } from "./tags.js";
 import { settingsFor, spans } from "./protect.js";
@@ -52,6 +52,9 @@ import {
   lexiconWordToCyrillic,
   mapWord,
   monthSoftSign,
+  nameNumeral,
+  nameWordToCyrillic,
+  nameWords,
   namesALetter,
   resolveLexicon,
   romanNumeralSuffix,
@@ -156,14 +159,13 @@ function autoSources(pieces, target) {
 /**
  * The function that converts one lowercase word from ``source`` to
  * ``target``; with ``lexicon``, a Lexicon, a latin_1995 word is written in
- * Cyrillic with it.
+ * Cyrillic with it, otherwise by ``wordToCyrillic``.
  */
-export function steps(source, target, lexicon = null) {
-  let chain = PIPELINES.get(`${source}>${target}`) ?? [];
-  if (lexicon !== null) {
-    const withLexicon = (word) => lexiconWordToCyrillic(word, lexicon);
-    chain = chain.map((step) => (step === latin1995WordToCyrillic ? withLexicon : step));
-  }
+export function steps(source, target, lexicon = null, wordToCyrillic = latin1995WordToCyrillic) {
+  if (lexicon !== null) wordToCyrillic = (word) => lexiconWordToCyrillic(word, lexicon);
+  const chain = (PIPELINES.get(`${source}>${target}`) ?? []).map((step) =>
+    step === latin1995WordToCyrillic ? wordToCyrillic : step,
+  );
   return (word) => {
     for (const step of chain) word = step(word);
     return word;
@@ -734,6 +736,34 @@ export function toCyrillic(text, options = undefined) {
     skipEnglish,
     dates: writeDates,
   });
+}
+
+/**
+ * Convert the name of a person, which is not read as a text is (0.12.0; see
+ * __init__.py, convert_name): the listed Russian names begin with Е in
+ * Cyrillic, a mark before a word is dropped, one letter is an initial, and
+ * nothing is protected or looked up in a table. No options.
+ */
+export function convertName(name, source = "auto", target = LATIN_2026) {
+  requireString(name, "name", "convertName");
+  ({ source, target } = readArguments(source, target, { protect: false }, "convertName"));
+  const text = name.normalize("NFC");
+  const sources = source === "auto" ? autoSources([text], target) : new Map();
+  const transforms = Object.fromEntries(
+    SCRIPTS.map((script) => [script, steps(script, target, null, nameWordToCyrillic)]),
+  );
+  const convertWord = (word) => {
+    const script = sources.get(word) ?? source;
+    if (script === CYRILLIC) return mapWord(word, transforms[script]);
+    if (foreignWord(word) || (source === LATIN_1995 && foreignInLatin1995(word))) return word;
+    if (target !== CYRILLIC) return mapWord(word, transforms[script]);
+    const numeral = nameNumeral(word);
+    if (numeral !== null) return numeral[0] + mapWord(numeral[1], transforms[script]);
+    return monthSoftSign(word, mapWord(word, transforms[script]));
+  };
+  return nameWords(text, source !== CYRILLIC)
+    .map(([between, word]) => between + (word === null ? "" : convertWord(word)))
+    .join("");
 }
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");

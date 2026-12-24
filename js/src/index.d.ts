@@ -321,6 +321,17 @@ export declare function toCyrillic(
 ): string;
 
 /**
+ * Convert the name of a person (0.12.0; Python's convert_name). It is convert()
+ * but for this: the Russian names of a closed list begin with Е in Cyrillic
+ * (Elena -> Елена; Elbek -> Элбек), a mark before a word is dropped (ʻAli ->
+ * Али), one letter is an initial and no Roman numeral, and nothing is
+ * protected or looked up in the table of stems. A rule, not a guess; it does
+ * not replace the spelling in a passport.
+ * @throws {RangeError} an unknown source or target.
+ */
+export declare function convertName(name: string, source?: Source, target?: Orthography): string;
+
+/**
  * Write text in ASCII, for names and logins (a project scheme, not a passport
  * standard). A letter of no table (Greek, Chinese...) becomes "?" (0.12.0).
  */

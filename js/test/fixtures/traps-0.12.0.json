@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-traps/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "cfa9927c3718818069fd278bbd4693bedf87a227e696b9d47072b58e862f97f4",
+ "inputs_sha256": "6182a8015b98b7d4d0e91f4ae1c9aca24b70500183d204f85603aa88910f8a5a",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
   "AslMatn",
@@ -26,6 +26,9 @@
   "convert_from_latin_2026_to_cyrillic",
   "convert_from_latin_2026_to_latin_1995",
   "convert_from_latin_2026_to_latin_2026",
+  "convert_name_to_cyrillic",
+  "convert_name_to_latin_1995",
+  "convert_name_to_latin_2026",
   "convert_nodates_to_cyrillic",
   "convert_nodates_to_latin_1995",
   "convert_nodates_to_latin_2026",
@@ -62,6 +65,9 @@
   "convert_detailed_options_to_latin_1995",
   "convert_detailed_options_to_latin_2026",
   "convert_latin_2026_to_cyrillic_lexicon_false",
+  "convert_name_cyrillic_to_latin_2026",
+  "convert_name_latin_1995_to_cyrillic",
+  "convert_name_latin_2026_to_cyrillic",
   "convert_skip_english_to_cyrillic",
   "convert_skip_english_to_latin_1995",
   "convert_skip_english_to_latin_2026",
@@ -267,6 +273,9 @@
     "convert_nodates_to_cyrillic": "𝐀𝐁 Тошкент шаҳри",
     "convert_nodates_to_latin_1995": "𝐀𝐁 Toshkent shahri",
     "convert_nodates_to_latin_2026": "𝐀𝐁 Toşkent şahri",
+    "convert_name_to_cyrillic": "𝐀𝐁 Тошкент шаҳри",
+    "convert_name_to_latin_1995": "𝐀𝐁 Toshkent shahri",
+    "convert_name_to_latin_2026": "𝐀𝐁 Toşkent şahri",
     "convert_auto_to_cyrillic_protect_false": "𝐀𝐁 Тошкент шаҳри",
     "convert_auto_to_latin_1995_protect_false": "𝐀𝐁 Toshkent shahri",
     "convert_auto_to_latin_2026_protect_false": "𝐀𝐁 Toşkent şahri",
@@ -638,6 +647,9 @@
     "convert_skip_english_to_latin_2026": "𝐀𝐁 Toşkent şahri",
     "to_latin_skip_russian_latin_1995": "𝐀𝐁 Toshkent shahri",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "𝐀𝐁 Тошкент шаҳри",
+    "convert_name_latin_2026_to_cyrillic": "𝐀𝐁 Тосҳкент сҳаҳри",
+    "convert_name_cyrillic_to_latin_2026": "𝐀𝐁 Toşkent şahri",
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -808,6 +820,9 @@
     "convert_nodates_to_cyrillic": "𐐀𐐨 ўзбек 𐐨𐐀",
     "convert_nodates_to_latin_1995": "𐐀𐐨 oʻzbek 𐐨𐐀",
     "convert_nodates_to_latin_2026": "𐐀𐐨 özbek 𐐨𐐀",
+    "convert_name_to_cyrillic": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "convert_name_to_latin_1995": "𐐀𐐨 oʻzbek 𐐨𐐀",
+    "convert_name_to_latin_2026": "𐐀𐐨 özbek 𐐨𐐀",
     "convert_auto_to_cyrillic_protect_false": "𐐀𐐨 ўзбек 𐐨𐐀",
     "convert_auto_to_latin_1995_protect_false": "𐐀𐐨 oʻzbek 𐐨𐐀",
     "convert_auto_to_latin_2026_protect_false": "𐐀𐐨 özbek 𐐨𐐀",
@@ -1176,6 +1191,9 @@
     "convert_skip_english_to_latin_2026": "𐐀𐐨 özbek 𐐨𐐀",
     "to_latin_skip_russian_latin_1995": "𐐀𐐨 oʻzbek 𐐨𐐀",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "convert_name_latin_2026_to_cyrillic": "𐐀𐐨 ўзбек 𐐨𐐀",
+    "convert_name_cyrillic_to_latin_2026": "𐐀𐐨 özbek 𐐨𐐀",
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -1422,6 +1440,9 @@
     "convert_nodates_to_cyrillic": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
     "convert_nodates_to_latin_1995": "😀 Toshkent, 😀 Oʻzbekiston, 😀 Toshkent",
     "convert_nodates_to_latin_2026": "😀 Toşkent, 😀 Özbekiston, 😀 Toşkent",
+    "convert_name_to_cyrillic": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "convert_name_to_latin_1995": "😀 Toshkent, 😀 Oʻzbekiston, 😀 Toshkent",
+    "convert_name_to_latin_2026": "😀 Toşkent, 😀 Özbekiston, 😀 Toşkent",
     "convert_auto_to_cyrillic_protect_false": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
     "convert_auto_to_latin_1995_protect_false": "😀 Toshkent, 😀 Oʻzbekiston, 😀 Toshkent",
     "convert_auto_to_latin_2026_protect_false": "😀 Toşkent, 😀 Özbekiston, 😀 Toşkent",
@@ -1898,6 +1919,9 @@
     "convert_skip_english_to_latin_2026": "😀 Toşkent, 😀 Özbekiston, 😀 Toşkent",
     "to_latin_skip_russian_latin_1995": "😀 Toshkent, 😀 Oʻzbekiston, 😀 Toshkent",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 Тошкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "convert_name_latin_2026_to_cyrillic": "😀 Тосҳкент, 😀 Ўзбекистон, 😀 Тошкент",
+    "convert_name_cyrillic_to_latin_2026": "😀 Toşkent, 😀 Özbekiston, 😀 Toşkent",
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -2107,6 +2131,9 @@
     "convert_nodates_to_cyrillic": "𝐚ъб ўзбек 𝐚'",
     "convert_nodates_to_latin_1995": "𝐚ʼb oʻzbek 𝐚'",
     "convert_nodates_to_latin_2026": "𝐚ʼb özbek 𝐚'",
+    "convert_name_to_cyrillic": "𝐚ъб ўзбек 𝐚'",
+    "convert_name_to_latin_1995": "𝐚ʼb oʻzbek 𝐚'",
+    "convert_name_to_latin_2026": "𝐚ʼb özbek 𝐚'",
     "convert_auto_to_cyrillic_protect_false": "𝐚ъб ўзбек 𝐚'",
     "convert_auto_to_latin_1995_protect_false": "𝐚ʼb oʻzbek 𝐚'",
     "convert_auto_to_latin_2026_protect_false": "𝐚ʼb özbek 𝐚'",
@@ -2565,6 +2592,9 @@
     "convert_skip_english_to_latin_2026": "𝐚ʼb özbek 𝐚'",
     "to_latin_skip_russian_latin_1995": "𝐚ʼb oʻzbek 𝐚'",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "𝐚ъб ўзбек 𝐚'",
+    "convert_name_latin_2026_to_cyrillic": "𝐚ъб ўзбек 𝐚'",
+    "convert_name_cyrillic_to_latin_2026": "𝐚ʼb özbek 𝐚'",
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -2870,6 +2900,9 @@
     "convert_nodates_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
     "convert_nodates_to_latin_1995": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
     "convert_nodates_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
+    "convert_name_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
+    "convert_name_to_latin_1995": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
+    "convert_name_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "convert_auto_to_cyrillic_protect_false": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
     "convert_auto_to_latin_1995_protect_false": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
     "convert_auto_to_latin_2026_protect_false": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
@@ -3537,6 +3570,9 @@
     "convert_skip_english_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "to_latin_skip_russian_latin_1995": "SHAHAR𝐀 Sh𝐀 𝐀Sh Shavkat Ch𝐀",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
+    "convert_name_latin_2026_to_cyrillic": "ШАҲАР𝐀 Ш𝐀 𝐀Ш Шавкат Ч𝐀",
+    "convert_name_cyrillic_to_latin_2026": "ŞAHAR𝐀 Ş𝐀 𝐀Ş Şavkat Ç𝐀",
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -3753,6 +3789,9 @@
     "convert_nodates_to_cyrillic": "Та𝐀ш𝐁кент 𝐚𝐛",
     "convert_nodates_to_latin_1995": "Ta𝐀sh𝐁kent 𝐚𝐛",
     "convert_nodates_to_latin_2026": "Ta𝐀ş𝐁kent 𝐚𝐛",
+    "convert_name_to_cyrillic": "Та𝐀ш𝐁кент 𝐚𝐛",
+    "convert_name_to_latin_1995": "Ta𝐀sh𝐁kent 𝐚𝐛",
+    "convert_name_to_latin_2026": "Ta𝐀ş𝐁kent 𝐚𝐛",
     "convert_auto_to_cyrillic_protect_false": "Та𝐀ш𝐁кент 𝐚𝐛",
     "convert_auto_to_latin_1995_protect_false": "Ta𝐀sh𝐁kent 𝐚𝐛",
     "convert_auto_to_latin_2026_protect_false": "Ta𝐀ş𝐁kent 𝐚𝐛",
@@ -4011,6 +4050,9 @@
     "convert_skip_english_to_latin_2026": "Ta𝐀ş𝐁kent 𝐚𝐛",
     "to_latin_skip_russian_latin_1995": "Ta𝐀sh𝐁kent 𝐚𝐛",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Та𝐀ш𝐁кент 𝐚𝐛",
+    "convert_name_latin_2026_to_cyrillic": "Та𝐀сҳ𝐁кент 𝐚𝐛",
+    "convert_name_cyrillic_to_latin_2026": "Ta𝐀ş𝐁kent 𝐚𝐛",
     "migration_report": {
      "words": 2,
      "changed": 1,
@@ -4200,6 +4242,9 @@
     "convert_nodates_to_cyrillic": "Т𝐀шкент 😀 Ўзбекистон",
     "convert_nodates_to_latin_1995": "T𝐀shkent 😀 Oʻzbekiston",
     "convert_nodates_to_latin_2026": "T𝐀şkent 😀 Özbekiston",
+    "convert_name_to_cyrillic": "Т𝐀шкент 😀 Ўзбекистон",
+    "convert_name_to_latin_1995": "T𝐀shkent 😀 Oʻzbekiston",
+    "convert_name_to_latin_2026": "T𝐀şkent 😀 Özbekiston",
     "convert_auto_to_cyrillic_protect_false": "Т𝐀шкент 😀 Ўзбекистон",
     "convert_auto_to_latin_1995_protect_false": "T𝐀shkent 😀 Oʻzbekiston",
     "convert_auto_to_latin_2026_protect_false": "T𝐀şkent 😀 Özbekiston",
@@ -4503,6 +4548,9 @@
     "convert_skip_english_to_latin_2026": "T𝐀şkent 😀 Özbekiston",
     "to_latin_skip_russian_latin_1995": "T𝐀shkent 😀 Oʻzbekiston",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Т𝐀шкент 😀 Ўзбекистон",
+    "convert_name_latin_2026_to_cyrillic": "Т𝐀шкент 😀 Ўзбекистон",
+    "convert_name_cyrillic_to_latin_2026": "T𝐀şkent 😀 Özbekiston",
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -4759,6 +4807,9 @@
     "convert_nodates_to_cyrillic": "😀 Toshkеnt va Tоshkent",
     "convert_nodates_to_latin_1995": "😀 Toshkent va Toshkent",
     "convert_nodates_to_latin_2026": "😀 Toşkent va Toşkent",
+    "convert_name_to_cyrillic": "😀 Toshkеnt va Tоshkent",
+    "convert_name_to_latin_1995": "😀 Toshkent va Toshkent",
+    "convert_name_to_latin_2026": "😀 Toşkent va Toşkent",
     "convert_auto_to_cyrillic_protect_false": "😀 Toshkеnt va Tоshkent",
     "convert_auto_to_latin_1995_protect_false": "😀 Toshkent va Toshkent",
     "convert_auto_to_latin_2026_protect_false": "😀 Toşkent va Toşkent",
@@ -5286,6 +5337,9 @@
     "convert_skip_english_to_latin_2026": "😀 Toşkent va Toşkent",
     "to_latin_skip_russian_latin_1995": "😀 Toshkent va Toshkent",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 Тошкент ва Тошкент",
+    "convert_name_latin_2026_to_cyrillic": "😀 Тосҳкент ва Тосҳкент",
+    "convert_name_cyrillic_to_latin_2026": "😀 Toşkent va Toşkent",
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -5577,6 +5631,9 @@
     "convert_nodates_to_cyrillic": "😀 Тош­кент 󠀁х ​шаҳар",
     "convert_nodates_to_latin_1995": "😀 Tosh­kent 󠀁x ​shahar",
     "convert_nodates_to_latin_2026": "😀 Toş­kent 󠀁x ​şahar",
+    "convert_name_to_cyrillic": "😀 Тош­кент 󠀁х ​шаҳар",
+    "convert_name_to_latin_1995": "😀 Tosh­kent 󠀁x ​shahar",
+    "convert_name_to_latin_2026": "😀 Toş­kent 󠀁x ​şahar",
     "convert_auto_to_cyrillic_protect_false": "😀 Тош­кент 󠀁х ​шаҳар",
     "convert_auto_to_latin_1995_protect_false": "😀 Tosh­kent 󠀁x ​shahar",
     "convert_auto_to_latin_2026_protect_false": "😀 Toş­kent 󠀁x ​şahar",
@@ -6191,6 +6248,9 @@
     "convert_skip_english_to_latin_2026": "😀 Toş­kent 󠀁x ​şahar",
     "to_latin_skip_russian_latin_1995": "😀 Tosh­kent 󠀁x ​shahar",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 Тош­кент 󠀁х ​шаҳар",
+    "convert_name_latin_2026_to_cyrillic": "😀 Тосҳ­кент 󠀁х ​сҳаҳар",
+    "convert_name_cyrillic_to_latin_2026": "😀 Toş­kent 󠀁x ​şahar",
     "migration_report": {
      "words": 4,
      "changed": 2,
@@ -6445,6 +6505,9 @@
     "convert_nodates_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "convert_nodates_to_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_nodates_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_name_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_name_to_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_name_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_cyrillic_protect_false": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_latin_1995_protect_false": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "convert_auto_to_latin_2026_protect_false": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
@@ -6835,6 +6898,9 @@
     "convert_skip_english_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "to_latin_skip_russian_latin_1995": "😀 Oʻzbek 𝐀́ 𝅥𝅭 ̈abc",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_name_latin_2026_to_cyrillic": "😀 Ўзбек 𝐀́ 𝅥𝅭 ̈abc",
+    "convert_name_cyrillic_to_latin_2026": "😀 Özbek 𝐀́ 𝅥𝅭 ̈abc",
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -7432,6 +7498,9 @@
     "convert_nodates_to_cyrillic": "Сайт: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_nodates_to_latin_1995": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_nodates_to_latin_2026": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_name_to_cyrillic": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
+    "convert_name_to_latin_1995": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
+    "convert_name_to_latin_2026": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_auto_to_cyrillic_protect_false": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
     "convert_auto_to_latin_1995_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "convert_auto_to_latin_2026_protect_false": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
@@ -8858,6 +8927,9 @@
     "convert_skip_english_to_latin_2026": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "to_latin_skip_russian_latin_1995": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
+    "convert_name_latin_2026_to_cyrillic": "Сайт: Кун.уз, КУН.İNFO, ſhahar.уз, HTTPſ://х.уз/а, www.Кун.уз, İnfo.уз",
+    "convert_name_cyrillic_to_latin_2026": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz",
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -9483,6 +9555,9 @@
     "convert_nodates_to_cyrillic": "fayl.ZİP, rasm.PNG, ҳужжат.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_nodates_to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_nodates_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_name_to_cyrillic": "файл.ZİP, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
+    "convert_name_to_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
+    "convert_name_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_auto_to_cyrillic_protect_false": "файл.ZİP, расм.PNG, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
     "convert_auto_to_latin_1995_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "convert_auto_to_latin_2026_protect_false": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
@@ -10885,6 +10960,9 @@
     "convert_skip_english_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "to_latin_skip_russian_latin_1995": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "файл.ZİP, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
+    "convert_name_latin_2026_to_cyrillic": "файл.ZİP, расм.ПНГ, ҳужжат.docK? МАИЛТО:а@б.уз DOİ:10.1234/abc дои:10.12345/х.й.",
+    "convert_name_cyrillic_to_latin_2026": "fayl.ZİP, rasm.PNG, hujjat.docK? MAILTO:a@b.uz DOİ:10.1234/abc doi:10.12345/x.y.",
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -11164,6 +11242,9 @@
     "convert_nodates_to_cyrillic": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
     "convert_nodates_to_latin_1995": "Toshkent\u001cshahar﻿uz \u001fqishloq",
     "convert_nodates_to_latin_2026": "Toşkent\u001cşahar﻿uz \u001fqişloq",
+    "convert_name_to_cyrillic": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
+    "convert_name_to_latin_1995": "Toshkent\u001cshahar﻿uz \u001fqishloq",
+    "convert_name_to_latin_2026": "Toşkent\u001cşahar﻿uz \u001fqişloq",
     "convert_auto_to_cyrillic_protect_false": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
     "convert_auto_to_latin_1995_protect_false": "Toshkent\u001cshahar﻿uz \u001fqishloq",
     "convert_auto_to_latin_2026_protect_false": "Toşkent\u001cşahar﻿uz \u001fqişloq",
@@ -11786,6 +11867,9 @@
     "convert_skip_english_to_latin_2026": "Toşkent\u001cşahar﻿uz \u001fqişloq",
     "to_latin_skip_russian_latin_1995": "Toshkent\u001cshahar﻿uz \u001fqishloq",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Тошкент\u001cшаҳар﻿уз \u001fқишлоқ",
+    "convert_name_latin_2026_to_cyrillic": "Тосҳкент\u001cсҳаҳар﻿уз \u001fқисҳлоқ",
+    "convert_name_cyrillic_to_latin_2026": "Toşkent\u001cşahar﻿uz \u001fqişloq",
     "migration_report": {
      "words": 5,
      "changed": 3,
@@ -11939,6 +12023,9 @@
     "convert_nodates_to_cyrillic": " Тошкент \u001f",
     "convert_nodates_to_latin_1995": " Toshkent \u001f",
     "convert_nodates_to_latin_2026": " Toşkent \u001f",
+    "convert_name_to_cyrillic": " Тошкент \u001f",
+    "convert_name_to_latin_1995": " Toshkent \u001f",
+    "convert_name_to_latin_2026": " Toşkent \u001f",
     "convert_auto_to_cyrillic_protect_false": " Тошкент \u001f",
     "convert_auto_to_latin_1995_protect_false": " Toshkent \u001f",
     "convert_auto_to_latin_2026_protect_false": " Toşkent \u001f",
@@ -12192,6 +12279,9 @@
     "convert_skip_english_to_latin_2026": " Toşkent \u001f",
     "to_latin_skip_russian_latin_1995": " Toshkent \u001f",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": " Тошкент \u001f",
+    "convert_name_latin_2026_to_cyrillic": " Тосҳкент \u001f",
+    "convert_name_cyrillic_to_latin_2026": " Toşkent \u001f",
     "migration_report": {
      "words": 1,
      "changed": 1,
@@ -12525,6 +12615,9 @@
     "convert_nodates_to_cyrillic": "{n,plural, one {# китоб} other {# китоб}}",
     "convert_nodates_to_latin_1995": "{n,plural, one {# kitob} other {# kitob}}",
     "convert_nodates_to_latin_2026": "{n,plural, one {# kitob} other {# kitob}}",
+    "convert_name_to_cyrillic": "{н,плурал, оне {# китоб} отҳер {# китоб}}",
+    "convert_name_to_latin_1995": "{n,plural, one {# kitob} other {# kitob}}",
+    "convert_name_to_latin_2026": "{n,plural, one {# kitob} other {# kitob}}",
     "convert_auto_to_cyrillic_protect_false": "{н,плурал, оне {# китоб} отҳер {# китоб}}",
     "convert_auto_to_latin_1995_protect_false": "{n,plural, one {# kitob} other {# kitob}}",
     "convert_auto_to_latin_2026_protect_false": "{n,plural, one {# kitob} other {# kitob}}",
@@ -13226,6 +13319,9 @@
     "convert_skip_english_to_latin_2026": "{n,plural, one {# kitob} other {# kitob}}",
     "to_latin_skip_russian_latin_1995": "{n,plural, one {# kitob} other {# kitob}}",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "{н,плурал, оне {# китоб} отҳер {# китоб}}",
+    "convert_name_latin_2026_to_cyrillic": "{н,плурал, оне {# китоб} отҳер {# китоб}}",
+    "convert_name_cyrillic_to_latin_2026": "{n,plural, one {# kitob} other {# kitob}}",
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -13520,6 +13616,9 @@
     "convert_nodates_to_cyrillic": "https://x.uzматн https://y.uz﻿matn",
     "convert_nodates_to_latin_1995": "https://x.uzmatn https://y.uz﻿matn",
     "convert_nodates_to_latin_2026": "https://x.uzmatn https://y.uz﻿matn",
+    "convert_name_to_cyrillic": "ҳттпс://х.узматн ҳттпс://й.уз﻿матн",
+    "convert_name_to_latin_1995": "https://x.uzmatn https://y.uz﻿matn",
+    "convert_name_to_latin_2026": "https://x.uzmatn https://y.uz﻿matn",
     "convert_auto_to_cyrillic_protect_false": "ҳттпс://х.узматн ҳттпс://й.уз﻿матн",
     "convert_auto_to_latin_1995_protect_false": "https://x.uzmatn https://y.uz﻿matn",
     "convert_auto_to_latin_2026_protect_false": "https://x.uzmatn https://y.uz﻿matn",
@@ -14176,6 +14275,9 @@
     "convert_skip_english_to_latin_2026": "https://x.uzmatn https://y.uz﻿matn",
     "to_latin_skip_russian_latin_1995": "https://x.uzmatn https://y.uz﻿matn",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ҳттпс://х.узматн ҳттпс://й.уз﻿матн",
+    "convert_name_latin_2026_to_cyrillic": "ҳттпс://х.узматн ҳттпс://й.уз﻿матн",
+    "convert_name_cyrillic_to_latin_2026": "https://x.uzmatn https://y.uz﻿matn",
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -14488,6 +14590,9 @@
     "convert_nodates_to_cyrillic": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
     "convert_nodates_to_latin_1995": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
     "convert_nodates_to_latin_2026": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ",
+    "convert_name_to_cyrillic": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
+    "convert_name_to_latin_1995": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
+    "convert_name_to_latin_2026": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ",
     "convert_auto_to_cyrillic_protect_false": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
     "convert_auto_to_latin_1995_protect_false": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
     "convert_auto_to_latin_2026_protect_false": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ",
@@ -15527,6 +15632,9 @@
     "convert_skip_english_to_latin_2026": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ",
     "to_latin_skip_russian_latin_1995": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²shahar ⅧⅧ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²шаҳар ⅧⅧ",
+    "convert_name_latin_2026_to_cyrillic": "Ⅻ аср, х² ва ½ қисм, Ⅳ-боб, ²сҳаҳар ⅧⅧ",
+    "convert_name_cyrillic_to_latin_2026": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ",
     "migration_report": {
      "words": 10,
      "changed": 1,
@@ -15816,6 +15924,9 @@
     "convert_nodates_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "convert_nodates_to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "convert_nodates_to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_name_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_name_to_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
+    "convert_name_to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "convert_auto_to_cyrillic_protect_false": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
     "convert_auto_to_latin_1995_protect_false": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "convert_auto_to_latin_2026_protect_false": "STRASSE Straße ǅemal İstanbul ŉ İSH",
@@ -16496,6 +16607,9 @@
     "convert_skip_english_to_latin_2026": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "to_latin_skip_russian_latin_1995": "STRASSE Straße ǅemal İstanbul ŉ İSH",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_name_latin_2026_to_cyrillic": "СТРАССЕ Straße ǅemal İstanbul ŉ İSH",
+    "convert_name_cyrillic_to_latin_2026": "STRASSE Straße ǆemal İstanbul ŉ İŞ",
     "migration_report": {
      "words": 6,
      "changed": 0,
@@ -16709,6 +16823,9 @@
     "convert_nodates_to_cyrillic": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_nodates_to_latin_1995": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_nodates_to_latin_2026": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_name_to_cyrillic": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_name_to_latin_1995": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_name_to_latin_2026": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_auto_to_cyrillic_protect_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_auto_to_latin_1995_protect_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "convert_auto_to_latin_2026_protect_false": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
@@ -17242,6 +17359,9 @@
     "convert_skip_english_to_latin_2026": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "to_latin_skip_russian_latin_1995": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_name_latin_2026_to_cyrillic": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
+    "convert_name_cyrillic_to_latin_2026": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β",
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -17430,6 +17550,9 @@
     "convert_nodates_to_cyrillic": "ǅamol ǄAMOL ǆamol",
     "convert_nodates_to_latin_1995": "ǅamol ǄAMOL ǆamol",
     "convert_nodates_to_latin_2026": "ǅamol ǄAMOL ǆamol",
+    "convert_name_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_name_to_latin_1995": "ǅamol ǄAMOL ǆamol",
+    "convert_name_to_latin_2026": "ǅamol ǄAMOL ǆamol",
     "convert_auto_to_cyrillic_protect_false": "ǅamol ǄAMOL ǆamol",
     "convert_auto_to_latin_1995_protect_false": "ǅamol ǄAMOL ǆamol",
     "convert_auto_to_latin_2026_protect_false": "ǅamol ǄAMOL ǆamol",
@@ -17790,6 +17913,9 @@
     "convert_skip_english_to_latin_2026": "ǅamol ǄAMOL ǆamol",
     "to_latin_skip_russian_latin_1995": "ǅamol ǄAMOL ǆamol",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_name_latin_2026_to_cyrillic": "ǅamol ǄAMOL ǆamol",
+    "convert_name_cyrillic_to_latin_2026": "ǆamol ǄAMOL ǆamol",
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -18004,6 +18130,9 @@
     "convert_nodates_to_cyrillic": "Келвин КАСР К",
     "convert_nodates_to_latin_1995": "Kelvin KASR K",
     "convert_nodates_to_latin_2026": "Kelvin KASR K",
+    "convert_name_to_cyrillic": "Келвин КАСР К",
+    "convert_name_to_latin_1995": "Kelvin KASR K",
+    "convert_name_to_latin_2026": "Kelvin KASR K",
     "convert_auto_to_cyrillic_protect_false": "Келвин КАСР К",
     "convert_auto_to_latin_1995_protect_false": "Kelvin KASR K",
     "convert_auto_to_latin_2026_protect_false": "Kelvin KASR K",
@@ -18384,6 +18513,9 @@
     "convert_skip_english_to_latin_2026": "Kelvin KASR K",
     "to_latin_skip_russian_latin_1995": "Kelvin KASR K",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Келвин КАСР К",
+    "convert_name_latin_2026_to_cyrillic": "Келвин КАСР К",
+    "convert_name_cyrillic_to_latin_2026": "Kelvin KASR K",
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -18910,6 +19042,9 @@
     "convert_nodates_to_cyrillic": "{n, plural, one {https://x.uz/a} other {сайт https://shahar.uz/b}}",
     "convert_nodates_to_latin_1995": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "convert_nodates_to_latin_2026": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
+    "convert_name_to_cyrillic": "{н, плурал, оне {ҳттпс://х.уз/а} отҳер {сайт ҳттпс://шаҳар.уз/б}}",
+    "convert_name_to_latin_1995": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
+    "convert_name_to_latin_2026": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}",
     "convert_auto_to_cyrillic_protect_false": "{н, плурал, оне {ҳттпс://х.уз/а} отҳер {сайт ҳттпс://шаҳар.уз/б}}",
     "convert_auto_to_latin_1995_protect_false": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "convert_auto_to_latin_2026_protect_false": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}",
@@ -19992,6 +20127,9 @@
     "convert_skip_english_to_latin_2026": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "to_latin_skip_russian_latin_1995": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "{н, плурал, оне {ҳттпс://х.уз/а} отҳер {сайт ҳттпс://шаҳар.уз/б}}",
+    "convert_name_latin_2026_to_cyrillic": "{н, плурал, оне {ҳттпс://х.уз/а} отҳер {сайт ҳттпс://сҳаҳар.уз/б}}",
+    "convert_name_cyrillic_to_latin_2026": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}",
     "migration_report": {
      "words": 1,
      "changed": 0,
@@ -20640,6 +20778,9 @@
     "convert_nodates_to_cyrillic": "{n, select, a {fayl.docx} other {х}} {g, selectordinal, offset:1 one {#чи} other {#-чи}}",
     "convert_nodates_to_latin_1995": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
     "convert_nodates_to_latin_2026": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}",
+    "convert_name_to_cyrillic": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
+    "convert_name_to_latin_1995": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
+    "convert_name_to_latin_2026": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}",
     "convert_auto_to_cyrillic_protect_false": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
     "convert_auto_to_latin_1995_protect_false": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#chi} other {#-chi}}",
     "convert_auto_to_latin_2026_protect_false": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}",
@@ -22137,6 +22278,9 @@
       90
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
+    "convert_name_latin_2026_to_cyrillic": "{н, select, а {файл.docx} отҳер {х}} {г, selectordinal, оффсет:1 оне {#чи} отҳер {#-чи}}",
+    "convert_name_cyrillic_to_latin_2026": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}",
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -22722,6 +22866,9 @@
     "convert_nodates_to_cyrillic": "{a, plural, one {{b, select, x {{c, plural, one {# та} other {# та}}} other {й}}} other {з}}",
     "convert_nodates_to_latin_1995": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "convert_nodates_to_latin_2026": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
+    "convert_name_to_cyrillic": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
+    "convert_name_to_latin_1995": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
+    "convert_name_to_latin_2026": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "convert_auto_to_cyrillic_protect_false": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
     "convert_auto_to_latin_1995_protect_false": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "convert_auto_to_latin_2026_protect_false": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
@@ -24218,6 +24365,9 @@
       92
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
+    "convert_name_latin_2026_to_cyrillic": "{а, плурал, оне {{б, select, х {{c, плурал, оне {# та} отҳер {# та}}} отҳер {й}}} отҳер {з}}",
+    "convert_name_cyrillic_to_latin_2026": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}",
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -24869,6 +25019,9 @@
     "convert_nodates_to_cyrillic": "%1$s ва %(name)s, 50%дан {{ ism }} <!-- izoh --> <b class=\"x>y\">матн</b> &amp; &#x1F;",
     "convert_nodates_to_latin_1995": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "convert_nodates_to_latin_2026": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
+    "convert_name_to_cyrillic": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
+    "convert_name_to_latin_1995": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
+    "convert_name_to_latin_2026": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "convert_auto_to_cyrillic_protect_false": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
     "convert_auto_to_latin_1995_protect_false": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "convert_auto_to_latin_2026_protect_false": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
@@ -26549,6 +26702,9 @@
     "convert_skip_english_to_latin_2026": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "to_latin_skip_russian_latin_1995": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
+    "convert_name_latin_2026_to_cyrillic": "%1$с ва %(наме)с, 50%дан {{ исм }} <!-- изоҳ --> <б class=\"х>й\">матн</б> &амп; &#х1Ф;",
+    "convert_name_cyrillic_to_latin_2026": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;",
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -27026,6 +27182,9 @@
     "convert_nodates_to_cyrillic": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» кирилл/лотин",
     "convert_nodates_to_latin_1995": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "convert_nodates_to_latin_2026": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
+    "convert_name_to_cyrillic": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
+    "convert_name_to_latin_1995": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
+    "convert_name_to_latin_2026": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "convert_auto_to_cyrillic_protect_false": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
     "convert_auto_to_latin_1995_protect_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "convert_auto_to_latin_2026_protect_false": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
@@ -28148,6 +28307,9 @@
     "convert_skip_english_to_latin_2026": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "to_latin_skip_russian_latin_1995": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
+    "convert_name_latin_2026_to_cyrillic": "C:\\Усерс\\Али\\ҳужжат.docx ~/папка/файл ../а/б «/c/д» кирилл/лотин",
+    "convert_name_cyrillic_to_latin_2026": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin",
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -29105,6 +29267,9 @@
     "convert_nodates_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTда",
     "convert_nodates_to_latin_1995": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "convert_nodates_to_latin_2026": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ChatGPTda",
+    "convert_name_to_cyrillic": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "convert_name_to_latin_1995": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
+    "convert_name_to_latin_2026": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
     "convert_auto_to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
     "convert_auto_to_latin_1995_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "convert_auto_to_latin_2026_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
@@ -31297,6 +31462,9 @@
     "convert_skip_english_to_latin_2026": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ChatGPTda",
     "to_latin_skip_russian_latin_1995": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "convert_name_latin_2026_to_cyrillic": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚСҳ ТосҳДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТосҳДУга ЧатГПТда",
+    "convert_name_cyrillic_to_latin_2026": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
     "migration_report": {
      "words": 8,
      "changed": 4,
@@ -31652,6 +31820,9 @@
     "convert_nodates_to_cyrillic": "AslMatn ва Ўзбек, 𝐀𝐁C ва ТошДУга",
     "convert_nodates_to_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
     "convert_nodates_to_latin_2026": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
+    "convert_name_to_cyrillic": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_name_to_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
+    "convert_name_to_latin_2026": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
     "convert_auto_to_cyrillic_protect_false": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТошДУга",
     "convert_auto_to_latin_1995_protect_false": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
     "convert_auto_to_latin_2026_protect_false": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
@@ -32420,6 +32591,9 @@
     "convert_skip_english_to_latin_2026": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
     "to_latin_skip_russian_latin_1995": "AslMatn va Oʻzbek, 𝐀𝐁C va ToshDUga",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТошДУга",
+    "convert_name_latin_2026_to_cyrillic": "АслМатн ва Ўзбек, 𝐀𝐁C ва ТосҳДУга",
+    "convert_name_cyrillic_to_latin_2026": "AslMatn va Özbek, 𝐀𝐁C va ToşDUga",
     "migration_report": {
      "words": 5,
      "changed": 1,
@@ -32850,6 +33024,9 @@
     "convert_nodates_to_cyrillic": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "convert_nodates_to_latin_1995": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
     "convert_nodates_to_latin_2026": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
+    "convert_name_to_cyrillic": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
+    "convert_name_to_latin_1995": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
+    "convert_name_to_latin_2026": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
     "convert_auto_to_cyrillic_protect_false": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
     "convert_auto_to_latin_1995_protect_false": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
     "convert_auto_to_latin_2026_protect_false": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
@@ -33862,6 +34039,9 @@
     "convert_skip_english_to_latin_2026": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
     "to_latin_skip_russian_latin_1995": "ShAHAR ToshDU OʻzMU AQShda TerSh MChJ McDonald 𐐀SH",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ШАҲАР ТошДУ ЎзМУ АҚШда ТерШ МЧЖ McDonald 𐐀Ш",
+    "convert_name_latin_2026_to_cyrillic": "СҳАҲАР ТосҳДУ ЎзМУ АҚСҳда ТерСҳ МЧЖ McDonald 𐐀СҲ",
+    "convert_name_cyrillic_to_latin_2026": "ŞAHAR ToşDU ÖzMU AQŞda TerŞ MÇJ McDonald 𐐀Ş",
     "migration_report": {
      "words": 7,
      "changed": 7,
@@ -34138,6 +34318,9 @@
     "convert_nodates_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
     "convert_nodates_to_latin_1995": "OʻZBEK oʻzbek GʻOʻZA",
     "convert_nodates_to_latin_2026": "ÖZBEK özbek ĞÖZA",
+    "convert_name_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
+    "convert_name_to_latin_1995": "OʻZBEK oʻzbek GʻOʻZA",
+    "convert_name_to_latin_2026": "ÖZBEK özbek ĞÖZA",
     "convert_auto_to_cyrillic_protect_false": "ЎЗБЕК ўзбек ҒЎЗА",
     "convert_auto_to_latin_1995_protect_false": "OʻZBEK oʻzbek GʻOʻZA",
     "convert_auto_to_latin_2026_protect_false": "ÖZBEK özbek ĞÖZA",
@@ -34576,6 +34759,9 @@
     "convert_skip_english_to_latin_2026": "ÖZBEK özbek ĞÖZA",
     "to_latin_skip_russian_latin_1995": "OʻZBEK oʻzbek GʻOʻZA",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ÖZBEK özbek ҒЎЗА",
+    "convert_name_latin_2026_to_cyrillic": "ЎЗБЕК ўзбек ҒЎЗА",
+    "convert_name_cyrillic_to_latin_2026": "ÖZBEK özbek ĞÖZA",
     "migration_report": {
      "words": 5,
      "changed": 1,
@@ -34780,6 +34966,9 @@
     "convert_nodates_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
     "convert_nodates_to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "convert_nodates_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
+    "convert_name_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
+    "convert_name_to_latin_1995": "ﬁle ﬀ Ⅳ ª º",
+    "convert_name_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
     "convert_auto_to_cyrillic_protect_false": "ﬁle ﬀ Ⅳ ª º",
     "convert_auto_to_latin_1995_protect_false": "ﬁle ﬀ Ⅳ ª º",
     "convert_auto_to_latin_2026_protect_false": "ﬁle ﬀ Ⅳ ª º",
@@ -35306,6 +35495,9 @@
     "convert_skip_english_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
     "to_latin_skip_russian_latin_1995": "ﬁle ﬀ Ⅳ ª º",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
+    "convert_name_latin_2026_to_cyrillic": "ﬁle ﬀ Ⅳ ª º",
+    "convert_name_cyrillic_to_latin_2026": "ﬁle ﬀ Ⅳ ª º",
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -35493,6 +35685,9 @@
     "convert_nodates_to_cyrillic": "ＡＢＣ Тошкент Ａб",
     "convert_nodates_to_latin_1995": "ＡＢＣ Toshkent Ａb",
     "convert_nodates_to_latin_2026": "ＡＢＣ Toşkent Ａb",
+    "convert_name_to_cyrillic": "ＡＢＣ Тошкент Ａб",
+    "convert_name_to_latin_1995": "ＡＢＣ Toshkent Ａb",
+    "convert_name_to_latin_2026": "ＡＢＣ Toşkent Ａb",
     "convert_auto_to_cyrillic_protect_false": "ＡＢＣ Тошкент Ａб",
     "convert_auto_to_latin_1995_protect_false": "ＡＢＣ Toshkent Ａb",
     "convert_auto_to_latin_2026_protect_false": "ＡＢＣ Toşkent Ａb",
@@ -35878,6 +36073,9 @@
     "convert_skip_english_to_latin_2026": "ＡＢＣ Toşkent Ａb",
     "to_latin_skip_russian_latin_1995": "ＡＢＣ Toshkent Ａb",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ＡＢＣ Тошкент Ａб",
+    "convert_name_latin_2026_to_cyrillic": "ＡＢＣ Тосҳкент Ａб",
+    "convert_name_cyrillic_to_latin_2026": "ＡＢＣ Toşkent Ａb",
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -36095,6 +36293,9 @@
     "convert_nodates_to_cyrillic": "1ª 2º Тошкент ʰ",
     "convert_nodates_to_latin_1995": "1ª 2º Toshkent ʰ",
     "convert_nodates_to_latin_2026": "1ª 2º Toşkent ʰ",
+    "convert_name_to_cyrillic": "1ª 2º Тошкент ʰ",
+    "convert_name_to_latin_1995": "1ª 2º Toshkent ʰ",
+    "convert_name_to_latin_2026": "1ª 2º Toşkent ʰ",
     "convert_auto_to_cyrillic_protect_false": "1ª 2º Тошкент ʰ",
     "convert_auto_to_latin_1995_protect_false": "1ª 2º Toshkent ʰ",
     "convert_auto_to_latin_2026_protect_false": "1ª 2º Toşkent ʰ",
@@ -36611,6 +36812,9 @@
     "convert_skip_english_to_latin_2026": "1ª 2º Toşkent ʰ",
     "to_latin_skip_russian_latin_1995": "1ª 2º Toshkent ʰ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "1ª 2º Тошкент ʰ",
+    "convert_name_latin_2026_to_cyrillic": "1ª 2º Тошкент ʰ",
+    "convert_name_cyrillic_to_latin_2026": "1ª 2º Toşkent ʰ",
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -36764,6 +36968,9 @@
     "convert_nodates_to_cyrillic": "   Тошкент 　",
     "convert_nodates_to_latin_1995": "   Toshkent 　",
     "convert_nodates_to_latin_2026": "   Toşkent 　",
+    "convert_name_to_cyrillic": "   Тошкент 　",
+    "convert_name_to_latin_1995": "   Toshkent 　",
+    "convert_name_to_latin_2026": "   Toşkent 　",
     "convert_auto_to_cyrillic_protect_false": "   Тошкент 　",
     "convert_auto_to_latin_1995_protect_false": "   Toshkent 　",
     "convert_auto_to_latin_2026_protect_false": "   Toşkent 　",
@@ -37017,6 +37224,9 @@
     "convert_skip_english_to_latin_2026": "   Toşkent 　",
     "to_latin_skip_russian_latin_1995": "   Toshkent 　",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "   Тошкент 　",
+    "convert_name_latin_2026_to_cyrillic": "   Тосҳкент 　",
+    "convert_name_cyrillic_to_latin_2026": "   Toşkent 　",
     "migration_report": {
      "words": 1,
      "changed": 1,
@@ -37231,6 +37441,9 @@
     "convert_nodates_to_cyrillic": "😀'салом' 😀боғ 😀ўзбек",
     "convert_nodates_to_latin_1995": "😀'salom' 😀bogʻ 😀oʻzbek",
     "convert_nodates_to_latin_2026": "😀'salom' 😀boğ 😀özbek",
+    "convert_name_to_cyrillic": "😀салом 😀боғ 😀ўзбек",
+    "convert_name_to_latin_1995": "😀salom 😀bogʻ 😀oʻzbek",
+    "convert_name_to_latin_2026": "😀salom 😀boğ 😀özbek",
     "convert_auto_to_cyrillic_protect_false": "😀'салом' 😀боғ 😀ўзбек",
     "convert_auto_to_latin_1995_protect_false": "😀'salom' 😀bogʻ 😀oʻzbek",
     "convert_auto_to_latin_2026_protect_false": "😀'salom' 😀boğ 😀özbek",
@@ -37703,6 +37916,9 @@
     "convert_skip_english_to_latin_2026": "😀'salom' 😀boğ 😀özbek",
     "to_latin_skip_russian_latin_1995": "😀'salom' 😀bogʻ 😀oʻzbek",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀салом 😀боғ 😀ўзбек",
+    "convert_name_latin_2026_to_cyrillic": "😀салом 😀боғ 😀ўзбек",
+    "convert_name_cyrillic_to_latin_2026": "😀salom 😀boğ 😀özbek",
     "migration_report": {
      "words": 3,
      "changed": 2,
@@ -38010,6 +38226,9 @@
     "convert_nodates_to_cyrillic": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
     "convert_nodates_to_latin_1995": "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
     "convert_nodates_to_latin_2026": "Ishoq va ashob, iş, Işoq 😀 sh",
+    "convert_name_to_cyrillic": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
+    "convert_name_to_latin_1995": "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
+    "convert_name_to_latin_2026": "Ishoq va ashob, iş, Işoq 😀 sh",
     "convert_auto_to_cyrillic_protect_false": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
     "convert_auto_to_latin_1995_protect_false": "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
     "convert_auto_to_latin_2026_protect_false": "Ishoq va ashob, iş, Işoq 😀 sh",
@@ -38700,6 +38919,9 @@
     "convert_skip_english_to_latin_2026": "Ishoq va ashob, iş, Işoq 😀 sh",
     "to_latin_skip_russian_latin_1995": "Isʼhoq va asʼhob, ish, Ishoq 😀 sʼh",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Исҳоқ ва асҳоб, иш, Ишоқ 😀 сҳ",
+    "convert_name_latin_2026_to_cyrillic": "Исҳоқ ва асҳоб, исҳ, Исҳоқ 😀 сҳ",
+    "convert_name_cyrillic_to_latin_2026": "Ishoq va ashob, iş, Işoq 😀 sh",
     "migration_report": {
      "words": 6,
      "changed": 5,
@@ -39063,6 +39285,9 @@
     "convert_nodates_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "convert_nodates_to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_nodates_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
+    "convert_name_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_name_to_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
+    "convert_name_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_auto_to_cyrillic_protect_false": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
     "convert_auto_to_latin_1995_protect_false": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "convert_auto_to_latin_2026_protect_false": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
@@ -39779,6 +40004,9 @@
     "convert_skip_english_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "to_latin_skip_russian_latin_1995": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_name_latin_2026_to_cyrillic": "ózbek ÓZBEK г̃ул ŏzbek ḡayrat",
+    "convert_name_cyrillic_to_latin_2026": "ózbek ÓZBEK g̃ul ŏzbek ḡayrat",
     "migration_report": {
      "words": 8,
      "changed": 0,
@@ -39994,6 +40222,9 @@
     "convert_nodates_to_cyrillic": "İstanbulı ışık",
     "convert_nodates_to_latin_1995": "İstanbulı ışık",
     "convert_nodates_to_latin_2026": "İstanbulı ışık",
+    "convert_name_to_cyrillic": "İstanbulı ışık",
+    "convert_name_to_latin_1995": "İstanbulı ışık",
+    "convert_name_to_latin_2026": "İstanbulı ışık",
     "convert_auto_to_cyrillic_protect_false": "İstanbulı ışık",
     "convert_auto_to_latin_1995_protect_false": "İstanbulı ışık",
     "convert_auto_to_latin_2026_protect_false": "İstanbulı ışık",
@@ -40269,6 +40500,9 @@
     "convert_skip_english_to_latin_2026": "İstanbulı ışık",
     "to_latin_skip_russian_latin_1995": "İstanbulı ışık",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "İstanbulı ışık",
+    "convert_name_latin_2026_to_cyrillic": "İstanbulı ışık",
+    "convert_name_cyrillic_to_latin_2026": "İstanbulı ışık",
     "migration_report": {
      "words": 2,
      "changed": 0,
@@ -40421,6 +40655,9 @@
     "convert_nodates_to_cyrillic": "𝐀 𝐚 𝟎 𐐀",
     "convert_nodates_to_latin_1995": "𝐀 𝐚 𝟎 𐐀",
     "convert_nodates_to_latin_2026": "𝐀 𝐚 𝟎 𐐀",
+    "convert_name_to_cyrillic": "𝐀 𝐚 𝟎 𐐀",
+    "convert_name_to_latin_1995": "𝐀 𝐚 𝟎 𐐀",
+    "convert_name_to_latin_2026": "𝐀 𝐚 𝟎 𐐀",
     "convert_auto_to_cyrillic_protect_false": "𝐀 𝐚 𝟎 𐐀",
     "convert_auto_to_latin_1995_protect_false": "𝐀 𝐚 𝟎 𐐀",
     "convert_auto_to_latin_2026_protect_false": "𝐀 𝐚 𝟎 𐐀",
@@ -40751,6 +40988,9 @@
     "convert_skip_english_to_latin_2026": "𝐀 𝐚 𝟎 𐐀",
     "to_latin_skip_russian_latin_1995": "𝐀 𝐚 𝟎 𐐀",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "𝐀 𝐚 𝟎 𐐀",
+    "convert_name_latin_2026_to_cyrillic": "𝐀 𝐚 𝟎 𐐀",
+    "convert_name_cyrillic_to_latin_2026": "𝐀 𝐚 𝟎 𐐀",
     "migration_report": {
      "words": 3,
      "changed": 0,
@@ -40827,6 +41067,9 @@
     "convert_nodates_to_cyrillic": "",
     "convert_nodates_to_latin_1995": "",
     "convert_nodates_to_latin_2026": "",
+    "convert_name_to_cyrillic": "",
+    "convert_name_to_latin_1995": "",
+    "convert_name_to_latin_2026": "",
     "convert_auto_to_cyrillic_protect_false": "",
     "convert_auto_to_latin_1995_protect_false": "",
     "convert_auto_to_latin_2026_protect_false": "",
@@ -40875,6 +41118,9 @@
     "convert_skip_english_to_latin_2026": "",
     "to_latin_skip_russian_latin_1995": "",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "",
+    "convert_name_latin_2026_to_cyrillic": "",
+    "convert_name_cyrillic_to_latin_2026": "",
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -41218,6 +41464,9 @@
     "convert_nodates_to_cyrillic": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "convert_nodates_to_latin_1995": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "convert_nodates_to_latin_2026": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
+    "convert_name_to_cyrillic": "ҳттпс://Ш𝐀.уз ҳттпс://𝐀Чх.уз ҳттпс://Шх.уз",
+    "convert_name_to_latin_1995": "https://Sh𝐀.uz https://𝐀Chx.uz https://Shx.uz",
+    "convert_name_to_latin_2026": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "convert_auto_to_cyrillic_protect_false": "ҳттпс://Ш𝐀.уз ҳттпс://𝐀Чх.уз ҳттпс://Шх.уз",
     "convert_auto_to_latin_1995_protect_false": "https://Sh𝐀.uz https://𝐀Chx.uz https://Shx.uz",
     "convert_auto_to_latin_2026_protect_false": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
@@ -41981,6 +42230,9 @@
     "convert_skip_english_to_latin_2026": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "to_latin_skip_russian_latin_1995": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ҳттпс://Ş𝐀.уз ҳттпс://𝐀Çx.уз ҳттпс://Şx.уз",
+    "convert_name_latin_2026_to_cyrillic": "ҳттпс://Ш𝐀.уз ҳттпс://𝐀Чх.уз ҳттпс://Шх.уз",
+    "convert_name_cyrillic_to_latin_2026": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz",
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -42476,6 +42728,9 @@
     "convert_nodates_to_cyrillic": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_nodates_to_latin_1995": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_nodates_to_latin_2026": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "convert_name_to_cyrillic": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
+    "convert_name_to_latin_1995": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
+    "convert_name_to_latin_2026": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_auto_to_cyrillic_protect_false": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
     "convert_auto_to_latin_1995_protect_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "convert_auto_to_latin_2026_protect_false": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
@@ -43526,6 +43781,9 @@
     "convert_skip_english_to_latin_2026": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "to_latin_skip_russian_latin_1995": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
+    "convert_name_latin_2026_to_cyrillic": "ҳисобот2.docx в2.пдф www.кун.уз/а <!-- а > б --> 2026йил.пдф",
+    "convert_name_cyrillic_to_latin_2026": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf",
     "migration_report": {
      "words": 0,
      "changed": 0,
@@ -43703,6 +43961,9 @@
     "convert_nodates_to_cyrillic": "﻿Тошкент﻿",
     "convert_nodates_to_latin_1995": "﻿Toshkent﻿",
     "convert_nodates_to_latin_2026": "﻿Toşkent﻿",
+    "convert_name_to_cyrillic": "﻿Тошкент﻿",
+    "convert_name_to_latin_1995": "﻿Toshkent﻿",
+    "convert_name_to_latin_2026": "﻿Toşkent﻿",
     "convert_auto_to_cyrillic_protect_false": "﻿Тошкент﻿",
     "convert_auto_to_latin_1995_protect_false": "﻿Toshkent﻿",
     "convert_auto_to_latin_2026_protect_false": "﻿Toşkent﻿",
@@ -44025,6 +44286,9 @@
     "convert_skip_english_to_latin_2026": "﻿Toşkent﻿",
     "to_latin_skip_russian_latin_1995": "﻿Toshkent﻿",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "﻿Тошкент﻿",
+    "convert_name_latin_2026_to_cyrillic": "﻿Тосҳкент﻿",
+    "convert_name_cyrillic_to_latin_2026": "﻿Toşkent﻿",
     "migration_report": {
      "words": 1,
      "changed": 1,
@@ -44301,6 +44565,9 @@
     "convert_nodates_to_cyrillic": "й va ё Toshkent",
     "convert_nodates_to_latin_1995": "y va yo Toshkent",
     "convert_nodates_to_latin_2026": "y va yo Toşkent",
+    "convert_name_to_cyrillic": "й va ё Toshkent",
+    "convert_name_to_latin_1995": "y va yo Toshkent",
+    "convert_name_to_latin_2026": "y va yo Toşkent",
     "convert_auto_to_cyrillic_protect_false": "й va ё Toshkent",
     "convert_auto_to_latin_1995_protect_false": "y va yo Toshkent",
     "convert_auto_to_latin_2026_protect_false": "y va yo Toşkent",
@@ -44873,6 +45140,9 @@
     "convert_skip_english_to_latin_2026": "y va yo Toşkent",
     "to_latin_skip_russian_latin_1995": "y va yo Toshkent",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "й ва ё Тошкент",
+    "convert_name_latin_2026_to_cyrillic": "й ва ё Тосҳкент",
+    "convert_name_cyrillic_to_latin_2026": "y va yo Toşkent",
     "migration_report": {
      "words": 4,
      "changed": 1,
@@ -45121,6 +45391,9 @@
     "convert_nodates_to_cyrillic": "Şóh ğó ў",
     "convert_nodates_to_latin_1995": "Şóh ğó oʻ",
     "convert_nodates_to_latin_2026": "Şóh ğó ö",
+    "convert_name_to_cyrillic": "Şóh ğó ў",
+    "convert_name_to_latin_1995": "Şóh ğó oʻ",
+    "convert_name_to_latin_2026": "Şóh ğó ö",
     "convert_auto_to_cyrillic_protect_false": "Şóh ğó ў",
     "convert_auto_to_latin_1995_protect_false": "Şóh ğó oʻ",
     "convert_auto_to_latin_2026_protect_false": "Şóh ğó ö",
@@ -45564,6 +45837,9 @@
     "convert_skip_english_to_latin_2026": "Şóh ğó ö",
     "to_latin_skip_russian_latin_1995": "Şóh ğó oʻ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Şóh ğó ў",
+    "convert_name_latin_2026_to_cyrillic": "Şóh ğó ў",
+    "convert_name_cyrillic_to_latin_2026": "Şóh ğó ö",
     "migration_report": {
      "words": 3,
      "changed": 1,
@@ -45840,6 +46116,9 @@
     "convert_nodates_to_cyrillic": "шаҳар ғалаба ўрик Ишоқ",
     "convert_nodates_to_latin_1995": "shahar gʻalaba oʻrik Ishoq",
     "convert_nodates_to_latin_2026": "şahar ğalaba örik Işoq",
+    "convert_name_to_cyrillic": "шаҳар ғалаба ўрик Ишоқ",
+    "convert_name_to_latin_1995": "shahar gʻalaba oʻrik Ishoq",
+    "convert_name_to_latin_2026": "şahar ğalaba örik Işoq",
     "convert_auto_to_cyrillic_protect_false": "шаҳар ғалаба ўрик Ишоқ",
     "convert_auto_to_latin_1995_protect_false": "shahar gʻalaba oʻrik Ishoq",
     "convert_auto_to_latin_2026_protect_false": "şahar ğalaba örik Işoq",
@@ -46382,6 +46661,9 @@
     "convert_skip_english_to_latin_2026": "şahar ğalaba örik Işoq",
     "to_latin_skip_russian_latin_1995": "shahar gʻalaba oʻrik Ishoq",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "şahar ğalaba ўрик Ишоқ",
+    "convert_name_latin_2026_to_cyrillic": "шаҳар ғалаба ўрик Исҳоқ",
+    "convert_name_cyrillic_to_latin_2026": "şahar ğalaba örik Işoq",
     "migration_report": {
      "words": 4,
      "changed": 2,
@@ -46731,6 +47013,9 @@
     "convert_nodates_to_cyrillic": "😀1991-йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
     "convert_nodates_to_latin_1995": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "convert_nodates_to_latin_2026": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
+    "convert_name_to_cyrillic": "😀1991-йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "convert_name_to_latin_1995": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
+    "convert_name_to_latin_2026": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "convert_auto_to_cyrillic_protect_false": "😀1991 йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
     "convert_auto_to_latin_1995_protect_false": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "convert_auto_to_latin_2026_protect_false": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
@@ -47625,6 +47910,9 @@
     "convert_skip_english_to_latin_2026": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "to_latin_skip_russian_latin_1995": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀1991-йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "convert_name_latin_2026_to_cyrillic": "😀1991-йил 𝐀1991-йил ١1991-йил ²1991 йил Ⅻ1991-йил",
+    "convert_name_cyrillic_to_latin_2026": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil",
     "migration_report": {
      "words": 8,
      "changed": 0,
@@ -47894,6 +48182,9 @@
     "convert_nodates_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_nodates_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_nodates_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_name_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_name_to_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_name_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_auto_to_cyrillic_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_auto_to_latin_1995_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "convert_auto_to_latin_2026_protect_false": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
@@ -48530,6 +48821,9 @@
     "convert_skip_english_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "to_latin_skip_russian_latin_1995": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_name_latin_2026_to_cyrillic": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
+    "convert_name_cyrillic_to_latin_2026": "1-İYUN, 1-İyul, 2026-YİL, 1-iyuṅ, İYUN",
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -48796,6 +49090,9 @@
     "convert_nodates_to_cyrillic": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
     "convert_nodates_to_latin_1995": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "convert_nodates_to_latin_2026": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
+    "convert_name_to_cyrillic": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "convert_name_to_latin_1995": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
+    "convert_name_to_latin_2026": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "convert_auto_to_cyrillic_protect_false": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
     "convert_auto_to_latin_1995_protect_false": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "convert_auto_to_latin_2026_protect_false": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
@@ -49575,6 +49872,9 @@
     "convert_skip_english_to_latin_2026": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "to_latin_skip_russian_latin_1995": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "convert_name_latin_2026_to_cyrillic": "XIX́ аср, И𝐀. И. ＸＩＸ XIX😀. И😀.",
+    "convert_name_cyrillic_to_latin_2026": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀.",
     "migration_report": {
      "words": 7,
      "changed": 0,
@@ -49873,6 +50173,9 @@
     "convert_nodates_to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "convert_nodates_to_latin_1995": "marganeś shprits𝐀 nenes̆lar s😀",
     "convert_nodates_to_latin_2026": "marganeś şprits𝐀 nenes̆lar s😀",
+    "convert_name_to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "convert_name_to_latin_1995": "marganeś shprits𝐀 nenes̆lar s😀",
+    "convert_name_to_latin_2026": "marganeś şprits𝐀 nenes̆lar s😀",
     "convert_auto_to_cyrillic_protect_false": "марганец́ шприц𝐀 ненец̆лар ц😀",
     "convert_auto_to_latin_1995_protect_false": "marganeś shprits𝐀 nenes̆lar s😀",
     "convert_auto_to_latin_2026_protect_false": "marganeś şprits𝐀 nenes̆lar s😀",
@@ -50592,6 +50895,9 @@
     "convert_skip_english_to_latin_2026": "marganeś şprits𝐀 nenes̆lar s😀",
     "to_latin_skip_russian_latin_1995": "marganeś shprits𝐀 nenes̆lar s😀",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "convert_name_latin_2026_to_cyrillic": "марганец́ шприц𝐀 ненец̆лар ц😀",
+    "convert_name_cyrillic_to_latin_2026": "marganeś şprits𝐀 nenes̆lar s😀",
     "migration_report": {
      "words": 5,
      "changed": 0,
@@ -50908,6 +51214,9 @@
     "convert_nodates_to_cyrillic": "1991-йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
     "convert_nodates_to_latin_1995": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "convert_nodates_to_latin_2026": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
+    "convert_name_to_cyrillic": "1991-йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "convert_name_to_latin_1995": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
+    "convert_name_to_latin_2026": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "convert_auto_to_cyrillic_protect_false": "1991 йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
     "convert_auto_to_latin_1995_protect_false": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "convert_auto_to_latin_2026_protect_false": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
@@ -51441,6 +51750,9 @@
     "convert_skip_english_to_latin_2026": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "to_latin_skip_russian_latin_1995": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "1991-йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "convert_name_latin_2026_to_cyrillic": "1991-йил 😀 1 сентябрь😀 22  йил 1991‑‑йил",
+    "convert_name_cyrillic_to_latin_2026": "1991-yil 😀 1 sentabr😀 22  yil 1991‑‑yil",
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -52042,6 +52354,9 @@
     "convert_nodates_to_cyrillic": "<b>1991</b>-йил {n}-йил %1$s йил 1991-{yil} https://x.uz/1-sentabr 1-сентябрь",
     "convert_nodates_to_latin_1995": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "convert_nodates_to_latin_2026": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
+    "convert_name_to_cyrillic": "<б>1991</б>-йил {н}-йил %1$с йил 1991-{йил} ҳттпс://х.уз/1-сентябрь 1-сентябрь",
+    "convert_name_to_latin_1995": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
+    "convert_name_to_latin_2026": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "convert_auto_to_cyrillic_protect_false": "<б>1991</б>-йил {н}-йил %1$с йил 1991-{йил} ҳттпс://х.уз/1 сентябрь 1 сентябрь",
     "convert_auto_to_latin_1995_protect_false": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "convert_auto_to_latin_2026_protect_false": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
@@ -53498,6 +53813,9 @@
     "convert_skip_english_to_latin_2026": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "to_latin_skip_russian_latin_1995": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "<б>1991</б>-йил {н}-йил %1$с йил 1991-{йил} ҳттпс://х.уз/1-сентябрь 1-сентябрь",
+    "convert_name_latin_2026_to_cyrillic": "<б>1991</б>-йил {н}-йил %1$с йил 1991-{йил} ҳттпс://х.уз/1-сентябрь 1-сентябрь",
+    "convert_name_cyrillic_to_latin_2026": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr",
     "migration_report": {
      "words": 4,
      "changed": 0,
@@ -54937,6 +55255,9 @@
     "convert_nodates_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
     "convert_nodates_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_nodates_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
+    "convert_name_to_cyrillic": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
+    "convert_name_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
+    "convert_name_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFiда иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
     "convert_auto_to_latin_1995_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -58267,6 +58588,9 @@
     "convert_skip_english_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_latin_skip_russian_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
+    "convert_name_latin_2026_to_cyrillic": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
+    "convert_name_cyrillic_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "migration_report": {
      "words": 10,
      "changed": 0,
@@ -59134,6 +59458,9 @@
     "convert_nodates_to_cyrillic": "AslMatnning AslMatnda AslMatnx Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {AslMatnda} AslMatndaъ",
     "convert_nodates_to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_nodates_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
+    "convert_name_to_cyrillic": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
+    "convert_name_to_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
+    "convert_name_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "convert_auto_to_cyrillic_protect_false": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекga Ўзбекi 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
     "convert_auto_to_latin_1995_protect_false": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "convert_auto_to_latin_2026_protect_false": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
@@ -60998,6 +61325,9 @@
     "convert_skip_english_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "to_latin_skip_russian_latin_1995": "AslMatnning AslMatnda AslMatnx Oʻzbekning Oʻzbekga Oʻzbeki 𝐀𝐁Cda 𝐀𝐁Ci ToshDUga ToshDUi ToshDUx {AslMatnda} AslMatndaʼ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТошДУга ТошДУи ТошДУх {АслМатнда} АслМатндаъ",
+    "convert_name_latin_2026_to_cyrillic": "АслМатннинг АслМатнда АслМатнх Ўзбекнинг Ўзбекга Ўзбеки 𝐀𝐁Cda 𝐀𝐁Ci ТосҳДУга ТосҳДУи ТосҳДУх {АслМатнда} АслМатндаъ",
+    "convert_name_cyrillic_to_latin_2026": "AslMatnning AslMatnda AslMatnx Özbekning Özbekga Özbeki 𝐀𝐁Cda 𝐀𝐁Ci ToşDUga ToşDUi ToşDUx {AslMatnda} AslMatndaʼ",
     "migration_report": {
      "words": 8,
      "changed": 3,
@@ -61554,6 +61884,9 @@
     "convert_nodates_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
     "convert_nodates_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_nodates_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+    "convert_name_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида И-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_name_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
+    "convert_name_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_auto_to_cyrillic_protect_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
     "convert_auto_to_latin_1995_protect_false": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_auto_to_latin_2026_protect_false": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
@@ -62933,6 +63266,9 @@
     "convert_skip_english_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "to_latin_skip_russian_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида И-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_name_latin_2026_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида И-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_name_cyrillic_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "migration_report": {
      "words": 13,
      "changed": 0,
@@ -63833,6 +64169,9 @@
     "convert_nodates_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_nodates_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_nodates_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
+    "convert_name_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_name_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
+    "convert_name_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "convert_auto_to_cyrillic_protect_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_auto_to_latin_1995_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_auto_to_latin_2026_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
@@ -65800,6 +66139,9 @@
     "convert_skip_english_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "to_latin_skip_russian_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_name_latin_2026_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_name_cyrillic_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
     "migration_report": {
      "words": 16,
      "changed": 4,
@@ -66653,6 +66995,9 @@
     "convert_nodates_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "convert_nodates_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_nodates_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_name_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_name_to_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
+    "convert_name_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_auto_to_cyrillic_protect_false": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
     "convert_auto_to_latin_1995_protect_false": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "convert_auto_to_latin_2026_protect_false": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
@@ -68680,6 +69025,9 @@
     "convert_skip_english_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toshdu TOSHDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "to_latin_skip_russian_latin_1995": "ASLMATNda aslmatnning Aslmatnx oʻZBEKga OʻZBEKning tosʼhdu TOSʼHDUni BİLİM bılım BILIMlar Kitobga KITOB ISHTIR İştir ſinov sinovda 𝐚𝐛c",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тошду ТОШДУни BİLİM bılım БИЛИМлар Китобга КИТОБ IŞTIR İştir ſinov синовда 𝐚𝐛c",
+    "convert_name_latin_2026_to_cyrillic": "АСЛМАТНда аслматннинг Аслматнх ўЗБЕКга ЎЗБЕКнинг тосҳду ТОСҲДУни BİLİM bılım БИЛИМлар Китобга КИТОБ ИШТИР İştir ſinov синовда 𝐚𝐛c",
+    "convert_name_cyrillic_to_latin_2026": "ASLMATNda aslmatnning Aslmatnx öZBEKga ÖZBEKning toşdu TOŞDUni BİLİM bılım BILIMlar Kitobga KITOB IŞTIR İştir ſinov sinovda 𝐚𝐛c",
     "migration_report": {
      "words": 17,
      "changed": 2,
@@ -70092,6 +70440,9 @@
     "convert_nodates_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_nodates_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_nodates_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
+    "convert_name_to_cyrillic": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "convert_name_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "convert_name_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
     "convert_auto_to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда GitHubда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
     "convert_auto_to_latin_1995_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
     "convert_auto_to_latin_2026_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
@@ -72746,6 +73097,9 @@
     "convert_skip_english_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "to_latin_skip_russian_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "convert_name_latin_2026_to_cyrillic": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "convert_name_cyrillic_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
     "migration_report": {
      "words": 6,
      "changed": 0,
@@ -73262,6 +73616,9 @@
     "convert_nodates_to_cyrillic": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
     "convert_nodates_to_latin_1995": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "convert_nodates_to_latin_2026": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
+    "convert_name_to_cyrillic": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
+    "convert_name_to_latin_1995": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
+    "convert_name_to_latin_2026": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "convert_auto_to_cyrillic_protect_false": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
     "convert_auto_to_latin_1995_protect_false": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "convert_auto_to_latin_2026_protect_false": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
@@ -74629,6 +74986,9 @@
     "convert_skip_english_to_latin_2026": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "to_latin_skip_russian_latin_1995": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
+    "convert_name_latin_2026_to_cyrillic": "XXXIXда ДХХга МХХнинг МИХда ДИВга ЛИда МДга ММлар ЛХда ХЛга ХЛИда ММХХВИдаги IIIда",
+    "convert_name_cyrillic_to_latin_2026": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda",
     "migration_report": {
      "words": 13,
      "changed": 0,
@@ -75355,6 +75715,9 @@
     "convert_nodates_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
     "convert_nodates_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "convert_nodates_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
+    "convert_name_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_name_to_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
+    "convert_name_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
     "convert_auto_to_cyrillic_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ўзбек Тошкент ўрта Nókis",
     "convert_auto_to_latin_1995_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "convert_auto_to_latin_2026_protect_false": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
@@ -77247,6 +77610,9 @@
     "convert_skip_english_to_latin_2026": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
     "to_latin_skip_russian_latin_1995": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-shahar oʻzbek Toshkent oʻrta Nókis",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-шаҳар ōzbek Toșkent ǒrta Nókis",
+    "convert_name_latin_2026_to_cyrillic": "Nókis áke úy qońır Nókisda Kóshe Straße İstanbul Ŏzbekiston Nókis-сҳаҳар ўзбек Тошкент ўрта Nókis",
+    "convert_name_cyrillic_to_latin_2026": "Nókis áke úy qońır Nókisda Kóşe Straße İstanbul Ŏzbekiston Nókis-şahar özbek Toşkent örta Nókis",
     "migration_report": {
      "words": 16,
      "changed": 1,
@@ -78130,6 +78496,9 @@
     "convert_nodates_to_cyrillic": "бўАслМатн taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ъъAslMatn oʻЎзбек 𝐀ʻ𝐀𝐁C x`ToshDU ʻбилим oʼBİLİM",
     "convert_nodates_to_latin_1995": "boʻAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn oʻOʻzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
     "convert_nodates_to_latin_2026": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn öÖzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
+    "convert_name_to_cyrillic": "бўАслМатн таъАслМатнда 2'АслМатн АслМатнъга АслМатн АслМатн oʻЎзбек 𝐀ʻ𝐀𝐁C хъТошДУ билим oʼBİLİM",
+    "convert_name_to_latin_1995": "boʻAslMatn taʼAslMatnda 2'AslMatn AslMatnʼga AslMatn AslMatn oʻOʻzbek 𝐀ʻ𝐀𝐁C xʼToshDU bilim oʼBİLİM",
+    "convert_name_to_latin_2026": "böAslMatn taʼAslMatnda 2'AslMatn AslMatnʼga AslMatn AslMatn öÖzbek 𝐀ʻ𝐀𝐁C xʼToşDU bilim oʼBİLİM",
     "convert_auto_to_cyrillic_protect_false": "бўАслМатн таъАслМатнда 2'АслМатн ‘АслМатнъга 'АслМатн' ʻʻАслМатн oʻЎзбек 𝐀ʻ𝐀𝐁C хъТошДУ ʻбилим oʼBİLİM",
     "convert_auto_to_latin_1995_protect_false": "boʻAslMatn taʼAslMatnda 2'AslMatn ‘AslMatnʼga 'AslMatn' ʻʻAslMatn oʻOʻzbek 𝐀ʻ𝐀𝐁C xʼToshDU ʻbilim oʼBİLİM",
     "convert_auto_to_latin_2026_protect_false": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatnʼga 'AslMatn' ʻʻAslMatn öÖzbek 𝐀ʻ𝐀𝐁C xʼToşDU ʻbilim oʼBİLİM",
@@ -79726,6 +80095,9 @@
     "convert_skip_english_to_latin_2026": "böAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn öÖzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
     "to_latin_skip_russian_latin_1995": "boʻAslMatn taʼAslMatnda 2'AslMatn ‘AslMatn’ga 'AslMatn' ʼʼAslMatn oʻOʻzbek 𝐀ʻ𝐀𝐁C x`ToshDU ʻbilim oʼBİLİM",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "бўАслМатн таъАслМатнда 2'АслМатн АслМатнъга АслМатн АслМатн ўЎзбек 𝐀ʻ𝐀𝐁C хъТошДУ билим oʼBİLİM",
+    "convert_name_latin_2026_to_cyrillic": "бўАслМатн таъАслМатнда 2'АслМатн АслМатнъга АслМатн АслМатн ўЎзбек 𝐀ʻ𝐀𝐁C хъТосҳДУ билим oʼBİLİM",
+    "convert_name_cyrillic_to_latin_2026": "böAslMatn taʼAslMatnda 2'AslMatn AslMatnʼga AslMatn AslMatn öÖzbek 𝐀ʼ𝐀𝐁C xʼToşDU bilim öBİLİM",
     "migration_report": {
      "words": 5,
      "changed": 2,
@@ -80596,6 +80968,9 @@
     "convert_nodates_to_cyrillic": "😀 Ҳисобот тайёр. Мы ещё не «закончили» работу. 𝐀 У менга «Как дела у вас, что нового?» деб ёзди.",
     "convert_nodates_to_latin_1995": "😀 Hisobot tayyor. Mi yeshyo ne «zakonchili» rabotu. 𝐀 U menga «Kak dela u vas, chto novogo?» deb yozdi.",
     "convert_nodates_to_latin_2026": "😀 Hisobot tayyor. Mi yeşyo ne «zakonçili» rabotu. 𝐀 U menga «Kak dela u vas, çto novogo?» deb yozdi.",
+    "convert_name_to_cyrillic": "😀 Ҳисобот тайёр. Мы ещё не «закончили» работу. 𝐀 У менга «Как дела у вас, что нового?» деб ёзди.",
+    "convert_name_to_latin_1995": "😀 Hisobot tayyor. Mi yeshyo ne «zakonchili» rabotu. 𝐀 U menga «Kak dela u vas, chto novogo?» deb yozdi.",
+    "convert_name_to_latin_2026": "😀 Hisobot tayyor. Mi yeşyo ne «zakonçili» rabotu. 𝐀 U menga «Kak dela u vas, çto novogo?» deb yozdi.",
     "convert_auto_to_cyrillic_protect_false": "😀 Ҳисобот тайёр. Мы ещё не «закончили» работу. 𝐀 У менга «Как дела у вас, что нового?» деб ёзди.",
     "convert_auto_to_latin_1995_protect_false": "😀 Hisobot tayyor. Mi yeshyo ne «zakonchili» rabotu. 𝐀 U menga «Kak dela u vas, chto novogo?» deb yozdi.",
     "convert_auto_to_latin_2026_protect_false": "😀 Hisobot tayyor. Mi yeşyo ne «zakonçili» rabotu. 𝐀 U menga «Kak dela u vas, çto novogo?» deb yozdi.",
@@ -83073,6 +83448,9 @@
     "convert_skip_english_to_latin_2026": "😀 Hisobot tayyor. Mi yeşyo ne «zakonçili» rabotu. 𝐀 U menga «Kak dela u vas, çto novogo?» deb yozdi.",
     "to_latin_skip_russian_latin_1995": "😀 Hisobot tayyor. Мы ещё не «закончили» работу. 𝐀 U menga «Как дела у вас, что нового?» deb yozdi.",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 Ҳисобот тайёр. Мы ещё не «закончили» работу. 𝐀 У менга «Как дела у вас, что нового?» деб ёзди.",
+    "convert_name_latin_2026_to_cyrillic": "😀 Ҳисобот тайёр. Мы ещё не «закончили» работу. 𝐀 У менга «Как дела у вас, что нового?» деб ёзди.",
+    "convert_name_cyrillic_to_latin_2026": "😀 Hisobot tayyor. Mi yeşyo ne «zakonçili» rabotu. 𝐀 U menga «Kak dela u vas, çto novogo?» deb yozdi.",
     "migration_report": {
      "words": 18,
      "changed": 0,
@@ -83989,6 +84367,9 @@
     "convert_nodates_to_cyrillic": "Мы ещё незакончили работу. Это не так, и он это знает…!𝟎 Он и она тут.",
     "convert_nodates_to_latin_1995": "Mi yeshyo nezakonchili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
     "convert_nodates_to_latin_2026": "Mi yeşyo nezakonçili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
+    "convert_name_to_cyrillic": "Мы ещё незакончили работу. Это не так, и он это знает…!𝟎 Он и она тут.",
+    "convert_name_to_latin_1995": "Mi yeshyo nezakonchili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
+    "convert_name_to_latin_2026": "Mi yeşyo nezakonçili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
     "convert_auto_to_cyrillic_protect_false": "Мы ещё незакончили работу. Это не так, и он это знает…!𝟎 Он и она тут.",
     "convert_auto_to_latin_1995_protect_false": "Mi yeshyo nezakonchili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
     "convert_auto_to_latin_2026_protect_false": "Mi yeşyo nezakonçili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
@@ -86151,6 +86532,9 @@
     "convert_skip_english_to_latin_2026": "Mi yeşyo nezakonçili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
     "to_latin_skip_russian_latin_1995": "Мы ещё неzakonchili rabotu. Это не так, и он это знает…!𝟎 Он и она тут.",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Мы ещё незакончили работу. Это не так, и он это знает…!𝟎 Он и она тут.",
+    "convert_name_latin_2026_to_cyrillic": "Мы ещё незакончили работу. Это не так, и он это знает…!𝟎 Он и она тут.",
+    "convert_name_cyrillic_to_latin_2026": "Mi yeşyo nezakonçili rabotu. Eto ne tak, i on eto znayet…!𝟎 On i ona tut.",
     "migration_report": {
      "words": 16,
      "changed": 0,
@@ -86692,6 +87076,9 @@
     "convert_nodates_to_cyrillic": "𝐀 'бог' деди, ‘маъно’ 😀`тоғ 'Циклог'",
     "convert_nodates_to_latin_1995": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`togʻ 'Tsiklogʻ",
     "convert_nodates_to_latin_2026": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ",
+    "convert_name_to_cyrillic": "𝐀 богʻ деди, маъноʻ 😀тоғ Циклогʻ",
+    "convert_name_to_latin_1995": "𝐀 bogʻ dedi, maʼnoʻ 😀togʻ Tsiklogʻ",
+    "convert_name_to_latin_2026": "𝐀 bogʻ dedi, maʼnoʻ 😀toğ Tsiklogʻ",
     "convert_auto_to_cyrillic_protect_false": "𝐀 'бог' деди, ‘маъно’ 😀`тоғ 'Циклог'",
     "convert_auto_to_latin_1995_protect_false": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`togʻ 'Tsiklogʻ",
     "convert_auto_to_latin_2026_protect_false": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ",
@@ -87483,6 +87870,9 @@
     "convert_skip_english_to_latin_2026": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ",
     "to_latin_skip_russian_latin_1995": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`togʻ 'Tsiklogʻ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "𝐀 богʻ деди, маъноʻ 😀тоғ Циклогʻ",
+    "convert_name_latin_2026_to_cyrillic": "𝐀 богʻ деди, маъноʻ 😀тоғ Циклогʻ",
+    "convert_name_cyrillic_to_latin_2026": "𝐀 boğ dedi, maʼnö 😀toğ Tsikloğ",
     "migration_report": {
      "words": 6,
      "changed": 1,
@@ -88029,6 +88419,9 @@
     "convert_nodates_to_cyrillic": "Ўзбек йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
     "convert_nodates_to_latin_1995": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "convert_nodates_to_latin_2026": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
+    "convert_name_to_cyrillic": "Ўзбек йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
+    "convert_name_to_latin_1995": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
+    "convert_name_to_latin_2026": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
     "convert_auto_to_cyrillic_protect_false": "Ўзбек йўл, Toshkеnt x̖́ Мы ещё ёлка не нашли.",
     "convert_auto_to_latin_1995_protect_false": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "convert_auto_to_latin_2026_protect_false": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
@@ -89362,6 +89755,9 @@
     "convert_skip_english_to_latin_2026": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
     "to_latin_skip_russian_latin_1995": "Oʻzbek yoʻl, Toshkent x̖́ Mi yeshyo yolka ne nashli.",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Özbek йўл, Тошкент х̖́ Мы ещё ёлка не нашли.",
+    "convert_name_latin_2026_to_cyrillic": "Ўзбек йўл, Тосҳкент х̖́ Мы ещё ёлка не нашли.",
+    "convert_name_cyrillic_to_latin_2026": "Özbek yöl, Toşkent x̖́ Mi yeşyo yolka ne naşli.",
     "migration_report": {
      "words": 12,
      "changed": 1,
@@ -89902,6 +90298,9 @@
     "convert_nodates_to_cyrillic": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
     "convert_nodates_to_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
     "convert_nodates_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
+    "convert_name_to_cyrillic": "Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀Яхши бўлинғ деди",
+    "convert_name_to_latin_1995": "Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀Yaxshi boʻlingʻ dedi",
+    "convert_name_to_latin_2026": "Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀Yaxşi bölinğ dedi",
     "convert_auto_to_cyrillic_protect_false": "'Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀'Яхши бўлинғ деди",
     "convert_auto_to_latin_1995_protect_false": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
     "convert_auto_to_latin_2026_protect_false": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
@@ -90858,6 +91257,9 @@
     "convert_skip_english_to_latin_2026": "'Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀'Yaxşi bölinğ dedi",
     "to_latin_skip_russian_latin_1995": "'Sa𝐀gʻ boʻlingʻ dedi 𝐀ʼboʻl' 😀'Yaxshi boʻlingʻ dedi",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀Яхши бўлинғ деди",
+    "convert_name_latin_2026_to_cyrillic": "Са𝐀ғ бўлинғ деди 𝐀ъбўл' 😀Яхсҳи бўлинғ деди",
+    "convert_name_cyrillic_to_latin_2026": "Sa𝐀ğ bölinğ dedi 𝐀ʼböl' 😀Yaxşi bölinğ dedi",
     "migration_report": {
      "words": 7,
      "changed": 5,
@@ -91346,6 +91748,9 @@
     "convert_nodates_to_cyrillic": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
     "convert_nodates_to_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
     "convert_nodates_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
+    "convert_name_to_cyrillic": "Соғ бўлинг'\r\nБоғ деди Яхши бўлинг деди' тоғ бор'",
+    "convert_name_to_latin_1995": "Sogʻ boʻling'\r\nBogʻ dedi Yaxshi boʻling dedi' togʻ bor'",
+    "convert_name_to_latin_2026": "Soğ böling'\r\nBoğ dedi Yaxşi böling dedi' toğ bor'",
     "convert_auto_to_cyrillic_protect_false": "'Соғ бўлинг'\r\n'Боғ' деди 'Яхши бўлинг деди' 'тоғ бор'",
     "convert_auto_to_latin_1995_protect_false": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
     "convert_auto_to_latin_2026_protect_false": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
@@ -92555,6 +92960,9 @@
     "convert_skip_english_to_latin_2026": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'",
     "to_latin_skip_russian_latin_1995": "'Sogʻ boʻling'\r\n'Bogʻ' dedi 'Yaxshi boʻling dedi' 'togʻ bor'",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Соғ бўлинг'\r\nБоғ деди Яхши бўлинг деди' тоғ бор'",
+    "convert_name_latin_2026_to_cyrillic": "Соғ бўлинг'\r\nБоғ деди Яхсҳи бўлинг деди' тоғ бор'",
+    "convert_name_cyrillic_to_latin_2026": "Soğ bölinğ\r\nBoğ dedi Yaxşi böling dedi' toğ bor'",
     "migration_report": {
      "words": 9,
      "changed": 6,
@@ -93109,6 +93517,9 @@
     "convert_nodates_to_cyrillic": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
     "convert_nodates_to_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
     "convert_nodates_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
+    "convert_name_to_cyrillic": "«Соғ бўлинг' деди» “Тошкент боғ” (Яхши бўлинг’) Яхши бўлингʻ деди",
+    "convert_name_to_latin_1995": "«Sogʻ boʻling' dedi» “Toshkent bogʻ” (Yaxshi boʻling’) Yaxshi boʻlingʻ dedi",
+    "convert_name_to_latin_2026": "«Soğ böling' dedi» “Toşkent boğ” (Yaxşi böling’) Yaxşi bölingʻ dedi",
     "convert_auto_to_cyrillic_protect_false": "«'Соғ бўлинг' деди» “'Тошкент боғ” (‘Яхши бўлинг’) ʻЯхши бўлингʻ деди",
     "convert_auto_to_latin_1995_protect_false": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
     "convert_auto_to_latin_2026_protect_false": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
@@ -94449,6 +94860,9 @@
     "convert_skip_english_to_latin_2026": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi",
     "to_latin_skip_russian_latin_1995": "«'Sogʻ boʻling' dedi» “'Toshkent bogʻ” (‘Yaxshi boʻling’) ʻYaxshi boʻlingʻ dedi",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "«Соғ бўлинг' деди» “Тошкент боғ” (Яхши бўлинг’) Яхши бўлингʻ деди",
+    "convert_name_latin_2026_to_cyrillic": "«Соғ бўлинг' деди» “Тосҳкент боғ” (Яхсҳи бўлинг’) Яхсҳи бўлингʻ деди",
+    "convert_name_cyrillic_to_latin_2026": "«Soğ bölinğ dedi» “Toşkent boğ” (Yaxşi bölinğ) Yaxşi bölinğ dedi",
     "migration_report": {
      "words": 10,
      "changed": 8,
@@ -95259,6 +95673,9 @@
     "convert_nodates_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
     "convert_nodates_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "convert_nodates_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_name_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
+    "convert_name_to_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
+    "convert_name_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "convert_auto_to_cyrillic_protect_false": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧzbek ѫa ӏa 😀̈з",
     "convert_auto_to_latin_1995_protect_false": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "convert_auto_to_latin_2026_protect_false": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
@@ -97828,6 +98245,9 @@
     "convert_skip_english_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "to_latin_skip_russian_latin_1995": "tóshkent lísa ѐ İzmir a͏b x̄y Qurʾān ẞ ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "convert_name_latin_2026_to_cyrillic": "то́шкент ли́ца ѐ İzmir а͏б х̄й Qurʾān ẞ ŀa ŉa ǿ 𝐀́б Әке Љуб Ӧзбек ѫа ӏа 😀̈з",
+    "convert_name_cyrillic_to_latin_2026": "tóşkent lísa ѐ İzmir a͏b x̄y Qurʾān SS ŀa ŉa ǿ 𝐀́b Әke Љub Ӧzbek ѫa ӏa 😀̈z",
     "migration_report": {
      "words": 24,
      "changed": 0,
@@ -98856,6 +99276,9 @@
     "convert_nodates_to_cyrillic": "😀 Аннотация. Тҳе роле оф 𝐀. Смитҳ ин тҳе city…𝐀 «How то write (ин тҳе city)» деб ёзди. 𐐀. Тҳе ҳоусе оф тҳе wind.",
     "convert_nodates_to_latin_1995": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
     "convert_nodates_to_latin_2026": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
+    "convert_name_to_cyrillic": "😀 Аннотация. Тҳе роле оф 𝐀. Смитҳ ин тҳе city…𝐀 «How то write (ин тҳе city)» деб ёзди. 𐐀. Тҳе ҳоусе оф тҳе wind.",
+    "convert_name_to_latin_1995": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
+    "convert_name_to_latin_2026": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
     "convert_auto_to_cyrillic_protect_false": "😀 Аннотация. Тҳе роле оф 𝐀. Смитҳ ин тҳе city…𝐀 «How то write (ин тҳе city)» деб ёзди. 𐐀. Тҳе ҳоусе оф тҳе wind.",
     "convert_auto_to_latin_1995_protect_false": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
     "convert_auto_to_latin_2026_protect_false": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
@@ -101546,6 +101969,9 @@
       115
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "😀 Аннотация. Тҳе роле оф 𝐀. Смитҳ ин тҳе city…𝐀 «How то write (ин тҳе city)» деб ёзди. 𐐀. Тҳе ҳоусе оф тҳе wind.",
+    "convert_name_latin_2026_to_cyrillic": "😀 Аннотация. Тҳе роле оф 𝐀. Смитҳ ин тҳе city…𝐀 «How то write (ин тҳе city)» деб ёзди. 𐐀. Тҳе ҳоусе оф тҳе wind.",
+    "convert_name_cyrillic_to_latin_2026": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind.",
     "migration_report": {
      "words": 24,
      "changed": 0,
@@ -102428,6 +102854,9 @@
     "convert_nodates_to_cyrillic": "Тҳе city wasундер тҳе water. Тҳис ис тҳе way\u001cоф тҳе world. 𝟎 Ит was ин тҳе city. Ресулц.  Тҳей ҳаве тҳе шип.",
     "convert_nodates_to_latin_1995": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the ship.",
     "convert_nodates_to_latin_2026": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip.",
+    "convert_name_to_cyrillic": "Тҳе city wasундер тҳе water. Тҳис ис тҳе way\u001cоф тҳе world. 𝟎 Ит was ин тҳе city. Ресулц.  Тҳей ҳаве тҳе шип.",
+    "convert_name_to_latin_1995": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the ship.",
+    "convert_name_to_latin_2026": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip.",
     "convert_auto_to_cyrillic_protect_false": "Тҳе city wasундер тҳе water. Тҳис ис тҳе way\u001cоф тҳе world. 𝟎 Ит was ин тҳе city. Ресулц.  Тҳей ҳаве тҳе шип.",
     "convert_auto_to_latin_1995_protect_false": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the ship.",
     "convert_auto_to_latin_2026_protect_false": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip.",
@@ -105173,6 +105602,9 @@
       111
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "Тҳе city wasундер тҳе water. Тҳис ис тҳе way\u001cоф тҳе world. 𝟎 Ит was ин тҳе city. Ресулц.  Тҳей ҳаве тҳе шип.",
+    "convert_name_latin_2026_to_cyrillic": "Тҳе city wasундер тҳе water. Тҳис ис тҳе way\u001cоф тҳе world. 𝟎 Ит was ин тҳе city. Ресулц.  Тҳей ҳаве тҳе сҳип.",
+    "convert_name_cyrillic_to_latin_2026": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip.",
     "migration_report": {
      "words": 23,
      "changed": 1,
@@ -106312,6 +106744,9 @@
     "convert_nodates_to_cyrillic": "Мақола Тҳе роле оф water ин тҳе city деб номланган, Мы ещё не with тҳе «закончили» оф тҳе работу. ТҲЕ ҲОУСЕ ОФ ТҲЕ ҚУЭЭН, İT WAS КИНГ ОФ ТҲЕ CITY",
     "convert_nodates_to_latin_1995": "Maqola The role of water in the city deb nomlangan, Mi yeshyo ne with the «zakonchili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
     "convert_nodates_to_latin_2026": "Maqola The role of water in the city deb nomlangan, Mi yeşyo ne with the «zakonçili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
+    "convert_name_to_cyrillic": "Мақола Тҳе роле оф water ин тҳе city деб номланган, Мы ещё не with тҳе «закончили» оф тҳе работу. ТҲЕ ҲОУСЕ ОФ ТҲЕ ҚУЭЭН, İT WAS КИНГ ОФ ТҲЕ CITY",
+    "convert_name_to_latin_1995": "Maqola The role of water in the city deb nomlangan, Mi yeshyo ne with the «zakonchili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
+    "convert_name_to_latin_2026": "Maqola The role of water in the city deb nomlangan, Mi yeşyo ne with the «zakonçili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
     "convert_auto_to_cyrillic_protect_false": "Мақола Тҳе роле оф water ин тҳе city деб номланган, Мы ещё не with тҳе «закончили» оф тҳе работу. ТҲЕ ҲОУСЕ ОФ ТҲЕ ҚУЭЭН, İT WAS КИНГ ОФ ТҲЕ CITY",
     "convert_auto_to_latin_1995_protect_false": "Maqola The role of water in the city deb nomlangan, Mi yeshyo ne with the «zakonchili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
     "convert_auto_to_latin_2026_protect_false": "Maqola The role of water in the city deb nomlangan, Mi yeşyo ne with the «zakonçili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
@@ -109734,6 +110169,9 @@
       145
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "Мақола Тҳе роле оф water ин тҳе city деб номланган, Мы ещё не with тҳе «закончили» оф тҳе работу. ТҲЕ ҲОУСЕ ОФ ТҲЕ ҚУЭЭН, İT WAS КИНГ ОФ ТҲЕ CITY",
+    "convert_name_latin_2026_to_cyrillic": "Мақола Тҳе роле оф water ин тҳе city деб номланган, Мы ещё не with тҳе «закончили» оф тҳе работу. ТҲЕ ҲОУСЕ ОФ ТҲЕ ҚУЭЭН, İT WAS КИНГ ОФ ТҲЕ CITY",
+    "convert_name_cyrillic_to_latin_2026": "Maqola The role of water in the city deb nomlangan, Mi yeşyo ne with the «zakonçili» of the rabotu. THE HOUSE OF THE QUEEN, İT WAS KING OF THE CITY",
     "migration_report": {
      "words": 30,
      "changed": 0,
@@ -110651,6 +111089,9 @@
     "convert_nodates_to_cyrillic": "Ше саид “донът го with тҳе ўқувчи” анд ҳеъд (Ўзбек ва тожик) беэн тҳере with \"тҳе кинг оф https://x.uz/a\".",
     "convert_nodates_to_latin_1995": "She said “donʼt go with the oʻquvchi” and heʼd (Oʻzbek va tojik) been there with \"the king of https://x.uz/a\".",
     "convert_nodates_to_latin_2026": "Şe said “donʼt go with the öquvçi” and heʼd (Özbek va tojik) been there with \"the king of https://x.uz/a\".",
+    "convert_name_to_cyrillic": "Ше саид “донът го with тҳе ўқувчи” анд ҳеъд (Ўзбек ва тожик) беэн тҳере with \"тҳе кинг оф ҳттпс://х.уз/а\".",
+    "convert_name_to_latin_1995": "She said “donʼt go with the oʻquvchi” and heʼd (Oʻzbek va tojik) been there with \"the king of https://x.uz/a\".",
+    "convert_name_to_latin_2026": "Şe said “donʼt go with the öquvçi” and heʼd (Özbek va tojik) been there with \"the king of https://x.uz/a\".",
     "convert_auto_to_cyrillic_protect_false": "Ше саид “донът го with тҳе ўқувчи” анд ҳеъд (Ўзбек ва тожик) беэн тҳере with \"тҳе кинг оф ҳттпс://х.уз/а\".",
     "convert_auto_to_latin_1995_protect_false": "She said “donʼt go with the oʻquvchi” and heʼd (Oʻzbek va tojik) been there with \"the king of https://x.uz/a\".",
     "convert_auto_to_latin_2026_protect_false": "Şe said “donʼt go with the öquvçi” and heʼd (Özbek va tojik) been there with \"the king of https://x.uz/a\".",
@@ -113085,6 +113526,9 @@
       110
      ]
     ],
+    "convert_name_latin_1995_to_cyrillic": "Ше саид “донът го with тҳе ўқувчи” анд ҳеъд (Özbek ва тожик) беэн тҳере with \"тҳе кинг оф ҳттпс://х.уз/а\".",
+    "convert_name_latin_2026_to_cyrillic": "Сҳе саид “донът го with тҳе ўқувчи” анд ҳеъд (Ўзбек ва тожик) беэн тҳере with \"тҳе кинг оф ҳттпс://х.уз/а\".",
+    "convert_name_cyrillic_to_latin_2026": "Şe said “donʼt go with the öquvçi” and heʼd (Özbek va tojik) been there with \"the king of https://x.uz/a\".",
     "migration_report": {
      "words": 19,
      "changed": 2,
@@ -114039,6 +114483,9 @@
     "convert_nodates_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_nodates_to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_nodates_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
+    "convert_name_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ МП3/А МП3/АБ́ ҲТМЛ5/IPга МП4‐АВИ‑ИТ Wi‑Fiда Wi-Fí",
+    "convert_name_to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
+    "convert_name_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_auto_to_cyrillic_protect_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_auto_to_latin_1995_protect_false": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_auto_to_latin_2026_protect_false": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
@@ -116551,6 +116998,9 @@
     "convert_skip_english_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "to_latin_skip_russian_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "😀 TCP/ИПда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ МП3/А МП3/АБ́ ҲТМЛ5/ИПга МП4‐АВИ‑ИТ Wi‑Фида Wi-Fí",
+    "convert_name_latin_2026_to_cyrillic": "😀 TCP/ИПда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ МП3/А МП3/АБ́ ҲТМЛ5/ИПга МП4‐АВИ‑ИТ Wi‑Фида Wi-Fí",
+    "convert_name_cyrillic_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "migration_report": {
      "words": 17,
      "changed": 0,
@@ -117545,6 +117995,9 @@
     "convert_nodates_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_nodates_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_nodates_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
+    "convert_name_to_cyrillic": "Бу ПДФЪга ПДФ́га PDFgа РDFга TСP/IPнинг GitHubга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда СШнинг ССҲ",
+    "convert_name_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
+    "convert_name_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SŞning SSH",
     "convert_auto_to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_auto_to_latin_1995_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_auto_to_latin_2026_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
@@ -119984,6 +120437,9 @@
     "convert_skip_english_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "to_latin_skip_russian_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Бу ПДФЪга ПДФ́га ПДФга РДФга ТСП/ИПнинг ГитҲубга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда СШнинг ССҲ",
+    "convert_name_latin_2026_to_cyrillic": "Бу ПДФЪга ПДФ́га ПДФга РДФга ТСП/ИПнинг ГитҲубга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда ССҲнинг ССҲ",
+    "convert_name_cyrillic_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SŞning SSH",
     "migration_report": {
      "words": 18,
      "changed": 1,
@@ -120649,6 +121105,9 @@
     "convert_nodates_to_cyrillic": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\а \\\\а б\\c \\\\а\\б",
     "convert_nodates_to_latin_1995": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "convert_nodates_to_latin_2026": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
+    "convert_name_to_cyrillic": "\\\\СЕРВЕР\\Папка\\файл «\\\\а.б-c$\\д» \\\\ıs\\х \\\\𝐀\\х \\\\\\а \\\\а б\\c \\\\а\\б",
+    "convert_name_to_latin_1995": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
+    "convert_name_to_latin_2026": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "convert_auto_to_cyrillic_protect_false": "\\\\СЕРВЕР\\Папка\\файл «\\\\а.б-c$\\д» \\\\ıs\\х \\\\𝐀\\х \\\\\\а \\\\а б\\c \\\\а\\б",
     "convert_auto_to_latin_1995_protect_false": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "convert_auto_to_latin_2026_protect_false": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
@@ -122170,6 +122629,9 @@
     "convert_skip_english_to_latin_2026": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "to_latin_skip_russian_latin_1995": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "\\\\СЕРВЕР\\Папка\\файл «\\\\а.б-c$\\д» \\\\ıs\\х \\\\𝐀\\х \\\\\\а \\\\а б\\c \\\\а\\б",
+    "convert_name_latin_2026_to_cyrillic": "\\\\СЕРВЕР\\Папка\\файл «\\\\а.б-c$\\д» \\\\ıs\\х \\\\𝐀\\х \\\\\\а \\\\а б\\c \\\\а\\б",
+    "convert_name_cyrillic_to_latin_2026": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b",
     "migration_report": {
      "words": 6,
      "changed": 0,
@@ -122806,6 +123268,9 @@
     "convert_nodates_to_cyrillic": "Нөкис ҮРГЕНЧ Љу ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ ѷ ǆa SSA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "convert_nodates_to_latin_1995": "Nөkis ҮRGENCH Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "convert_nodates_to_latin_2026": "Nөkis ҮRGENÇ Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
+    "convert_name_to_cyrillic": "Нөкис ҮРГЕНЧ Љу ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ ѷ ǆa SSA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
+    "convert_name_to_latin_1995": "Nөkis ҮRGENCH Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
+    "convert_name_to_latin_2026": "Nөkis ҮRGENÇ Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "convert_auto_to_cyrillic_protect_false": "Нөкис ҮРГЕНЧ Љу ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ ѷ ǆa SSA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "convert_auto_to_latin_1995_protect_false": "Nөkis ҮRGENCH Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "convert_auto_to_latin_2026_protect_false": "Nөkis ҮRGENÇ Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
@@ -124765,6 +125230,9 @@
     "convert_skip_english_to_latin_2026": "Nөkis ҮRGENÇ Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "to_latin_skip_russian_latin_1995": "Nөkis ҮRGENCH Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Нөкис ҮРГЕНЧ Љу ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾа ª²½Ⅲ",
+    "convert_name_latin_2026_to_cyrillic": "Нөкис ҮРГЕНЧ Љу ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ ѷ ǅa ẞA ﬁl 日𐐀 𠀀́ Ǿb ʾа ª²½Ⅲ",
+    "convert_name_cyrillic_to_latin_2026": "Nөkis ҮRGENÇ Љu ЉU Њ𝐀 𝐀Љ ӐB Ӏ ѷ ǆa SSA ﬁl 日𐐀 𠀀́ Ǿb ʾa ª²½Ⅲ",
     "migration_report": {
      "words": 18,
      "changed": 0,
@@ -124932,6 +125400,2534 @@
     "str_lower": "нөкис үргенч љу љу њ𝐀 𝐀љ ӑб ӏ ѷ ǆa ßa ﬁl 日𐐨 𠀀́ ǿb ʾa ª²½ⅲ",
     "str_upper": "НӨКИС ҮРГЕНЧ ЉУ ЉУ Њ𝐀 𝐀Љ ӐБ Ӏ Ѷ ǄA ẞA FIL 日𐐀 𠀀́ ǾB ʾA ª²½Ⅲ"
    }
+  },
+  {
+   "id": "j078",
+   "about": "a name: marks before a word and quotes around it, after an astral letter, a digit and _, listed Russian names",
+   "text": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+   "results": {
+    "detect_script": "latin_2026",
+    "normalize": "elena egorova ershov v aali olgo emelyanov 3ali ali eltsina eliseenko yefim i o",
+    "to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "sort_key_cyrillic": [
+     1101,
+     1108,
+     1101,
+     1110,
+     1097,
+     0,
+     1101,
+     1103,
+     1111,
+     1114,
+     1111,
+     1118,
+     1097,
+     1101,
+     1114,
+     1351,
+     1111,
+     1118,
+     0,
+     1118,
+     0,
+     120808,
+     1097,
+     1108,
+     1105,
+     0,
+     1111,
+     1108,
+     1103,
+     1111,
+     0,
+     1101,
+     1109,
+     1101,
+     1108,
+     1121,
+     1097,
+     1324,
+     1111,
+     1118,
+     0,
+     4,
+     1097,
+     1108,
+     1105,
+     0,
+     1097,
+     1108,
+     1105,
+     0,
+     1101,
+     1108,
+     1116,
+     1115,
+     1105,
+     1110,
+     1097,
+     0,
+     1101,
+     1108,
+     1105,
+     1115,
+     1101,
+     1101,
+     1110,
+     1107,
+     1111,
+     0,
+     1121,
+     1101,
+     1102,
+     1105,
+     1109,
+     0,
+     1105,
+     1111
+    ],
+    "sort_key_latin_1995": [
+     14,
+     21,
+     14,
+     23,
+     11,
+     0,
+     14,
+     16,
+     24,
+     27,
+     24,
+     31,
+     11,
+     14,
+     27,
+     1351,
+     24,
+     31,
+     0,
+     31,
+     0,
+     120808,
+     39,
+     11,
+     21,
+     18,
+     0,
+     24,
+     21,
+     16,
+     35,
+     0,
+     14,
+     22,
+     14,
+     21,
+     33,
+     11,
+     1324,
+     24,
+     31,
+     0,
+     4,
+     11,
+     21,
+     18,
+     0,
+     11,
+     21,
+     18,
+     0,
+     39,
+     0,
+     14,
+     21,
+     29,
+     28,
+     18,
+     23,
+     11,
+     0,
+     14,
+     21,
+     18,
+     28,
+     14,
+     14,
+     23,
+     20,
+     24,
+     0,
+     33,
+     14,
+     15,
+     18,
+     22,
+     0,
+     18,
+     24
+    ],
+    "sort_key_latin_2026": [
+     14,
+     22,
+     14,
+     24,
+     11,
+     0,
+     14,
+     16,
+     25,
+     29,
+     25,
+     35,
+     11,
+     14,
+     29,
+     31,
+     25,
+     35,
+     0,
+     35,
+     0,
+     120808,
+     39,
+     11,
+     22,
+     19,
+     0,
+     25,
+     22,
+     16,
+     25,
+     0,
+     14,
+     23,
+     14,
+     22,
+     37,
+     11,
+     1324,
+     25,
+     35,
+     0,
+     4,
+     11,
+     22,
+     19,
+     0,
+     11,
+     22,
+     19,
+     0,
+     39,
+     0,
+     14,
+     22,
+     33,
+     30,
+     19,
+     24,
+     11,
+     0,
+     14,
+     22,
+     19,
+     30,
+     14,
+     14,
+     24,
+     21,
+     25,
+     0,
+     37,
+     14,
+     15,
+     19,
+     23,
+     0,
+     19,
+     25
+    ],
+    "normalize_apostrophes_unicode": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "normalize_apostrophes_ascii": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "script_class": "latin",
+    "cyrillic_language": "unknown",
+    "convert_from_cyrillic_to_cyrillic": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_cyrillic_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_cyrillic_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_latin_1995_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ERŞOV В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_from_latin_1995_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_latin_1995_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_latin_2026_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_from_latin_2026_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_from_latin_2026_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "fold_cyrillic": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "is_cyrillic": false,
+    "segments": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov ",
+      null
+     ],
+     [
+      "3'Ali",
+      "token"
+     ],
+     [
+      " _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "to_ascii": "Elena Egorova-ERSHOV V. AAli Olgo Emelyanov 3Ali _Ali  Eltsina, ELISEENKO YEFIM I.O",
+    "script_spans": [
+     [
+      "ʻʻ",
+      null
+     ],
+     [
+      "Elena",
+      "latin"
+     ],
+     [
+      "ʻ ‘",
+      null
+     ],
+     [
+      "Egorova",
+      "latin"
+     ],
+     [
+      "’-",
+      null
+     ],
+     [
+      "ERŞOV",
+      "latin_2026"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "V",
+      "latin"
+     ],
+     [
+      ". ",
+      null
+     ],
+     [
+      "𝐀'Ali",
+      "latin"
+     ],
+     [
+      " 😀'",
+      null
+     ],
+     [
+      "Olgo'",
+      "latin_1995"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "Emelyan",
+      "latin"
+     ],
+     [
+      "́",
+      null
+     ],
+     [
+      "ov",
+      "latin"
+     ],
+     [
+      " 3'",
+      null
+     ],
+     [
+      "Ali",
+      "latin"
+     ],
+     [
+      " _'",
+      null
+     ],
+     [
+      "Ali",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "ʼ",
+      "latin"
+     ],
+     [
+      " ʼ'",
+      null
+     ],
+     [
+      "Eltsina",
+      "latin"
+     ],
+     [
+      "`, ",
+      null
+     ],
+     [
+      "ELISEENKO",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "YEFIM",
+      "latin"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "I",
+      "latin"
+     ],
+     [
+      ".ʼ",
+      null
+     ],
+     [
+      "O",
+      "latin"
+     ],
+     [
+      "ʼ",
+      null
+     ]
+    ],
+    "fold_homoglyphs": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "validate_cyrillic": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ЭРШОВ"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Олгў"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_latin_1995": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ERSHOV"
+     ],
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ],
+     [
+      36,
+      41,
+      "mark-form",
+      "Olgoʻ"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_latin_2026": [
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Olgö"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "convert_fold_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_fold_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_fold_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "russian_spans": [],
+    "convert_detailed_to_cyrillic": {
+     "reasons": [
+      [
+       15,
+       "certain",
+       [
+        "protected"
+       ]
+      ],
+      [
+       21,
+       "ambiguous",
+       [
+        "ts-split"
+       ]
+      ]
+     ],
+     "results": [
+      "ʻʻ",
+      "Элена",
+      "ʻ ‘",
+      "Эгорова",
+      "’-",
+      "ЭРШОВ",
+      " ",
+      "В",
+      ". ",
+      "𝐀Ъали",
+      " 😀'",
+      "Олгў",
+      " ",
+      "Emelyańov",
+      " ",
+      "3'Ali",
+      " _'",
+      "Али",
+      " ",
+      "ъ",
+      " ʼ'",
+      "Элцина",
+      "`, ",
+      "ЭЛИСЕЭНКО",
+      " ",
+      "ЕФИМ",
+      " ",
+      "И",
+      ".ʼ",
+      "О",
+      "ʼ"
+     ]
+    },
+    "convert_detailed_to_latin_1995": {
+     "reasons": [
+      [
+       15,
+       "certain",
+       [
+        "protected"
+       ]
+      ]
+     ],
+     "results": [
+      "ʻʻ",
+      "Elena",
+      "ʻ ‘",
+      "Egorova",
+      "’-",
+      "ERSHOV",
+      " ",
+      "V",
+      ". ",
+      "𝐀ʼAli",
+      " 😀'",
+      "Olgoʻ",
+      " ",
+      "Emelyańov",
+      " ",
+      "3'Ali",
+      " _'",
+      "Ali",
+      " ",
+      "ʼ",
+      " ʼ'",
+      "Eltsina",
+      "`, ",
+      "ELISEENKO",
+      " ",
+      "YEFIM",
+      " ",
+      "I",
+      ".ʼ",
+      "O",
+      "ʼ"
+     ]
+    },
+    "convert_detailed_to_latin_2026": {
+     "reasons": [
+      [
+       15,
+       "certain",
+       [
+        "protected"
+       ]
+      ]
+     ],
+     "results": [
+      "ʻʻ",
+      "Elena",
+      "ʻ ‘",
+      "Egorova",
+      "’-",
+      "ERŞOV",
+      " ",
+      "V",
+      ". ",
+      "𝐀ʼAli",
+      " 😀'",
+      "Olgö",
+      " ",
+      "Emelyańov",
+      " ",
+      "3'Ali",
+      " _'",
+      "Ali",
+      " ",
+      "ʼ",
+      " ʼ'",
+      "Eltsina",
+      "`, ",
+      "ELISEENKO",
+      " ",
+      "YEFIM",
+      " ",
+      "I",
+      ".ʼ",
+      "O",
+      "ʼ"
+     ]
+    },
+    "convert_nodates_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_nodates_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_nodates_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_name_to_cyrillic": "Елена Егорова-ЕРШОВ В. 𝐀Ъали 😀Олгў Emelyańov 3'Али _Али ʼ Ельцина`, ЕЛИСЕЕНКО ЕФИМ И.О",
+    "convert_name_to_latin_1995": "Elena Egorova-ERSHOV V. 𝐀ʼAli 😀Olgoʻ Emelyańov 3'Ali _Ali ʼ Eltsina`, ELISEENKO YEFIM I.O",
+    "convert_name_to_latin_2026": "Elena Egorova-ERŞOV V. 𝐀ʼAli 😀Olgö Emelyańov 3'Ali _Ali ʼ Eltsina`, ELISEENKO YEFIM I.O",
+    "convert_auto_to_cyrillic_protect_false": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Али _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_auto_to_latin_1995_protect_false": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_auto_to_latin_2026_protect_false": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_terms_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_tags_latin_1995_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ERŞOV В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "to_latin_tag_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "to_cyrillic_protect_false": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Али _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "segments_protect_false": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "segments_terms": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov ",
+      null
+     ],
+     [
+      "3'Ali",
+      "token"
+     ],
+     [
+      " _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "convert_terms_ci_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "segments_terms_ci": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov ",
+      null
+     ],
+     [
+      "3'Ali",
+      "token"
+     ],
+     [
+      " _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "segments_dotted_terms_ci": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov ",
+      null
+     ],
+     [
+      "3'Ali",
+      "token"
+     ],
+     [
+      " _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "segments_no_tokens_no_paths": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "segments_placeholders_only": [
+     [
+      "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+      null
+     ]
+    ],
+    "validate_cyrillic_protect_false": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ЭРШОВ"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Олгў"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_latin_1995_protect_false": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ERSHOV"
+     ],
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ],
+     [
+      36,
+      41,
+      "mark-form",
+      "Olgoʻ"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_latin_2026_protect_false": [
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Olgö"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_tag_cyrillic": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ЭРШОВ"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Олгў"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "sort_key_tag_latin_2026": [
+     14,
+     22,
+     14,
+     24,
+     11,
+     0,
+     14,
+     16,
+     25,
+     29,
+     25,
+     35,
+     11,
+     14,
+     29,
+     31,
+     25,
+     35,
+     0,
+     35,
+     0,
+     120808,
+     39,
+     11,
+     22,
+     19,
+     0,
+     25,
+     22,
+     16,
+     25,
+     0,
+     14,
+     23,
+     14,
+     22,
+     37,
+     11,
+     1324,
+     25,
+     35,
+     0,
+     4,
+     11,
+     22,
+     19,
+     0,
+     11,
+     22,
+     19,
+     0,
+     39,
+     0,
+     14,
+     22,
+     33,
+     30,
+     19,
+     24,
+     11,
+     0,
+     14,
+     22,
+     19,
+     30,
+     14,
+     14,
+     24,
+     21,
+     25,
+     0,
+     37,
+     14,
+     15,
+     19,
+     23,
+     0,
+     19,
+     25
+    ],
+    "sort_key_text_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "normalize_apostrophes_unicode_strip_both": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyanov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "normalize_apostrophes_ascii_strip_invisible": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀'Ali 😀'Olgo' Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "normalize_apostrophes_unicode_strip_stress": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgoʻ Emelyanov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "homoglyph_spans": [],
+    "to_cyrillic_lexicon_false": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_auto_to_cyrillic_lexicon_false": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "validate_cyrillic_lexicon_false": [
+     [
+      19,
+      24,
+      "latin-2026-word",
+      "ЭРШОВ"
+     ],
+     [
+      36,
+      41,
+      "latin-1995-word",
+      "Олгў"
+     ],
+     [
+      48,
+      50,
+      "decomposed",
+      "ń"
+     ]
+    ],
+    "validate_counts_cyrillic": {
+     "decomposed": 1,
+     "latin-1995-word": 1,
+     "latin-2026-word": 1
+    },
+    "validate_cyrillic_codes_shown": [],
+    "validate_counts_latin_1995": {
+     "decomposed": 1,
+     "latin-2026-word": 1,
+     "mark-form": 2
+    },
+    "validate_latin_1995_codes_shown": [
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ],
+     [
+      36,
+      41,
+      "mark-form",
+      "Olgoʻ"
+     ]
+    ],
+    "validate_counts_latin_2026": {
+     "decomposed": 1,
+     "latin-1995-word": 1,
+     "mark-form": 1
+    },
+    "validate_latin_2026_codes_shown": [
+     [
+      28,
+      33,
+      "mark-form",
+      "𝐀ʼAli"
+     ]
+    ],
+    "convert_detailed_full_to_cyrillic": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Элена",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Эгорова",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ЭРШОВ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "В",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀Ъали",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Олгў",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      58,
+      "3'Ali",
+      "certain",
+      [
+       "protected"
+      ],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Али",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ъ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Элцина",
+      "ambiguous",
+      [
+       "ts-split"
+      ],
+      [
+       "Элтсина"
+      ]
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ЭЛИСЕЭНКО",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "ЕФИМ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "И",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "О",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_cyrillic": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Элена",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Эгорова",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ЭРШОВ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "В",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀Ъали",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Олгў",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      55,
+      " 3'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      55,
+      58,
+      "Али",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Али",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ъ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Элцина",
+      "ambiguous",
+      [
+       "ts-split"
+      ],
+      [
+       "Элтсина"
+      ]
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ЭЛИСЕЭНКО",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "ЕФИМ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "И",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "О",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_skip_english_to_cyrillic": "ʻʻЭленаʻ ‘Эгорова’-ЭРШОВ В. 𝐀Ъали 😀'Олгў Emelyańov 3'Ali _'Али ъ ʼ'Элцина`, ЭЛИСЕЭНКО ЕФИМ И.ʼОʼ",
+    "convert_detailed_full_to_latin_1995": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Elena",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Egorova",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ERSHOV",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "V",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀ʼAli",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Olgoʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      58,
+      "3'Ali",
+      "certain",
+      [
+       "protected"
+      ],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Eltsina",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ELISEENKO",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "YEFIM",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "I",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "O",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_1995": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Elena",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Egorova",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ERSHOV",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "V",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀ʼAli",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Olgoʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      55,
+      " 3'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      55,
+      58,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Eltsina",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ELISEENKO",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "YEFIM",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "I",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "O",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_skip_english_to_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_detailed_full_to_latin_2026": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Elena",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Egorova",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ERŞOV",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "V",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀ʼAli",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Olgö",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      53,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      53,
+      58,
+      "3'Ali",
+      "certain",
+      [
+       "protected"
+      ],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Eltsina",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ELISEENKO",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "YEFIM",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "I",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "O",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_detailed_options_to_latin_2026": [
+     [
+      0,
+      2,
+      "ʻʻ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      2,
+      7,
+      "Elena",
+      "certain",
+      [],
+      []
+     ],
+     [
+      7,
+      10,
+      "ʻ ‘",
+      "certain",
+      [],
+      []
+     ],
+     [
+      10,
+      17,
+      "Egorova",
+      "certain",
+      [],
+      []
+     ],
+     [
+      17,
+      19,
+      "’-",
+      "certain",
+      [],
+      []
+     ],
+     [
+      19,
+      24,
+      "ERŞOV",
+      "certain",
+      [],
+      []
+     ],
+     [
+      24,
+      25,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      25,
+      26,
+      "V",
+      "certain",
+      [],
+      []
+     ],
+     [
+      26,
+      28,
+      ". ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      28,
+      33,
+      "𝐀ʼAli",
+      "certain",
+      [],
+      []
+     ],
+     [
+      33,
+      36,
+      " 😀'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      36,
+      41,
+      "Olgö",
+      "certain",
+      [],
+      []
+     ],
+     [
+      41,
+      42,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      42,
+      52,
+      "Emelyańov",
+      "certain",
+      [],
+      []
+     ],
+     [
+      52,
+      55,
+      " 3'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      55,
+      58,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      58,
+      61,
+      " _'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      61,
+      64,
+      "Ali",
+      "certain",
+      [],
+      []
+     ],
+     [
+      64,
+      65,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      65,
+      66,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      66,
+      69,
+      " ʼ'",
+      "certain",
+      [],
+      []
+     ],
+     [
+      69,
+      76,
+      "Eltsina",
+      "certain",
+      [],
+      []
+     ],
+     [
+      76,
+      79,
+      "`, ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      79,
+      88,
+      "ELISEENKO",
+      "certain",
+      [],
+      []
+     ],
+     [
+      88,
+      89,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      89,
+      94,
+      "YEFIM",
+      "certain",
+      [],
+      []
+     ],
+     [
+      94,
+      95,
+      " ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      95,
+      96,
+      "I",
+      "certain",
+      [],
+      []
+     ],
+     [
+      96,
+      98,
+      ".ʼ",
+      "certain",
+      [],
+      []
+     ],
+     [
+      98,
+      99,
+      "O",
+      "certain",
+      [],
+      []
+     ],
+     [
+      99,
+      100,
+      "ʼ",
+      "certain",
+      [],
+      []
+     ]
+    ],
+    "convert_skip_russian_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "convert_skip_english_to_latin_2026": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "to_latin_skip_russian_latin_1995": "ʻʻElenaʻ ‘Egorova’-ERSHOV V. 𝐀ʼAli 😀'Olgoʻ Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ",
+    "english_spans": [],
+    "convert_name_latin_1995_to_cyrillic": "Елена Егорова-ERŞOV В. 𝐀Ъали 😀Олгў Emelyańov 3'Али _Али ʼ Ельцина`, ЕЛИСЕЕНКО ЕФИМ И.О",
+    "convert_name_latin_2026_to_cyrillic": "Елена Егорова-ЕРШОВ В. 𝐀Ъали 😀Олгў Emelyańov 3'Али _Али ʼ Ельцина`, ЕЛИСЕЕНКО ЕФИМ И.О",
+    "convert_name_cyrillic_to_latin_2026": "Elena Egorova-ERŞOV V. 𝐀ʼAli 😀Olgö Emelyańov 3'Ali _Ali ʼ Eltsina`, ELISEENKO YEFIM I.O",
+    "migration_report": {
+     "words": 14,
+     "changed": 1,
+     "protected": 1,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "check": [
+      [
+       19,
+       24,
+       "latin-2026-word",
+       "ERSHOV"
+      ],
+      [
+       28,
+       33,
+       "mark-form",
+       "𝐀ʼAli"
+      ],
+      [
+       36,
+       41,
+       "mark-form",
+       "Olgoʻ"
+      ],
+      [
+       48,
+       50,
+       "decomposed",
+       "ń"
+      ]
+     ],
+     "result": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ"
+    },
+    "migration_report_protect_false": {
+     "words": 15,
+     "changed": 1,
+     "protected": 0,
+     "round_trip": false,
+     "rules_version": "uz-2026-alphabet+project-2026.12.7",
+     "check": [
+      [
+       19,
+       24,
+       "latin-2026-word",
+       "ERSHOV"
+      ],
+      [
+       28,
+       33,
+       "mark-form",
+       "𝐀ʼAli"
+      ],
+      [
+       36,
+       41,
+       "mark-form",
+       "Olgoʻ"
+      ],
+      [
+       48,
+       50,
+       "decomposed",
+       "ń"
+      ]
+     ],
+     "result": "ʻʻElenaʻ ‘Egorova’-ERŞOV V. 𝐀ʼAli 😀'Olgö Emelyańov 3'Ali _'Ali ʼ ʼ'Eltsina`, ELISEENKO YEFIM I.ʼOʼ"
+    },
+    "str_lower": "ʻʻelenaʻ ‘egorova’-erşov v. 𝐀'ali 😀'olgo' emelyańov 3'ali _'ali ʼ ʼ'eltsina`, eliseenko yefim i.ʼoʼ",
+    "str_upper": "ʻʻELENAʻ ‘EGOROVA’-ERŞOV V. 𝐀'ALI 😀'OLGO' EMELYAŃOV 3'ALI _'ALI ʼ ʼ'ELTSINA`, ELISEENKO YEFIM I.ʼOʼ"
+   }
   }
  ],
  "calls": [
@@ -125042,6 +128038,71 @@
     "target": "cyrillic"
    },
    "outcome": ""
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    "Elena",
+    "auto2"
+   ],
+   "kwargs": {},
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    "Elena"
+   ],
+   "kwargs": {
+    "target": "auto"
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    "Elena"
+   ],
+   "kwargs": {
+    "target": 5
+   },
+   "outcome": {
+    "error": "ValueError"
+   }
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    "Elena",
+    "uz-Latn",
+    "uz-Cyrl"
+   ],
+   "kwargs": {},
+   "outcome": "Елена"
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    ""
+   ],
+   "kwargs": {
+    "target": "cyrillic"
+   },
+   "outcome": ""
+  },
+  {
+   "call": "convert_name",
+   "args": [
+    5
+   ],
+   "kwargs": {},
+   "outcome": {
+    "error": "TypeError"
+   }
   },
   {
    "call": "to_latin",

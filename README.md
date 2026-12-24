@@ -472,6 +472,56 @@ reports its `sh` as a `digraph`. `AQSh` and `MChJ` come back as `AQSH` and
 `MCHJ` (see Case, under "Guarantees, and their limits"), so the report lists
 them as `round-trip`.
 
+### The names of people
+
+`convert` reads a text. The name in a field of a form, a table or a card is not
+a text, and `convert_name` (0.12.0) reads it by the rules of names:
+
+```python
+>>> from akademtranslit import convert_name
+>>> convert_name("Elena Egorova", target="cyrillic")
+'Елена Егорова'
+>>> convert_name("ʻAli Karimov I", target="cyrillic")
+'Али Каримов И'
+>>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
+('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
+
+```
+
+`source` and `target` are those of `convert`, and there are no other arguments.
+The letters and their case are as in `convert` (`oʻgʻli`, `qizi`, a surname with a
+hyphen); only these points differ:
+
+| In a name | `convert_name` | `convert` |
+| --- | --- | --- |
+| A Russian name that begins with `E` | `Elena` → `Елена` | `Элена` |
+| Any other one, as before | `Elbek` → `Элбек` | `Элбек` |
+| A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
+| The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
+| One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
+| `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
+| No technical abbreviations and names, no protected spans, no dates | `RAM KARIMOV` → `РАМ КАРИМОВ` | `RAM КАРИМОВ` |
+
+The Russian names are a closed list of 24 beginnings, `RUSSIAN_E_NAMES` in
+`tables.py`: `Elena Ekaterin Evgen Egor Elizavet Efim Evdokiy Evdokim Elisey
+Elisee Emelyan Eremey Eremin Ermola Ermak Erofe Efrem Efrosin Ershov Evse Eltsin
+Esenin Elagin Esipov`. A word that begins so has `Е`, and the beginning is spelled
+as Russian spells it (`Eltsin` → `Ельцин`, `Emelyanov` → `Емельянов`); with
+`Ye` (`Yelena`) the result is the same.
+
+This is a rule, and it does not guess. **It does not replace the spelling in a
+passport**: where a document has the name in the other alphabet, take it from
+there. What the rule cannot know:
+
+- the `ь` that the Latin spelling does not have: `Igor` → `Игор`, `Tatyana` →
+  `Татяна`;
+- whether the initial `E.` is `Е.` or `Э.`: it is `Э.`;
+- a name with a letter Uzbek does not have stays as it is (`Victor`, `McDonald`),
+  and so do two letters or more of `I`, `V` and `X`, even if they are a surname
+  (`XI`);
+- quotes around more than one word: `'Ali Karimov'` loses only the first;
+- the way back: `Елена` is `Yelena` in Latin.
+
 ### ASCII for names and logins
 
 `to_ascii` writes a name in plain ASCII, for logins, file names and systems

@@ -42,6 +42,7 @@ const NAMES = {
   convert: "convert",
   convert_detailed: "convertDetailed",
   cyrillic_language: "cyrillicLanguage",
+  convert_name: "convertName",
   detect_script: "detectScript",
   english_spans: "englishSpans",
   fold_cyrillic: "foldCyrillic",
@@ -139,6 +140,7 @@ const camel = (name) => name.replace(/_([a-z])/gu, (_, c) => c.toUpperCase());
 /** Each Python function: its positional parameters, then its keyword-only ones. */
 const SIGNATURES = {
   convert: [lib.convert, ["text", "source", "target"], ["protect"]],
+  convert_name: [lib.convertName, ["name", "source", "target"], []],
   to_latin: [lib.toLatin, ["text", "variant"], ["protect"]],
   to_cyrillic: [lib.toCyrillic, ["text"], ["protect"]],
   sort_key: [lib.sortKey, ["text", "orthography"], []],
@@ -209,6 +211,7 @@ test("each call of the fixture gives Python's value or Python's error", () => {
 
 const TEXT_FUNCTIONS = {
   convert: (text) => lib.convert(text),
+  convertName: (text) => lib.convertName(text),
   toLatin: (text) => lib.toLatin(text),
   toCyrillic: (text) => lib.toCyrillic(text),
   toAscii: (text) => lib.toAscii(text),

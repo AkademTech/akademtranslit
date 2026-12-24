@@ -18,6 +18,8 @@ import {
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
+  RUSSIAN_E_NAMES,
+  RUSSIAN_E_SPELLINGS,
   TECHNICAL_ABBREVIATIONS,
   TECHNICAL_NAMES,
   TS_LOANWORD_STEMS,
@@ -1201,6 +1203,61 @@ export function romanNumeralSuffix(word) {
   const m = ROMAN_SUFFIX_RE.exec(word);
   if (m === null || !isRomanNumeral(m[1]) || !stemSuffixes(m[2], 0)) return null;
   return [m[1], m[2]];
+}
+
+// --- the names of people (convertName(), 0.12.0) ----------------------------------
+
+const ENDS_ALPHANUMERIC = /[\p{L}\p{N}]$/u;
+
+/**
+ * The words of a name: [between, word] for each, where ``between`` is the text
+ * since the word before, and at the end [rest, null]. The marks right before a
+ * word are dropped, and the quotes that close around that one word; marks
+ * after a letter or a digit stay (see rules.py, name_words).
+ */
+export function nameWords(text, closing) {
+  const out = [];
+  let last = 0;
+  for (const match of words(text, closing)) {
+    const start = match.index;
+    if ([...match[0]].every((ch) => MARKS.has(ch))) continue;
+    let first = start;
+    while (first > last && MARKS.has(text[first - 1])) first -= 1;
+    if (first && !MARKS.has(text[first - 1]) && ENDS_ALPHANUMERIC.test(codePointBefore(text, first))) first = start;
+    out.push([text.slice(last, first), match[0]]);
+    last = start + match[0].length;
+    for (let i = start - 1; i >= first; i--) {
+      if (last === text.length || !(QUOTE_PAIRS.get(text[i]) ?? text[i]).includes(text[last])) break;
+      last += 1;
+    }
+  }
+  out.push([text.slice(last), null]);
+  return out;
+}
+
+/**
+ * latin1995WordToCyrillic() for a word of a name: one that begins as a Russian
+ * name of RUSSIAN_E_NAMES, with y before it or not, is spelled as in Russian.
+ */
+export function nameWordToCyrillic(word) {
+  let cyrillic = latin1995WordToCyrillic(word);
+  const from = word.startsWith("ye") ? 1 : 0;
+  if (!RUSSIAN_E_NAMES.some((name) => word.startsWith(name, from))) return cyrillic;
+  cyrillic = ("е" + cyrillic.slice(1)).replaceAll("еэ", "ее");
+  for (const [byLetters, spelling] of RUSSIAN_E_SPELLINGS) {
+    if (cyrillic.startsWith(byLetters)) return spelling + cyrillic.slice(byLetters.length);
+  }
+  return cyrillic;
+}
+
+/**
+ * [numeral, suffix] when ``word`` is a Roman numeral in a name, alone (the
+ * suffix is "") or with an Uzbek suffix, null otherwise: two letters or more,
+ * I, V and X only, since one letter is an initial and LI, DI are names.
+ */
+export function nameNumeral(word) {
+  if (/^[IVX]{2,}$/u.test(word) && isRomanNumeral(word)) return [word, ""];
+  return romanNumeralSuffix(word);
 }
 
 // See rules.py: a word that begins with one of TECHNICAL_ABBREVIATIONS, the

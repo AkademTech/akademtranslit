@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
+ "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9871,6 +9871,104 @@
    "to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
    "to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
    "to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da"
+  },
+  "c1411": {
+   "detect_script": "latin_1995",
+   "normalize": "elena egorova",
+   "to_cyrillic": "Элена Эгорова",
+   "to_latin_1995": "Elena Egorova",
+   "to_latin_2026": "Elena Egorova"
+  },
+  "c1412": {
+   "detect_script": "latin_1995",
+   "normalize": "ali karimov i",
+   "to_cyrillic": "Ъали Каримов И",
+   "to_latin_1995": "ʼali Karimov I",
+   "to_latin_2026": "ʼali Karimov I"
+  },
+  "c1413": {
+   "detect_script": "latin_1995",
+   "normalize": "elbek eshmatov erkin ogli",
+   "to_cyrillic": "Элбек Эшматов Эркин ўғли",
+   "to_latin_1995": "Elbek Eshmatov Erkin oʻgʻli",
+   "to_latin_2026": "Elbek Eşmatov Erkin öğli"
+  },
+  "c1414": {
+   "detect_script": "latin_1995",
+   "normalize": "yelena yefimova evdokiya eltsina",
+   "to_cyrillic": "Елена Ефимова, Эвдокия Элцина",
+   "to_latin_1995": "Yelena Yefimova, Evdokiya Eltsina",
+   "to_latin_2026": "Yelena Yefimova, Evdokiya Eltsina"
+  },
+  "c1415": {
+   "detect_script": "latin_1995",
+   "normalize": "egorova ekaterina v",
+   "to_cyrillic": "ЭГОРОВА ЭКАТЕРИНА В.",
+   "to_latin_1995": "EGOROVA EKATERINA V.",
+   "to_latin_2026": "EGOROVA EKATERINA V."
+  },
+  "c1416": {
+   "detect_script": "latin_1995",
+   "normalize": "karimova eliseeva unsiya eldor qizi",
+   "to_cyrillic": "Каримова-Элисеева Унсия Элдор қизи",
+   "to_latin_1995": "Karimova-Eliseeva Unsiya Eldor qizi",
+   "to_latin_2026": "Karimova-Eliseeva Unsiya Eldor qizi"
+  },
+  "c1417": {
+   "detect_script": "latin_1995",
+   "normalize": "toshmatov sh ch",
+   "to_cyrillic": "Тошматов Ш. Ч.",
+   "to_latin_1995": "Toshmatov Sh. Ch.",
+   "to_latin_2026": "Toşmatov Ş. Ç."
+  },
+  "c1418": {
+   "detect_script": "latin_1995",
+   "normalize": "karimov yu ya o",
+   "to_cyrillic": "КАРИМОВ Ю. Я. Ў.",
+   "to_latin_1995": "KARIMOV YU. YA. Oʻ.",
+   "to_latin_2026": "KARIMOV YU. YA. Ö."
+  },
+  "c1419": {
+   "detect_script": "latin_2026",
+   "normalize": "ershov omon sh ch o",
+   "to_cyrillic": "Эршов Ўмон Ш. Ч. Ў.",
+   "to_latin_1995": "Ershov Oʻmon Sh. Ch. Oʻ.",
+   "to_latin_2026": "Erşov Ömon Ş. Ç. Ö."
+  },
+  "c1420": {
+   "detect_script": "latin_1995",
+   "normalize": "emelyanov x v li viktor karimov ii",
+   "to_cyrillic": "Эмелянов Х. В., ЛИ ВИКТОР, Каримов ИИ",
+   "to_latin_1995": "Emelyanov X. V., LI VIKTOR, Karimov II",
+   "to_latin_2026": "Emelyanov X. V., LI VIKTOR, Karimov II"
+  },
+  "c1421": {
+   "detect_script": "latin_1995",
+   "normalize": "ali karimov vali ishoqov azam ganiyev",
+   "to_cyrillic": "'Али' Каримов, `Вали Исҳоқов, Аъзам Ғаниев",
+   "to_latin_1995": "'Ali' Karimov, `Vali Isʼhoqov, Aʼzam Gʻaniyev",
+   "to_latin_2026": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev"
+  },
+  "c1422": {
+   "detect_script": "cyrillic",
+   "normalize": "eshmatov sh o i",
+   "to_cyrillic": "Эшматов Ш. Ў. И",
+   "to_latin_1995": "Eshmatov Sh. Oʻ. I",
+   "to_latin_2026": "Eşmatov Ş. Ö. I"
+  },
+  "c1423": {
+   "detect_script": "cyrillic",
+   "normalize": "ali yegorov yu ya ch",
+   "to_cyrillic": "ʼали Егоров Ю. Я. Ч.",
+   "to_latin_1995": "ʼali Yegorov Yu. Ya. Ch.",
+   "to_latin_2026": "ʼali Yegorov Yu. Ya. Ç."
+  },
+  "c1424": {
+   "detect_script": "latin_1995",
+   "normalize": "ram karimov victor toshev oktabr zoom",
+   "to_cyrillic": "РАМ КАРИМОВ, Виcтор Тошев, Октабр Зоом",
+   "to_latin_1995": "RAM KARIMOV, Victor Toshev, Oktabr Zoom",
+   "to_latin_2026": "RAM KARIMOV, Victor Toşev, Oktabr Zoom"
   }
  },
  "schema": "akademtranslit-golden/1"

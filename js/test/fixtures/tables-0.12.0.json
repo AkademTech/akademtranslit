@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-tables/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
+ "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [
@@ -636,6 +636,46 @@
    ]
   ],
   "RULES_VERSION": "uz-2026-alphabet+project-2026.12.7",
+  "RUSSIAN_E_NAMES": [
+   "elena",
+   "ekaterin",
+   "evgen",
+   "egor",
+   "elizavet",
+   "efim",
+   "evdokiy",
+   "evdokim",
+   "elisey",
+   "elisee",
+   "emelyan",
+   "eremey",
+   "eremin",
+   "ermola",
+   "ermak",
+   "erofe",
+   "efrem",
+   "efrosin",
+   "ershov",
+   "evse",
+   "eltsin",
+   "esenin",
+   "elagin",
+   "esipov"
+  ],
+  "RUSSIAN_E_SPELLINGS": [
+   [
+    "елтсин",
+    "ельцин"
+   ],
+   [
+    "елцин",
+    "ельцин"
+   ],
+   [
+    "емелян",
+    "емельян"
+   ]
+  ],
   "SCRIPTS": [
    "cyrillic",
    "latin_1995",
@@ -7001,6 +7041,7 @@
   "apply_spelling",
   "convert",
   "convert_detailed",
+  "convert_name",
   "cyrillic_language",
   "detect_script",
   "english_spans",

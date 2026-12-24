@@ -277,6 +277,9 @@ def extra_fields() -> dict:
         out[f"convert_skip_english_to_{target}"] = lambda text, t=target: lib.convert(text, target=t, skip_english=True)
     out["to_latin_skip_russian_latin_1995"] = lambda text: lib.to_latin(text, "latin_1995", skip_russian=True)
     out["english_spans"] = lib.english_spans
+    # 0.12.0: convert_name from an orthography that is given.
+    for source, target in (("latin_1995", "cyrillic"), ("latin_2026", "cyrillic"), ("cyrillic", "latin_2026")):
+        out[f"convert_name_{source}_to_{target}"] = lambda text, s=source, t=target: lib.convert_name(text, s, t)
     return out
 
 
@@ -471,6 +474,11 @@ TRAPS = [
      + "A " + chr(0xFB01) + "l " + chr(0x65E5) + chr(0x10400) + " " + chr(0x20000) + chr(0x0301) + " Ø" + chr(0x0301)
      + "b " + chr(0x02BE) + "a " + chr(0x00AA) + chr(0x00B2) + chr(0x00BD) + chr(0x2162),
      "to_ascii: letters of the tables by the capitals beside them, letters of no table, numbers"),
+    # 0.12.0: convert_name.
+    ("j078", chr(0x02BB) * 2 + "Elena" + chr(0x02BB) + " " + chr(0x2018) + "Egorova" + chr(0x2019) + "-ERŞOV"
+     + chr(0xA0) + "V. " + chr(0x1D400) + "'Ali " + chr(0x1F600) + "'Olgo' Emelyan" + chr(0x0301) + "ov 3'Ali _'Ali "
+     + chr(0x02BC) + " " + chr(0x02BC) + "'Eltsina`, ELISEENKO YEFIM I." + chr(0x02BC) + "O" + chr(0x02BC),
+     "a name: marks before a word and quotes around it, after an astral letter, a digit and _, listed Russian names"),
 ]
 
 
@@ -502,6 +510,12 @@ CALLS = [
     {"call": "convert", "args": ["https://x.uz Toshkent"], "kwargs": {"target": "cyrillic",
                                                                       "protect": {"Protect": {"urls": False}}}},
     {"call": "convert", "args": [""], "kwargs": {"target": "cyrillic"}},
+    {"call": "convert_name", "args": ["Elena", "auto2"], "kwargs": {}},
+    {"call": "convert_name", "args": ["Elena"], "kwargs": {"target": "auto"}},
+    {"call": "convert_name", "args": ["Elena"], "kwargs": {"target": 5}},
+    {"call": "convert_name", "args": ["Elena", "uz-Latn", "uz-Cyrl"], "kwargs": {}},
+    {"call": "convert_name", "args": [""], "kwargs": {"target": "cyrillic"}},
+    {"call": "convert_name", "args": [5], "kwargs": {}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "cyrillic"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-Cyrl"}},
     {"call": "to_latin", "args": ["Тошкент"], "kwargs": {"variant": "uz-latn-1995"}},

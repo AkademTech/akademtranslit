@@ -371,6 +371,23 @@ TECHNICAL_NAMES = (
     "Bing",
 )
 
+#: How the Russian names begin that :func:`akademtranslit.convert_name` writes
+#: with ``Е`` in Cyrillic when their Latin spelling has ``E`` (0.12.0):
+#: ``Elena`` -> ``Елена``, ``Egorova`` -> ``Егорова``. Every other ``E`` that
+#: begins a word is ``Э``, as in Uzbek names (``Elbek``, ``Erkin``, ``Eldor``,
+#: ``Eshmat``). In lowercase ``latin_1995``. The list is closed, and
+#: ``convert`` does not use it: a text has Uzbek words that begin so.
+RUSSIAN_E_NAMES = (
+    "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
+    "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+    "esipov",
+)
+
+#: Of these, the beginnings that Russian does not write letter by letter: what
+#: the rules give, with its ``е``, and the spelling (``Eltsin``, ``Eltsina``,
+#: ``Emelyanov``).
+RUSSIAN_E_SPELLINGS = (("елтсин", "ельцин"), ("елцин", "ельцин"), ("емелян", "емельян"))
+
 # --- alphabets -----------------------------------------------------------------
 #
 # The letters of each orthography in its alphabetical order. Exposed for callers

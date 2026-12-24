@@ -72,6 +72,9 @@ from .rules import (
     map_words,
     map_words_by,
     month_soft_sign,
+    name_numeral,
+    name_word_to_cyrillic,
+    name_words,
     roman_numeral_suffix,
     technical_abbreviation,
     word_class,
@@ -120,6 +123,7 @@ __all__ = [
     "apply_spelling",
     "convert",
     "convert_detailed",
+    "convert_name",
     "cyrillic_language",
     "detect_script",
     "english_spans",
@@ -258,18 +262,20 @@ def _auto_sources(pieces: list, target: str) -> dict:
     return {word: by_class[kind] for word, kind in classes.items()}
 
 
-def _steps(source: str, target: str, lexicon=None):
+def _steps(source: str, target: str, lexicon=None, word_to_cyrillic=latin_1995_word_to_cyrillic):
     """The function that converts one lowercase word from ``source`` to
     ``target``: the steps of ``_PIPELINES``, in order. With ``lexicon``, a
     :class:`~akademtranslit.lexicon.Lexicon`, a ``latin_1995`` word is
-    written in Cyrillic with it."""
-    steps = _PIPELINES.get((source, target), ())
+    written in Cyrillic with it; otherwise by ``word_to_cyrillic``."""
     if lexicon is not None:
 
-        def _with_lexicon(word: str) -> str:
+        def word_to_cyrillic(word: str) -> str:
             return lexicon_word_to_cyrillic(word, lexicon)
 
-        steps = tuple(_with_lexicon if step is latin_1995_word_to_cyrillic else step for step in steps)
+    steps = tuple(
+        word_to_cyrillic if step is latin_1995_word_to_cyrillic else step
+        for step in _PIPELINES.get((source, target), ())
+    )
 
     def _word(word: str) -> str:
         for step in steps:
@@ -1080,6 +1086,63 @@ def to_cyrillic(text: str, *, protect=True, lexicon=True, fold=False, skip_engli
 
 _NO_MARKS = str.maketrans("", "", "".join(APOSTROPHE_VARIANTS))
 _ASCII_CAPITALS = {letter: forms for letter, *forms in ASCII_CAPITALS}
+
+
+def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> str:
+    """Convert the name of a person, which is not read as a text is (0.12.0).
+
+    ``source`` and ``target`` are those of :func:`convert`, and so are the
+    letters and their case. The differences are these:
+
+    * An ``E`` that begins a word is ``Е`` in Cyrillic when the word begins
+      as a Russian name of a closed list
+      (:data:`~akademtranslit.tables.RUSSIAN_E_NAMES`), and ``Э`` otherwise.
+      Such a beginning is spelled as in Russian (``Eltsin`` -> ``Ельцин``).
+    * A mark (``ʻ ʼ '`` and the other apostrophes) before a word is dropped,
+      with the one that closes a quote around that word; one inside a word
+      stays.
+    * The table of stems and official names (``lexicon``) is not used, nor the
+      list of technical abbreviations and names: ``RAM`` is a name here.
+    * One letter is an initial, never a Roman numeral. Two letters or more
+      of ``I``, ``V`` and ``X`` are a numeral as before (``Karimov II``),
+      while ``LI`` and ``DI`` are names.
+    * Nothing is protected, no passage is skipped, and dates are not looked for.
+
+    >>> convert_name("Elena Egorova", target="cyrillic")
+    'Елена Егорова'
+    >>> convert_name("ʻAli Karimov I", target="cyrillic")
+    'Али Каримов И'
+    >>> convert_name("Eshmatov Sh. Oʻ.", target="cyrillic"), convert_name("Эшматов Ш. Ў.")
+    ('Эшматов Ш. Ў.', 'Eşmatov Ş. Ö.')
+
+    It is a rule and does not guess: a ``ь`` that the Latin spelling has not
+    is not put back (``Igor`` -> ``Игор``), a name with a letter Uzbek does
+    not have stays as it is (``Victor``), and the initial ``E.`` is ``Э.``.
+    It does not replace the spelling in a passport.
+    """
+    source, target = _arguments(source, target, False, False, False, False, False, False)[:2]
+    text = unicodedata.normalize("NFC", name)
+    sources = _auto_sources([text], target) if source == "auto" else {}
+    transforms = {script: _steps(script, target, None, name_word_to_cyrillic) for script in SCRIPTS}
+    to_cyrillic = target == CYRILLIC
+
+    def _word(word: str) -> str:
+        script = sources.get(word, source)
+        if script == CYRILLIC:
+            return map_word(word, transforms[script])
+        if foreign_word(word) or (source == LATIN_1995 and foreign_in_latin_1995(word)):
+            return word
+        if not to_cyrillic:
+            return map_word(word, transforms[script])
+        numeral = name_numeral(word)
+        if numeral is not None:
+            return numeral[0] + map_word(numeral[1], transforms[script])
+        return month_soft_sign(word, map_word(word, transforms[script]))
+
+    return "".join(
+        between + (_word(match.group()) if match is not None else "")
+        for between, match in name_words(text, source != CYRILLIC)
+    )
 
 
 def _ascii_capitals(text: str) -> str:

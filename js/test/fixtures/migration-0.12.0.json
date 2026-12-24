@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
+ "inputs_sha256": "969be9eec29429529a430ea3b3d300dab81de2e2eacb39870898ab116a92113e",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -40710,6 +40710,498 @@
     "rules_version": "uz-2026-alphabet+project-2026.12.7",
     "check": [],
     "result": "Fayl \\\\SERVER\\Papka\\hisobot da"
+   }
+  },
+  "c1411": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Elena Egorova"
+   },
+   "no_protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Elena Egorova"
+   }
+  },
+  "c1412": {
+   "protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "ʻAli Karimov I"
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "ʻAli Karimov I"
+   }
+  },
+  "c1413": {
+   "protect": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Elbek Eşmatov Erkin öğli"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Elbek Eşmatov Erkin öğli"
+   }
+  },
+  "c1414": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Yelena Yefimova, Evdokiya Eltsina"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Yelena Yefimova, Evdokiya Eltsina"
+   }
+  },
+  "c1415": {
+   "protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "EGOROVA EKATERINA V."
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "EGOROVA EKATERINA V."
+   }
+  },
+  "c1416": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Karimova-Eliseeva Unsiya Eldor qizi"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Karimova-Eliseeva Unsiya Eldor qizi"
+   }
+  },
+  "c1417": {
+   "protect": {
+    "words": 3,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Toşmatov Ş. Ç."
+   },
+   "no_protect": {
+    "words": 3,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Toşmatov Ş. Ç."
+   }
+  },
+  "c1418": {
+   "protect": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "KARIMOV YU. YA. Ö."
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "KARIMOV YU. YA. Ö."
+   }
+  },
+  "c1419": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "latin-2026-word",
+      "Ershov"
+     ],
+     [
+      6,
+      10,
+      "latin-2026-word",
+      "Oʻmon"
+     ],
+     [
+      11,
+      12,
+      "latin-2026-word",
+      "Sh"
+     ],
+     [
+      14,
+      15,
+      "latin-2026-word",
+      "Ch"
+     ],
+     [
+      17,
+      18,
+      "latin-2026-word",
+      "Oʻ"
+     ]
+    ],
+    "result": "Erşov Ömon Ş. Ç. Ö."
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "latin-2026-word",
+      "Ershov"
+     ],
+     [
+      6,
+      10,
+      "latin-2026-word",
+      "Oʻmon"
+     ],
+     [
+      11,
+      12,
+      "latin-2026-word",
+      "Sh"
+     ],
+     [
+      14,
+      15,
+      "latin-2026-word",
+      "Ch"
+     ],
+     [
+      17,
+      18,
+      "latin-2026-word",
+      "Oʻ"
+     ]
+    ],
+    "result": "Erşov Ömon Ş. Ç. Ö."
+   }
+  },
+  "c1420": {
+   "protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Emelyanov X. V., LI VIKTOR, Karimov II"
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Emelyanov X. V., LI VIKTOR, Karimov II"
+   }
+  },
+  "c1421": {
+   "protect": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      21,
+      29,
+      "separator",
+      "Ishoqov"
+     ],
+     [
+      31,
+      36,
+      "mark-form",
+      "Aʼzam"
+     ],
+     [
+      37,
+      45,
+      "mark-form",
+      "Gʻaniyev"
+     ]
+    ],
+    "result": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev"
+   },
+   "no_protect": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      21,
+      29,
+      "separator",
+      "Ishoqov"
+     ],
+     [
+      31,
+      36,
+      "mark-form",
+      "Aʼzam"
+     ],
+     [
+      37,
+      45,
+      "mark-form",
+      "Gʻaniyev"
+     ]
+    ],
+    "result": "'Ali' Karimov, `Vali Ishoqov, Aʼzam Ğaniyev"
+   }
+  },
+  "c1422": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Eshmatov"
+     ],
+     [
+      8,
+      9,
+      "cyrillic-word",
+      "Sh"
+     ],
+     [
+      11,
+      12,
+      "cyrillic-word",
+      "Oʻ"
+     ],
+     [
+      14,
+      15,
+      "cyrillic-word",
+      "I"
+     ]
+    ],
+    "result": "Эшматов Ш. Ў. И"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "Eshmatov"
+     ],
+     [
+      8,
+      9,
+      "cyrillic-word",
+      "Sh"
+     ],
+     [
+      11,
+      12,
+      "cyrillic-word",
+      "Oʻ"
+     ],
+     [
+      14,
+      15,
+      "cyrillic-word",
+      "I"
+     ]
+    ],
+    "result": "Эшматов Ш. Ў. И"
+   }
+  },
+  "c1423": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      1,
+      4,
+      "cyrillic-word",
+      "Ali"
+     ],
+     [
+      5,
+      11,
+      "cyrillic-word",
+      "Yegorov"
+     ],
+     [
+      12,
+      13,
+      "cyrillic-word",
+      "Yu"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "Ya"
+     ],
+     [
+      18,
+      19,
+      "cyrillic-word",
+      "Ch"
+     ]
+    ],
+    "result": "ʼАли Егоров Ю. Я. Ч."
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      1,
+      4,
+      "cyrillic-word",
+      "Ali"
+     ],
+     [
+      5,
+      11,
+      "cyrillic-word",
+      "Yegorov"
+     ],
+     [
+      12,
+      13,
+      "cyrillic-word",
+      "Yu"
+     ],
+     [
+      15,
+      16,
+      "cyrillic-word",
+      "Ya"
+     ],
+     [
+      18,
+      19,
+      "cyrillic-word",
+      "Ch"
+     ]
+    ],
+    "result": "ʼАли Егоров Ю. Я. Ч."
+   }
+  },
+  "c1424": {
+   "protect": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "RAM KARIMOV, Victor Toşev, Oktabr Zoom"
+   },
+   "no_protect": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "RAM KARIMOV, Victor Toşev, Oktabr Zoom"
    }
   }
  }

@@ -337,7 +337,8 @@ def test_golden_0_12_0_changes_only_the_words_of_the_lists():
     changed, ascii_changed = {}, []
     for case in cases:
         a, b = old["results"][case["id"]], new["results"][case["id"]]
-        fields = {field for field in b if a[field] != b[field]}
+        assert b.keys() - a.keys() == {f"convert_name_to_{target}" for target in SCRIPTS}  # a new function
+        fields = {field for field in a if a[field] != b[field]}
         if "to_ascii" in fields:
             fields.remove("to_ascii")
             ascii_changed.append(case["id"])

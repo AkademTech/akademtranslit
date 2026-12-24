@@ -42,7 +42,7 @@ test("golden header: schema, versions and input hashes", () => {
   assert.equal(golden.rules_version, lib.RULES_VERSION);
   assert.equal(golden.inputs_sha256, sha256(bytes.inputs));
   assert.equal(golden.tag_inputs_sha256, sha256(bytes.tagInputs));
-  assert.equal(cases.length, 1410);
+  assert.equal(cases.length, 1424);
   assert.equal(Object.keys(golden.results).length, cases.length);
   assert.equal(tagInputs.tags.length, 57);
   assert.equal(tagInputs.scripts.length, 6);
@@ -50,9 +50,9 @@ test("golden header: schema, versions and input hashes", () => {
 
 test("every golden field is ported, and only those", () => {
   // 0.9.0: russian_spans and convert_detailed_*, Python only at 0.8.0, too,
-  // and the new convert_nodates_*.
+  // and the new convert_nodates_*; 0.12.0: convert_name_to_*.
   const goldenFields = new Set(Object.values(golden.results).flatMap((row) => Object.keys(row)));
-  assert.equal(goldenFields.size, 40);
+  assert.equal(goldenFields.size, 43);
   assert.deepEqual([...goldenFields].sort(), Object.keys(FIELDS).sort());
 });
 

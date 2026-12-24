@@ -281,6 +281,23 @@ export const TECHNICAL_NAMES = freeze([
   "Bing",
 ]);
 
+/**
+ * How the Russian names begin that convertName() writes with Е in Cyrillic
+ * (0.12.0), in lowercase latin_1995: see tables.py.
+ */
+export const RUSSIAN_E_NAMES = freeze([
+  "elena", "ekaterin", "evgen", "egor", "elizavet", "efim", "evdokiy", "evdokim", "elisey", "elisee", "emelyan",
+  "eremey", "eremin", "ermola", "ermak", "erofe", "efrem", "efrosin", "ershov", "evse", "eltsin", "esenin", "elagin",
+  "esipov",
+]);
+
+/** Of these, those that Russian does not write letter by letter: what the rules give, and the spelling. */
+export const RUSSIAN_E_SPELLINGS = freeze([
+  freeze(["елтсин", "ельцин"]),
+  freeze(["елцин", "ельцин"]),
+  freeze(["емелян", "емельян"]),
+]);
+
 // --- alphabets -----------------------------------------------------------------
 
 /** The 28 letters of the 2026 alphabet, in the order of Law No. O'RQ-1184. */

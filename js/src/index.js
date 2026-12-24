@@ -33,7 +33,7 @@ export {
   TUTUQ,
 } from "./tables.js";
 export { Protect, segments } from "./protect.js";
-export { convert, convertDetailed, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
+export { convert, convertDetailed, convertName, detectScript, toAscii, toCyrillic, toLatin } from "./convert.js";
 export { REASONS, Word } from "./detailed.js";
 export { russianSpans } from "./russian.js";
 export { englishSpans } from "./english.js";

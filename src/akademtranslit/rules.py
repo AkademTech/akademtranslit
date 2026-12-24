@@ -121,6 +121,8 @@ from .tables import (
     LATIN_2026_INPUT_ALIASES,
     LATIN_2026_TO_1995_STEPS,
     LATIN_VOWELS,
+    RUSSIAN_E_NAMES,
+    RUSSIAN_E_SPELLINGS,
     TECHNICAL_ABBREVIATIONS,
     TECHNICAL_NAMES,
     TS_LOANWORD_STEMS,
@@ -1357,6 +1359,65 @@ def roman_numeral_suffix(word: str):
     if m is None or not is_roman_numeral(m.group(1)) or STEM_SUFFIXES.fullmatch(m.group(2)) is None:
         return None
     return m.group(1), m.group(2)
+
+
+# --- the names of people ----------------------------------------------------------
+#
+# What akademtranslit.convert_name does as convert does not (0.12.0).
+
+
+def name_words(text: str, closing: bool):
+    """The words of a name: ``(between, match)`` for each, where ``between``
+    is the text since the word before, and at the end ``(rest, None)``.
+
+    They are the words of :func:`_words`, without the marks right before a
+    word: no Uzbek name begins with one (``ʻAli`` is ``Ali``). Marks after a
+    letter or a digit are inside a word and stay. When the marks are the
+    quotes that open around one word, those that close it go too: ``'Ali'``.
+    """
+    last = 0
+    for match in _words(text, closing=closing):
+        start, end = match.start(), match.end()
+        if all(ch in _MARKS for ch in match.group()):
+            continue
+        first = start
+        while first > last and text[first - 1] in _MARKS:
+            first -= 1
+        if first and text[first - 1] not in _MARKS and text[first - 1].isalnum():
+            first = start
+        yield text[last:first], match
+        last = end
+        for mark in reversed(text[first:start]):
+            if last == len(text) or text[last] not in QUOTE_PAIRS.get(mark, mark):
+                break
+            last += 1
+    yield text[last:], None
+
+
+def name_word_to_cyrillic(word: str) -> str:
+    """:func:`latin_1995_word_to_cyrillic` for a word of a name: one that
+    begins as a Russian name of :data:`~akademtranslit.tables.RUSSIAN_E_NAMES`
+    has ``е``, not ``э``, there and after another ``е`` (``Eliseev`` ->
+    ``Елисеев``). With ``y`` before it (``Yeliseev``) it is the same name."""
+    cyrillic = latin_1995_word_to_cyrillic(word)
+    if not word.startswith(RUSSIAN_E_NAMES, 1 if word.startswith("ye") else 0):
+        return cyrillic
+    cyrillic = ("е" + cyrillic[1:]).replace("еэ", "ее")
+    for by_letters, spelling in RUSSIAN_E_SPELLINGS:
+        if cyrillic.startswith(by_letters):
+            return spelling + cyrillic[len(by_letters):]
+    return cyrillic
+
+
+def name_numeral(word: str):
+    """``(numeral, suffix)`` when ``word`` is a Roman numeral in a name, alone
+    (``Karimov II``; the suffix is ``""``) or with an Uzbek suffix
+    (:func:`roman_numeral_suffix`); ``None`` otherwise. It has two letters or
+    more, ``I``, ``V`` and ``X`` only: one letter is an initial, and ``LI``,
+    ``DI`` and ``MIX`` in capitals are names."""
+    if len(word) > 1 and _ROMAN_ONE_LETTER.issuperset(word) and is_roman_numeral(word):
+        return word, ""
+    return roman_numeral_suffix(word)
 
 
 # A word that begins with one of TECHNICAL_ABBREVIATIONS, the longest first

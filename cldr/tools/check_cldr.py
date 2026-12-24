@@ -9,7 +9,8 @@ release assets). Of several golden files, the one of the highest version is
 taken. Inputs tagged ``normalize-letters`` or ``normalize-signs`` (0.10.0:
 letters of other alphabets, Karakalpak, signs of romanization) test only
 ``normalize`` and are not Uzbek text, and those tagged
-``technical-abbreviations`` (0.12.0) test only a word list: they are left out.
+``technical-abbreviations`` or ``names`` (0.12.0) test only a word list or
+``convert_name``: they are left out.
 
 Needs PyICU (``pip install PyICU``; it needs the ICU library) and the
 ``akademtranslit`` package of the same version as the golden file. Neither is
@@ -246,8 +247,8 @@ def explain_latin(text: str, got: str, lib: str, trans) -> str:
 
 # Inputs that test only normalize (0.10.0: letters of other alphabets,
 # Karakalpak, signs of romanization) are not Uzbek text; those of 0.12.0 test
-# only the closed list of technical abbreviations.
-LEFT_OUT = frozenset({"normalize-letters", "normalize-signs", "technical-abbreviations"})
+# only the closed list of technical abbreviations, and names for convert_name.
+LEFT_OUT = frozenset({"normalize-letters", "normalize-signs", "technical-abbreviations", "names"})
 
 
 def uzbek_cases(inputs: dict) -> list[dict]:
