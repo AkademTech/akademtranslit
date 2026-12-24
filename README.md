@@ -1382,6 +1382,89 @@ ends as a form does, such as `arini` (`ari` + `ni`) read as `ar` + `i` + `ni`.
 Short stems are wrong more often. `tools/evaluate_forms.py` counts and draws
 the links again.
 
+### Divide words at the end of a line
+
+`syllables` divides a word, and `hyphenate` puts soft hyphens into the words
+of a text: characters (U+00AD) that a browser, a PDF or a text processor shows
+as a hyphen where a line ends, and nowhere else (0.13.0). Both read all three
+orthographies.
+
+```python
+>>> from akademtranslit import hyphenate, syllables
+>>> syllables("maktab"), syllables("sanʼat"), syllables("ўқитувчи"), syllables("şahar")
+(['mak', 'tab'], ['sanʼ', 'at'], ['ў', 'қи', 'тув', 'чи'], ['şa', 'har'])
+>>> syllables("yaproq"), syllables("diagramma"), syllables("singil"), syllables("darslik")
+(None, None, None, None)
+>>> hyphenate("Kutubxonamizda yangi daftarlar bor.") == "Ku\u00adtub\u00adxo\u00adna\u00admiz\u00adda yangi daf\u00adtar\u00adlar bor."
+True
+>>> hyphenate("Кутубхонамизда янги дафтарлар бор.", "-")
+'Ку-туб-хо-на-миз-да янги даф-тар-лар бор.'
+
+```
+
+**No answer is better than a wrong one.** The letters do not always tell where
+a word is parted, and there `syllables` gives `None`:
+
+| Between two vowels | Why | Examples |
+| --- | --- | --- |
+| `b p d t g k f v gʻ q x s z sh ch` before `r` or `l` | parted in some words and not in others | `yap-roq`, but `dia-gramma` |
+| `ng` | one sound or two | `si-ngil`, but `men-ga` |
+| three consonants or more | after the second or after the first | `qirq-lik`, but `silin-drik` |
+
+It also gives `None` for a word of one vowel, and for what is not one word in
+one of the orthographies: with a letter Uzbek does not have (`Washington`), of
+two alphabets, with a digit or a hyphen.
+
+`hyphenate` does not need the whole word: it marks the places that are certain
+and leaves out the others.
+
+- `ilmdan` is `ilm-dan` and `doʻstga` is `doʻst-ga`, since no syllable begins
+  with `md` or `tg`; `darslik` has no mark, since one may begin with `sl`.
+- One letter is never left alone at the end of a line or at its beginning:
+  `oila` is `oi-la`, and `aka` has no mark.
+- Protected spans stay as they are (`protect` is that of `convert`), and so do
+  abbreviations (`AQSH`, `BMTga`), words with a digit, `@names`, `#tags`, words
+  with a letter Uzbek does not have, and a word that has a soft hyphen already.
+  The parts of a word with a hyphen are read as words.
+- A place inside a Cyrillic letter is none: `милиция` is `ми-лиция`, where the
+  1995 spelling has `mi-lit-si-ya`.
+
+**Convert first, then hyphenate.** `convert` keeps soft hyphens, but it reads
+what is on each side of one as a word, and the rules for a whole word do not
+work then:
+
+```python
+>>> from akademtranslit import convert
+>>> hyphenate(convert("konsert", target="cyrillic"), "-")
+'кон-церт'
+>>> convert(hyphenate("konsert"), target="cyrillic").replace("\u00ad", "-")
+'кон-серт'
+
+```
+
+If a text has soft hyphens already, take them out before `convert`
+(`text.replace("\u00ad", "")`) and before `normalize`, whose key is otherwise
+that of another word. `validate` reports them as `invisible`.
+
+**Known limitation.** A word with `sh` or `ch` that shows no orthography is
+read as 1995, where they are one letter: `mushaf` alone gives `mu-shaf`, also if
+it is the `mus-haf` of the 2026 alphabet. In a text with a word of 2026
+`hyphenate` leaves such a word as it is.
+
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`, abbreviations
+among them: `syllables` divides 63.1 %, and `hyphenate` marks a place in 89.6 %.
+On a spelling list of 87,775 words, which is not in the repository, they are
+67.1 % and 93.8 %, and in 400 of its divided words, chosen at random and read
+by hand, no place was wrong.
+
+**Patterns for TeX and LibreOffice.** [`hyphenation/`](hyphenation/README.md)
+has the same rules as Liang patterns, for each of the three orthographies: TeX
+files and `.dic` files, made by `tools/make_hyphenation.py`. A small reader of
+such patterns gives the places of `hyphenate` on all of those words, and no
+others in a word; in Cyrillic 0.04 % of the places are missing. They were not
+tried in TeX or LibreOffice themselves. They are in the repository and in the
+source distribution, not in the installed package.
+
 ### Suggest spellings (Python only)
 
 Three slips are common in Uzbek Latin text, and the letters cannot tell
@@ -1468,6 +1551,7 @@ akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore C
                          [--no-protect] [--no-lexicon] [--json]
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
+akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
 akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                          [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
 ```
@@ -1498,6 +1582,8 @@ out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
   what to check, in the form `validate` uses.
 - `normalize` writes the search key (`normalize`) of each line.
+- `hyphenate` (0.13.0) writes the text with soft hyphens where its words may be
+  divided, or with `--mark TEXT` there: `--mark -` shows the places.
 - `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
   ODP, ODS or EPUB, into the file `OUT` (see "Documents"). An `IN` whose name ends
   with `.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po` or `.json` is read as that
@@ -1566,7 +1652,7 @@ Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
 (0.11.0), 47 KB (gzipped) beside the main module, and so are the forms of a
-word, `akademtranslit/forms` (0.12.0), 5 KB. The main module loads neither.
+word, `akademtranslit/forms` (0.12.0), 6 KB. The main module loads neither.
 
 ## Supported orthographies
 
@@ -2449,7 +2535,7 @@ text to know which rules produced it.
   `russian_spans`, and `convert_detailed` in short (the result of each
   record, and the confidence and reasons of those with a reason); from
   0.9.0 also `convert` with `dates=False`; from 0.12.0 also `convert_name`
-  to each of the three orthographies.
+  to each of the three orthographies; from 0.13.0 also `hyphenate`.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

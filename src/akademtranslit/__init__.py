@@ -32,6 +32,7 @@ from .collation import sort_key
 from .detection import cyrillic_language, script_class
 from .english import english_spans
 from .forms import is_form, stems
+from .hyphenation import hyphenate, syllables
 from .lexicon import resolve as _lexicon
 from .normalize import ascii_letters, fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
@@ -132,6 +133,7 @@ __all__ = [
     "fold_cyrillic",
     "fold_homoglyphs",
     "homoglyph_spans",
+    "hyphenate",
     "is_cyrillic",
     "is_form",
     "migration_report",
@@ -145,6 +147,7 @@ __all__ = [
     "sort_key",
     "stems",
     "suggest_spelling",
+    "syllables",
     "tag_for_script",
     "to_ascii",
     "to_cyrillic",

@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
+ "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "library_version": "0.10.0",
  "results": {
   "c0001": {
@@ -173430,6 +173430,2091 @@
     ]
    ],
    "validate_latin_2026": []
+  },
+  "c1436": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Мактабимизда",
+     " ",
+     "талабалар",
+     " ",
+     "китоб",
+     " ",
+     "ўқийди",
+     ", ",
+     "синглим",
+     " ",
+     "эрталаб",
+     " ",
+     "келади",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Maktabimizda",
+     " ",
+     "talabalar",
+     " ",
+     "kitob",
+     " ",
+     "oʻqiydi",
+     ", ",
+     "singlim",
+     " ",
+     "ertalab",
+     " ",
+     "keladi",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Maktabimizda",
+     " ",
+     "talabalar",
+     " ",
+     "kitob",
+     " ",
+     "öqiydi",
+     ", ",
+     "singlim",
+     " ",
+     "ertalab",
+     " ",
+     "keladi",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_fold_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_fold_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_cyrillic": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_2026_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_latin_2026_to_latin_2026": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_nodates_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_nodates_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_nodates_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "fold_homoglyphs": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "is_cyrillic": false,
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "normalize_apostrophes_ascii": "Maktabimizda talabalar kitob o'qiydi, singlim ertalab keladi.",
+   "normalize_apostrophes_unicode": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Maktabimizda",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "talabalar",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "kitob",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "oʻqiydi",
+     "latin_1995"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "singlim",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ertalab",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "keladi",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1109,
+    1097,
+    1107,
+    1116,
+    1097,
+    1098,
+    1105,
+    1109,
+    1105,
+    1122,
+    1100,
+    1097,
+    0,
+    1116,
+    1097,
+    1108,
+    1097,
+    1098,
+    1097,
+    1108,
+    1097,
+    1114,
+    0,
+    1107,
+    1105,
+    1116,
+    1111,
+    1098,
+    0,
+    1111,
+    1113,
+    1105,
+    1121,
+    1100,
+    1105,
+    0,
+    1115,
+    1105,
+    1110,
+    1103,
+    1108,
+    1105,
+    1109,
+    0,
+    1101,
+    1114,
+    1116,
+    1097,
+    1108,
+    1097,
+    1098,
+    0,
+    1107,
+    1101,
+    1108,
+    1097,
+    1100,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    22,
+    11,
+    20,
+    29,
+    11,
+    12,
+    18,
+    22,
+    18,
+    34,
+    13,
+    11,
+    0,
+    29,
+    11,
+    21,
+    11,
+    12,
+    11,
+    21,
+    11,
+    27,
+    0,
+    20,
+    18,
+    29,
+    24,
+    12,
+    0,
+    35,
+    26,
+    18,
+    33,
+    13,
+    18,
+    0,
+    28,
+    18,
+    23,
+    16,
+    21,
+    18,
+    22,
+    0,
+    14,
+    27,
+    29,
+    11,
+    21,
+    11,
+    12,
+    0,
+    20,
+    14,
+    21,
+    11,
+    13,
+    18
+   ],
+   "sort_key_latin_2026": [
+    23,
+    11,
+    21,
+    33,
+    11,
+    12,
+    19,
+    23,
+    19,
+    38,
+    13,
+    11,
+    0,
+    33,
+    11,
+    22,
+    11,
+    12,
+    11,
+    22,
+    11,
+    29,
+    0,
+    21,
+    19,
+    33,
+    25,
+    12,
+    0,
+    25,
+    28,
+    19,
+    37,
+    13,
+    19,
+    0,
+    30,
+    19,
+    24,
+    16,
+    22,
+    19,
+    23,
+    0,
+    14,
+    29,
+    33,
+    11,
+    22,
+    11,
+    12,
+    0,
+    21,
+    14,
+    22,
+    11,
+    13,
+    19
+   ],
+   "to_ascii": "Maktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "validate_cyrillic": [
+    [
+     29,
+     36,
+     "latin-1995-word",
+     "ўқийди"
+    ]
+   ],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     29,
+     36,
+     "latin-1995-word",
+     "öqiydi"
+    ]
+   ]
+  },
+  "c1437": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "санъат",
+     ", ",
+     "маъно",
+     ", ",
+     "масъул",
+     ", ",
+     "даръахт",
+     ", ʼ",
+     "ало"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "sanʼat",
+     ", ",
+     "maʼno",
+     ", ",
+     "masʼul",
+     ", ",
+     "darʼaxt",
+     ", ʼ",
+     "alo"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "sanʼat",
+     ", ",
+     "maʼno",
+     ", ",
+     "masʼul",
+     ", ",
+     "darʼaxt",
+     ", ʼ",
+     "alo"
+    ]
+   },
+   "convert_fold_to_cyrillic": "санъат, маъно, масъул, даръахт, ʼало",
+   "convert_fold_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_fold_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_cyrillic_to_cyrillic": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_cyrillic_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_cyrillic_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_1995_to_cyrillic": "санъат, маъно, масъул, даръахт, ʼало",
+   "convert_from_latin_1995_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_1995_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_2026_to_cyrillic": "санъат, маъно, масъул, даръахт, ʼало",
+   "convert_from_latin_2026_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_from_latin_2026_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_nodates_to_cyrillic": "санъат, маъно, масъул, даръахт, ʼало",
+   "convert_nodates_to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "convert_nodates_to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "fold_homoglyphs": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "is_cyrillic": false,
+   "normalize": "sanat mano masul daraxt alo",
+   "normalize_apostrophes_ascii": "san'at, ma'no, mas'ul, dar'axt, ʼalo",
+   "normalize_apostrophes_unicode": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "sanʼat",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "maʼno",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "masʼul",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "darʼaxt",
+     "latin"
+    ],
+    [
+     ", ʼ",
+     null
+    ],
+    [
+     "alo",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1097,
+    1110,
+    1097,
+    1116,
+    0,
+    1109,
+    1097,
+    1110,
+    1111,
+    0,
+    1109,
+    1097,
+    1115,
+    1117,
+    1108,
+    0,
+    1100,
+    1097,
+    1114,
+    1097,
+    1120,
+    1116,
+    0,
+    1097,
+    1108,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    28,
+    11,
+    23,
+    39,
+    11,
+    29,
+    0,
+    22,
+    11,
+    39,
+    23,
+    24,
+    0,
+    22,
+    11,
+    28,
+    39,
+    30,
+    21,
+    0,
+    13,
+    11,
+    27,
+    39,
+    11,
+    32,
+    29,
+    0,
+    11,
+    21,
+    24
+   ],
+   "sort_key_latin_2026": [
+    30,
+    11,
+    24,
+    39,
+    11,
+    33,
+    0,
+    23,
+    11,
+    39,
+    24,
+    25,
+    0,
+    23,
+    11,
+    30,
+    39,
+    34,
+    22,
+    0,
+    13,
+    11,
+    29,
+    39,
+    11,
+    36,
+    33,
+    0,
+    11,
+    22,
+    25
+   ],
+   "to_ascii": "sanat, mano, masul, daraxt, alo",
+   "to_cyrillic": "санъат, маъно, масъул, даръахт, ʼало",
+   "to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1438": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "япроқ",
+     ", ",
+     "диаграмма",
+     ", ",
+     "сингил",
+     ", ",
+     "дарслик",
+     ", ",
+     "илмдан",
+     ", ",
+     "оила",
+     ", ",
+     "аъло"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "yaproq",
+     ", ",
+     "diagramma",
+     ", ",
+     "singil",
+     ", ",
+     "darslik",
+     ", ",
+     "ilmdan",
+     ", ",
+     "oila",
+     ", ",
+     "aʼlo"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "yaproq",
+     ", ",
+     "diagramma",
+     ", ",
+     "singil",
+     ", ",
+     "darslik",
+     ", ",
+     "ilmdan",
+     ", ",
+     "oila",
+     ", ",
+     "aʼlo"
+    ]
+   },
+   "convert_fold_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_fold_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_fold_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_cyrillic_to_cyrillic": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_cyrillic_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_cyrillic_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_1995_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_from_latin_1995_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_1995_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_2026_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_from_latin_2026_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_from_latin_2026_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_nodates_to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "convert_nodates_to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "convert_nodates_to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "fold_homoglyphs": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "is_cyrillic": false,
+   "normalize": "yaproq diagramma singil darslik ilmdan oila alo",
+   "normalize_apostrophes_ascii": "yaproq, diagramma, singil, darslik, ilmdan, oila, a'lo",
+   "normalize_apostrophes_unicode": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "yaproq",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "diagramma",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "singil",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "darslik",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ilmdan",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "oila",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "aʼlo",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1121,
+    1097,
+    1112,
+    1114,
+    1111,
+    1113,
+    0,
+    1100,
+    1105,
+    1097,
+    1103,
+    1114,
+    1097,
+    1109,
+    1109,
+    1097,
+    0,
+    1115,
+    1105,
+    1110,
+    1103,
+    1105,
+    1108,
+    0,
+    1100,
+    1097,
+    1114,
+    1115,
+    1108,
+    1105,
+    1107,
+    0,
+    1105,
+    1108,
+    1109,
+    1100,
+    1097,
+    1110,
+    0,
+    1111,
+    1105,
+    1108,
+    1097,
+    0,
+    1097,
+    1108,
+    1111
+   ],
+   "sort_key_latin_1995": [
+    33,
+    11,
+    25,
+    27,
+    24,
+    26,
+    0,
+    13,
+    18,
+    11,
+    16,
+    27,
+    11,
+    22,
+    22,
+    11,
+    0,
+    28,
+    18,
+    23,
+    16,
+    18,
+    21,
+    0,
+    13,
+    11,
+    27,
+    28,
+    21,
+    18,
+    20,
+    0,
+    18,
+    21,
+    22,
+    13,
+    11,
+    23,
+    0,
+    24,
+    18,
+    21,
+    11,
+    0,
+    11,
+    39,
+    21,
+    24
+   ],
+   "sort_key_latin_2026": [
+    37,
+    11,
+    27,
+    29,
+    25,
+    28,
+    0,
+    13,
+    19,
+    11,
+    16,
+    29,
+    11,
+    23,
+    23,
+    11,
+    0,
+    30,
+    19,
+    24,
+    16,
+    19,
+    22,
+    0,
+    13,
+    11,
+    29,
+    30,
+    22,
+    19,
+    21,
+    0,
+    19,
+    22,
+    23,
+    13,
+    11,
+    24,
+    0,
+    25,
+    19,
+    22,
+    11,
+    0,
+    11,
+    39,
+    22,
+    25
+   ],
+   "to_ascii": "yaproq, diagramma, singil, darslik, ilmdan, oila, alo",
+   "to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1439": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [
+     [
+      10,
+      "certain",
+      [
+       "protected"
+      ]
+     ]
+    ],
+    "results": [
+     "АҚШ",
+     " ",
+     "ва",
+     " ",
+     "ПДФ",
+     "-",
+     "файл",
+     ", 15 ",
+     "август",
+     ", ",
+     "https://misol.uz/maktab",
+     ", ",
+     "ота",
+     "-",
+     "она"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [
+     [
+      10,
+      "certain",
+      [
+       "protected"
+      ]
+     ]
+    ],
+    "results": [
+     "AQSh",
+     " ",
+     "va",
+     " ",
+     "PDF",
+     "-",
+     "fayl",
+     ", 15-",
+     "avgust",
+     ", ",
+     "https://misol.uz/maktab",
+     ", ",
+     "ota",
+     "-",
+     "ona"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [
+     [
+      10,
+      "certain",
+      [
+       "protected"
+      ]
+     ]
+    ],
+    "results": [
+     "AQŞ",
+     " ",
+     "va",
+     " ",
+     "PDF",
+     "-",
+     "fayl",
+     ", 15-",
+     "avgust",
+     ", ",
+     "https://misol.uz/maktab",
+     ", ",
+     "ota",
+     "-",
+     "ona"
+    ]
+   },
+   "convert_fold_to_cyrillic": "АҚШ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "convert_fold_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_fold_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_cyrillic_to_cyrillic": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_cyrillic_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_cyrillic_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_1995_to_cyrillic": "АҚШ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "convert_from_latin_1995_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_1995_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_2026_to_cyrillic": "АҚСҳ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "convert_from_latin_2026_to_latin_1995": "AQSʼH va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_from_latin_2026_to_latin_2026": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_nodates_to_cyrillic": "АҚШ ва ПДФ-файл, 15-август, https://misol.uz/maktab, ота-она",
+   "convert_nodates_to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "convert_nodates_to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "fold_homoglyphs": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "is_cyrillic": false,
+   "normalize": "aqsh va pdf fayl 15 avgust https misol uz maktab ota ona",
+   "normalize_apostrophes_ascii": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "normalize_apostrophes_unicode": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "russian_spans": [],
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "AQSh",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "va",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "fayl",
+     "latin"
+    ],
+    [
+     ", 15-",
+     null
+    ],
+    [
+     "avgust",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "https",
+     "latin"
+    ],
+    [
+     "://",
+     null
+    ],
+    [
+     "misol",
+     "latin"
+    ],
+    [
+     ".",
+     null
+    ],
+    [
+     "uz",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "maktab",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "ota",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "ona",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "AQSh va PDF-fayl, 15-avgust, ",
+     null
+    ],
+    [
+     "https://misol.uz/maktab",
+     "url"
+    ],
+    [
+     ", ota-ona",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1097,
+    1113,
+    1115,
+    1104,
+    0,
+    1118,
+    1097,
+    0,
+    1112,
+    1100,
+    1102,
+    1102,
+    1097,
+    1121,
+    1108,
+    0,
+    2,
+    6,
+    1097,
+    1118,
+    1103,
+    1117,
+    1115,
+    1116,
+    0,
+    1104,
+    1116,
+    1116,
+    1112,
+    1115,
+    1109,
+    1105,
+    1115,
+    1111,
+    1108,
+    1117,
+    1122,
+    1109,
+    1097,
+    1107,
+    1116,
+    1097,
+    1098,
+    0,
+    1111,
+    1116,
+    1097,
+    1111,
+    1110,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    11,
+    26,
+    37,
+    0,
+    31,
+    11,
+    0,
+    25,
+    13,
+    15,
+    15,
+    11,
+    33,
+    21,
+    0,
+    2,
+    6,
+    11,
+    31,
+    16,
+    30,
+    28,
+    29,
+    0,
+    17,
+    29,
+    29,
+    25,
+    28,
+    22,
+    18,
+    28,
+    24,
+    21,
+    30,
+    34,
+    22,
+    11,
+    20,
+    29,
+    11,
+    12,
+    0,
+    24,
+    29,
+    11,
+    24,
+    23,
+    11
+   ],
+   "sort_key_latin_2026": [
+    11,
+    28,
+    30,
+    18,
+    0,
+    35,
+    11,
+    0,
+    27,
+    13,
+    15,
+    15,
+    11,
+    37,
+    22,
+    0,
+    2,
+    6,
+    11,
+    35,
+    16,
+    34,
+    30,
+    33,
+    0,
+    18,
+    33,
+    33,
+    27,
+    30,
+    23,
+    19,
+    30,
+    25,
+    22,
+    34,
+    38,
+    23,
+    11,
+    21,
+    33,
+    11,
+    12,
+    0,
+    25,
+    33,
+    11,
+    25,
+    24,
+    11
+   ],
+   "to_ascii": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "to_cyrillic": "АҚШ ва ПДФ-файл, 15 август, https://misol.uz/maktab, ота-она",
+   "to_latin_1995": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "to_latin_2026": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     0,
+     4,
+     "digraph",
+     "AQŞ"
+    ]
+   ]
+  },
+  "c1440": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "Мактабимизда",
+     " ",
+     "талабалар",
+     " ",
+     "китоб",
+     " ",
+     "ўқийди",
+     ", ",
+     "синглим",
+     " ",
+     "эрталаб",
+     " ",
+     "келади",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [],
+    "results": [
+     "Maktabimizda",
+     " ",
+     "talabalar",
+     " ",
+     "kitob",
+     " ",
+     "oʻqiydi",
+     ", ",
+     "singlim",
+     " ",
+     "ertalab",
+     " ",
+     "keladi",
+     "."
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [],
+    "results": [
+     "Maktabimizda",
+     " ",
+     "talabalar",
+     " ",
+     "kitob",
+     " ",
+     "öqiydi",
+     ", ",
+     "singlim",
+     " ",
+     "ertalab",
+     " ",
+     "keladi",
+     "."
+    ]
+   },
+   "convert_fold_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_fold_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_fold_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_cyrillic_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_from_cyrillic_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "convert_from_latin_1995_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_1995": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_1995_to_latin_2026": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_1995": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_from_latin_2026_to_latin_2026": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_nodates_to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "convert_nodates_to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "convert_nodates_to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "cyrillic_language": "uz",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "aktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "fold_homoglyphs": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "is_cyrillic": true,
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "normalize_apostrophes_ascii": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "normalize_apostrophes_unicode": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "russian_spans": [],
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "Мактабимизда",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "талабалар",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "китоб",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ўқийди",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "синглим",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "эрталаб",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "келади",
+     "cyrillic"
+    ],
+    [
+     ".",
+     null
+    ]
+   ],
+   "segments": [
+    [
+     "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    24,
+    11,
+    22,
+    30,
+    11,
+    12,
+    20,
+    24,
+    20,
+    19,
+    15,
+    11,
+    0,
+    30,
+    11,
+    23,
+    11,
+    12,
+    11,
+    23,
+    11,
+    28,
+    0,
+    22,
+    20,
+    30,
+    26,
+    12,
+    0,
+    42,
+    43,
+    20,
+    21,
+    15,
+    20,
+    0,
+    29,
+    20,
+    25,
+    14,
+    23,
+    20,
+    24,
+    0,
+    39,
+    28,
+    30,
+    11,
+    23,
+    11,
+    12,
+    0,
+    22,
+    16,
+    23,
+    11,
+    15,
+    20
+   ],
+   "sort_key_latin_1995": [
+    2084,
+    2072,
+    2082,
+    2090,
+    2072,
+    2073,
+    2080,
+    2084,
+    2080,
+    2079,
+    2076,
+    2072,
+    0,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    2072,
+    2083,
+    2072,
+    2088,
+    0,
+    2082,
+    2080,
+    2090,
+    2086,
+    2073,
+    0,
+    2118,
+    2179,
+    2080,
+    2081,
+    2076,
+    2080,
+    0,
+    2089,
+    2080,
+    2085,
+    2075,
+    2083,
+    2080,
+    2084,
+    0,
+    2101,
+    2088,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    0,
+    2082,
+    2077,
+    2083,
+    2072,
+    2076,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    2084,
+    2072,
+    2082,
+    2090,
+    2072,
+    2073,
+    2080,
+    2084,
+    2080,
+    2079,
+    2076,
+    2072,
+    0,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    2072,
+    2083,
+    2072,
+    2088,
+    0,
+    2082,
+    2080,
+    2090,
+    2086,
+    2073,
+    0,
+    2118,
+    2179,
+    2080,
+    2081,
+    2076,
+    2080,
+    0,
+    2089,
+    2080,
+    2085,
+    2075,
+    2083,
+    2080,
+    2084,
+    0,
+    2101,
+    2088,
+    2090,
+    2072,
+    2083,
+    2072,
+    2073,
+    0,
+    2082,
+    2077,
+    2083,
+    2072,
+    2076,
+    2080
+   ],
+   "to_ascii": "Maktabimizda talabalar kitob oqiydi, singlim ertalab keladi.",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi.",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     12,
+     "cyrillic-word",
+     "Maktabimizda"
+    ],
+    [
+     13,
+     22,
+     "cyrillic-word",
+     "talabalar"
+    ],
+    [
+     23,
+     28,
+     "cyrillic-word",
+     "kitob"
+    ],
+    [
+     29,
+     35,
+     "cyrillic-word",
+     "oʻqiydi"
+    ],
+    [
+     37,
+     44,
+     "cyrillic-word",
+     "singlim"
+    ],
+    [
+     45,
+     52,
+     "cyrillic-word",
+     "ertalab"
+    ],
+    [
+     53,
+     59,
+     "cyrillic-word",
+     "keladi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     12,
+     "cyrillic-word",
+     "Maktabimizda"
+    ],
+    [
+     13,
+     22,
+     "cyrillic-word",
+     "talabalar"
+    ],
+    [
+     23,
+     28,
+     "cyrillic-word",
+     "kitob"
+    ],
+    [
+     29,
+     35,
+     "cyrillic-word",
+     "öqiydi"
+    ],
+    [
+     37,
+     44,
+     "cyrillic-word",
+     "singlim"
+    ],
+    [
+     45,
+     52,
+     "cyrillic-word",
+     "ertalab"
+    ],
+    [
+     53,
+     59,
+     "cyrillic-word",
+     "keladi"
+    ]
+   ]
+  },
+  "c1441": {
+   "convert_detailed_to_cyrillic": {
+    "reasons": [],
+    "results": [
+     "маъно",
+     ", ",
+     "аъло",
+     ", ",
+     "қуёш",
+     ", ",
+     "оила",
+     ", ",
+     "милиция",
+     ", ",
+     "объект",
+     ", ",
+     "июнь",
+     ", ",
+     "сайёра"
+    ]
+   },
+   "convert_detailed_to_latin_1995": {
+    "reasons": [
+     [
+      12,
+      "certain",
+      [
+       "soft-sign-lost"
+      ]
+     ]
+    ],
+    "results": [
+     "maʼno",
+     ", ",
+     "aʼlo",
+     ", ",
+     "quyosh",
+     ", ",
+     "oila",
+     ", ",
+     "militsiya",
+     ", ",
+     "obyekt",
+     ", ",
+     "iyun",
+     ", ",
+     "sayyora"
+    ]
+   },
+   "convert_detailed_to_latin_2026": {
+    "reasons": [
+     [
+      12,
+      "certain",
+      [
+       "soft-sign-lost"
+      ]
+     ]
+    ],
+    "results": [
+     "maʼno",
+     ", ",
+     "aʼlo",
+     ", ",
+     "quyoş",
+     ", ",
+     "oila",
+     ", ",
+     "militsiya",
+     ", ",
+     "obyekt",
+     ", ",
+     "iyun",
+     ", ",
+     "sayyora"
+    ]
+   },
+   "convert_fold_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_fold_to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_fold_to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_from_cyrillic_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_cyrillic_to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_from_cyrillic_to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_from_latin_1995_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_1995_to_latin_1995": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_1995_to_latin_2026": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_latin_1995": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_from_latin_2026_to_latin_2026": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_nodates_to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "convert_nodates_to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "convert_nodates_to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "cyrillic_language": "uz",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "mano, alo, quyosh, oila, militsiya, obekt, iyun, sayyora",
+   "fold_homoglyphs": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "is_cyrillic": true,
+   "normalize": "mano alo quyosh oila militsiya obyekt iyun sayyora",
+   "normalize_apostrophes_ascii": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "normalize_apostrophes_unicode": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "russian_spans": [],
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "маъно",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "аъло",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "қуёш",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "оила",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "милиция",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "объект",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "июнь",
+     "cyrillic"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "сайёра",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    24,
+    11,
+    37,
+    25,
+    26,
+    0,
+    11,
+    37,
+    23,
+    26,
+    0,
+    43,
+    31,
+    17,
+    36,
+    0,
+    26,
+    20,
+    23,
+    11,
+    0,
+    24,
+    20,
+    23,
+    20,
+    34,
+    20,
+    41,
+    0,
+    26,
+    12,
+    37,
+    16,
+    22,
+    30,
+    0,
+    20,
+    40,
+    25,
+    38,
+    0,
+    29,
+    11,
+    21,
+    17,
+    28,
+    11
+   ],
+   "sort_key_latin_1995": [
+    2084,
+    2072,
+    2098,
+    2085,
+    2086,
+    0,
+    2072,
+    2098,
+    2083,
+    2086,
+    0,
+    2179,
+    2091,
+    2105,
+    2096,
+    0,
+    2086,
+    2080,
+    2083,
+    2072,
+    0,
+    2084,
+    2080,
+    2083,
+    2080,
+    2094,
+    2080,
+    2103,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2080,
+    2102,
+    2085,
+    2100,
+    0,
+    2089,
+    2072,
+    2081,
+    2105,
+    2088,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    2084,
+    2072,
+    2098,
+    2085,
+    2086,
+    0,
+    2072,
+    2098,
+    2083,
+    2086,
+    0,
+    2179,
+    2091,
+    2105,
+    2096,
+    0,
+    2086,
+    2080,
+    2083,
+    2072,
+    0,
+    2084,
+    2080,
+    2083,
+    2080,
+    2094,
+    2080,
+    2103,
+    0,
+    2086,
+    2073,
+    2098,
+    2077,
+    2082,
+    2090,
+    0,
+    2080,
+    2102,
+    2085,
+    2100,
+    0,
+    2089,
+    2072,
+    2081,
+    2105,
+    2088,
+    2072
+   ],
+   "to_ascii": "mano, alo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obyekt, iyun, sayyora",
+   "to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obyekt, iyun, sayyora",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "maʼno"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "aʼlo"
+    ],
+    [
+     13,
+     17,
+     "cyrillic-word",
+     "quyosh"
+    ],
+    [
+     19,
+     23,
+     "cyrillic-word",
+     "oila"
+    ],
+    [
+     25,
+     32,
+     "cyrillic-word",
+     "militsiya"
+    ],
+    [
+     34,
+     40,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     42,
+     46,
+     "cyrillic-word",
+     "iyun"
+    ],
+    [
+     48,
+     54,
+     "cyrillic-word",
+     "sayyora"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "cyrillic-word",
+     "maʼno"
+    ],
+    [
+     7,
+     11,
+     "cyrillic-word",
+     "aʼlo"
+    ],
+    [
+     13,
+     17,
+     "cyrillic-word",
+     "quyoş"
+    ],
+    [
+     19,
+     23,
+     "cyrillic-word",
+     "oila"
+    ],
+    [
+     25,
+     32,
+     "cyrillic-word",
+     "militsiya"
+    ],
+    [
+     34,
+     40,
+     "cyrillic-word",
+     "obyekt"
+    ],
+    [
+     42,
+     46,
+     "cyrillic-word",
+     "iyun"
+    ],
+    [
+     48,
+     54,
+     "cyrillic-word",
+     "sayyora"
+    ]
+   ]
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.12.6",

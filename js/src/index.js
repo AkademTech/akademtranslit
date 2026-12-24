@@ -40,6 +40,7 @@ export { englishSpans } from "./english.js";
 export { cyrillicLanguage, scriptClass } from "./detection.js";
 export { foldCyrillic, isCyrillic, normalize } from "./normalize.js";
 export { foldHomoglyphs, homoglyphSpans, scriptSpans } from "./scripts.js";
+export { hyphenate, syllables } from "./hyphenation.js";
 export { migrationReport, validate, validateCounts } from "./checks.js";
 export { normalizeApostrophes } from "./apostrophes.js";
 export { sortKey } from "./collation.js";

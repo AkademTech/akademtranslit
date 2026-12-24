@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
+ "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -10046,6 +10046,48 @@
    "to_cyrillic": "Олшанский Равил, Емелянов Шамил",
    "to_latin_1995": "Olshanskiy Ravil, Yemelyanov Shamil",
    "to_latin_2026": "Olşanskiy Ravil, Yemelyanov Şamil"
+  },
+  "c1436": {
+   "detect_script": "latin_1995",
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi."
+  },
+  "c1437": {
+   "detect_script": "latin_1995",
+   "normalize": "sanat mano masul daraxt alo",
+   "to_cyrillic": "санъат, маъно, масъул, даръахт, ъало",
+   "to_latin_1995": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo",
+   "to_latin_2026": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo"
+  },
+  "c1438": {
+   "detect_script": "latin_1995",
+   "normalize": "yaproq diagramma singil darslik ilmdan oila alo",
+   "to_cyrillic": "япроқ, диаграмма, сингил, дарслик, илмдан, оила, аъло",
+   "to_latin_1995": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo",
+   "to_latin_2026": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo"
+  },
+  "c1439": {
+   "detect_script": "latin_1995",
+   "normalize": "aqsh va pdf fayl 15 avgust https misol uz maktab ota ona",
+   "to_cyrillic": "Ақш ва ПДФ-файл, 15-август, ҳттпс://мисол.уз/мактаб, ота-она",
+   "to_latin_1995": "Aqsh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona",
+   "to_latin_2026": "Aqş va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona"
+  },
+  "c1440": {
+   "detect_script": "cyrillic",
+   "normalize": "maktabimizda talabalar kitob oqiydi singlim ertalab keladi",
+   "to_cyrillic": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади.",
+   "to_latin_1995": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi.",
+   "to_latin_2026": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi."
+  },
+  "c1441": {
+   "detect_script": "cyrillic",
+   "normalize": "mano alo quyosh oila militsiya obyekt iyun sayyora",
+   "to_cyrillic": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра",
+   "to_latin_1995": "maʼno, aʼlo, quyosh, oila, militsiya, obʼyekt, iyun, sayyora",
+   "to_latin_2026": "maʼno, aʼlo, quyoş, oila, militsiya, obʼyekt, iyun, sayyora"
   }
  },
  "schema": "akademtranslit-golden/1"

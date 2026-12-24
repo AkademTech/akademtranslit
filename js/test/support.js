@@ -70,6 +70,8 @@ export const FIELDS = {
   ),
   // 0.12.0: the text read as the name of a person.
   ...Object.fromEntries(ORTHOGRAPHIES.map((t) => [`convert_name_to_${t}`, (text) => lib.convertName(text, "auto", t)])),
+  // 0.13.0: with a mark that shows.
+  hyphenate: (text) => lib.hyphenate(text, "|"),
 };
 
 /**

@@ -758,6 +758,17 @@ def convert_cyrillic_word(word: str) -> str:
 
 def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
     """The two above: ``whole`` adds the rules for whole words."""
+    return "".join(_cyrillic_letters(word, whole))
+
+
+def cyrillic_letters_to_latin_1995(word: str) -> list:
+    """What :func:`convert_cyrillic_word` writes for each character of
+    ``word``, one string for each, empty for a letter that ``latin_1995``
+    does not write (0.13.0): объект is ``["o", "b", "", "ye", "k", "t"]``."""
+    return _cyrillic_letters(word, True)
+
+
+def _cyrillic_letters(word: str, whole: bool) -> list:
     a = yi = -1
     if whole:
         for stem, at in _CYRILLIC_MONTHS_WITH_A:
@@ -799,13 +810,13 @@ def _cyrillic_word_to_latin_1995(word: str, whole: bool) -> str:
         ):
             # The 1995 spelling writes no mark here: объект -> obyekt,
             # мўъжиза -> moʻjiza. Elsewhere ъ is the tutuq belgisi.
-            continue
+            out.append("")
         elif ch == "ь" and nxt == "о":
             # ь before о is y: бульон -> bulyon. Elsewhere it is dropped.
             out.append("y")
         else:
             out.append(CYRILLIC_TO_LATIN_1995.get(ch, ch))
-    return "".join(out)
+    return out
 
 
 # --- latin_1995 -> Cyrillic --------------------------------------------------

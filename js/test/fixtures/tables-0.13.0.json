@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-tables/1",
  "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
+ "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
   "APOSTROPHE_VARIANTS": [
@@ -7161,6 +7161,7 @@
   "fold_cyrillic",
   "fold_homoglyphs",
   "homoglyph_spans",
+  "hyphenate",
   "is_cyrillic",
   "is_form",
   "migration_report",
@@ -7174,6 +7175,7 @@
   "sort_key",
   "stems",
   "suggest_spelling",
+  "syllables",
   "tag_for_script",
   "to_ascii",
   "to_cyrillic",

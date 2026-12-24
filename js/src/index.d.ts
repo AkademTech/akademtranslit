@@ -390,6 +390,23 @@ export declare function foldHomoglyphs(text: string): string;
 export declare function homoglyphSpans(text: string): [start: number, stop: number, word: string][];
 
 /**
+ * The syllables of word, whose items joined are word, or null where the rules
+ * give no one answer (0.13.0): a stop or a fricative before r or l (yap-roq,
+ * dia-gramma), ng, three consonants between two vowels, a word of one vowel,
+ * and what is not one word in one of the three orthographies.
+ */
+export declare function syllables(word: string): string[] | null;
+
+/**
+ * text with mark, by default a soft hyphen (U+00AD), at the places where its
+ * words may be divided at the end of a line (0.13.0): those that are certain
+ * and leave no letter alone. Protected spans, abbreviations, words with a
+ * digit and words that have a soft hyphen stay as they are. Convert first,
+ * then hyphenate: convert() reads the two sides of a soft hyphen as two words.
+ */
+export declare function hyphenate(text: string, mark?: string, options?: ProtectOption): string;
+
+/**
  * The key that sorts text in the alphabetical order of orthography (required):
  * [weights, text]. Compare the weights element by element, then the text.
  * @throws {RangeError} an unknown orthography.

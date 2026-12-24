@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.13.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "c76c541f9c31254c72ad4e4417ac0cf533ef189bd21f5de399e199aec26a5700",
+ "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -41448,6 +41448,324 @@
      ]
     ],
     "result": "Olşanskiy Ravil, Yemelyanov Şamil"
+   }
+  },
+  "c1436": {
+   "protect": {
+    "words": 7,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi."
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Maktabimizda talabalar kitob öqiydi, singlim ertalab keladi."
+   }
+  },
+  "c1437": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo"
+   }
+  },
+  "c1438": {
+   "protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo"
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo"
+   }
+  },
+  "c1439": {
+   "protect": {
+    "words": 7,
+    "changed": 1,
+    "protected": 1,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      4,
+      "round-trip",
+      "AQSH"
+     ]
+    ],
+    "result": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona"
+   },
+   "no_protect": {
+    "words": 11,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      4,
+      "round-trip",
+      "AQSH"
+     ]
+    ],
+    "result": "AQŞ va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona"
+   }
+  },
+  "c1440": {
+   "protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      12,
+      "cyrillic-word",
+      "Maktabimizda"
+     ],
+     [
+      13,
+      22,
+      "cyrillic-word",
+      "talabalar"
+     ],
+     [
+      23,
+      28,
+      "cyrillic-word",
+      "kitob"
+     ],
+     [
+      29,
+      35,
+      "cyrillic-word",
+      "oʻqiydi"
+     ],
+     [
+      37,
+      44,
+      "cyrillic-word",
+      "singlim"
+     ],
+     [
+      45,
+      52,
+      "cyrillic-word",
+      "ertalab"
+     ],
+     [
+      53,
+      59,
+      "cyrillic-word",
+      "keladi"
+     ]
+    ],
+    "result": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади."
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      12,
+      "cyrillic-word",
+      "Maktabimizda"
+     ],
+     [
+      13,
+      22,
+      "cyrillic-word",
+      "talabalar"
+     ],
+     [
+      23,
+      28,
+      "cyrillic-word",
+      "kitob"
+     ],
+     [
+      29,
+      35,
+      "cyrillic-word",
+      "oʻqiydi"
+     ],
+     [
+      37,
+      44,
+      "cyrillic-word",
+      "singlim"
+     ],
+     [
+      45,
+      52,
+      "cyrillic-word",
+      "ertalab"
+     ],
+     [
+      53,
+      59,
+      "cyrillic-word",
+      "keladi"
+     ]
+    ],
+    "result": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади."
+   }
+  },
+  "c1441": {
+   "protect": {
+    "words": 8,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "maʼno"
+     ],
+     [
+      7,
+      11,
+      "cyrillic-word",
+      "aʼlo"
+     ],
+     [
+      13,
+      17,
+      "cyrillic-word",
+      "quyosh"
+     ],
+     [
+      19,
+      23,
+      "cyrillic-word",
+      "oila"
+     ],
+     [
+      25,
+      32,
+      "cyrillic-word",
+      "militsiya"
+     ],
+     [
+      34,
+      40,
+      "cyrillic-word",
+      "obyekt"
+     ],
+     [
+      42,
+      46,
+      "cyrillic-word",
+      "iyun"
+     ],
+     [
+      48,
+      54,
+      "cyrillic-word",
+      "sayyora"
+     ]
+    ],
+    "result": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра"
+   },
+   "no_protect": {
+    "words": 8,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "maʼno"
+     ],
+     [
+      7,
+      11,
+      "cyrillic-word",
+      "aʼlo"
+     ],
+     [
+      13,
+      17,
+      "cyrillic-word",
+      "quyosh"
+     ],
+     [
+      19,
+      23,
+      "cyrillic-word",
+      "oila"
+     ],
+     [
+      25,
+      32,
+      "cyrillic-word",
+      "militsiya"
+     ],
+     [
+      34,
+      40,
+      "cyrillic-word",
+      "obyekt"
+     ],
+     [
+      42,
+      46,
+      "cyrillic-word",
+      "iyun"
+     ],
+     [
+      48,
+      54,
+      "cyrillic-word",
+      "sayyora"
+     ]
+    ],
+    "result": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра"
    }
   }
  }

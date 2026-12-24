@@ -529,8 +529,15 @@ export function convertCyrillicWord(word) {
   return cyrillicWord(word, true);
 }
 
+/** What convertCyrillicWord() writes for each character of ``word`` (0.13.0): "" for one that latin_1995 does not write. */
+export function cyrillicLettersToLatin1995(word) {
+  return cyrillicLetters(word, true);
+}
+
+const cyrillicWord = (word, whole) => cyrillicLetters(word, whole).join("");
+
 /**
- * The two above: ``whole`` adds the rules for whole words.
+ * The functions above: ``whole`` adds the rules for whole words.
  *
  * Iterates UTF-16 units. That gives Python's result: every rule compares a
  * character with Cyrillic letters, which are all in the BMP, so half of a
@@ -538,14 +545,14 @@ export function convertCyrillicWord(word) {
  * not, and both halves are copied through. A month name is in the BMP, so its
  * я is at the same index as in Python.
  */
-function cyrillicWord(word, whole) {
+function cyrillicLetters(word, whole) {
   let a = -1;
   let yi = -1;
   if (whole) {
     for (const [stem, at] of CYRILLIC_MONTHS_WITH_A) if (word.startsWith(stem)) a = at;
     if (word.startsWith(CYRILLIC_MAVQE_YI[0])) yi = CYRILLIC_MAVQE_YI[1];
   }
-  let out = "";
+  const out = [];
   const n = word.length;
   for (let i = 0; i < n; i++) {
     const ch = word[i];
@@ -553,29 +560,28 @@ function cyrillicWord(word, whole) {
     const nxt = i + 1 < n ? word[i + 1] : "";
     if (i === a) {
       // The я of сентябр, октябр: sentabr, oktabr.
-      out += "a";
+      out.push("a");
     } else if (i === yi) {
       // The possessive of мавқе: mavqeyi.
-      out += "yi";
+      out.push("yi");
     } else if (ch === "е") {
       const initialOrAfterVowel = i === 0 || CYRILLIC_VOWELS.has(prev) || prev === "ъ" || prev === "ь";
-      out += initialOrAfterVowel ? "ye" : "e";
+      out.push(initialOrAfterVowel ? "ye" : "e");
     } else if (ch === "ц") {
       // At the end of the word, before Uzbek suffixes only: s (марганец ->
       // marganes). Otherwise ts only after a vowel; word-initially and after
       // a consonant, s.
-      if (whole && finalTs(word, i + 1)) out += "s";
-      else out += i > 0 && CYRILLIC_VOWELS.has(prev) ? "ts" : "s";
+      if (whole && finalTs(word, i + 1)) out.push("s");
+      else out.push(i > 0 && CYRILLIC_VOWELS.has(prev) ? "ts" : "s");
     } else if (ch === "с" && nxt === "ҳ") {
-      out += "s" + TUTUQ;
+      out.push("s" + TUTUQ);
     } else if (ch === "ъ" && (prev === "ў" || (CYRILLIC_CONSONANTS.has(prev) && CYRILLIC_IOTATED.has(nxt)))) {
       // No mark here in 1995: объект -> obyekt, мўъжиза -> moʻjiza.
-      continue;
+      out.push("");
     } else if (ch === "ь" && nxt === "о") {
-      out += "y";
+      out.push("y");
     } else {
-      const mapped = CYRILLIC_TO_LATIN_1995.get(ch);
-      out += mapped === undefined ? ch : mapped;
+      out.push(CYRILLIC_TO_LATIN_1995.get(ch) ?? ch);
     }
   }
   return out;

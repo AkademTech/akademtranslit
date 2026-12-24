@@ -5,6 +5,28 @@
 **The rules of `convert` do not change:** `RULES_VERSION` is still
 `uz-2026-alphabet+project-2026.12.7`. `convert_name` writes some names otherwise.
 
+### Added
+
+- **`syllables(word)`** gives the syllables of a word in any of the three
+  orthographies: `maktab` → `mak`, `tab`; `ўқитувчи` → `ў`, `қи`, `тув`, `чи`. Where
+  the letters do not tell (`yap-roq`, but `dia-gramma`; `ng`; three consonants
+  between two vowels) it gives `None`, and no guess.
+- **`hyphenate(text, mark="\u00ad")`** puts soft hyphens where the words of a text
+  may be divided at the end of a line: only at places that are certain, and never
+  so that one letter is left alone. Protected spans, abbreviations, words with a
+  digit, `@names` and words that have soft hyphens stay as they are. Convert first,
+  then hyphenate: `convert` reads what is on each side of a soft hyphen as a word.
+  README, "Divide words at the end of a line".
+- **Hyphenation patterns** for TeX and LibreOffice in `hyphenation/`, for each
+  orthography, made from the same rules by `tools/make_hyphenation.py`. On the
+  103,449 words of `evaluation/lexuz-2026-12/` they divide no word where
+  `hyphenate` does not; in Cyrillic they miss 0.04 % of its places. They were
+  checked with a small reader of such patterns, not in the programs themselves. In
+  the source distribution, not in the wheel.
+- The command `akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]`.
+- The JavaScript port has `syllables` and `hyphenate` in its main module.
+- The golden files have the field `hyphenate` from this release on.
+
 ### Changed
 
 - **`convert_name` writes the `ь` of Russian names in Cyrillic**, which their Latin

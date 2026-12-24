@@ -10926,6 +10926,54 @@
     "latin"
    ],
    "text": "Olşanskiy Ravil, Yemelyanov Şamil"
+  },
+  {
+   "id": "c1436",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "Maktabimizda talabalar kitob oʻqiydi, singlim ertalab keladi."
+  },
+  {
+   "id": "c1437",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "sanʼat, maʼno, masʼul, darʼaxt, ʼalo"
+  },
+  {
+   "id": "c1438",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "yaproq, diagramma, singil, darslik, ilmdan, oila, aʼlo"
+  },
+  {
+   "id": "c1439",
+   "tags": [
+    "syllables",
+    "latin"
+   ],
+   "text": "AQSh va PDF-fayl, 15-avgust, https://misol.uz/maktab, ota-ona"
+  },
+  {
+   "id": "c1440",
+   "tags": [
+    "syllables",
+    "cyrillic"
+   ],
+   "text": "Мактабимизда талабалар китоб ўқийди, синглим эрталаб келади."
+  },
+  {
+   "id": "c1441",
+   "tags": [
+    "syllables",
+    "cyrillic"
+   ],
+   "text": "маъно, аъло, қуёш, оила, милиция, объект, июнь, сайёра"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

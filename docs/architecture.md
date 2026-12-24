@@ -171,6 +171,21 @@ module imports it. `tests/test_privacy.py` pins both.
   it: without the derived suffixes it mended fewer slips in the measurement
   of 0.12.0, and with them it would know more misspelt words.
   `tools/evaluate_forms.py` measures it.
+- `hyphenation.py` (0.13.0; `js/src/hyphenation.js`) has `syllables` and
+  `hyphenate`. `_sounds` reads a word of any orthography as letters of
+  `latin_1995`, a tuple for each character (`ё` is `y` and `o`, `ь` nothing);
+  for Cyrillic it asks `rules.cyrillic_letters_to_latin_1995`, which is
+  `convert_cyrillic_word` before its letters are joined. `_cut` has the rules
+  between two vowels, and `cuts` gives the places as offsets into the word,
+  `None` where there is no answer. With `certain`, as `hyphenate` asks, three
+  consonants are parted before the last one if `may_open` says that the last two
+  begin no syllable. `hyphenate` takes its words from `rules._words` between the
+  spans of `protect`, and looks at the character on each side of a word.
+  `tools/make_hyphenation.py` writes the same rules as Liang patterns into
+  `hyphenation/`: level 1 allows a place, 2 takes it back where the letters do
+  not tell, 3 is for a digraph, and 8 forbids a single letter. It has a reader
+  of patterns, with which the tests compare the files and `hyphenate`
+  (`marked`), and `--measure` does so on `evaluation/lexuz-2026-12/`.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
@@ -849,10 +864,10 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 47 names in `__all__` in `__init__.py`, the 9 in
+- The public API is the 49 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1435 fixed inputs,
+- `golden/` holds the output of the public functions on 1441 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files
@@ -866,8 +881,8 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
   count as conversion output, since it holds the reasons too), from 0.9.0
   40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
   (`convert_name_to_*`, which are not counted either, since 0.13.0:
-  `RULES_VERSION` is of `convert`, `to_latin` and `to_cyrillic`), the tag
-  results and `RULES_VERSION`.
+  `RULES_VERSION` is of `convert`, `to_latin` and `to_cyrillic`), from 0.13.0
+  44 (`hyphenate`, with `|` for a mark), the tag results and `RULES_VERSION`.
   `tools/golden.py` writes them (`--write`, from another `src/` with `--src`),
   checks them against `src/` and checks that a change to conversion output
   comes with a new rules version (`--check`), and lists what changed between
@@ -927,6 +942,9 @@ run and no install is needed.
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
   (`WordList`, `suggest_spelling`); `test_forms.py` (`stems` and `is_form` on
   the words of `form_samples.py`, and that the grammar is whole).
+- Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
+  texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool
+  that makes them, and the patterns against `hyphenate`).
 - Time: `timing.py` has `linear`, which the tests of time use: twice
   the text may take three times as long, and no more (0.13.0). The two sizes
   are timed in turn, by the time the processor spent on this process (on
@@ -971,8 +989,8 @@ classifiers of `pyproject.toml`, in CI.
   ships with it, and there are no runtime dependencies. `[project.scripts]`
   installs the console script `akademtranslit`, which runs
   `akademtranslit.cli:main`. `MANIFEST.in` adds
-  the changelog, `PRIVACY.md`, `docs/`, `tests/`, `golden/`, `tools/` and
-  the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
+  the changelog, `PRIVACY.md`, `docs/`, `hyphenation/`, `tests/`, `golden/`,
+  `tools/` and the smaller folders of `evaluation/` (not the word lists of lex.uz) to the
   sdist, and leaves `js/` out.
 - `ci.yml` runs on pushes to `main` and on pull requests: the tests and the
   golden check on Ubuntu with Python 3.9 to 3.14 and on Windows
@@ -1043,6 +1061,11 @@ ports; what stands beside it (`ENDS` and the closed classes) is written out in
 JavaScript too, and `js/test/forms.test.js` compares each with
 `forms-<version>.json`, which has the grammar, the classes and Python's
 answers for the words of `tests/form_samples.py`.
+
+`syllables` and `hyphenate` (0.13.0) are in `index.js`, since a site that shows
+text needs them beside `convert`. `hyphenation-<version>.json` has Python's
+answers for the samples of the tests and every 60th word of lex.uz in the three
+orthographies.
 
 Documents (0.11.0) are the entry `akademtranslit/documents`
 (`js/src/documents.js`, `parts.js`, `spreadsheets.js`, `pages.js`, `texts.js`,
