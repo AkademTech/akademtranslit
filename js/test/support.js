@@ -206,23 +206,21 @@ export async function cpuTime(run) {
 }
 
 /**
- * ``run(make(2 * size))`` takes at most three times as long as
- * ``run(make(size))`` (0.13.0): tests/timing.py, which says why a ratio and
- * not a limit in seconds, and why the time of the processor. ``make`` is not
- * timed; ``run`` may be async.
- *
- * ``times`` and ``limit`` give another pair of sizes and its ratio. The longer
- * text leaves more for the garbage collector, whose threads count: where one
- * word is the whole text, a wide pair tells linear work from quadratic better.
+ * ``run(make(2 * size))`` takes at most 24 times as long as
+ * ``run(make(size / 4))`` (0.13.0): tests/timing.py, which says why a ratio
+ * and not a limit in seconds, why this one, and why the time of the processor.
+ * Here the garbage collector cannot be kept out of it.
+ * ``make`` is not timed; ``run`` may be async.
  */
-export async function linear(make, run, size, name = "", times = 2, limit = 3) {
-  const inputs = [make(size), make(times * size)];
+export async function linear(make, run, size, name = "") {
+  const sizes = [Math.floor(size / 4), 2 * size];
+  const inputs = sizes.map((n) => make(n));
   const best = [Infinity, Infinity];
   for (let turn = 1; turn <= 12; turn++) {
     for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await cpuTime(() => run(given)));
-    if (turn >= 3 && best[1] <= limit * Math.max(best[0], 1)) return;
+    if (turn >= 3 && best[1] <= 24 * Math.max(best[0], 1)) return;
   }
-  throw new Error(`${name} size ${size}: ${best[0].toFixed(1)} ms; size ${times * size}: ${best[1].toFixed(1)} ms`);
+  throw new Error(`${name} size ${sizes[0]}: ${best[0].toFixed(1)} ms; size ${sizes[1]}: ${best[1].toFixed(1)} ms`);
 }
 
 /** Python's name for a JavaScript error: ValueError is RangeError here. */

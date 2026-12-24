@@ -947,11 +947,13 @@ run and no install is needed.
 - Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
   texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool
   that makes them, and the patterns against `hyphenate`).
-- Time: `timing.py` has `linear`, which the tests of time use: twice
-  the text may take three times as long, and no more (0.13.0). The two sizes
+- Time: `timing.py` has `linear`, which the tests of time use: a
+  text eight times as long may take 24 times as long, and no more (0.13.0):
+  quadratic work takes 64 times. The two sizes
   are timed in turn, by the time the processor spent on this process (on
-  Windows by the clock), and the least of each counts, so that other programs
-  do not fail a test. `js/test/support.js` has the same.
+  Windows by the clock) and without the garbage collector, and the least of
+  each counts, so that neither other programs nor other tests fail one.
+  `js/test/support.js` has the same, but for the garbage collector.
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
@@ -959,7 +961,7 @@ run and no install is needed.
   nothing but the texts, the alternative texts and the language tags changes,
   and that the runs join to `convert` of the paragraph. It changes documents
   at random, with a fixed seed, and only a `DocumentError` may come out; it
-  compares the time of long inputs of many kinds with that of half of each. `test_workbooks.py` and `test_pages.py`
+  compares the time of long inputs of many kinds with that of shorter ones. `test_workbooks.py` and `test_pages.py`
   (0.12.0) do the same with `workbook_samples.py` and `page_samples.py`; in the
   second each page has what it becomes, written by hand, and `html.parser`
   reads it before and after. `test_texts.py` has the text files of

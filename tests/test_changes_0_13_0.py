@@ -22,6 +22,7 @@ import pytest
 
 from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, migration_report, validate, validate_counts
 from akademtranslit import checks
+from timing import linear
 
 GOLDEN = Path(__file__).resolve().parent.parent / "golden"
 LATIN = (LATIN_1995, LATIN_2026)
@@ -131,3 +132,11 @@ def test_a_changed_convert_name_does_not_need_a_new_rules_version(tmp_path):
             doc = {"library_version": version, "rules_version": "uz+project-2026.12", "results": {"c0001": {field: value}}}
             (tmp_path / f"golden-{version}.json").write_text(json.dumps(doc), encoding="utf-8")
         assert len(tool.rules_version_problems(tmp_path)) == problems
+
+
+def test_the_measure_of_time_tells_quadratic_work():
+    """``timing.linear``: work that grows with the length passes, and work that
+    grows with its square does not."""
+    linear(range, lambda numbers: sum(n for n in numbers), 100_000)
+    with pytest.raises(AssertionError, match="ms"):
+        linear(range, lambda numbers: sum(1 for _ in numbers for _ in numbers), 1_000)

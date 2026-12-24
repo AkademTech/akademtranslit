@@ -59,11 +59,8 @@ test("hyphenate, syllables: arguments", () => {
 
 test("syllables and hyphenate take linear time", async () => {
   for (const piece of ["maktab ", "maktab", "ʼa", "rr", "объе", "ь", "\u00ada", "a.", "ʻ"]) {
-    // Eight times as long: linear work takes 8 times as long and quadratic
-    // work 64. Most of these texts are one word, which leaves so much for the
-    // garbage collector that the ratio of 2 to 1 says little.
     const make = (n) => piece.repeat(n / piece.length);
-    await linear(make, (text) => hyphenate(text), 5_000, piece, 8, 24);
-    await linear(make, (text) => syllables(text), 5_000, piece, 8, 24);
+    await linear(make, (text) => hyphenate(text), 20_000, piece);
+    await linear(make, (text) => syllables(text), 20_000, piece);
   }
 });

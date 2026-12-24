@@ -127,8 +127,7 @@ def test_the_grammar_is_whole():
 def test_the_time_is_linear(tail):
     """A long word is not read; and a word that every suffix fits, with a list
     that has every beginning of it, takes no longer than its letters: 60 of
-    them at most three times as long as 30 (0.13.0: until then, all of the
-    words below ten seconds)."""
+    them against 7 (0.13.0: until then, all of the words below ten seconds)."""
 
     def make(letters):
         word = ("ish" + tail * letters)[:letters]

@@ -245,3 +245,13 @@ for (const [name, make, size, expected] of TIMED) {
     await linear(make, lib.segments, size);
   });
 }
+
+test("0.13.0: the measure of time tells quadratic work", async () => {
+  const work = (times) => (n) => {
+    let sum = 0;
+    for (let i = 0; i < n; i++) for (let k = 0; k < times(n); k++) sum = (sum + (i ^ k)) % 1000;
+    return sum;
+  };
+  await linear((n) => n, work(() => 100), 40_000);
+  await assert.rejects(linear((n) => n, work((n) => n), 6_000), / ms; size 12000: /);
+});

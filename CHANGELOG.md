@@ -86,7 +86,7 @@ for TeX and LibreOffice. `convert_name` writes the `ь` of Russian names, and
 
 ### Tests
 
-- The tests of time compare a text with one half as long, by the time of the
+- The tests of time compare a text with a shorter one, by the time of the
   processor, and have no limit in seconds any more: they no longer fail on a busy
   machine.
 - `tools/golden.py --check` does not ask for a new `RULES_VERSION` when only
