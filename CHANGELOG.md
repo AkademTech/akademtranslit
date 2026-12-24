@@ -20,6 +20,15 @@
 - **`PhD`, `DSc`, `MD` and `MBA` stay in Latin** in `convert_name`: `Karimov I, PhD` →
   `Каримов И, PhD`, was `ПҳД`.
 - `convert_name` to either Latin alphabet, and `convert`, are as before.
+- **`stems` and `is_form` read more forms of a verb:** what one can do
+  (`topolmadim`, `oʻqiyolmadi`), what goes on (`kelaveradi`, `oʻqiyverdi`),
+  `edi` and `ekan` in one word with it (`topgandi`, `topsaydim`, `borarmidi`,
+  `borarkan`, `topganakan`), `topuvdi` and `topmovdi`, `topdinglar`,
+  `topgulik`, `kelgusida`, `deyishadi`, `deya`; `meniki` and `seniki`; and with
+  `derived=True` `-jon` (`onajon`). Contracted spellings (`topvordi`,
+  `boʻvotti`) and wrong ones (`topalmadim`, `oʻqiolmadi`) are forms of nothing.
+  Every answer of 0.12.0 for the 103,449 words of `evaluation/lexuz-2026-12/`
+  is still there, and 25 of them have one more.
 
 ### Fixed
 

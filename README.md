@@ -1354,8 +1354,14 @@ If your list has verbs in another shape, add `moq` to their stems first.
   the forms of a verb, with its voices (`yozilgan`), participles and nouns of
   action (`yozish`, `saylov`, `saylovchi`). `derived=True` also reads those
   that make a new word: `aqlli` and `aqlsiz` are then forms of `aql`,
-  `kitobcha` of `kitob`. They follow a misspelt word as easily (`xamkor`, for
-  `hamkor`, is `xam` + `kor`): use them to link words, not to check them.
+  `kitobcha` of `kitob`, `onajon` of `ona`. They follow a misspelt word as
+  easily (`xamkor`, for `hamkor`, is `xam` + `kor`): use them to link words,
+  not to check them.
+- A second verb written in one word with the first is read since 0.13.0:
+  `-ol-` (`topolmadim`, `oʻqiyolmadi`), `-aver-`, `-yver-` (`kelaveradi`,
+  `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
+  `borarkan`), and `topuvdi`, `topmovdi`. Only in the literary spelling:
+  `topvordi`, `boʻvotti`, `topalmadim` and `oʻqiolmadi` are forms of nothing.
 - What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
   a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
   `dohiysi`, `obroʻyi`. What only some words take is a closed list in
@@ -1368,7 +1374,7 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `normalize("kitoblar")` is not `normalize("kitob")`. To find the forms of a
   word, index the stems beside the key.
 
-Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.2 % lead to
+Measured on the 103,449 words of `evaluation/lexuz-2026-12/`: 64.3 % lead to
 another word of the set (70.8 % with `derived=True`). The rest are mostly
 stems themselves, abbreviations and names. In 300 of the links, chosen at
 random and read by hand, 6 were wrong (2.0 %): a word that only begins and

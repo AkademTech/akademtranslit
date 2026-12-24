@@ -165,6 +165,7 @@ import { isForm, stems } from "./akademtranslit/js/src/forms.js";
 
 stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
 stems("bordik", new Set(["bormoq"])); // ["bormoq"]: a verb is in the list as its -moq word
+stems("borolmadi", new Set(["bormoq"])); // ["bormoq"] (0.13.0)
 stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```

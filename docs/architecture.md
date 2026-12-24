@@ -157,9 +157,12 @@ module imports it. `tests/test_privacy.py` pins both.
 - `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
   has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
   each state, with the suffixes that may follow and the state each leads to;
-  `DERIVED` adds the suffixes that make a new word. The port has the same
-  text, and a test compares the two. What only some words take is a closed
-  class, a set or a dict beside the grammar. `_heads` goes over the places
+  `DERIVED` adds the suffixes that make a new word. A second verb in one
+  word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
+  for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
+  The port has the same text, and a test compares the two. What only some
+  words take is a closed class, a set or a dict beside the grammar. `_heads`
+  goes over the places
   where the word can be cut, asks the list for the stem there, in the
   spelling the suffix gives it (`_stems_at`), and only then reads the
   suffixes (`_Reader`, which keeps what it has read, so the time grows with

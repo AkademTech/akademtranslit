@@ -867,7 +867,7 @@ def text_cases() -> list:
 def form_cases() -> dict:
     """The grammar of ``akademtranslit.forms`` and what it finds."""
     names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "ENDS", "GI_WORDS",
-             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
+             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "MY_PRONOUNS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
              "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
     samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS
     counts = {}

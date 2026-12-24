@@ -12,7 +12,7 @@ from form_samples import DERIVED_FORMS, FORMS, OTHERS
 from timing import linear
 
 #: What a word is repeated of, for the time.
-TAILS = ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz")
+TAILS = ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz", "olma", "aver", "avermayver", "arkan")
 
 
 @pytest.mark.parametrize("form, stem", FORMS)
@@ -104,7 +104,7 @@ def test_the_search_key_does_not_change():
 def test_the_grammar_is_whole():
     """Every state that a suffix leads to is a line of the grammar, every line
     is used, and the closed classes are keys of the lists."""
-    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "D", "P", "L"}
+    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "DY", "MY", "D", "P", "L"}
     starts |= {state for states in forms.CAUSATIVES.values() for state in states}
     for derived in (False, True):
         states = forms._states(derived)
@@ -117,7 +117,7 @@ def test_the_grammar_is_whole():
                 assert consonant or vowel
                 assert all(piece is None or re.fullmatch("G?[a-zʻ]+", piece) for piece in (consonant, vowel))
     assert "N2" not in forms._states(False)
-    for words in (forms.PRONOUNS, forms.DROPPED, forms.Y_WORDS, forms.I_WORDS, forms.KEEPS, forms.CHANGES,
+    for words in (forms.PRONOUNS, forms.MY_PRONOUNS, forms.DROPPED, forms.Y_WORDS, forms.I_WORDS, forms.KEEPS, forms.CHANGES,
                   forms.GI_WORDS, forms.KI_WORDS, forms.QI_WORDS, forms.OQ_WORDS, forms.THAT_WORDS, forms.NUMERALS,
                   forms.COLLECTIVES.values(), forms.CAUSATIVES, forms.DE_YE):
         assert all(forms._key(word) == word for word in words)
