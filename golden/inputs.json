@@ -10614,6 +10614,118 @@
     "latin"
    ],
    "text": "‘PNG’ va 'JPG' fayllar"
+  },
+  {
+   "id": "c1397",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SSH orqali ulanish, SSHga, SSHNING"
+  },
+  {
+   "id": "c1398",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "SSH orqali ulaniş, SSHdagi şifr"
+  },
+  {
+   "id": "c1399",
+   "tags": [
+    "technical-abbreviations",
+    "cyrillic"
+   ],
+   "text": "ПДФ ва ТСП/ИП"
+  },
+  {
+   "id": "c1400",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "PPTнинг, PHPда, SSHга, CSSНИНГ"
+  },
+  {
+   "id": "c1401",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "XXIда, IIIнинг ва SpO2даги"
+  },
+  {
+   "id": "c1402",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT"
+  },
+  {
+   "id": "c1403",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "TCP/IPнинг PDF/A нусхаси"
+  },
+  {
+   "id": "c1404",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "PDF-FAYL, PDF-fayl, PDF/Ada"
+  },
+  {
+   "id": "c1405",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Wi-Fi, Wi-Fida, WiFida, WI-FI"
+  },
+  {
+   "id": "c1406",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing"
+  },
+  {
+   "id": "c1407",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Googleda, GitHubga, Zoomning, Skypeʼni"
+  },
+  {
+   "id": "c1408",
+   "tags": [
+    "technical-abbreviations",
+    "mixed"
+   ],
+   "text": "Googleда, Wi-Fiнинг ва LinkedInга"
+  },
+  {
+   "id": "c1409",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "google, Bingo, Zoomer, Telegram, Instagram"
+  },
+  {
+   "id": "c1410",
+   "tags": [
+    "technical-abbreviations",
+    "latin"
+   ],
+   "text": "Fayl \\\\SERVER\\Papka\\hisobot da"
   }
  ],
  "schema": "akademtranslit-golden-inputs/1"

@@ -397,6 +397,20 @@ SAMPLES = [
          "<presentation:notes><draw:frame presentation:class=\"notes\" presentation:placeholder=\"true\"><draw:text-box>"
          "<text:p>Изоҳ учун босинг</text:p></draw:text-box></draw:frame><text:p>Йиғилиш</text:p></presentation:notes>"
          "</style:master-page></office:master-styles></office:document-styles>"))),
+    Sample("odp-classes", "the masters LibreOffice makes from a PPTX: frames and shapes with a class and no placeholder attribute", odf(
+        "presentation",
+        '<draw:page><draw:frame presentation:class="title"><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame>'
+        '<draw:custom-shape presentation:class="subtitle"><text:p>Ўзбекистон</text:p></draw:custom-shape></draw:page>',
+        ("styles.xml", f'<office:document-styles {ODF}><office:master-styles><style:master-page>'
+         + "".join(
+             f'<draw:frame presentation:class="{kind}"><draw:text-box><text:p>{text}</text:p></draw:text-box></draw:frame>'
+             for kind, text in (("title", "Сарлавҳа намунаси"), ("outline", "Матн намунаси"), ("text", "Иккинчи намуна"),
+                                ("header", "Юқори сатр"), ("footer", "Қуйи сатр"), ("date-time", "24 декабрь"),
+                                ("page-number", "Бет 1")))
+         + '<draw:custom-shape draw:name="Шакл" presentation:class="subtitle"><text:p>Кичик сарлавҳа намунаси</text:p></draw:custom-shape>'
+         "<draw:custom-shape><text:p>Ширкат номи</text:p></draw:custom-shape>"
+         '<presentation:notes><draw:frame presentation:class="notes"><draw:text-box><text:p>Изоҳ намунаси</text:p></draw:text-box></draw:frame>'
+         "</presentation:notes></style:master-page></office:master-styles></office:document-styles>"))),
     # --- what is refused ---------------------------------------------------------------------------------------------
     Sample("bad-doctype", "a declaration in a part", ooxml(("word/document.xml", f'<!DOCTYPE a [<!ENTITY b "в">]>{body(p("&b;"))[57:]}'))),
     Sample("bad-tags", "tags that do not match", ooxml(("word/document.xml", f"<w:document {W}><w:p></w:r></w:document>"))),

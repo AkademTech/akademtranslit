@@ -33,7 +33,7 @@ from .detection import cyrillic_language, script_class
 from .english import english_spans
 from .forms import is_form, stems
 from .lexicon import resolve as _lexicon
-from .normalize import fold_cyrillic, is_cyrillic, normalize
+from .normalize import ascii_letters, fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
 from . import detailed as _detailed
 from .detailed import REASONS, Word
@@ -48,6 +48,7 @@ from .rules import (
     STEM_SUFFIXES,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
+    _REACH,
     _closing_quotes,
     _names_a_letter,
     cyrillic_closing_mark,
@@ -75,7 +76,7 @@ from .rules import (
     technical_abbreviation,
     word_class,
 )
-from .scripts import fold_homoglyphs, homoglyph_spans, script_spans
+from .scripts import _folded, fold_homoglyphs, homoglyph_spans, script_spans
 from .spelling import Change, Suggestion, WordList, apply_spelling, suggest_spelling
 from .tables import (
     APOSTROPHE_VARIANTS,
@@ -470,11 +471,12 @@ def _without_passages(spans: list, passages: list, passage_kind: str) -> list:
     return out
 
 
-def _unprotected(piece: str, fold: bool) -> str:
+def _unprotected(piece: str, fold: bool, before: str = "") -> str:
     """A piece of text between the protected spans as :func:`convert` reads
-    it: in NFC, and with ``fold`` through :func:`fold_homoglyphs`."""
+    it: in NFC, and with ``fold`` through :func:`fold_homoglyphs`.
+    ``before`` is the end of what comes before it."""
     piece = unicodedata.normalize("NFC", piece)
-    return fold_homoglyphs(piece) if fold else piece
+    return _folded(piece, before) if fold else piece
 
 
 def _fold(fold) -> bool:
@@ -592,14 +594,18 @@ def convert(
     >>> convert("Köln va Toshkent", source="latin_1995", target="cyrillic")
     'Köln ва Тошкент'
 
-    From Latin to Cyrillic, a technical abbreviation of a closed list
+    In every direction, a technical abbreviation of a closed list
     (:data:`akademtranslit.tables.TECHNICAL_ABBREVIATIONS`: ``PDF``, ``HTML``,
     ``USB``...), in capitals, stays as it is, and the suffix after it is
-    converted (0.12.0). Others, and Uzbek ones, are converted (``SMS``,
-    ``MCHJ``):
+    converted (0.12.0); so do up to four capitals that ``/`` or a hyphen
+    joins to one, and a few names
+    (:data:`akademtranslit.tables.TECHNICAL_NAMES`). Other abbreviations, and
+    Uzbek ones, are converted (``SMS``, ``MCHJ``):
 
     >>> to_cyrillic("PDFga, USB-kabel, MCHJga SMS")
     'PDFга, USB-кабель, МЧЖга СМС'
+    >>> to_cyrillic("TCP/IP, Googleda, Wi-Fi"), to_latin("SSHга")
+    ('TCP/IP, Googleда, Wi-Fi', 'SSHga')
 
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
@@ -764,6 +770,7 @@ def _convert_text(
     skip_english: bool = False,
     transforms=None,
     to_cyrillic_notes=_detailed.to_cyrillic_notes,
+    before: str = "",
 ) -> str:
     """:func:`convert` with its arguments read: ``source`` is ``"auto"`` or
     one of :data:`SCRIPTS`, ``target`` one of them, ``settings`` a
@@ -787,7 +794,9 @@ def _convert_text(
     ``False`` does not). ``transforms``, orthography -> :func:`_steps` of it,
     and ``to_cyrillic_notes`` are given by :mod:`akademtranslit.documents`,
     which converts many short texts and keeps what they give for a word
-    (0.11.0)."""
+    (0.11.0). ``before`` is the end of what comes before ``text``, which
+    :mod:`akademtranslit.checks` gives for one word
+    (:func:`~akademtranslit.rules.technical_abbreviation`; 0.12.0)."""
     if not text:
         return text
 
@@ -804,7 +813,9 @@ def _convert_text(
     if skip_english:
         spans = _without_passages(spans, english_spans(text), ENGLISH)
     pieces = [
-        (text[a:b], kind) if kind is not None else (_unprotected(text[a:b], fold), None)
+        (text[a:b], kind)
+        if kind is not None
+        else (_unprotected(text[a:b], fold, text[max(a - _REACH, 0):a] if a else before), None)
         for a, b, kind in spans
     ]
     if source == "auto":
@@ -836,12 +847,23 @@ def _convert_text(
             return False
         return foreign_word(word) or (not_1995 and foreign_in_latin_1995(word))
 
-    def _word(match, numeral: bool) -> tuple:
+    def _word(match, numeral: bool, before: str) -> tuple:
         """``(output, ruled)``: the word converted, and whether the rules
         and the table wrote it (map_word), not one of the rules for whole
-        words."""
+        words. ``before`` is the end of what comes before the piece."""
         word = match.group()
         script = source_of(word)
+        technical = technical_abbreviation(word, script, match.string, match.end(), before)
+        if technical is not None:
+            # PDF, and PDFga: the abbreviation stays, the suffix is converted
+            # (0.12.0), unless it has a letter Uzbek does not have. The 2026
+            # alphabet has no ʻ: the mark of PNG'ga is ʼ there.
+            kept, suffix = technical
+            if target == LATIN_2026:
+                kept = kept.replace(TURNED_COMMA, TUTUQ)
+            if suffix and not _foreign(suffix, script):
+                suffix = map_word(suffix, transforms[script])
+            return kept + suffix, False
         if (script == CYRILLIC) != to_cyrillic:
             # The e of е-илова, e-ilova, read in the other script (0.4.0).
             lone_e = (E_PREFIX_TO_LATIN if script == CYRILLIC else E_PREFIX_TO_CYRILLIC).get(word)
@@ -858,14 +880,6 @@ def _convert_text(
             suffixed = roman_numeral_suffix(word)
             if suffixed is not None:
                 return suffixed[0] + map_word(suffixed[1], transforms[script]), False
-            technical = technical_abbreviation(word, script, match.string, match.end())
-            if technical is not None:
-                # PDF, and PDFga: the abbreviation stays, the suffix is converted
-                # (0.12.0), unless it has a letter Uzbek does not have.
-                kept, suffix = technical
-                if suffix and not _foreign(suffix, script):
-                    suffix = map_word(suffix, transforms[script])
-                return kept + suffix, False
             if _foreign(word, script):
                 return word, False
             return month_soft_sign(word, map_word(word, transforms[script])), True
@@ -876,7 +890,7 @@ def _convert_text(
             return word, False
         return map_word(word, transforms[script]), True
 
-    def _piece(piece: str, segments=None) -> str:
+    def _piece(piece: str, before: str, segments=None) -> str:
         # map_word canonicalises the marks even when there are no steps, which
         # is what makes a same-script conversion a normalising pass rather
         # than a no-op. Then dates: the separator after the number of a year
@@ -902,7 +916,7 @@ def _convert_text(
                 cyrillic, rest = named[index]
                 word = cyrillic + (map_word(rest, transforms[source_of(match.group())]) if rest else "")
             else:
-                word, ruled = _word(match, index in numerals)
+                word, ruled = _word(match, index in numerals, before)
             if (source_of(match.group()) == CYRILLIC) != to_cyrillic:
                 crossed.add(size + len(between))
             out += (between, word)
@@ -921,8 +935,12 @@ def _convert_text(
         out.append(tail)
         return dates("".join(out), target, crossed) if write_dates else "".join(out)
 
+    # What comes before each piece, for a part beside a protected abbreviation: MP3/AB.
+    befores = [before] + [piece[-_REACH:] for piece, _ in pieces]
     if records is None:
-        return "".join(piece if kind is not None else _piece(piece) for piece, kind in pieces)
+        return "".join(
+            piece if kind is not None else _piece(piece, before) for (piece, kind), before in zip(pieces, befores)
+        )
 
     # convert_detailed (0.8.0): the same conversion, a record for each word
     # and for the text between words, cut from the converted text.
@@ -991,10 +1009,10 @@ def _convert_text(
         return _detailed.joined(local, _detailed.nfc_bounds(text[a:b], piece), text, a)
 
     out = []
-    for (a, b, kind), (piece, _) in zip(spans, pieces):
+    for (a, b, kind), (piece, _), before in zip(spans, pieces, befores):
         if kind is None:
             segments: list = []
-            converted = _piece(piece, segments)
+            converted = _piece(piece, before, segments)
             records += _piece_records(a, b, piece, converted, segments)
         else:
             converted = piece
@@ -1093,8 +1111,12 @@ def to_ascii(text: str) -> str:
        when the character before or after is a capital, ``Sh`` and ``Ch``
        otherwise (:data:`~akademtranslit.tables.ASCII_CAPITALS`). The tutuq
        belgisi and the other apostrophe marks are removed.
-    3. Other letters lose their accents (``é`` -> ``e``, by NFKD), and
-       whatever is still not ASCII is removed.
+    3. A letter that Uzbek does not have is the ASCII letter that
+       :func:`normalize` writes for it, in its own case (0.12.0; before, one
+       that is not a letter and an accent was removed): ``é`` -> ``e``, ``ł``
+       -> ``l``, ``ө`` -> ``o``, ``Ү`` -> ``U``. A letter that is in no table
+       there -- of another script, a historic Cyrillic one -- is ``?``, so
+       that the loss is seen. What is not a letter and not ASCII is removed.
 
     Case is kept; spaces, digits and ASCII punctuation stay. U+2011
     NON-BREAKING HYPHEN, which a date converted to Latin may have, is ``-``,
@@ -1112,8 +1134,10 @@ def to_ascii(text: str) -> str:
     'Ishoq Jose'
     >>> to_ascii("Тошкент ŞAHAR")
     'Toshkent SHAHAR'
+    >>> to_ascii("Нөкис, Үргенч"), to_ascii("Łódź 日本")
+    ('Nokis, Urgench', 'Lodz ??')
 
-    The table changes only in a major release.
+    The table of step 2 changes only in a major release.
     """
     text = to_latin(text, variant=LATIN_1995)
     if not text:
@@ -1123,5 +1147,4 @@ def to_ascii(text: str) -> str:
     text = _ascii_capitals(text)
     # Before NFKD, which makes U+2011 U+2010 HYPHEN, not ASCII.
     text = text.replace("\N{NON-BREAKING HYPHEN}", "-")
-    text = unicodedata.normalize("NFKD", text.translate(_NO_MARKS))
-    return "".join(ch for ch in text if ch.isascii())
+    return ascii_letters(text.translate(_NO_MARKS))

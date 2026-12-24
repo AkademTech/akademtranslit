@@ -11,7 +11,6 @@ import {
   LETTER_RE,
   ODF,
   OOXML,
-  PRESERVES,
   described,
   endBlock,
   endText,
@@ -560,7 +559,7 @@ function comment(part) {
 function stringText(part, name, start, end) {
   if (!part.blocks.length || part.hidden) return null;
   part.mode = IN_TEXT;
-  part.strips = part.has("preserve", start, end) ? KEEPS : PRESERVES;
+  part.strips = part.has("preserve", start, end) ? KEEPS : end;
   return endText;
 }
 

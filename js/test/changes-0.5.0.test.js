@@ -184,6 +184,9 @@ const TOKEN_SUFFIXES = [
   ["COVID19ga", "COVID19га"],
   ["AkademIDning", "AkademIDнинг"],
   ["ChatGPTi", "ChatGPTи"],
+  // The names of TECHNICAL_NAMES (0.12.0; whole before).
+  ["GitHubda", "GitHubда"],
+  ["WiFida", "WiFiда"],
 ];
 
 // Any other token is whole, as 0.4.1 has it.
@@ -196,14 +199,13 @@ const WHOLE_TOKENS = [
   "eSim",
   "iPhoneni",
   "YouTubeda",
-  "GitHubda",
   "eGovda",
   "AkademTechda",
   "PhDga",
   "pHda",
   "mmHgga",
   "WiFi",
-  "WiFida",
+  "HiFida",
   "IgGga",
   "HiFi",
   "HbA1c",

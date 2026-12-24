@@ -16,7 +16,7 @@
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
 import { stemSuffixes } from "./rules.js";
-import { APOSTROPHE_VARIANTS } from "./tables.js";
+import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
   NOT_S,
@@ -498,8 +498,9 @@ export const PRINTF_RE = new RegExp(
   "gu",
 );
 
+// The last start is a network path, \\SERVER\, with a name between (0.12.0).
 const PATH_RE = new RegExp(
-  `(?<![^${SPACE_BODY}(\\[{"'«“‘„])(?:\\.{1,2}\\/|~\\/|\\/|[A-Za-z]:\\\\)(?<tail>${NOT_S}+)`,
+  `(?<![^${SPACE_BODY}(\\[{"'«“‘„])(?:\\.{1,2}\\/|~\\/|\\/|[A-Za-z]:\\\\|\\\\\\\\[${W_BODY}.?$\\-]+\\\\)(?<tail>${NOT_S}+)`,
   "gu",
 );
 
@@ -576,6 +577,7 @@ const ASCII_LOWER = /^[a-z]$/u;
 const ASCII_UPPER = /^[A-Z]$/u;
 const ASCII_DIGIT = /^[0-9]$/u;
 const L_AT = new RegExp(L, "uy");
+const NAME_RE = new RegExp("^(?:" + TECHNICAL_NAMES.filter((name) => /^[A-Za-z]+$/u.test(name)).join("|") + ")", "u");
 
 /** Whether text.slice(at) begins with a letter or a digit (protect.py's _L). */
 function letterAt(text, at) {
@@ -603,11 +605,14 @@ function suffixAfter(text, headEnd, end) {
  * before the lowercase letters at its end, when they are a suffix
  * (STEM_SUFFIXES, whole) and what is left ends in a digit or in a capital
  * after a capital or a digit, and is still a token: SpO2 + dagi, ChatGPT + da,
- * 3D + da; iPhoneni, eLearning, PhDga and WiFida are whole. As protect.py's
+ * 3D + da; iPhoneni, eLearning and PhDga are whole. A name of TECHNICAL_NAMES
+ * is protected without its suffix too (0.12.0): GitHub + da. As protect.py's
  * _token_head.
  */
 export function tokenHead(chunk) {
   const n = chunk.length;
+  const name = NAME_RE.exec(chunk);
+  if (name !== null && stemSuffixes(chunk, name[0].length)) return name[0].length;
   let cut = n;
   while (cut > 0 && ASCII_LOWER.test(chunk[cut - 1])) cut -= 1;
   if (cut === 0 || cut === n) return n;

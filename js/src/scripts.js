@@ -2,8 +2,17 @@
 // of src/akademtranslit/scripts.py; see the docstrings there.
 
 import { LATIN_LETTER_CLASS, isCyrillicLetter, isLatinLetter } from "./detection.js";
-import { CYRILLIC_WORD, LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD, wordClass, words } from "./rules.js";
-import { HOMOGLYPHS } from "./tables.js";
+import {
+  CYRILLIC_WORD,
+  LATIN_1995_WORD,
+  LATIN_2026_WORD,
+  O_FORM_WORD,
+  REACH,
+  keptAndSuffix,
+  wordClass,
+  words,
+} from "./rules.js";
+import { HOMOGLYPHS, LATIN_1995 } from "./tables.js";
 import { codePointIndexer, requireString } from "./unicode.js";
 
 // What scriptSpans calls each class of wordClass(); the rest are "latin".
@@ -51,13 +60,27 @@ function kindOf(word) {
   return KINDS.get(kind) ?? "latin";
 }
 
-/** The changes foldHomoglyphs() makes, as [start, stop, word] with UTF-16 offsets. */
-function changes(text) {
+/**
+ * The changes foldHomoglyphs() makes, as [start, stop, word] with UTF-16
+ * offsets. ``before`` is the end of what comes before ``text`` (see
+ * scripts.py, _changes).
+ */
+function changes(text, before = "") {
   const out = [];
   for (const match of words(text)) {
     const word = match[0];
-    const folded = foldWord(word);
-    if (folded !== word) out.push([match.index, match.index + word.length, folded]);
+    const start = match.index;
+    // What comes before the word, as it is after the changes: IP stays after a
+    // TCP that has just been written in Latin.
+    const first = Math.max(start - REACH, 0);
+    let left = first ? text.slice(first, start) : before + text.slice(0, start);
+    const last = out.at(-1);
+    if (last !== undefined && last[1] > first) {
+      const [a, b, changed] = last;
+      left = (a ? text.slice(Math.max(a - 2, 0), a) : before.slice(-2)) + changed + text.slice(b, start);
+    }
+    const changed = foldWord(word, left);
+    if (changed !== word) out.push([start, start + word.length, changed]);
   }
   return out;
 }
@@ -77,25 +100,44 @@ export function homoglyphSpans(text) {
 /** Write each word that has both Latin and Cyrillic letters in one of them. */
 export function foldHomoglyphs(text) {
   requireString(text, "text", "foldHomoglyphs");
+  return folded(text);
+}
+
+/** foldHomoglyphs() of ``text``, with the end of what comes before it. */
+export function folded(text, before = "") {
   let out = "";
   let end = 0;
-  for (const [start, stop, word] of changes(text)) {
+  for (const [start, stop, word] of changes(text, before)) {
     out += text.slice(end, start) + word;
     end = stop;
   }
   return out + text.slice(end);
 }
 
-/** One word, folded (see scripts.py, _fold_word). */
-export function foldWord(word) {
-  const chars = Array.from(word);
+/** How many Latin and how many Cyrillic letters ``chars``, an array, has. */
+function letters(chars) {
   let latin = 0;
   let cyrillic = 0;
   for (const ch of chars) {
     if (isLatinLetter(ch)) latin++;
     if (isCyrillicLetter(ch)) cyrillic++;
   }
+  return [latin, cyrillic];
+}
+
+/** One word, folded; ``before`` is the end of what comes before it (see scripts.py, _fold_word). */
+export function foldWord(word, before = "") {
+  const chars = Array.from(word);
+  const [latin, cyrillic] = letters(chars);
   if (latin && cyrillic) {
+    const kept = keptAndSuffix(word, LATIN_1995, word, word.length, before);
+    if (kept !== null) {
+      // Two parts, each of them read on its own. A suffix with as many letters
+      // of each goes by the whole word, as other words do.
+      const suffix = word.slice(word.length - kept[1].length);
+      const [inLatin, inCyrillic] = letters(Array.from(suffix));
+      if (inLatin !== inCyrillic) return word.slice(0, word.length - suffix.length) + foldWord(suffix);
+    }
     if (latin === cyrillic) return word;
     const [table, minority] = latin > cyrillic ? [TO_LATIN, isCyrillicLetter] : [TO_CYRILLIC, isLatinLetter];
     const out = [];

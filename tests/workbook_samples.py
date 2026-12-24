@@ -358,6 +358,14 @@ SAMPLES = [
             cells(0, 1, 2) + formula("B1", 'COUNTIF(A:A,"Toshkent")+COUNTIF(A:A,"PDF")', "2") + formula("B2", 'TEXT(A1,"dd.mm.yyyy")&amp;"yil"', "0"))],
         shared("Toshkent", "PDFga", "_x0041__x005F_x0042_ shahar", "<r><t>1991-</t></r><r><rPr><b/></rPr><t>yil</t></r>",
                '<r><t>1991</t></r><r><t xml:space="preserve">-yil</t></r>')), target="cyrillic"),
+    Sample("xlsx-spaces", "a text that gets a space at an edge or at both, with every state of xml:space", xlsx(
+        workbook("Varaq"), [sheet(cells(0, 1, 2, 3, 4, 5))], shared(
+            "<r><t>1991</t></r><r><t>-yil katta shahar bor edi, 1991-</t></r><r><t>yil</t></r>",
+            "<r><t>1991</t></r><r><t>-yil 1992-</t></r><r><t>yil</t></r><r><t>, 1993</t></r><r><t>-yil</t></r>",
+            '<r><t>1991</t></r><r><t xml:space="default">-yil 1992-</t></r><r><t>yil</t></r>',
+            "<r><t>1991</t></r><r><t  xml:space = '' >-yil</t></r>",
+            "<r><t>1991</t></r><r><t><!-- a -->-yil<![CDATA[ 1992-]]></t></r><r><t>yil</t></r>",
+            "<r><t>1991</t></r><r><t>&#45;yil shahar<!-- a --> 1992&#x2D;</t></r><r><t>yil</t></r>")), target="cyrillic"),
     Sample("xlsx-macro", "sheets of Excel 4 macros, and no text", xlsx(
         workbook("Varaq"), [sheet(cells(0))], shared("Шаҳар"), ("xl/macrosheets/sheet1.xml", f"<macrosheet {X}/>"))),
     Sample("docx-chart-workbook", "a chart with its workbook, and another workbook", with_chart(INNER)),

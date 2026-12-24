@@ -455,6 +455,22 @@ TRAPS = [
     ("j073", "She said " + chr(0x201C) + "don" + chr(0x2019) + "t go with the o" + chr(0x02BB) + "quvchi" + chr(0x201D)
      + " and he" + chr(0x2019) + "d (O" + chr(0x0308) + "zbek va tojik) been there with \"the king of https://x.uz/a\".",
      "English passages: a quote and brackets with a sign of Uzbek left out, marks in English words, a URL"),
+    # 0.12.0: technical abbreviations and names, and to_ascii of letters Uzbek does not have.
+    ("j074", chr(0x1F600) + " TCP/IPда, " + chr(0x1D400) + "TCP/IP TCP/" + chr(0x1D400) + " TCP/IP" + chr(0x0301)
+     + " MP3/A MP3/AB" + chr(0x0301) + " HTML5/IPга MP4" + chr(0x2010) + "AVI" + chr(0x2011) + "IT Wi" + chr(0x2011)
+     + "Fiда Wi-Fi" + chr(0x0301),
+     "an abbreviation and the part beside it: astral letters, a mark that does not compose, digits, the three hyphens"),
+    ("j075", "Bu PDF" + chr(0x2019) + "ga PDF" + chr(0x0301) + "ga PDFg" + chr(0x0430) + " " + chr(0x0420) + "DFга T"
+     + chr(0x0421) + "P/IPнинг GitHubга GitHub" + chr(0x02BC) + "da LinkedInlar GOOGLE Googleda" + chr(0x0301)
+     + " IIIда XXIнинг XXIning " + chr(0x2162) + "да SSHning SS" + chr(0x02BC) + "H",
+     "the kept part and its suffix: marks, homoglyphs in each, Roman numerals, in every orthography"),
+    ("j076", "\\\\SERVER\\Papka\\fayl " + chr(0xAB) + "\\\\a.b-c$\\d" + chr(0xBB) + " \\\\" + chr(0x0131) + "s\\x \\\\"
+     + chr(0x1D400) + "\\x \\\\\\a \\\\a b\\c " + chr(0x85) + "\\\\a\\" + chr(0x85) + "b",
+     "network paths: signs in the name of a server, letters outside ASCII and the BMP, U+0085"),
+    ("j077", "Нөкис ҮРГЕНЧ Љу ЉУ Њ" + chr(0x1D400) + " " + chr(0x1D400) + "Љ ӐБ Ӏ ѷ " + chr(0x01C5) + "a " + chr(0x1E9E)
+     + "A " + chr(0xFB01) + "l " + chr(0x65E5) + chr(0x10400) + " " + chr(0x20000) + chr(0x0301) + " Ø" + chr(0x0301)
+     + "b " + chr(0x02BE) + "a " + chr(0x00AA) + chr(0x00B2) + chr(0x00BD) + chr(0x2162),
+     "to_ascii: letters of the tables by the capitals beside them, letters of no table, numbers"),
 ]
 
 
@@ -612,6 +628,16 @@ def letter_keys() -> dict:
     }
 
 
+def letter_ascii() -> dict:
+    """``to_ascii`` of the same letters, among small letters and among capitals (0.12.0)."""
+    return {
+        chr(cp): [lib.to_ascii(f"b{chr(cp)}b"), lib.to_ascii(f"B{chr(cp)}B")]
+        for first, last in LETTER_BLOCKS
+        for cp in range(first, last + 1)
+        if chr(cp).isalpha()
+    }
+
+
 def tables() -> dict:
     # By module name: the package's normalize() hides the module of that name.
     module = lambda name: importlib.import_module(f"akademtranslit.{name}")  # noqa: E731
@@ -668,6 +694,8 @@ def tables() -> dict:
             "_LATIN_LETTERS": jsonable(normalize._LATIN_LETTERS),
             "_SIGNS": jsonable(normalize._SIGNS),
             "keys": letter_keys(),
+            # 0.12.0
+            "ascii": letter_ascii(),
         },
         "apostrophes": {"STYLES": jsonable(apostrophes.STYLES)},
         "detection": {

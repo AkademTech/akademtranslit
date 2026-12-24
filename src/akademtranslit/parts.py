@@ -281,10 +281,11 @@ _TEXT, _DELETED, _INSTRUCTION = "text", "deleted", "instruction"
 # a text, or with those of the value of an attribute.
 _AS_IS, _IN_TEXT, _IN_VALUE = range(3)
 
-# What a program does with a space at the edge of a text: keeps it; drops it, and
-# a new one is written as a no-break space (Word); drops it, and the text gets
-# xml:space="preserve" (Excel, where a formula may look for the text).
-_KEEPS, _STRIPS, _PRESERVES = range(3)
+# What a program does with a space at the edge of a text: keeps it; or drops it, and
+# a new one is written as a no-break space (Word). A greater number: drops it, and
+# the start tag that ends there gets xml:space="preserve" (Excel, where a formula
+# may look for the text).
+_KEEPS, _STRIPS = range(2)
 
 
 class _Block:
@@ -318,6 +319,7 @@ class _Part:
         self.saved: list = []
         self.mode = None
         self.strips = _KEEPS
+        self.preserved = 0  # the last start tag that got xml:space, where it ends
         self.fields: list = []
         self.shapes: list = []
         self.hidden = 0  # in a field that is kept, or in a prompt
@@ -328,6 +330,7 @@ class _Part:
         self.at = 0  # where the element that ends now ends
         self.sheet = None  # of a workbook, see spreadsheets.py
         self.declared = False  # whether a <!DOCTYPE is passed over
+        self.strict = False  # whether the attributes of every tag are read
         self.changes: list = []
         self.tags: list = []
         self.found: dict = {}
@@ -357,6 +360,10 @@ class _Part:
                 if root:
                     raise MarkupError("more than one root element")
                 root = True
+            if self.strict and text.find("=", start, end) >= 0:
+                found = [attribute for attribute, _, _ in attributes(text, start, end)]
+                if len(found) > 1 and len(set(found)) < len(found):
+                    raise MarkupError("an attribute twice")
             before = names.declare(text, start, end) if text.find("xmlns", start, end) >= 0 else None
             known = names.name(name)
             opener = self.openers.get(known)
@@ -446,11 +453,11 @@ class _Part:
     def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
         """``new`` for ``old``, the characters ``start`` to ``end`` of a text."""
         at, places, form, strips, size = node
-        if strips == _PRESERVES:
+        if strips > _STRIPS:
             lost = (start == 0 and new[:1] == " " != old[:1]) or (end == size and new[-1:] == " " != old[-1:])
-            mark = at - 1, at - 1, ' xml:space="preserve"'
-            if lost and self.text[at - 1] == ">" and mark not in self.changes[-2:]:
-                self.changes.append(mark)
+            if lost and self.preserved != strips:
+                self.preserved = strips
+                self.changes.append(self.preserving(strips))
         elif strips:
             # Word drops a space at the edge of this text; see the module.
             if start == 0 and new[:1] == " " and old[0] != " ":
@@ -460,6 +467,14 @@ class _Part:
         if places is not None:
             start, end = places[start], places[end]
         self.changes.append((at + start, at + end, self.written(new, form)))
+
+    def preserving(self, end: int) -> tuple:
+        """The change that gives the start tag before ``end`` an
+        ``xml:space="preserve"``: in place of the value it has, if any."""
+        for name, a, b in attributes(self.text, self.text.rfind("<", 0, end), end):
+            if name == "xml:space":
+                return a, b, "preserve"
+        return end - 1, end - 1, ' xml:space="preserve"'
 
     def written(self, new: str, form: int) -> str:
         """``new`` with the escapes that its place needs."""
@@ -789,11 +804,27 @@ def _odf_paragraph(part, name, start, end):
     return None if part.hidden else _text_block(part, name, start, end)
 
 
+# The placeholders of a master whose text is shown on the slides: no prompts.
+_SHOWN_CLASSES = frozenset(("header", "footer", "date-time", "page-number"))
+
+
+def _is_prompt(part, start, end) -> bool:
+    """True if a frame of a master holds a prompt: it has a class (``title``,
+    ``outline``, ``notes``...) but not one of :data:`_SHOWN_CLASSES`, or is
+    marked as a placeholder and has none. LibreOffice does not mark the
+    placeholders of an ODP it makes from a PPTX: they have the class alone."""
+    kind = part.attribute("presentation:class", start, end)
+    if kind is not None:
+        return kind not in _SHOWN_CLASSES
+    return part.attribute("presentation:placeholder", start, end) == "true"
+
+
 def _odf_frame(part, name, start, end):
-    """draw:frame: an object, and in the masters of a presentation, where it
-    is a placeholder, a prompt ("Click to edit"), as p:ph in PPTX (0.12.0)."""
+    """draw:frame and draw:custom-shape: an object, and in the masters of a
+    presentation, where it is a placeholder, a prompt ("Click to edit"), as
+    p:ph in PPTX (0.12.0)."""
     ending = _odf_object(part, name, start, end)
-    if not part.prompts or part.attribute("presentation:placeholder", start, end) != "true":
+    if not part.prompts or not _is_prompt(part, start, end):
         return ending
     part.hidden += 1
 
@@ -832,6 +863,7 @@ _ODF = {
     "text:p": _odf_paragraph,
     "text:h": _odf_paragraph,
     "draw:frame": _odf_frame,
+    "draw:custom-shape": _odf_frame,
     "svg:title": _text_block,
     "svg:desc": _text_block,
     "table:title": _text_block,

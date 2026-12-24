@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "9d6a26744b25032bfa69c3721450b88b503025e472343879067068f28976d68d",
+ "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
  "library_version": "0.3.2",
  "results": {
   "c0001": {
@@ -120510,6 +120510,2800 @@
      "JPĞ"
     ]
    ]
+  },
+  "c1397": {
+   "convert_from_cyrillic_to_cyrillic": "SSH orqali ulanish, SSHga, SSHNING",
+   "convert_from_cyrillic_to_latin_1995": "SSH orqali ulanish, SSHga, SSHNING",
+   "convert_from_cyrillic_to_latin_2026": "SŞ orqali ulaniş, SŞga, SŞNING",
+   "convert_from_latin_1995_to_cyrillic": "СШ орқали уланиш, СШга, СШНИНГ",
+   "convert_from_latin_1995_to_latin_1995": "SSH orqali ulanish, SSHga, SSHNING",
+   "convert_from_latin_1995_to_latin_2026": "SŞ orqali ulaniş, SŞga, SŞNING",
+   "convert_from_latin_2026_to_cyrillic": "ССҲ орқали уланисҳ, ССҲга, ССҲНИНГ",
+   "convert_from_latin_2026_to_latin_1995": "SSʼH orqali ulanisʼh, SSʼHga, SSʼHNING",
+   "convert_from_latin_2026_to_latin_2026": "SSH orqali ulanish, SSHga, SSHNING",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "SSH orqali ulanish, SSHga, SSHNING",
+   "fold_homoglyphs": "SSH orqali ulanish, SSHga, SSHNING",
+   "is_cyrillic": false,
+   "normalize": "ssh orqali ulanish sshga sshning",
+   "normalize_apostrophes_ascii": "SSH orqali ulanish, SSHga, SSHNING",
+   "normalize_apostrophes_unicode": "SSH orqali ulanish, SSHga, SSHNING",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "SSH",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "orqali",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ulanish",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SSHga",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SSHNING",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "SSH orqali ulanish, SSHga, SSHNING",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1115,
+    1104,
+    0,
+    1111,
+    1114,
+    1113,
+    1097,
+    1108,
+    1105,
+    0,
+    1117,
+    1108,
+    1097,
+    1110,
+    1105,
+    1115,
+    1104,
+    0,
+    1115,
+    1115,
+    1104,
+    1103,
+    1097,
+    0,
+    1115,
+    1115,
+    1104,
+    1110,
+    1105,
+    1110,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    28,
+    37,
+    0,
+    24,
+    27,
+    26,
+    11,
+    21,
+    18,
+    0,
+    30,
+    21,
+    11,
+    23,
+    18,
+    37,
+    0,
+    28,
+    37,
+    16,
+    11,
+    0,
+    28,
+    37,
+    23,
+    18,
+    23,
+    16
+   ],
+   "sort_key_latin_2026": [
+    30,
+    30,
+    18,
+    0,
+    25,
+    29,
+    28,
+    11,
+    22,
+    19,
+    0,
+    34,
+    22,
+    11,
+    24,
+    19,
+    30,
+    18,
+    0,
+    30,
+    30,
+    18,
+    16,
+    11,
+    0,
+    30,
+    30,
+    18,
+    24,
+    19,
+    24,
+    16
+   ],
+   "to_ascii": "SSH orqali ulanish, SSHga, SSHNING",
+   "to_cyrillic": "СШ орқали уланиш, СШга, СШНИНГ",
+   "to_latin_1995": "SSH orqali ulanish, SSHga, SSHNING",
+   "to_latin_2026": "SŞ orqali ulaniş, SŞga, SŞNING",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": [
+    [
+     0,
+     3,
+     "digraph",
+     "SŞ"
+    ],
+    [
+     11,
+     18,
+     "digraph",
+     "ulaniş"
+    ],
+    [
+     20,
+     25,
+     "digraph",
+     "SŞga"
+    ],
+    [
+     27,
+     34,
+     "digraph",
+     "SŞNING"
+    ]
+   ]
+  },
+  "c1398": {
+   "convert_from_cyrillic_to_cyrillic": "SSH orqali ulaniş, SSHdagi şifr",
+   "convert_from_cyrillic_to_latin_1995": "SSH orqali ulaniş, SSHdagi şifr",
+   "convert_from_cyrillic_to_latin_2026": "SŞ orqali ulaniş, SŞdagi şifr",
+   "convert_from_latin_1995_to_cyrillic": "СШ орқали уланиş, СШдаги şифр",
+   "convert_from_latin_1995_to_latin_1995": "SSH orqali ulaniş, SSHdagi şifr",
+   "convert_from_latin_1995_to_latin_2026": "SŞ orqali ulaniş, SŞdagi şifr",
+   "convert_from_latin_2026_to_cyrillic": "ССҲ орқали уланиш, ССҲдаги шифр",
+   "convert_from_latin_2026_to_latin_1995": "SSʼH orqali ulanish, SSʼHdagi shifr",
+   "convert_from_latin_2026_to_latin_2026": "SSH orqali ulaniş, SSHdagi şifr",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_2026",
+   "fold_cyrillic": "SSH orqali ulaniş, SSHdagi şifr",
+   "fold_homoglyphs": "SSH orqali ulaniş, SSHdagi şifr",
+   "is_cyrillic": false,
+   "normalize": "ssh orqali ulanish sshdagi shifr",
+   "normalize_apostrophes_ascii": "SSH orqali ulaniş, SSHdagi şifr",
+   "normalize_apostrophes_unicode": "SSH orqali ulaniş, SSHdagi şifr",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "SSH",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "orqali",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ulaniş",
+     "latin_2026"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SSHdagi",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "şifr",
+     "latin_2026"
+    ]
+   ],
+   "segments": [
+    [
+     "SSH orqali ulaniş, SSHdagi şifr",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1115,
+    1115,
+    1104,
+    0,
+    1111,
+    1114,
+    1113,
+    1097,
+    1108,
+    1105,
+    0,
+    1117,
+    1108,
+    1097,
+    1110,
+    1105,
+    1351,
+    0,
+    1115,
+    1115,
+    1104,
+    1100,
+    1097,
+    1103,
+    1105,
+    0,
+    1351,
+    1105,
+    1102,
+    1114
+   ],
+   "sort_key_latin_1995": [
+    28,
+    37,
+    0,
+    24,
+    27,
+    26,
+    11,
+    21,
+    18,
+    0,
+    30,
+    21,
+    11,
+    23,
+    18,
+    1351,
+    0,
+    28,
+    37,
+    13,
+    11,
+    16,
+    18,
+    0,
+    1351,
+    18,
+    15,
+    27
+   ],
+   "sort_key_latin_2026": [
+    30,
+    30,
+    18,
+    0,
+    25,
+    29,
+    28,
+    11,
+    22,
+    19,
+    0,
+    34,
+    22,
+    11,
+    24,
+    19,
+    31,
+    0,
+    30,
+    30,
+    18,
+    13,
+    11,
+    16,
+    19,
+    0,
+    31,
+    19,
+    15,
+    29
+   ],
+   "to_ascii": "SSH orqali ulanish, SSHdagi shifr",
+   "to_cyrillic": "ССҲ орқали уланиш, ССҲдаги шифр",
+   "to_latin_1995": "SSʼH orqali ulanish, SSʼHdagi shifr",
+   "to_latin_2026": "SSH orqali ulaniş, SSHdagi şifr",
+   "validate_cyrillic": [
+    [
+     11,
+     17,
+     "latin-2026-word",
+     "уланиш"
+    ],
+    [
+     27,
+     31,
+     "latin-2026-word",
+     "шифр"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     11,
+     17,
+     "latin-2026-word",
+     "ulanish"
+    ],
+    [
+     27,
+     31,
+     "latin-2026-word",
+     "shifr"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     3,
+     "digraph",
+     "SŞ"
+    ],
+    [
+     19,
+     26,
+     "digraph",
+     "SŞdagi"
+    ]
+   ]
+  },
+  "c1399": {
+   "convert_from_cyrillic_to_cyrillic": "ПДФ ва ТСП/ИП",
+   "convert_from_cyrillic_to_latin_1995": "PDF va TSP/IP",
+   "convert_from_cyrillic_to_latin_2026": "PDF va TSP/IP",
+   "convert_from_latin_1995_to_cyrillic": "ПДФ ва ТСП/ИП",
+   "convert_from_latin_1995_to_latin_1995": "ПДФ ва ТСП/ИП",
+   "convert_from_latin_1995_to_latin_2026": "ПДФ ва ТСП/ИП",
+   "convert_from_latin_2026_to_cyrillic": "ПДФ ва ТСП/ИП",
+   "convert_from_latin_2026_to_latin_1995": "ПДФ ва ТСП/ИП",
+   "convert_from_latin_2026_to_latin_2026": "ПДФ ва ТСП/ИП",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": " va /",
+   "fold_homoglyphs": "ПДФ ва ТСП/ИП",
+   "is_cyrillic": true,
+   "normalize": "pdf va tsp ip",
+   "normalize_apostrophes_ascii": "ПДФ ва ТСП/ИП",
+   "normalize_apostrophes_unicode": "ПДФ ва ТСП/ИП",
+   "script_class": "cyrillic",
+   "script_spans": [
+    [
+     "ПДФ",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ва",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ТСП",
+     "cyrillic"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "ИП",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "ПДФ ва ТСП/ИП",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    27,
+    15,
+    32,
+    0,
+    13,
+    11,
+    0,
+    30,
+    29,
+    27,
+    20,
+    27
+   ],
+   "sort_key_latin_1995": [
+    2087,
+    2076,
+    2092,
+    0,
+    2074,
+    2072,
+    0,
+    2090,
+    2089,
+    2087,
+    2080,
+    2087
+   ],
+   "sort_key_latin_2026": [
+    2087,
+    2076,
+    2092,
+    0,
+    2074,
+    2072,
+    0,
+    2090,
+    2089,
+    2087,
+    2080,
+    2087
+   ],
+   "to_ascii": "PDF va TSP/IP",
+   "to_cyrillic": "ПДФ ва ТСП/ИП",
+   "to_latin_1995": "PDF va TSP/IP",
+   "to_latin_2026": "PDF va TSP/IP",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [
+    [
+     0,
+     3,
+     "cyrillic-word",
+     "PDF"
+    ],
+    [
+     4,
+     6,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     7,
+     10,
+     "cyrillic-word",
+     "TSP"
+    ],
+    [
+     11,
+     13,
+     "cyrillic-word",
+     "IP"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     3,
+     "cyrillic-word",
+     "PDF"
+    ],
+    [
+     4,
+     6,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     7,
+     10,
+     "cyrillic-word",
+     "TSP"
+    ],
+    [
+     11,
+     13,
+     "cyrillic-word",
+     "IP"
+    ]
+   ]
+  },
+  "c1400": {
+   "convert_from_cyrillic_to_cyrillic": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "convert_from_cyrillic_to_latin_1995": "PPTning, PHPda, SSHga, CSSNING",
+   "convert_from_cyrillic_to_latin_2026": "PPTning, PHPda, SŞga, CSSNING",
+   "convert_from_latin_1995_to_cyrillic": "ППТнинг, ПҲПда, СШга, CССНИНГ",
+   "convert_from_latin_1995_to_latin_1995": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "convert_from_latin_1995_to_latin_2026": "PPTнинг, PHPда, SŞга, CSSНИНГ",
+   "convert_from_latin_2026_to_cyrillic": "ППТнинг, ПҲПда, ССҲга, CССНИНГ",
+   "convert_from_latin_2026_to_latin_1995": "PPTнинг, PHPда, SSʼHга, CSSНИНГ",
+   "convert_from_latin_2026_to_latin_2026": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "PPTning, PHPda, SSHga, CSS",
+   "fold_homoglyphs": "РРТнинг, PHPда, SSHга, СЅЅНИНГ",
+   "is_cyrillic": true,
+   "normalize": "pptning phpda sshga cssning",
+   "normalize_apostrophes_ascii": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "normalize_apostrophes_unicode": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "PPTнинг",
+     "mixed"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "PHPда",
+     "mixed"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "SSHга",
+     "mixed"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "CSSНИНГ",
+     "mixed"
+    ]
+   ],
+   "segments": [
+    [
+     "PPTнинг, PHPда, SSHга, CSSНИНГ",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1112,
+    1116,
+    25,
+    20,
+    25,
+    14,
+    0,
+    1112,
+    1104,
+    1112,
+    15,
+    11,
+    0,
+    1115,
+    1115,
+    1104,
+    14,
+    11,
+    0,
+    1099,
+    1115,
+    1115,
+    25,
+    20,
+    25,
+    14
+   ],
+   "sort_key_latin_1995": [
+    25,
+    25,
+    29,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    25,
+    17,
+    25,
+    2076,
+    2072,
+    0,
+    28,
+    37,
+    2075,
+    2072,
+    0,
+    1099,
+    28,
+    28,
+    2085,
+    2080,
+    2085,
+    2075
+   ],
+   "sort_key_latin_2026": [
+    27,
+    27,
+    33,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    27,
+    18,
+    27,
+    2076,
+    2072,
+    0,
+    30,
+    30,
+    18,
+    2075,
+    2072,
+    0,
+    1099,
+    30,
+    30,
+    2085,
+    2080,
+    2085,
+    2075
+   ],
+   "to_ascii": "PPTning, PHPda, SSHga, CSSNING",
+   "to_cyrillic": "PPTнинг, PHPда, SSHга, CSSНИНГ",
+   "to_latin_1995": "PPTning, PHPda, SSHga, CSSNING",
+   "to_latin_2026": "PPTning, PHPda, SŞga, CSSNING",
+   "validate_cyrillic": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "РРТнинг"
+    ],
+    [
+     9,
+     14,
+     "mixed-script",
+     null
+    ],
+    [
+     16,
+     21,
+     "mixed-script",
+     null
+    ],
+    [
+     23,
+     30,
+     "mixed-script",
+     "СЅЅНИНГ"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "РРТнинг"
+    ],
+    [
+     9,
+     14,
+     "mixed-script",
+     null
+    ],
+    [
+     16,
+     21,
+     "mixed-script",
+     null
+    ],
+    [
+     23,
+     30,
+     "mixed-script",
+     "СЅЅНИНГ"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     7,
+     "mixed-script",
+     "РРТнинг"
+    ],
+    [
+     9,
+     14,
+     "mixed-script",
+     null
+    ],
+    [
+     16,
+     21,
+     "mixed-script",
+     null
+    ],
+    [
+     23,
+     30,
+     "mixed-script",
+     "СЅЅНИНГ"
+    ]
+   ]
+  },
+  "c1401": {
+   "convert_from_cyrillic_to_cyrillic": "XXIда, IIIнинг ва SpO2даги",
+   "convert_from_cyrillic_to_latin_1995": "XXIda, IIIning va SpO2dagi",
+   "convert_from_cyrillic_to_latin_2026": "XXIda, IIIning va SpO2dagi",
+   "convert_from_latin_1995_to_cyrillic": "ХХИда, ИИИнинг ва СпО2даги",
+   "convert_from_latin_1995_to_latin_1995": "XXIда, IIIнинг ва SpO2даги",
+   "convert_from_latin_1995_to_latin_2026": "XXIда, IIIнинг ва SpO2даги",
+   "convert_from_latin_2026_to_cyrillic": "ХХИда, ИИИнинг ва СпО2даги",
+   "convert_from_latin_2026_to_latin_1995": "XXIда, IIIнинг ва SpO2даги",
+   "convert_from_latin_2026_to_latin_2026": "XXIда, IIIнинг ва SpO2даги",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "XXIda, IIIning va SpO2dagi",
+   "fold_homoglyphs": "XXIда, ІІІнинг ва SpO2даги",
+   "is_cyrillic": true,
+   "normalize": "xxida iiining va spo2dagi",
+   "normalize_apostrophes_ascii": "XXIда, IIIнинг ва SpO2даги",
+   "normalize_apostrophes_unicode": "XXIда, IIIнинг ва SpO2даги",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "XXIда",
+     "mixed"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "IIIнинг",
+     "mixed"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ва",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "SpO",
+     "latin"
+    ],
+    [
+     "2",
+     null
+    ],
+    [
+     "даги",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "XXIда, IIIнинг ва SpO2даги",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1120,
+    1120,
+    1105,
+    15,
+    11,
+    0,
+    1105,
+    1105,
+    1105,
+    25,
+    20,
+    25,
+    14,
+    0,
+    13,
+    11,
+    0,
+    1115,
+    1112,
+    1111,
+    3,
+    15,
+    11,
+    14,
+    20
+   ],
+   "sort_key_latin_1995": [
+    32,
+    32,
+    18,
+    2076,
+    2072,
+    0,
+    18,
+    18,
+    18,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    2074,
+    2072,
+    0,
+    28,
+    25,
+    24,
+    3,
+    2076,
+    2072,
+    2075,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    36,
+    36,
+    19,
+    2076,
+    2072,
+    0,
+    19,
+    19,
+    19,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    2074,
+    2072,
+    0,
+    30,
+    27,
+    25,
+    3,
+    2076,
+    2072,
+    2075,
+    2080
+   ],
+   "to_ascii": "XXIda, IIIning va SpO2dagi",
+   "to_cyrillic": "XXIда, IIIнинг ва SpO2даги",
+   "to_latin_1995": "XXIda, IIIning va SpO2dagi",
+   "to_latin_2026": "XXIda, IIIning va SpO2dagi",
+   "validate_cyrillic": [
+    [
+     0,
+     5,
+     "mixed-script",
+     null
+    ],
+    [
+     7,
+     14,
+     "mixed-script",
+     "ІІІнинг"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     5,
+     "mixed-script",
+     null
+    ],
+    [
+     7,
+     14,
+     "mixed-script",
+     "ІІІнинг"
+    ],
+    [
+     15,
+     17,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     22,
+     26,
+     "cyrillic-word",
+     "dagi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     5,
+     "mixed-script",
+     null
+    ],
+    [
+     7,
+     14,
+     "mixed-script",
+     "ІІІнинг"
+    ],
+    [
+     15,
+     17,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     22,
+     26,
+     "cyrillic-word",
+     "dagi"
+    ]
+   ]
+  },
+  "c1402": {
+   "convert_from_cyrillic_to_cyrillic": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_cyrillic_to_latin_1995": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_cyrillic_to_latin_2026": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_latin_1995_to_cyrillic": "ТCП/ИПда, ПДФ/Х, УСБ-А, ТCП/ИП/ИТ",
+   "convert_from_latin_1995_to_latin_1995": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_latin_1995_to_latin_2026": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_latin_2026_to_cyrillic": "ТCП/ИПда, ПДФ/Х, УСБ-А, ТCП/ИП/ИТ",
+   "convert_from_latin_2026_to_latin_1995": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "convert_from_latin_2026_to_latin_2026": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "fold_homoglyphs": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "is_cyrillic": false,
+   "normalize": "tcp ipda pdf x usb a tcp ip it",
+   "normalize_apostrophes_ascii": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "normalize_apostrophes_unicode": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "TCP",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "IPda",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "X",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "USB",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "A",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "TCP",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "IP",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "IT",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1116,
+    1099,
+    1112,
+    1105,
+    1112,
+    1100,
+    1097,
+    0,
+    1112,
+    1100,
+    1102,
+    1120,
+    0,
+    1117,
+    1115,
+    1098,
+    1097,
+    0,
+    1116,
+    1099,
+    1112,
+    1105,
+    1112,
+    1105,
+    1116
+   ],
+   "sort_key_latin_1995": [
+    29,
+    1099,
+    25,
+    18,
+    25,
+    13,
+    11,
+    0,
+    25,
+    13,
+    15,
+    32,
+    0,
+    30,
+    28,
+    12,
+    11,
+    0,
+    29,
+    1099,
+    25,
+    18,
+    25,
+    18,
+    29
+   ],
+   "sort_key_latin_2026": [
+    33,
+    1099,
+    27,
+    19,
+    27,
+    13,
+    11,
+    0,
+    27,
+    13,
+    15,
+    36,
+    0,
+    34,
+    30,
+    12,
+    11,
+    0,
+    33,
+    1099,
+    27,
+    19,
+    27,
+    19,
+    33
+   ],
+   "to_ascii": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "to_cyrillic": "ТCП/ИПда, ПДФ/Х, УСБ-А, ТCП/ИП/ИТ",
+   "to_latin_1995": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "to_latin_2026": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1403": {
+   "convert_from_cyrillic_to_cyrillic": "TCP/IPнинг PDF/A нусхаси",
+   "convert_from_cyrillic_to_latin_1995": "TCP/IPning PDF/A nusxasi",
+   "convert_from_cyrillic_to_latin_2026": "TCP/IPning PDF/A nusxasi",
+   "convert_from_latin_1995_to_cyrillic": "ТCП/ИПнинг ПДФ/А нусхаси",
+   "convert_from_latin_1995_to_latin_1995": "TCP/IPнинг PDF/A нусхаси",
+   "convert_from_latin_1995_to_latin_2026": "TCP/IPнинг PDF/A нусхаси",
+   "convert_from_latin_2026_to_cyrillic": "ТCП/ИПнинг ПДФ/А нусхаси",
+   "convert_from_latin_2026_to_latin_1995": "TCP/IPнинг PDF/A нусхаси",
+   "convert_from_latin_2026_to_latin_2026": "TCP/IPнинг PDF/A нусхаси",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "TCP/IPning PDF/A nusxasi",
+   "fold_homoglyphs": "TCP/ІРнинг PDF/A нусхаси",
+   "is_cyrillic": true,
+   "normalize": "tcp ipning pdf a nusxasi",
+   "normalize_apostrophes_ascii": "TCP/IPнинг PDF/A нусхаси",
+   "normalize_apostrophes_unicode": "TCP/IPнинг PDF/A нусхаси",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "TCP",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "IPнинг",
+     "mixed"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "A",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "нусхаси",
+     "cyrillic"
+    ]
+   ],
+   "segments": [
+    [
+     "TCP/IPнинг PDF/A нусхаси",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1116,
+    1099,
+    1112,
+    1105,
+    1112,
+    25,
+    20,
+    25,
+    14,
+    0,
+    1112,
+    1100,
+    1102,
+    1097,
+    0,
+    25,
+    31,
+    29,
+    33,
+    11,
+    29,
+    20
+   ],
+   "sort_key_latin_1995": [
+    29,
+    1099,
+    25,
+    18,
+    25,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    25,
+    13,
+    15,
+    11,
+    0,
+    2085,
+    2091,
+    2089,
+    2093,
+    2072,
+    2089,
+    2080
+   ],
+   "sort_key_latin_2026": [
+    33,
+    1099,
+    27,
+    19,
+    27,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    27,
+    13,
+    15,
+    11,
+    0,
+    2085,
+    2091,
+    2089,
+    2093,
+    2072,
+    2089,
+    2080
+   ],
+   "to_ascii": "TCP/IPning PDF/A nusxasi",
+   "to_cyrillic": "ТCП/IPнинг ПДФ/А нусхаси",
+   "to_latin_1995": "TCP/IPning PDF/A nusxasi",
+   "to_latin_2026": "TCP/IPning PDF/A nusxasi",
+   "validate_cyrillic": [
+    [
+     4,
+     10,
+     "mixed-script",
+     "ІРнинг"
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     4,
+     10,
+     "mixed-script",
+     "ІРнинг"
+    ],
+    [
+     17,
+     24,
+     "cyrillic-word",
+     "nusxasi"
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     4,
+     10,
+     "mixed-script",
+     "ІРнинг"
+    ],
+    [
+     17,
+     24,
+     "cyrillic-word",
+     "nusxasi"
+    ]
+   ]
+  },
+  "c1404": {
+   "convert_from_cyrillic_to_cyrillic": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_cyrillic_to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_cyrillic_to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_latin_1995_to_cyrillic": "ПДФ-ФАЙЛ, ПДФ-файл, ПДФ/Ада",
+   "convert_from_latin_1995_to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_latin_1995_to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_latin_2026_to_cyrillic": "ПДФ-ФАЙЛ, ПДФ-файл, ПДФ/Ада",
+   "convert_from_latin_2026_to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "convert_from_latin_2026_to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "fold_homoglyphs": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "is_cyrillic": false,
+   "normalize": "pdf fayl pdf fayl pdf ada",
+   "normalize_apostrophes_ascii": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "normalize_apostrophes_unicode": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "FAYL",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "fayl",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "PDF",
+     "latin"
+    ],
+    [
+     "/",
+     null
+    ],
+    [
+     "Ada",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "PDF-FAYL, PDF-fayl, PDF/Ada",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1112,
+    1100,
+    1102,
+    1102,
+    1097,
+    1121,
+    1108,
+    0,
+    1112,
+    1100,
+    1102,
+    1102,
+    1097,
+    1121,
+    1108,
+    0,
+    1112,
+    1100,
+    1102,
+    1097,
+    1100,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    25,
+    13,
+    15,
+    15,
+    11,
+    33,
+    21,
+    0,
+    25,
+    13,
+    15,
+    15,
+    11,
+    33,
+    21,
+    0,
+    25,
+    13,
+    15,
+    11,
+    13,
+    11
+   ],
+   "sort_key_latin_2026": [
+    27,
+    13,
+    15,
+    15,
+    11,
+    37,
+    22,
+    0,
+    27,
+    13,
+    15,
+    15,
+    11,
+    37,
+    22,
+    0,
+    27,
+    13,
+    15,
+    11,
+    13,
+    11
+   ],
+   "to_ascii": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "to_cyrillic": "ПДФ-ФАЙЛ, ПДФ-файл, ПДФ/Ада",
+   "to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1405": {
+   "convert_from_cyrillic_to_cyrillic": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_cyrillic_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_cyrillic_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_latin_1995_to_cyrillic": "Wи-Фи, Wи-Фида, WiFida, WИ-ФИ",
+   "convert_from_latin_1995_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_latin_1995_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_latin_2026_to_cyrillic": "Wи-Фи, Wи-Фида, WiFida, WИ-ФИ",
+   "convert_from_latin_2026_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "convert_from_latin_2026_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "fold_homoglyphs": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "is_cyrillic": false,
+   "normalize": "wi fi wi fida wifida wi fi",
+   "normalize_apostrophes_ascii": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "normalize_apostrophes_unicode": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Wi",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Fi",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Wi",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Fida",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "WiFida",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "WI",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "FI",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Wi-Fi, Wi-Fida, ",
+     null
+    ],
+    [
+     "WiFida",
+     "token"
+    ],
+    [
+     ", WI-FI",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1119,
+    1105,
+    1102,
+    1105,
+    0,
+    1119,
+    1105,
+    1102,
+    1105,
+    1100,
+    1097,
+    0,
+    1119,
+    1105,
+    1102,
+    1105,
+    1100,
+    1097,
+    0,
+    1119,
+    1105,
+    1102,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    1119,
+    18,
+    15,
+    18,
+    0,
+    1119,
+    18,
+    15,
+    18,
+    13,
+    11,
+    0,
+    1119,
+    18,
+    15,
+    18,
+    13,
+    11,
+    0,
+    1119,
+    18,
+    15,
+    18
+   ],
+   "sort_key_latin_2026": [
+    1119,
+    19,
+    15,
+    19,
+    0,
+    1119,
+    19,
+    15,
+    19,
+    13,
+    11,
+    0,
+    1119,
+    19,
+    15,
+    19,
+    13,
+    11,
+    0,
+    1119,
+    19,
+    15,
+    19
+   ],
+   "to_ascii": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "to_cyrillic": "Wи-Фи, Wи-Фида, WiFida, WИ-ФИ",
+   "to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1406": {
+   "convert_from_cyrillic_to_cyrillic": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_cyrillic_to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_cyrillic_to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_latin_1995_to_cyrillic": "Блуэтоотҳ Гоогле Гмаил Яҳоо Скйпе Зоом GitHub LinkedIn Аппле Адобе Бинг",
+   "convert_from_latin_1995_to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_latin_1995_to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_latin_2026_to_cyrillic": "Блуэтоотҳ Гоогле Гмаил Яҳоо Скйпе Зоом GitHub LinkedIn Аппле Адобе Бинг",
+   "convert_from_latin_2026_to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "convert_from_latin_2026_to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "fold_homoglyphs": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "is_cyrillic": false,
+   "normalize": "bluetooth google gmail yahoo skype zoom github linkedin apple adobe bing",
+   "normalize_apostrophes_ascii": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "normalize_apostrophes_unicode": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Bluetooth",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Google",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Gmail",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Yahoo",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Skype",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Zoom",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "GitHub",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "LinkedIn",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Apple",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Adobe",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "Bing",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Bluetooth Google Gmail Yahoo Skype Zoom ",
+     null
+    ],
+    [
+     "GitHub",
+     "token"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "LinkedIn",
+     "token"
+    ],
+    [
+     " Apple Adobe Bing",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1098,
+    1108,
+    1117,
+    1101,
+    1116,
+    1111,
+    1111,
+    1116,
+    1104,
+    0,
+    1103,
+    1111,
+    1111,
+    1103,
+    1108,
+    1101,
+    0,
+    1103,
+    1109,
+    1097,
+    1105,
+    1108,
+    0,
+    1121,
+    1097,
+    1104,
+    1111,
+    1111,
+    0,
+    1115,
+    1107,
+    1121,
+    1112,
+    1101,
+    0,
+    1122,
+    1111,
+    1111,
+    1109,
+    0,
+    1103,
+    1105,
+    1116,
+    1104,
+    1117,
+    1098,
+    0,
+    1108,
+    1105,
+    1110,
+    1107,
+    1101,
+    1100,
+    1105,
+    1110,
+    0,
+    1097,
+    1112,
+    1112,
+    1108,
+    1101,
+    0,
+    1097,
+    1100,
+    1111,
+    1098,
+    1101,
+    0,
+    1098,
+    1105,
+    1110,
+    1103
+   ],
+   "sort_key_latin_1995": [
+    12,
+    21,
+    30,
+    14,
+    29,
+    24,
+    24,
+    29,
+    17,
+    0,
+    16,
+    24,
+    24,
+    16,
+    21,
+    14,
+    0,
+    16,
+    22,
+    11,
+    18,
+    21,
+    0,
+    33,
+    11,
+    17,
+    24,
+    24,
+    0,
+    28,
+    20,
+    33,
+    25,
+    14,
+    0,
+    34,
+    24,
+    24,
+    22,
+    0,
+    16,
+    18,
+    29,
+    17,
+    30,
+    12,
+    0,
+    21,
+    18,
+    23,
+    20,
+    14,
+    13,
+    18,
+    23,
+    0,
+    11,
+    25,
+    25,
+    21,
+    14,
+    0,
+    11,
+    13,
+    24,
+    12,
+    14,
+    0,
+    12,
+    18,
+    23,
+    16
+   ],
+   "sort_key_latin_2026": [
+    12,
+    22,
+    34,
+    14,
+    33,
+    25,
+    25,
+    33,
+    18,
+    0,
+    16,
+    25,
+    25,
+    16,
+    22,
+    14,
+    0,
+    16,
+    23,
+    11,
+    19,
+    22,
+    0,
+    37,
+    11,
+    18,
+    25,
+    25,
+    0,
+    30,
+    21,
+    37,
+    27,
+    14,
+    0,
+    38,
+    25,
+    25,
+    23,
+    0,
+    16,
+    19,
+    33,
+    18,
+    34,
+    12,
+    0,
+    22,
+    19,
+    24,
+    21,
+    14,
+    13,
+    19,
+    24,
+    0,
+    11,
+    27,
+    27,
+    22,
+    14,
+    0,
+    11,
+    13,
+    25,
+    12,
+    14,
+    0,
+    12,
+    19,
+    24,
+    16
+   ],
+   "to_ascii": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "to_cyrillic": "Блуэтоотҳ Гоогле Гмаил Яҳоо Скйпе Зоом GitHub LinkedIn Аппле Адобе Бинг",
+   "to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1407": {
+   "convert_from_cyrillic_to_cyrillic": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_cyrillic_to_latin_1995": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_cyrillic_to_latin_2026": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_latin_1995_to_cyrillic": "Гоогледа, GitHubga, Зоомнинг, Скйпеъни",
+   "convert_from_latin_1995_to_latin_1995": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_latin_1995_to_latin_2026": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_latin_2026_to_cyrillic": "Гоогледа, GitHubga, Зоомнинг, Скйпеъни",
+   "convert_from_latin_2026_to_latin_1995": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "convert_from_latin_2026_to_latin_2026": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "fold_homoglyphs": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "is_cyrillic": false,
+   "normalize": "googleda githubga zoomning skypeni",
+   "normalize_apostrophes_ascii": "Googleda, GitHubga, Zoomning, Skype'ni",
+   "normalize_apostrophes_unicode": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Googleda",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "GitHubga",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Zoomning",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Skypeʼni",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Googleda, ",
+     null
+    ],
+    [
+     "GitHubga",
+     "token"
+    ],
+    [
+     ", Zoomning, Skypeʼni",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1103,
+    1111,
+    1111,
+    1103,
+    1108,
+    1101,
+    1100,
+    1097,
+    0,
+    1103,
+    1105,
+    1116,
+    1104,
+    1117,
+    1098,
+    1103,
+    1097,
+    0,
+    1122,
+    1111,
+    1111,
+    1109,
+    1110,
+    1105,
+    1110,
+    1103,
+    0,
+    1115,
+    1107,
+    1121,
+    1112,
+    1101,
+    1110,
+    1105
+   ],
+   "sort_key_latin_1995": [
+    16,
+    24,
+    24,
+    16,
+    21,
+    14,
+    13,
+    11,
+    0,
+    16,
+    18,
+    29,
+    17,
+    30,
+    12,
+    16,
+    11,
+    0,
+    34,
+    24,
+    24,
+    22,
+    23,
+    18,
+    23,
+    16,
+    0,
+    28,
+    20,
+    33,
+    25,
+    14,
+    23,
+    18
+   ],
+   "sort_key_latin_2026": [
+    16,
+    25,
+    25,
+    16,
+    22,
+    14,
+    13,
+    11,
+    0,
+    16,
+    19,
+    33,
+    18,
+    34,
+    12,
+    16,
+    11,
+    0,
+    38,
+    25,
+    25,
+    23,
+    24,
+    19,
+    24,
+    16,
+    0,
+    30,
+    21,
+    37,
+    27,
+    14,
+    24,
+    19
+   ],
+   "to_ascii": "Googleda, GitHubga, Zoomning, Skypeni",
+   "to_cyrillic": "Гоогледа, GitHubga, Зоомнинг, Скйпеъни",
+   "to_latin_1995": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "to_latin_2026": "Googleda, GitHubga, Zoomning, Skypeʼni",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1408": {
+   "convert_from_cyrillic_to_cyrillic": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "convert_from_cyrillic_to_latin_1995": "Googleda, Wi-Fining va LinkedInga",
+   "convert_from_cyrillic_to_latin_2026": "Googleda, Wi-Fining va LinkedInga",
+   "convert_from_latin_1995_to_cyrillic": "Гоогледа, Wи-Фининг ва ЛинкедИнга",
+   "convert_from_latin_1995_to_latin_1995": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "convert_from_latin_1995_to_latin_2026": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "convert_from_latin_2026_to_cyrillic": "Гоогледа, Wи-Фининг ва ЛинкедИнга",
+   "convert_from_latin_2026_to_latin_1995": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "convert_from_latin_2026_to_latin_2026": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "cyrillic_language": "unknown",
+   "detect_script": "cyrillic",
+   "fold_cyrillic": "Googleda, Wi-Fining va LinkedInga",
+   "fold_homoglyphs": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "is_cyrillic": true,
+   "normalize": "googleda wi fining va linkedinga",
+   "normalize_apostrophes_ascii": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "normalize_apostrophes_unicode": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "script_class": "mixed",
+   "script_spans": [
+    [
+     "Googleда",
+     "mixed"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Wi",
+     "latin"
+    ],
+    [
+     "-",
+     null
+    ],
+    [
+     "Fiнинг",
+     "mixed"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "ва",
+     "cyrillic"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "LinkedInга",
+     "mixed"
+    ]
+   ],
+   "segments": [
+    [
+     "Googleда, Wi-Fiнинг ва LinkedInга",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1103,
+    1111,
+    1111,
+    1103,
+    1108,
+    1101,
+    15,
+    11,
+    0,
+    1119,
+    1105,
+    1102,
+    1105,
+    25,
+    20,
+    25,
+    14,
+    0,
+    13,
+    11,
+    0,
+    1108,
+    1105,
+    1110,
+    1107,
+    1101,
+    1100,
+    1105,
+    1110,
+    14,
+    11
+   ],
+   "sort_key_latin_1995": [
+    16,
+    24,
+    24,
+    16,
+    21,
+    14,
+    2076,
+    2072,
+    0,
+    1119,
+    18,
+    15,
+    18,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    2074,
+    2072,
+    0,
+    21,
+    18,
+    23,
+    20,
+    14,
+    13,
+    18,
+    23,
+    2075,
+    2072
+   ],
+   "sort_key_latin_2026": [
+    16,
+    25,
+    25,
+    16,
+    22,
+    14,
+    2076,
+    2072,
+    0,
+    1119,
+    19,
+    15,
+    19,
+    2085,
+    2080,
+    2085,
+    2075,
+    0,
+    2074,
+    2072,
+    0,
+    22,
+    19,
+    24,
+    21,
+    14,
+    13,
+    19,
+    24,
+    2075,
+    2072
+   ],
+   "to_ascii": "Googleda, Wi-Fining va LinkedInga",
+   "to_cyrillic": "Googleда, Wi-Fiнинг ва LinkedInга",
+   "to_latin_1995": "Googleda, Wi-Fining va LinkedInga",
+   "to_latin_2026": "Googleda, Wi-Fining va LinkedInga",
+   "validate_cyrillic": [
+    [
+     0,
+     8,
+     "mixed-script",
+     null
+    ],
+    [
+     13,
+     19,
+     "mixed-script",
+     null
+    ],
+    [
+     23,
+     33,
+     "mixed-script",
+     null
+    ]
+   ],
+   "validate_latin_1995": [
+    [
+     0,
+     8,
+     "mixed-script",
+     null
+    ],
+    [
+     13,
+     19,
+     "mixed-script",
+     null
+    ],
+    [
+     20,
+     22,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     23,
+     33,
+     "mixed-script",
+     null
+    ]
+   ],
+   "validate_latin_2026": [
+    [
+     0,
+     8,
+     "mixed-script",
+     null
+    ],
+    [
+     13,
+     19,
+     "mixed-script",
+     null
+    ],
+    [
+     20,
+     22,
+     "cyrillic-word",
+     "va"
+    ],
+    [
+     23,
+     33,
+     "mixed-script",
+     null
+    ]
+   ]
+  },
+  "c1409": {
+   "convert_from_cyrillic_to_cyrillic": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_cyrillic_to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_cyrillic_to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_latin_1995_to_cyrillic": "гоогле, Бинго, Зоомер, Телеграм, Инстаграм",
+   "convert_from_latin_1995_to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_latin_1995_to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_latin_2026_to_cyrillic": "гоогле, Бинго, Зоомер, Телеграм, Инстаграм",
+   "convert_from_latin_2026_to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "convert_from_latin_2026_to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "google, Bingo, Zoomer, Telegram, Instagram",
+   "fold_homoglyphs": "google, Bingo, Zoomer, Telegram, Instagram",
+   "is_cyrillic": false,
+   "normalize": "google bingo zoomer telegram instagram",
+   "normalize_apostrophes_ascii": "google, Bingo, Zoomer, Telegram, Instagram",
+   "normalize_apostrophes_unicode": "google, Bingo, Zoomer, Telegram, Instagram",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "google",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Bingo",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Zoomer",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Telegram",
+     "latin"
+    ],
+    [
+     ", ",
+     null
+    ],
+    [
+     "Instagram",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "google, Bingo, Zoomer, Telegram, Instagram",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1103,
+    1111,
+    1111,
+    1103,
+    1108,
+    1101,
+    0,
+    1098,
+    1105,
+    1110,
+    1103,
+    1111,
+    0,
+    1122,
+    1111,
+    1111,
+    1109,
+    1101,
+    1114,
+    0,
+    1116,
+    1101,
+    1108,
+    1101,
+    1103,
+    1114,
+    1097,
+    1109,
+    0,
+    1105,
+    1110,
+    1115,
+    1116,
+    1097,
+    1103,
+    1114,
+    1097,
+    1109
+   ],
+   "sort_key_latin_1995": [
+    16,
+    24,
+    24,
+    16,
+    21,
+    14,
+    0,
+    12,
+    18,
+    23,
+    16,
+    24,
+    0,
+    34,
+    24,
+    24,
+    22,
+    14,
+    27,
+    0,
+    29,
+    14,
+    21,
+    14,
+    16,
+    27,
+    11,
+    22,
+    0,
+    18,
+    23,
+    28,
+    29,
+    11,
+    16,
+    27,
+    11,
+    22
+   ],
+   "sort_key_latin_2026": [
+    16,
+    25,
+    25,
+    16,
+    22,
+    14,
+    0,
+    12,
+    19,
+    24,
+    16,
+    25,
+    0,
+    38,
+    25,
+    25,
+    23,
+    14,
+    29,
+    0,
+    33,
+    14,
+    22,
+    14,
+    16,
+    29,
+    11,
+    23,
+    0,
+    19,
+    24,
+    30,
+    33,
+    11,
+    16,
+    29,
+    11,
+    23
+   ],
+   "to_ascii": "google, Bingo, Zoomer, Telegram, Instagram",
+   "to_cyrillic": "гоогле, Бинго, Зоомер, Телеграм, Инстаграм",
+   "to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
+  },
+  "c1410": {
+   "convert_from_cyrillic_to_cyrillic": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_cyrillic_to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_cyrillic_to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_latin_1995_to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
+   "convert_from_latin_1995_to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_latin_1995_to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_latin_2026_to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
+   "convert_from_latin_2026_to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "convert_from_latin_2026_to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "cyrillic_language": "unknown",
+   "detect_script": "latin_1995",
+   "fold_cyrillic": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "fold_homoglyphs": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "is_cyrillic": false,
+   "normalize": "fayl server papka hisobot da",
+   "normalize_apostrophes_ascii": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "normalize_apostrophes_unicode": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "script_class": "latin",
+   "script_spans": [
+    [
+     "Fayl",
+     "latin"
+    ],
+    [
+     " \\\\",
+     null
+    ],
+    [
+     "SERVER",
+     "latin"
+    ],
+    [
+     "\\",
+     null
+    ],
+    [
+     "Papka",
+     "latin"
+    ],
+    [
+     "\\",
+     null
+    ],
+    [
+     "hisobot",
+     "latin"
+    ],
+    [
+     " ",
+     null
+    ],
+    [
+     "da",
+     "latin"
+    ]
+   ],
+   "segments": [
+    [
+     "Fayl \\\\SERVER\\Papka\\hisobot da",
+     null
+    ]
+   ],
+   "sort_key_cyrillic": [
+    1102,
+    1097,
+    1121,
+    1108,
+    0,
+    1115,
+    1101,
+    1114,
+    1118,
+    1101,
+    1114,
+    1112,
+    1097,
+    1112,
+    1107,
+    1097,
+    1104,
+    1105,
+    1115,
+    1111,
+    1098,
+    1111,
+    1116,
+    0,
+    1100,
+    1097
+   ],
+   "sort_key_latin_1995": [
+    15,
+    11,
+    33,
+    21,
+    0,
+    28,
+    14,
+    27,
+    31,
+    14,
+    27,
+    25,
+    11,
+    25,
+    20,
+    11,
+    17,
+    18,
+    28,
+    24,
+    12,
+    24,
+    29,
+    0,
+    13,
+    11
+   ],
+   "sort_key_latin_2026": [
+    15,
+    11,
+    37,
+    22,
+    0,
+    30,
+    14,
+    29,
+    35,
+    14,
+    29,
+    27,
+    11,
+    27,
+    21,
+    11,
+    18,
+    19,
+    30,
+    25,
+    12,
+    25,
+    33,
+    0,
+    13,
+    11
+   ],
+   "to_ascii": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
+   "to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "validate_cyrillic": [],
+   "validate_latin_1995": [],
+   "validate_latin_2026": []
   }
  },
  "rules_version": "uz-2026-alphabet+project-2026.11.2",

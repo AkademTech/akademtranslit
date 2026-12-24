@@ -12,7 +12,9 @@ import {
   LATIN_1995_WORD,
   LATIN_2026_WORD,
   O_FORM_WORD,
+  REACH,
   canonicalizeMarks,
+  keptAndSuffix,
   resolveLexicon,
   wordClass,
   words as wordMatches,
@@ -111,11 +113,15 @@ const S_TUTUQ_H = "s" + TUTUQ + "h";
  * letter that Uzbek Latin does not have (foreignWord: c, w, ó...) is kept as
  * it is only with ``keepForeign``, as convert() keeps it (0.5.0):
  * validate() suggests what it suggested before, migrationReport() counts what
- * the conversion does. See checks.py, _convert.
+ * the conversion does. ``before`` is the end of what comes before the word
+ * (0.12.0). See checks.py, _convert.
  */
-function convertWord(text, source, target, lexicon = null, keepForeign = false) {
-  return convertText(text, source, target, Protect.NONE, lexicon, keepForeign);
+function convertWord(text, source, target, lexicon = null, keepForeign = false, before = "") {
+  return convertText(text, source, target, Protect.NONE, lexicon, keepForeign, { before });
 }
+
+/** The end of text.slice(0, start), as much of it as technicalAbbreviation() reads. */
+const beforeWord = (text, start) => text.slice(Math.max(start - REACH, 0), start);
 
 function resolve(orthography) {
   if (SCRIPTS.includes(orthography)) return orthography;
@@ -139,7 +145,7 @@ function findings(text, orthography, settings, lexicon) {
     for (const [i, j, composed] of decomposed(piece)) found.push([a + i, a + j, DECOMPOSED, composed]);
     // A quote that closes a word after o or g, in Latin text (0.8.0).
     for (const match of wordMatches(piece, orthography !== CYRILLIC)) {
-      const finding = checkWord(match[0], orthography, lexicon);
+      const finding = checkWord(match[0], orthography, lexicon, beforeWord(text, a + match.index));
       if (finding !== null) found.push([a + match.index, a + match.index + match[0].length, ...finding]);
     }
   }
@@ -247,13 +253,14 @@ export function migrationReport(text, options = undefined) {
       const word = match[0];
       if (onlyMarks(word)) continue;
       words += 1;
-      const neu = convertWord(word, LATIN_1995, LATIN_2026, null, true);
-      const old = convertWord(word, LATIN_1995, LATIN_1995, null, true);
-      if (neu !== old) changed += 1;
       const start = a + match.index;
       const end = start + word.length;
+      const before = beforeWord(text, start);
+      const neu = convertWord(word, LATIN_1995, LATIN_2026, null, true, before);
+      const old = convertWord(word, LATIN_1995, LATIN_1995, null, true, before);
+      if (neu !== old) changed += 1;
       if (found.has(`${start},${end}`)) continue;
-      const again = convertWord(neu, LATIN_2026, LATIN_1995, null, true);
+      const again = convertWord(neu, LATIN_2026, LATIN_1995, null, true, before);
       if (again !== old) {
         check.push([start, end, ROUND_TRIP, again]);
       } else if (canonicalizeMarks(word.toLowerCase()).includes(S_TUTUQ_H)) {
@@ -286,12 +293,46 @@ function onlyMarks(word) {
   return true;
 }
 
-/** [code, suggestion] for one word, or null; ``lexicon`` is for the suggestion in Cyrillic. */
-function checkWord(word, orthography, lexicon = null) {
+/**
+ * checkWord() of a word that conversion keeps, or keeps the start of (0.12.0):
+ * ``kept`` is that part, with its marks as conversion writes them, and only
+ * ``suffix`` is a word to check (see checks.py, _check_suffix).
+ */
+function checkSuffix(word, kept, suffix, orthography, lexicon, before) {
+  if (orthography === LATIN_2026) kept = kept.replaceAll(TURNED_COMMA, TUTUQ);
+  const part = word.slice(0, word.length - suffix.length);
+  if (suffix) {
+    const finding = checkWord(suffix, orthography, lexicon);
+    if (finding !== null) {
+      const [code, suggestion] = finding;
+      if (code === MIXED_SCRIPT) {
+        const folded = foldWord(word, before);
+        return [code, folded !== word ? folded : null];
+      }
+      return [code, (orthography === CYRILLIC ? part : kept) + suggestion];
+    }
+  }
+  if (part === kept || orthography === CYRILLIC) return null;
+  // The two are as long: canonicalizeMarks writes one mark for one mark.
+  const canonical = Array.from(part).some((ch, i) => ch !== kept[i] && CANONICAL_MARKS.has(ch));
+  return [canonical ? WRONG_MARK : MARK_FORM, kept + suffix];
+}
+
+/**
+ * [code, suggestion] for one word, or null; ``lexicon`` is for the suggestion
+ * in Cyrillic, and ``before`` is the end of what comes before the word.
+ */
+function checkWord(word, orthography, lexicon = null, before = "") {
   if (onlyMarks(word)) return null;
   const kind = wordClass(word);
+  let script = orthography;
+  if (orthography === CYRILLIC) {
+    script = kind === LATIN_2026_WORD || kind === O_FORM_WORD ? LATIN_2026 : LATIN_1995;
+  }
+  const kept = keptAndSuffix(word, script, word, word.length, before);
+  if (kept !== null) return checkSuffix(word, ...kept, orthography, lexicon, before);
   if (kind === CYRILLIC_WORD && hasLatinLetter(word)) {
-    const folded = foldWord(word);
+    const folded = foldWord(word, before);
     return [MIXED_SCRIPT, folded !== word ? folded : null];
   }
   if (orthography === CYRILLIC) {

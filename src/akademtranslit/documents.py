@@ -209,11 +209,13 @@ def _read(part: _Part, name: str) -> _Part:
 
 def _written(part: _Part, name: str) -> bytes:
     """The bytes of a part with its changes. XML is read once more before it
-    is written: a fault of this module is an error, never a broken file."""
+    is written, the attributes of every tag too: a fault of this module is an
+    error, never a broken file."""
     text = part.result()
     if type(part) is _Part:  # not a page, which may be no XML from the start
         again = _Part(text, {})
         again.declared = part.declared
+        again.strict = True
         _read(again, name)
     return text.encode("utf-8")
 

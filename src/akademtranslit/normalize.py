@@ -307,6 +307,59 @@ def normalize(text: str) -> str:
     return _WHITESPACE_RE.sub(" ", text).strip()
 
 
+# What to_ascii writes for a Cyrillic letter that the conversion to Latin has
+# left (0.12.0): as the key has it. The palochka and the semisoft sign are
+# signs, as ъ and ь are.
+_ASCII_CYRILLIC = {
+    # A letter and a mark is a Cyrillic letter in that table: ӑ is а, so a. The
+    # historic ѷ is ѵ, which is in no table: it is not lost unseen.
+    **{chr(code): _CYRILLIC_FOLD.get(letter, letter) for code, letter in _CYRILLIC_LETTERS_TABLE.items()},
+    **_CYRILLIC_FOLD,
+    "ӏ": "", "ҍ": "",
+}
+#: What :func:`~akademtranslit.to_ascii` writes for a letter that it cannot
+#: write in ASCII (0.12.0).
+LOST_LETTER = "?"
+
+
+def _cased_letters(text: str, table: dict) -> str:
+    """``text`` with the letters of ``table``, lowercase, in either case. A
+    capital that becomes two letters is written by the characters around it,
+    as :data:`~akademtranslit.tables.ASCII_CAPITALS` are."""
+    if not any(ch in table for ch in text.lower()):
+        return text
+    out = []
+    for i, ch in enumerate(text):
+        new = table.get(ch)
+        if new is None:
+            new = table.get(ch.lower())
+            if new is None:
+                new = ch
+            elif text[i - 1:i].isupper() or text[i + 1:i + 2].isupper():
+                new = new.upper()
+            else:
+                new = new[:1].upper() + new[1:]
+        out.append(new)
+    return "".join(out)
+
+
+def ascii_letters(text: str) -> str:
+    """The last step of :func:`~akademtranslit.to_ascii` (0.12.0): ``text``,
+    converted to Latin and without its apostrophes, in ASCII. A letter that
+    Uzbek does not have is the letter :func:`normalize` writes for it, in its
+    own case; one that is in no table there is :data:`LOST_LETTER`. What is
+    not a letter, and the signs that do not split a word in the key
+    (``ʾ ʿ``...), are removed."""
+    if text.isascii():
+        return text
+    text = _cased_letters(text, _ASCII_CYRILLIC)
+    text = _DIACRITICS_RE.sub("", unicodedata.normalize("NFKD", text))
+    text = _cased_letters(text, _LATIN_LETTERS)
+    return "".join(
+        ch if ch.isascii() else LOST_LETTER for ch in text if ch.isascii() or (ch.isalpha() and ch not in _SIGNS)
+    )
+
+
 def is_cyrillic(text: str) -> bool:
     """True if ``text`` contains any character in U+0400-U+052F.
 

@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "9d6a26744b25032bfa69c3721450b88b503025e472343879067068f28976d68d",
+ "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
  "library_version": "0.1.1",
  "results": {
   "c0001": {
@@ -9773,6 +9773,104 @@
    "to_cyrillic": "‘ПНҒ ва 'ЖПҒ файллар",
    "to_latin_1995": "‘PNGʻ va 'JPGʻ fayllar",
    "to_latin_2026": "‘PNĞ va 'JPĞ fayllar"
+  },
+  "c1397": {
+   "detect_script": "latin_1995",
+   "normalize": "ssh orqali ulanish sshga sshning",
+   "to_cyrillic": "СШ орқали уланиш, Сшга, СШНИНГ",
+   "to_latin_1995": "SSH orqali ulanish, Sshga, SSHNING",
+   "to_latin_2026": "SŞ orqali ulaniş, Sşga, SŞNING"
+  },
+  "c1398": {
+   "detect_script": "latin_2026",
+   "normalize": "ssh orqali ulanish sshdagi shifr",
+   "to_cyrillic": "ССҲ орқали уланиш, Ссҳдаги шифр",
+   "to_latin_1995": "SSʼH orqali ulanish, Ssʼhdagi shifr",
+   "to_latin_2026": "SSH orqali ulaniş, Sshdagi şifr"
+  },
+  "c1399": {
+   "detect_script": "cyrillic",
+   "normalize": "pdf va tsp ip",
+   "to_cyrillic": "ПДФ ва ТСП/ИП",
+   "to_latin_1995": "PDF va TSP/IP",
+   "to_latin_2026": "PDF va TSP/IP"
+  },
+  "c1400": {
+   "detect_script": "cyrillic",
+   "normalize": "pptning phpda sshga cssning",
+   "to_cyrillic": "Pptнинг, Phpда, Sshга, CSSНИНГ",
+   "to_latin_1995": "Pptning, Phpda, Sshga, CSSNING",
+   "to_latin_2026": "Pptning, Phpda, Sşga, CSSNING"
+  },
+  "c1401": {
+   "detect_script": "cyrillic",
+   "normalize": "xxida iiining va spo2dagi",
+   "to_cyrillic": "Xxiда, Iiiнинг ва Spo2даги",
+   "to_latin_1995": "Xxida, Iiining va Spo2dagi",
+   "to_latin_2026": "Xxida, Iiining va Spo2dagi"
+  },
+  "c1402": {
+   "detect_script": "latin_1995",
+   "normalize": "tcp ipda pdf x usb a tcp ip it",
+   "to_cyrillic": "ТCП/Ипда, ПДФ/Х, УСБ-А, ТCП/ИП/ИТ",
+   "to_latin_1995": "TCP/Ipda, PDF/X, USB-A, TCP/IP/IT",
+   "to_latin_2026": "TCP/Ipda, PDF/X, USB-A, TCP/IP/IT"
+  },
+  "c1403": {
+   "detect_script": "cyrillic",
+   "normalize": "tcp ipning pdf a nusxasi",
+   "to_cyrillic": "TCP/Ipнинг PDF/A нусхаси",
+   "to_latin_1995": "TCP/Ipning PDF/A nusxasi",
+   "to_latin_2026": "TCP/Ipning PDF/A nusxasi"
+  },
+  "c1404": {
+   "detect_script": "latin_1995",
+   "normalize": "pdf fayl pdf fayl pdf ada",
+   "to_cyrillic": "ПДФ-ФАЙЛ, ПДФ-файл, ПДФ/Ада",
+   "to_latin_1995": "PDF-FAYL, PDF-fayl, PDF/Ada",
+   "to_latin_2026": "PDF-FAYL, PDF-fayl, PDF/Ada"
+  },
+  "c1405": {
+   "detect_script": "latin_1995",
+   "normalize": "wi fi wi fida wifida wi fi",
+   "to_cyrillic": "Wи-Фи, Wи-Фида, Wифида, WИ-ФИ",
+   "to_latin_1995": "Wi-Fi, Wi-Fida, Wifida, WI-FI",
+   "to_latin_2026": "Wi-Fi, Wi-Fida, Wifida, WI-FI"
+  },
+  "c1406": {
+   "detect_script": "latin_1995",
+   "normalize": "bluetooth google gmail yahoo skype zoom github linkedin apple adobe bing",
+   "to_cyrillic": "Блуетоотҳ Гоогле Гмаил Яҳоо Скйпе Зоом Гитҳуб Линкедин Аппле Адобе Бинг",
+   "to_latin_1995": "Bluetooth Google Gmail Yahoo Skype Zoom Github Linkedin Apple Adobe Bing",
+   "to_latin_2026": "Bluetooth Google Gmail Yahoo Skype Zoom Github Linkedin Apple Adobe Bing"
+  },
+  "c1407": {
+   "detect_script": "latin_1995",
+   "normalize": "googleda githubga zoomning skypeni",
+   "to_cyrillic": "Гоогледа, Гитҳубга, Зоомнинг, Скйпеъни",
+   "to_latin_1995": "Googleda, Githubga, Zoomning, Skypeʼni",
+   "to_latin_2026": "Googleda, Githubga, Zoomning, Skypeʼni"
+  },
+  "c1408": {
+   "detect_script": "cyrillic",
+   "normalize": "googleda wi fining va linkedinga",
+   "to_cyrillic": "Googleда, Wi-Fiнинг ва Linkedinга",
+   "to_latin_1995": "Googleda, Wi-Fining va Linkedinga",
+   "to_latin_2026": "Googleda, Wi-Fining va Linkedinga"
+  },
+  "c1409": {
+   "detect_script": "latin_1995",
+   "normalize": "google bingo zoomer telegram instagram",
+   "to_cyrillic": "гоогле, Бинго, Зоомер, Телеграм, Инстаграм",
+   "to_latin_1995": "google, Bingo, Zoomer, Telegram, Instagram",
+   "to_latin_2026": "google, Bingo, Zoomer, Telegram, Instagram"
+  },
+  "c1410": {
+   "detect_script": "latin_1995",
+   "normalize": "fayl server papka hisobot da",
+   "to_cyrillic": "Файл \\\\СЕРВЕР\\Папка\\ҳисобот да",
+   "to_latin_1995": "Fayl \\\\SERVER\\Papka\\hisobot da",
+   "to_latin_2026": "Fayl \\\\SERVER\\Papka\\hisobot da"
   }
  },
  "schema": "akademtranslit-golden/1"

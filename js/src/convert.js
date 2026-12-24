@@ -4,7 +4,8 @@
 
 import { orthography, SCRIPTS_REPR } from "./tags.js";
 import { settingsFor, spans } from "./protect.js";
-import { foldHomoglyphs } from "./scripts.js";
+import { asciiLetters } from "./normalize.js";
+import { folded } from "./scripts.js";
 import { russianSpansUnits } from "./russian.js";
 import { englishSpansUnits } from "./english.js";
 import {
@@ -32,6 +33,7 @@ import {
   LATIN_2026_WORD,
   O_FORM_WORD,
   PLAIN_WORD,
+  REACH,
   SH_CH_WORD,
   applyCase,
   canonicalizeMarks,
@@ -67,6 +69,8 @@ import {
   LATIN_1995,
   LATIN_2026,
   SCRIPTS,
+  TURNED_COMMA,
+  TUTUQ,
 } from "./tables.js";
 import {
   codePointIndexer,
@@ -416,10 +420,13 @@ function withoutPassages(spanList, passages, passageKind) {
   return out;
 }
 
-/** A piece between the protected spans as convert() reads it: NFC, then foldHomoglyphs with ``fold``. */
-function unprotected(piece, fold) {
+/**
+ * A piece between the protected spans as convert() reads it: NFC, then
+ * foldHomoglyphs with ``fold``. ``before`` is the end of what comes before it.
+ */
+function unprotected(piece, fold, before) {
   piece = piece.normalize("NFC");
-  return fold ? foldHomoglyphs(piece) : piece;
+  return fold ? folded(piece, before) : piece;
 }
 
 /**
@@ -439,7 +446,9 @@ function unprotected(piece, fold) {
  * passages of englishSpans from any source, after the Russian ones: what is
  * in both is Russian (0.11.0). ``transforms``, orthography -> steps() of it,
  * and ``cyrillicNotes`` are given by documents.js, which converts many short
- * texts and keeps what they give for a word (0.11.0).
+ * texts and keeps what they give for a word (0.11.0). ``before`` is the end of
+ * what comes before ``text``, which checks.js gives for one word
+ * (technicalAbbreviation; 0.12.0).
  */
 export function convertText(
   text,
@@ -456,6 +465,7 @@ export function convertText(
     records = null,
     transforms = Object.fromEntries(SCRIPTS.map((script) => [script, steps(script, target, table)])),
     cyrillicNotes = toCyrillicNotes,
+    before = "",
   } = {},
 ) {
   if (!text) return text;
@@ -470,7 +480,9 @@ export function convertText(
   }
   if (skipEnglish) spanList = withoutPassages(spanList, englishSpansUnits(text), ENGLISH);
   const pieces = spanList.map(([a, b, kind]) =>
-    kind !== null ? [text.slice(a, b), kind] : [unprotected(text.slice(a, b), fold), null],
+    kind !== null
+      ? [text.slice(a, b), kind]
+      : [unprotected(text.slice(a, b), fold, a ? text.slice(Math.max(a - REACH, 0), a) : before), null],
   );
   let sourceOf;
   if (source === "auto") {
@@ -494,9 +506,20 @@ export function convertText(
     keepForeign && script !== CYRILLIC && (foreignWord(word) || (not1995 && foreignInLatin1995(word)));
   // [output, ruled]: the word converted, and whether the rules and the table
   // wrote it (mapWord), not one of the rules for whole words (__init__.py, _word).
-  const convertWord = (piece, match, numeral) => {
+  // ``left`` is the end of what comes before the piece.
+  const convertWord = (piece, match, numeral, left) => {
     const word = match[0];
     const script = sourceOf(word);
+    const technical = technicalAbbreviation(word, script, piece, match.index + word.length, left);
+    if (technical !== null) {
+      // PDF, and PDFga: the abbreviation stays, the suffix is converted
+      // (0.12.0), unless it has a letter Uzbek does not have. The 2026 alphabet
+      // has no ʻ: the mark of PNG'ga is ʼ there.
+      const [name, suffix] = technical;
+      const stays = target === LATIN_2026 ? name.replaceAll(TURNED_COMMA, TUTUQ) : name;
+      const plain = suffix === "" || isForeign(suffix, script);
+      return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
+    }
     if ((script === CYRILLIC) !== toCyrillic) {
       // The e of е-илова, e-ilova, read in the other script (0.4.0).
       const loneE = (script === CYRILLIC ? E_PREFIX_TO_LATIN : E_PREFIX_TO_CYRILLIC).get(word);
@@ -510,14 +533,6 @@ export function convertText(
       if (numeral) return [word, false];
       const suffixed = romanNumeralSuffix(word);
       if (suffixed !== null) return [suffixed[0] + mapWord(suffixed[1], transforms[script]), false];
-      const technical = technicalAbbreviation(word, script, piece, match.index + word.length);
-      if (technical !== null) {
-        // PDF, and PDFga: the abbreviation stays, the suffix is converted
-        // (0.12.0), unless it has a letter Uzbek does not have.
-        const [stays, suffix] = technical;
-        const plain = suffix === "" || isForeign(suffix, script);
-        return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
-      }
       if (isForeign(word, script)) return [word, false];
       return [monthSoftSign(word, mapWord(word, transforms[script])), true];
     }
@@ -539,7 +554,7 @@ export function convertText(
   // for convertDetailed.
   const closing = source !== CYRILLIC;
   const closingMarks = closing && toCyrillic;
-  const convertPiece = (piece, segments = null) => {
+  const convertPiece = (piece, left, segments = null) => {
     let converted = "";
     const crossed = new Set();
     let last = 0;
@@ -561,7 +576,7 @@ export function convertText(
         const [cyrillic, rest] = named.get(index);
         word = cyrillic + (rest ? mapWord(rest, transforms[sourceOf(match[0])]) : "");
       } else {
-        [word, ruled] = convertWord(piece, match, numerals.has(index));
+        [word, ruled] = convertWord(piece, match, numerals.has(index), left);
       }
       converted += between + word;
       last = match.index + match[0].length;
@@ -579,9 +594,11 @@ export function convertText(
     return writeDates ? dates(converted, target, crossed) : converted;
   };
 
+  // What comes before each piece, for a part beside a protected abbreviation: MP3/AB.
+  const leftOf = (n) => (n > 0 ? pieces[n - 1][0].slice(-REACH) : before);
   if (records === null) {
     let out = "";
-    for (const [piece, kind] of pieces) out += kind !== null ? piece : convertPiece(piece);
+    for (const [n, [piece, kind]] of pieces.entries()) out += kind !== null ? piece : convertPiece(piece, leftOf(n));
     return out;
   }
 
@@ -661,7 +678,7 @@ export function convertText(
     let more;
     if (kind === null) {
       const segments = [];
-      converted = convertPiece(piece, segments);
+      converted = convertPiece(piece, leftOf(n), segments);
       more = pieceRecords(a, b, piece, converted, segments);
     } else {
       converted = piece;
@@ -721,7 +738,6 @@ export function toCyrillic(text, options = undefined) {
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");
 const ASCII_CAPITAL_FORMS = new Map(ASCII_CAPITALS.map(([letter, ...forms]) => [letter, forms]));
-const NOT_ASCII_RE = /[^\x00-\x7F]/gu;
 
 /** Write capital Ş and Ç by the characters around them (see ASCII_CAPITALS). */
 function asciiCapitals(text) {
@@ -751,6 +767,5 @@ export function toAscii(text) {
   text = asciiCapitals(text);
   // Before NFKD, which makes U+2011 U+2010 HYPHEN, not ASCII.
   text = text.replaceAll("\u{2011}", "-");
-  text = text.replace(NO_MARKS_RE, "").normalize("NFKD");
-  return text.replace(NOT_ASCII_RE, "");
+  return asciiLetters(text.replace(NO_MARKS_RE, ""));
 }

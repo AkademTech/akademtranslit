@@ -661,6 +661,46 @@ test("x:calcPr: every state, with what may be next to it", async () => {
   }
 });
 
+test("xml:space: a text that gets a space at an edge, or at both", async () => {
+  // Written once, in place of the value it has; Excel does not open a
+  // workbook with an attribute twice.
+  const run = (space, text) => `<r><t${space}>${text}</t></r>`;
+  const strings = async (runs) => {
+    const { data } = await check(xlsx("<sheetData/>", [runs], []), "cyrillic", runs);
+    const part = decoder.decode(contents(data).get("xl/sharedStrings.xml"));
+    return [...part.matchAll(/<t([^>]*)>([^<]*)<\/t>/gu)].map(([, space, text]) => [space, text]);
+  };
+  for (const [space, written] of [
+    ["", ' xml:space="preserve"'],
+    [' xml:space="default"', ' xml:space="preserve"'],
+    [" xml:space='default'", " xml:space='preserve'"],
+    [' xml:space=""', ' xml:space="preserve"'],
+    ['  xml:space = "preseve" ', '  xml:space = "preserve" '],
+    [' a="1" xml:space="default" b="2"', ' a="1" xml:space="preserve" b="2"'],
+  ]) {
+    for (const [text, expected] of [
+      ["-yil", " йил"],
+      ["-yil 1992-", " йил 1992 "],
+      ["-yil katta shahar bor edi, 1992-", " йил катта шаҳар бор эди, 1992 "],
+    ]) {
+      const found = await strings(run("", "1991") + run(space, text) + run("", "yil"));
+      assert.deepEqual(found, [["", "1991"], [written, expected], ["", "йил"]]);
+    }
+  }
+});
+
+test("a part with an attribute twice is not written", async () => {
+  const made = Part.prototype.result;
+  try {
+    for (const broken of ['<a b="1" b="1"/>', "<a><c b='1' d='2' b = '3'></c></a>", '<a b="1" c/>', "<a b=1/>"]) {
+      Part.prototype.result = () => broken;
+      await assert.rejects(convertDocument(zip(byId.get("xlsx-openpyxl-0").parts)), { code: "damaged" }, broken);
+    }
+  } finally {
+    Part.prototype.result = made;
+  }
+});
+
 test("every kind of document, changed at random: a DocumentError, or parts with the tags they had", async () => {
   const next = random(120224);
   const below = (n) => Math.floor(next() * n);
@@ -674,6 +714,7 @@ test("every kind of document, changed at random: a DocumentError, or parts with 
     const parts = given.map((one) => [...one]);
     for (let k = [0, 1, 1, 1, 2][below(5)]; k > 0; k--) {
       const texts = parts.filter(([name, data]) => typeof data === "string" && data && name !== "mimetype");
+      if (!texts.length) break; // the only one is empty by now
       const part = texts[below(texts.length)];
       const text = part[1];
       const action = below(5);

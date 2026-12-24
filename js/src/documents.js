@@ -154,7 +154,8 @@ function readPart(part, name) {
 
 /**
  * The bytes of a part with its changes. XML is read once more before it is
- * written: a fault of this module is an error, never a broken file.
+ * written, the attributes of every tag too: a fault of this module is an
+ * error, never a broken file.
  */
 function writtenPart(part, name) {
   const text = part.result();
@@ -162,6 +163,7 @@ function writtenPart(part, name) {
     // not a page, which may be no XML from the start
     const again = new Part(text, new Map());
     again.declared = part.declared;
+    again.strict = true;
     readPart(again, name);
   }
   return new TextEncoder().encode(text);

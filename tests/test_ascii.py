@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
+import importlib
 import json
+import random
+import unicodedata
 from pathlib import Path
 
 import pytest
 
-from akademtranslit import to_ascii
+from akademtranslit import normalize, to_ascii
 from akademtranslit.tables import APOSTROPHE_VARIANTS, ASCII_CAPITALS, ASCII_SCHEME
 
 REPO = Path(__file__).resolve().parent.parent
 GOLDEN_INPUTS = REPO / "golden" / "inputs.json"
 
 SOFT_HYPHEN = chr(0x00AD)
+
+# The package has a function of the same name.
+normalize_module = importlib.import_module("akademtranslit.normalize")
 
 
 def golden_texts():
@@ -68,6 +74,66 @@ def test_accents_go_and_anything_else_not_ascii_is_removed():
 
 def test_empty():
     assert to_ascii("") == ""
+
+
+# --- letters that Uzbek does not have (0.12.0) ----------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        # Before, the letters were removed: Nkis, rgench, jiniyaz.
+        ("Нөкис", "Nokis"),
+        ("Үргенч", "Urgench"),
+        ("ҮРГЕНЧ", "URGENCH"),
+        ("Әжинияз, Жаңалық", "Ajiniyaz, Janaliq"),
+        ("Чӑваш, Соьлжа-ГӀала", "Chavash, Solja-Gala"),
+        ("Łódź, Straße, Ağrı, Ørsted", "Lodz, Strasse, Agri, Orsted"),
+        # A letter that becomes two, by the capitals beside it, as Ş and Ç are.
+        ("Љубљана, ЉУБЉАНА, Њ", "Ljubljana, LJUBLJANA, Nj"),
+        ("Æsir, ÆSIR, ǼSIR, ẞ", "Aesir, AESIR, AESIR, Ss"),
+        # In a protected span too.
+        ("https://kun.uz/янгилик", "https://kun.uz/yangilik"),
+        # A sign is no letter; a letter of no table is seen to be lost.
+        ("Qurʾān, ʿAlī, Qurʔān", "Quran, Ali, Quran"),
+        ("Ѣ, Ελλάδα, 日本, ǀ", "?, ??????, ??, ?"),
+        ("«№ 5» — 2026 °C ☎", "No 5  2026 C "),
+    ],
+)
+def test_a_letter_uzbek_does_not_have(text, expected):
+    assert to_ascii(text) == expected
+    assert to_ascii(expected) == expected
+
+
+def test_each_letter_of_the_tables_of_normalize():
+    """A letter is what ``normalize`` writes for it, in its own case."""
+    letters = {**normalize_module._CYRILLIC_LETTERS, **normalize_module._cyrillic_bases(), **normalize_module._LATIN_LETTERS}
+    assert len(letters) > 140
+    assert normalize("ѷ") == "" and to_ascii("ѷ") == "?"  # a mark on ѵ, a historic letter
+    for ch in letters.keys() - {"ѷ"}:
+        assert to_ascii(ch) == normalize(ch) != "", ch
+        assert to_ascii(f"b{ch}b") == normalize(f"b{ch}b"), ch
+        capital = ch.upper()
+        if len(capital) == 1 and capital != ch:
+            assert to_ascii(capital).lower() == normalize(ch) and to_ascii(capital)[0].isupper(), ch
+            assert to_ascii(f"B{capital}B") == normalize(ch).join("bb").upper(), ch
+
+
+def test_no_letter_is_lost_unseen():
+    """Of any script: what comes out is ASCII, and a letter leaves something."""
+    signs = {chr(code) for code in range(0x110000) if unicodedata.category(chr(code)) in ("Lm", "Lo", "Lu", "Ll")
+             and to_ascii(chr(code)) == ""}
+    # The apostrophes, ъ and ь, the signs of romanization, and the palochka and
+    # ҍ; and four that Unicode takes apart into one of those or a mark: U+0374,
+    # U+02E4, and the halfwidth marks U+FF9E and U+FF9F.
+    assert signs == set("ъьЪЬӀӏҌҍ") | {chr(0x0374), chr(0x02E4), chr(0xFF9E), chr(0xFF9F)} | {
+        ch for ch in set(APOSTROPHE_VARIANTS) | normalize_module._SIGNS if unicodedata.category(ch).startswith("L")
+    }
+    rng = random.Random(9)
+    for _ in range(2000):
+        text = "".join(chr(rng.choice((rng.randrange(0x20, 0x530), rng.randrange(0x20, 0x3000)))) for _ in range(12))
+        once = to_ascii(text)
+        assert once.isascii() and to_ascii(once) == once, text
 
 
 def test_the_result_is_ascii_on_every_golden_input():

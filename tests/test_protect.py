@@ -421,6 +421,10 @@ def test_unbalanced_braces_stay_fast():
         ("../shahar/ papkasi", "../shahar/"),
         ("~/hujjatlar/shahar.md", "~/hujjatlar/shahar.md"),
         ("C:\\Users\\shahar\\hisobot.docx", "C:\\Users\\shahar\\hisobot.docx"),
+        # A network path (0.12.0).
+        ("\\\\SERVER\\Papka\\fayl", "\\\\SERVER\\Papka\\fayl"),
+        ("Fayl «\\\\hisob-server.ichki\\Umumiy$\\shahar.docx», shu", "\\\\hisob-server.ichki\\Umumiy$\\shahar.docx"),
+        ("(\\\\?\\C:\\shahar).", "\\\\?\\C:\\shahar"),
         ("(/etc/hosts)", "/etc/hosts"),
         ("«/tmp/shahar»", "/tmp/shahar"),
         (NEW_INPUTS["c1160"], "hisobot_shahar.docx"),
@@ -434,7 +438,10 @@ def test_path(text, path):
 
 @pytest.mark.parametrize(
     "text",
-    [NEW_INPUTS["c1161"], "24/7", "va/yoki", "km/soat", "a / b", "hisobot.docs", "hisobot.pdfda", "/"],
+    [
+        NEW_INPUTS["c1161"], "24/7", "va/yoki", "km/soat", "a / b", "hisobot.docs", "hisobot.pdfda", "/",
+        "\\\\", "\\Papka\\fayl", "\\\\SERVER", "\\\\SERVER\\", "\\\\ SERVER\\Papka", "a\\\\SERVER\\Papka", "\\\\\\Papka",
+    ],
 )
 def test_not_a_path(text):
     assert protected(text) == []

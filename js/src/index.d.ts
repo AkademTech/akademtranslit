@@ -320,7 +320,10 @@ export declare function toCyrillic(
   options?: LexiconOption & FoldOption & SkipEnglishOption & DatesOption,
 ): string;
 
-/** Write text in ASCII, for names and logins (a project scheme, not a passport standard). */
+/**
+ * Write text in ASCII, for names and logins (a project scheme, not a passport
+ * standard). A letter of no table (Greek, Chinese...) becomes "?" (0.12.0).
+ */
 export declare function toAscii(text: string): string;
 
 /**
@@ -364,7 +367,11 @@ export declare function cyrillicLanguage(text: string): "uz" | "ru" | "mixed" | 
 /** Fold Cyrillic characters to Latin (lossy); everything else passes through. */
 export declare function foldCyrillic(text: string): string;
 
-/** Write each word with both Latin and Cyrillic letters in one of them. */
+/**
+ * Write each word with both Latin and Cyrillic letters in one of them; a
+ * technical abbreviation or a Roman numeral and its suffix (PDFга, IIIда) are
+ * two words for it (0.12.0).
+ */
 export declare function foldHomoglyphs(text: string): string;
 
 /** Where foldHomoglyphs() changes text: [start, stop, word], in code points. */

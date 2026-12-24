@@ -258,7 +258,7 @@ export const HOMOGLYPHS = pairs([
 // --- technical abbreviations ---------------------------------------------------
 
 /**
- * The abbreviations that conversion from Latin to Cyrillic keeps in Latin, in
+ * The abbreviations that conversion keeps as they are, in every direction, in
  * capitals only (0.12.0): see tables.py for what is in the list and what is not.
  */
 export const TECHNICAL_ABBREVIATIONS = freeze([
@@ -270,6 +270,15 @@ export const TECHNICAL_ABBREVIATIONS = freeze([
   "EPUB",
   "ISBN", "ISSN", "DOI", "ORCID",
   "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+]);
+
+/**
+ * The names that conversion keeps as they are (0.12.0), in this spelling only,
+ * alone or before an Uzbek suffix, which is converted: see tables.py.
+ */
+export const TECHNICAL_NAMES = freeze([
+  "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
+  "Bing",
 ]);
 
 // --- alphabets -----------------------------------------------------------------

@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "21a1fdcffd19068ad4a90e8eb76527e5dd96dfe36e2b491ec677658bb13ac8c7",
+ "inputs_sha256": "2e9bd013d137787a394441ae62009b356e1692a4978705adcd299bf916897b1f",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -1387,6 +1387,43 @@
    }
   },
   {
+   "id": "odp-classes",
+   "about": "the masters LibreOffice makes from a PPTX: frames and shapes with a class and no placeholder attribute",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.presentation"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:presentation><draw:page><draw:frame presentation:class=\"title\"><draw:text-box><text:p>Сув ҳавзаси</text:p></draw:text-box></draw:frame><draw:custom-shape presentation:class=\"subtitle\"><text:p>Ўзбекистон</text:p></draw:custom-shape></draw:page></office:presentation></office:body></office:document-content>"
+    ],
+    [
+     "styles.xml",
+     "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:master-styles><style:master-page><draw:frame presentation:class=\"title\"><draw:text-box><text:p>Сарлавҳа намунаси</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"outline\"><draw:text-box><text:p>Матн намунаси</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"text\"><draw:text-box><text:p>Иккинчи намуна</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"header\"><draw:text-box><text:p>Юқори сатр</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"footer\"><draw:text-box><text:p>Қуйи сатр</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"date-time\"><draw:text-box><text:p>24 декабрь</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"page-number\"><draw:text-box><text:p>Бет 1</text:p></draw:text-box></draw:frame><draw:custom-shape draw:name=\"Шакл\" presentation:class=\"subtitle\"><text:p>Кичик сарлавҳа намунаси</text:p></draw:custom-shape><draw:custom-shape><text:p>Ширкат номи</text:p></draw:custom-shape><presentation:notes><draw:frame presentation:class=\"notes\"><draw:text-box><text:p>Изоҳ намунаси</text:p></draw:text-box></draw:frame></presentation:notes></style:master-page></office:master-styles></office:document-styles>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "odp",
+    "parts": [
+     "content.xml",
+     "styles.xml"
+    ],
+    "paragraphs": 7,
+    "words": 11,
+    "changed": 11,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:presentation><draw:page><draw:frame presentation:class=\"title\"><draw:text-box><text:p>Suv havzasi</text:p></draw:text-box></draw:frame><draw:custom-shape presentation:class=\"subtitle\"><text:p>Özbekiston</text:p></draw:custom-shape></draw:page></office:presentation></office:body></office:document-content>",
+    "styles.xml": "<office:document-styles xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:master-styles><style:master-page><draw:frame presentation:class=\"title\"><draw:text-box><text:p>Сарлавҳа намунаси</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"outline\"><draw:text-box><text:p>Матн намунаси</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"text\"><draw:text-box><text:p>Иккинчи намуна</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"header\"><draw:text-box><text:p>Yuqori satr</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"footer\"><draw:text-box><text:p>Quyi satr</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"date-time\"><draw:text-box><text:p>24-dekabr</text:p></draw:text-box></draw:frame><draw:frame presentation:class=\"page-number\"><draw:text-box><text:p>Bet 1</text:p></draw:text-box></draw:frame><draw:custom-shape draw:name=\"Шакл\" presentation:class=\"subtitle\"><text:p>Кичик сарлавҳа намунаси</text:p></draw:custom-shape><draw:custom-shape><text:p>Şirkat nomi</text:p></draw:custom-shape><presentation:notes><draw:frame presentation:class=\"notes\"><draw:text-box><text:p>Изоҳ намунаси</text:p></draw:text-box></draw:frame></presentation:notes></style:master-page></office:master-styles></office:document-styles>"
+   }
+  },
+  {
    "id": "bad-doctype",
    "about": "a declaration in a part",
    "parts": [
@@ -2591,6 +2628,55 @@
     "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
     "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"1\"><c r=\"B1\"><f>COUNTIF(A:A,\"Тошкент\")+COUNTIF(A:A,\"PDF\")</f><v>2</v></c></row><row r=\"2\"><c r=\"B2\"><f>TEXT(A1,\"dd.mm.yyyy\")&amp;\"yil\"</f><v>0</v></c></row></sheetData></worksheet>",
     "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"5\" uniqueCount=\"5\"><si><t>Тошкент</t></si><si><t>PDFга</t></si><si><t>А_x005F_x0042_ шаҳар</t></si><si><r><t xml:space=\"preserve\">1991 </t></r><r><rPr><b/></rPr><t>йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил</t></r></si></sst>"
+   }
+  },
+  {
+   "id": "xlsx-spaces",
+   "about": "a text that gets a space at an edge or at both, with every state of xml:space",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\" t=\"s\"><v>3</v></c></row><row r=\"5\"><c r=\"A5\" t=\"s\"><v>4</v></c></row><row r=\"6\"><c r=\"A6\" t=\"s\"><v>5</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><r><t>1991</t></r><r><t>-yil katta shahar bor edi, 1991-</t></r><r><t>yil</t></r></si><si><r><t>1991</t></r><r><t>-yil 1992-</t></r><r><t>yil</t></r><r><t>, 1993</t></r><r><t>-yil</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"default\">-yil 1992-</t></r><r><t>yil</t></r></si><si><r><t>1991</t></r><r><t  xml:space = '' >-yil</t></r></si><si><r><t>1991</t></r><r><t><!-- a -->-yil<![CDATA[ 1992-]]></t></r><r><t>yil</t></r></si><si><r><t>1991</t></r><r><t>&#45;yil shahar<!-- a --> 1992&#x2D;</t></r><r><t>yil</t></r></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {},
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 5,
+    "words": 15,
+    "changed": 15,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Varaq"
+     }
+    ]
+   },
+   "changed": {
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил катта шаҳар бор эди, 1991 </t></r><r><t>йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил 1992 </t></r><r><t>йил</t></r><r><t>, 1993</t></r><r><t xml:space=\"preserve\"> йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил 1992 </t></r><r><t>йил</t></r></si><si><r><t>1991</t></r><r><t  xml:space = 'preserve' > йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"><!-- a --> йил<![CDATA[ 1992 ]]></t></r><r><t>йил</t></r></si><si><r><t>1991</t></r><r><t xml:space=\"preserve\"> йил шаҳар<!-- a --> 1992 </t></r><r><t>йил</t></r></si></sst>"
    }
   },
   {

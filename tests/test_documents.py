@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import page_samples  # noqa: E402
 import workbook_samples  # noqa: E402
-from document_samples import MC, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
+from document_samples import MC, ODF, SAMPLES, A, C, P, W, alternate, ap, docx, odf, ooxml, p, runs, shape, slide  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 BY_ID = {sample.id: sample for sample in SAMPLES}
@@ -305,6 +305,33 @@ def test_the_prompts_of_an_odp():
         assert text in styles, text
     assert "<text:p>Suv havzasi</text:p>" in part(result, "content.xml")
     assert result.report["words"] == result.report["changed"] == 7 and result.report["paragraphs"] == 4
+
+
+def test_the_prompts_of_an_odp_by_the_class():
+    """The masters LibreOffice writes for a PPTX: a frame or a shape has a
+    class and no ``presentation:placeholder``. A header, a footer, a date and
+    a page number have a class too, and their text is shown on the slides."""
+    result = converted(BY_ID["odp-classes"])
+    styles = part(result, "styles.xml")
+    assert texts(styles, "text:p") == [
+        "Сарлавҳа намунаси", "Матн намунаси", "Иккинчи намуна", "Yuqori satr", "Quyi satr", "24-dekabr", "Bet 1",
+        "Кичик сарлавҳа намунаси", "Şirkat nomi", "Изоҳ намунаси",
+    ]
+    assert 'draw:name="Шакл"' in styles
+    # On a slide, the text of a frame with a class is the user's.
+    assert texts(part(result, "content.xml"), "text:p") == ["Suv havzasi", "Özbekiston"]
+    assert result.report["paragraphs"] == 7
+    # The attribute and the class together, each way.
+    frame = '<draw:frame {}><draw:text-box><text:p>Сув</text:p></draw:text-box></draw:frame>'.format
+    for attributes, prompt in (
+        ('presentation:class="title"', True), ('presentation:class="title" presentation:placeholder="true"', True),
+        ('presentation:class="title" presentation:placeholder="false"', True), ('presentation:placeholder="true"', True),
+        ('presentation:placeholder="false"', False), ("", False), ('presentation:class="footer"', False),
+        ('presentation:class="footer" presentation:placeholder="true"', False), ('draw:class="title"', False),
+    ):
+        data = packed(odf("presentation", "", ("styles.xml", f"<office:document-styles {ODF}><office:master-styles><style:master-page>"
+                                               f"{frame(attributes)}</style:master-page></office:master-styles></office:document-styles>")))
+        assert texts(part(convert_document(data), "styles.xml"), "text:p") == ["Сув" if prompt else "Suv"], attributes
 
 
 def test_fields():

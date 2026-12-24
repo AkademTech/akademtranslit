@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-migration/1",
  "library_version": "0.12.0",
  "rules_version": "uz-2026-alphabet+project-2026.12.7",
- "inputs_sha256": "9d6a26744b25032bfa69c3721450b88b503025e472343879067068f28976d68d",
+ "inputs_sha256": "14181c1f06a306c2814cf2b5cf973d287c4b6233c15dea81cd03b77a499ac6fe",
  "made_by": "js/tools/make-fixtures.py",
  "results": {
   "c0001": {
@@ -39589,21 +39589,21 @@
   "c1378": {
    "protect": {
     "words": 24,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.7",
     "check": [],
-    "result": "HTTP HTTPS FTP SFTP SŞ SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
+    "result": "HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
    },
    "no_protect": {
     "words": 24,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2026.12.7",
     "check": [],
-    "result": "HTTP HTTPS FTP SFTP SŞ SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
+    "result": "HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS"
    }
   },
   "c1379": {
@@ -39747,7 +39747,7 @@
       "PNGʻga"
      ]
     ],
-    "result": "PDFʼga, DOCXʼni, PNĞga"
+    "result": "PDFʼga, DOCXʼni, PNGʼga"
    },
    "no_protect": {
     "words": 3,
@@ -39769,7 +39769,7 @@
       "PNGʻga"
      ]
     ],
-    "result": "PDFʼga, DOCXʼni, PNĞga"
+    "result": "PDFʼga, DOCXʼni, PNGʼga"
    }
   },
   "c1386": {
@@ -39949,14 +39949,14 @@
      [
       0,
       5,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "PDFga"
      ],
      [
       7,
       13,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "HTMLni"
      ],
      [
       14,
@@ -39983,14 +39983,14 @@
      [
       0,
       5,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "PDFga"
      ],
      [
       7,
       13,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "HTMLni"
      ],
      [
       14,
@@ -40107,8 +40107,8 @@
      [
       30,
       35,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "USBga"
      ],
      [
       36,
@@ -40147,8 +40147,8 @@
      [
       30,
       35,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "USBga"
      ],
      [
       36,
@@ -40178,6 +40178,538 @@
     "rules_version": "uz-2026-alphabet+project-2026.12.7",
     "check": [],
     "result": "‘PNG’ va 'JPG' fayllar"
+   }
+  },
+  "c1397": {
+   "protect": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "SSH orqali ulaniş, SSHga, SSHNING"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "SSH orqali ulaniş, SSHga, SSHNING"
+   }
+  },
+  "c1398": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      11,
+      17,
+      "latin-2026-word",
+      "ulanish"
+     ],
+     [
+      27,
+      31,
+      "latin-2026-word",
+      "shifr"
+     ]
+    ],
+    "result": "SSH orqali ulaniş, SSHdagi şifr"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      11,
+      17,
+      "latin-2026-word",
+      "ulanish"
+     ],
+     [
+      27,
+      31,
+      "latin-2026-word",
+      "shifr"
+     ]
+    ],
+    "result": "SSH orqali ulaniş, SSHdagi şifr"
+   }
+  },
+  "c1399": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      3,
+      "cyrillic-word",
+      "PDF"
+     ],
+     [
+      4,
+      6,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      7,
+      10,
+      "cyrillic-word",
+      "TSP"
+     ],
+     [
+      11,
+      13,
+      "cyrillic-word",
+      "IP"
+     ]
+    ],
+    "result": "ПДФ ва ТСП/ИП"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      3,
+      "cyrillic-word",
+      "PDF"
+     ],
+     [
+      4,
+      6,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      7,
+      10,
+      "cyrillic-word",
+      "TSP"
+     ],
+     [
+      11,
+      13,
+      "cyrillic-word",
+      "IP"
+     ]
+    ],
+    "result": "ПДФ ва ТСП/ИП"
+   }
+  },
+  "c1400": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "PPTning"
+     ],
+     [
+      9,
+      14,
+      "cyrillic-word",
+      "PHPda"
+     ],
+     [
+      16,
+      21,
+      "cyrillic-word",
+      "SSHga"
+     ],
+     [
+      23,
+      30,
+      "cyrillic-word",
+      "CSSNING"
+     ]
+    ],
+    "result": "PPTнинг, PHPда, SSHга, CSSНИНГ"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      7,
+      "cyrillic-word",
+      "PPTning"
+     ],
+     [
+      9,
+      14,
+      "cyrillic-word",
+      "PHPda"
+     ],
+     [
+      16,
+      21,
+      "cyrillic-word",
+      "SSHga"
+     ],
+     [
+      23,
+      30,
+      "cyrillic-word",
+      "CSSNING"
+     ]
+    ],
+    "result": "PPTнинг, PHPда, SSHга, CSSНИНГ"
+   }
+  },
+  "c1401": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "XXIda"
+     ],
+     [
+      7,
+      14,
+      "cyrillic-word",
+      "IIIning"
+     ],
+     [
+      15,
+      17,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      22,
+      26,
+      "cyrillic-word",
+      "dagi"
+     ]
+    ],
+    "result": "XXIда, IIIнинг ва SpO2даги"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      5,
+      "cyrillic-word",
+      "XXIda"
+     ],
+     [
+      7,
+      14,
+      "cyrillic-word",
+      "IIIning"
+     ],
+     [
+      15,
+      17,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      22,
+      26,
+      "cyrillic-word",
+      "dagi"
+     ]
+    ],
+    "result": "XXIда, IIIнинг ва SpO2даги"
+   }
+  },
+  "c1402": {
+   "protect": {
+    "words": 9,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT"
+   },
+   "no_protect": {
+    "words": 9,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "TCP/IPda, PDF/X, USB-A, TCP/IP/IT"
+   }
+  },
+  "c1403": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      4,
+      10,
+      "cyrillic-word",
+      "IPning"
+     ],
+     [
+      17,
+      24,
+      "cyrillic-word",
+      "nusxasi"
+     ]
+    ],
+    "result": "TCP/IPнинг PDF/A нусхаси"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      4,
+      10,
+      "cyrillic-word",
+      "IPning"
+     ],
+     [
+      17,
+      24,
+      "cyrillic-word",
+      "nusxasi"
+     ]
+    ],
+    "result": "TCP/IPнинг PDF/A нусхаси"
+   }
+  },
+  "c1404": {
+   "protect": {
+    "words": 6,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "PDF-FAYL, PDF-fayl, PDF/Ada"
+   },
+   "no_protect": {
+    "words": 6,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "PDF-FAYL, PDF-fayl, PDF/Ada"
+   }
+  },
+  "c1405": {
+   "protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 1,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Wi-Fi, Wi-Fida, WiFida, WI-FI"
+   },
+   "no_protect": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Wi-Fi, Wi-Fida, WiFida, WI-FI"
+   }
+  },
+  "c1406": {
+   "protect": {
+    "words": 9,
+    "changed": 0,
+    "protected": 2,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing"
+   },
+   "no_protect": {
+    "words": 11,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing"
+   }
+  },
+  "c1407": {
+   "protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 1,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Googleda, GitHubga, Zoomning, Skypeʼni"
+   },
+   "no_protect": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Googleda, GitHubga, Zoomning, Skypeʼni"
+   }
+  },
+  "c1408": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "Googleda"
+     ],
+     [
+      13,
+      19,
+      "cyrillic-word",
+      "Fining"
+     ],
+     [
+      20,
+      22,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      23,
+      33,
+      "cyrillic-word",
+      "LinkedInga"
+     ]
+    ],
+    "result": "Googleда, Wi-Fiнинг ва LinkedInга"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [
+     [
+      0,
+      8,
+      "cyrillic-word",
+      "Googleda"
+     ],
+     [
+      13,
+      19,
+      "cyrillic-word",
+      "Fining"
+     ],
+     [
+      20,
+      22,
+      "cyrillic-word",
+      "va"
+     ],
+     [
+      23,
+      33,
+      "cyrillic-word",
+      "LinkedInga"
+     ]
+    ],
+    "result": "Googleда, Wi-Fiнинг ва LinkedInга"
+   }
+  },
+  "c1409": {
+   "protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "google, Bingo, Zoomer, Telegram, Instagram"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "google, Bingo, Zoomer, Telegram, Instagram"
+   }
+  },
+  "c1410": {
+   "protect": {
+    "words": 2,
+    "changed": 0,
+    "protected": 1,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Fayl \\\\SERVER\\Papka\\hisobot da"
+   },
+   "no_protect": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.7",
+    "check": [],
+    "result": "Fayl \\\\SERVER\\Papka\\hisobot da"
    }
   }
  }

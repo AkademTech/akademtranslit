@@ -20,7 +20,7 @@ from xml.etree import ElementTree
 
 import pytest
 
-from akademtranslit import documents
+from akademtranslit import convert, documents
 from akademtranslit.documents import DocumentError, convert_document
 from akademtranslit.parts import _Part
 
@@ -175,6 +175,66 @@ def test_every_form_is_made():
     assert {name: len(found) >= 5 for name, found in forms.items()} == dict.fromkeys(program_workbooks.PROGRAMS, True), forms
 
 
+# --- xml:space: a text that gets a space at an edge --------------------------------------------------------------
+
+
+def runs_of(parts) -> str:
+    return "".join(f"<r><t{space}>{text}</t></r>" for space, text in parts)
+
+
+def strings(runs: str, target: str = "cyrillic") -> list:
+    """The runs of the one shared string after conversion: ``(attributes, text)``."""
+    parts = xlsx(workbook("Varaq"), [sheet(cells(0))], shared(runs))
+    result, _ = check(parts, target, runs)
+    root = ElementTree.fromstring(unpacked(result.data)["xl/sharedStrings.xml"])
+    return [(item.attrib, item.text or "") for item in root.iter(MAIN + "t")]
+
+
+@pytest.mark.parametrize("space", ["", ' xml:space="default"', " xml:space='default'", ' xml:space=""', '  xml:space = "preseve" ', ' a="1" xml:space="default" b="2"'])
+def test_a_space_at_the_edge_of_a_text(space):
+    """``1991-yil`` in three runs: the middle one gets a space, and
+    ``xml:space="preserve"`` once, in place of the value it has. It was
+    written a second time after another value, and where both edges of a text
+    got a space: Excel does not open such a workbook."""
+    more = {"a": "1", "b": "2"} if "a=" in space else {}
+    for text, expected in (("-yil", " йил"), ("-yil 1992-", " йил 1992 "), ("-yil katta shahar bor edi, 1992-", " йил катта шаҳар бор эди, 1992 ")):
+        found = strings(runs_of([("", "1991"), (space, text), ("", "yil")]))
+        assert found == [({}, "1991"), ({SPACE: "preserve", **more}, expected), ({}, "йил")]
+    # A text that gets no space keeps what it has.
+    assert strings(runs_of([("", "1991-"), (space, "yil")]))[0] == ({SPACE: "preserve"}, "1991 ")
+
+
+def test_spaces_at_random():
+    """Runs cut anywhere in dates and words: the texts join to the conversion
+    of the whole, and one with a new space at an edge has the attribute."""
+    rng = random.Random("0120b spaces")
+    marked = 0
+    for _ in range(800):
+        whole = " ".join(rng.choice(("1991-yil", "22-dekabr", "2026-yil 1-yanvar", "shahar", "katta", "5-bob,")) for _ in range(rng.randrange(1, 6)))
+        cuts = sorted({0, len(whole), *(rng.randrange(len(whole)) for _ in range(rng.randrange(6)))})
+        parts = [(rng.choice(("", "", ' xml:space="preserve"', ' xml:space="default"')), whole[a:b]) for a, b in zip(cuts, cuts[1:])]
+        found = strings(runs_of(parts))
+        assert "".join(text for _, text in found) == convert(whole, target="cyrillic"), parts
+        for (_, old), (attributes, new) in zip(parts, found):
+            if (new[:1] == " ") > (old[:1] == " ") or (new[-1:] == " ") > (old[-1:] == " "):
+                assert attributes == {SPACE: "preserve"}, parts
+                marked += 1
+    assert marked > 150
+
+
+def test_an_attribute_twice_is_not_written(monkeypatch):
+    """The part read again has every attribute once: it was not looked at."""
+    parts = xlsx(workbook("Varaq"), [sheet(cells(0))], shared("shahar"))
+    result = _Part.result
+    for broken in ('<a b="1" b="1"/>', "<a><c b='1' d='2' b = '3'></c></a>", '<a b="1" c/>', "<a b=1/>"):
+        monkeypatch.setattr(_Part, "result", lambda part, broken=broken: broken)
+        with pytest.raises(DocumentError) as error:
+            convert_document(zipped(parts), target="cyrillic")
+        assert error.value.code == "damaged"
+    monkeypatch.setattr(_Part, "result", result)
+    assert convert_document(zipped(parts), target="cyrillic").report["changed"] == 1
+
+
 # --- changed at random ------------------------------------------------------------------------------------------
 
 PIECES = (
@@ -197,7 +257,10 @@ def test_only_a_document_error_gets_out_and_what_is_written_can_be_read():
         source, parts = sources[turn % len(sources)]
         parts = list(parts)
         for _ in range(rng.choice((0, 1, 1, 1, 2))):
-            n = rng.choice([n for n, (name, data) in enumerate(parts) if isinstance(data, str) and data and name != "mimetype"])
+            texts = [n for n, (name, data) in enumerate(parts) if isinstance(data, str) and data and name != "mimetype"]
+            if not texts:  # the only one is empty by now
+                break
+            n = rng.choice(texts)
             name, text = parts[n]
             action = rng.randrange(5)
             if action < 2:  # a whole element, or a tag: moved, doubled or taken out

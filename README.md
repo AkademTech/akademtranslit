@@ -107,7 +107,7 @@ So one foreign word does not turn a 1995 text into 2026, and the words of a
 A Latin word in Cyrillic text is converted when it shows its orthography. A
 text is mostly Cyrillic when it has a Cyrillic word and no more Latin words
 than Cyrillic ones; converted to Cyrillic, it keeps the Latin words that show
-nothing as they are, so names such as Google stay:
+nothing as they are, so a name such as Telegram stays:
 
 ```python
 >>> to_cyrillic("Тошкент ŞAHAR")
@@ -156,7 +156,7 @@ the text around them:
 | `doi` | `10.`, 4–9 digits, `/` and the rest up to a space, with `doi:` if it is there | `doi:10.1234/chashma.2026.01` |
 | `markup` | tags, comments and entities; the text between tags is converted | `<b>`, `<a href="…">`, `&nbsp;` |
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
-| `path` | `/`, `./`, `../`, `~/` or `C:\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `hisobot.docx` |
+| `path` | `/`, `./`, `../`, `~/`, `C:\` or (0.12.0) `\\server\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `\\SERVER\Papka\fayl`, `hisobot.docx` |
 | `term` | a string you name, exactly, as a whole word or before an Uzbek suffix (with `case_insensitive=True` also in any other case, but then as a whole word only); not after a letter and `ʻ` or `ʼ` | `Protect(terms=("AslMatn",))` |
 | `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after a digit or two capitals is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
@@ -199,11 +199,13 @@ Uzbek part:
 Any other token is whole, as before 0.5.0: where a token ends in a
 lowercase letter, or in one capital after a lowercase letter, its end
 cannot be told from a suffix. `eLearning` and `eKundalik` are names, not
-`eLearn` + `ing` and `eKunda` + `lik`:
+`eLearn` + `ing` and `eKunda` + `lik`. Only `WiFi`, `GitHub` and `LinkedIn`,
+which the library knows (0.12.0; see "Technical abbreviations and names"
+below), take a suffix:
 
 ```python
 >>> to_cyrillic("eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida")
-'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida'
+'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFiда'
 >>> to_cyrillic("WiFi, HbA1c, SpO2'da")
 "WiFi, HbA1c, SpO2'da"
 
@@ -219,9 +221,9 @@ suffix only through a term:
 ```python
 >>> to_cyrillic("NIHSSga")
 'НИҲССга'
->>> to_cyrillic("NIHSSga, mmHgga, WiFida, AslMatnning",
-...             protect=Protect(terms=("NIHSS", "mmHg", "WiFi", "AslMatn")))
-'NIHSSга, mmHgга, WiFiда, AslMatnнинг'
+>>> to_cyrillic("NIHSSga, mmHgga, iPhoneda, AslMatnning",
+...             protect=Protect(terms=("NIHSS", "mmHg", "iPhone", "AslMatn")))
+'NIHSSга, mmHgга, iPhoneда, AslMatnнинг'
 
 ```
 
@@ -249,14 +251,16 @@ Its suffix is converted only with a term: `to_cyrillic("Facebookda",
 protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
 unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 
-**Technical abbreviations** (0.12.0). From Latin to Cyrillic, the names of
-file formats, protocols, hardware and identifiers of a closed list of 73
-stay in Latin, and the suffix after one is converted (0.11.0: `ПДФга`,
+**Technical abbreviations and names** (0.12.0). The names of file formats,
+protocols, hardware and identifiers of a closed list of 73 stay as they are in
+every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
 `ҲТМЛ`, `ХЛСХ`, but `DOCXga`):
 
 ```python
 >>> to_cyrillic("PDFga, HTML va XLSX, USB-kabel, DOCXda, PDF'ni")
 'PDFга, HTML ва XLSX, USB-кабель, DOCXда, PDFʼни'
+>>> to_latin("SSHda PDFга, TCP/IPнинг")
+'SSHda PDFga, TCP/IPning'
 >>> to_cyrillic("SMS, SIM, ID, MCHJ, BMT")
 'СМС, СИМ, ИД, МЧЖ, БМТ'
 
@@ -265,17 +269,37 @@ stay in Latin, and the suffix after one is converted (0.11.0: `ПДФга`,
 The list is `TECHNICAL_ABBREVIATIONS` in `tables.py`. It is read in capitals
 only (`pdf` gives `пдф`). An abbreviation whose Cyrillic form is in wide use
 too is not in it (`SMS SIM ATM POS ISO LED QR IP IT TV ID PIN`), nor are
-Uzbek ones, so `TCP/IP` gives `TCP/ИП`; keep another with
-`Protect(terms=...)`. No other direction reads it: `SSH` from the 1995
-alphabet to that of 2026 is `SŞ`, as any `SH`. In a heading in capitals `ROM`
-is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
+Uzbek ones; keep another with `Protect(terms=...)`. In a heading in capitals
+`ROM` is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
 
-A word such as `PDFга` is in two alphabets, and two functions see it so.
-`validate(text, "cyrillic")` calls it `mixed-script`, as it does `IIIда`, with
-no suggestion. `fold=True`, on the way back to Latin, takes an abbreviation
-whose letters all look like Cyrillic ones for a Cyrillic word when the suffix
-is longer: with `-нинг` 7 of the 73 are spoiled (`API BMP CSS PHP PPT SSH TCP`;
-`PPTнинг` gives `RRTning`), as in 0.11.0. Without `fold` all 73 come back.
+After an abbreviation of the list and `/` or a hyphen, one more part of up to
+four Latin capitals stays too, also before a suffix if it has two or more. Any
+other part is converted, so an Uzbek word of four capitals there is the price
+of it: `PDF-FAYL` stays.
+
+```python
+>>> to_cyrillic("TCP/IPda, PDF/A, USB-A, PDF-fayl")
+'TCP/IPда, PDF/A, USB-A, PDF-файл'
+
+```
+
+Thirteen names stay as well, in exactly this spelling, and a suffix after one
+is converted: `Wi-Fi WiFi Bluetooth Google Gmail Yahoo Skype Zoom GitHub
+LinkedIn Apple Adobe Bing` (`TECHNICAL_NAMES`). The rules give no word for
+them (`Гоогле`). `Telegram` and `Instagram`, which Cyrillic writes in its own
+letters, are not in the list:
+
+```python
+>>> to_cyrillic("Google, Googleda, Wi-Fida, GitHubning, Telegram, google")
+'Google, Googleда, Wi-Fiда, GitHubнинг, Телеграм, гоогле'
+
+```
+
+A word such as `PDFга`, with one of these or a Roman numeral (`IIIда`) and a
+Cyrillic suffix, is in two alphabets on purpose. `validate` and
+`migration_report` check the suffix only, so what the library writes passes its
+own check, and `fold=True` replaces no letter of the two unless one of them has
+letters of both alphabets itself. `script_spans` still calls the word `mixed`.
 
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
@@ -358,7 +382,8 @@ by a dictionary:
   like a token and is left unconverted.
 - A token that ends in a lowercase letter, or in one capital after a
   lowercase letter, keeps an Uzbek suffix after it unconverted, as before
-  0.5.0: `iPhoneni`, `PhDga`. Name the token as a term,
+  0.5.0: `iPhoneni`, `PhDga` (but `WiFi`, `GitHub` and `LinkedIn` do not, since
+  0.12.0). Name the token as a term,
   `Protect(terms=("iPhone",))`, to have the suffix converted: `iPhoneни`.
 
 ### Name the orthography with a language tag
@@ -464,8 +489,24 @@ spans, so `McDonald` keeps its case. Then it writes `oʻ` and `gʻ` as `o` and
 `g`, and any `ş ç ğ ö` still there as `sh ch g o`; a capital `Ş` or `Ç` is
 `SH` or `CH` when the character before or after it is a capital, `Sh` or `Ch`
 otherwise. It removes the tutuq belgisi and the other apostrophe marks, takes
-the accents off other letters (`é` → `e`), and removes whatever is still not
-ASCII. Case, spaces, digits and ASCII punctuation stay. A date that Latin
+the accents off other letters (`é` → `e`), and writes the letters that Uzbek
+does not have as the key of `normalize` does (0.12.0; see "Build a cross-script
+search key"): those of Karakalpak, Kazakh, Turkish, Polish and others. A letter
+that no table has, of Greek or Chinese for example, becomes `?`, one for each,
+so a name that lost letters shows it: look for `?` in the result before you
+use it as a login or a file name. Before 0.12.0 both kinds were removed without
+a sign (`Nkis`, `rgench`):
+
+```python
+>>> to_ascii("Нөкис"), to_ascii("Үргенч"), to_ascii("Łódź")
+('Nokis', 'Urgench', 'Lodz')
+>>> to_ascii("Ελένη Каримова")
+'????? Karimova'
+
+```
+
+A sign that is not ASCII, such as `«` or `—`, is removed as before. Case,
+spaces, digits and ASCII punctuation stay. A date that Latin
 writes with U+2011 NON-BREAKING HYPHEN (from U+00A0 NO-BREAK SPACE in
 Cyrillic; see "Dates and month names") keeps a plain hyphen, from 0.3.2, and
 U+00A0 is a space:
@@ -872,7 +913,7 @@ keeps its compressed bytes. The tests check it on every sample.
 | XLSX, ODS | the texts of cells; comments; shapes and charts; headers and footers; messages of data validation; and what looks for the text of a cell (see "Workbooks" below) |
 | EPUB, HTML | the text of the pages, and the values that are read out or shown; the contents, the title and the description of the book (see "Books and web pages" below) |
 | SRT, WebVTT, PO, JSON | the text of the subtitles, the translations, the values (see "Subtitles and translations" below) |
-| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0) |
+| ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0): the frames and shapes there with a class such as `title` or `outline`, while the text of a header, a footer, a date and a page number is converted |
 | all but EPUB and the text files | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
@@ -1082,8 +1123,8 @@ a code.
 | --- | --- | --- | --- |
 | `invisible` | all | a run of the characters `strip_invisible` removes (soft hyphen, zero-width space, …) | `""` |
 | `decomposed` | all | text that NFC writes differently: mostly a letter and the combining marks after it (`O` and U+0308); rarely, in Latin text, a word with a compatibility character, such as U+212A KELVIN SIGN for `K` | the NFC form: `Ö`, or the word |
-| `mixed-script` | all | a word with Cyrillic and Latin letters | the word after `fold_homoglyphs`, or `None` when that leaves it as it is |
-| `cyrillic-word` | Latin | a Cyrillic word | the word converted |
+| `mixed-script` | all | a word with Cyrillic and Latin letters, but not a Roman numeral, a technical abbreviation or a name of the lists with a Cyrillic suffix (`IIIда`, `PDFга`; since 0.12.0) | the word after `fold_homoglyphs`, or `None` when that leaves it as it is |
+| `cyrillic-word` | Latin | a Cyrillic word, or a Cyrillic suffix after one of those (`PDFга`) | the word converted |
 | `latin-1995-word` | Cyrillic, 2026 | `oʻ` or `gʻ`; in 2026 text also `sʼh` | the word converted |
 | `latin-2026-word` | Cyrillic, 1995 | `ş ç ğ ö`; in Cyrillic text also their other forms | the word converted |
 | `look-alike` | Latin | o with breve, acute or tilde, g with macron or acute, in place of `ö`/`oʻ` and `ğ`/`gʻ` | the word with `ö ğ` (2026) or `oʻ gʻ` (1995) |
@@ -1290,7 +1331,8 @@ it yours as a `WordList`.
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
   not one with a Cyrillic or a 2026 letter, a digit beside it, or a letter
   Uzbek does not have (`c`, `w`, `ó`, as conversion reads them), and not
-  one the list knows. It tries one or two fixes -- `ye` (`e` after
+  one the list knows; nor one more than 40 characters longer than the longest
+  word of the list (0.12.0), the room for its suffixes. It tries one or two fixes -- `ye` (`e` after
   `a e i o u`), `ts` (`s` after a vowel, not the `s` of `sh`), `tutuq` (`ʼ`
   between a vowel and a consonant, not `y`, not beside `oʻ`, `gʻ` or another
   mark, only in a word of `tutuq_min_length` letters or more) -- and
@@ -2226,8 +2268,12 @@ Each is a choice, not an accident; the tests hold the library to it.
   found with a mark after it). Whether the Cyrillic text should keep the
   mark or drop it is an open question; until it is settled, keep such a
   word as it is written with `Protect(terms=...)`. After a technical
-  abbreviation, which stays in Latin (0.12.0), the mark stays: `PDF'ga` →
-  `PDFʼга`.
+  abbreviation or name, which stays in Latin (0.12.0), the mark stays: `PDF'ga`
+  → `PDFʼга`.
+- **A part beside a technical abbreviation.** The rule sees capitals, not
+  words: `PDF-FAYL` stays, though `FAYL` is Uzbek, and `PDF/A-2b` gives
+  `PDF/A-2б`, since it keeps one part and no more. `Google` and the other names
+  are read in their own spelling only: `GOOGLE` gives `ГООГЛЕ`.
 - **`e-` and a hyphen.** `e-pochta` and `e-hukumat` give `е-почта` and
   `е-ҳукумат`: the prefix is the Cyrillic `е` with its hyphen, as official
   texts write it. This is on purpose.
@@ -2279,8 +2325,8 @@ with the table of stems, `2026.12`, 0.4.1 `2026.12.2`, 0.5.0 `2026.12.3`,
 quote that closes a word after `o` or `g` and the official names,
 `2026.12.5`, 0.9.0, with 20 more official names, the closing mark in
 Cyrillic, the quote that pairs on its line and the foreign words of
-`latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations that
-stay in Latin, is `2026.12.7`. A release that changes none of
+`latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
+names that stay as they are, is `2026.12.7`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

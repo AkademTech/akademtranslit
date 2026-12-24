@@ -277,12 +277,12 @@ export const AS_IS = 0;
 export const AS_TEXT = 1;
 export const AS_VALUE = 2;
 
-// What a program does with a space at the edge of a text: keeps it; drops it, and
-// a new one is written as a no-break space (Word); drops it, and the text gets
-// xml:space="preserve" (Excel, where a formula may look for the text).
+// What a program does with a space at the edge of a text: keeps it; or drops it, and
+// a new one is written as a no-break space (Word). A greater number: drops it, and
+// the start tag that ends there gets xml:space="preserve" (Excel, where a formula
+// may look for the text).
 export const KEEPS = 0;
 const STRIPS = 1;
-export const PRESERVES = 2;
 
 /**
  * The texts of a paragraph, or of anything else converted on its own, as
@@ -308,6 +308,7 @@ export class Part {
     this.saved = [];
     this.mode = null;
     this.strips = KEEPS;
+    this.preserved = 0; // the last start tag that got xml:space, where it ends
     this.fields = [];
     this.shapes = [];
     this.hidden = 0; // in a field that is kept, or in a prompt
@@ -318,6 +319,7 @@ export class Part {
     this.at = 0; // where the element that ends now ends
     this.sheet = null; // of a workbook, see spreadsheets.js
     this.declared = false; // whether a <!DOCTYPE is passed over
+    this.strict = false; // whether the attributes of every tag are read
     this.changes = [];
     this.tags = [];
     this.found = new Map();
@@ -352,6 +354,12 @@ export class Part {
       if (!opened.length) {
         if (root) throw new MarkupError("more than one root element");
         root = true;
+      }
+      if (this.strict && this.has("=", start, end)) {
+        const found = attributes(text, start, end);
+        if (found.length > 1 && new Set(found.map(([attribute]) => attribute)).size < found.length) {
+          throw new MarkupError("an attribute twice");
+        }
       }
       const before = this.has("xmlns", start, end) ? names.declare(text, start, end) : null;
       const known = names.name(name);
@@ -456,11 +464,12 @@ export class Part {
 
   /** ``written`` for ``old``, the units ``start`` to ``end`` of a text. */
   change({ at, places, form, strips, size }, start, end, written, old) {
-    if (strips === PRESERVES) {
+    if (strips > STRIPS) {
       const first = start === 0 && written.startsWith(" ") && !old.startsWith(" ");
       const lost = first || (end === size && written.endsWith(" ") && !old.endsWith(" "));
-      if (lost && this.text[at - 1] === ">" && !this.changes.slice(-2).some(([a, b]) => a === at - 1 && b === at - 1)) {
-        this.changes.push([at - 1, at - 1, ' xml:space="preserve"']);
+      if (lost && this.preserved !== strips) {
+        this.preserved = strips;
+        this.changes.push(this.preserving(strips));
       }
     } else if (strips) {
       // Word drops a space at the edge of this text; see documents.py.
@@ -469,6 +478,15 @@ export class Part {
     }
     if (places !== null) [start, end] = [places[start], places[end]];
     this.changes.push([at + start, at + end, this.written(written, form)]);
+  }
+
+  /**
+   * The change that gives the start tag before ``end`` an
+   * xml:space="preserve": in place of the value it has, if any.
+   */
+  preserving(end) {
+    const found = attributes(this.text, this.text.lastIndexOf("<", end - 1), end).find(([name]) => name === "xml:space");
+    return found ? [found[1], found[2], "preserve"] : [end - 1, end - 1, ' xml:space="preserve"'];
   }
 
   /** ``text`` with the escapes that its place needs. */
@@ -787,13 +805,29 @@ function endObject(part) {
 
 export const odfParagraph = (part) => (part.hidden ? null : textBlock(part));
 
+// The placeholders of a master whose text is shown on the slides: no prompts.
+const SHOWN_CLASSES = new Set(["header", "footer", "date-time", "page-number"]);
+
 /**
- * draw:frame: an object, and in the masters of a presentation, where it is a
- * placeholder, a prompt ("Click to edit"), as p:ph in PPTX (0.12.0).
+ * True if a frame of a master holds a prompt: it has a class (title, outline,
+ * notes...) but not one of SHOWN_CLASSES, or is marked as a placeholder and
+ * has none. LibreOffice does not mark the placeholders of an ODP it makes
+ * from a PPTX: they have the class alone.
+ */
+function isPrompt(part, start, end) {
+  const kind = part.attribute("presentation:class", start, end);
+  if (kind !== null) return !SHOWN_CLASSES.has(kind);
+  return part.attribute("presentation:placeholder", start, end) === "true";
+}
+
+/**
+ * draw:frame and draw:custom-shape: an object, and in the masters of a
+ * presentation, where it is a placeholder, a prompt ("Click to edit"), as p:ph
+ * in PPTX (0.12.0).
  */
 function odfFrame(part, name, start, end) {
   const ending = odfObject(part);
-  if (!part.prompts || part.attribute("presentation:placeholder", start, end) !== "true") return ending;
+  if (!part.prompts || !isPrompt(part, start, end)) return ending;
   part.hidden += 1;
   return () => {
     part.hidden -= 1;
@@ -836,6 +870,7 @@ export const ODF = new Map([
   ["text:p", odfParagraph],
   ["text:h", odfParagraph],
   ["draw:frame", odfFrame],
+  ["draw:custom-shape", odfFrame],
   ...[
     "svg:title",
     "svg:desc",

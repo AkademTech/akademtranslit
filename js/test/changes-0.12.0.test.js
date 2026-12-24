@@ -1,9 +1,11 @@
 // Changes in 0.12.0. The same tables as tests/test_changes_0_12_0.py, whose
 // head describes the changes.
 //
-// B. TECHNICAL_ABBREVIATIONS stay in Latin in Cyrillic text (PDFga -> PDFга);
-//    englishSpans finds names with no function word (NAME_WORDS). The golden
-//    fields and the fixtures compare both with Python's.
+// B. TECHNICAL_ABBREVIATIONS and TECHNICAL_NAMES stay as they are in every
+//    direction, the suffix after one is converted (PDFga -> PDFга), and
+//    foldHomoglyphs and validate read the two parts; englishSpans finds names
+//    with no function word (NAME_WORDS). The golden fields and the fixtures
+//    compare all with Python's.
 //
 // stems and isForm (akademtranslit/forms) have a test file of their own,
 // forms.test.js, and the documents documents.test.js.
@@ -16,17 +18,24 @@ import {
   CYRILLIC,
   LATIN_1995,
   LATIN_2026,
+  VERSION,
   convert,
   convertDetailed,
   englishSpans,
+  foldHomoglyphs,
+  homoglyphSpans,
+  migrationReport,
   normalize,
+  segments,
+  toAscii,
   toCyrillic,
   toLatin,
+  validate,
 } from "../src/index.js";
 import * as english from "../src/english.js";
 import { lexicon } from "../src/lexicon.js";
-import { technicalAbbreviation } from "../src/rules.js";
-import { TECHNICAL_ABBREVIATIONS } from "../src/tables.js";
+import { keptAndSuffix, technicalAbbreviation } from "../src/rules.js";
+import { TECHNICAL_ABBREVIATIONS, TECHNICAL_NAMES } from "../src/tables.js";
 
 const LIST = (
   "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK " +
@@ -130,9 +139,182 @@ test("B: each abbreviation, with and without protection", () => {
   assert.equal(convert("PDFgaça, PDFÇI", LATIN_2026, CYRILLIC), "PDFгача, PDFЧИ");
 });
 
-test("B: between the two Latin orthographies nothing is kept", () => {
-  assert.equal(convert("SSH", LATIN_1995, LATIN_2026), "SŞ");
-  assert.equal(convert("PDF'ga", LATIN_1995, LATIN_2026), "PDFʼga");
+const KEPT_NAMES = "Wi-Fi WiFi Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing".split(" ");
+
+// [Latin, Cyrillic] (NAMES_AND_PARTS).
+const NAMES_AND_PARTS = [
+  ["Wi-Fi, Wi-Fida, Wi‑Fi", "Wi-Fi, Wi-Fiда, Wi‑Fi"],
+  ["WiFining, GitHubga, LinkedInda", "WiFiнинг, GitHubга, LinkedInда"],
+  ["Googleda, Google’ning, Google-disk", "Googleда, Googleʼнинг, Google-диск"],
+  ["Zoomlardagi, Skypeni", "Zoomлардаги, Skypeни"],
+  ["google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, ГООГЛЕ, wi-фи, WI-ФИ, Фи, Фи-фи"],
+  ["Bingo, Zoomer, Applet, Adobes", "Бинго, Зоомер, Апплет, Адобес"],
+  ["Telegram, Instagram, Telegramda", "Телеграм, Инстаграм, Телеграмда"],
+  ["TCP/IP, PDF/A, PDF/X, USB-A", "TCP/IP, PDF/A, PDF/X, USB-A"],
+  ["TCP/IPda, TCP/IP’ning, TCP/IP-manzil", "TCP/IPда, TCP/IPʼнинг, TCP/IP-манзил"],
+  ["TCP‐IP, TCP‑IP", "TCP‐IP, TCP‑IP"],
+  ["PDF-fayl, PDF-Ali, PDF/a, PDF/Ada", "PDF-файл, PDF-Али, PDF/а, PDF/Ада"],
+  ["GPS/GLONASS, HTML/IT-PARK", "GPS/ГЛОНАСС, HTML/IT-ПАРК"],
+  ["TCP/IP/IT, HTML/PDF/IT", "TCP/IP/ИТ, HTML/PDF/IT"],
+  ["ISO/IP, XPDF/A, PDFga/IP, 5PDF/A", "ИСО/ИП, ХПДФ/А, PDFга/ИП, 5PDF/А"],
+  ["PDF / A, PDF — A, PDF.A, PDF_A", "PDF / А, PDF — А, PDF.А, PDF_А"],
+  ["MP3/AVA, MP4-AVAda", "MP3/AVA, MP4-AVAда"],
+  ["PDF-FAYL, PDF-FAYLLAR", "PDF-FAYL, PDF-ФАЙЛЛАР"],
+];
+
+test("B: names and the part beside an abbreviation", () => {
+  assert.deepEqual([...TECHNICAL_NAMES], KEPT_NAMES);
+  for (const [latin, expected] of NAMES_AND_PARTS) {
+    const canonical = latin.replaceAll("’", "ʼ");
+    for (const protect of [true, false]) {
+      assert.equal(cyrillic(latin, { protect }), expected);
+      assert.equal(cyrillic(expected, { protect }), expected);
+      for (const source of [LATIN_1995, LATIN_2026]) {
+        assert.equal(convert(latin, source, CYRILLIC, { lexicon, protect }), expected);
+        for (const target of [LATIN_1995, LATIN_2026]) assert.equal(convert(latin, source, target, { protect }), canonical);
+      }
+      for (const variant of [LATIN_1995, LATIN_2026]) assert.equal(toLatin(expected, variant, { protect }), canonical);
+    }
+  }
+});
+
+test("B: every direction keeps a name", () => {
+  const suffixes = [["", ""], ["da", "да"], ["ning", "нинг"], ["larimiz", "ларимиз"], ["ni", "ни"]];
+  for (const name of [...LIST, ...KEPT_NAMES]) {
+    for (const [a, b] of suffixes) {
+      const [latin, expected] = [name + a, name + b];
+      for (const protect of [true, false]) {
+        for (const fold of [true, false]) {
+          for (const [source, text] of [[LATIN_1995, latin], [LATIN_2026, latin], [CYRILLIC, expected], ["auto", latin], ["auto", expected]]) {
+            for (const [target, result] of [[LATIN_1995, latin], [LATIN_2026, latin], [CYRILLIC, expected]]) {
+              assert.equal(convert(text, source, target, { lexicon, protect, fold }), result, `${text} ${source} ${target}`);
+            }
+          }
+        }
+        assert.deepEqual(validate(latin, LATIN_1995, { lexicon, protect }), [], latin);
+        assert.deepEqual(validate(latin, LATIN_2026, { lexicon, protect }), [], latin);
+        assert.deepEqual(validate(expected, CYRILLIC, { lexicon, protect }), [], expected);
+      }
+      const report = migrationReport(latin);
+      assert.deepEqual([report.result, report.changed, report.round_trip, report.check], [latin, 0, true, []]);
+      assert.equal(foldHomoglyphs(expected), expected);
+      assert.equal(foldHomoglyphs(latin), latin);
+    }
+  }
+});
+
+test("B: SSH, the one that has the letters of a digraph", () => {
+  assert.equal(convert("SSH orqali ulanish", LATIN_1995, LATIN_2026), "SSH orqali ulaniş");
+  assert.equal(convert("SSH orqali ulaniş", LATIN_2026, LATIN_1995), "SSH orqali ulanish");
+  assert.equal(toLatin("SSHНИНГ, SSHдаги"), "SSHNING, SSHdagi");
+  assert.equal(cyrillic("SSHga"), "SSHга");
+  assert.deepEqual(validate("SSH va SSHNING", LATIN_2026), []);
+  assert.equal(convert("SSHchi, PDFgʻa", LATIN_1995, LATIN_2026), "SSHçi, PDFğa");
+  assert.equal(convert("PDF'ga, PNG'ga", LATIN_1995, LATIN_2026), "PDFʼga, PNGʼga");
+});
+
+// [text, folded] (FOLDED); а U+0430, Р U+0420, С U+0421 and a U+0061 by number.
+const FOLDED = [
+  ["PPTнинг, CSSга, PHPда, TCPни, APIлар, BMPдан, SSHНИНГ"],
+  ["Googleнинг, Wi-Fiда, TCP/IPнинг, MP3да"],
+  ["XXнинг, IIIда, XIXдаги"],
+  ["PDFl\u0430r", "PDFlar"],
+  ["PDFg\u0430", "PDFga"],
+  ["PDFларг\u0061", "PDFларга"],
+  ["\u0420DF", "PDF"],
+  ["T\u0421P/IPларг\u0061", "TCP/IPларга"],
+  ["ACМЕ"],
+  ["XМда", "ХМда"],
+];
+
+test("B: folding reads the kept part and the suffix", () => {
+  for (const [text, folded = text] of FOLDED) {
+    assert.equal(foldHomoglyphs(text), folded);
+    assert.equal(foldHomoglyphs(folded), folded);
+    assert.equal(homoglyphSpans(text).length === 0, text === folded, text);
+  }
+  assert.equal(convert("MP3/ABнинг", "auto", LATIN_1995, { fold: true }), "MP3/ABning");
+});
+
+// [text, orthography, the findings] (VALIDATED).
+const VALIDATED = [
+  ["PDFга", CYRILLIC, []],
+  ["PDFга", LATIN_1995, [[0, 5, "cyrillic-word", "PDFga"]]],
+  ["PDFга", LATIN_2026, [[0, 5, "cyrillic-word", "PDFga"]]],
+  ["PPTнинг", LATIN_2026, [[0, 7, "cyrillic-word", "PPTning"]]],
+  ["XXIда, Googleга, TCP/IPнинг", CYRILLIC, []],
+  ["XXIда", LATIN_2026, [[0, 5, "cyrillic-word", "XXIda"]]],
+  ["TCP/IPнинг", LATIN_1995, [[4, 10, "cyrillic-word", "IPning"]]],
+  ["PDFgʻa", CYRILLIC, [[0, 6, "latin-1995-word", "PDFға"]]],
+  ["PDFğa", LATIN_1995, [[0, 5, "latin-2026-word", "PDFgʻa"]]],
+  ["PDFchi", LATIN_2026, [[0, 6, "digraph", "PDFçi"]]],
+  ["PDF'ga", LATIN_1995, [[0, 6, "mark-form", "PDFʼga"]]],
+  ["PNGʻga", LATIN_1995, []],
+  ["PNGʻga", LATIN_2026, [[0, 6, "wrong-mark", "PNGʼga"]]],
+  ["PNGʼга", CYRILLIC, []],
+  ["PDFg\u0430", CYRILLIC, [[0, 5, "mixed-script", "PDFga"]]],
+  ["PDFла\u0070", CYRILLIC, [[0, 6, "mixed-script", "PDFлар"]]],
+  ["PDFларGa", CYRILLIC, [[0, 8, "mixed-script", null]]],
+  ["ACМЕ", CYRILLIC, [[0, 4, "mixed-script", null]]],
+];
+
+test("B: validate checks only the suffix", () => {
+  for (const [text, orthography, findings] of VALIDATED) {
+    const found = validate(text, orthography, { lexicon });
+    assert.deepEqual(found.map((finding) => [...finding]), findings, text);
+  }
+});
+
+test("B: a run of suffixes takes no time", () => {
+  // chilik was read as itself and as chi + lik: n of them in 2 ** n ways.
+  const tail = "chilik".repeat(2_000) + "x";
+  const start = performance.now();
+  for (const word of ["XXI", "SpO2", "Google", "TCP/IP", "obyekt", "PDF"]) {
+    cyrillic(word + tail);
+    validate(word + tail, CYRILLIC, { lexicon });
+  }
+  assert.ok(performance.now() - start < 5_000);
+});
+
+test("a network path is protected", () => {
+  for (const [text, path] of [
+    ["\\\\SERVER\\Papka\\fayl", "\\\\SERVER\\Papka\\fayl"],
+    ["Fayl «\\\\hisob-server.ichki\\Umumiy$\\shahar.docx», shu", "\\\\hisob-server.ichki\\Umumiy$\\shahar.docx"],
+    ["(\\\\?\\C:\\shahar).", "\\\\?\\C:\\shahar"],
+  ]) {
+    assert.deepEqual(segments(text).filter(([, kind]) => kind), [[path, "path"]], text);
+  }
+  for (const text of ["\\\\", "\\Papka\\fayl", "\\\\SERVER", "\\\\SERVER\\", "\\\\ SERVER\\Papka", "a\\\\SERVER\\Papka", "\\\\\\Papka"]) {
+    assert.deepEqual(segments(text), [[text, null]], text);
+  }
+});
+
+test("toAscii: every letter of the blocks of the tables is Python's", () => {
+  const name = `./fixtures/tables-${VERSION}.json`;
+  const { ascii } = JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8")).normalize;
+  const letters = Object.entries(ascii);
+  assert.ok(letters.length > 1000, String(letters.length));
+  assert.deepEqual(letters.filter(([ch, [small, capital]]) => toAscii(`b${ch}b`) !== small || toAscii(`B${ch}B`) !== capital), []);
+});
+
+test("toAscii: a letter Uzbek does not have", () => {
+  for (const [text, expected] of [
+    ["Нөкис", "Nokis"],
+    ["Үргенч", "Urgench"],
+    ["ҮРГЕНЧ", "URGENCH"],
+    ["Әжинияз, Жаңалық", "Ajiniyaz, Janaliq"],
+    ["Чӑваш, Соьлжа-ГӀала", "Chavash, Solja-Gala"],
+    ["Łódź, Straße, Ağrı, Ørsted", "Lodz, Strasse, Agri, Orsted"],
+    ["Љубљана, ЉУБЉАНА, Њ", "Ljubljana, LJUBLJANA, Nj"],
+    ["Æsir, ÆSIR, ǼSIR, ẞ", "Aesir, AESIR, AESIR, Ss"],
+    ["https://kun.uz/янгилик", "https://kun.uz/yangilik"],
+    ["Qurʾān, ʿAlī, Qurʔān", "Quran, Ali, Quran"],
+    ["Ѣ, Ελλάδα, 日本, ǀ, ѷ", "?, ??????, ??, ?, ?"],
+    ["«№ 5» — 2026 °C ☎", "No 5  2026 C "],
+  ]) {
+    assert.equal(toAscii(text), expected);
+    assert.equal(toAscii(expected), expected);
+  }
 });
 
 test("B: the record of an abbreviation", () => {
@@ -148,6 +330,17 @@ test("B: technicalAbbreviation", () => {
   for (const [word, text] of [["MP", "MP5"], ["MP", "MP34"], ["MP", "MP"], ["aMP", "aMP3"], ["PDFX", ""], ["pdf", ""], ["ROMI", ""]]) {
     assert.equal(technicalAbbreviation(word, LATIN_1995, text, word.length), null, word);
   }
+  // What comes before the word, in the text and before it.
+  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "TCP/IP", 6), ["IP", ""]);
+  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "IP", 2, "TCP/"), ["IP", ""]);
+  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "/IP", 3, "TCP"), ["IP", ""]);
+  assert.equal(technicalAbbreviation("IP", LATIN_1995, "XTCP/IP", 7), null);
+  assert.equal(technicalAbbreviation("IP", LATIN_1995, "P/IP", 4, "XTC"), null);
+  assert.deepEqual(technicalAbbreviation("Fida", LATIN_1995, "Wi-Fida", 7), ["Fi", "da"]);
+  assert.equal(technicalAbbreviation("Fida", LATIN_1995, "Fida", 4), null);
+  assert.deepEqual(keptAndSuffix("IIIда", LATIN_1995), ["III", "да"]);
+  assert.deepEqual(keptAndSuffix("PDFга", LATIN_1995), ["PDF", "га"]);
+  for (const word of ["IIIda", "IIIба", "IIIIда"]) assert.equal(keptAndSuffix(word, LATIN_1995), null, word);
 });
 
 test("B: names in englishSpans", () => {

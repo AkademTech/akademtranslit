@@ -133,6 +133,9 @@ _TEXTS = set(
 }
 
 
+SPACE = "{http://www.w3.org/XML/1998/namespace}space"
+
+
 @pytest.mark.parametrize("sample", SAMPLES, ids=lambda sample: sample.id)
 def test_only_the_texts_change(sample):
     """The elements, their order and the attributes with no text are the same;
@@ -147,8 +150,11 @@ def test_only_the_texts_change(sample):
             continue
         calc = re.compile(r'<(?:s:)?calcPr fullCalcOnLoad="1"/>| fullCalcOnLoad="[01]"')
         one = ElementTree.fromstring(calc.sub("", old.decode("utf-8")))
-        other = ElementTree.fromstring(calc.sub("", new.decode("utf-8").replace('<t xml:space="preserve">1991 <', "<t>1991 <")))
+        other = ElementTree.fromstring(calc.sub("", new.decode("utf-8")))
         for a, b in zip(one.iter(), other.iter()):
+            # A text with a new space at an edge asks Excel to keep it.
+            space = a.attrib.pop(SPACE, None), b.attrib.pop(SPACE, None)
+            assert space[0] == space[1] or b.tag == MAIN + "t" and space[1] == "preserve" and b.text != b.text.strip()
             assert (a.tag, list(a.attrib), len(a)) == (b.tag, list(b.attrib), len(b))
             assert {key: value for key, value in a.attrib.items() if value != b.attrib[key]}.keys() <= _TEXTS, a.attrib
         # Names of sheets, ranges, tables and styles.

@@ -49,7 +49,7 @@ module imports it. `tests/test_privacy.py` pins both.
   `is_roman_numeral`, `month_soft_sign` and `dates`; from 0.4.0, `e_prefix`,
   `lexicon_word_to_cyrillic` and `STEM_SUFFIXES`; from 0.5.0,
   `foreign_word` and `roman_numeral_suffix`; from 0.12.0,
-  `technical_abbreviation`. It uses `tables`, `re` and
+  `technical_abbreviation` and `kept_and_suffix`. It uses `tables`, `re` and
   `detection._is_latin_letter` (in JS, `unicode.isLatinLetter`, since
   `detection.js` imports `rules.js`).
 - `lexicon.py` has `Lexicon`, the table of stems for Latin -> Cyrillic, and
@@ -233,8 +233,12 @@ one kind are joined. Each finder takes time linear in the text; from 0.3.1
 `to_ascii` calls `to_latin` with `variant="latin_1995"`, applies
 `ASCII_SCHEME`, writes capital `Ş` and `Ç` by `ASCII_CAPITALS` (`SH`, `CH`
 beside a capital, `Sh`, `Ch` otherwise, judged on the characters around them),
-removes the apostrophe marks, decomposes with NFKD and keeps only ASCII
-characters.
+removes the apostrophe marks and hands the rest to `normalize.ascii_letters`
+(0.12.0): NFKD, then the tables of `normalize` for the letters Uzbek does not
+have, in the case of the letter (two letters are both capitals beside a
+capital), `?` for a letter of no table, and nothing for any other character that
+is not ASCII. The signs of romanization, `ъ`, `ь` and the palochka are signs, not
+lost letters.
 
 `map_words` does the tokenising and the casing:
 
@@ -441,11 +445,13 @@ In 0.5.0:
 - `convert`: a word read from a Latin orthography to Cyrillic that
   `rules.roman_numeral_suffix` splits into a numeral of two letters or more,
   of `I`, `V` and `X` only, and a suffix keeps the numeral and converts the
-  suffix; since 0.12.0 one that `rules.technical_abbreviation` splits into an
-  abbreviation of `tables.TECHNICAL_ABBREVIATIONS` and what follows it does
-  the same, before the test for foreign words, so that `DOCXga` is `DOCXга`
-  (it also sees the digit after the word, for `MP3` with `protect=False`); and
-  a word read
+  suffix; and since 0.12.0, first of all and in every direction, so does one
+  that `rules.technical_abbreviation` splits into an abbreviation of
+  `tables.TECHNICAL_ABBREVIATIONS`, a name of `tables.TECHNICAL_NAMES` or the
+  part beside an abbreviation (`TCP/IP`), and what follows it. It sees the
+  digit after the word (`MP3` with `protect=False`) and the text before it, at
+  most `rules._REACH` characters, also from the piece before a protected span
+  (`before`). A word read
   from a Latin orthography with `w`, a `c` not before `h`, or another Latin
   letter not in `rules.UZBEK_LATIN_LETTERS` (`a`-`z`, `ğ ö ş ç` and the
   input aliases, in both cases) -- `rules.foreign_word` -- comes out as it
@@ -563,7 +569,10 @@ other marks, and in `cyrillic` every mark, are not counted. The key is
   the two tests of `script_class`), keeps the alphabet with more letters in
   it, and replaces each letter of the other by its pair in `HOMOGLYPHS`. A tie,
   or a letter without a pair, leaves the word as it is. In a Latin word it
-  also writes s with comma below as `ş`. `homoglyph_spans` gives
+  also writes s with comma below as `ş`. A word that `rules.kept_and_suffix`
+  splits into a technical abbreviation, a name or a Roman numeral and a suffix
+  (0.12.0) is read as two words, so `PPTнинг` stays; the text before it is read
+  as already folded, so folding twice changes nothing. `homoglyph_spans` gives
   `(start, stop, word)` for each word it changes, and `fold_homoglyphs`
   splices them in. `convert(..., fold=True)` (0.8.0; `to_latin`,
   `to_cyrillic`, the command line's `convert --fold`) runs it on each piece
@@ -588,7 +597,9 @@ the pieces of text between the protected spans:
    is a `decomposed` finding if NFC changes the run;
 3. each word of `_WORD_RE`, unless it is made of marks only, goes to
    `_check_word`, which returns the first row of the table in the README
-   ("Check a text") that applies, or nothing. The row is chosen by
+   ("Check a text") that applies, or nothing. Of a word that
+   `rules.kept_and_suffix` splits (`PDFга`, `IIIда`; 0.12.0) it checks the
+   suffix only, and puts the kept part before the suggestion. The row is chosen by
    `word_class` and by the characters of the word (the look-alikes of `ö`
    and `ğ`, the other forms of `ö` and `ş`, `sh`, `ch`, `sʼh`); the
    suggestion is `convert` of the word with `protect=False`. In 1995 text a
@@ -806,7 +817,7 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 - The public API is the 46 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1396 fixed inputs,
+- `golden/` holds the output of the public functions on 1410 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files

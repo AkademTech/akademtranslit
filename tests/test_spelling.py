@@ -6,6 +6,8 @@ none.
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from akademtranslit import Change, Protect, Suggestion, WordList, apply_spelling, suggest_spelling, spelling
@@ -226,6 +228,39 @@ def test_apply_spelling_leaves_protected_spans_and_foreign_words():
     assert apply_spelling("tasier", WordList(["taʼsiyer"])) == (
         "taʼsiyer", [Change(0, 6, "tasier", "taʼsiyer", "tutuq+ye")]
     )
+
+
+def test_a_word_longer_than_any_of_the_list():
+    """A suggestion needs a word of the list and its suffixes: a word longer
+    than the longest and :data:`spelling.MAX_SUFFIXES` is not checked
+    (0.12.0). The longest here is ``nitroglitserin``, 14 letters."""
+    longest = 14 + spelling.MAX_SUFFIXES
+    for times, checked in ((longest - 13) // 3, True), ((longest - 13) // 3 + 1, False):
+        word = "nitrogliserin" + "siz" * times
+        assert (len(word) <= longest) == checked
+        assert suggestions(word) == ({word: ("nitroglitserin" + "siz" * times,)} if checked else {})
+        assert apply_spelling(word, WORDS)[0] == ("nitroglitserin" + "siz" * times if checked else word)
+    # The longest of two lists together, and an empty list.
+    word = "patsient" + "siz" * 13
+    assert suggestions(word, WordList(["patsiyent"])) == {word: ("patsiyent" + "siz" * 13,)}
+    longer = "patsient" + "siz" * 15
+    assert suggestions(longer, WordList(["patsiyent"])) == {}
+    for words in (WordList(["patsiyent"]) | WordList(["a" * 20]), WordList(["a" * 20]).union(WordList(), WordList(["patsiyent"]))):
+        assert suggestions(longer, words) == {longer: ("patsiyent" + "siz" * 15,)}
+    assert suggest_spelling("patsient", WordList()) == [] == suggest_spelling("patsient", WordList() | WordList())
+    # known() reads a word of any length.
+    assert WORDS.known("kitob" + "siz" * 1000) and not WORDS.known("kitob" + "siz" * 1000 + "x")
+
+
+def test_a_long_word_takes_linear_time():
+    """A "word" of 100,000 letters took 20 s and 8 GB: each two of its fixes
+    were tried."""
+    for piece in ("a", "ae", "as", "nitrogliserin", "kitob", "chilik"):
+        text = (piece * 100_000)[:100_000]
+        start = time.perf_counter()
+        assert suggest_spelling(text, WORDS) == []
+        assert not WORDS.known(text)
+        assert time.perf_counter() - start < 2, piece
 
 
 def test_the_module_and_the_package_export_the_same_names():

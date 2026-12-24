@@ -1,11 +1,13 @@
 """Changes in 0.12.0.
 
-B. Technical abbreviations: conversion from Latin to Cyrillic keeps those of
-   a closed list (``tables.TECHNICAL_ABBREVIATIONS``: ``PDF``, ``HTML``,
-   ``USB``), in capitals, and converts the suffix after one (``PDFga`` ->
-   ``PDFга``). No other direction changes. ``english_spans`` finds names with
-   no function word, by a closed list of words of names
-   (``english.NAME_WORDS``).
+B. Technical abbreviations: conversion keeps those of a closed list
+   (``tables.TECHNICAL_ABBREVIATIONS``: ``PDF``, ``HTML``, ``USB``), in
+   capitals, and converts the suffix after one (``PDFga`` -> ``PDFга``), in
+   every direction; so with a few names (``tables.TECHNICAL_NAMES``:
+   ``Google``, ``Wi-Fi``), and a part beside an abbreviation (``TCP/IP``).
+   ``fold_homoglyphs`` and ``validate`` read the two parts of such a word.
+   ``english_spans`` finds names with no function word, by a closed list of
+   words of names (``english.NAME_WORDS``).
 
 The word forms of 0.12.0 (``stems``, ``is_form``) and the documents have test
 files of their own, ``tests/test_forms.py`` and ``tests/test_documents*.py``.
@@ -19,6 +21,8 @@ from __future__ import annotations
 import gzip
 import importlib.util
 import json
+import random
+import time
 from pathlib import Path
 
 import pytest
@@ -31,12 +35,16 @@ from akademtranslit import (
     convert,
     convert_detailed,
     english_spans,
+    fold_homoglyphs,
+    homoglyph_spans,
+    migration_report,
     normalize,
     to_cyrillic,
     to_latin,
+    validate,
 )
 from akademtranslit import english, rules
-from akademtranslit.tables import TECHNICAL_ABBREVIATIONS
+from akademtranslit.tables import TECHNICAL_ABBREVIATIONS, TECHNICAL_NAMES
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -118,25 +126,177 @@ def test_the_2026_suffix():
     assert convert("PDFgaça, PDFÇI", LATIN_2026, CYRILLIC) == "PDFгача, PDFЧИ"
 
 
-def test_no_other_direction_reads_the_list(monkeypatch):
-    texts = [latin for latin, _ in ABBREVIATIONS] + [cyrillic for _, cyrillic in ABBREVIATIONS] + LIST
-    pairs = [(s, t) for s in SCRIPTS for t in SCRIPTS if t != CYRILLIC or s == CYRILLIC]
+# The names, in this spelling only. Telegram and Instagram are not in the list.
+KEPT_NAMES = "Wi-Fi WiFi Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing".split()
 
-    def everything():
-        return [convert(text, source, target) for text in texts for source, target in pairs]
+# (Latin, Cyrillic): names, and parts beside an abbreviation. The Latin is the
+# same in both Latin orthographies.
+NAMES_AND_PARTS = [
+    ("Wi-Fi, Wi-Fida, Wi‑Fi", "Wi-Fi, Wi-Fiда, Wi‑Fi"),
+    ("WiFining, GitHubga, LinkedInda", "WiFiнинг, GitHubга, LinkedInда"),
+    ("Googleda, Google’ning, Google-disk", "Googleда, Googleʼнинг, Google-диск"),
+    ("Zoomlardagi, Skypeni", "Zoomлардаги, Skypeни"),
+    # Another spelling, and another word that begins with the name.
+    ("google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, ГООГЛЕ, wi-фи, WI-ФИ, Фи, Фи-фи"),
+    ("Bingo, Zoomer, Applet, Adobes", "Бинго, Зоомер, Апплет, Адобес"),
+    ("Telegram, Instagram, Telegramda", "Телеграм, Инстаграм, Телеграмда"),
+    # After / or a hyphen: up to four capitals, and two to four before a suffix.
+    ("TCP/IP, PDF/A, PDF/X, USB-A", "TCP/IP, PDF/A, PDF/X, USB-A"),
+    ("TCP/IPda, TCP/IP’ning, TCP/IP-manzil", "TCP/IPда, TCP/IPʼнинг, TCP/IP-манзил"),
+    ("TCP‐IP, TCP‑IP", "TCP‐IP, TCP‑IP"),
+    ("PDF-fayl, PDF-Ali, PDF/a, PDF/Ada", "PDF-файл, PDF-Али, PDF/а, PDF/Ада"),
+    ("GPS/GLONASS, HTML/IT-PARK", "GPS/ГЛОНАСС, HTML/IT-ПАРК"),
+    # The one part after a whole abbreviation, and nothing else beside it.
+    ("TCP/IP/IT, HTML/PDF/IT", "TCP/IP/ИТ, HTML/PDF/IT"),
+    ("ISO/IP, XPDF/A, PDFga/IP, 5PDF/A", "ИСО/ИП, ХПДФ/А, PDFга/ИП, 5PDF/А"),
+    ("PDF / A, PDF — A, PDF.A, PDF_A", "PDF / А, PDF — А, PDF.А, PDF_А"),
+    ("MP3/AVA, MP4-AVAda", "MP3/AVA, MP4-AVAда"),
+    # Known limits: an Uzbek word of four capitals, and a part with a digit.
+    ("PDF-FAYL, PDF-FAYLLAR", "PDF-FAYL, PDF-ФАЙЛЛАР"),
+]
 
-    now = everything()
-    import akademtranslit
 
-    monkeypatch.setattr(akademtranslit, "technical_abbreviation", lambda *args: None)
-    assert everything() == now
-    assert to_cyrillic("PDF") == "ПДФ"
+def test_the_list_of_names():
+    assert list(TECHNICAL_NAMES) == KEPT_NAMES
 
 
-def test_ssh_has_the_letters_of_sh():
-    """Between the two Latin orthographies nothing is kept: SH is Ş there."""
-    assert convert("SSH", LATIN_1995, LATIN_2026) == "SŞ"
+@pytest.mark.parametrize("latin, cyrillic", NAMES_AND_PARTS)
+def test_names_and_parts(latin, cyrillic):
+    canonical = latin.replace("’", "ʼ")
+    for protect in (True, False):
+        assert to_cyrillic(latin, protect=protect) == cyrillic
+        assert to_cyrillic(cyrillic, protect=protect) == cyrillic
+        for source in (LATIN_1995, LATIN_2026):
+            assert convert(latin, source, CYRILLIC, protect=protect) == cyrillic
+            for target in (LATIN_1995, LATIN_2026):
+                assert convert(latin, source, target, protect=protect) == canonical
+        for variant in (LATIN_1995, LATIN_2026):
+            assert to_latin(cyrillic, variant=variant, protect=protect) == canonical
+
+
+@pytest.mark.parametrize("name", LIST + KEPT_NAMES)
+def test_every_direction_keeps_a_name(name):
+    """Alone and with a suffix, in every direction, folded or not; and what
+    comes out is what ``validate`` and ``migration_report`` expect."""
+    for latin, cyrillic in (("", ""), ("da", "да"), ("ning", "нинг"), ("larimiz", "ларимиз"), ("ni", "ни")):
+        latin, cyrillic = name + latin, name + cyrillic
+        for protect in (True, False):
+            for fold in (True, False):
+                for source, text in ((LATIN_1995, latin), (LATIN_2026, latin), (CYRILLIC, cyrillic), ("auto", latin),
+                                     ("auto", cyrillic)):
+                    for target, expected in ((LATIN_1995, latin), (LATIN_2026, latin), (CYRILLIC, cyrillic)):
+                        assert convert(text, source, target, protect=protect, fold=fold) == expected
+            assert validate(latin, LATIN_1995, protect=protect) == [] == validate(latin, LATIN_2026, protect=protect)
+            assert validate(cyrillic, CYRILLIC, protect=protect) == []
+            report = migration_report(latin, protect=protect)
+            assert (report["result"], report["changed"], report["round_trip"], report["check"]) == (latin, 0, True, [])
+        assert fold_homoglyphs(cyrillic) == cyrillic and fold_homoglyphs(latin) == latin
+
+
+def test_ssh():
+    """The one of the list that has the letters of a digraph."""
+    assert convert("SSH orqali ulanish", LATIN_1995, LATIN_2026) == "SSH orqali ulaniş"
+    assert convert("SSH orqali ulaniş", LATIN_2026, LATIN_1995) == "SSH orqali ulanish"
+    assert to_latin("SSHНИНГ, SSHдаги") == "SSHNING, SSHdagi"
     assert to_cyrillic("SSHga") == "SSHга"
+    assert validate("SSH va SSHNING", LATIN_2026) == []
+    assert validate("SHH", LATIN_2026) == [(0, 3, "digraph", "ŞH")]
+    # Only the suffix is read by the rules.
+    assert convert("SSHchi, PDFgʻa", LATIN_1995, LATIN_2026) == "SSHçi, PDFğa"
+    assert convert("PNG'ga", LATIN_1995, LATIN_2026) == "PNGʼga"
+
+
+FOLDED = [
+    # Conversion writes these: they are no slip.
+    ("PPTнинг, CSSга, PHPда, TCPни, APIлар, BMPдан, SSHНИНГ", None),
+    ("Googleнинг, Wi-Fiда, TCP/IPнинг, MP3да", None),
+    ("XXнинг, IIIда, XIXдаги", None),
+    # A slip in the suffix, or in the abbreviation: а U+0430, a, Р U+0420.
+    ("PDFl" + chr(0x0430) + "r", "PDFlar"),
+    ("PDFg" + chr(0x0430), "PDFga"),
+    ("PDFларг" + chr(0x0061), "PDFларга"),
+    (chr(0x0420) + "DF", "PDF"),
+    # The part before is read as it is after the change: С U+0421, and a.
+    ("T" + chr(0x0421) + "P/IPларг" + chr(0x0061), "TCP/IPларга"),
+    # Not of the list: as before.
+    ("ACМЕ", None),
+    ("XМда", "ХМда"),
+]
+
+
+@pytest.mark.parametrize("text, expected", FOLDED)
+def test_folding_reads_the_two_parts(text, expected):
+    expected = text if expected is None else expected
+    assert fold_homoglyphs(text) == expected
+    assert fold_homoglyphs(expected) == expected
+    changed = [word for _, _, word in homoglyph_spans(text)]
+    assert (changed == []) == (text == expected)
+
+
+def test_folding_beside_a_protected_abbreviation():
+    assert convert("MP3/ABнинг", target=LATIN_1995, fold=True) == "MP3/ABning"
+
+
+VALIDATED = [
+    ("PDFга", CYRILLIC, []),
+    ("PDFга", LATIN_1995, [(0, 5, "cyrillic-word", "PDFga")]),
+    ("PDFга", LATIN_2026, [(0, 5, "cyrillic-word", "PDFga")]),
+    ("PPTнинг", LATIN_2026, [(0, 7, "cyrillic-word", "PPTning")]),
+    ("XXIда, Googleга, TCP/IPнинг", CYRILLIC, []),
+    ("XXIда", LATIN_2026, [(0, 5, "cyrillic-word", "XXIda")]),
+    ("TCP/IPнинг", LATIN_1995, [(4, 10, "cyrillic-word", "IPning")]),
+    ("PDFgʻa", CYRILLIC, [(0, 6, "latin-1995-word", "PDFға")]),
+    ("PDFğa", LATIN_1995, [(0, 5, "latin-2026-word", "PDFgʻa")]),
+    ("PDFchi", LATIN_2026, [(0, 6, "digraph", "PDFçi")]),
+    ("PDF'ga", LATIN_1995, [(0, 6, "mark-form", "PDFʼga")]),
+    ("PNGʻga", LATIN_1995, []),
+    ("PNGʻga", LATIN_2026, [(0, 6, "wrong-mark", "PNGʼga")]),
+    ("PNGʼга", CYRILLIC, []),
+    # A slip is still one, and an ordinary word of both alphabets too.
+    ("PDFg" + chr(0x0430), CYRILLIC, [(0, 5, "mixed-script", "PDFga")]),
+    ("PDFлаp", CYRILLIC, [(0, 6, "mixed-script", "PDFлар")]),
+    ("PDFларGa", CYRILLIC, [(0, 8, "mixed-script", None)]),
+    ("ACМЕ", CYRILLIC, [(0, 4, "mixed-script", None)]),
+]
+
+
+@pytest.mark.parametrize("text, orthography, findings", VALIDATED)
+def test_validate_checks_only_the_suffix(text, orthography, findings):
+    assert validate(text, orthography) == findings
+
+
+def test_what_conversion_writes_is_valid():
+    """Texts of abbreviations, names, numerals, parts and Uzbek words: the
+    output of ``convert`` has no finding in its own orthography, is not
+    changed by ``fold``, and goes back."""
+    rng = random.Random(120)
+    words = LIST + KEPT_NAMES + ["XXI", "III", "kitob", "Toshkent", "gʻoya", "maʼno", "oʻquvchi", "SMS", "IT", "Bingo"]
+    suffixes = ["", "", "ga", "ning", "dagi", "larni", "gacha", "siz"]
+    for _ in range(3000):
+        text = "".join(
+            rng.choice(words) + rng.choice(suffixes) + rng.choice([" ", ", ", "/", "-", "\n"])
+            for _ in range(rng.randrange(1, 6))
+        )
+        for target in SCRIPTS:
+            out = convert(text, LATIN_1995, target)
+            assert validate(out, target) == [], (text, target)
+            assert convert(out, target, target) == out, (text, target)
+            assert fold_homoglyphs(out) == out, (text, target)
+        cyrillic = convert(text, LATIN_1995, CYRILLIC)
+        assert convert(cyrillic, "auto", LATIN_1995) == convert(text, LATIN_1995, LATIN_1995), text
+        assert migration_report(text)["check"] == [], text
+
+
+def test_a_run_of_suffixes_takes_linear_time():
+    """``chilik`` was read as itself and as ``chi`` + ``lik``: a run of n of
+    them in 2**n ways, before the match failed."""
+    tail = "chilik" * 2_000 + "x"
+    start = time.perf_counter()
+    for word in ("XXI", "SpO2", "Google", "TCP/IP", "obyekt", "PDF"):
+        to_cyrillic(word + tail)
+        validate(word + tail, CYRILLIC)
+    assert rules.STEM_SUFFIXES.fullmatch("chilikchilik") and not rules.STEM_SUFFIXES.fullmatch("chilikchil")
+    assert time.perf_counter() - start < 5
 
 
 def test_the_record_of_an_abbreviation():
@@ -155,29 +315,45 @@ def test_technical_abbreviation():
     assert read("MP", LATIN_1995, "MP3", 2) == ("MP", "") == read("MP", LATIN_1995, "MP4ga", 2)
     for word, text in (("MP", "MP5"), ("MP", "MP34"), ("MP", "MP"), ("aMP", "aMP3"), ("PDFX", ""), ("pdf", ""), ("ROMI", "")):
         assert read(word, LATIN_1995, text, len(word)) is None, word
+    # What comes before the word, in the text and before it.
+    assert read("IP", LATIN_1995, "TCP/IP", 6) == ("IP", "") == read("IP", LATIN_1995, "IP", 2, "TCP/")
+    assert read("IP", LATIN_1995, "/IP", 3, "TCP") == ("IP", "")
+    assert read("IP", LATIN_1995, "XTCP/IP", 7) is None and read("IP", LATIN_1995, "P/IP", 4, "XTC") is None
+    assert read("Fida", LATIN_1995, "Wi-Fida", 7) == ("Fi", "da") and read("Fida", LATIN_1995, "Fida", 4) is None
+    kept = rules.kept_and_suffix
+    assert kept("IIIда", LATIN_1995) == ("III", "да") and kept("PDFга", LATIN_1995) == ("PDF", "га")
+    assert kept("IIIda", LATIN_1995) is None and kept("IIIба", LATIN_1995) is None and kept("IIIIда", LATIN_1995) is None
 
 
-def test_golden_0_12_0_changes_only_cyrillic_from_latin():
-    """The old inputs, and the fields that hold conversion to Cyrillic."""
+def test_golden_0_12_0_changes_only_the_words_of_the_lists():
+    """Of the old inputs, three with a word of the lists change, all in
+    conversion to Cyrillic; and ``to_ascii`` where it lost a letter."""
     old, new = (json.loads((REPO / "golden" / f"golden-{version}.json").read_bytes().decode("utf-8"))
                 for version in ("0.11.0", "0.12.0"))
     assert (old["rules_version"], new["rules_version"]) == (
         "uz-2026-alphabet+project-2026.12.6", "uz-2026-alphabet+project-2026.12.7"
     )
     cases = json.loads((REPO / "golden" / "inputs.json").read_bytes().decode("utf-8"))["cases"]
-    changed = {}
+    changed, ascii_changed = {}, []
     for case in cases:
         a, b = old["results"][case["id"]], new["results"][case["id"]]
         fields = {field for field in b if a[field] != b[field]}
-        if fields:
+        if "to_ascii" in fields:
+            fields.remove("to_ascii")
+            ascii_changed.append(case["id"])
+            # The old result with letters put in, and nothing else.
+            letters = iter(b["to_ascii"])
+            assert all(ch in letters for ch in a["to_ascii"]) and len(b["to_ascii"]) > len(a["to_ascii"]), case["text"]
+        if fields and case["id"] <= "c1374":
             changed[case["id"]] = fields
-    assert {case_id for case_id in changed if case_id <= "c1374"} == {"c1032", "c1066"}
-    assert set().union(*changed.values()) == {
-        "to_cyrillic", "convert_from_latin_1995_to_cyrillic", "convert_from_latin_2026_to_cyrillic",
-        "convert_fold_to_cyrillic", "convert_nodates_to_cyrillic", "convert_detailed_to_cyrillic", "validate_cyrillic",
+    to_cyrillic_fields = {"convert_from_latin_1995_to_cyrillic", "convert_from_latin_2026_to_cyrillic"}
+    assert changed.keys() == {"c1032", "c1066", "c1183"} and changed["c1183"] == to_cyrillic_fields
+    assert set().union(*changed.values()) == to_cyrillic_fields | {
+        "to_cyrillic", "convert_fold_to_cyrillic", "convert_nodates_to_cyrillic", "convert_detailed_to_cyrillic",
     }
+    assert len(ascii_changed) == 46 and max(ascii_changed) <= "c1374"
     added = [case for case in cases if "technical-abbreviations" in case["tags"]]
-    assert [case["id"] for case in added] == [f"c{n}" for n in range(1375, 1397)]
+    assert [case["id"] for case in added] == [f"c{n}" for n in range(1375, 1411)]
 
 
 # --- B: names in english_spans ------------------------------------------------------------------
@@ -268,8 +444,6 @@ LONG = {
 
 @pytest.mark.parametrize("name", LONG)
 def test_names_are_linear(name):
-    import time
-
     def seconds(size):
         text = (LONG[name] * (size // len(LONG[name]) + 1))[:size]
         best = 1e9

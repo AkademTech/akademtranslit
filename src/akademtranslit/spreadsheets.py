@@ -34,7 +34,6 @@ from .parts import (
     _LETTER_RE,
     _ODF,
     _OOXML,
-    _PRESERVES,
     _TEXT,
     _Block,
     _described,
@@ -534,7 +533,7 @@ def _string_text(part, name, start, end):
     if not part.blocks or part.hidden:
         return None
     part.mode = _TEXT
-    part.strips = _KEEPS if part.text.find("preserve", start, end) >= 0 else _PRESERVES
+    part.strips = _KEEPS if part.text.find("preserve", start, end) >= 0 else end
     return _end_text
 
 

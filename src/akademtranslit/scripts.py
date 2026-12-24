@@ -26,10 +26,12 @@ from .rules import (
     LATIN_1995_WORD,
     LATIN_2026_WORD,
     O_FORM_WORD,
+    _REACH,
     _words,
+    kept_and_suffix,
     word_class,
 )
-from .tables import HOMOGLYPHS
+from .tables import HOMOGLYPHS, LATIN_1995
 
 # What script_spans calls each class of rules.word_class; the rest are "latin".
 _KINDS = {
@@ -101,12 +103,25 @@ def homoglyph_spans(text: str) -> list:
     >>> homoglyph_spans("Toshk" + chr(0x0435) + "nt va Toshkent")
     [(0, 8, 'Toshkent')]
     """
+    return _changes(text)
+
+
+def _changes(text: str, before: str = "") -> list:
+    """:func:`homoglyph_spans` of ``text``; ``before`` is the end of what
+    comes before it (:func:`~akademtranslit.rules.kept_and_suffix`)."""
     spans = []
     for match in _words(text):
-        word = match.group()
-        folded = _fold_word(word)
-        if folded != word:
-            spans.append((match.start(), match.end(), folded))
+        start, end = match.span()
+        # What comes before the word, as it is after the changes: ``IP`` stays
+        # after a ``TCP`` that has just been written in Latin.
+        first = max(start - _REACH, 0)
+        left = text[first:start] if first else before + text[:start]
+        if spans and spans[-1][1] > first:
+            a, b, folded = spans[-1]
+            left = (text[a - 1] if a else before[-1:]) + folded + text[b:start]
+        folded = _fold_word(match.group(), left)
+        if folded != match.group():
+            spans.append((start, end, folded))
     return spans
 
 
@@ -122,6 +137,12 @@ def fold_homoglyphs(text: str) -> str:
     3. if one of them has no look-alike there, the word is left as it is: it
        is a mixed word, not a slip.
 
+    A word that conversion to Cyrillic writes in both on purpose is no slip:
+    a technical abbreviation or a name of the lists, or a Roman numeral, and a
+    Cyrillic suffix (``PPTнинг``, ``Googleда``, ``IIIда``; 0.12.0). The first
+    part is left as it is, and so is the suffix, unless it has letters of both
+    itself.
+
     In a Latin word, s with comma below (U+0219, U+0218) also becomes ``ş``
     (``Ş``), the letter it stands for. Everything else is left as it is, and
     the function is idempotent. Run it on text that people type before
@@ -131,9 +152,14 @@ def fold_homoglyphs(text: str) -> str:
     >>> fold_homoglyphs("Т" + chr(0x006F) + "шкент")  # U+006F is Latin
     'Тошкент'
     """
+    return _folded(text)
+
+
+def _folded(text: str, before: str = "") -> str:
+    """:func:`fold_homoglyphs` of ``text``, with the end of what comes before it."""
     out = []
     end = 0
-    for start, stop, word in homoglyph_spans(text):
+    for start, stop, word in _changes(text, before):
         out.append(text[end:start])
         out.append(word)
         end = stop
@@ -141,10 +167,23 @@ def fold_homoglyphs(text: str) -> str:
     return "".join(out)
 
 
-def _fold_word(word: str) -> str:
-    latin = sum(1 for ch in word if _is_latin_letter(ch))
-    cyrillic = sum(1 for ch in word if _is_cyrillic_letter(ch))
+def _letters(word: str) -> tuple:
+    """How many Latin and how many Cyrillic letters ``word`` has."""
+    return sum(1 for ch in word if _is_latin_letter(ch)), sum(1 for ch in word if _is_cyrillic_letter(ch))
+
+
+def _fold_word(word: str, before: str = "") -> str:
+    """One word, folded; ``before`` is the end of what comes before it."""
+    latin, cyrillic = _letters(word)
     if latin and cyrillic:
+        kept = kept_and_suffix(word, LATIN_1995, word, len(word), before)
+        if kept is not None:
+            # Two parts, each of them read on its own. A suffix with as many
+            # letters of each goes by the whole word, as other words do.
+            size = len(word) - len(kept[1])
+            in_latin, in_cyrillic = _letters(word[size:])
+            if in_latin != in_cyrillic:
+                return word[:size] + _fold_word(word[size:])
         if latin == cyrillic:
             return word
         if latin > cyrillic:

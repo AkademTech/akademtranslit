@@ -45,6 +45,12 @@ __all__ = ["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelli
 #: ``ʻ`` and ``ʼ`` not counted).
 MIN_HEAD_LETTERS = 3
 
+#: How many characters a word may have beyond the longest word of the list to
+#: get a suggestion (0.12.0): room for its suffixes. The fixes are tried two
+#: at a time, so the time grows with the third power of the length: a "word"
+#: of 100,000 letters, a line of a broken file, took 20 s and 8 GB.
+MAX_SUFFIXES = 40
+
 _MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _VOWELS = frozenset("aeiou")
 # The consonants before which the tutuq may be missing; y is not one here.
@@ -86,7 +92,7 @@ class WordList:
     (True, False)
     """
 
-    __slots__ = ("_words", "skipped")
+    __slots__ = ("_words", "_longest", "skipped")
 
     def __init__(self, words=()) -> None:
         if isinstance(words, str):
@@ -104,6 +110,7 @@ class WordList:
                 continue
             found.add(word)
         self._words = frozenset(found)
+        self._longest = max(map(len, found), default=0)
         #: How many words were left out because they have a space in them.
         self.skipped = skipped
 
@@ -134,6 +141,7 @@ class WordList:
         the sum of theirs."""
         out = WordList()
         out._words = self._words.union(*(other._words for other in others))
+        out._longest = max(words._longest for words in (self, *others))
         out.skipped = self.skipped + sum(other.skipped for other in others)
         return out
 
@@ -167,7 +175,8 @@ class WordList:
         :data:`MIN_HEAD_LETTERS` letters or more in the list that only
         suffixes follow."""
         heads = [len(word)] if word in self._words else []
-        for cut in range(len(word) - 1, 0, -1):
+        # No head is longer than the longest word of the list.
+        for cut in range(min(len(word) - 1, self._longest), 0, -1):
             if word[:cut] in self._words and _letters(word[:cut]) >= MIN_HEAD_LETTERS \
                     and STEM_SUFFIXES.fullmatch(word, cut):
                 heads.append(cut)
@@ -344,7 +353,9 @@ def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_leng
     letter or a letter of ``latin_2026``, with no digit beside it, and with
     no letter that Uzbek Latin does not have -- ``c``, ``w``, ``ó``, ``ı``
     ...: a foreign word (:func:`~akademtranslit.rules.foreign_word`). A word that
-    :meth:`WordList.known` knows has no suggestion.
+    :meth:`WordList.known` knows has no suggestion, nor does one that is more
+    than :data:`MAX_SUFFIXES` characters longer than the longest word of
+    ``words`` (0.12.0).
 
     The other words get one fix or two of these:
 
@@ -371,8 +382,11 @@ def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_leng
         raise TypeError(f"words must be a WordList, not {type(words).__name__}")
     out = []
     cache: dict = {}
+    limit = words._longest + MAX_SUFFIXES
     for start, end, word in _words(text, protect):
         lower = normalize_word(word)
+        if len(lower) > limit:
+            continue
         if lower not in cache:
             cache[lower] = None if words._heads(lower) else _suggest_word(lower, words, tutuq_min_length)
         found = cache[lower]

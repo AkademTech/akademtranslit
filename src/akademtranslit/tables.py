@@ -345,11 +345,11 @@ HOMOGLYPHS = (
 # rules (SMS SIM ATM POS ISO LED QR IP IT TV ID PIN), and so are the Uzbek
 # ones (MCHJ BMT OTM).
 
-#: The abbreviations that conversion from Latin to Cyrillic keeps in Latin
-#: (0.12.0), in capitals only: ``PDF``, not ``pdf`` or ``Pdf``. What follows
-#: one in the same word is converted (``PDFga`` -> ``PDFга``):
-#: :func:`akademtranslit.rules.technical_abbreviation`. No other direction
-#: reads the list.
+#: The abbreviations that conversion keeps as they are (0.12.0), in capitals
+#: only: ``PDF``, not ``pdf`` or ``Pdf``. What follows one in the same word is
+#: converted (``PDFga`` -> ``PDFга``):
+#: :func:`akademtranslit.rules.technical_abbreviation`. Every direction reads
+#: the list: the ``SH`` of ``SSH`` is no ``Ş`` in the 2026 alphabet.
 TECHNICAL_ABBREVIATIONS = (
     "PDF", "DOC", "DOCX", "XLS", "XLSX", "PPT", "PPTX", "ODT", "ODS", "ODP", "RTF", "CSV",
     "XML", "HTML", "XHTML", "CSS", "JSON", "YAML", "SQL", "PHP",
@@ -359,6 +359,16 @@ TECHNICAL_ABBREVIATIONS = (
     "RAR", "EPUB",
     "ISBN", "ISSN", "DOI", "ORCID",
     "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+)
+
+#: The names that conversion keeps as they are (0.12.0), in this spelling only
+#: (not ``google`` or ``GOOGLE``), alone or before an Uzbek suffix, which is
+#: converted: ``Googleda`` -> ``Googleда``. Letter by letter they come out as
+#: ``Гоогле`` and ``Wi-Фи``. The list is closed: a name whose Cyrillic form is
+#: in wide use is not in it (``Telegram`` -> ``Телеграм``, ``Instagram``).
+TECHNICAL_NAMES = (
+    "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
+    "Bing",
 )
 
 # --- alphabets -----------------------------------------------------------------
