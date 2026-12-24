@@ -183,9 +183,11 @@ module imports it. `tests/test_privacy.py` pins both.
   spans of `protect`, and looks at the character on each side of a word.
   `tools/make_hyphenation.py` writes the same rules as Liang patterns into
   `hyphenation/`: level 1 allows a place, 2 takes it back where the letters do
-  not tell, 3 is for a digraph, and 8 forbids a single letter. It has a reader
-  of patterns, with which the tests compare the files and `hyphenate`
-  (`marked`), and `--measure` does so on `evaluation/lexuz-2026-12/`.
+  not tell, 3 is for a digraph, and 8 forbids a single letter. The `.dic` files
+  also have the beginnings of patterns with what ends in them (`for_libhyphen`),
+  since libhyphen takes one pattern at each letter. It has a reader of patterns,
+  with which the tests compare the files and `hyphenate` (`marked`), and
+  `--measure` does so on `evaluation/lexuz-2026-12/`.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,

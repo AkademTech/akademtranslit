@@ -15,8 +15,8 @@ the patterns say what the rules say, so they know a word nobody has written
 down, as ``hyphenate`` does.
 
 :func:`places` is a small reader of the patterns, by the same algorithm as
-TeX and libhyphen; ``tests/test_hyphenation.py`` compares it with
-``hyphenate``. In a word the patterns never divide where ``hyphenate`` does
+TeX, and :func:`places_libhyphen` by that of libhyphen;
+``tests/test_hyphenation.py`` compares them with ``hyphenate``. In a word the patterns never divide where ``hyphenate`` does
 not. In Cyrillic they leave out some rare places that it finds, about ``ь``,
 ``ъ`` and ``ц``. What they cannot know is the word as a whole: ``hyphenate``
 leaves an abbreviation (capitals) and a word with a letter that Uzbek does not
@@ -163,9 +163,41 @@ def tex(orthography: str) -> str:
     return "".join(f"% {line}".rstrip() + "\n" for line in lines) + "\\patterns{\n" + "\n".join(made) + "\n}\n"
 
 
+def _values(pattern: str) -> tuple:
+    """The letters of ``pattern``, and its values: one before each letter and
+    one after the last."""
+    letters, values = "", [0]
+    for ch in pattern:
+        if ch in "0123456789":
+            values[-1] = int(ch)
+        else:
+            letters += ch
+            values.append(0)
+    return letters, values
+
+
+def for_libhyphen(made: list) -> list:
+    """``made`` with what libhyphen needs besides. At each letter it takes one
+    pattern, that of the longest beginning of a pattern that it has read, where
+    TeX takes every pattern that ends there: in ``октябрига`` it has read
+    ``октябр``, the beginning and the whole of a pattern, and does not see
+    ``бр``. So each beginning of a pattern gets the values of the patterns that
+    end with it, as ``substrings.pl`` of libhyphen does."""
+    table = dict(_values(pattern) for pattern in made)
+    out = []
+    for letters in sorted({letters[:end] for letters in table for end in range(1, len(letters) + 1)}):
+        values = [0] * (len(letters) + 1)
+        for start in range(len(letters)):
+            for i, value in enumerate(table.get(letters[start:], ()), start):
+                values[i] = max(values[i], value)
+        if any(values):
+            out.append("".join(f"{value or ''}{letter}" for value, letter in zip(values, letters + " ")).rstrip())
+    return out
+
+
 def dic(orthography: str) -> str:
     """The file for LibreOffice (libhyphen)."""
-    made = patterns(orthography)
+    made = for_libhyphen(patterns(orthography))
     head = "UTF-8\nLEFTHYPHENMIN 2\nRIGHTHYPHENMIN 2\n"
     about = "".join(f"% {line}".rstrip() + "\n" for line in _about(FILES[orthography][2], orthography, len(made)))
     return head + about + "\n".join(made) + "\n"
@@ -193,13 +225,7 @@ def read(text: str) -> dict:
         lines = lines[3:]  # the encoding and the two limits
     table = {}
     for pattern in " ".join(lines).split():
-        letters, values = "", [0]
-        for ch in pattern:
-            if ch in "0123456789":
-                values[-1] = int(ch)
-            else:
-                letters += ch
-                values.append(0)
+        letters, values = _values(pattern)
         old = table.get(letters, values)
         table[letters] = [max(pair) for pair in zip(old, values)]
     # Every beginning of a pattern is in the table, so that places() can stop.
@@ -211,7 +237,7 @@ def read(text: str) -> dict:
 
 def places(word: str, table: dict, least: int = 2) -> list:
     """Where the patterns divide ``word``, with ``least`` characters or more
-    on either side, as TeX and libhyphen do."""
+    on either side, as TeX does."""
     dotted = f".{word.lower()}."
     values = [0] * (len(dotted) + 1)
     for start in range(len(dotted)):
@@ -221,6 +247,20 @@ def places(word: str, table: dict, least: int = 2) -> list:
                 break
             for i, value in enumerate(found):
                 values[start + i] = max(values[start + i], value)
+    return [at for at in range(least, len(word) - least + 1) if values[at + 1] % 2]
+
+
+def places_libhyphen(word: str, table: dict, least: int = 2) -> list:
+    """:func:`places` as libhyphen reads: one pattern at each letter, that of
+    the longest beginning of a pattern that ends there (:func:`for_libhyphen`)."""
+    dotted = f".{word.lower()}."
+    values = [0] * (len(dotted) + 1)
+    start = 0
+    for end in range(1, len(dotted) + 1):
+        while start < end and dotted[start:end] not in table:
+            start += 1
+        for i, value in enumerate(table.get(dotted[start:end], ()), start):
+            values[i] = max(values[i], value)
     return [at for at in range(least, len(word) - least + 1) if values[at + 1] % 2]
 
 

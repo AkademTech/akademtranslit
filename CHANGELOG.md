@@ -25,9 +25,9 @@ for TeX and LibreOffice. `convert_name` writes the `ь` of Russian names, and
   orthography, made from the same rules by `tools/make_hyphenation.py`. On the
   103,449 words of `evaluation/lexuz-2026-12/` they divide no word where
   `hyphenate` does not, but for abbreviations with a suffix, which patterns cannot
-  tell from words; in Cyrillic they miss 0.04 % of its places. They were checked
-  with a small reader of such patterns, not in the programs themselves. In the
-  source distribution, not in the wheel.
+  tell from words; in Cyrillic they miss 0.04 % of its places. LuaTeX and
+  LibreOffice read them as the small reader of the tests does. In the source
+  distribution, not in the wheel.
 - The command `akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]`.
 - The JavaScript port has `syllables` and `hyphenate` in its main module.
 

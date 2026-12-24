@@ -23,10 +23,14 @@ capitals. A letter that Uzbek does not have is in no pattern.
 
 **What they were checked with.** A small reader of the same algorithm, in
 `tools/make_hyphenation.py`, against `hyphenate` (`tests/test_hyphenation.py`).
-They were not run in TeX or in LibreOffice itself.
+Also, once, in the programs, on 20,000 words of `evaluation/lexuz-2026-12/` in
+each orthography: LuaTeX 1.17 and LibreOffice 24.2 divide every one as that reader
+does.
 
-**TeX** (XeTeX, LuaTeX). TeX takes the two marks for letters only if they have a
-`\lccode`; without it, a word with one is not divided:
+**TeX.** LuaTeX loads patterns in a document. XeTeX does so only when its format
+is made (`xetex -ini`), and otherwise stops at `\patterns`; pdfTeX has no
+Unicode, so these files are not for it. The two marks are letters for TeX only if
+they have a `\lccode`; without it, a word with one is not divided:
 
 ```tex
 \newlanguage\uzbek \language=\uzbek
@@ -36,4 +40,6 @@ They were not run in TeX or in LibreOffice itself.
 ```
 
 **LibreOffice** reads a `.dic` file from an extension whose `dictionaries.xcu`
-names it for a locale (`uz-UZ`, `uz-Cyrl-UZ`) with the format `DICT_HYPH`.
+names it for a locale (`uz-UZ`, `uz-Cyrl-UZ`) with the format `DICT_HYPH`. The
+`.dic` files have some patterns more than those for TeX: its reader takes one
+pattern at each letter, not all that end there.

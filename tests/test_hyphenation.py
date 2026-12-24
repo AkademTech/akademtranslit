@@ -179,8 +179,20 @@ def test_the_form_of_the_files(tool):
         assert len(listed) == len(set(listed)) > 1500
         # Two patterns of the same letters would be a mistake for TeX.
         assert len({re.sub("[0-9]", "", line) for line in listed}) == len(listed)
-    for tex, dic in (("hyph-uz-latn.tex", "hyph_uz_Latn.dic"), ("hyph-uz-cyrl.tex", "hyph_uz_Cyrl.dic")):
-        assert tool.read(tool.files()[tex]) == tool.read(tool.files()[dic])
+
+
+def test_libhyphen_reads_the_dic_as_tex_reads_the_tex(tool):
+    """It takes one pattern at each letter: the ``.dic`` files have more."""
+    table = tool.read("UTF-8\nLEFTHYPHENMIN 2\nRIGHTHYPHENMIN 2\nabc1de\n1c\n2bc\nb3\n")
+    assert tool.places("xabcx", table) == [3] and tool.places_libhyphen("xabcx", table) == []
+    assert tool.for_libhyphen(["abc1de", "1c", "2bc", "b3"]) == ["ab3", "a2b1c", "abc1de", "b3", "2b1c", "1c"]
+    for orthography, (_, tex, dic, _) in tool.FILES.items():
+        ours, theirs = tool.read(tool.files()[tex]), tool.read(tool.files()[dic])
+        letters = "".join(sorted({ch for made in ours for ch in made} - {"."}))
+        words = [f"{a}{made.strip('.')}{b}" for made in ours for a in ("", "a", "\u043a") for b in ("", "a", "\u0438")]
+        words += ["октябрига", "сентябрдан", "oktabriga", "sentabrdan", letters]
+        for word in words:
+            assert tool.places_libhyphen(word, theirs) == tool.places(word, ours) == tool.places(word, theirs), (orthography, word)
 
 
 def test_the_reader(tool):
