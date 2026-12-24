@@ -124,10 +124,15 @@ module imports it. `tests/test_privacy.py` pins both.
   called the public function. It uses `tables`, `re` and `warnings`.
 - `__init__.py` is the public API: it re-exports the public names, defines
   `__version__` and `__all__`, and holds `detect_script`, `convert`,
-  `to_latin`, `to_cyrillic`, `to_ascii`, the `_PIPELINES` table and
-  `_auto_sources`, which decides how `source="auto"` reads each word. It
-  uses `unicodedata` for NFC in `convert` and `detect_script` and for
-  `to_ascii`.
+  `convert_name`, `to_latin`, `to_cyrillic`, `to_ascii`, the `_PIPELINES`
+  table and `_auto_sources`, which decides how `source="auto"` reads each
+  word. It uses `unicodedata` for NFC in `convert`, `convert_name` and
+  `detect_script`.
+- `convert_name` (0.12.0) does not go through `_convert_text`: it has none of
+  its spans, tables and dates. `rules.name_words` gives the words without the
+  marks before them, `_auto_sources` their orthography, and `_steps` with
+  `rules.name_word_to_cyrillic` (`tables.RUSSIAN_E_NAMES`) converts them;
+  `rules.name_numeral` keeps the numerals.
 - `spelling.py` (0.5.0, Python only) has `WordList`, `Suggestion`, `Change`,
   `suggest_spelling` and `apply_spelling`: spellings with `ye`, `ts` or the
   tutuq that a list of words knows. It uses `protect` (`_spans`,
@@ -712,6 +717,15 @@ pieces join to `convert` of the paragraph, but for one character: a space at
 the edge of a `w:t` without `xml:space="preserve"`, which Word trims, is
 written as U+00A0.
 
+Before a part that changed is written, `documents._written` reads it once more
+(`_Part.strict`): it has to be well-formed, with no attribute twice in a tag, and
+`_Part.result` refuses changes that lie over one another. A fault of the library
+is so a `DocumentError` (`damaged`), not a file that Word or Excel cannot open.
+This costs 3.5 % of the time of a DOCX of 100,000 words, and 6 % of a workbook of
+100,000 texts. A space at the edge of a text of a workbook needs
+`xml:space="preserve"` in its tag: `_Part.preserving` puts it there once, or
+changes the value that is there.
+
 Only a word that changes is written again; the escapes of the text around it
 stay. If no text of the document changes, the bytes given are returned, with
 their language tags; if one does, the script of every Uzbek tag becomes the
@@ -814,10 +828,10 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 46 names in `__all__` in `__init__.py`, the 9 in
+- The public API is the 47 names in `__all__` in `__init__.py`, the 9 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
-- `golden/` holds the output of the public functions on 1410 fixed inputs,
+- `golden/` holds the output of the public functions on 1424 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
   `golden-0.1.1.json` on (when inputs are added, the files
@@ -829,8 +843,8 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
   orthographies among them), from 0.8.0 37 (`convert_fold_to_*`,
   `russian_spans` and `convert_detailed_to_*`, which `--check` does not
   count as conversion output, since it holds the reasons too), from 0.9.0
-  40 (`convert_nodates_to_*`, `dates=False`),
-  the tag results and `RULES_VERSION`. `tools/golden.py` writes them
+  40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
+  (`convert_name_to_*`), the tag results and `RULES_VERSION`. `tools/golden.py` writes them
   (`--write`, from another `src/` with `--src`), checks them against `src/`
   and checks that a change to conversion output comes with a new rules
   version (`--check`), and lists what changed between two releases
@@ -879,8 +893,9 @@ run and no install is needed.
   base and of both tables as a property, the letters of 29 Cyrillic
   alphabets, and the signs; `validate` on `İ`); `test_changes_0_11_0.py`
   (0.11.0: `english_spans` and `skip_english`, and the measurement);
-  `test_changes_0_12_0.py` (0.12.0: the technical abbreviations, and the names
-  that `english_spans` finds).
+  `test_changes_0_12_0.py` (0.12.0: the technical abbreviations and names, in
+  every direction, and the names that `english_spans` finds);
+  `test_names.py` (0.12.0: `convert_name`, on invented names).
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
   invented texts; no document of anyone is in the repository. On each sample
@@ -893,13 +908,18 @@ run and no install is needed.
   second each page has what it becomes, written by hand, and `html.parser`
   reads it before and after. `test_texts.py` has the text files of
   `text_samples.py`, and asks `json` which of 4,000 broken files are JSON.
+  `test_written_parts.py` looks at what is written: `program_workbooks.py`
+  makes workbooks at random in the forms that openpyxl, LibreOffice and Excel
+  write (every state of `calcPr`, texts with spaces at their edges), the samples
+  of every kind are changed at random, and the tags of each part are those it had.
+  The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
   `cldr/tools/check_cldr.py` takes, and which inputs it leaves out: those that
-  test `normalize` or a word list; the check itself needs PyICU and is not
+  test `normalize`, a word list or `convert_name`; the check itself needs PyICU and is not
   run by the tests).
 
 ## Build and release

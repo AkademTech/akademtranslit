@@ -17,15 +17,15 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.12.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 55,840 / 55,840 values (40 fields x 1,396 inputs) |
+| `golden/golden-0.12.0.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 61,232 / 61,232 values (43 fields x 1,424 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
-| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,792 / 2,792 |
-| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 51,652 / 51,652 |
+| `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,848 / 2,848 |
+| calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 52,688 / 52,688 |
 | the table of stems (`src/lexicon.js`): the entries, the prefixes and the official names of the Python library's `lexicon_data.py`, line for line (`test/lexicon.test.js`) | equal |
-| 73 inputs made for the places where JavaScript differs from Python, through all of the above, and 66 calls with wrong or edge-case arguments, most of which raise | all equal |
+| 78 inputs made for the places where JavaScript differs from Python, through all of the above, and 72 calls with wrong or edge-case arguments, most of which raise | all equal |
 | `str.isalpha`, `isupper`, `isspace`, `isalnum`, `re`'s `\w`, `\d`, `\s`, `unicodedata.combining`, case mappings, NFC, NFKC, NFKD, on all 1,114,112 code points (`test/traps.test.js`) | equal wherever Python 3.12's Unicode 15.0 has a character, except the case of four letters (see below) |
 | `russianSpans` and `toLatin(..., { skipRussian: true })` on the 100 sentences of `evaluation/russian-2026-12/` (`test/changes-0.9.0.test.js`) | 200 / 200 |
-| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 48,012 calls, all |
+| `convertDetailed`: the results join to `convert`, the sources to the text (in code points), on every golden and trap input, in every direction, with the options (`test/changes-0.9.0.test.js`) | 49,272 calls, all |
 | the four kinds of input on which 0.3.0 took quadratic time: the new code against the 0.3.0 code on 20,000 random inputs each, and six long inputs timed (`test/linear.test.js`) | the same results; each long input under 1 s |
 | the rules of 0.3.2 (Roman numerals, month names, dates, a word-final ц, `toAscii` and U+2011), with the tables of `tests/test_changes_0_3_2.py` (`test/changes-0.3.2.test.js`) | all equal |
 | the rules of 0.4.0 (`е-` and the possessive of `mavqe`), with the tables of `tests/test_changes_0_4_0.py` (`test/changes-0.4.0.test.js`) | all equal |
@@ -39,8 +39,8 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.9.0 (20 more official names, found in `latin_2026` as it writes them; in Cyrillic, a closing `ʻ` or `ʼ` written by the mark that opens the word; a quote that pairs with its closing mark on its line; from `latin_1995`, a word with a letter the 1995 alphabet has not, foreign; the option `dates`; `russianSpans`, `skipRussian` and `convertDetailed`, with the tables of `tests/test_changes_0_8_0.py` for them), with the tables of `tests/test_changes_0_9_0.py`, and the classifier check of `evaluation/places-2026-12/`, 245 same (`test/changes-0.9.0.test.js`) | all equal |
 | the changes of 0.10.0 (`normalize` folds the letters Uzbek does not have to ASCII and drops the signs of romanization; `validate` on `İ`), with the tables of `tests/test_changes_0_10_0.py`, the 510 Latin letters and 128 table letters as a property, and the key of each letter of eight blocks against Python's (`test/changes-0.10.0.test.js`) | all equal |
 | the additions of 0.11.0 for text (`englishSpans`, `skipEnglish`), with the tables of `tests/test_changes_0_11_0.py`, and the 170 texts of `evaluation/english-2026-12/` (`test/changes-0.11.0.test.js`) | all equal |
-| the changes of 0.12.0 for text (the technical abbreviations that stay in Latin; the names that `englishSpans` finds), with the tables of `tests/test_changes_0_12_0.py` (`test/changes-0.12.0.test.js`) | all equal |
-| `convertDocument` on 77 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `page_samples.py`), 57 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
+| the changes of 0.12.0 for text (the technical abbreviations and names that stay in every direction; `foldHomoglyphs` and `validate` on `PDFга`; `toAscii`; network paths; the names that `englishSpans` finds; `convertName`), with the tables of `tests/test_changes_0_12_0.py` and `tests/test_names.py` (`test/changes-0.12.0.test.js`, `test/names.test.js`) | all equal |
+| `convertDocument` on 97 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 77 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -111,7 +111,7 @@ DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
 and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
-those only it needs are 46 KB gzipped (18 KB in 0.11.0).
+those only it needs are 47 KB gzipped (18 KB in 0.11.0).
 
 ```js
 import { convertDocument, documentFormat } from "./akademtranslit/js/src/documents.js";
@@ -179,7 +179,7 @@ The exports are Python's `__all__`, but the spelling suggestions of 0.5.0
 (`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling`),
 which are Python only, and nothing else (`test/api.test.js`):
 
-- functions in camelCase: `convert`, `convertDetailed`, `toCyrillic`,
+- functions in camelCase: `convert`, `convertDetailed`, `convertName`, `toCyrillic`,
   `toLatin`, `toAscii`, `normalize`, `normalizeApostrophes`,
   `detectScript`, `scriptClass`, `scriptSpans`, `segments`, `isCyrillic`,
   `cyrillicLanguage`, `russianSpans`, `englishSpans`, `foldCyrillic`, `foldHomoglyphs`,
@@ -204,6 +204,7 @@ leaving it out is Python's `lexicon=False` (see "The table of stems"):
 ```js
 convert(text, source = "auto", target = "latin_2026", { protect = true, lexicon, fold = false, skipRussian = false, skipEnglish = false, dates = true } = {})
 convertDetailed(text, source = "auto", target = "latin_2026", { protect, lexicon, fold, skipRussian, skipEnglish, dates })
+convertName(name, source = "auto", target = "latin_2026")   // 0.12.0, no options
 toLatin(text, variant = "latin_2026", { protect, fold, skipRussian, skipEnglish, dates })
 toCyrillic(text, { protect, lexicon, fold, skipEnglish, dates })
 russianSpans(text)

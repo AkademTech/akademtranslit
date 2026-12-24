@@ -1520,7 +1520,7 @@ library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 46 KB (gzipped) beside the main module, and so are the forms of a
+(0.11.0), 47 KB (gzipped) beside the main module, and so are the forms of a
 word, `akademtranslit/forms` (0.12.0), 5 KB. The main module loads neither.
 
 ## Supported orthographies
