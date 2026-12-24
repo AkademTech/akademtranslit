@@ -152,6 +152,21 @@ function readPart(part, name) {
   return part;
 }
 
+/**
+ * The bytes of a part with its changes. XML is read once more before it is
+ * written: a fault of this module is an error, never a broken file.
+ */
+function writtenPart(part, name) {
+  const text = part.result();
+  if (part.constructor === Part) {
+    // not a page, which may be no XML from the start
+    const again = new Part(text, new Map());
+    again.declared = part.declared;
+    readPart(again, name);
+  }
+  return new TextEncoder().encode(text);
+}
+
 /** What the openers find in a part that says what the others are. */
 async function findIn(entry, openers, declared = false) {
   const text = decoded(await unpack(entry));
@@ -394,7 +409,7 @@ async function converted(entries, limit, conversion, inner = false) {
     for (const name of names.keys()) {
       const part = parts.get(name);
       if (part !== undefined && (part.changes.length || part.tags.length)) {
-        changed.set(name, new TextEncoder().encode(part.result()));
+        changed.set(name, writtenPart(part, name));
       } else if (files.get(name)) {
         changed.set(name, files.get(name));
       }

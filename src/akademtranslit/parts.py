@@ -480,10 +480,13 @@ class _Part:
         return None
 
     def result(self) -> str:
-        """The part with its changes."""
+        """The part with its changes. Two over one another would write a broken
+        file: they are refused."""
         out = []
         at = 0
         for start, end, new in sorted(self.changes + self.tags):
+            if not at <= start <= end:
+                raise DocumentError("damaged", f"two changes over one another at {start}")
             out += (self.text[at:start], new)
             at = end
         out.append(self.text[at:])

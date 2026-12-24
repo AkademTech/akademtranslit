@@ -34,8 +34,9 @@ The library is imported from ``src/`` of this repository, as
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
 ``documents-<version>.json``
     The documents of ``tests/document_samples.py`` (0.11.0), and the workbooks
-    of ``tests/workbook_samples.py`` and the books of ``tests/page_samples.py``
-    (0.12.0): the parts of each, the arguments, and what ``convert_document``
+    of ``tests/workbook_samples.py`` and ``tests/program_workbooks.py`` and the
+    books of ``tests/page_samples.py`` (0.12.0): the parts of each, the
+    arguments, and what ``convert_document``
     makes of them: the parts that changed and the report, or the code and the
     message of the error. The parts as text, since the two languages compress
     differently. ``texts`` has the files that are texts: HTML pages, and those
@@ -86,6 +87,7 @@ import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import page_samples  # noqa: E402  tests/page_samples.py
+import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
@@ -758,11 +760,12 @@ def unpacked_texts(data: bytes) -> dict:
 
 
 def document_cases() -> list:
-    """Each sample of tests/document_samples.py, tests/workbook_samples.py and
-    tests/page_samples.py, with what the library makes of it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
+    """Each sample of tests/document_samples.py, workbook_samples.py,
+    program_workbooks.py and page_samples.py, with what the library makes of
+    it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
     each byte."""
     out = []
-    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + page_samples.SAMPLES:
+    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES:
         case = {
             "id": sample.id,
             "about": sample.about,

@@ -104,7 +104,7 @@ def unescape_excel(raw: str) -> tuple:
 class _Sheet:
     """What is known in one part of a workbook while it is read."""
 
-    __slots__ = ("book", "part", "cell", "columns", "group", "listed", "after", "calculates")
+    __slots__ = ("book", "part", "cell", "columns", "group", "listed", "after", "calculation")
 
     def __init__(self, book, part: str):
         self.book = book
@@ -113,8 +113,8 @@ class _Sheet:
         self.columns = None  # of the table: name in lower case -> name
         self.group = None  # the items of the field, which must differ
         self.listed = False  # in a validation by a list
-        self.after = None  # where x:calcPr may be written, and its prefix
-        self.calculates = False  # there is one
+        self.after = None  # where x:calcPr may be written if there is none, and its prefix
+        self.calculation = None  # if there is one: what to write in it, as _Part.tags has it
 
 
 class _Workbook:
@@ -728,26 +728,26 @@ def _before_calculation(part, name, start, end):
 
 
 def _calculation(part, name, start, end):
-    part.sheet.calculates = True
+    """x:calcPr. One that asks already, as openpyxl writes it, stays as it is."""
+    if part.sheet.calculation is None:
+        part.sheet.calculation = []
     for attribute, a, b in attributes(part.text, start, end):
         if attribute == "fullCalcOnLoad":
             if part.text[a:b] not in ("1", "true"):
-                part.sheet.after = a, b
+                part.sheet.calculation.append((a, b, "1"))
             return
     at = _NAME_RE.match(part.text, start + 1).end()
-    part.sheet.after = at, at
+    part.sheet.calculation.append((at, at, ' fullCalcOnLoad="1"'))
 
 
 def recalculate(part) -> None:
     """Ask Excel to calculate the formulas when it opens the workbook."""
     sheet = part.sheet
-    if sheet.after is None:
-        return
-    a, b = sheet.after
-    if not sheet.calculates:
-        part.tags.append((a, a, f'<{b}calcPr fullCalcOnLoad="1"/>'))
-    else:
-        part.tags.append((a, b, ' fullCalcOnLoad="1"' if a == b else "1"))
+    if sheet.calculation is not None:
+        part.tags += sheet.calculation
+    elif sheet.after is not None:
+        at, prefix = sheet.after
+        part.tags.append((at, at, f'<{prefix}calcPr fullCalcOnLoad="1"/>'))
 
 
 def _table(part, name, start, end):

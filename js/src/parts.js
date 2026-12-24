@@ -492,11 +492,14 @@ export class Part {
     return null;
   }
 
-  /** The part with its changes. */
+  /** The part with its changes. Two over one another would write a broken file: they are refused. */
   result() {
     const out = [];
     let at = 0;
     for (const [start, end, written] of [...this.changes, ...this.tags].sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+      if (!(Number.isInteger(start) && Number.isInteger(end) && at <= start && start <= end)) {
+        throw new DocumentError("damaged", `two changes over one another at ${start}`);
+      }
       out.push(this.text.slice(at, start), written);
       at = end;
     }

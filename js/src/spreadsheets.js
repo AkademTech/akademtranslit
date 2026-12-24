@@ -98,8 +98,8 @@ export class Sheet {
     this.columns = null; // of the table: name in lower case -> name
     this.group = null; // the items of the field, which must differ
     this.listed = false; // in a validation by a list
-    this.after = null; // where x:calcPr may be written, and its prefix
-    this.calculates = false; // there is one
+    this.after = null; // where x:calcPr may be written if there is none, and its prefix
+    this.calculation = null; // if there is one: what to write in it, as Part.tags has it
     this.notes = new Map(); // the code of a warning -> its texts
   }
 }
@@ -768,26 +768,29 @@ function beforeCalculation(part, name, start) {
   };
 }
 
+/** x:calcPr. One that asks already, as openpyxl writes it, stays as it is. */
 function calculation(part, name, start, end) {
   const { sheet } = part;
-  sheet.calculates = true;
+  sheet.calculation ??= [];
   for (const [attribute, a, b] of attributes(part.text, start, end)) {
     if (attribute !== "fullCalcOnLoad") continue;
     const value = part.text.slice(a, b);
-    if (value !== "1" && value !== "true") sheet.after = [a, b];
+    if (value !== "1" && value !== "true") sheet.calculation.push([a, b, "1"]);
     return;
   }
   const at = start + 1 + nameAt(part.text, start + 1).length;
-  sheet.after = [at, at];
+  sheet.calculation.push([at, at, ' fullCalcOnLoad="1"']);
 }
 
 /** Ask Excel to calculate the formulas when it opens the workbook. */
 export function recalculate(part) {
-  const { after, calculates } = part.sheet;
-  if (after === null) return;
-  const [a, b] = after;
-  if (!calculates) part.tags.push([a, a, `<${b}calcPr fullCalcOnLoad="1"/>`]);
-  else part.tags.push([a, b, a === b ? ' fullCalcOnLoad="1"' : "1"]);
+  const { after, calculation: written } = part.sheet;
+  if (written !== null) {
+    for (const one of written) part.tags.push(one);
+  } else if (after !== null) {
+    const [at, prefix] = after;
+    part.tags.push([at, at, `<${prefix}calcPr fullCalcOnLoad="1"/>`]);
+  }
 }
 
 /** A list of names that must differ, from here on. */

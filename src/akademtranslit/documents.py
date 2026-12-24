@@ -207,6 +207,17 @@ def _read(part: _Part, name: str) -> _Part:
     return part
 
 
+def _written(part: _Part, name: str) -> bytes:
+    """The bytes of a part with its changes. XML is read once more before it
+    is written: a fault of this module is an error, never a broken file."""
+    text = part.result()
+    if type(part) is _Part:  # not a page, which may be no XML from the start
+        again = _Part(text, {})
+        again.declared = part.declared
+        _read(again, name)
+    return text.encode("utf-8")
+
+
 def _found(entry, openers: dict, declared: bool = False) -> dict:
     """What the openers find in a part that says what the others are."""
     text = _decoded(unpack(entry))
@@ -479,7 +490,7 @@ def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool =
     if any(part.changes for part in parts.values()) or any(files.values()):
         for name in names:
             if name in parts and (parts[name].changes or parts[name].tags):
-                changed[name] = parts[name].result().encode("utf-8")
+                changed[name] = _written(parts[name], name)
             elif files.get(name):
                 changed[name] = files[name]
     return kind, changed, warnings

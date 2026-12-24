@@ -15,6 +15,7 @@ import { deflateRawSync, inflateRawSync } from "node:zlib";
 import * as lib from "../src/index.js";
 import * as documents from "../src/documents.js";
 import { lexicon } from "../src/lexicon.js";
+import { Part } from "../src/parts.js";
 import { readFixture } from "./support.js";
 
 const { DocumentError, convertDocument, documentFormat } = documents;
@@ -555,6 +556,168 @@ test("only a DocumentError gets out: bytes and texts changed at random", async (
     await attempt(zip(parts, { stored: true }));
   }
   assert.ok(counts.damaged > 1000 && counts.ok - before > 50, JSON.stringify(counts));
+});
+
+// --- what is written can be read (0.12.0; tests/test_written_parts.py) ----------------------------------------
+
+const TOKENS_RE = new RegExp(
+  "([^<]*)(?:(<!--(?:(?!--)[^])*-->)|(<!\\[CDATA\\[(?:(?!\\]\\]>)[^])*\\]\\]>)|<\\?(xml(?=\\s))?(?:(?!\\?>)[^])*\\?>|(<!DOCTYPE[^>\\[]*>)"
+  + "|<(/?)([\\p{L}_][\\p{L}\\p{N}_.:-]*)((?:\\s+[^\\s<>=/\"']+\\s*=\\s*(?:\"[^\"<]*\"|'[^'<]*'))*)\\s*(/?)>|$)",
+  "uy",
+);
+
+/**
+ * The tags of a part in order, with the names of their attributes, or null for
+ * what is not XML. No code of src/ reads it. Left out are what asks Excel for
+ * a calculation, and xml:space.
+ */
+function outline(xml) {
+  const out = [];
+  const open = [];
+  let root = false;
+  TOKENS_RE.lastIndex = 0;
+  if (/[\x00-\x08\x0B\x0C\x0E-\x1F]/u.test(xml)) return null;
+  while (TOKENS_RE.lastIndex < xml.length) {
+    const at = TOKENS_RE.lastIndex;
+    const match = TOKENS_RE.exec(xml);
+    if (match === null) return null;
+    const [, text, , cdata, declaration, , end, name, attributes = "", empty] = match;
+    if (/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\dA-Fa-f]+);)|\]\]>/u.test(text + attributes)) return null;
+    if (!open.length && (cdata || text.trim())) return null;
+    if (declaration && at + text.length) return null;
+    if (name === undefined) continue;
+    const keys = [...attributes.matchAll(/([^\s=]+)\s*=\s*(?:"[^"]*"|'[^']*')/gu)].map((one) => one[1]);
+    if (new Set(keys).size < keys.length) return null;
+    if (end) {
+      if (keys.length || empty || open.pop() !== name) return null;
+    } else {
+      if (!open.length && root) return null;
+      root = true;
+      if (!empty) open.push(name);
+    }
+    if (!/(?:^|:)calcPr$/u.test(name)) out.push([end, name, empty, ...keys.filter((key) => key !== "xml:space")].join(" "));
+  }
+  return open.length || !root ? null : out;
+}
+
+/** Convert, and read each XML part that changed again: how many were read. */
+async function check(parts, target, where) {
+  const archive = zip(parts, { stored: true });
+  const { data, report } = await convertDocument(archive, "auto", target, { lexicon });
+  const before = contents(archive);
+  const now = contents(data);
+  assert.deepEqual([...now.keys()], [...before.keys()], where);
+  let count = 0;
+  for (const [name, old] of before) {
+    const same = Buffer.compare(old, now.get(name)) === 0;
+    assert.equal(report.parts.includes(name), !same, `${where}: ${name}`);
+    if (same || !/\.(?:xml|rels|xhtml|opf|ncx)$/u.test(name)) continue;
+    const tags = outline(decoder.decode(old));
+    if (tags === null) continue; // not XML from the start
+    assert.deepEqual(outline(decoder.decode(now.get(name))), tags, `${where}: ${name}`);
+    count += 1;
+  }
+  return { data, report, count };
+}
+
+test("the reader of these tests: what is XML and what is not", () => {
+  assert.deepEqual(outline('<?xml version="1.0"?>\n<a b="1"><c/>x<!-- - --></a>\n'), [" a  b", " c /", "/ a "]);
+  for (const text of ["", "x", "<a>", "<a/><a/>", "<a></b>", '<a/>1<?xml version="1.0"?><a/>', "<a>&b;</a>", "<a b='1' b='2'/>", "<a b=1/>", "<a><</a>"]) {
+    assert.equal(outline(text), null, text);
+  }
+});
+
+test("x:calcPr: every state, with what may be next to it", async () => {
+  const asked = '<calcPr fullCalcOnLoad="1"/>';
+  const states = [
+    ["", asked],
+    ["<calcPr/>", asked],
+    ['<calcPr calcId="1"/>', '<calcPr fullCalcOnLoad="1" calcId="1"/>'],
+    ['<calcPr calcId="1" fullCalcOnLoad="0"/>', '<calcPr calcId="1" fullCalcOnLoad="1"/>'],
+    ['<calcPr calcId="124519" fullCalcOnLoad="1"/>'],
+    ['<calcPr calcId="1" fullCalcOnLoad="true"/>'],
+    ["<calcPr fullCalcOnLoad='false' calcId='1'/>", "<calcPr fullCalcOnLoad='1' calcId='1'/>"],
+    ['<calcPr fullCalcOnLoad=""/>', asked],
+    ['<calcPr fullCalcOnLoad="1"></calcPr>'],
+    ['<calcPr fullCalcOnLoad="0"/><calcPr calcId="2"/>', '<calcPr fullCalcOnLoad="1"/><calcPr fullCalcOnLoad="1" calcId="2"/>'],
+    [`<x:calcPr xmlns:x="${X}" fullCalcOnLoad="1"/>`],
+  ];
+  const names = '<definedNames><definedName name="a">Varaq!$A$1</definedName></definedNames>';
+  const name = "xl/workbook.xml";
+  const main = (more) => `<workbook xmlns="${X}"><sheets><sheet name="Varaq" sheetId="1"/></sheets>${more}<extLst/></workbook>`;
+  const page = '<sheetData><row><c t="s"><v>0</v></c><c><f>COUNTIF(A:A,"шаҳар")</f><v>1</v></c></row></sheetData>';
+  for (const [old, written = old] of states) {
+    for (const beside of ["", names, "<definedNames/>", "<definedNames></definedNames>", `<functionGroups/><externalReferences/>${names}`]) {
+      for (const order of old && beside ? [0, 1] : [0]) {
+        const more = (calculation) => main(order ? calculation + beside : beside + calculation);
+        const { data } = await check(xlsx(page, [t("шаҳар")], [[name, more(old)]]), "latin_2026", old + beside);
+        assert.equal(decoder.decode(contents(data).get(name)), more(written));
+        assert.equal((await convertDocument(data)).report.changed, 0);
+      }
+    }
+    // With no formula there is nothing to calculate.
+    const { data } = await check(xlsx("<sheetData/>", [t("шаҳар")], [[name, main(old)]]), "latin_2026", old);
+    assert.equal(decoder.decode(contents(data).get(name)), main(old));
+  }
+});
+
+test("every kind of document, changed at random: a DocumentError, or parts with the tags they had", async () => {
+  const next = random(120224);
+  const below = (n) => Math.floor(next() * n);
+  const sources = cases.filter((item) => item.parts.some(([name, data]) => typeof data === "string" && data && name !== "mimetype"));
+  assert.ok(sources.filter((item) => /^xlsx-(?:openpyxl|libreoffice|excel)-/u.test(item.id)).length >= 18);
+  const pieces = ["<", ">", "&", ";", '"', "'", "/", "=", "<!--", "-->", "<![CDATA[", "]]>", "<?", "?>", "&#1096;", "&#x", "\0", "\u{301}", " ",
+    "шаҳар", ' fullCalcOnLoad="1"', ' fullCalcOnLoad="0"', "<calcPr/>", "<definedNames/>", "<a/>", "<a>шаҳар</a>", " a='ш'", ' xml:space="default"'];
+  const counts = { refused: 0, converted: 0, read: 0 };
+  for (let turn = 0; turn < 2000; turn++) {
+    const { id, parts: given } = sources[turn % sources.length];
+    const parts = given.map((one) => [...one]);
+    for (let k = [0, 1, 1, 1, 2][below(5)]; k > 0; k--) {
+      const texts = parts.filter(([name, data]) => typeof data === "string" && data && name !== "mimetype");
+      const part = texts[below(texts.length)];
+      const text = part[1];
+      const action = below(5);
+      if (action < 2) {
+        // A whole element, or a tag: moved or doubled.
+        const tags = [...text.matchAll(/<([^\s<>/]+)[^<>]*\/>|<([^\s<>/]+)[^<>/]*>[^<>]*<\/\2>/gu)];
+        if (!tags.length) continue;
+        const [one] = tags[below(tags.length)];
+        const at = tags[below(tags.length)].index;
+        part[1] = text.slice(0, at) + one + (action ? text.slice(at) : text.slice(at).replace(one, () => ""));
+      } else {
+        const a = below(text.length);
+        const b = a + [1, 5, 40][below(3)];
+        const at = below(text.length);
+        if (action === 2) part[1] = text.slice(0, a) + text.slice(b);
+        else part[1] = text.slice(0, at) + (action === 3 ? text.slice(a, b) : pieces[below(pieces.length)]) + text.slice(at);
+      }
+    }
+    try {
+      counts.read += (await check(parts, ["latin_2026", "latin_1995", "cyrillic"][below(3)], `${turn} ${id}`)).count;
+      counts.converted += 1;
+    } catch (error) {
+      if (!(error instanceof DocumentError)) throw error;
+      counts.refused += 1;
+    }
+  }
+  assert.ok(counts.refused > 200 && counts.converted > 700 && counts.read > 1300, JSON.stringify(counts));
+});
+
+test("a part is read before it is written, and changes over one another are refused", async () => {
+  const made = Part.prototype.result;
+  try {
+    for (const broken of ["<a>", '1<?xml version="1.0"?><a><b></a>', "<a/><a/>", "шаҳар"]) {
+      Part.prototype.result = () => broken;
+      await assert.rejects(convertDocument(zip(byId.get("xlsx-openpyxl-0").parts)), { code: "damaged" }, broken);
+    }
+  } finally {
+    Part.prototype.result = made;
+  }
+  for (const changes of [[[3, 6, "x"], [5, 8, "y"]], [["", 3, "x"]], [[3, undefined, "x"]], [[6, 3, "x"]]]) {
+    const part = new Part("<a>шаҳар</a>", new Map());
+    part.changes = changes;
+    assert.throws(() => part.result(), { code: "damaged" });
+  }
 });
 
 // --- linear time ------------------------------------------------------------------------------------------
