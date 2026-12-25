@@ -1,0 +1,170 @@
+// Changes in 0.16.0. The same tables as tests/test_changes_0_16_0.py, whose
+// head describes the changes.
+//
+// A. Abbreviations of Uzbek, UZBEK_ABBREVIATIONS of ../src/tables.js: YTT ЯТТ,
+//    GES ГЭС, МЧЖ MChJ, in every direction and in capitals only; DXX ДХХ, but
+//    DXX yil; TS is ТС in a short word all in capitals; no mark between an
+//    abbreviation and a suffix in Cyrillic (AQSh'ga АҚШга).
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  CYRILLIC,
+  LATIN_1995,
+  LATIN_2026,
+  convert,
+  convertDetailed,
+  convertName,
+  migrationReport,
+  normalize,
+  segments,
+  toAscii,
+  toCyrillic,
+  validate,
+} from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
+import { TS_SHORT_WORDS, UZBEK_ABBREVIATIONS } from "../src/tables.js";
+
+// --- A: the list ----------------------------------------------------------------------------
+
+const SUFFIXES = [["lar", "лар"], ["ga", "га"], ["ning", "нинг"], ["da", "да"], ["dagi", "даги"], ["i", "и"]];
+
+test("A: every abbreviation in every direction, alone and with suffixes", () => {
+  assert.equal(UZBEK_ABBREVIATIONS.length, 42);
+  for (const options of [{ lexicon }, {}]) {
+    for (const [latin, cyrillic] of UZBEK_ABBREVIATIONS) {
+      const forms = { [LATIN_1995]: latin, [CYRILLIC]: cyrillic, [LATIN_2026]: convert(latin, LATIN_1995, LATIN_2026) };
+      for (const [source, text] of Object.entries(forms)) {
+        for (const [target, expected] of Object.entries(forms)) {
+          assert.equal(convert(text, source, target, options), expected);
+          for (const [ending, written] of SUFFIXES) {
+            const given = text + (source === CYRILLIC ? written : ending);
+            const wanted = expected + (target === CYRILLIC ? written : ending);
+            assert.equal(convert(given, source, target, options), wanted);
+            if (["DXXI", "MXXI"].includes(given.toUpperCase())) continue; // numerals
+            assert.equal(convert(given.toUpperCase(), source, target, options), wanted.toUpperCase());
+          }
+        }
+      }
+    }
+  }
+});
+
+const TO_CYRILLIC = [
+  ["DTS talablari", "ДТС талаблари"],
+  ["ATSlar", "АТСлар"],
+  ["YTT sifatida", "ЯТТ сифатида"],
+  ["YIDXPga", "ЯИДХПга"],
+  ["TDYU rektori", "ТДЮУ ректори"],
+  ["GES, SES, MEK, MAGATE", "ГЭС, СЭС, МЭК, МАГАТЭ"],
+  ["MChJ, MCHJ, MChJning, MCHJning", "МЧЖ, МЧЖ, МЧЖнинг, МЧЖнинг"],
+  ["QYoSV, SNiP, SNiPga, SNiPʼga", "ҚЙоСВ, СНиП, СНиПга, СНиПга"],
+  ["MEKka, TEQQqa", "МЭКка, ТЭҚҚқа"],
+  ["GES-1, «GES», 'DTS', ATS-32", "ГЭС-1, «ГЭС», 'ДТС', АТС-32"],
+  ["ges, met, ytt, Ytt, Ges", "гес, мет, йтт, Йтт, Гес"],
+  ["TESLA, SESSIYA, MEKKA, TEOREMA, PETROV", "ТЕСЛА, СЕССИЯ, МЕККА, ТЕОРЕМА, ПЕТРОВ"],
+  ["SESHANBA, TESHIK, GRESIYA", "СЕШАНБА, ТЕШИК, ГРЕСИЯ"],
+  // TS in a short word in capitals.
+  ["OITS, OITSga", "ОИТС, ОИТСга"],
+  ["RTS, RTSga, UTS, JOʻTS, KVTS", "РТС, РТСга, УТС, ЖЎТС, КВТС"],
+  ["TST, TSR", "ТСТ, ТСР"],
+  ["KONSTITUTSIYA, LITSEY, TSEX, SOTSIAL, TSIRK", "КОНСТИТУЦИЯ, ЛИЦЕЙ, ЦЕХ, СОЦИАЛ, ЦИРК"],
+  ["LITSENZIYA, STANSIYA, AKTSIZ, SITSILIYA", "ЛИЦЕНЗИЯ, СТАНЦИЯ, АКЦИЗ, СИЦИЛИЯ"],
+  ["BLITS, SPETS, LITSA, PITSA, KATS", "БЛИЦ, СПЕЦ, ЛИЦА, ПИЦЦА, КАЦ"],
+  ["rts, Rts", "рц, Рц"],
+];
+
+test("A: abbreviations to Cyrillic, and TS in capitals", () => {
+  for (const [text, cyrillic] of TO_CYRILLIC) {
+    assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic);
+    assert.equal(toCyrillic(text, { lexicon }), cyrillic);
+    assert.equal(convert(convert(text, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, { lexicon }), cyrillic);
+  }
+  for (const word of TS_SHORT_WORDS) assert.ok(toCyrillic(word.toUpperCase(), { lexicon }).includes("Ц"), word);
+});
+
+const FROM_CYRILLIC = [
+  ["МЧЖнинг", "MChJning", "MÇJning"],
+  ["ЯТТ, ЯИДХП, АЁҚШ, ТДЮУ", "YTT, YIDXP, AYQSH, TDYU", "YTT, YIDXP, AYQŞ, TDYU"],
+  ["ДХХнинг, ТЭЦга, ШЭС", "DXXning, TETSga, SHES", "DXXning, TETSga, ŞES"],
+  ["МЧЖЛАР, ЯТТНИНГ", "MCHJLAR, YTTNING", "MÇJLAR, YTTNING"],
+  ["ятт, Ятт, юсти", "yatt, Yatt, yusti", "yatt, Yatt, yusti"],
+  ["АҚШда", "AQSHda", "AQŞda"],
+];
+
+test("A: abbreviations from Cyrillic and from 2026", () => {
+  for (const [cyrillic, latin1995, latin2026] of FROM_CYRILLIC) {
+    assert.equal(convert(cyrillic, CYRILLIC, LATIN_1995), latin1995);
+    assert.equal(convert(cyrillic, CYRILLIC, LATIN_2026), latin2026);
+    assert.equal(convert(cyrillic, CYRILLIC, CYRILLIC), cyrillic);
+  }
+  assert.equal(convert("MÇJ, ŞESga", LATIN_2026, LATIN_1995), "MChJ, SHESga");
+  assert.equal(convert("MCHJ, MChJ", LATIN_1995, LATIN_1995), "MCHJ, MChJ");
+});
+
+test("A: ts-split gives both readings", () => {
+  const short = ({ result, confidence, reasons, alternatives }) => [result, confidence, [...reasons], [...alternatives]];
+  assert.deepEqual(convertDetailed("RTS", "auto", CYRILLIC, { lexicon }).map(short), [
+    ["РТС", "ambiguous", ["ts-split"], ["РЦ"]],
+  ]);
+  assert.deepEqual(convertDetailed("YTTlar", "auto", CYRILLIC, { lexicon }).map(short), [["ЯТТлар", "certain", [], []]]);
+});
+
+// --- A: DXX and MXX -----------------------------------------------------------------------
+
+const NUMERALS = [
+  ["DXX, MXX, DXXga, MXXning", "ДХХ, МХХ, ДХХга, МХХнинг"],
+  ["Oʻzbekiston Respublikasi DXX", "Ўзбекистон Республикаси ДХХ"],
+  ["DXX va MXX xodimlari, DXX boʻlimi", "ДХХ ва МХХ ходимлари, ДХХ бўлими"],
+  ["XXI asr, XIX, MMXXVI", "XXI аср, XIX, MMXXVI"],
+  ["DXX yil, DXX-yil, DXX YIL, MXX asrda, DXX bob", "DXX йил, DXX-йил, DXX ЙИЛ, MXX асрда, DXX боб"],
+  ["DXIX–DXX, MXIX, MXX va MXXI", "DXIX–DXX, MXIX, MXX ва MXXI"],
+];
+
+test("A: DXX and MXX are abbreviations, and numerals beside a word that says so", () => {
+  for (const [text, cyrillic] of NUMERALS) {
+    assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic);
+    assert.equal(toCyrillic(text, { lexicon }), cyrillic);
+  }
+});
+
+// --- A: the mark between an abbreviation and a suffix ------------------------------------------
+
+const MARKS = [
+  ["MChJʼning", "МЧЖнинг"],
+  ["AQSh'ga", "АҚШга"],
+  ["AQSHʼda", "АҚШда"],
+  ["BMT’dagilar", "БМТдагилар"],
+  ["BMK`ka", "БМКка"],
+  ["OʻzMU'ga", "ЎзМУга"],
+  ["RTS'ga", "РТСга"],
+  ["MAʼno, SANʼat", "МАЪно, САНЪат"],
+  ["TOGʻga", "ТОҒга"],
+  ["maʼno, sanʼat", "маъно, санъат"],
+  ["'BMT', 'BMTga'", "'БМТ', 'БМТга'"],
+  ["PDF'ga", "PDFʼга"],
+];
+
+test("A: Cyrillic has no mark before a suffix, Latin keeps it", () => {
+  for (const [text, cyrillic] of MARKS) assert.equal(convert(text, LATIN_1995, CYRILLIC, { lexicon }), cyrillic);
+  for (const mark of ["ʻ", "ʼ", "’", "‘", "´", "ʹ", "'", "`"]) {
+    assert.equal(toCyrillic(`MChJ${mark}ning`, { lexicon }), "МЧЖнинг");
+    assert.equal(toCyrillic(`AQSh${mark}ga`, { lexicon }), "АҚШга");
+  }
+  assert.equal(convert("MChJʼning, AQSh'ga, TEO'ga", LATIN_1995, LATIN_2026), "MÇJʼning, AQŞʼga, TEOʼga");
+  assert.equal(convert("MÇJʼning, AQŞʼga, TEOʼga", LATIN_2026, LATIN_1995), "MChJʼning, AQSHʼga, TEOʻga");
+  assert.equal(convert("AQSh'ga", LATIN_1995, LATIN_1995), "AQShʼga");
+});
+
+// --- A: the other functions --------------------------------------------------------------------
+
+test("A: the keys do not change, nor the names", () => {
+  assert.deepEqual(["ЯТТ", "YTT"].map((word) => normalize(word)), ["yatt", "ytt"]);
+  assert.deepEqual(["ДХХ", "DXX", "МЧЖ", "MChJ", "MÇJ"].map((word) => normalize(word)), ["dxx", "dxx", "mchj", "mchj", "mchj"]);
+  assert.equal(toAscii("МЧЖ, ЯТТ"), "MChJ, YTT");
+  assert.deepEqual(validate("МЧЖ", LATIN_1995), [[0, 3, "cyrillic-word", "MChJ"]]);
+  assert.deepEqual(migrationReport("MChJning, YTTlar").check, []);
+  assert.deepEqual(segments("QYoSV va SNiPga"), [["QYoSV va SNiPga", null]]);
+  assert.equal(convertName("GES", LATIN_1995, CYRILLIC), "ГЕС");
+});

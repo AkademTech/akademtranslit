@@ -33,7 +33,9 @@ how often it occurs ("occurrences"). Prints three Markdown tables:
 After the first table it prints the occurrences that ``latin_1995`` ->
 Cyrillic has wrong, of all rows and of the words without the abbreviations
 (0.14.0), and how few a table could have wrong at best: a Latin form that
-lex.uz writes in two ways in Cyrillic can be right for one of them only.
+lex.uz writes in two ways in Cyrillic can be right for one of them only. Then
+the abbreviations again, in capitals (0.16.0): the data is in lowercase, where
+the library reads no abbreviation.
 
 Without ``--baseline`` the baseline is what the data records of 0.3.2: its
 ``lib_same`` and ``to_cyrl_ok`` columns. ``lib_same`` compares with the marks
@@ -73,7 +75,30 @@ def outputs(library) -> dict:
         "version": library.__version__,
         "to_latin": [library.convert(p.cyrl, source="cyrillic", target="latin_1995") for p in pairs],
         "to_cyrillic": [library.convert(p.latn, source="latin_1995", target="cyrillic") for p in pairs],
+        "capitals": capitals(library, pairs),
     }
+
+
+def capitals(library, pairs) -> list:
+    """The abbreviations of ``pairs`` in capitals, as a text has them (the data
+    is in lowercase): [forms, occurrences] and [forms wrong, occurrences wrong]
+    in each direction, the letters compared and not their case (0.16.0)."""
+    chosen = [p for p in pairs if p.kind == "abbr"]
+    out = [[len(chosen), sum(p.count for p in chosen)]]
+    for source, target, side, other in (("cyrillic", "latin_1995", "cyrl", "latn"), ("latin_1995", "cyrillic", "latn", "cyrl")):
+        missed = [p.count for p in chosen
+                  if library.convert(getattr(p, side).upper(), source=source, target=target).upper() != getattr(p, other).upper()]
+        out.append([len(missed), sum(missed)])
+    return out
+
+
+def show_capitals(rows: list) -> None:
+    """A line for each of ``rows``, (label, :func:`capitals`) pairs."""
+    print("\nThe abbreviations of the data in capitals, wrong:")
+    for label, ((forms, occurrences), latin, cyrillic) in rows:
+        print(f"- {label}, of {forms:,} forms and {occurrences:,} occurrences: Cyrillic -> latin_1995 "
+              f"{latin[0]:,} forms, {latin[1]:,} occurrences; latin_1995 -> Cyrillic "
+              f"{cyrillic[0]:,} forms, {cyrillic[1]:,} occurrences")
 
 
 def baseline_outputs(path: str) -> dict:
@@ -195,6 +220,7 @@ def main(argv=None) -> int:
         (f"{version}", score(indexed, now_latin), score(indexed, shipped_right)),
     ])
     wrong(indexed, [(base_label, base_cyrillic), (f"{version}, lexicon=False", rules_cyrillic), (version, shipped_right)])
+    show_capitals(([(base_label, base["capitals"])] if args.baseline else []) + [(version, capitals(lib, pairs))])
 
     held = [(i, p) for i, p in indexed if bl.holdout(p.stem)]
     train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem), medical=medical, review=review, loanwords=loanwords)

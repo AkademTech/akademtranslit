@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.9"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.10"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -369,6 +369,44 @@ TECHNICAL_ABBREVIATIONS = (
 TECHNICAL_NAMES = (
     "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
     "Bing",
+)
+
+# --- the abbreviations of Uzbek --------------------------------------------------
+#
+# An abbreviation has the first letters of its words, and each alphabet takes
+# them from its own spelling: yakka is якка, so YTT is ЯТТ, and yozish is
+# ёзиш, so FHDY is ФҲДЁ. Letter by letter they come out as ЙТТ and YATT.
+# The same with э (GES is ГЭС), тс (DTS is ДТС) and ц (PSR is ПЦР). Those are
+# data. The list is closed.
+
+#: The abbreviations whose letters the rules do not give (0.16.0):
+#: ``(latin_1995, cyrillic)``. The 2026 alphabet writes the Latin of 1995 with
+#: its own letters (``MÇJ``, ``ŞES``). Each is found in capitals only, as it is
+#: written here or all in capitals (``MChJ``, ``MCHJ``), alone or before a
+#: suffix (``YTTlar`` -> ``ЯТТлар``), in every direction and with
+#: ``lexicon=False`` too: :func:`akademtranslit.rules.uzbek_abbreviation`.
+#: ``normalize`` does not read the list. The rows of
+#: ``evaluation/abbreviations-2026-12/abbreviations.tsv``.
+UZBEK_ABBREVIATIONS = (
+    ("AES", "АЭС"), ("ATS", "АТС"), ("AYQSH", "АЁҚШ"), ("BSF", "БЦФ"), ("BYD", "БЮД"), ("DTS", "ДТС"),
+    ("DXX", "ДХХ"), ("FES", "ФЭС"), ("FHDY", "ФҲДЁ"), ("GES", "ГЭС"), ("GRES", "ГРЭС"), ("GTES", "ГТЭС"),
+    ("IES", "ИЭС"), ("ITSI", "ИТСИ"), ("KBTEB", "КБТЭБ"), ("MAGATE", "МАГАТЭ"), ("MChJ", "МЧЖ"), ("MEI", "МЭИ"),
+    ("MEK", "МЭК"), ("MTS", "МТС"), ("MXX", "МХХ"), ("OKED", "ОКЭД"), ("PET", "ПЭТ"), ("PSR", "ПЦР"),
+    ("PTS", "ПТС"), ("QES", "ҚЭС"), ("QTEL", "ҚТЭЛ"), ("QYoSV", "ҚЙоСВ"), ("RSEM", "РСЭМ"), ("SES", "СЭС"),
+    ("SHES", "ШЭС"), ("SNiP", "СНиП"), ("TDYU", "ТДЮУ"), ("TEO", "ТЭО"), ("TEQQ", "ТЭҚҚ"), ("TES", "ТЭС"),
+    ("TETS", "ТЭЦ"), ("VED", "ВЭД"), ("XEB", "ХЭБ"), ("XEI", "ХЭИ"), ("YIDXP", "ЯИДХП"), ("YTT", "ЯТТ"),
+)
+
+#: The short words whose ``ts`` is ``ц`` in capitals too (0.16.0), in lowercase
+#: ``latin_1995``. In any other word of at most five capitals ``TS`` is ``ТС``,
+#: since it is most likely an abbreviation (``OITS``, ``RTS``):
+#: :func:`akademtranslit.rules.capitals_with_ts`. A word that begins with
+#: ``ts`` and has a vowel (``TSEX``) need not be here, nor one that the table of
+#: stems has (``PITSA``). The words of the lex.uz data and of the library's own
+#: lists, with some more of the kind.
+TS_SHORT_WORDS = (
+    "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "mets", "natsi",
+    "otets", "ovets", "plats", "setse", "spets", "vitse",
 )
 
 #: How the Russian names begin that :func:`akademtranslit.convert_name` writes

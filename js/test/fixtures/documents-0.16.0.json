@@ -1,8 +1,8 @@
 {
  "schema": "akademtranslit-js-fixture-documents/1",
- "library_version": "0.15.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.9",
- "inputs_sha256": "2e9bd013d137787a394441ae62009b356e1692a4978705adcd299bf916897b1f",
+ "library_version": "0.16.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.10",
+ "inputs_sha256": "b950835544578160c8ef29c923ad81e026ee595100850405cda2377cd2bda67c",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -452,6 +452,129 @@
       "Botsvanada": 1,
       "XXIda": 1,
       "Microsoft": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "docx-abbreviations",
+   "about": "abbreviations of Uzbek over runs, to Cyrillic (0.16.0)",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">YTT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">lar, Y</w:t></w:r><w:r><w:t xml:space=\"preserve\">TT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">lar</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">MChJ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ʼ</w:t></w:r><w:r><w:t xml:space=\"preserve\">ning, M</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">C</w:t></w:r><w:r><w:t xml:space=\"preserve\">h</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Jʼning, AQSh</w:t></w:r><w:r><w:t xml:space=\"preserve\">'ga</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">R</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">TS</w:t></w:r><w:r><w:t xml:space=\"preserve\">ga, D</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">XX</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 3,
+    "words": 7,
+    "changed": 7,
+    "ambiguous": {
+     "RTSga": 1
+    },
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ЯТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар, Я</w:t></w:r><w:r><w:t xml:space=\"preserve\">ТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">МЧЖ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"></w:t></w:r><w:r><w:t xml:space=\"preserve\">нинг, М</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ч</w:t></w:r><w:r><w:t xml:space=\"preserve\"></w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Жнинг, АҚШ</w:t></w:r><w:r><w:t xml:space=\"preserve\">га</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Р</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ТС</w:t></w:r><w:r><w:t xml:space=\"preserve\">га, Д</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ХХ</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "AQSh'ga": "xqQSh'ga",
+     "DXX": "DXXqx",
+     "RTSga": "xqTSga",
+     "YTTlar": "YTTlarqx"
+    },
+    "texts": [
+     "YTTlar, YTTlar",
+     "MChJʼning, MChJʼning, AQSh'ga",
+     "RTSga, DXX"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">YTT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">larqx, Y</w:t></w:r><w:r><w:t xml:space=\"preserve\">TT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">larqx</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">MChJ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ʼ</w:t></w:r><w:r><w:t xml:space=\"preserve\">ning, M</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">C</w:t></w:r><w:r><w:t xml:space=\"preserve\">h</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Jʼning, xqQSh</w:t></w:r><w:r><w:t xml:space=\"preserve\">'ga</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">xq</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">TS</w:t></w:r><w:r><w:t xml:space=\"preserve\">ga, D</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">XXqx</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 3,
+     "words": 7,
+     "changed": 5,
+     "replaced": {
+      "YTTlar": 2,
+      "AQSh'ga": 1,
+      "RTSga": 1,
+      "DXX": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "docx-abbreviations-1995",
+   "about": "the same from Cyrillic",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ЯТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар, Я</w:t></w:r><w:r><w:t xml:space=\"preserve\">ТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">М</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ч</w:t></w:r><w:r><w:t xml:space=\"preserve\">Ж</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">нинг, Д</w:t></w:r><w:r><w:t xml:space=\"preserve\">ХХ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">га</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "latin_2026",
+   "options": {},
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 2,
+    "words": 4,
+    "changed": 4,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">YTT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">lar, Y</w:t></w:r><w:r><w:t xml:space=\"preserve\">TT</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">lar</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">M</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ç</w:t></w:r><w:r><w:t xml:space=\"preserve\">J</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ning, D</w:t></w:r><w:r><w:t xml:space=\"preserve\">XX</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ga</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "ДХХга": "xqХХга",
+     "МЧЖнинг": "МЧЖнингqx"
+    },
+    "texts": [
+     "ЯТТлар, ЯТТлар",
+     "МЧЖнинг, ДХХга"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ЯТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар, Я</w:t></w:r><w:r><w:t xml:space=\"preserve\">ТТ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">лар</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">М</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">Ч</w:t></w:r><w:r><w:t xml:space=\"preserve\">Ж</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">нингqx, xq</w:t></w:r><w:r><w:t xml:space=\"preserve\">ХХ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">га</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 2,
+     "words": 4,
+     "changed": 2,
+     "replaced": {
+      "МЧЖнинг": 1,
+      "ДХХга": 1
      },
      "warnings": []
     }
@@ -3887,9 +4010,9 @@
    },
    "changed": {
     "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Лист\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"2-varaq\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"Қарши\">Лист!$A$1</definedName><definedName name=\"Рўйхат\">\"Toshkent\"</definedName><definedName name=\"_xlnm.Print_Area\" localSheetId=\"0\">Лист!$A$1:$B$9</definedName></definedNames><calcPr calcId=\"1\" fullCalcOnLoad=\"1\"/></workbook>",
-    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Toshkent\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"toshkent\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Qarshi\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Chirchiq\",C:C,\"Ha\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Toshkent\",\"Ha\",\"Yoʻq\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Chirchiq\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Qarshi\",{\"Toshkent\",\"Qarshi\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Navroʻz\"\" MCHJ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Qarshi\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Qarshi\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Toshkent\"/><filter val=\"Qarshi\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Chirchiq\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Toshkent\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Qarshi\"><formula>NOT(ISERROR(SEARCH(\"Qarshi\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Tanlang\" prompt=\"Roʻyxatdan tanlang\" errorTitle=\"Xato\" error=\"Bunday qiymat yoʻq\"><formula1>\"Ha, Yoʻq,Qarshi\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Qarshi\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Toshkent\"><xm:f>NOT(ISERROR(SEARCH(\"Toshkent\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Tanlang\"><x14:formula1><xm:f>\"Ha,Yoʻq\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\" xmlns:xm=\"http://schemas.microsoft.com/office/excel/2006/main\"><sheetData><row r=\"1\"><c r=\"D1\"><f>COUNTIF(A:A,\"Toshkent\")</f><v>1</v></c></row><row r=\"2\"><c r=\"D2\"><f>COUNTIF(A:A,\"toshkent\")</f><v>1</v></c></row><row r=\"3\"><c r=\"D3\"><f>COUNTIF(A:A,\"&lt;&gt;Qarshi\")</f><v>1</v></c></row><row r=\"4\"><c r=\"D4\"><f>SUMIFS(B:B,A:A,\"Chirchiq\",C:C,\"Ha\")</f><v>1</v></c></row><row r=\"5\"><c r=\"D5\"><f>IF(A1=\"Toshkent\",\"Ha\",\"Yoʻq\")</f><v>1</v></c></row><row r=\"6\"><c r=\"D6\"><f>VLOOKUP(\"Chirchiq\",A:B,2,FALSE)</f><v>1</v></c></row><row r=\"7\"><c r=\"D7\"><f>MATCH(\"Qarshi\",{\"Toshkent\",\"Qarshi\"},0)</f><v>1</v></c></row><row r=\"8\"><c r=\"D8\"><f>COUNTIF(A:A,\"\"\"Navroʻz\"\" MChJ\")</f><v>1</v></c></row><row r=\"9\"><c r=\"D9\"><f>COUNTIF('Ҳисо\"бот'!A:A,\"Qarshi\")</f><v>1</v></c></row><row r=\"10\"><c r=\"D10\"><f>TEXT(B1,\"Тошкент\")</f><v>1</v></c></row><row r=\"11\"><c r=\"D11\"><f>TEXT(IF(A1=\"Qarshi\",1,2),\"йил\")</f><v>1</v></c></row><row r=\"12\"><c r=\"D12\"><f>COUNTIF(A:A,\"Тош*\")</f><v>1</v></c></row><row r=\"13\"><c r=\"D13\"><f>LEFT(A1,3)=\"Тош\"</f><v>1</v></c></row><row r=\"14\"><c r=\"D14\"><f>\"Жами: \"&amp;B2</f><v>1</v></c></row><row r=\"15\"><c r=\"D15\"><f>INDIRECT(\"'Лист'!A1\")</f><v>1</v></c></row><row r=\"16\"><c r=\"D16\"><f>INDIRECT(\"Қарши\")</f><v>1</v></c></row><row r=\"17\"><c r=\"D17\"><f>\"тугамаган</f><v>1</v></c></row><row r=\"40\"><c r=\"A40\" t=\"s\"><v>0</v></c></row><row r=\"41\"><c r=\"A41\" t=\"s\"><v>1</v></c></row><row r=\"42\"><c r=\"A42\" t=\"s\"><v>2</v></c></row><row r=\"43\"><c r=\"A43\" t=\"s\"><v>3</v></c></row><row r=\"44\"><c r=\"A44\" t=\"s\"><v>4</v></c></row><row r=\"45\"><c r=\"A45\" t=\"s\"><v>5</v></c></row><row r=\"46\"><c r=\"A46\" t=\"s\"><v>0</v></c></row></sheetData><autoFilter ref=\"A1:B9\"><filterColumn colId=\"0\"><filters><filter val=\"Toshkent\"/><filter val=\"Qarshi\"/></filters></filterColumn><filterColumn colId=\"1\"><customFilters><customFilter val=\"Chirchiq\"/><customFilter operator=\"notEqual\" val=\"*Чир*\"/></customFilters></filterColumn></autoFilter><conditionalFormatting sqref=\"A1:A9\"><cfRule type=\"cellIs\" operator=\"equal\"><formula>\"Toshkent\"</formula></cfRule><cfRule type=\"containsText\" operator=\"containsText\" text=\"Qarshi\"><formula>NOT(ISERROR(SEARCH(\"Qarshi\",A1)))</formula></cfRule><cfRule type=\"beginsWith\" operator=\"beginsWith\" text=\"Чир\"><formula>LEFT(A1,LEN(\"Чир\"))=\"Чир\"</formula></cfRule></conditionalFormatting><dataValidations count=\"3\"><dataValidation type=\"list\" sqref=\"C1\" promptTitle=\"Tanlang\" prompt=\"Roʻyxatdan tanlang\" errorTitle=\"Xato\" error=\"Bunday qiymat yoʻq\"><formula1>\"Ha, Yoʻq,Qarshi\"</formula1></dataValidation><dataValidation type=\"list\" sqref=\"C2\"><formula1>$A$1:$A$9</formula1></dataValidation><dataValidation type=\"custom\" sqref=\"C3\"><formula1>C3=\"Qarshi\"</formula1></dataValidation></dataValidations><extLst><ext><x14:conditionalFormattings><x14:conditionalFormatting><x14:cfRule type=\"containsText\" text=\"Toshkent\"><xm:f>NOT(ISERROR(SEARCH(\"Toshkent\",A1)))</xm:f></x14:cfRule></x14:conditionalFormatting></x14:conditionalFormattings><x14:dataValidations><x14:dataValidation type=\"list\" prompt=\"Tanlang\"><x14:formula1><xm:f>\"Ha,Yoʻq\"</xm:f></x14:formula1><xm:sqref>D1</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst></worksheet>",
     "xl/worksheets/sheet2.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:x12ac=\"http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><dataValidations><dataValidation type=\"list\" sqref=\"C1\"><mc:AlternateContent><mc:Choice Requires=\"x12ac\"><x12ac:list>Ha,\"Yoʻq, albatta\",\"\"</x12ac:list></mc:Choice><mc:Fallback><formula1>\"Ha,Yoʻq, albatta\"</formula1></mc:Fallback></mc:AlternateContent></dataValidation></dataValidations></worksheet>",
-    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Toshkent</t></si><si><t>Qarshi</t></si><si><t>Chirchiq</t></si><si><t>\"Navroʻz\" MCHJ</t></si><si><t>Ha</t></si><si><t>Yoʻq</t></si></sst>"
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"6\" uniqueCount=\"6\"><si><t>Toshkent</t></si><si><t>Qarshi</t></si><si><t>Chirchiq</t></si><si><t>\"Navroʻz\" MChJ</t></si><si><t>Ha</t></si><si><t>Yoʻq</t></si></sst>"
    },
    "replaced": {
     "words": {

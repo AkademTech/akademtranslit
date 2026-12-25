@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.9";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.10";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -279,6 +279,30 @@ export const TECHNICAL_ABBREVIATIONS = freeze([
 export const TECHNICAL_NAMES = freeze([
   "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
   "Bing",
+]);
+
+/**
+ * The abbreviations of Uzbek whose letters the rules do not give (0.16.0):
+ * [latin_1995, cyrillic], in capitals only, in every direction and without
+ * the option lexicon too: see tables.py.
+ */
+export const UZBEK_ABBREVIATIONS = pairs([
+  ["AES", "АЭС"], ["ATS", "АТС"], ["AYQSH", "АЁҚШ"], ["BSF", "БЦФ"], ["BYD", "БЮД"], ["DTS", "ДТС"],
+  ["DXX", "ДХХ"], ["FES", "ФЭС"], ["FHDY", "ФҲДЁ"], ["GES", "ГЭС"], ["GRES", "ГРЭС"], ["GTES", "ГТЭС"],
+  ["IES", "ИЭС"], ["ITSI", "ИТСИ"], ["KBTEB", "КБТЭБ"], ["MAGATE", "МАГАТЭ"], ["MChJ", "МЧЖ"], ["MEI", "МЭИ"],
+  ["MEK", "МЭК"], ["MTS", "МТС"], ["MXX", "МХХ"], ["OKED", "ОКЭД"], ["PET", "ПЭТ"], ["PSR", "ПЦР"],
+  ["PTS", "ПТС"], ["QES", "ҚЭС"], ["QTEL", "ҚТЭЛ"], ["QYoSV", "ҚЙоСВ"], ["RSEM", "РСЭМ"], ["SES", "СЭС"],
+  ["SHES", "ШЭС"], ["SNiP", "СНиП"], ["TDYU", "ТДЮУ"], ["TEO", "ТЭО"], ["TEQQ", "ТЭҚҚ"], ["TES", "ТЭС"],
+  ["TETS", "ТЭЦ"], ["VED", "ВЭД"], ["XEB", "ХЭБ"], ["XEI", "ХЭИ"], ["YIDXP", "ЯИДХП"], ["YTT", "ЯТТ"],
+]);
+
+/**
+ * The short words whose ts is ц in capitals too (0.16.0), in lowercase
+ * latin_1995; TS is ТС in the other words of at most five capitals: see tables.py.
+ */
+export const TS_SHORT_WORDS = freeze([
+  "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "mets", "natsi",
+  "otets", "ovets", "plats", "setse", "spets", "vitse",
 ]);
 
 /**

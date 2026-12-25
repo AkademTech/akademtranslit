@@ -560,6 +560,31 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 42 pairs,
+`latin_1995` and Cyrillic, written by hand from
+`evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
+`latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by
+orthography, as the list writes them and in capitals. `map_word` works on letter
+units in lowercase, where `YTT` and `ytt` are one, so the list is read before it, on
+the word as it is written, in the per-word function of `_convert_text` (`_word`):
+
+1. `technical_abbreviation`, as before;
+2. `uzbek_abbreviation`: the abbreviation from the list, and its suffix, which
+   `map_word` converts; not for a word that `_roman_numerals` kept (`DXX yil`), nor
+   for a foreign one. `numeral_abbreviation` tells `_roman_numerals` when `DXX` and
+   `MXX` are none;
+3. the lone `e-`, the Roman numerals and the foreign words, as before;
+4. to Cyrillic, `without_suffix_mark` takes out the mark before a suffix, and after
+   `map_word`, `capitals_with_ts` writes `ТС` for the `Ц` of a short word in capitals.
+   The table of stems has no part in the first three; here a stem of it (`TSEX`) keeps
+   its `Ц`, as do `tables.TS_SHORT_WORDS`.
+
+`convert_detailed` gives a word of the list no reason, as it gives none to a technical
+abbreviation; one with `ТС` by rule 4 is `ts-split`, with `Ц` as the other reading.
+`protect._is_token` lets the forms with a small letter through (`QYoSV`, `SNiP`).
+`normalize`, `sort_key`, `convert_name` and `spelling.py` do not go through `_word`, so
+nothing changes there.
+
 In 0.5.1, `protect` only: `_Terms.regex` begins with `_TERM_START`, which
 also refuses a term after a letter or digit and a mark (`sh` in `boʻsh`),
 and `_Terms._reach` refuses a suffix after a term that `case_insensitive`
@@ -1019,7 +1044,7 @@ run and no install is needed.
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
   the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
-  and people).
+  and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of Uzbek).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`

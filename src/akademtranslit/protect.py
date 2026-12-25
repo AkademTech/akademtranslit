@@ -71,7 +71,9 @@ The kinds:
     ``2026yil``, ``100mg``), and an Uzbek abbreviation -- a capital, one to
     four lowercase letters and two or more capitals, then any lowercase
     letters of a suffix (``ToshDU``, ``SamDU``, ``ToshPTI``, ``ToshDUga``; but
-    ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens). A word
+    ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens). Nor is an
+    abbreviation of :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS`, alone
+    or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0). A word
     with a letter from another alphabet is never a token.
 
 **A suffix after a token or a term** (0.5.0). A word may end in a suffix
@@ -111,7 +113,7 @@ from __future__ import annotations
 import re
 
 from .rules import STEM_SUFFIXES
-from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES
+from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UZBEK_ABBREVIATIONS
 
 URL = "url"
 EMAIL = "email"
@@ -682,6 +684,10 @@ _LOWER_THEN_UPPER_RE = re.compile("[a-z][A-Z]")
 _H_OF_SH_CH_RE = re.compile("(?<=[SC])h")
 _NUMBER_WITH_SUFFIX_RE = re.compile("[0-9]+[a-z]+")
 _UZBEK_ABBREVIATION_RE = re.compile("[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*")
+# Those of the list with a small letter in them, QYoSV and SNiP (0.16.0).
+_LISTED_ABBREVIATION_RE = re.compile(
+    "(?:" + "|".join(latin for latin, _ in UZBEK_ABBREVIATIONS if not latin.isupper()) + ")(?:" + _MARK + "*[a-z]+)?"
+)
 
 _BRACE_RE = re.compile("[{}]")
 _MESSAGE_SYNTAX_RE = re.compile("[{}#]")
@@ -807,6 +813,8 @@ def _is_token(chunk: str) -> bool:
         return False  # a number with a suffix or a unit: 10ta, 2026yil, 100mg
     if _DIGIT_RE.search(chunk) and _LETTER_RE.search(chunk):
         return True
+    if _LISTED_ABBREVIATION_RE.fullmatch(chunk):
+        return False
     # Sh and Ch after a capital are one capital letter: MChJ, AQSh.
     chunk = _H_OF_SH_CH_RE.sub("H", chunk)
     if _UZBEK_ABBREVIATION_RE.fullmatch(chunk):

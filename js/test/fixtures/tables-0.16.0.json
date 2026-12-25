@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-tables/1",
- "library_version": "0.15.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.9",
+ "library_version": "0.16.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.10",
  "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
@@ -1033,7 +1033,7 @@
     "ö"
    ]
   ],
-  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.9",
+  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.10",
   "RUSSIAN_BEGINNINGS": [
    [
     "лукян",
@@ -1285,8 +1285,198 @@
    "granits",
    "gostinits"
   ],
+  "TS_SHORT_WORDS": [
+   "blits",
+   "frits",
+   "gerts",
+   "grats",
+   "kats",
+   "lits",
+   "litse",
+   "litso",
+   "litsu",
+   "lutsk",
+   "mets",
+   "natsi",
+   "otets",
+   "ovets",
+   "plats",
+   "setse",
+   "spets",
+   "vitse"
+  ],
   "TURNED_COMMA": "ʻ",
-  "TUTUQ": "ʼ"
+  "TUTUQ": "ʼ",
+  "UZBEK_ABBREVIATIONS": [
+   [
+    "AES",
+    "АЭС"
+   ],
+   [
+    "ATS",
+    "АТС"
+   ],
+   [
+    "AYQSH",
+    "АЁҚШ"
+   ],
+   [
+    "BSF",
+    "БЦФ"
+   ],
+   [
+    "BYD",
+    "БЮД"
+   ],
+   [
+    "DTS",
+    "ДТС"
+   ],
+   [
+    "DXX",
+    "ДХХ"
+   ],
+   [
+    "FES",
+    "ФЭС"
+   ],
+   [
+    "FHDY",
+    "ФҲДЁ"
+   ],
+   [
+    "GES",
+    "ГЭС"
+   ],
+   [
+    "GRES",
+    "ГРЭС"
+   ],
+   [
+    "GTES",
+    "ГТЭС"
+   ],
+   [
+    "IES",
+    "ИЭС"
+   ],
+   [
+    "ITSI",
+    "ИТСИ"
+   ],
+   [
+    "KBTEB",
+    "КБТЭБ"
+   ],
+   [
+    "MAGATE",
+    "МАГАТЭ"
+   ],
+   [
+    "MChJ",
+    "МЧЖ"
+   ],
+   [
+    "MEI",
+    "МЭИ"
+   ],
+   [
+    "MEK",
+    "МЭК"
+   ],
+   [
+    "MTS",
+    "МТС"
+   ],
+   [
+    "MXX",
+    "МХХ"
+   ],
+   [
+    "OKED",
+    "ОКЭД"
+   ],
+   [
+    "PET",
+    "ПЭТ"
+   ],
+   [
+    "PSR",
+    "ПЦР"
+   ],
+   [
+    "PTS",
+    "ПТС"
+   ],
+   [
+    "QES",
+    "ҚЭС"
+   ],
+   [
+    "QTEL",
+    "ҚТЭЛ"
+   ],
+   [
+    "QYoSV",
+    "ҚЙоСВ"
+   ],
+   [
+    "RSEM",
+    "РСЭМ"
+   ],
+   [
+    "SES",
+    "СЭС"
+   ],
+   [
+    "SHES",
+    "ШЭС"
+   ],
+   [
+    "SNiP",
+    "СНиП"
+   ],
+   [
+    "TDYU",
+    "ТДЮУ"
+   ],
+   [
+    "TEO",
+    "ТЭО"
+   ],
+   [
+    "TEQQ",
+    "ТЭҚҚ"
+   ],
+   [
+    "TES",
+    "ТЭС"
+   ],
+   [
+    "TETS",
+    "ТЭЦ"
+   ],
+   [
+    "VED",
+    "ВЭД"
+   ],
+   [
+    "XEB",
+    "ХЭБ"
+   ],
+   [
+    "XEI",
+    "ХЭИ"
+   ],
+   [
+    "YIDXP",
+    "ЯИДХП"
+   ],
+   [
+    "YTT",
+    "ЯТТ"
+   ]
+  ]
  },
  "rules": {
   "_TS_SUFFIXES": [

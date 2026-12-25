@@ -27,8 +27,10 @@ import {
   TECHNICAL_ABBREVIATIONS,
   TECHNICAL_NAMES,
   TS_LOANWORD_STEMS,
+  TS_SHORT_WORDS,
   TURNED_COMMA,
   TUTUQ,
+  UZBEK_ABBREVIATIONS,
 } from "./tables.js";
 import {
   LETTER,
@@ -1434,6 +1436,121 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   const part = whole ? null : PART_WITH_SUFFIX_RE.exec(word);
   if ((!whole && part === null) || !AFTER_TECHNICAL_RE.test(left)) return null;
   return whole ? [word, ""] : nameAndSuffix(part, script);
+}
+
+// --- the abbreviations of Uzbek (0.16.0; see rules.py) ------------------------------
+
+// Orthography -> an abbreviation of UZBEK_ABBREVIATIONS as it writes it -> the
+// same in every orthography; the forms of the list before the ones in capitals.
+const UZBEK = { [CYRILLIC]: new Map(), [LATIN_1995]: new Map(), [LATIN_2026]: new Map() };
+for (const cased of [(form) => form, (form) => form.toUpperCase()]) {
+  for (const [latin, cyrillic] of UZBEK_ABBREVIATIONS) {
+    const forms = {
+      [CYRILLIC]: cased(cyrillic),
+      [LATIN_1995]: cased(latin),
+      [LATIN_2026]: cased(mapWord(latin, latin1995WordTo2026)),
+    };
+    for (const [script, form] of Object.entries(forms)) if (!UZBEK[script].has(form)) UZBEK[script].set(form, forms);
+  }
+}
+const UZBEK_FORM_RE = Object.fromEntries(
+  Object.entries(UZBEK).map(([script, forms]) => [script, beginsWith(forms.keys())]),
+);
+
+// Those that are Roman numerals by their letters (DXX, MXX), and how the words
+// begin that make them numerals.
+const NUMERAL_ABBREVIATIONS = new Set(
+  [LATIN_1995, LATIN_2026].flatMap((script) => [...UZBEK[script].keys()]).filter((form) => ROMAN_NUMERAL_RE.test(form)),
+);
+const ROMAN_YEARS = ["yil", "asr", "bob", "jild", "tom"];
+
+/** True if ``word`` is DXX or MXX and ``following`` does not say that it is a number (DXX yil). */
+export function numeralAbbreviation(word, following = "") {
+  if (!NUMERAL_ABBREVIATIONS.has(word)) return false;
+  const lower = following.toLowerCase();
+  return !ROMAN_YEARS.some((begin) => lower.startsWith(begin));
+}
+
+/**
+ * [converted, suffix] when ``word``, read in ``source``, is one of
+ * UZBEK_ABBREVIATIONS, alone or with a suffix after it (any lowercase letters,
+ * or capitals that STEM_SUFFIXES matches whole): the abbreviation as
+ * ``target`` writes it, and the suffix; null otherwise, and when the two
+ * orthographies are the same. A mark before the suffix is dropped in Cyrillic
+ * and stays in Latin. See rules.py, uzbek_abbreviation.
+ */
+export function uzbekAbbreviation(word, source, target) {
+  if (source === target || !isUpperText(word.slice(0, 2))) return null;
+  const m = UZBEK_FORM_RE[source].exec(word);
+  if (m === null) return null;
+  const [, found, marks, suffix] = m;
+  let converted = UZBEK[source].get(found)[target];
+  if (isUpperText(suffix)) {
+    if (!isUpperText(found) || !isSuffix(suffix, source)) return null;
+    converted = converted.toUpperCase();
+  } else if (suffix) {
+    if (!isLowerText(suffix) || (suffix[0] === "h" && "SC".includes(found.at(-1)))) return null;
+  } else if (marks) {
+    return null;
+  }
+  if (marks && target !== CYRILLIC) {
+    converted = withMarks(converted, marks);
+    if (target === LATIN_2026) converted = converted.replaceAll(TURNED_COMMA, TUTUQ);
+  }
+  return [converted, suffix];
+}
+
+/**
+ * ``word``, read as Latin in ``script``, without the mark that joins an Uzbek
+ * suffix in lowercase to an abbreviation: AQSh'ga -> AQShga. The mark stays
+ * after O and G, after a Roman numeral and before anything that is not a
+ * suffix. See rules.py, without_suffix_mark.
+ */
+export function withoutSuffixMark(word, script) {
+  const chars = Array.from(word);
+  if (!chars.some((ch) => MARKS.has(ch)) || isLowerText(word)) return word;
+  let at = chars.length;
+  while (at > 0 && !isUpper(chars[at - 1])) at -= 1;
+  if (at > 0 && "SC".includes(chars[at - 1]) && chars[at] === "h") at += 1;
+  let end = at;
+  while (end < chars.length && MARKS.has(chars[end])) end += 1;
+  const head = chars.slice(0, at);
+  const suffix = chars.slice(end).join("");
+  if (at === 0 || end === at || !isLowerText(suffix) || "oOgG".includes(head.at(-1))) return word;
+  if (!caseMask(head).replaceAll(NO_CASE, "").endsWith(UPPER + UPPER) || isRomanNumeral(head.join(""))) return word;
+  // -ka after a K and -qa after a Q; -dagi before the suffixes of a noun.
+  let lower = canonicalizeMarks(suffix);
+  if ("kq".includes(lower[0]) && lower[0] === head.at(-1).toLowerCase()) lower = "g" + lower.slice(1);
+  const dagi = lower.indexOf("dagi") + "dagi".length;
+  const inTwo = lower.includes("dagi") && isSuffix(lower.slice(0, dagi), script) && isSuffix(lower.slice(dagi), script);
+  return inTwo || isSuffix(lower, script) ? head.join("") + suffix : word;
+}
+
+/** The letters that a word in capitals may have for its TS to be ТС: oʻ gʻ sh ch are one each. */
+export const MAX_CAPITALS_WITH_TS = 5;
+const LETTERS_1995_RE = new RegExp(`[og]${TURNED_COMMA}|[sc]h|[^${TURNED_COMMA}${TUTUQ}]`, "gsu");
+
+/**
+ * ``cyrillic``, what the rules and ``lexicon`` write for the Latin ``word``,
+ * with ТС for Ц when the word is most likely an abbreviation: a word in
+ * capitals, or its capitals before a suffix in lowercase, of at most
+ * MAX_CAPITALS_WITH_TS letters, that is not one of TS_SHORT_WORDS or a stem of
+ * ``lexicon`` and does not begin with TS and have a vowel. See rules.py,
+ * capitals_with_ts.
+ */
+export function capitalsWithTs(word, cyrillic, script, lexicon = null) {
+  if (!word.includes("TS") || !cyrillic.includes("Ц")) return cyrillic;
+  const chars = Array.from(word);
+  const mask = caseMask(chars);
+  const starts = unitStarts(mask);
+  const end = starts.length === 2 ? starts[1] : chars.length;
+  if (starts.length > 2 || mask.slice(0, end).includes(LOWER)) return cyrillic;
+  let lower = canonicalizeMarks(chars.slice(0, end).join("").toLowerCase());
+  if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
+  if (lower.match(LETTERS_1995_RE).length > MAX_CAPITALS_WITH_TS || TS_SHORT_WORDS.includes(lower)) return cyrillic;
+  if (lexicon !== null && lexicon.get(lower) !== null) return cyrillic;
+  if (lower.startsWith("ts") && Array.from(lower).some((ch) => LATIN_VOWELS.has(ch))) return cyrillic;
+  return cyrillic.replaceAll("Ц", "ТС");
 }
 
 // A Roman numeral as romanNumeralSuffix reads it, and the letters after it.

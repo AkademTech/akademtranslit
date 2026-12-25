@@ -16,6 +16,7 @@ import {
   PROPER_NAME,
   RUSSIAN_SKIPPED,
   SOFT_SIGN_LOST,
+  TS_SPLIT,
   foreignLetter,
   joined,
   kept,
@@ -38,6 +39,7 @@ import {
   SH_CH_WORD,
   applyCase,
   canonicalizeMarks,
+  capitalsWithTs,
   closingQuotes,
   convertCyrillicWord,
   cyrillicClosingMark,
@@ -59,11 +61,14 @@ import {
   nameWordToCyrillic,
   nameWords,
   namesALetter,
+  numeralAbbreviation,
   resolveLexicon,
   romanNumeralSuffix,
   romanSeriesMember,
   stemSuffixes,
   technicalAbbreviation,
+  uzbekAbbreviation,
+  withoutSuffixMark,
   wordClass,
   words,
 } from "./rules.js";
@@ -202,7 +207,9 @@ const SERIES_WORDS = new Set(["va", "yoki"]);
  * tovush, when only the members of two letters or more are kept and every
  * one letter is a letter (see __init__.py, _roman_numerals). Linear in the
  * length of the piece. The characters beside a word here are one UTF-16 unit each: only
- * ".", the spaces, the hyphens and dashes and "," count.
+ * ".", the spaces, the hyphens and dashes and "," count. DXX and MXX are
+ * abbreviations (0.16.0), and numerals only before a word such as yil or in a
+ * series with a numeral that is none.
  */
 function romanNumerals(piece, matches) {
   const count = matches.length;
@@ -212,7 +219,7 @@ function romanNumerals(piece, matches) {
   const following = (i) => (i + 1 < count && BEFORE_FOLLOWING.has(between(i, i + 1)) ? matches[i + 1][0] : "");
   const alone = (i) => {
     const word = matches[i][0];
-    if (word.length !== 1) return isRomanNumeral(word, after(i));
+    if (word.length !== 1) return isRomanNumeral(word, after(i)) && !numeralAbbreviation(word, following(i));
     const before = i > 0 && ONE_SPACE.has(between(i - 1, i)) ? matches[i - 1][0] : "";
     return isRomanNumeral(word, after(i), before, following(i));
   };
@@ -241,7 +248,7 @@ function romanNumerals(piece, matches) {
     if (series.length === 1) {
       if (alone(i)) kept.add(i);
     } else if (namesALetter(following(series.at(-1)))) {
-      for (const k of series) if (matches[k][0].length > 1) kept.add(k);
+      for (const k of series) if (matches[k][0].length > 1 && !numeralAbbreviation(matches[k][0])) kept.add(k);
     } else if (series.some(alone)) {
       for (const k of series) kept.add(k);
     }
@@ -528,6 +535,12 @@ export function convertText(
       const plain = suffix === "" || isForeign(suffix, script);
       return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
     }
+    // YTT, and YTTlar: the table has the abbreviation, the suffix is converted
+    // (0.16.0). DXX may be a numeral: DXX yil.
+    const listed = numeral ? null : uzbekAbbreviation(word, script, target);
+    if (listed !== null && !isForeign(word, script)) {
+      return [listed[0] + (listed[1] ? mapWord(listed[1], transforms[script]) : ""), false];
+    }
     if ((script === CYRILLIC) !== toCyrillic) {
       // The e of е-илова, e-ilova, read in the other script (0.4.0).
       const loneE = (script === CYRILLIC ? E_PREFIX_TO_LATIN : E_PREFIX_TO_CYRILLIC).get(word);
@@ -542,7 +555,10 @@ export function convertText(
       const suffixed = romanNumeralSuffix(word);
       if (suffixed !== null) return [suffixed[0] + mapWord(suffixed[1], transforms[script]), false];
       if (isForeign(word, script)) return [word, false];
-      return [monthSoftSign(word, mapWord(word, transforms[script])), true];
+      // Any other abbreviation (0.16.0): AQSh'ga has no mark in Cyrillic, and the
+      // TS of RTS is ТС.
+      const plain = withoutSuffixMark(word, script);
+      return [monthSoftSign(plain, capitalsWithTs(plain, mapWord(plain, transforms[script]), script, table)), true];
     }
     // A word with c, w or another letter Uzbek does not have, read as Latin, is
     // not Uzbek (0.5.0); nor, read from latin_1995, one with a letter the 1995
@@ -634,8 +650,11 @@ export function convertText(
       if (foreignLetter(word)) reasons.add(FOREIGN_LETTER_C_W);
       if (toCyrillic && ruled) {
         let more;
-        [more, alternatives] = cyrillicNotes(word, script, table);
+        const plain = withoutSuffixMark(word, script);
+        [more, alternatives] = cyrillicNotes(plain, script, table);
         reasons = new Set([...reasons, ...more]);
+        // The other form of РТС, which capitalsWithTs() wrote, is РЦ (0.16.0).
+        if (more.has(TS_SPLIT)) alternatives = [otherReading(plain, script), ...alternatives];
       }
     } else if (!toCyrillic && softSignLost(word)) {
       reasons.add(SOFT_SIGN_LOST);
