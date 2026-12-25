@@ -506,6 +506,8 @@ def test_the_evaluation_set():
     # 0.16.0: a Russian word in an Uzbek sentence (0.15.0: all 549 words, all 200 sentences).
     one = module.measure_one_word(module.read_one_word())
     assert one["uz"] == {"rows": 200, "words": 549, "taken": 3, "ids": ["u130"]}
+    later = one["uz-later"]
+    assert (later["rows"], later["words"], later["taken"], len(later["ids"])) == (35, 93, 14, 7)
     assert one["ru"] == {"rows": 100, "missed": ["u400"]}
     # Each passage found is kept as it is by skip_russian.
     for row, spans, found, _ in result["rows"]:

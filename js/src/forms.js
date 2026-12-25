@@ -11,6 +11,7 @@ import {
   O_FORM_WORD,
   wordClass,
 } from "./rules.js";
+import { APOSTROPHE_VARIANTS } from "./tables.js";
 import { cpLength, isLowerText, isUpper, readOptions, requireString, typeName } from "./unicode.js";
 
 /** The longest word that is read, in characters. */
@@ -306,11 +307,16 @@ function speltEnd(word, key) {
   return key.startsWith(head) ? head.length : 0;
 }
 
-/** Where in ``key``, that of ``word``, an abbreviation of two capitals ends, before small letters only (PQda), or 0. */
+/** Where in ``key``, that of ``word``, an abbreviation of two capitals ends, before small letters only (PQda, GʻKda), or 0. */
 function twoCapitalsEnd(word, key) {
-  const [first = "", second = "", ...others] = word.normalize("NFC");
-  if (!isUpper(first) || !isUpper(second) || !isLowerText(others.join("").replaceAll("-", ""))) return 0;
-  const head = keyOf(first + second);
+  const chars = [...word.normalize("NFC")];
+  let at = 0;
+  for (let n = 0; n < 2; n += 1) {
+    if (at >= chars.length || !isUpper(chars[at])) return 0;
+    at += "OG".includes(chars[at]) && APOSTROPHE_VARIANTS.includes(chars[at + 1]) ? 2 : 1;
+  }
+  if (!isLowerText(chars.slice(at).join("").replaceAll("-", ""))) return 0;
+  const head = keyOf(chars.slice(0, at).join(""));
   return key.startsWith(head) ? head.length : 0;
 }
 

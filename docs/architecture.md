@@ -1179,7 +1179,7 @@ points whose canonical combining class is not 0 (`nfc_bounds`), both
 checked on every code point against `unicode-<version>.json`. The fixtures
 hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
 golden file leaves out) on every golden and trap input, and the 100
-sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 300 of
+sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 335 of
 `one-word.tsv` there (`russian-<version>.json`).
 
 `englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:

@@ -921,9 +921,9 @@ It is a heuristic, not language identification. On `evaluation/russian-2026-12/`
 sentences, 6 of 10 quotes in Uzbek sentences) and marks none of 60 Uzbek
 sentences. On 200 Uzbek sentences with one word in `щ` or `ы`, in the same
 place, it takes 3 of the 549 other words for Russian; 0.15.0 took all of them.
-The lists were made with these sentences at hand: of 53 written afterwards it
-still takes 12. No Uzbek input of the golden vectors has a passage. It is off by
-default.
+The lists were made with these sentences at hand: of 35 written afterwards it
+still reads 7 as Russian. No Uzbek input of the golden vectors has a passage.
+It is off by default.
 
 The JavaScript port has it since 0.9.0: `russianSpans(text)`, with the
 offsets in code points as Python counts them, and the option `skipRussian`
@@ -2862,7 +2862,8 @@ Each is a choice, not an accident; the tests hold the library to it.
   the library writes one of them, whatever the text is about. `yod` is `ёд`
   (memory) and `йод` (iodine): it gives `ёд`, and `yodli tuz` gives `ёдли туз`,
   while `yodlangan` gives `йодланган`, as lex.uz has it. To Latin both are `yod`.
-  `convert_detailed` does not mark these words: read a text about iodine by
+  `mol` is `мол` (cattle) and `моль` (the unit of chemistry): it gives `мол`.
+  `convert_detailed` does not mark these words: read a text about chemistry by
   eye.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and

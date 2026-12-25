@@ -991,7 +991,7 @@ def documents() -> dict:
         }
         for row in sentence_rows(sentences)
     }
-    # 0.16.0: one Russian word in an Uzbek sentence.
+    # 0.16.0: one Russian word in an Uzbek sentence (every row of one-word.tsv).
     one_word = ONE_WORD.read_bytes()
     russian["one_word_sha256"] = hashlib.sha256(one_word).hexdigest()
     russian["one_word"] = {row["id"]: outcome(lambda r=row: lib.russian_spans(r["text"])) for row in sentence_rows(one_word)}

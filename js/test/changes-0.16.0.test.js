@@ -288,12 +288,13 @@ const TWO_CAPITALS = [
   ["PQda", "pq"], ["PQga", "pq"], ["PQqa", "pq"], ["PQning", "pq"], ["PQlarda", "pq"], ["PQda-chi", "pq"],
   ["XKning", "xk"], ["XKka", "xk"], ["XKga", "xk"], ["JKda", "jk"], ["ПҚда", "pq"], ["ХКнинг", "xk"], ["ЖКга", "jk"],
   ["PQ", "pq"], ["pq", "pq"], ["OʻTlar", "oʻt"], ["oʻtlar", "oʻt"],
+  ["GʻKda", "gʻk"], ["G'Kga", "gʻk"], ["ҒКда", "gʻk"], ["KGʻda", "kgʻ"], ["КҒда", "kgʻ"], ["gʻkda", ""], ["Gʻkda", ""], ["GʻKDA", ""],
   ["pqda", ""], ["PQDA", ""], ["Pqda", ""], ["pQda", ""], ["пқда", ""], ["ПҚДА", ""], ["PQka", ""], ["Tayoq", ""], ["TAYoq", ""],
   ["PQdA", ""], ["PQda1", ""],
 ];
 
 test("D: abbreviations of two letters", () => {
-  const words = new Set(["pq", "xk", "jk", "sh", "ta", "oʻt"]);
+  const words = new Set(["pq", "xk", "jk", "sh", "ta", "oʻt", "gʻk", "kgʻ"]);
   for (const [word, stem] of TWO_CAPITALS) {
     assert.deepEqual(stems(word, words), stem ? [stem] : [], word);
     assert.deepEqual(stems(word, words, { derived: true }), stem ? [stem] : [], word);
@@ -317,7 +318,14 @@ const ONE_RUSSIAN_WORD = [
   ["Мы билан не вышли.", ["Мы билан не вышли."]], // two function words, as before
   ["Я купил плащ билан.", ["Я купил плащ билан."]], // as many function words as Uzbek ones
   ["Чемпион лыжани ечди.", ["Чемпион лыжани ечди."]], // a known limit
-  ["Дима Билан выступил вчера.", []], // a known limit: a name that is an Uzbek word
+  ["Игрок сыграл ва-банк.", []], // a known limit: ва is the Uzbek "and"
+  // Russian words and names that Uzbek has too, or that end like Uzbek ones
+  ["Яна купила новый плащ.", ["Яна купила новый плащ."]],
+  ["Стальные балки выдержали нагрузку.", ["Стальные балки выдержали нагрузку."]],
+  ["Рабочим выдали СИЗ бесплатно.", ["Рабочим выдали СИЗ бесплатно."]],
+  ["Производство зубных паст выросло.", ["Производство зубных паст выросло."]],
+  ["Майнинг требует большие мощности.", ["Майнинг требует большие мощности."]],
+  ["Тили-тили тесто, мальчики весёлые.", ["Тили-тили тесто, мальчики весёлые."]],
   ["Ҳисобот тайёр. Он купил новый плащ. Плащ сотиб олди.", ["Он купил новый плащ."]],
 ];
 
@@ -330,12 +338,12 @@ test("D: a Russian word in an Uzbek sentence", () => {
   }
 });
 
-test("D: the 300 sentences of evaluation/russian-2026-12/one-word.tsv, and the words, are Python's", () => {
+test("D: the 335 sentences of evaluation/russian-2026-12/one-word.tsv, and the words, are Python's", () => {
   const fixture = readFixture(/^russian-.*\.json$/u);
   const data = readFileSync(new URL("../../evaluation/russian-2026-12/one-word.tsv", import.meta.url));
   assert.equal(sha256(data), fixture.one_word_sha256);
-  const rows = data.toString("utf8").split("\n").filter((line) => /^u\d/u.test(line)).map((line) => line.split("\t"));
-  assert.equal(rows.length, 300);
+  const rows = data.toString("utf8").split("\n").filter((line) => /^[uv]\d/u.test(line)).map((line) => line.split("\t"));
+  assert.equal(rows.length, 335);
   for (const [id, , text] of rows) assert.deepEqual(russianSpans(text), fixture.one_word[id], id);
   const { russian } = readFixture(/^tables-.*\.json$/u);
   assert.deepEqual([...UZBEK_WORDS], russian.UZBEK_WORDS);

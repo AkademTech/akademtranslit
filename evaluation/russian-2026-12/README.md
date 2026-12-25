@@ -54,6 +54,7 @@ words and endings, and nothing else.
 | Kind | Rows | What |
 | --- | ---: | --- |
 | `uz` | 200 | an Uzbek sentence of three words or more without `ў қ ғ ҳ`, with one word, a loanword or a name, that has `щ` or `ы`; the column `word` names it |
+| `uz-later` | 35 | the same, written when the lists of the rule were ready, and not used to change them |
 | `ru` | 100 | a Russian sentence with `щ` or `ы`, most with fewer than two function words, and many with a name of Uzbekistan or a word that ends like an Uzbek one (`найди`, `чемодан`, `тренинг`) |
 
 What `python tools/evaluate_russian.py` counts:
@@ -62,16 +63,21 @@ What `python tools/evaluate_russian.py` counts:
 | --- | ---: | ---: |
 | Uzbek words (not counting the one) taken for Russian | 549 of 549 | 3 of 549 |
 | — sentences they are in | 200 of 200 | 1 of 200 |
+| `uz-later`: Uzbek words taken for Russian | 93 of 93 | 14 of 93 |
+| — sentences they are in | 35 of 35 | 7 of 35 |
 | Russian sentences found whole | 100 of 100 | 99 of 100 |
 
-The sentence is `Иван Грозный даврини эсланг.`; the Russian one that is lost is
-`Дима Билан выступил вчера.`, a name that is the Uzbek word for "with".
+The one of the 200 is `Иван Грозный даврини эсланг.` The Russian one that is lost
+is `Игрок сыграл ва-банк.`: `ва` is the Uzbek "and".
 
-The first number is better than what to expect elsewhere. The lists of words and
-endings were made with these sentences at hand: the first version, made before
-its misses were looked at, took 81 of the 549 words. Of 53 other
-sentences, written when the lists were ready and not used to change them, 12 are
-still read as Russian (31 of 143 words). The Russian side was checked on a larger
-text too, the 192,397 Russian strings of the programs of a computer: 97,431 of
-the 97,433 passages that 0.15.0 finds there are found. The strings are not
-in this repository.
+The number of the 200 is better than what to expect elsewhere, since the lists of
+words and endings were made with them at hand: the first version, made before its
+misses were looked at, took 81 of the 549 words. That of the 35 is nearer to it,
+and still a little too good: 53 were written, and 18 are not in the file, 14 in which
+an Uzbek word has lost its `ў қ ғ ҳ` (`дукони очик`) and 4 with two words only, more
+than one Russian word or a mistake. Of the 53, 12 are read as Russian (31 of 143
+words).
+
+The Russian side was checked on a larger text too, the 192,397 Russian strings of
+the programs of a computer: all of the 97,433 passages that 0.15.0 finds there are
+found. The strings are not in this repository.

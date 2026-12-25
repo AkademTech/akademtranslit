@@ -54,6 +54,7 @@ from .rules import (
     latin_2026_word_to_1995,
     word_class,
 )
+from .tables import APOSTROPHE_VARIANTS
 
 __all__ = ["is_form", "stems"]
 
@@ -361,12 +362,17 @@ def _spelt(word: str, key: str) -> int:
 
 def _two_capitals(word: str, key: str) -> int:
     """Where in ``key``, that of ``word``, an abbreviation of two letters ends
-    (``PQda``), or 0: two capitals, and only small letters after them (0.16.0)."""
+    (``PQda``, ``GʻKda``), or 0: two capitals, and only small letters after them
+    (0.16.0)."""
     word = unicodedata.normalize("NFC", word)
-    rest = word[2:].replace("-", "")
-    if not (word[:1].isupper() and word[1:2].isupper() and rest.islower()):
+    at = 0
+    for _ in range(2):
+        if not word[at:at + 1].isupper():
+            return 0
+        at += 2 if word[at] in "OG" and word[at + 1:at + 2] in APOSTROPHE_VARIANTS else 1
+    if not word[at:].replace("-", "").islower():
         return 0
-    head = _key(word[:2])
+    head = _key(word[:at])
     return len(head) if key.startswith(head) else 0
 
 

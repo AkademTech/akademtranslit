@@ -42,8 +42,8 @@ sentence in Cyrillic: `Дадам борщ пиширди.` is converted.
   more Uzbek words than Russian function words. `Сырдарё вилояти маркази.` is Uzbek
   now, and `Он купил новый плащ` is Russian, as before. In 200 Uzbek sentences with one
   such word (`evaluation/russian-2026-12/one-word.tsv`), 3 of the 549 other words are
-  still taken for Russian; before it was all of them. In 53 sentences that were not
-  used to make the rule it is 31 of 143 words.
+  still taken for Russian; before it was all of them. In 35 sentences that were not
+  used to make the rule it is 14 of 93 words.
 - **`stems` and `is_form` with `derived=True`** do not read three misspellings:
   `boshlik` if your list has `boshliq` (`stems` only, since `is_form` does not see your
   list), `metallli`, and `yozmoqli`. `metallilar`, which is right, is read now. Without

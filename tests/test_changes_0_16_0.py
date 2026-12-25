@@ -396,12 +396,13 @@ def test_the_nouns_in_moq():
 
 # --- D: abbreviations of two letters, known(), a Russian word in an Uzbek sentence ------------------
 
-TWO_LETTERS = {"pq", "xk", "jk", "sh", "ta", "oʻt"}
+TWO_LETTERS = {"pq", "xk", "jk", "sh", "ta", "oʻt", "gʻk", "kgʻ"}
 # word, the stem
 TWO_CAPITALS = [
     ("PQda", "pq"), ("PQga", "pq"), ("PQqa", "pq"), ("PQning", "pq"), ("PQlarda", "pq"), ("PQda-chi", "pq"),
     ("XKning", "xk"), ("XKka", "xk"), ("XKga", "xk"), ("JKda", "jk"), ("ПҚда", "pq"), ("ХКнинг", "xk"), ("ЖКга", "jk"),
     ("PQ", "pq"), ("pq", "pq"), ("OʻTlar", "oʻt"), ("oʻtlar", "oʻt"),
+    ("GʻKda", "gʻk"), ("G'Kga", "gʻk"), ("ҒКда", "gʻk"), ("KGʻda", "kgʻ"), ("КҒда", "kgʻ"), ("gʻkda", ""), ("Gʻkda", ""), ("GʻKDA", ""),
     ("pqda", ""), ("PQDA", ""), ("Pqda", ""), ("pQda", ""), ("пқда", ""), ("ПҚДА", ""), ("PQka", ""), ("Tayoq", ""), ("TAYoq", ""),
     ("PQdA", ""), ("PQda1", ""),
 ]
@@ -452,7 +453,14 @@ ONE_RUSSIAN_WORD = [
     ("Мы билан не вышли.", ["Мы билан не вышли."]),  # two function words, as before
     ("Я купил плащ билан.", ["Я купил плащ билан."]),  # as many function words as Uzbek ones
     ("Чемпион лыжани ечди.", ["Чемпион лыжани ечди."]),  # a known limit
-    ("Дима Билан выступил вчера.", []),  # a known limit: a name that is an Uzbek word
+    ("Игрок сыграл ва-банк.", []),  # a known limit: ва is the Uzbek "and"
+    # Russian words and names that Uzbek has too, or that end like Uzbek ones
+    ("Яна купила новый плащ.", ["Яна купила новый плащ."]),
+    ("Стальные балки выдержали нагрузку.", ["Стальные балки выдержали нагрузку."]),
+    ("Рабочим выдали СИЗ бесплатно.", ["Рабочим выдали СИЗ бесплатно."]),
+    ("Производство зубных паст выросло.", ["Производство зубных паст выросло."]),
+    ("Майнинг требует большие мощности.", ["Майнинг требует большие мощности."]),
+    ("Тили-тили тесто, мальчики весёлые.", ["Тили-тили тесто, мальчики весёлые."]),
     ("Ҳисобот тайёр. Он купил новый плащ. Плащ сотиб олди.", ["Он купил новый плащ."]),
 ]
 
@@ -466,13 +474,16 @@ def test_a_russian_word_in_an_uzbek_sentence(text, found):
 
 def test_the_uzbek_words_it_counts():
     words = russian.UZBEK_WORDS
-    assert len(words) > 300 and all(word == word.lower() and not set(word) & set("ўқғҳщы") for word in words)
-    # Not those that are Russian words too, nor a function word.
-    assert not words & (russian.RUSSIAN_FUNCTION_WORDS | set("бор дам ким пул сон туман банк бюджет орган салом".split()))
+    assert len(words) > 250 and all(word == word.lower() and not set(word) & set("ўқғҳщы") for word in words)
+    # Not those that are Russian words, names or abbreviations too, nor a function word.
+    assert not words & (russian.RUSSIAN_FUNCTION_WORDS | set(
+        "бор дам ким пул сон туман банк бюджет орган салом яна балки сиз паст хат сари кун киши чой нега доим дада минг уч сен "
+        "нон бари хайр кам тез тили сони майли эдик агар беринг боринг раиси".split()
+    ))
     assert russian._FUNCTION_WORDS_OF_BOTH < russian.RUSSIAN_FUNCTION_WORDS
     # Russian words that end like an Uzbek suffix.
     for word in ("найди продан команда книга корни столик шалаш люди впереди дорога чемодан карлик ослаб гриб тренинг "
-                 "скрининг клининг тюнинг спиннинг доллар суперлиги наманган курган орган погоди видим подтвердим "
+                 "скрининг клининг тюнинг спиннинг майнинг браунинг лернинг доллар суперлиги наманган курган орган погоди видим подтвердим "
                  "людьми накорми бумаги лиги шланг сёмга штанга правда кувалда звезда").split():
         assert not russian._uzbek_word(word), word
     for word in "китоблар болаларнинг туманидаги келаётган ишлаяпти берилди очилади борамиз кутдингиз вазирлиги доирасида".split():
