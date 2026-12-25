@@ -67,6 +67,7 @@ from akademtranslit import (
 )
 from akademtranslit import REASONS, SCRIPTS, Word, convert_detailed, russian_spans
 from akademtranslit.lexicon import Lexicon, builtin
+from akademtranslit.lexicon_data import PROPER_NAMES
 from akademtranslit.rules import QUOTE_MARKS, _closing_quote, _words
 from akademtranslit.tables import APOSTROPHE_VARIANTS
 
@@ -224,14 +225,14 @@ NAMES = [
      "Сент-Киц ва Невисга Боцванадан"),
 ]
 
-# (text, source, output): as 0.7.0 gives them.
+# (text, source, output): as 0.7.0 gives them, but Kits, a name since 0.15.0.
 NOT_NAMES = [
     ("prinsipi", LATIN_1995, "принципи"),
     ("Prinsipi", LATIN_1995, "Принципи"),  # alone, not the name
     ("botsvana", LATIN_1995, "боцвана"),  # neither as the table writes it nor in capitals
     ("San-Tome Va Prinsipi", LATIN_1995, "Сан-Томе Ва Принципи"),
     ("San-Tome  va Prinsipi", LATIN_1995, "Сан-Томе  ва Принципи"),  # two spaces
-    ("Sent Kits va Nevis", LATIN_1995, "Сент Киц ва Невис"),  # a space for the hyphen
+    ("Sent Kits va Nevis", LATIN_1995, "Сент Китс ва Невис"),  # a space for the hyphen; Kits (0.15.0)
     ("Botsvanax", LATIN_1995, "Боцванах"),  # not a suffix
     ("BotsvanaDA", LATIN_1995, "BotsvanaDA"),  # irregular case: a token, protected
     ("Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"),  # a Latin word in Cyrillic text
@@ -272,8 +273,9 @@ def test_the_table_of_names():
         tuple(line.split("\t")[:2])
         for line in (PLACES / "proper-names.tsv").read_text(encoding="utf-8").splitlines()[2:]
     ]
-    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py); 0.14.0: 25.
-    assert builtin().names == tuple(rows) and len(rows) == 25
+    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py); 0.14.0: 25;
+    # 0.15.0: KNOWN_NAMES after them (test_changes_0_15_0.py).
+    assert PROPER_NAMES == tuple(rows) == builtin().names[:25] and len(rows) == 25
     assert set(NAMES_0_8_0) <= {latin for latin, _ in rows}
     table = Lexicon("", "test", (), [("Botsvana", "Ботсвана")])
     assert table.names == (("Botsvana", "Ботсвана"),) and len(table) == 0
@@ -314,7 +316,7 @@ def test_build_lexicon_step_9(tmp_path):
     loanwords = {entry[0] for entry in bl.read_loanwords()}
     lines = [line for line in ENTRIES.splitlines(True) if line.split()[0].rstrip("+") not in loanwords]
     table = Lexicon("".join(lines), SOURCE, PREFIXES)
-    assert tuple(bl.read_names(table=table)) == builtin().names
+    assert tuple(bl.read_names(table=table)) == PROPER_NAMES
     with pytest.raises(ValueError):
         bl.read_names()  # the rules alone write Принсипи: only the stem prinsip writes ц
     head = "# names\nlatin_1995\tcyrillic\tsource\n"
@@ -742,7 +744,7 @@ def test_the_classifier_check():
     The 20 rows of the names that 0.9.0 adds, none of them the same at
     0.8.0, are left to test_changes_0_9_0.py (245 same); Sent-Kits alone
     (0.14.0) is not in the classifier."""
-    later = {latin.upper() for latin, _ in builtin().names} - {latin.upper() for latin in NAMES_0_8_0}
+    later = {latin.upper() for latin, _ in PROPER_NAMES} - {latin.upper() for latin in NAMES_0_8_0}
     assert len(later) == 21
     header, same = None, 0
     for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():

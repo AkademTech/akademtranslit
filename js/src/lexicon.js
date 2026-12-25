@@ -11,13 +11,15 @@
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
 // Then the source, the first parts of compound words, after which a stem of
-// the table is found, and official foreign names with their Cyrillic (0.8.0).
+// the table is found, and official foreign names with their Cyrillic (0.8.0);
+// the names of KNOWN_NAMES of tables.js come after them (0.15.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", { lexicon }),
 // toCyrillic(text, { lexicon }), validate(text, "cyrillic", { lexicon }).
 
 import { Lexicon } from "./rules.js";
+import { KNOWN_NAMES } from "./tables.js";
 
 /** The table made from lex.uz, the medical stems, the review and the loanwords (1812 stems). */
 export const lexicon = new Lexicon(
@@ -1870,5 +1872,6 @@ zvenya звенья
     ["Tayvan", "Тайвань"],
     ["Vyetnam", "Вьетнам"],
     ["Xerd va Makdonald", "Херд ва Макдональд"],
+    ...KNOWN_NAMES,
   ],
 );

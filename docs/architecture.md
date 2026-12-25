@@ -458,6 +458,16 @@ stems:
   it; the other per-word rules do not see it. `tools/build_lexicon.py` step
   9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`
   (24 names since 0.9.0, 25 since 0.14.0).
+- The names of places and people (0.15.0): `tables.KNOWN_NAMES`, written by
+  hand from `evaluation/names-2026-12/names.tsv` (a test compares them), and
+  not by `build_lexicon.py`, because `convert_name` reads them too, which has no
+  table of stems (`lexicon.known_names()`, a `Lexicon` of these names alone,
+  all in lowercase). A name in lowercase has three forms in `name_forms`:
+  lowercase, first letters capital, all capitals. A third string is the
+  Cyrillic before a suffix; `name_forms` does not show it,
+  `Lexicon.name_before_suffix` gives it. `_name_suffix` reads `-ka` and
+  `-kacha` after a `k` as `-ga` and `-gacha`, which is what `STEM_SUFFIXES` has.
+  In JavaScript they are in `tables.js`, and `lexicon.js` takes them from there.
 - The loanwords of the table (0.14.0): `evaluation/loanwords-2026-12/stems.tsv`,
   which `tools/build_lexicon.py` applies as step 10 (`add_loanwords`), after
   the names are checked against the table of steps 1-8. Each row takes the
@@ -982,7 +992,8 @@ run and no install is needed.
   `name_samples.py`);
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
-  the words that stay).
+  the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
+  and people).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`

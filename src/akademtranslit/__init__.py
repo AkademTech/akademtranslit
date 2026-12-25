@@ -33,6 +33,7 @@ from .detection import cyrillic_language, script_class
 from .english import english_spans
 from .forms import is_form, stems
 from .hyphenation import hyphenate, syllables
+from .lexicon import known_names as _known_names
 from .lexicon import resolve as _lexicon
 from .normalize import ascii_letters, fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
@@ -111,7 +112,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
 
 __all__ = [
     "Budget",
@@ -398,16 +399,19 @@ def _roman_numerals(piece: str, matches: list) -> set:
     return kept
 
 
-def _name_suffix(rest: str, capitals: bool, script: str) -> bool:
-    """True if ``rest``, what follows the last word of a name in a word read
-    in ``script``, is Uzbek suffixes (:data:`~akademtranslit.rules.STEM_SUFFIXES`):
-    in lowercase, or in capitals after a name in capitals (0.8.0)."""
+def _name_suffix(name: str, rest: str, capitals: bool, script: str) -> bool:
+    """True if ``rest``, what follows ``name``, the last word of a name, in a
+    word read in ``script``, is Uzbek suffixes
+    (:data:`~akademtranslit.rules.STEM_SUFFIXES`): in lowercase, or in capitals
+    after a name in capitals (0.8.0). ``-ga`` and ``-gacha`` are ``-ka`` and
+    ``-kacha`` after a ``k`` (``Nyu-Yorkka``, ``Nyu-Yorklikka``; 0.15.0)."""
     if not (rest.islower() or (capitals and rest.isupper())):
         return False
     lower = canonicalize_marks(rest.lower())
     if script == LATIN_2026:
         lower = latin_2026_word_to_1995(lower)
-    return STEM_SUFFIXES.fullmatch(lower) is not None
+    lower = (name[-1:].lower() + lower).replace("kka", "kga")
+    return STEM_SUFFIXES.fullmatch(lower, 1) is not None
 
 
 def _proper_names(piece: str, matches: list, table, source_of) -> dict:
@@ -422,7 +426,11 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     (``Botsvanada``). When its first word is read as ``latin_2026``, the
     name is found as ``latin_2026`` writes it (0.9.0): ``Polşa``, not
     ``Polsha``, whose ``sh`` is then s and h. The names of more words are
-    tried first, and the words of one name are not looked at again."""
+    tried first, and the words of one name are not looked at again.
+
+    A name that the table has in lowercase is found in any case, and one may
+    lose its final ``ь`` before a suffix (``Marselga`` -> ``Марселга``;
+    :meth:`~akademtranslit.lexicon.Lexicon.name_before_suffix`; 0.15.0)."""
     found: dict = {}
     count = len(matches)
     i = 0
@@ -431,7 +439,7 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
         script = LATIN_2026 if source_of(word) == LATIN_2026 else LATIN_1995
         for words, separators, cyrillic, capitals in table.name_forms(word[:1], script):
             size = len(words)
-            if i + size > count:
+            if i + size > count or not word.startswith(words[0]):
                 continue
             group = [matches[k].group() for k in range(i, i + size)]
             if group[:-1] != list(words[:-1]) or not group[-1].startswith(words[-1]):
@@ -444,10 +452,12 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
             if any(source_of(one) == CYRILLIC for one in group):
                 continue
             rest = group[-1][len(words[-1]):]
-            if rest and not _name_suffix(rest, capitals, source_of(group[-1])):
+            if rest and not _name_suffix(words[-1], rest, capitals, source_of(group[-1])):
                 continue
-            for k in range(size):
-                found[i + k] = (apply_case(group[k][:len(words[k])], cyrillic[k]), rest if k == size - 1 else "")
+            for k in range(size - 1):
+                found[i + k] = (apply_case(group[k], cyrillic[k]), "")
+            last = table.name_before_suffix(cyrillic) if rest else cyrillic[-1]
+            found[i + size - 1] = (apply_case(words[-1], last), rest)
             i += size
             break
         else:
@@ -1121,6 +1131,10 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
       ``v`` and ``b`` (``Solovyov``), in ``-lsk-`` (``Belskiy``), and in the
       names of a closed list (``Igor``, ``Olga``, ``Tatyana``, ``Kuzmin``;
       :data:`~akademtranslit.tables.RUSSIAN_NAMES` and the two after it).
+    * The names of :data:`~akademtranslit.tables.KNOWN_NAMES`, places and
+      people, are written as that list has them, in any case and with Uzbek
+      suffixes (``Albert`` -> ``Альберт``, ``Nyu-York`` -> ``Нью-Йорк``;
+      0.15.0).
     * ``PhD``, ``DSc``, ``MD`` and ``MBA`` stay as they are (0.13.0).
     * A mark (``ʻ ʼ '`` and the other apostrophes) before a word is dropped,
       with the one that closes a quote around that word; one inside a word
@@ -1151,9 +1165,18 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
     sources = _auto_sources([text], target) if source == "auto" else {}
     transforms = {script: _steps(script, target, None, name_word_to_cyrillic) for script in SCRIPTS}
     to_cyrillic = target == CYRILLIC
+    words = list(name_words(text, source != CYRILLIC))
+    known: dict = {}
+    if to_cyrillic:
+        # Marsel, Nyu-York: the names that a table has whole (0.15.0).
+        matches = [match for _, match in words if match is not None]
+        known = _proper_names(text, matches, _known_names(), lambda word: sources.get(word, source))
 
-    def _word(word: str) -> str:
+    def _word(index: int, word: str) -> str:
         script = sources.get(word, source)
+        if index in known:
+            cyrillic, rest = known[index]
+            return cyrillic + (map_word(rest, transforms[script]) if rest else "")
         if script == CYRILLIC:
             return map_word(word, transforms[script])
         kept = (name_degree(word) or name_numeral(word)) if to_cyrillic else None
@@ -1165,8 +1188,8 @@ def convert_name(name: str, source: str = "auto", target: str = LATIN_2026) -> s
         return name_soft_sign(word, converted) if to_cyrillic else converted
 
     return "".join(
-        between + (_word(match.group()) if match is not None else "")
-        for between, match in name_words(text, source != CYRILLIC)
+        between + (_word(index, match.group()) if match is not None else "")
+        for index, (between, match) in enumerate(words)
     )
 
 

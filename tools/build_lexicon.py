@@ -89,6 +89,10 @@ How the table is made:
    Latin otherwise. The files hold them as ``PROPER_NAMES``, the fourth
    argument of the ``Lexicon``; they take no part in the steps.
 
+   The library puts :data:`akademtranslit.tables.KNOWN_NAMES`, places and
+   people (0.15.0, ``evaluation/names-2026-12/``), after them; the files do
+   not repeat those.
+
 10. The loanwords come over the table of steps 1-8 (0.14.0,
     :func:`add_loanwords`): each row of
     ``evaluation/loanwords-2026-12/stems.tsv`` is an entry as it is given,
@@ -470,10 +474,10 @@ def _votes(votes: Counter) -> str:
 # --- step 5: an entry may not break another stem's pair ------------------------------------
 
 
-def table_of(entries: list, prefixes=()):
+def table_of(entries: list, prefixes=(), names=()):
     """The :class:`akademtranslit.lexicon.Lexicon` of ``entries``, with
-    ``prefixes`` (none: the steps do not use them)."""
-    return lib.lexicon.Lexicon("".join(entry_line(entry) for entry in entries), SOURCE, prefixes)
+    ``prefixes`` and ``names`` (none: the steps do not use them)."""
+    return lib.lexicon.Lexicon("".join(entry_line(entry) for entry in entries), SOURCE, prefixes, names)
 
 
 def entry_line(entry) -> str:
@@ -872,13 +876,15 @@ _JS_HEAD = """\
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
 // Then the source, the first parts of compound words, after which a stem of
-// the table is found, and official foreign names with their Cyrillic (0.8.0).
+// the table is found, and official foreign names with their Cyrillic (0.8.0);
+// the names of KNOWN_NAMES of tables.js come after them (0.15.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
 // toCyrillic(text, {{ lexicon }}), validate(text, "cyrillic", {{ lexicon }}).
 
 import {{ Lexicon }} from "./rules.js";
+import {{ KNOWN_NAMES }} from "./tables.js";
 
 /** The table made from lex.uz, the medical stems, the review and the loanwords ({count} stems). */
 export const lexicon = new Lexicon(
@@ -920,7 +926,7 @@ def js_text(entries: list, prefixes=(), names=()) -> str:
     return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
                             prefixes=PREFIXES.name, names=NAMES.name, count=len(entries)) + body
             + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n'
-            + f'  [\n{_name_lines(names, "    ", "[", "]")}  ],\n);\n')
+            + f'  [\n{_name_lines(names, "    ", "[", "]")}    ...KNOWN_NAMES,\n  ],\n);\n')
 
 
 def report(result: dict, pairs: list, prefixes: list, names=()) -> None:

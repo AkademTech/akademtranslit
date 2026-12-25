@@ -169,8 +169,8 @@ test("A: the table of 24 names", () => {
     .slice(2)
     .filter(Boolean)
     .map((line) => line.split("\t").slice(0, 2));
-  assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
   assert.equal(rows.length, 25); // 0.14.0: Sent-Kits
+  assert.deepEqual(lexicon.names.slice(0, 25), rows); // 0.15.0: KNOWN_NAMES after them
   assert.deepEqual(rows.map(([latin]) => latin).sort(), [...NAMES_0_8_0, ...NAMES_0_9_0, "Sent-Kits"].sort());
   for (const [latin, cyrillic] of rows) {
     const spelled2026 = convert(latin, LATIN_1995, LATIN_2026);
@@ -205,7 +205,7 @@ test("A: nameForms in latin_2026", () => {
 });
 
 test("A: the classifier check, 225 -> 245 same", () => {
-  const names = new Set(lexicon.names.map(([latin]) => latin.toUpperCase()));
+  const names = new Set(lexicon.names.slice(0, 25).map(([latin]) => latin.toUpperCase()));
   let header = null;
   let same = 0;
   let taken = 0;

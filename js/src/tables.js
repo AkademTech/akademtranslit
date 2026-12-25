@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.8";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.9";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -335,6 +335,43 @@ export const RUSSIAN_BEGINNINGS = freeze([
 
 /** The names that end in such a ь (0.13.0), as the rules write them, without it. */
 export const RUSSIAN_SOFT_NAMES = freeze(["игор", "любов", "гогол", "равил", "шамил", "камил", "марсел", "эмил", "рафаэл"]);
+
+/**
+ * Names of places and of people whose Cyrillic has a letter that the Latin
+ * does not show (0.15.0): [latin_1995, cyrillic], and for a name that ends in
+ * ь its Cyrillic before a suffix. One in lowercase is found in any case, one
+ * with capitals only so or all in capitals: see tables.py.
+ */
+export const KNOWN_NAMES = freeze(
+  [
+    ["arxangelsk", "архангельск"], ["astraxan", "астрахань", "астрахан"], ["balzak", "бальзак"],
+    ["bazel", "базель", "базел"], ["bristol", "бристоль", "бристол"], ["buxenvald", "бухенвальд"],
+    ["dalton", "дальтон"], ["eldorado", "эльдорадо"], ["elzas", "эльзас"], ["engels", "энгельс"],
+    ["filadelfiya", "филадельфия"], ["florensiya", "флоренция"], ["furye", "фурье"], ["gaskon", "гасконь", "гаскон"],
+    ["gdansk", "гданьск"], ["gegel", "гегель", "гегел"], ["gelmgols", "гельмгольц"], ["gogol", "гоголь", "гогол"],
+    ["grenobl", "гренобль", "гренобл"], ["irkutsk", "иркутск"], ["kalkutta", "калькутта"], ["kazan", "казань", "казан"],
+    ["kits", "китс"], ["kolsk", "кольск"], ["kordilyera", "кордильера"], ["kyoln", "кёльн"], ["leybnis", "лейбниц"],
+    ["leypsig", "лейпциг"], ["lill", "лилль", "лилл"], ["linkoln", "линкольн"], ["liverpul", "ливерпуль", "ливерпул"],
+    ["lodz", "лодзь", "лодз"], ["lvov", "львов"], ["lyej", "льеж"], ["marsel", "марсель", "марсел"],
+    ["melburn", "мельбурн"], ["melnikov", "мельников"], ["mendel", "мендель", "мендел"],
+    ["monreal", "монреаль", "монреал"], ["neapol", "неаполь", "неапол"], ["nitsa", "ницца"], ["nobel", "нобель", "нобел"],
+    ["norilsk", "норильск"], ["nyu-dehli", "нью-деҳли"], ["nyu-jersi", "нью-жерси"], ["nyu-meksiko", "нью-мексико"],
+    ["nyu-york", "нью-йорк"], ["perm", "пермь", "перм"], ["podgoritsa", "подгорица"], ["poznan", "познань", "познан"],
+    ["pxenyan", "пхеньян"], ["ryazan", "рязань", "рязан"], ["san-fransisko", "сан-франциско"], ["santyago", "сантьяго"],
+    ["sevastopol", "севастополь", "севастопол"], ["sevilya", "севилья"], ["sibir", "сибирь", "сибир"],
+    ["simferopol", "симферополь", "симферопол"], ["sinsinnati", "цинциннати"], ["skopye", "скопье"],
+    ["stavropol", "ставрополь", "ставропол"], ["stendal", "стендаль", "стендал"], ["syerra", "сьерра"],
+    ["syurix", "цюрих"], ["tolyatti", "тольятти"], ["transilvaniya", "трансильвания"], ["tver", "тверь", "твер"],
+    ["tyumen", "тюмень", "тюмен"], ["uels", "уэльс"], ["valparaiso", "вальпараисо"], ["vilnyus", "вильнюс"],
+    ["volter", "вольтер"], ["vyentyan", "вьентьян"], ["xelsinki", "хельсинки"], ["yanszi", "янцзи"],
+    ["yaroslavl", "ярославль", "ярославл"], ["yeltsin", "ельцин"], ["yoxannesburg", "йоханнесбург"],
+    ["zalsburg", "зальцбург"],
+    ["Versal", "Версаль", "Версал"],
+    ["Adolf", "Адольф"], ["Albert", "Альберт"], ["Alfred", "Альфред"], ["Daniel", "Даниэль", "Даниэл"],
+    ["Elvira", "Эльвира"], ["Elza", "Эльза"], ["Gabriel", "Габриэль", "Габриэл"], ["Rudolf", "Рудольф"],
+    ["Valter", "Вальтер"], ["Vilgelm", "Вильгельм"],
+  ].map(freeze),
+);
 
 /** The academic degrees that stay as they are beside a name (0.13.0), in this spelling only. */
 export const DEGREES = freeze(["PhD", "DSc", "MD", "MBA"]);

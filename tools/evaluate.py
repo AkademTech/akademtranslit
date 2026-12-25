@@ -20,8 +20,9 @@ how often it occurs ("occurrences"). Prints three Markdown tables:
    medical stems (``evaluation/medical-2026-12/``, 0.4.1), the review
    (``evaluation/lexicon-review-2026-12/``, 0.5.0) and the loanwords
    (``evaluation/loanwords-2026-12/``, 0.14.0), which are not held out, and
-   the prefixes of compound words, as the library's table has them. The
-   loanwords were chosen by looking at the errors on all of this data, so
+   the prefixes of compound words, as the library's table has them, and
+   since 0.15.0 its names (``evaluation/places-2026-12/`` and
+   ``evaluation/names-2026-12/``). The loanwords were chosen by looking at the errors on all of this data, so
    since 0.14.0 this table says less about words the table has not seen.
 3. Latin -> Cyrillic by the kind of difference that the baseline makes
    (the data's ``diff`` column, made with 0.3.2): how many of those forms
@@ -179,7 +180,9 @@ def main(argv=None) -> int:
     loanwords = bl.read_loanwords()
     prefixes = bl.read_prefixes()
     shipped = bl.build(pairs, medical=medical, review=review, loanwords=loanwords)
-    shipped_table = bl.table_of(shipped["entries"], prefixes)
+    # The names of places and people too, as the library has them (0.15.0).
+    names = bl.read_names(table=bl.table_of(shipped["reviewed"], prefixes)) + list(lib.tables.KNOWN_NAMES)
+    shipped_table = bl.table_of(shipped["entries"], prefixes, names)
     shipped_right = with_table(shipped_table)
     version = lib.__version__
     print(f"akademtranslit {version} (src/) on {bl.DATA.name}: {len(pairs):,} forms, "
@@ -193,7 +196,7 @@ def main(argv=None) -> int:
 
     held = [(i, p) for i, p in indexed if bl.holdout(p.stem)]
     train = bl.build(pairs, keep=lambda p: not bl.holdout(p.stem), medical=medical, review=review, loanwords=loanwords)
-    train_right = with_table(bl.table_of(train["entries"], prefixes))
+    train_right = with_table(bl.table_of(train["entries"], prefixes, names))
     stems = {p.stem for p in pairs}
     held_stems = {p.stem for _, p in held}
     table(f"The held-out stems: {len(held_stems):,} of {len(stems):,}, "

@@ -503,6 +503,7 @@ hyphen); only these points differ:
 | The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
 | `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
+| The 90 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
 | `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
@@ -1623,12 +1624,15 @@ up to about 100 for a word, and when it runs out the answers are empty.
 `ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
 library cannot tell to be wrong (0.14.0). It needs no list: it knows the
 loanwords of the
-[table of stems](#words-the-letters-cannot-tell-the-table-of-stems-040).
+[table of stems](#words-the-letters-cannot-tell-the-table-of-stems-040), and
+since 0.15.0 its names.
 
 ```python
 >>> from akademtranslit import cyrillic_spelling
 >>> [cyrillic_spelling(word) for word in ("албом", "Аксия", "патсиентлар", "альбом", "АТС")]
 ['альбом', 'Акция', 'пациентлар', None, None]
+>>> [cyrillic_spelling(word) for word in ("Марсел", "Ню-Йорк", "Марсель", "Иркутск")]
+['Марсель', 'Нью-Йорк', None, None]
 
 ```
 
@@ -1739,7 +1743,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.8
+rules: uz-2026-alphabet+project-2026.12.9
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -2075,10 +2079,31 @@ converted as before:
 Of the other 225 short names of the classifier, the rules write 221 as the
 classifier does; four have another form in the other script, a Russian
 word or an apostrophe, and stay with the rules on purpose (see
-`evaluation/places-2026-12/README.md`). Any other foreign name is written
+`evaluation/places-2026-12/README.md`).
+
+Since 0.15.0 there are 90 names of places and of people after them
+(`evaluation/names-2026-12/`, AkademTranslit's choice): 65 places,
+15 people known by one name, and 10 first names. A place or a
+person is found in any case, but `versal`, which is also a kind of capital
+letter; a first name only with a capital, since `albert` in lowercase is no
+name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
+
+```python
+>>> to_cyrillic("Irkutsk, Nyu-York, Marsel, Nobel, Albert, IRKUTSK")
+'Иркутск, Нью-Йорк, Марсель, Нобель, Альберт, ИРКУТСК'
+>>> to_cyrillic("Irkutskda, Nyu-Yorklik, Marselga, Gogolning")
+'Иркутскда, Нью-Йорклик, Марселга, Гоголнинг'
+>>> to_cyrillic("Mendeleyev, Kazanova, permanganat, versal harflar, albert")
+'Менделеев, Казанова, перманганат, версал ҳарфлар, алберт'
+
+```
+
+Any other foreign name is written
 by the rules: keep one as it is written with `Protect(terms=...)`.
 `lexicon=False` leaves the names out too. A `Lexicon` of your own has none
-unless you give them: `Lexicon(entries, source, prefixes, names)`.
+unless you give them: `Lexicon(entries, source, prefixes, names)`, each name a
+pair, or three strings with its Cyrillic before a suffix, and in lowercase to be
+found in any case.
 
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
@@ -2099,6 +2124,8 @@ the whole data, from which the table was made:
 | 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.14.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
+| 0.15.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.15.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,626 / 105,832 (98.86 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2582,9 +2609,10 @@ Each is a choice, not an accident; the tests hold the library to it.
   is then foreign and stays as it is (since 0.9.0), `Brașov ва Тошкент`.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words.
-  Of names it has 24 only: the official names of countries and territories
+  Of names it has the official ones of countries and territories
   whose official Cyrillic no rule gives back, four since 0.8.0 with `тс`
-  or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0 (see the next
+  or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0, and since 0.15.0
+  a list of 90 places and people (`Irkutsk` → `Иркутск`; see the next
   item and "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
   `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
@@ -2597,7 +2625,8 @@ Each is a choice, not an accident; the tests hold the library to it.
   restores these letters only in the words lex.uz writes them in and, since
   0.9.0, in the 20 official names of the classifier that have them
   (`Belgiya` → `Бельгия`, `Pitkern` → `Питкэрн`, `Mayotta` → `Майотта`;
-  0.8.0 wrote `Белгия`, `Питкерн`, `Маётта`). A name of the table keeps
+  0.8.0 wrote `Белгия`, `Питкерн`, `Маётта`), and, since 0.15.0, in the
+  names of its list of places and people. An official name of the table keeps
   its Cyrillic before a suffix as it is: `Belarusda` → `Беларусьда`,
   `Tayvanga` → `Тайваньга`; whether official Cyrillic writes the `ь` there
   is an open question. `Men oroli` with its suffixes is the name (`Men
@@ -2651,7 +2680,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.8'
+'uz-2026-alphabet+project-2026.12.9'
 
 ```
 
@@ -2668,7 +2697,8 @@ quote that closes a word after `o` or `g` and the official names,
 Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
-the table of stems, is `2026.12.8`. A release that changes none of
+the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
+and people, is `2026.12.9`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

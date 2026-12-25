@@ -34,6 +34,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from .detailed import PROPER_NAME
 from .forms import MAX_WORD, _softens
 from .forms import _heads as _form_heads
 from .protect import _settings, _spans
@@ -736,7 +737,9 @@ def cyrillic_spelling(word: str):
     wrong; for one of less than three letters, or with a letter that is not
     Cyrillic; for one with the Russian ``-тск-``, ``-тся`` or ``-тств-``; and
     for one with a capital after its first letter, since an abbreviation
-    (``АТС``) is not to be read as a word: give a heading in lowercase. ``е`` for ``э`` at the start
+    (``АТС``) is not to be read as a word: give a heading in lowercase. A word
+    with a hyphen is read only if the library has the whole of it as a name
+    (``Ню-Йорк``: ``Нью-Йорк``; 0.15.0). ``е`` for ``э`` at the start
     of a word or after a vowel (``електр``) is not found, since the Latin
     letters of the two differ; nor is a missing ``ъ`` of most words (``обект``),
     nor ``ь`` in its place (``обьект``).
@@ -745,14 +748,22 @@ def cyrillic_spelling(word: str):
     ('альбом', 'Акция', 'пациентлар')
     >>> cyrillic_spelling("альбом"), cyrillic_spelling("китоб"), cyrillic_spelling("АТС")
     (None, None, None)
+    >>> cyrillic_spelling("Марсел"), cyrillic_spelling("Иркутск")
+    ('Марсель', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")
-    if len(word) < 3 or not _CYRILLIC_WORD_RE.fullmatch(word) or not word[1:].islower():
+    parts = word.split("-")
+    if len(word) < 3 or not all(_CYRILLIC_WORD_RE.fullmatch(part) and part[1:].islower() for part in parts):
         return None
-    from . import convert
+    from . import convert, convert_detailed
 
-    found = convert(convert(word, CYRILLIC, LATIN_1995, protect=False), LATIN_1995, CYRILLIC, protect=False)
+    latin = convert(word, CYRILLIC, LATIN_1995, protect=False)
+    if len(parts) > 1:
+        records = convert_detailed(latin, LATIN_1995, CYRILLIC, protect=False)
+        if not all(PROPER_NAME in record.reasons for record in records if record.result != "-"):
+            return None
+    found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
     old, new = word.lower(), found.lower()
     if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
         return None

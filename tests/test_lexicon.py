@@ -592,6 +592,9 @@ def test_the_javascript_table_has_the_same_entries():
     start = js.index("  [\n", js.index("`,\n"))
     array = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49
-    # The official names (0.8.0; 25 since 0.14.0), the fourth.
+    # The official names (0.8.0; 25 since 0.14.0), the fourth, with KNOWN_NAMES of tables.js after them (0.15.0).
+    from akademtranslit.lexicon_data import PROPER_NAMES
+
     names = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
-    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == builtin().names and len(builtin().names) == 25
+    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == PROPER_NAMES and len(PROPER_NAMES) == 25
+    assert names.endswith("    ...KNOWN_NAMES,\n")

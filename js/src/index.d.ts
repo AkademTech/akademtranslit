@@ -121,8 +121,12 @@ export interface Lexicon {
   readonly source: string;
   /** The first parts of compound words, after which a stem is found too (0.5.0). */
   readonly prefixes: readonly string[];
-  /** Proper names found whole before the stems, as [latin, cyrillic] (0.8.0). */
-  readonly names: readonly (readonly [latin: string, cyrillic: string])[];
+  /**
+   * Proper names found whole before the stems, as [latin, cyrillic] (0.8.0),
+   * and the Cyrillic before a suffix, if that is another (0.15.0). One in
+   * lowercase is found in any case.
+   */
+  readonly names: readonly (readonly [latin: string, cyrillic: string, beforeSuffix?: string])[];
   /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
   get(stem: string): [alone: string, beforeSuffix: string] | null;
   /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */
@@ -326,8 +330,10 @@ export declare function toCyrillic(
  * (Elena -> Елена; Elbek -> Элбек) and have their ь (Vasilyev -> Васильев,
  * Olga -> Ольга; 0.13.0), a mark before a word is dropped (ʻAli -> Али), one
  * letter is an initial and no Roman numeral, PhD, DSc, MD and MBA stay
- * (0.13.0), and nothing is protected or looked up in the table of stems. A rule, not a guess; it does
- * not replace the spelling in a passport.
+ * (0.13.0), and nothing is protected or looked up in the table of stems. The
+ * names of a list of places and people are written as it has them, in any case
+ * (Albert -> Альберт, Nyu-York -> Нью-Йорк; 0.15.0). A rule, not a guess; it
+ * does not replace the spelling in a passport.
  * @throws {RangeError} an unknown source or target.
  */
 export declare function convertName(name: string, source?: Source, target?: Orthography): string;
