@@ -7,8 +7,7 @@ files in Node and in a browser.
 
 Version 0.15.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
-Python only in 0.8.0, are ported since 0.9.0. Not on npm: `"private":
-true` until a decision to publish.
+Python only in 0.8.0, are ported since 0.9.0.
 
 ## What is measured
 
@@ -112,7 +111,7 @@ since 0.8.0, with official foreign names, 25 since 0.14.0 (`Botsvana` →
 people (`Irkutsk` → Иркутск), which `convertName` has without the table (see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 63 KB, 20 KB gzipped,
+`package.json`), which `index.js` does not import: 64 KB, 20 KB gzipped,
 loaded only by the pages that write Cyrillic. Pass it to `convert`,
 `toCyrillic`, `validate` and `validateCounts`:
 

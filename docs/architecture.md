@@ -1093,10 +1093,13 @@ classifiers of `pyproject.toml`, in CI.
 - `release.yml` runs on `v*` tags. Its build job checks that the tag matches
   `__version__` and repeats the golden, classifier, build, `twine check` and
   wheel steps; it builds with `SOURCE_DATE_EPOCH` set to the time of the
-  commit and writes the packages' SHA-256 to `SHA256SUMS-dist`, outside
-  `dist/`. The publish job runs in the `pypi` environment and uploads
-  `dist/` with PyPI Trusted Publishing, with no API token in the workflow; the
-  workflow's header comment says that environment needs approval. A last job
+  commit. Since 0.15.0 it also packs `js/` with `npm pack`, as
+  `npm/akademtranslit-<version>.tgz`. It writes the SHA-256 of the three packages
+  to `SHA256SUMS-dist`. That file and `npm/` are outside `dist/`, for all of
+  `dist/` goes to PyPI; nothing goes to the npm registry. The publish job runs
+  in the `pypi` environment and uploads `dist/` with PyPI Trusted Publishing,
+  with no API token in the workflow; the workflow's header comment says that
+  environment needs approval. A last job
   checks the packages against `SHA256SUMS-dist` and creates the GitHub
   release with notes from `CHANGELOG.md`, the packages, `SHA256SUMS-dist`,
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists

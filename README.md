@@ -1841,7 +1841,7 @@ with no dependencies, the same files in Node and in a browser. It reproduces
 the golden vectors of the same release byte for byte
 (`js/test/golden.test.js`, run in CI). It is not on npm; its README says how
 to use it from a clone of this repository. It has everything but the
-spelling suggestions of 0.5.0, which are Python only.
+spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
@@ -2855,7 +2855,10 @@ A GitHub release has, besides the wheel and the sdist:
 
 - `inputs.json` and `golden-<version>.json`, the golden vectors of the
   release, and `SHA256SUMS`, the hashes of the golden files;
-- from 0.3.1, `SHA256SUMS-dist`, the hashes of the wheel and the sdist.
+- from 0.15.0, `akademtranslit-<version>.tgz`, the JavaScript port (`js/` without
+  its tests);
+- from 0.3.1, `SHA256SUMS-dist`, the hashes of the packages: the wheel, the sdist
+  and the `.tgz`.
 
 To check them, in the folder with the downloaded files:
 

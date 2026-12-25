@@ -2,7 +2,6 @@
   "name": "akademtranslit",
   "version": "0.15.0",
   "description": "Uzbek transliteration across Cyrillic, 1995 Latin and 2026 Latin: the JavaScript port of the Python library, byte for byte on its golden vectors",
-  "private": true,
   "license": "MIT",
   "author": "AkademTech",
   "homepage": "https://github.com/AkademTech/akademtranslit/tree/main/js",
@@ -46,6 +45,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "engines": {
     "node": ">=20.12"
