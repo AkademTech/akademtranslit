@@ -154,9 +154,11 @@ module imports it. `tests/test_privacy.py` pins both.
   `unicodedata`; `WordList.from_file` reads the lines it is given (an open text
   file or any iterable), and `Suggestion` and `Change` are immutable records
   (`_Record`, with `__slots__`) rather than dataclasses. Since 0.14.0:
-  - `mistakes`, the caller's table. `_corrected` finds the wrong stem of a word
-    with the grammar of `forms`, puts the right one in its place, and gives the
-    word only if it is a form of the right stem by the same grammar. The library
+  - `mistakes`, the caller's table. `Mistakes` (0.15.0) reads it once: beside the
+    table it has the heads of the wrong words that a suffix may follow, each with
+    the heads of the right word that may stand there. `_corrected` looks up each
+    beginning of a word there, puts the right head in its place, and gives the
+    word only if it is a form of the right stem by the grammar of `forms`. The library
     has no such table and is not to get one: which mistakes are made depends on
     the texts.
   - `suggest_near`. `_near` makes the spellings that are one mistake away, in
@@ -166,6 +168,14 @@ module imports it. `tests/test_privacy.py` pins both.
     what is found in one list. A missing consonant is not tried: it would be some
     20 more spellings for each place in the word. `Budget` counts the questions,
     so the work has a limit that does not depend on the speed of the computer.
+  - `suggest_marks` and `suggest_x_h` (0.15.0). A word of 24 letters that may each
+    be wrong has 2 ** 24 spellings, so none is made. Instead `WordList._typed_as`
+    has the heads of the words of the list by how they are typed (`toʻgʻri` under
+    `togri`), one table for each kind of mistake, made at the first call. `_respelt`
+    looks up each beginning of the word, as it is typed, and asks the list about
+    what it finds with the suffixes: one question for most words. A word in
+    Cyrillic is read into Latin first; what is found goes back, and counts only if
+    nothing but the marks has changed.
   - `cyrillic_spelling`, a word converted into Latin and back with the table of
     stems. `_as_said` compares the two without the four letters, and nothing but
     more of them is let through.
@@ -795,7 +805,10 @@ code, and `documents._run` does the rest for all of them. Two attributes tell a
 part what else to do: with `script` `None` the language tags stay, and with
 `deleted` false a text marked as deleted is passed over. `_Replacement` cuts a
 text into words as `suggest_spelling` does, so what that finds is what is
-replaced; and a word with a letter, a digit or a combining mark beside it, also
+replaced. It has two dicts (0.15.0): the keys as they are given, and the keys
+composed (NFC) with every apostrophe as one character, for a word that the file
+spells differently. A text with letters of two characters is composed to find its
+words, and `detailed.nfc_bounds` gives their places in the file. And a word with a letter, a digit or a combining mark beside it, also
 behind a soft hyphen, is a part of a longer one and stays.
 `test_document_words.py` has the properties, on every sample of the other tests:
 the texts are as many as `convert_document` counts, the words too; after a
@@ -1007,7 +1020,8 @@ run and no install is needed.
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
   (`WordList`, `suggest_spelling`; 0.14.0: `mistakes`, `suggest_near`,
-  `cyrillic_spelling`); `test_forms.py` (`stems` and `is_form` on
+  `cyrillic_spelling`; 0.15.0: `Mistakes`, `suggest_marks`, `suggest_x_h`);
+  `test_forms.py` (`stems` and `is_form` on
   the words of `form_samples.py`, and that the grammar is whole).
 - Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
   texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool

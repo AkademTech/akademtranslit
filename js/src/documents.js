@@ -546,9 +546,11 @@ export async function documentTexts(data, options = undefined) {
  * Write one word for another in a document: a promise of {data, report}
  * (0.14.0; Python's replace_in_document, whose docstring says what is replaced
  * and what report has). ``words`` is an object, word -> what to write for it. A
- * word is replaced where it stands whole and in this spelling, capitals and
- * apostrophes included, outside protected spans; the rest of the file stays
- * byte for byte, its language tags too. ``options``: format and maxUnpacked.
+ * word is replaced where it stands whole and in this spelling, capitals
+ * included, outside protected spans; which character an apostrophe is, and
+ * whether a letter is one character or two, does not count (0.15.0). The rest
+ * of the file stays byte for byte, its language tags too. ``options``: format
+ * and maxUnpacked.
  */
 export async function replaceInDocument(data, words, options = undefined) {
   const { maxUnpacked = MAX_UNPACKED, format = null } = readOptions(options, READING_OPTIONS, "replaceInDocument");

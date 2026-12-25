@@ -109,19 +109,22 @@ def test_the_words_of_the_report_are_those_of_the_texts(name):
     assert list(report) == ["format", "parts", "paragraphs", "words", "changed", "replaced", "warnings"]
     assert report["paragraphs"] == len(texts)
     assert report["parts"] == [] and report["changed"] == 0 and report["replaced"] == {}
-    if name != "docx-astral":  # a letter written as two characters
-        assert report["words"] == sum(word_count(text, {"skip_english": False}) for text in texts)
+    assert report["words"] == sum(word_count(text, {"skip_english": False}) for text in texts)
 
 
-@pytest.mark.parametrize("word, script", [("ўзбек", "cyrillic"), ("özbek", "latin_2026")])
-def test_a_letter_written_as_two_characters(word, script):
-    """Such a word is not found, whichever way it is given, until convert_document has made one letter of the two."""
+@pytest.mark.parametrize("word", ["ўзбек", "özbek", "майдон", "ЙЎЛ", "bugʻdoй"])
+def test_a_letter_written_as_two_characters(word):
+    """A word is found whichever way it is given, and counted as the document has it (0.15.0)."""
     apart = unicodedata.normalize("NFD", word)
-    data = f"<p>{apart} {word}</p>".encode()
+    assert apart != word
+    data = f"<p>{apart}, {word} {apart}\u0301 {apart}lar</p>".encode()
+    for key in (word, apart):
+        result = replace_in_document(data, {key: "X"}, format="html")
+        assert result.data.decode() == f"<p>X, X {apart}\u0301 {apart}lar</p>"
+        assert result.report["replaced"] == {apart: 1, word: 1} and result.report["changed"] == 2
+    # Each of them as it is given, when both are.
     result = replace_in_document(data, {word: "X", apart: "Y"}, format="html")
-    assert result.data.decode() == f"<p>{apart} X</p>" and result.report["replaced"] == {word: 1}
-    composed = convert_document(data, "auto", script, format="html").data
-    assert replace_in_document(composed, {word: "X"}, format="html").data == b"<p>X X</p>"
+    assert result.data.decode() == f"<p>Y, X {apart}\u0301 {apart}lar</p>"
 
 
 def test_the_texts_of_a_docx():
@@ -186,13 +189,21 @@ def test_the_texts_of_a_book_and_of_text_files():
 # --- a replacement --------------------------------------------------------------------------------------
 
 # A word of this file's own rule: letters with no other letter, digit, mark or
-# apostrophe beside them, nor after a soft hyphen.
+# apostrophe beside them, nor after a soft hyphen. A letter may be two
+# characters, if there is one for it (0.15.0).
 JOINS = "\\w'\u2018\u2019\u02bb\u02bc`\u00b4\u02b9\u0300-\u036f"
-WORD = re.compile(f"(?<![{JOINS}])(?<![{JOINS}]\u00ad)[^\\W\\d_]+(?!\u00ad*[{JOINS}])")
+WORD = re.compile(f"(?<![{JOINS}])(?<![{JOINS}]\u00ad)(?:[^\\W\\d_][\u0300-\u036f]*)+(?!\u00ad*[{JOINS}])")
+
+
+def words_of(text: str) -> list:
+    """The words of ``text`` by that rule, outside what is protected."""
+    found = [match.group() for piece, kind in pieces(text) if kind is None for match in WORD.finditer(piece)]
+    return [word for word in found if unicodedata.normalize("NFC", word).isalpha()]
 
 
 def substituted(text: str, table: dict) -> str:
-    """``text`` with the words of ``table`` replaced, outside what is protected."""
+    """``text`` with the words of ``table`` replaced, outside what is
+    protected. The table has each word in every spelling that the text has."""
     return "".join(
         piece if kind is not None else WORD.sub(lambda match: table.get(match.group(), match.group()), piece)
         for piece, kind in pieces(text)
@@ -215,9 +226,11 @@ def spans(text: str) -> list:
 
 
 def some_words(texts: list) -> dict:
-    """Every second word of ``texts``, and a longer one for it that no other is."""
-    words = sorted({match.group() for text in texts for piece, kind in pieces(text) if kind is None for match in WORD.finditer(piece)})
-    return {word: word + ("QX" if word.isupper() else "qx") for word in words[::2]}
+    """Every second word of ``texts``, in all the spellings that they have of
+    it, and a longer one for each that no other is."""
+    words = {word for text in texts for word in words_of(text)}
+    chosen = sorted({unicodedata.normalize("NFC", word) for word in words})[::2]
+    return {word: word + ("QX" if word.isupper() else "qx") for word in sorted(words) if unicodedata.normalize("NFC", word) in chosen}
 
 
 @pytest.mark.parametrize("name", IDS)
@@ -232,7 +245,7 @@ def test_the_texts_after_a_replacement(name):
     assert isinstance(result, DocumentResult)
     assert document_texts(result.data, format=form) == [substituted(text, table) for text in texts]
     assert report["changed"] == sum(report["replaced"].values())
-    found = [match.group() for text in texts for piece, kind in pieces(text) if kind is None for match in WORD.finditer(piece)]
+    found = [word for text in texts for word in words_of(text)]
     assert report["replaced"] == {word: found.count(word) for word in table if word in found}
     assert (result.data == data) == (not report["changed"])
     back = replace_in_document(result.data, {new: word for word, new in table.items()}, format=form)
@@ -333,12 +346,38 @@ def test_the_three_orthographies():
     assert {convert("sinov", "latin_1995", script) for script in SCRIPTS} == {"sinov", "синов"}
 
 
-def test_an_apostrophe_is_part_of_the_spelling():
-    """``o'zbek`` is written in four ways, and a word is one of them."""
-    text = "o'gil o\u02bbgil o\u2018gil o`gil"
-    assert in_page(text, {"o'gil": "o\u02bbg\u02bbil"}) == "o\u02bbg\u02bbil o\u02bbgil o\u2018gil o`gil"
+def test_an_apostrophe_in_any_of_its_characters():
+    """``o'zbek`` is written in many ways, and all are one word (0.15.0; in
+    0.14.0 a word was the one that was given). A word without the mark is another."""
+    text = "o'gil o\u02bbgil o\u2018gil o`gil O'gil ogil"
+    for key in ("o'gil", "o\u02bbgil", "o\u2019gil"):
+        result = replace_in_document(text.encode(), {key: "o\u02bbg\u02bbil"}, format="html")
+        assert result.data.decode() == "o\u02bbg\u02bbil o\u02bbg\u02bbil o\u02bbg\u02bbil o\u02bbg\u02bbil O'gil ogil"
+        assert result.report["replaced"] == {"o'gil": 1, "o\u02bbgil": 1, "o\u2018gil": 1, "o`gil": 1}
     assert in_page("jam jam\u02bc", {"jam": "zam"}) == "zam jam\u02bc"
     assert in_page("tog tog' 'tog'", {"tog": "to\u02bbg"}) == "to\u02bbg tog' 'to\u02bbg'"
+    assert in_page("ma'no ma\u02bcno ma`no mano", {"ma\u2019no": "mazmun"}) == "mazmun mazmun mazmun mano"
+    # The mark and a letter of two characters in one word.
+    assert in_page("bug'doи\u0306", {"bug\u02bbdoй": "arpa"}) == "arpa"
+
+
+def test_the_marks_alone_can_be_made_right():
+    """What is right already is not written again, nor counted."""
+    result = replace_in_document("o'quv o\u2018quv o\u02bbquv".encode(), {"o'quv": "o\u02bbquv"}, format="html")
+    assert result.data.decode() == "o\u02bbquv o\u02bbquv o\u02bbquv"
+    assert result.report["replaced"] == {"o'quv": 1, "o\u2018quv": 1} and result.report["changed"] == 2
+
+
+def test_two_keys_for_one_word():
+    """Each is found as it is given. For another spelling both would do: it is
+    replaced if they are to be written alike, and stays if not."""
+    text = "o'gil o\u02bbgil o`gil"
+    assert in_page(text, {"o'gil": "a", "o\u02bbgil": "b"}) == "a b o`gil"
+    assert in_page(text, {"o'gil": "a", "o\u02bbgil": "a"}) == "a a a"
+    assert in_page(text, {"o'gil": "a", "o\u02bbgil": "b", "o\u2019gil": "a"}) == "a b o`gil"
+    # A word that is given as its own replacement stays, and is no key for the others.
+    assert in_page(text, {"o'gil": "a", "o\u02bbgil": "o\u02bbgil"}) == "a o\u02bbgil a"
+    assert in_page(text, {"o\u02bbgil": "o\u02bbgil"}) == text
 
 
 def test_every_word_that_suggest_spelling_names_can_be_replaced():
@@ -412,6 +451,11 @@ def test_a_word_over_runs():
         # No place in the new word is where the old one is cut: it goes to the first run.
         (("ab", "cd"), {"abcd": "xyz"}, ["xyz", ""]),
         (("bir", " ikki"), {"bir": "ikki", "ikki": "bir"}, ["ikki", " bir"]),
+        # Another spelling of the key (0.15.0): cut where its letters are too.
+        (("o'q", "uvchi"), {"oʻquvchi": "oʻqituvchi"}, ["oʻq", "ituvchi"]),
+        (("o'q", "ish"), {"oʻqish": "oʻqishlar"}, ["oʻq", "ishlar"]),
+        (("маи\u0306", "дон"), {"майдон": "майдони"}, ["май", "дони"]),
+        (("маи", "\u0306дон"), {"майдон": "майдонлар"}, ["май", "донлар"]),
     ):
         result = replace_in_document(packed(docx(p(*cut))), words)
         assert re.findall("<w:t[^>]*>([^<]*)</w:t>", part(result)) == expected

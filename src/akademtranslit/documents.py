@@ -721,17 +721,20 @@ def replace_in_document(data: bytes, words: dict, *, format=None, max_unpacked: 
     someone has chosen for the words of :func:`document_texts`.
 
     ``words`` is a ``dict``, word -> what to write for it, in any orthography.
-    A word is replaced where it stands whole and in this spelling, capitals and
-    apostrophes included: ``xafta`` is not replaced in ``Xafta`` nor in
-    ``xaftalik``, and is in ``xafta-xafta``, twice, since each part of a word
-    with a hyphen is a word, as for :func:`~akademtranslit.suggest_spelling`.
-    So a key with a space or a hyphen in it is never found, and neither is a word
-    in which the file has a letter as two characters (``У`` and U+0306 for
-    ``Ў``); ``convert_document`` writes it as one, also from an orthography to
-    itself. Protected spans (a
-    link, an e-mail address: see :func:`~akademtranslit.segments`) stay, and so does
-    all that :func:`document_texts` does not give. Each word is looked at once:
+    A word is replaced where it stands whole and in this spelling, capitals
+    included: ``xafta`` is not replaced in ``Xafta`` nor in ``xaftalik``, and is
+    in ``xafta-xafta``, twice, since each part of a word with a hyphen is a word,
+    as for :func:`~akademtranslit.suggest_spelling`. So a key with a space or a
+    hyphen in it is never found. Protected spans (a link, an e-mail address: see
+    :func:`~akademtranslit.segments`) stay, and so does all that
+    :func:`document_texts` does not give. Each word is looked at once:
     ``{"a": "b", "b": "a"}`` changes the two places.
+
+    Two things of a spelling do not count (0.15.0): which character an
+    apostrophe is, and whether a letter is one character or two (``Ў``, or ``У``
+    and U+0306). ``oʻquvchi`` is found where the file has ``o'quvchi`` or
+    ``o‘quvchi``. A key in the very spelling of the file goes first; where two
+    other keys would do and are to be written differently, the word stays.
 
     The rest of the file is byte for byte the same, its language tags too;
     when nothing is replaced, so is the file. A word cut into several runs is
@@ -747,8 +750,9 @@ def replace_in_document(data: bytes, words: dict, *, format=None, max_unpacked: 
     ``changed``
         how many words were replaced;
     ``replaced``
-        each of them -> how many times. A word of ``words`` that is not here was
-        not found, or had to stay.
+        each of them, as the document has it -> how many times: ``o'quvchi`` and
+        ``o‘quvchi`` are two. A word of ``words`` that is here in none of its
+        spellings was not found, or had to stay.
 
     The words are counted once where :func:`document_texts` gives their text
     once: a word in a text box, or in a text that three cells have, is one.

@@ -1188,14 +1188,26 @@ another, and leaves the rest of the file as it is, byte for byte:
 ```
 
 `words` is a dict, word → what to write for it, in any of the three
-orthographies. A word is replaced where it stands whole and in exactly this
-spelling: `xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a
-hyphen is a word (`xafta-xafta` is two), so a key with a hyphen or a space is
-never found. Neither is a word in which the file has a letter as two characters
-(`У` and U+0306 for `Ў`): give the document to `convert_document` first, with the
-orthography that it has as the target, and such letters become one. Links, e-mail
-addresses and the other protected spans stay. An empty word, or an empty text to
-write for it, is a `ValueError`.
+orthographies. A word is replaced where it stands whole and in this spelling:
+`xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a hyphen is a
+word (`xafta-xafta` is two), so a key with a hyphen or a space is never found.
+Links, e-mail addresses and the other protected spans stay. An empty word, or an
+empty text to write for it, is a `ValueError`.
+
+Since 0.15.0 it does not matter which character the file has for an apostrophe,
+nor whether a letter is one character or two (`Ў`, or `У` and U+0306). The report
+counts each word as the file has it:
+
+```python
+>>> page = "<p>Bir o'quvchi, ikki o‘quvchi</p>".encode()
+>>> result = replace_in_document(page, {"oʻquvchi": "talaba"}, format="html")
+>>> result.data.decode(), result.report["replaced"]
+('<p>Bir talaba, ikki talaba</p>', {"o'quvchi": 1, 'o‘quvchi': 1})
+
+```
+
+When the dict has the very spelling of the file too, that key is taken. When two
+other keys would do and give different words, the word stays as it is.
 
 - The texts are those that `convert_document` converts, counted as there: a
   text box, which Word writes twice, once, and a text of a workbook once,
@@ -1206,7 +1218,7 @@ write for it, is a `ValueError`.
   reading.
 - The report has what that of `convert_document` has, but for `ambiguous`;
   `changed` counts the words replaced, and `replaced` has each of them with
-  how often. A word that is not there was not found.
+  how often. A word that is there in none of its spellings was not found.
 - In a workbook, a formula that looks for the text of a cell changes with the
   cell (see "Workbooks"), and Excel is asked to calculate the formulas again.
   That and the texts are all that changes.
@@ -1610,10 +1622,24 @@ is in the table as its `-moq` word.
 
 ```
 
+The dict is read at each call. If you check many texts, or one word at a time,
+read it once with `Mistakes(table)` and give that (0.15.0): with a table of 1,000
+words, a call for one word is then some 45 times as fast, and with a longer table
+more.
+
+```python
+>>> from akademtranslit import Mistakes
+>>> ready = Mistakes({"shaxar": "shahar", "kitop": "kitob"})
+>>> [suggest_spelling(word, words, mistakes=ready)[0].suggestions for word in ("shaxri", "kitopi")]
+[('shahri',), ('kitobi',)]
+
+```
+
 **A word near an unknown one.** `suggest_near(word, words, *, most=3,
 budget=None)` gives the spellings the list knows that differ from one word by
 one mistake, the likeliest first (0.14.0): `x` for `h`; a consonant once for
-twice, `e` for `ye`, `s` for `ts`, a tutuq left out; letters whose sounds are
+twice, `e` for `ye`, `s` for `ts`, a tutuq left out, since 0.15.0 at any place
+(`meyor`, `hayat`); letters whose sounds are
 near (`k` and `q`, `b` and `p`, `o` and `a`), a vowel left out; a letter too
 many, or two that changed places. A word the list knows, itself or by its stem
 as `stems` reads it, has none; nor has a word of another orthography or with a
@@ -1631,6 +1657,31 @@ is not looked for, nor are two mistakes.
 A word takes about 1 ms with a list of 87,000 words. For a whole text give all
 its calls one `Budget(n)`: it counts the spellings that the list is asked about,
 up to about 100 for a word, and when it runs out the answers are empty.
+
+**One kind of mistake, at any number of places.** Two functions with the same
+arguments look for the words of the list that are typed like the given one
+(0.15.0). `suggest_marks` puts in the marks that were left out: `oʻ` and `gʻ` for
+`o` and `g`, and in Cyrillic `ў`, `қ`, `ғ` and `ҳ` for `у`, `к`, `г` and `х`.
+`suggest_x_h` has `x` and `h` in each other's place. The list is in `latin_1995`
+for both scripts.
+
+```python
+>>> from akademtranslit import suggest_marks, suggest_x_h
+>>> words = WordList(["toʻgʻri", "oʻzbek", "oʻquvchi", "ogʻil", "oʻgʻil", "rahmat", "xursand"])
+>>> [suggest_marks(word, words) for word in ("togri", "Ozbeklar", "укувчи", "ogil", "oʻzbek")]
+[['toʻgʻri'], ['Oʻzbeklar'], ['ўқувчи'], ['ogʻil', 'oʻgʻil'], []]
+>>> [suggest_x_h(word, words) for word in ("Raxmat", "hursandman", "рахмат", "rahmat")]
+[['Rahmat'], ['xursandman'], ['раҳмат'], []]
+
+```
+
+The word with the longest stem comes first. A mark that is there stays, and the
+`h` of `sh` and `ch` is not touched. A word that the list knows has no
+suggestion, though another may have been meant (`oz` for `oʻz`). On words of
+lex.uz with all their marks left out, or with every `x` and `h` in the other's
+place, the right word came first for 98 to 99 %. A call takes about 0.1 ms and
+one or two of the `Budget`, however many letters may be wrong; the first call
+with a list of 87,000 words takes 0.2 s more, to put them in order.
 
 **A word in Cyrillic.** `cyrillic_spelling(word)` gives a word that lacks a
 `ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
@@ -1650,17 +1701,20 @@ since 0.15.0 its names.
 
 It adds those letters and changes nothing else, so `обьект` (for `объект`) is
 `None`. So is a word with a capital after its first letter, which may be an
-abbreviation: give the words of a heading in lowercase. A word with `тс` that is
-two parts of a compound, or an abbreviation in lowercase, can be read wrong
-(`соатсозлик`).
+abbreviation: give the words of a heading in lowercase. In a word of less than
+five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
+longer word with `тс` that is two parts of a compound, or an abbreviation in
+lowercase, can be read wrong (`соатсозлик`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without
 the `ʻ` of `gʻ` may read as a short word with the tutuq and a suffix:
 `tamga` (for `tamgʻa`) gets `taʼmga` when the list has `taʼm` (`taʼm` +
 `ga`), and `apply_spelling` makes it. The `ʻ` of `oʻ` and `gʻ` is not one
-of the fixes: tried on real text, it suggested far more wrong spellings than
-right ones (`oyda` → `oʻyda`). The suggestions are for a reader to accept.
+of the fixes of `suggest_spelling`: tried on real text, it suggested far more
+wrong spellings than right ones (`oyda` → `oʻyda`). `suggest_marks` tries it for
+one word, and `apply_spelling` does not use that. The suggestions are for a reader
+to accept.
 
 `WordList.from_file` reads the lines it is given and opens no file itself,
 and `Suggestion` and `Change` are plain immutable classes: the library still

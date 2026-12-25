@@ -11,14 +11,17 @@ import pytest
 from akademtranslit import (
     Budget,
     Change,
+    Mistakes,
     Protect,
     Suggestion,
     WordList,
     apply_spelling,
     cyrillic_spelling,
     spelling,
+    suggest_marks,
     suggest_near,
     suggest_spelling,
+    suggest_x_h,
 )
 from timing import linear
 
@@ -444,6 +447,166 @@ def test_the_spellings_that_are_tried():
         assert len(every) <= 14 * len(word) + 10
 
 
+# --- the tutuq at any place, a table read once, marks and x for h (0.15.0) ----------------------
+
+TUTUQS = WordList(["meʼyor", "taʼyin", "hayʼat", "sanʼat", "qalʼa", "juzʼiy", "masʼul", "sherʼiy", "taʼqib", "mavzuʼ", "asʼhob", "eʼlon"])
+
+
+@pytest.mark.parametrize("word", list(TUTUQS))
+def test_a_tutuq_left_out_at_any_place(word):
+    for suffix in ("", "lar", "ning"):
+        for wrong, right in ((word.replace("ʼ", "") + suffix, word + suffix), (word.replace("ʼ", "").upper(), word.upper())):
+            assert suggest_near(wrong, TUTUQS)[:1] == [right]
+
+
+def test_mistakes_read_once():
+    table = dict(MISTAKES)
+    ready = Mistakes(table)
+    text = "Kitoplar qishlokka, tugrisi xolda; uzbekistonda oʻqdi"
+    found = suggest_spelling(text, WORDS, mistakes=ready)
+    assert found == suggest_spelling(text, WORDS, mistakes=table) and len(found) == 6
+    assert apply_spelling(text, WORDS, mistakes=ready)[0] == "Kitoblar qishloqqa, toʻgʻrisi holda; Oʻzbekistonda oʻqidi"
+    table["sinof"] = "sinov"
+    assert suggest_spelling("sinof", WORDS, mistakes=ready) == [] and len(suggest_spelling("sinof", WORDS, mistakes=table)) == 1
+    # A word that is its own right spelling is no mistake.
+    assert len(ready) == len(MISTAKES) - 1 and repr(ready) == f"<Mistakes: {len(MISTAKES) - 1} words>"
+    assert len(Mistakes({})) == 0 and suggest_spelling("Kitoplar", WORDS, mistakes=Mistakes({})) == []
+
+
+def test_what_mistakes_takes():
+    for table in (None, [("a", "b")], "kitop", {"kitop": 1}, {1: "kitob"}, Mistakes({"a": "b"})):
+        with pytest.raises(TypeError, match="mistakes"):
+            Mistakes(table)
+    for table in ({"": "a"}, {"a": " "}):
+        with pytest.raises(ValueError, match="empty"):
+            Mistakes(table)
+
+
+@pytest.mark.parametrize("word, right", [
+    # the stem has another end before a suffix than in the table
+    ("kitopi", "kitobi"), ("kitopim", "kitobim"), ("yurak", None), ("yuragi", "yuragi"), ("yurogi", "yuragi"), ("yurokka", "yurakka"),
+    ("qishlogi", "qishlogʻi"), ("qishloki", "qishlogʻi"), ("qishloqi", None),
+    ("xuquqi", "huquqi"), ("xuqugʻi", "huquqi"), ("xuquqqa", "huquqqa"),
+    ("shaxri", "shahri"), ("shaxrimizda", "shahrimizda"), ("shaxarda", "shaharda"), ("ogli", "oʻgʻli"), ("ogilga", "oʻgʻilga"),
+    ("Shaxrisabzda", "Shahrisabzda"),
+])
+def test_the_end_of_a_mistaken_stem(word, right):
+    table = {"kitop": "kitob", "yurok": "yurak", "qishlok": "qishloq", "xuquq": "huquq", "shaxar": "shahar", "ogil": "oʻgʻil",
+             "shaxrisabz": "Shahrisabz"}
+    found = suggest_spelling(word, WordList(["yurak"]), mistakes=table)
+    assert [one.suggestions for one in found] == ([(right,)] if right not in (None, word) else [])
+
+
+MARKED = WordList([
+    "toʻgʻri", "oʻzbek", "oʻquvchi", "oʻqimoq", "qishloq", "ogʻil", "oʻgʻil", "boʻlmoq", "yozmoq", "kitob", "huquq", "shahar", "bosh", "togʻ",
+    "ota", "yoʻl", "yulmoq", "ortiq", "asʼhob", "haq", "yaxshi", "xohlamoq", "rahmat", "xursand", "maxsus", "choʻl", "oʻz", "oʻtmoq", "nusxa",
+])
+
+
+@pytest.mark.parametrize("word, found", [
+    ("togri", ["toʻgʻri"]), ("toʻgri", ["toʻgʻri"]), ("to'gri", ["toʻgʻri"]), ("togʻri", ["toʻgʻri"]), ("ozbek", ["oʻzbek"]),
+    ("Ozbeklarning", ["Oʻzbeklarning"]), ("OZBEK", ["OʻZBEK"]), ("oquvchilar", ["oʻquvchilar"]), ("oqidi", ["oʻqidi"]), ("boldi", ["boʻldi"]),
+    ("qishlogi", ["qishlogʻi"]), ("togrirogi", ["toʻgʻrirogʻi"]), ("yozmogi", ["yozmogʻi"]), ("ogli", ["oʻgʻli"]), ("chol", ["choʻl"]),
+    # both fit: the fewest marks first
+    ("ogil", ["ogʻil", "oʻgʻil"]),
+    # known, or no such word; a mark that is there stays
+    ("toʻgʻri", []), ("ota", []), ("otalar", []), ("togʻlar", []), ("tokri", []), ("oʻrtiq", []), ("bosh", []), ("boʻsh", []),
+    ("укувчи", ["ўқувчи"]), ("узбек", ["ўзбек"]), ("УЗБЕК", ["ЎЗБЕК"]), ("Узбеклар", ["Ўзбеклар"]), ("тугри", ["тўғри"]), ("тўгри", ["тўғри"]),
+    ("кишлок", ["қишлоқ"]), ("кишлокка", ["қишлоққа"]), ("кишлоги", ["қишлоғи"]), ("тугрирок", ["тўғрироқ"]), ("ёзмокчи", ["ёзмоқчи"]),
+    ("хукукий", []), ("хукук", ["ҳуқуқ"]), ("шахар", ["шаҳар"]), ("асхоб", ["асҳоб"]), ("хак", ["ҳақ"]), ("яхши", []), ("рахмат", ["раҳмат"]),
+    # йу is no ю: йўл without its mark
+    ("йул", ["йўл"]), ("йулда", ["йўлда"]), ("юлмоқ", []), ("юлмок", ["юлмоқ"]),
+    # a stem of two letters
+    ("узи", ["ўзи"]), ("узимизда", ["ўзимизда"]), ("ozlari", ["oʻzlari"]), ("утди", ["ўтди"]),
+    # not one word of latin_1995 or of Cyrillic
+    ("", []), ("o", []), ("у", []), ("töğri", []), ("togri-togri", []), ("togri2", []), ("togri bor", []), ("tоgri", []), ("тугрі", []),
+    ("a" * 65, []), ("togri\u00ad", []),
+])
+def test_marks_left_out(word, found):
+    assert suggest_marks(word, MARKED) == found
+    for right in found:
+        assert suggest_marks(right, MARKED) == []
+
+
+@pytest.mark.parametrize("word, found", [
+    ("raxmat", ["rahmat"]), ("Raxmatlar", ["Rahmatlar"]), ("RAXMAT", ["RAHMAT"]), ("hursand", ["xursand"]), ("shaxar", ["shahar"]), ("shaxri", ["shahri"]),
+    ("xuquq", ["huquq"]), ("xuquqi", ["huquqi"]), ("mahsus", ["maxsus"]), ("hohladi", ["xohladi"]), ("xoxladi", ["xohladi"]), ("hoxladi", ["xohladi"]),
+    ("asxob", ["asʼhob"]), ("yahshi", ["yaxshi"]),
+    ("рахмат", ["раҳмат"]), ("ҳурсанд", ["хурсанд"]), ("Шахар", ["Шаҳар"]), ("ҳоҳлади", ["хоҳлади"]), ("яҳши", ["яхши"]),
+    # known, or no such word; sh and ch have no h of their own
+    ("rahmat", []), ("xursand", []), ("bosx", []), ("bosh", []), ("cxoʻl", []), ("nusha", []), ("togri", []), ("тугри", []), ("kitob", []), ("raxmad", []),
+    ("", []), ("x", []), ("raxmat-raxmat", []), ("raxmat1", []), ("raxmаt", []), ("x" * 65, []),
+])
+def test_x_and_h(word, found):
+    assert suggest_x_h(word, MARKED) == found
+    for right in found:
+        assert suggest_x_h(right, MARKED) == []
+
+
+def test_the_longest_stem_first_and_how_many():
+    words = WordList(["soʻgʻ", "soʻgon", "sogʻo", "sogʻon", "soʻgʻon"])
+    assert suggest_marks("sogon", words) == ["sogʻon", "soʻgon", "soʻgʻon"]
+    assert suggest_marks("sogon", words, most=1) == ["sogʻon"] and len(suggest_marks("sogon", words, most=9)) == 3
+    words = WordList(["ogʻ", "ogʻa", "oʻgay", "oʻgʻay"])
+    assert suggest_marks("ogalar", words) == ["ogʻalar"]
+    # A stem of the list with a suffix comes after a word of the list, however many marks each has.
+    assert suggest_marks("bogi", WordList(["bogʻ", "boʻgʻi"])) == ["boʻgʻi", "bogʻi"]
+
+
+@pytest.mark.parametrize("function", [suggest_marks, suggest_x_h])
+def test_the_arguments_of_the_two(function):
+    for word in (None, 5, b"togri"):
+        with pytest.raises(TypeError, match="word must be a str"):
+            function(word, MARKED)
+    for words in (["toʻgʻri"], None):
+        with pytest.raises(TypeError, match="must be a WordList"):
+            function("togri", words)
+    for most in (True, "3", 1.5):
+        with pytest.raises(TypeError):
+            function("togri", MARKED, most=most)
+    with pytest.raises(ValueError):
+        function("togri", MARKED, most=0)
+    with pytest.raises(ValueError):
+        function("togri", MARKED, budget=-1)
+    assert function("togri", WordList()) == []
+
+
+def test_the_budget_of_the_two():
+    """One spelling or a few for a word, however many of its letters may be wrong."""
+    for function, word, found in ((suggest_marks, "togri", ["toʻgʻri"]), (suggest_marks, "укувчи", ["ўқувчи"]), (suggest_x_h, "xoxladi", ["xohladi"])):
+        budget = Budget(100)
+        assert function(word, MARKED, budget=budget) == found
+        spent = 100 - budget.left
+        assert 0 < spent < 10
+        assert function(word, MARKED, budget=spent) == found and function(word, MARKED, budget=spent - 1) == []
+        assert function(word, MARKED, budget=0) == []
+        # A word that is known, or that cannot be read, costs nothing.
+        assert function("kitob", MARKED, budget=budget) == function("x1", MARKED, budget=budget) == []
+        assert budget.left == 100 - spent
+    # 24 letters, each of which may be wrong: 2 ** 24 spellings, and a list with the like of them.
+    like = WordList(["goʻ" * n for n in range(1, 13)] + ["gʻo" * n for n in range(1, 13)] + ["xa" * n for n in range(1, 13)] + ["ha" * n for n in range(1, 13)])
+    for words in (MARKED, like):
+        for word in ("go" * 12, "og" * 12, "xa" * 12, "hx" * 12, "кугх" * 6, "ху" * 12):
+            for function in (suggest_marks, suggest_x_h):
+                budget = Budget(200)
+                function(word, words, budget=budget)
+                assert budget.left > 100
+
+
+@pytest.mark.parametrize("function", [suggest_marks, suggest_x_h])
+@pytest.mark.parametrize("piece", ["go", "og", "xh", "h", "togri", "shax", "lar", "gi", "rogi", "кугх", "ук", "рок", "мок", "йу"])
+def test_the_two_are_linear(function, piece):
+    """A word of 64 letters against one of 8, and a text that is one long word."""
+    function("togri", MARKED), function("тугри", MARKED)  # the tables of the list
+
+    def run(words):
+        for word in words:
+            function(word, MARKED)
+
+    linear(lambda n: [(piece * n)[:n]] * 100, run, 32)
+    linear(lambda n: [(piece * n)[:n]], run, 50_000)
+
+
 # --- cyrillic_spelling (0.14.0) ---------------------------------------------------------------
 
 
@@ -458,6 +621,8 @@ def test_the_spellings_that_are_tried():
     # an abbreviation, a heading, too short, not a word in Cyrillic
     ("АТС", None), ("АТСнинг", None), ("АЛБОМ", None), ("ат", None), ("", None), ("albom", None), ("албoм", None), ("албом-китоб", None),
     ("албом ", None), ("албом1", None), ("їдпатсиент", None),
+    # тс inside a word of less than five letters (0.15.0); at the start it is ц
+    ("атс", None), ("квтс", None), ("тсех", "цех"), ("Тсехлар", "Цехлар"), ("тсирк", "цирк"),
     # Russian, and what the letters do not tell
     ("производятся", None), ("Братск", None), ("гигантская", None), ("отсутствие", None), ("соответствия", None),
     ("електр", None), ("обьект", None), ("подезд", None),

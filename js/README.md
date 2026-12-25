@@ -167,7 +167,8 @@ const { data, report } = await replaceInDocument(bytes, { xafta: "hafta" });
 
 Their options are `format` and `maxUnpacked`. The words are a plain object, not
 a `Map`; a value that is not a string is a `TypeError`, an empty one a
-`RangeError`.
+`RangeError`. Which apostrophe the file has does not matter: `oʻquvchi` is found
+in `o'quvchi` and `o‘quvchi`, and `replaced` counts the two apart (0.15.0).
 
 - All these functions give a promise, since the ZIP file is unpacked and packed
   with the `DecompressionStream` and `CompressionStream` of the platform.
