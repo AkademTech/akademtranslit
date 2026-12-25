@@ -2906,8 +2906,8 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
 the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
 and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
-0.16.0, with the abbreviations of Uzbek, is `2026.12.10`. A release that changes none of
-their output keeps the value, as 0.7.0 does, and 0.11.0, whose
+0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`. A release
+that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is
