@@ -460,7 +460,9 @@ def test_the_spellings_that_are_tried():
     ("албом ", None), ("албом1", None), ("їдпатсиент", None),
     # Russian, and what the letters do not tell
     ("производятся", None), ("Братск", None), ("гигантская", None), ("отсутствие", None), ("соответствия", None),
-    ("електр", None), ("обьект", None), ("обект", None),
+    ("електр", None), ("обьект", None), ("подезд", None),
+    # misspelt in Latin too, which the table has since 0.15.0
+    ("обект", "объект"), ("субектлар", "субъектлар"), ("ресепт", "рецепт"), ("сезди", None), ("сездирмоқ", None),
 ])
 def test_cyrillic_spelling(word, right):
     assert cyrillic_spelling(word) == right

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and a list of loanwords.
+list of medical stems, a review of the table and lists of loanwords and of
+misspelt ones.
 
     python tools/build_lexicon.py --write    # write the table, in Python and in JavaScript
     python tools/build_lexicon.py --check    # exit 1 if the files differ from a fresh build
@@ -11,10 +12,13 @@ README there): Cyrillic and 1995 Latin word forms that lex.uz pairs, with how
 often they occur and in how many documents; since 0.4.1,
 ``evaluation/medical-2026-12/stems.tsv``, medical stems with their Cyrillic
 (step 7); since 0.5.0, ``evaluation/lexicon-review-2026-12/review.tsv``,
-a review of the table (step 8); and, since 0.14.0,
+a review of the table (step 8); since 0.14.0,
 ``evaluation/loanwords-2026-12/stems.tsv``, loanwords with their Cyrillic
-(step 10). One list of entries is written twice, as ``src/akademtranslit/lexicon_data.py`` and ``js/src/lexicon.js``;
-:mod:`akademtranslit.lexicon` says how the library uses it.
+(step 10); and, since 0.15.0, ``evaluation/misspellings-2026-12/stems.tsv``,
+misspelt loanwords with the Cyrillic of the word that is meant (step 10 too).
+One list of entries is written twice, as ``src/akademtranslit/lexicon_data.py``
+and ``js/src/lexicon.js``; :mod:`akademtranslit.lexicon` says how the library
+uses it.
 
 How the table is made:
 
@@ -104,7 +108,9 @@ How the table is made:
     ``polimeriya`` полимерия, which the table wrote so before, keeps
     ``meriya`` мэрия out of it. What the rows change for the worse in the
     lex.uz pairs, ``--report`` lists. A row with a hyphen makes no entry: the
-    library reads each part of such a word on its own.
+    library reads each part of such a word on its own. The rows of
+    ``evaluation/misspellings-2026-12/stems.tsv`` follow them in the same way
+    (0.15.0): ``klient`` клиент, whose 1995 spelling is ``kliyent``.
 
 The files also hold the first parts of compound loanwords,
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` (0.5.0), as ``PREFIXES``:
@@ -139,7 +145,8 @@ REVIEW = REPO / "evaluation" / "lexicon-review-2026-12" / "review.tsv"
 PREFIXES = REPO / "evaluation" / "lexicon-review-2026-12" / "prefixes.tsv"
 NAMES = REPO / "evaluation" / "places-2026-12" / "proper-names.tsv"
 LOANWORDS = REPO / "evaluation" / "loanwords-2026-12" / "stems.tsv"
-SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12"
+MISSPELLINGS = REPO / "evaluation" / "misspellings-2026-12" / "stems.tsv"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
 PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
 JS_FILE = REPO / "js" / "src" / "lexicon.js"
 
@@ -323,7 +330,8 @@ def read_loanwords(path: Path = LOANWORDS) -> list:
     header, as entries ``(stem, alone, before, suffixes_only)`` in the order
     of the file. A row may leave out its last columns when they are empty. A
     stem that ends in ``ь`` in Cyrillic must say how it is before a suffix,
-    without it, and no other may differ there."""
+    without it, and no other may differ there. The misspelt loanwords
+    (:data:`MISSPELLINGS`, 0.15.0) are such a file too."""
     entries = []
     header = None
     with open(path, encoding="utf-8", newline="\n") as f:
@@ -832,13 +840,15 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
 
 _PYTHON_HEAD = '''\
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and a list of loanwords.
+list of medical stems, a review of the table and lists of loanwords and of
+misspelt ones.
 
 Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/{data}``,
 ``evaluation/medical-2026-12/{medical}``,
-``evaluation/lexicon-review-2026-12/{review}`` and
-``evaluation/loanwords-2026-12/{loanwords}``, with the prefixes of
+``evaluation/lexicon-review-2026-12/{review}``,
+``evaluation/loanwords-2026-12/{loanwords}`` and
+``evaluation/misspellings-2026-12/{misspellings}``, with the prefixes of
 ``evaluation/lexicon-review-2026-12/{prefixes}`` and the names of
 ``evaluation/places-2026-12/{names}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
@@ -864,12 +874,14 @@ ENTRIES = """\\
 
 _JS_HEAD = """\
 // The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a list
-// of medical stems, a review of the table and a list of loanwords.
+// of medical stems, a review of the table and lists of loanwords and of
+// misspelt ones.
 //
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data},
 // evaluation/medical-2026-12/{medical},
-// evaluation/lexicon-review-2026-12/{review} and
-// evaluation/loanwords-2026-12/{loanwords}, with the prefixes of
+// evaluation/lexicon-review-2026-12/{review},
+// evaluation/loanwords-2026-12/{loanwords} and
+// evaluation/misspellings-2026-12/{misspellings}, with the prefixes of
 // evaluation/lexicon-review-2026-12/{prefixes} and the names of
 // evaluation/places-2026-12/{names}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
@@ -915,7 +927,7 @@ def _name_lines(names: list, indent: str, open_: str, close: str) -> str:
 def python_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
     return (_PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
-                                prefixes=PREFIXES.name, names=NAMES.name, source=SOURCE,
+                                misspellings=MISSPELLINGS.name, prefixes=PREFIXES.name, names=NAMES.name, source=SOURCE,
                                 prefix_lines=_prefix_lines(prefixes, "    "),
                                 name_lines=_name_lines(names, "    ", "(", ")"))
             + body + '"""\n')
@@ -924,7 +936,7 @@ def python_text(entries: list, prefixes=(), names=()) -> str:
 def js_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
     return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
-                            prefixes=PREFIXES.name, names=NAMES.name, count=len(entries)) + body
+                            misspellings=MISSPELLINGS.name, prefixes=PREFIXES.name, names=NAMES.name, count=len(entries)) + body
             + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n'
             + f'  [\n{_name_lines(names, "    ", "[", "]")}    ...KNOWN_NAMES,\n  ],\n);\n')
 
@@ -1011,7 +1023,7 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
     for stem, pair in sorted(review["broken"].items()):
         print(f"    {stem}: {pair.latn} -> {pair.cyrl}")
     loanwords = result["loanwords"]
-    print(f"\nthe loanwords (step 10): {LOANWORDS.relative_to(REPO)}")
+    print(f"\nthe loanwords (step 10): {LOANWORDS.relative_to(REPO)}, {MISSPELLINGS.relative_to(REPO)}")
     print(f"  entries: {len(loanwords['added'])}; in place of another entry: "
           + ("; ".join(" ".join(map(str, entry[:3])) for entry in loanwords["replaced"]) or "none"))
     print(f"  written so before, and kept so: {', '.join(loanwords['guards']) or 'none'}")
@@ -1035,7 +1047,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     load_library()
     pairs = prepare(read_pairs())
-    result = build(pairs, medical=read_medical(), review=read_review(), loanwords=read_loanwords())
+    result = build(pairs, medical=read_medical(), review=read_review(),
+                   loanwords=read_loanwords() + read_loanwords(MISSPELLINGS))
     prefixes = read_prefixes()
     # Step 9: the names, checked against the table of steps 1-8 (0.8.0): the
     # loanwords have some of them too, in lowercase (polsha, vyetnam).

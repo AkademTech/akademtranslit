@@ -378,7 +378,9 @@ From 0.3.2 more rules look at a whole word or at the text around it:
 - Word-final `ц`: `convert_cyrillic_word` writes `s` for a `ц` at the end of
   the word or followed by Uzbek suffixes only (`_FINAL_TS_SUFFIXES_RE`:
   `лар` with a possessive, then a case ending), and reads any other `ц` as
-  above. `cyrillic_word_to_latin_1995` does not.
+  above. `cyrillic_word_to_latin_1995` does not. Since 0.15.0 it reads a
+  double `ц` as one, `t` for the first and `s` for the last, so that a syllable
+  can still end between them (`пиц-ца`, `pit-sa`).
 - Month names: `convert_cyrillic_word` writes the `я` of `сентябр` and
   `октябр` as `a` (`_CYRILLIC_MONTHS_WITH_A`), and
   `latin_1995_word_to_cyrillic` the `a` of `sentabr` and `oktabr` as `я`
@@ -475,7 +477,9 @@ stems:
   other steps is asked: they are what kept these words out. A row with a
   hyphen makes no entry, since a word is converted part by part. The rows
   `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
-  prefixes `poli` and `mezo`. `--report` lists the lex.uz pairs that the
+  prefixes `poli` and `mezo`. The misspelt loanwords (0.15.0),
+  `evaluation/misspellings-2026-12/stems.tsv`, have the same columns and follow
+  them in the same step; `sezdi` there keeps `sezd` out of the verb. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
 

@@ -4,11 +4,23 @@
 // A. Names of places and of people, KNOWN_NAMES of ../src/tables.js: Irkutsk
 //    Иркутск, Nyu-York Нью-Йорк, Marselga Марселга; in convert() with the
 //    table, in convertName() always.
+// B. Misspelt loanwords in the table: klient клиент, obekt объект; from
+//    Cyrillic, a double ц is written as one: пицца pitsa.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CYRILLIC, LATIN_1995, LATIN_2026, convert, convertDetailed, convertName, toCyrillic } from "../src/index.js";
+import {
+  CYRILLIC,
+  LATIN_1995,
+  LATIN_2026,
+  convert,
+  convertDetailed,
+  convertName,
+  hyphenate,
+  normalize,
+  toCyrillic,
+} from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
 import { Lexicon } from "../src/rules.js";
 import { KNOWN_NAMES } from "../src/tables.js";
@@ -108,4 +120,75 @@ test("A: a table with names in lowercase", () => {
   assert.throws(() => new Lexicon("", "", [], [["marsel", "марсель", "марс"]]), RangeError);
   assert.throws(() => new Lexicon("", "", [], [["marsel", "марсел", "марсел"]]), RangeError);
   assert.throws(() => new Lexicon("", "", [], [["a", "а", "а", "а"]]), TypeError);
+});
+
+// --- B: misspelt loanwords, and a double ц ----------------------------------------------
+
+const MISSPELT = [
+  ["audiensiya", "аудиенция"], ["dieta", "диета"], ["dietolog", "диетолог"], ["gigiena", "гигиена"],
+  ["gigienik", "гигиеник"], ["gradient", "градиент"], ["ierarxiya", "иерархия"], ["ieroglif", "иероглиф"],
+  ["iezuit", "иезуит"], ["ingredient", "ингредиент"], ["klient", "клиент"], ["koeffitsient", "коэффициент"],
+  ["konstitusiya", "конституция"], ["lisenziya", "лицензия"], ["lisey", "лицей"], ["obekt", "объект"],
+  ["obektiv", "объектив"], ["organizasiya", "организация"], ["orientalist", "ориенталист"],
+  ["orientatsiya", "ориентация"], ["orientir", "ориентир"], ["pasient", "пациент"], ["patsient", "пациент"],
+  ["proekt", "проект"], ["prosent", "процент"], ["prosess", "процесс"], ["resept", "рецепт"], ["sezd", "съезд"],
+  ["subekt", "субъект"], ["subektiv", "субъектив"], ["traektoriya", "траектория"],
+];
+
+const MISSPELT_FORMS = [
+  ["klientlar", "клиентлар"], ["klientura", "клиентура"], ["dietasi", "диетаси"], ["dietologiya", "диетология"],
+  ["obektlarining", "объектларининг"], ["subektivlik", "субъективлик"], ["proektor", "проектор"],
+  ["proektlashtirish", "проектлаштириш"], ["konstitusiyaviy", "конституциявий"], ["reseptor", "рецептор"],
+  ["prosessor", "процессор"], ["prosessual", "процессуал"], ["lisenziyalash", "лицензиялаш"],
+  ["traektoriyasi", "траекторияси"], ["sezdning", "съезднинг"], ["sezdda", "съездда"],
+  ["fotoobektiv", "фотообъектив"],
+];
+
+const NOT_MISSPELT = [
+  ["dielektrik", "диэлектрик"], ["poliefir", "полиэфир"], ["duet", "дуэт"], ["siluet", "силуэт"],
+  ["poeziya", "поэзия"], ["aeroport", "аэропорт"], ["dietantioat", "диэтантиоат"],
+  ["sezdi", "сезди"], ["sezdim", "сездим"], ["sezdilar", "сездилар"], ["sezdirmoq", "сездирмоқ"],
+  ["sezdirmaslik", "сездирмаслик"], ["sezish", "сезиш"], ["lobektomiya", "лобэктомия"],
+  ["loyiha", "лойиҳа"], ["prosodiya", "просодия"],
+];
+
+const first = (word) => word[0].toUpperCase() + word.slice(1);
+
+test("B: misspelt loanwords, their forms, and words that are right", () => {
+  for (const [latin, cyrillic] of [...MISSPELT, ...MISSPELT_FORMS, ...NOT_MISSPELT]) {
+    const in2026 = convert(latin, LATIN_1995, LATIN_2026);
+    for (const [text, source] of [[latin, LATIN_1995], [latin, "auto"], [in2026, LATIN_2026]]) {
+      assert.equal(withTable(text, source, CYRILLIC), cyrillic);
+      assert.equal(withTable(text.toUpperCase(), source, CYRILLIC), cyrillic.toUpperCase());
+      assert.equal(withTable(first(text), source, CYRILLIC), first(cyrillic));
+    }
+  }
+  for (const [latin, cyrillic] of MISSPELT) {
+    assert.equal(withTable(latin, LATIN_1995, LATIN_2026), latin);
+    assert.equal(withTable(latin, LATIN_2026, LATIN_1995), latin);
+    assert.equal(withTable(convert(cyrillic, CYRILLIC, LATIN_1995), LATIN_1995, CYRILLIC), cyrillic);
+  }
+});
+
+const DOUBLE_TS = [
+  ["пицца", "pitsa"], ["Ницца", "Nitsa"], ["НИЦЦА", "NITSA"], ["пиццани", "pitsani"], ["Ниццада", "Nitsada"],
+  ["пиццерия", "pitseriya"], ["папарацци", "paparatsi"], ["Гоцци", "Gotsi"],
+];
+
+test("B: a double ц is written as one, wherever it stands", () => {
+  for (const [cyrillic, latin] of DOUBLE_TS) {
+    assert.equal(convert(cyrillic, CYRILLIC, LATIN_1995), latin);
+    assert.equal(convert(cyrillic, CYRILLIC, LATIN_2026), latin);
+    assert.equal(convert(cyrillic, "auto", LATIN_2026), latin);
+    if (cyrillic !== "Гоцци") assert.equal(withTable(latin, LATIN_1995, CYRILLIC), cyrillic);
+  }
+  for (const double of ["блицц", "маццлар", "ццирк", "концция", "пицццца", "аццца", "ЦЦ", "Мацц", "ццц"]) {
+    const single = double.replace(/(ц)ц+/giu, "$1");
+    const [a, b] = [double, single].map((word) => convert(word, CYRILLIC, LATIN_1995).toLowerCase());
+    assert.equal(a, b, double);
+  }
+  assert.equal(convert("милиция, лицей, цирк, шприц", CYRILLIC, LATIN_1995), "militsiya, litsey, sirk, shpris");
+  assert.equal(normalize("пицца"), "pitssa");
+  assert.equal(hyphenate("пицца", "|"), "пиц|ца");
+  assert.equal(hyphenate("pitsa", "|"), "pit|sa");
 });

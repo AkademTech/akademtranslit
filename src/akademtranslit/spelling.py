@@ -741,8 +741,9 @@ def cyrillic_spelling(word: str):
     with a hyphen is read only if the library has the whole of it as a name
     (``Ню-Йорк``: ``Нью-Йорк``; 0.15.0). ``е`` for ``э`` at the start
     of a word or after a vowel (``електр``) is not found, since the Latin
-    letters of the two differ; nor is a missing ``ъ`` of most words (``обект``),
-    nor ``ь`` in its place (``обьект``).
+    letters of the two differ; nor is a missing ``ъ`` of most words
+    (``подезд``; ``обект`` and ``субект`` since 0.15.0), nor ``ь`` in its place
+    (``обьект``).
 
     >>> cyrillic_spelling("албом"), cyrillic_spelling("Аксия"), cyrillic_spelling("патсиентлар")
     ('альбом', 'Акция', 'пациентлар')

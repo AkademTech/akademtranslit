@@ -174,7 +174,8 @@ test("E: medical stems", () => {
   assert.equal(lexicon.get("differens"), null);
   assert.deepEqual(lexicon.get("mkmol"), ["мкмоль", "мкмоль"]);
   assert.ok(lexicon.items().some(([stem, , , only]) => stem === "puls" && only));
-  for (const stem of ["patsient", "nitrogliserin", "braxiosefal"]) assert.equal(lexicon.get(stem), null);
+  for (const stem of ["nitrogliserin", "braxiosefal"]) assert.equal(lexicon.get(stem), null);
+  assert.deepEqual(lexicon.get("patsient"), ["пациент", "пациент"]); // a misspelt loanword (0.15.0)
 });
 
 // Every row of evaluation/medical-2026-12/stems.tsv whose Latin is the 1995

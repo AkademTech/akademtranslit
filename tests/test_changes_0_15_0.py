@@ -8,6 +8,11 @@ A. Names of places and of people: ``tables.KNOWN_NAMES``, the 90 of
    and the people known by one name are found in lowercase too, except
    ``versal``; the first names with a capital only, but in ``convert_name`` in
    any case. Words that only begin as a name are as they were (``KEPT``).
+B. Misspelt loanwords, ``evaluation/misspellings-2026-12/stems.tsv``, in the
+   table of stems: ``klient`` клиент, ``obekt`` объект. Only to Cyrillic, and
+   word by word: ``e`` after a vowel is still ``э`` in ``dielektrik``
+   диэлектрик. From Cyrillic, a double ``ц`` is written as one: пицца
+   ``pitsa``, Ницца ``Nitsa``. ``normalize`` reads it as before.
 
 ``js/test/changes-0.15.0.test.js`` has the same tables for the JavaScript
 port.
@@ -15,6 +20,7 @@ port.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -27,6 +33,8 @@ from akademtranslit import (
     convert_detailed,
     convert_name,
     cyrillic_spelling,
+    hyphenate,
+    normalize,
     to_cyrillic,
 )
 from akademtranslit.lexicon import Lexicon, builtin
@@ -166,3 +174,91 @@ def test_a_table_with_names_in_lowercase():
             Lexicon("", "", (), bad)
     with pytest.raises(TypeError):
         Lexicon("", "", (), [("a", "а", "а", "а")])
+
+
+# --- B: misspelt loanwords, and a double ц ---------------------------------------------------
+
+MISSPELT = [
+    ("audiensiya", "аудиенция"), ("dieta", "диета"), ("dietolog", "диетолог"), ("gigiena", "гигиена"),
+    ("gigienik", "гигиеник"), ("gradient", "градиент"), ("ierarxiya", "иерархия"), ("ieroglif", "иероглиф"),
+    ("iezuit", "иезуит"), ("ingredient", "ингредиент"), ("klient", "клиент"), ("koeffitsient", "коэффициент"),
+    ("konstitusiya", "конституция"), ("lisenziya", "лицензия"), ("lisey", "лицей"), ("obekt", "объект"),
+    ("obektiv", "объектив"), ("organizasiya", "организация"), ("orientalist", "ориенталист"),
+    ("orientatsiya", "ориентация"), ("orientir", "ориентир"), ("pasient", "пациент"), ("patsient", "пациент"),
+    ("proekt", "проект"), ("prosent", "процент"), ("prosess", "процесс"), ("resept", "рецепт"), ("sezd", "съезд"),
+    ("subekt", "субъект"), ("subektiv", "субъектив"), ("traektoriya", "траектория"),
+]
+
+# Forms of those words, and words made from them.
+MISSPELT_FORMS = [
+    ("klientlar", "клиентлар"), ("klientura", "клиентура"), ("dietasi", "диетаси"), ("dietologiya", "диетология"),
+    ("obektlarining", "объектларининг"), ("subektivlik", "субъективлик"), ("proektor", "проектор"),
+    ("proektlashtirish", "проектлаштириш"), ("konstitusiyaviy", "конституциявий"), ("reseptor", "рецептор"),
+    ("prosessor", "процессор"), ("prosessual", "процессуал"), ("lisenziyalash", "лицензиялаш"),
+    ("traektoriyasi", "траекторияси"), ("sezdning", "съезднинг"), ("sezdda", "съездда"),
+    ("fotoobektiv", "фотообъектив"),
+]
+
+# Words with the same letters that are right as they are.
+NOT_MISSPELT = [
+    ("dielektrik", "диэлектрик"), ("poliefir", "полиэфир"), ("duet", "дуэт"), ("siluet", "силуэт"),
+    ("poeziya", "поэзия"), ("aeroport", "аэропорт"), ("dietantioat", "диэтантиоат"),
+    ("sezdi", "сезди"), ("sezdim", "сездим"), ("sezdilar", "сездилар"), ("sezdirmoq", "сездирмоқ"),
+    ("sezdirmaslik", "сездирмаслик"), ("sezish", "сезиш"), ("lobektomiya", "лобэктомия"),
+    ("loyiha", "лойиҳа"), ("prosodiya", "просодия"),
+]
+
+
+def test_the_misspelt_words_are_the_file():
+    path = REPO / "evaluation" / "misspellings-2026-12" / "stems.tsv"
+    if not path.is_file():
+        pytest.skip("evaluation/ is not here")
+    lines = path.read_bytes().decode("utf-8").splitlines()
+    rows = [tuple(line.split("\t")) for line in lines[2:]]
+    others = [("paparatsi", "папарацци"), ("pitseriya", "пиццерия"), ("sezdi", "сезди")]
+    assert [row[0].rstrip("+") for row in rows] == sorted(latin for latin, _ in MISSPELT + others)
+    assert {(latin.rstrip("+"), cyrillic) for latin, cyrillic in rows} == set(MISSPELT + others)
+
+
+@pytest.mark.parametrize("latin, cyrillic", MISSPELT + MISSPELT_FORMS + NOT_MISSPELT)
+def test_misspelt_loanwords(latin, cyrillic):
+    in_2026 = convert(latin, LATIN_1995, LATIN_2026)
+    for text, source in ((latin, LATIN_1995), (latin, "auto"), (in_2026, LATIN_2026)):
+        assert convert(text, source, CYRILLIC) == cyrillic
+        assert convert(text.upper(), source, CYRILLIC) == cyrillic.upper()
+        assert convert(text[0].upper() + text[1:], source, CYRILLIC) == cyrillic[0].upper() + cyrillic[1:]
+
+
+@pytest.mark.parametrize("latin, cyrillic", MISSPELT)
+def test_a_misspelt_word_stays_so_in_latin(latin, cyrillic):
+    # The library converts letters there; sh and ch are in none of these words.
+    assert convert(latin, LATIN_1995, LATIN_2026) == latin
+    assert convert(latin, LATIN_2026, LATIN_1995) == latin
+    # And the right word is written as before.
+    assert convert(convert(cyrillic, CYRILLIC, LATIN_1995), LATIN_1995, CYRILLIC) == cyrillic
+
+
+DOUBLE_TS = [
+    ("пицца", "pitsa"), ("Ницца", "Nitsa"), ("НИЦЦА", "NITSA"), ("пиццани", "pitsani"), ("Ниццада", "Nitsada"),
+    ("пиццерия", "pitseriya"), ("папарацци", "paparatsi"), ("Гоцци", "Gotsi"),
+]
+
+
+@pytest.mark.parametrize("cyrillic, latin", DOUBLE_TS)
+def test_a_double_ts_is_written_as_one(cyrillic, latin):
+    assert convert(cyrillic, CYRILLIC, LATIN_1995) == latin
+    assert convert(cyrillic, CYRILLIC, LATIN_2026) == latin
+    assert convert(cyrillic, "auto", LATIN_2026) == latin
+    if cyrillic != "Гоцци":
+        assert convert(latin, LATIN_1995, CYRILLIC) == cyrillic
+
+
+def test_a_double_ts_wherever_it_stands():
+    # As one ц there: s at the end, at the start and after a consonant.
+    for double in ("блицц", "маццлар", "ццирк", "концция", "пицццца", "аццца", "ЦЦ", "Мацц", "ццц"):
+        single = re.sub("(ц)ц+", r"\1", double, flags=re.IGNORECASE)
+        assert convert(double, CYRILLIC, LATIN_1995).lower() == convert(single, CYRILLIC, LATIN_1995).lower(), double
+    # The words around, and normalize, are as before.
+    assert convert("милиция, лицей, цирк, шприц", CYRILLIC, LATIN_1995) == "militsiya, litsey, sirk, shpris"
+    assert normalize("пицца") == "pitssa"
+    assert hyphenate("пицца", "|") == "пиц|ца" and hyphenate("pitsa", "|") == "pit|sa"

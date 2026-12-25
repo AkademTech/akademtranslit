@@ -137547,7 +137547,7 @@
      ", ",
      "platsdarm",
      ", ",
-     "pitssa",
+     "pitsa",
      ", ",
      "shpritsi"
     ]
@@ -137561,17 +137561,17 @@
      ", ",
      "platsdarm",
      ", ",
-     "pitssa",
+     "pitsa",
      ", ",
      "şpritsi"
     ]
    },
    "convert_fold_to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
-   "convert_fold_to_latin_1995": "litsey, botsman, platsdarm, pitssa, shpritsi",
-   "convert_fold_to_latin_2026": "litsey, botsman, platsdarm, pitssa, şpritsi",
+   "convert_fold_to_latin_1995": "litsey, botsman, platsdarm, pitsa, shpritsi",
+   "convert_fold_to_latin_2026": "litsey, botsman, platsdarm, pitsa, şpritsi",
    "convert_from_cyrillic_to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
-   "convert_from_cyrillic_to_latin_1995": "litsey, botsman, platsdarm, pitssa, shpritsi",
-   "convert_from_cyrillic_to_latin_2026": "litsey, botsman, platsdarm, pitssa, şpritsi",
+   "convert_from_cyrillic_to_latin_1995": "litsey, botsman, platsdarm, pitsa, shpritsi",
+   "convert_from_cyrillic_to_latin_2026": "litsey, botsman, platsdarm, pitsa, şpritsi",
    "convert_from_latin_1995_to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
    "convert_from_latin_1995_to_latin_1995": "лицей, боцман, плацдарм, пицца, шприци",
    "convert_from_latin_1995_to_latin_2026": "лицей, боцман, плацдарм, пицца, шприци",
@@ -137579,11 +137579,11 @@
    "convert_from_latin_2026_to_latin_1995": "лицей, боцман, плацдарм, пицца, шприци",
    "convert_from_latin_2026_to_latin_2026": "лицей, боцман, плацдарм, пицца, шприци",
    "convert_name_to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
-   "convert_name_to_latin_1995": "litsey, botsman, platsdarm, pitssa, shpritsi",
-   "convert_name_to_latin_2026": "litsey, botsman, platsdarm, pitssa, şpritsi",
+   "convert_name_to_latin_1995": "litsey, botsman, platsdarm, pitsa, shpritsi",
+   "convert_name_to_latin_2026": "litsey, botsman, platsdarm, pitsa, şpritsi",
    "convert_nodates_to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
-   "convert_nodates_to_latin_1995": "litsey, botsman, platsdarm, pitssa, shpritsi",
-   "convert_nodates_to_latin_2026": "litsey, botsman, platsdarm, pitssa, şpritsi",
+   "convert_nodates_to_latin_1995": "litsey, botsman, platsdarm, pitsa, shpritsi",
+   "convert_nodates_to_latin_2026": "litsey, botsman, platsdarm, pitsa, şpritsi",
    "cyrillic_language": "unknown",
    "detect_script": "cyrillic",
    "fold_cyrillic": "litsey, botsman, platsdarm, pitstsa, shpritsi",
@@ -137747,10 +137747,10 @@
     2094,
     2080
    ],
-   "to_ascii": "litsey, botsman, platsdarm, pitssa, shpritsi",
+   "to_ascii": "litsey, botsman, platsdarm, pitsa, shpritsi",
    "to_cyrillic": "лицей, боцман, плацдарм, пицца, шприци",
-   "to_latin_1995": "litsey, botsman, platsdarm, pitssa, shpritsi",
-   "to_latin_2026": "litsey, botsman, platsdarm, pitssa, şpritsi",
+   "to_latin_1995": "litsey, botsman, platsdarm, pitsa, shpritsi",
+   "to_latin_2026": "litsey, botsman, platsdarm, pitsa, şpritsi",
    "validate_cyrillic": [],
    "validate_latin_1995": [
     [
@@ -137775,7 +137775,7 @@
      25,
      30,
      "cyrillic-word",
-     "pitssa"
+     "pitsa"
     ],
     [
      32,
@@ -137807,7 +137807,7 @@
      25,
      30,
      "cyrillic-word",
-     "pitssa"
+     "pitsa"
     ],
     [
      32,

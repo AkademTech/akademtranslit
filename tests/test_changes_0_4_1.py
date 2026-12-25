@@ -301,9 +301,10 @@ def test_medical_entries():
     assert table.get("differens") is None
     assert table.get("mkmol") == ("мкмоль", "мкмоль")  # one Cyrillic, alone and before a suffix
     assert ("puls", "пульс", "пульс", True) in table.items()
-    # Not the 1995 spelling: no entry.
-    for stem in ("patsient", "nitrogliserin", "braxiosefal"):
+    # Not the 1995 spelling: no entry. patsient has one since 0.15.0, as a misspelt loanword.
+    for stem in ("nitrogliserin", "braxiosefal"):
         assert table.get(stem) is None
+    assert table.get("patsient") == ("пациент", "пациент")
 
 
 def test_the_shorter_stem_is_the_entry():

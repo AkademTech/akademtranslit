@@ -201,9 +201,10 @@ test("indices still count code points", () => {
 // --- the golden inputs: no codes is 0.6.1, and the codes only pick ------------------------------
 
 // The 1276 golden inputs of 0.7.0 (c0001-c1276): the ones added after may
-// have findings that a later release changes (0.8.0, a closing quote).
+// have findings that a later release changes (0.8.0, a closing quote). One
+// suggestion changed since: пицца is pitsa (0.15.0).
 const cases = JSON.parse(readGolden("inputs.json").toString("utf8")).cases.filter(({ id }) => Number(id.slice(1)) <= 1276);
-const golden061 = JSON.parse(readGolden("golden-0.6.1.json").toString("utf8")).results;
+const golden061 = JSON.parse(readGolden("golden-0.6.1.json").toString("utf8").replaceAll('"pitssa"', '"pitsa"')).results;
 
 test("without codes, validate is 0.6.1's on every golden input", () => {
   assert.equal(cases.length, 1276);

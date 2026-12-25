@@ -209,9 +209,11 @@ def test_a_character_finding_and_a_word_finding_are_picked_apart():
 
 def golden_cases():
     """The 1276 golden inputs of 0.7.0 (c0001-c1276): the ones added after
-    may have findings that a later release changes (0.8.0, a closing quote)."""
+    may have findings that a later release changes (0.8.0, a closing quote).
+    One suggestion changed since: пицца is pitsa (0.15.0)."""
     cases = json.loads((GOLDEN / "inputs.json").read_text(encoding="utf-8"))["cases"]
-    results = json.loads((GOLDEN / "golden-0.6.1.json").read_text(encoding="utf-8"))["results"]
+    golden = (GOLDEN / "golden-0.6.1.json").read_text(encoding="utf-8")
+    results = json.loads(golden.replace('"pitssa"', '"pitsa"'))["results"]
     return [(case["id"], case["text"], results[case["id"]]) for case in cases if int(case["id"][1:]) <= 1276]
 
 

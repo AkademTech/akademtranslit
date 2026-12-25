@@ -1832,7 +1832,8 @@ The `ц` rule, from Cyrillic to Latin, in order (0.3.2):
 | at the end of a word | `s` | марганец → marganes, ненец → nenes, шприц → shpris, кварц → kvars |
 | before Uzbek suffixes only: `-лар`, `-лари`, `-ларим`, `-ларинг`, `-ларимиз`, `-ларингиз`, then `-нинг`, `-ни`, `-га`, `-да`, `-дан`, `-даги` or `-гача`, each if it is there | `s` | ненецлар → neneslar, шприцни → shprisni, ненецларнинг → neneslarning |
 | after a vowel, anywhere else | `ts` | милиция → militsiya, лицей → litsey, боцман → botsman, плацдарм → platsdarm, шприци → shpritsi |
-| at the start of a word or after a consonant | `s` | цирк → sirk, функция → funksiya, the second `ц` of пицца → pitssa |
+| at the start of a word or after a consonant | `s` | цирк → sirk, функция → funksiya |
+| a double `ц` is read as one (0.15.0) | | пицца → pitsa, Ницца → Nitsa |
 
 The first row, measured on the 183 words with `ц` of the 1999
 Cyrillic-Latin spelling dictionary, gives 144 right where the `ts`/`s` rule
@@ -1893,8 +1894,9 @@ The known misses:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
   soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
   оцимон).
-- pitsa and nitsa are wrong either way: питса and нитса now, пица and ница
-  before 0.1.1, пицца and Ницца in fact.
+- pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
+  and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
+  and Ницца since 0.15.0.
 
 ### Two spellings from the official dictionary (0.4.0)
 
@@ -1938,11 +1940,11 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,812 stems, made from the words that
+library keeps them as data: a table of 1,846 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
-words, and since 0.14.0 from a list of loanwords. Converting to Cyrillic uses
-it by default;
+words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
+of misspelt ones. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -1959,7 +1961,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). 114 stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). 116 stems take suffixes only, because
 as the start of any word they could change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`; `maz` → `мазь`, but `mazmun` →
 `мазмун`.
@@ -2027,6 +2029,22 @@ lex.uz writes in two ways (`neft`), and common words that are rare there
 'моделнинг, моделлар, нефтни, альбомлар'
 >>> to_cyrillic("mazmun, rolik, gelos, polimeriya, Los-Anjeles")
 'мазмун, ролик, гелос, полимерия, Лос-Анжелес'
+
+```
+
+The fifth source (0.15.0) is `evaluation/misspellings-2026-12/stems.tsv` (see
+the README there): 31 loanwords as they are often misspelt in Latin, where it is
+clear which word is meant. In Cyrillic they are written right; from one Latin
+alphabet to the other the word stays as it was typed. The list is not a rule: an
+`e` after a vowel is `э` in most words.
+
+```python
+>>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
+'клиент, объектлар, диета, проект, рецепт, процессор'
+>>> to_cyrillic("dielektrik, poliefir, duet, sezdi")
+'диэлектрик, полиэфир, дуэт, сезди'
+>>> to_latin("пицца, Ницца", "latin_1995"), convert("klient", "latin_1995", "latin_2026")
+('pitsa, Nitsa', 'klient')
 
 ```
 
@@ -2124,8 +2142,8 @@ the whole data, from which the table was made:
 | 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.14.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
-| 0.15.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
-| 0.15.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,626 / 105,832 (98.86 %) | 99.920 % |
+| 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2139,6 +2157,13 @@ lex.uz does now differ from it: in 107 of them (2,225 occurrences) lex.uz has th
 new spelling more often (нефть 3,014 times, нефт 476), in 16 (267) as often or less
 (дистрибьютор 19, дистрибютор 65), and in 20 (91) it has that form in the old
 spelling only (лобектомиялар, next to лобэктомия).
+
+In 0.15.0, 12,848 occurrences of the 31,416,125 are wrong. The names of places and
+people bring 402 right (нью-йорк 392) and 3 wrong (ню-ёрк). Two choices of 0.15.0
+differ from lex.uz on purpose: six forms in 33 occurrences are its own
+misspellings, which the table now writes right (обект 20, объект here), and from
+Cyrillic four forms in 32 occurrences have a double `ц`, which lex.uz writes `tss`
+(кортина-дʼампеццо 20).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2167,6 +2192,8 @@ the table does to words it has not seen:
 | 0.13.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 | 0.14.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.14.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
+| 0.15.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the last row says less about words that the
@@ -2698,7 +2725,7 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
 the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
-and people, is `2026.12.9`. A release that changes none of
+and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

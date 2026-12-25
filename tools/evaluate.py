@@ -19,11 +19,13 @@ how often it occurs ("occurrences"). Prints three Markdown tables:
    alone write right and that table writes wrong. Both tables have the
    medical stems (``evaluation/medical-2026-12/``, 0.4.1), the review
    (``evaluation/lexicon-review-2026-12/``, 0.5.0) and the loanwords
-   (``evaluation/loanwords-2026-12/``, 0.14.0), which are not held out, and
+   (``evaluation/loanwords-2026-12/``, 0.14.0; the misspelt ones of
+   ``evaluation/misspellings-2026-12/``, 0.15.0), which are not held out, and
    the prefixes of compound words, as the library's table has them, and
    since 0.15.0 its names (``evaluation/places-2026-12/`` and
-   ``evaluation/names-2026-12/``). The loanwords were chosen by looking at the errors on all of this data, so
-   since 0.14.0 this table says less about words the table has not seen.
+   ``evaluation/names-2026-12/``). The loanwords were chosen by looking at
+   the errors on all of this data, so since 0.14.0 this table says less about
+   words the table has not seen.
 3. Latin -> Cyrillic by the kind of difference that the baseline makes
    (the data's ``diff`` column, made with 0.3.2): how many of those forms
    ``src/`` writes right.
@@ -177,7 +179,7 @@ def main(argv=None) -> int:
 
     medical = bl.read_medical()
     review = bl.read_review()
-    loanwords = bl.read_loanwords()
+    loanwords = bl.read_loanwords() + bl.read_loanwords(bl.MISSPELLINGS)
     prefixes = bl.read_prefixes()
     shipped = bl.build(pairs, medical=medical, review=review, loanwords=loanwords)
     # The names of places and people too, as the library has them (0.15.0).

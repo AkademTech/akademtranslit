@@ -567,6 +567,10 @@ function cyrillicLetters(word, whole) {
     } else if (ch === "е") {
       const initialOrAfterVowel = i === 0 || CYRILLIC_VOWELS.has(prev) || prev === "ъ" || prev === "ь";
       out.push(initialOrAfterVowel ? "ye" : "e");
+    } else if (whole && ch === "ц" && nxt === "ц") {
+      // A double ц is written as one (0.15.0): пицца -> pitsa. The t of its ts
+      // is the first ц, the s the last.
+      out.push(i > 0 && CYRILLIC_VOWELS.has(prev) && !finalTs(word, i + 2) ? "t" : "");
     } else if (ch === "ц") {
       // At the end of the word, before Uzbek suffixes only: s (марганец ->
       // marganes). Otherwise ts only after a vowel; word-initially and after
