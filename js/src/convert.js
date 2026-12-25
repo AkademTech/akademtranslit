@@ -29,6 +29,7 @@ import {
   CYRILLIC_WORD,
   E_PREFIX_TO_CYRILLIC,
   E_PREFIX_TO_LATIN,
+  Lexicon,
   LATIN_1995_WORD,
   LATIN_2026_WORD,
   O_FORM_WORD,
@@ -71,6 +72,7 @@ import {
   ASCII_CAPITALS,
   ASCII_SCHEME,
   CYRILLIC,
+  KNOWN_NAMES,
   LATIN_1995,
   LATIN_2026,
   SCRIPTS,
@@ -249,15 +251,16 @@ function romanNumerals(piece, matches) {
 }
 
 /**
- * True if ``rest``, what follows the last word of a name in a word read in
- * ``script``, is Uzbek suffixes (STEM_SUFFIXES): in lowercase, or in capitals
- * after a name in capitals (see __init__.py, _name_suffix; 0.8.0).
+ * True if ``rest``, what follows ``name``, the last word of a name, in a word
+ * read in ``script``, is Uzbek suffixes (STEM_SUFFIXES): in lowercase, or in
+ * capitals after a name in capitals; -ga is -ka after a k (0.15.0; see
+ * __init__.py, _name_suffix; 0.8.0).
  */
-function nameSuffix(rest, capitals, script) {
+function nameSuffix(name, rest, capitals, script) {
   if (!(isLowerText(rest) || (capitals && isUpperText(rest)))) return false;
   let lower = canonicalizeMarks(rest.toLowerCase());
   if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
-  return stemSuffixes(lower, 0);
+  return stemSuffixes((name.at(-1).toLowerCase() + lower).replaceAll("kka", "kga"), 1);
 }
 
 /**
@@ -267,7 +270,8 @@ function nameSuffix(rest, capitals, script) {
  * __init__.py, _proper_names). A name is found whole, its words read as Latin,
  * as the table writes it or in capitals, with its separators; as latin_2026
  * writes it when its first word is read as latin_2026 (0.9.0); the names of
- * more words are tried first.
+ * more words are tried first. One may lose its final ь before a suffix
+ * (Lexicon.nameBeforeSuffix, 0.15.0).
  */
 function properNames(piece, matches, table, sourceOf) {
   const found = new Map();
@@ -279,7 +283,7 @@ function properNames(piece, matches, table, sourceOf) {
     const script = sourceOf(matches[i][0]) === LATIN_2026 ? LATIN_2026 : LATIN_1995;
     for (const [words, separators, cyrillic, capitals] of table.nameForms(matches[i][0][0], script)) {
       const n = words.length;
-      if (i + n > count) continue;
+      if (i + n > count || !matches[i][0].startsWith(words[0])) continue;
       const group = matches.slice(i, i + n).map((match) => match[0]);
       if (group.slice(0, -1).some((word, k) => word !== words[k]) || !group[n - 1].startsWith(words[n - 1])) continue;
       let apart = false;
@@ -288,10 +292,10 @@ function properNames(piece, matches, table, sourceOf) {
       }
       if (apart || group.some((word) => sourceOf(word) === CYRILLIC)) continue;
       const rest = group[n - 1].slice(words[n - 1].length);
-      if (rest && !nameSuffix(rest, capitals, sourceOf(group[n - 1]))) continue;
-      for (let k = 0; k < n; k++) {
-        found.set(i + k, [applyCase(group[k].slice(0, words[k].length), cyrillic[k]), k === n - 1 ? rest : ""]);
-      }
+      if (rest && !nameSuffix(words[n - 1], rest, capitals, sourceOf(group[n - 1]))) continue;
+      for (let k = 0; k < n - 1; k++) found.set(i + k, [applyCase(group[k], cyrillic[k]), ""]);
+      const last = rest ? table.nameBeforeSuffix(cyrillic) : cyrillic[n - 1];
+      found.set(i + n - 1, [applyCase(words[n - 1], last), rest]);
       size = n;
       break;
     }
@@ -744,8 +748,9 @@ export function toCyrillic(text, options = undefined) {
  * Convert the name of a person, which is not read as a text is (0.12.0; see
  * __init__.py, convert_name): the listed Russian names begin with Е in
  * Cyrillic and have their ь (0.13.0), a mark before a word is dropped, one
- * letter is an initial, PhD, DSc, MD and MBA stay, and nothing is protected
- * or looked up in a table. No options.
+ * letter is an initial, PhD, DSc, MD and MBA stay, the names of KNOWN_NAMES are
+ * written as it has them (0.15.0), and nothing is protected or looked up in the
+ * table of stems. No options.
  */
 export function convertName(name, source = "auto", target = LATIN_2026) {
   requireString(name, "name", "convertName");
@@ -755,8 +760,17 @@ export function convertName(name, source = "auto", target = LATIN_2026) {
   const transforms = Object.fromEntries(
     SCRIPTS.map((script) => [script, steps(script, target, null, nameWordToCyrillic)]),
   );
-  const convertWord = (word) => {
-    const script = sources.get(word) ?? source;
+  const pieces = nameWords(text, source !== CYRILLIC);
+  // Marsel, Nyu-York: the names that a table has whole (0.15.0).
+  const matches = pieces.map(([, match]) => match).filter((match) => match !== null);
+  const sourceOf = (word) => sources.get(word) ?? source;
+  const known = target === CYRILLIC ? properNames(text, matches, knownNames(), sourceOf) : new Map();
+  const convertWord = (index, word) => {
+    const script = sourceOf(word);
+    if (known.has(index)) {
+      const [cyrillic, rest] = known.get(index);
+      return cyrillic + (rest ? mapWord(rest, transforms[script]) : "");
+    }
     if (script === CYRILLIC) return mapWord(word, transforms[script]);
     const kept = target === CYRILLIC ? (nameDegree(word) ?? nameNumeral(word)) : null;
     if (kept !== null) return kept[0] + mapWord(kept[1], transforms[script]);
@@ -764,9 +778,15 @@ export function convertName(name, source = "auto", target = LATIN_2026) {
     const converted = mapWord(word, transforms[script]);
     return target === CYRILLIC ? nameSoftSign(word, converted) : converted;
   };
-  return nameWords(text, source !== CYRILLIC)
-    .map(([between, word]) => between + (word === null ? "" : convertWord(word)))
-    .join("");
+  return pieces.map(([between, match], index) => between + (match === null ? "" : convertWord(index, match[0]))).join("");
+}
+
+let known = null;
+
+/** KNOWN_NAMES alone, no stems, each found in any case, for convertName() (0.15.0; Python's known_names). */
+function knownNames() {
+  known ??= new Lexicon("", "known names", [], KNOWN_NAMES.map((name) => name.map((word) => word.toLowerCase())));
+  return known;
 }
 
 const NO_MARKS_RE = new RegExp("[" + escapeRegExp(APOSTROPHE_VARIANTS.join("")) + "]", "gu");

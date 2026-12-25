@@ -792,6 +792,12 @@ def _cyrillic_letters(word: str, whole: bool) -> list:
             initial_or_after_vowel = i == 0 or prev in CYRILLIC_VOWELS or prev in "ъь"
             out.append("ye" if initial_or_after_vowel else "e")
         elif ch == "ц":
+            if whole and nxt == "ц":
+                # A double ц is written as one (0.15.0): пицца -> pitsa, Ницца
+                # -> Nitsa. The t of its ts is the first ц, the s the last.
+                ts = prev in CYRILLIC_VOWELS and not _FINAL_TS_SUFFIXES_RE.fullmatch(word, i + 2)
+                out.append("t" if i and ts else "")
+                continue
             if whole and _FINAL_TS_SUFFIXES_RE.fullmatch(word, i + 1):
                 # At the end of the word, before Uzbek suffixes only: s
                 # (марганец -> marganes, ненецлар -> neneslar).

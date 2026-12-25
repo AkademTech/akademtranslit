@@ -277,6 +277,29 @@ test("a word is replaced where it stands whole, in this spelling, outside protec
   assert.equal((await replacedIn("<p><b>xaf</b><i>ta</i></p>", words))[0], "<p><b>haf</b><i>ta</i></p>");
 });
 
+test("a word is found with any apostrophe, and with a letter of two characters (0.15.0)", async () => {
+  const text = "o'gil o\u02BBgil o`gil O'gil ogil";
+  assert.deepEqual(await replacedIn(text, { "o\u2018gil": "o\u02BBg\u02BBil" }), [
+    "o\u02BBg\u02BBil o\u02BBg\u02BBil o\u02BBg\u02BBil O'gil ogil", { "o'gil": 1, "o\u02BBgil": 1, "o`gil": 1 },
+  ]);
+  // The key in this very spelling goes first; two others that give different words leave it.
+  assert.equal((await replacedIn(text, { "o'gil": "a", "o\u02BBgil": "b" }))[0], "a b o`gil O'gil ogil");
+  assert.equal((await replacedIn(text, { "o'gil": "a", "o\u02BBgil": "a" }))[0], "a a a O'gil ogil");
+  assert.equal((await replacedIn(text, { "o'gil": "a", "o\u02BBgil": "o\u02BBgil" }))[0], "a o\u02BBgil a O'gil ogil");
+  // What is right already is not written again.
+  assert.deepEqual(await replacedIn("o'quv o\u02BBquv", { "o'quv": "o\u02BBquv" }), ["o\u02BBquv o\u02BBquv", { "o'quv": 1 }]);
+  for (const word of ["ўзбек", "özbek", "ЙЎЛ"]) {
+    const apart = word.normalize("NFD");
+    for (const key of [word, apart]) {
+      assert.deepEqual(await replacedIn(`${apart} ${word} ${apart}\u0301 ${apart}lar`, { [key]: "X" }), [
+        `X X ${apart}\u0301 ${apart}lar`, { [apart]: 1, [word]: 1 },
+      ]);
+    }
+  }
+  assert.equal((await replacedIn("<b>маи\u0306</b><i>дон</i> <b>o'q</b><i>uvchi</i>", { майдон: "майдони", oʻquvchi: "oʻqituvchi" }))[0],
+    "<b>май</b><i>дони</i> <b>oʻq</b><i>ituvchi</i>");
+});
+
 test("words: an object of strings that are not empty", async () => {
   const data = encoder.encode("<p>xafta</p>");
   const refused = (words, type) => assert.rejects(replaceInDocument(data, words, { format: "html" }), (error) => error instanceof type && !(error instanceof DocumentError));

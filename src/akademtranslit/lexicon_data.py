@@ -1,11 +1,13 @@
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and a list of loanwords.
+list of medical stems, a review of the table and lists of loanwords and of
+misspelt ones.
 
 Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz``,
 ``evaluation/medical-2026-12/stems.tsv``,
-``evaluation/lexicon-review-2026-12/review.tsv`` and
-``evaluation/loanwords-2026-12/stems.tsv``, with the prefixes of
+``evaluation/lexicon-review-2026-12/review.tsv``,
+``evaluation/loanwords-2026-12/stems.tsv`` and
+``evaluation/misspellings-2026-12/stems.tsv``, with the prefixes of
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` and the names of
 ``evaluation/places-2026-12/proper-names.tsv``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
@@ -14,7 +16,7 @@ alone and, if it differs, before a suffix; ``+`` after a stem that takes
 suffixes only.
 """
 
-SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
 
 #: The first parts of compound words, after which a stem of the table is found.
 PREFIXES = (
@@ -178,6 +180,7 @@ atslar атслар
 atsning атснинг
 attraksion аттракцион
 attraksiya аттракция
+audiensiya аудиенция
 audiyensiya аудиенция
 auksion аукцион
 auskultatsiya аускультация
@@ -297,7 +300,9 @@ dezinseksiya дезинсекция
 diafilm диафильм
 dibrometil дибромэтил
 dibromtetraftoretan дибромтетрафторэтан
+dieta+ диета
 dietiletilfosfonat диэтилэтилфосфонат
+dietolog диетолог
 differensi дифференци
 differensial дифференциал
 differensiatsiya дифференциация
@@ -529,6 +534,8 @@ gidroelektrstansiya гидроэлектрстанция
 gidrogel гидрогель гидрогел
 gidrozol гидрозоль гидрозол
 gigagers гигагерц
+gigiena гигиена
+gigienik гигиеник
 gilbert гильберт
 gildiya гильдия
 gilosh+ гильош
@@ -552,6 +559,7 @@ gomindan гоминьдан
 gorchitsa горчица
 gorelyef горельеф
 gospital госпиталь госпитал
+gradient градиент
 grifel грифель грифел
 gril+ гриль грил
 grizayl гризайль гризайл
@@ -563,6 +571,9 @@ hetk ҳэтк
 hetkka ҳэткка
 idalgo идальго
 idensifikatsiya иденцификация
+ierarxiya иерархия
+ieroglif иероглиф
+iezuit иезуит
 illustrator иллюстратор
 illustratsiya иллюстрация
 ilmenit ильменит
@@ -586,6 +597,7 @@ infiltrat инфильтрат
 infiltratsiya инфильтрация
 inflatsion инфляцион
 inflatsiya инфляция
+ingredient ингредиент
 injeksiya инжекция
 insident инцидент
 inspeksi инспекци
@@ -713,8 +725,10 @@ kirillitsa кириллица
 kislitsa кислица
 kitel+ китель кител
 kizelgur кизельгур
+klient клиент
 knyaz князь княз
 kobalt кобальт
+koeffitsient коэффициент
 koinfeksiya коинфекция
 koksidioz кокцидиоз
 koksidoidoz кокцидоидоз
@@ -773,6 +787,7 @@ konslager концлагерь концлагер
 konsol консоль консол
 konsorsium консорциум
 konstebl констебль констебл
+konstitusiya конституция
 konstruksi конструкци
 konstruksion конструкцион
 konstruksiya конструкция
@@ -864,6 +879,8 @@ limfadenektomiya лимфаденэктомия
 limfangioleyomiomatoz лимфангиолейомиоматоз
 limfodisseksiya лимфодиссекция
 liposaksiya липосакция
+lisenziya лицензия
+lisey лицей
 litoekstraksiya литоэкстракция
 litoral литораль литорал
 litsa лица
@@ -1027,6 +1044,8 @@ nostalgiya ностальгия
 nspeksiya нспекция
 nyukasl ньюкасл
 nyuton+ ньютон
+obekt объект
+obektiv объектив
 obespechit обеспечить обеспечит
 oblast область област
 obrazsa образца
@@ -1072,6 +1091,10 @@ opsion опцион
 opsiya опция
 opunsiya опунция
 ordinares ординарец
+organizasiya организация
+orientalist ориенталист
+orientatsiya ориентация
+orientir ориентир
 ossillograf осциллограф
 ossillografiya осциллография
 ossillogramma осциллограмма
@@ -1099,6 +1122,7 @@ palto пальто
 panensefalit панэнцефалит
 panoftalm панофтальм
 pansir панцирь панцир
+paparatsi папарацци
 paparatssi папарацци
 papye папье
 paraformaldegid параформальдегид
@@ -1107,6 +1131,7 @@ parashut парашют
 parol+ пароль парол
 parsellyatsiya парцелляция
 parsial парциал
+pasient пациент
 paskal паскаль паскал
 paskvil пасквиль пасквил
 passakalya пассакалья
@@ -1114,6 +1139,7 @@ pastel пастель пастел
 pastoral пастораль пасторал
 pasyans пасьянс
 patrul патруль патрул
+patsient пациент
 pavilon павильон
 pavilyon павильон
 pechat печать печат
@@ -1141,6 +1167,7 @@ peryodat перйодат
 petlitsa петлица
 pinset пинцет
 pitsa+ пицца
+pitseriya пиццерия
 pitssa пицца
 pitsseriya пиццерия
 plebissit плебисцит
@@ -1215,11 +1242,14 @@ prodovolstvennoy продовольственной
 produksi продукци
 produksiya продукция
 produksiyu продукцию
+proekt проект
 professionalnogo профессионального
 professionalnoy профессиональной
 propilenglikol пропиленгликоль пропиленгликол
 proporsional пропорционал
 proporsiya пропорция
+prosent процент
+prosess процесс
 prostatektomiya простатэктомия
 proteksionist протекционист
 proteksionizm протекционизм
@@ -1317,6 +1347,7 @@ reoensefalografiya реоэнцефалография
 rep+ рэп
 reproduksion репродукцион
 reproduksiya репродукция
+resept рецепт
 restriksiya рестрикция
 retensiya ретенция
 retraksiya ретракция
@@ -1435,6 +1466,8 @@ sex+ цех
 sexlari цехлари
 seysmostansiya сейсмостанция
 seytnot цейтнот
+sezd+ съезд
+sezdi сезди
 seziy цезий
 sezura цезура
 shagren шагрень шагрен
@@ -1631,6 +1664,8 @@ stroitelstvo строительство
 stroitelstvu строительству
 stronsiy стронций
 stronsiya стронция
+subekt субъект
+subektiv субъектив
 subkultura субкультура
 sublitoral сублитораль сублиторал
 substansiya субстанция
@@ -1708,6 +1743,7 @@ tolko только
 tonnel тоннель тоннел
 torakalgiya торакальгия
 tradeskansiya традесканция
+traektoriya траектория
 traksion тракцион
 traksiya тракция
 transaksiya трансакция

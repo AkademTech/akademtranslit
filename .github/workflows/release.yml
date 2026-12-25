@@ -1,6 +1,7 @@
 # A tag v<version> builds, tests, publishes to PyPI through Trusted Publishing
 # (no token anywhere; the `pypi` environment needs approval) and then creates
-# the GitHub release. workflow_dispatch runs the build job only, as a dry run.
+# the GitHub release, which has the JavaScript port as a package too (0.15.0).
+# workflow_dispatch runs the build job only, as a dry run.
 name: Release
 
 on:
@@ -44,10 +45,26 @@ jobs:
           export SOURCE_DATE_EPOCH
           echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
           uv build --out-dir dist
-      # Outside dist/: the publish job uploads every file in it to PyPI.
+      # The JavaScript port as a package, for the GitHub release only: no job
+      # here publishes it. In npm/ and not in dist/, for the publish job uploads
+      # every file in dist/ to PyPI. npm pack gives the files a fixed time.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Pack the JavaScript port
+        run: |
+          mkdir npm
+          cd js
+          npm pack --ignore-scripts --pack-destination ../npm
+      # Outside dist/ too. The name of the .tgz has the version of
+      # js/package.json: if that is not the version of the library, this fails.
       - name: Package checksums
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           (cd dist && sha256sum -- *.whl *.tar.gz) > SHA256SUMS-dist
+          (cd npm && sha256sum -- "akademtranslit-$VERSION.tgz") >> SHA256SUMS-dist
           cat SHA256SUMS-dist
       - name: Check metadata
         run: uvx twine check --strict dist/*
@@ -61,6 +78,7 @@ jobs:
           name: release
           path: |
             dist/*
+            npm/*.tgz
             SHA256SUMS-dist
             golden/inputs.json
             golden/golden-${{ steps.version.outputs.version }}.json
@@ -114,9 +132,13 @@ jobs:
           with open("notes.md", "w", encoding="utf-8", newline="\n") as f:
               f.write(match.group(1).strip() + "\n")
           PY
+      # In one folder, as they are in the release. This job has a copy of its own
+      # of the artifact: the publish job has uploaded dist/ without the .tgz.
       - name: Check the packages against SHA256SUMS-dist
         working-directory: artifact/dist
-        run: sha256sum -c ../SHA256SUMS-dist
+        run: |
+          mv ../npm/*.tgz .
+          sha256sum -c ../SHA256SUMS-dist
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

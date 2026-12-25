@@ -15,17 +15,18 @@ The files are UTF-8. In the 1995 alphabet the marks are the letters U+02BB
 `akademtranslit.normalize_apostrophes` writes them.
 
 **What the patterns do.** They divide only where the rules are certain, so they
-leave out places that a reader would find: `yaproq` has none, since `pr` is
-parted in that word and not in others. They never leave one letter alone. What
+leave out places that a reader would find: `taklif` has none, since `kl` is
+parted in that word and not in others. Before a suffix it is parted (0.15.0):
+`tilak-lar`, `kerak-li`. They never leave one letter alone. What
 they cannot see is that a word is an abbreviation: `hyphenate` leaves `BMTda` as
 it is, and the patterns part `-da`; a program has its own setting for words with
 capitals. A letter that Uzbek does not have is in no pattern.
 
 **What they were checked with.** A small reader of the same algorithm, in
 `tools/make_hyphenation.py`, against `hyphenate` (`tests/test_hyphenation.py`).
-Also, once, in the programs, on 20,000 words of `evaluation/lexuz-2026-12/` in
-each orthography: LuaTeX 1.17 and LibreOffice 24.2 divide every one as that reader
-does.
+Also, once, in the programs, with the patterns of 0.13.0, on 20,000 words of
+`evaluation/lexuz-2026-12/` in each orthography: LuaTeX 1.17 and LibreOffice 24.2
+divided every one as that reader does.
 
 **TeX.** LuaTeX loads patterns in a document. XeTeX does so only when its format
 is made (`xetex -ini`), and otherwise stops at `\patterns`; pdfTeX has no

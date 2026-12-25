@@ -10,9 +10,10 @@ The patterns are Liang's: letters with digits between them. A digit is a
 value for that place; of all the patterns that match, the highest value
 counts, and a word may be divided where it is odd. ``1ba`` allows a division
 before any ``ba``, ``k2r`` takes back the one that ``1ra`` allows in ``kra``,
-and ``.a8`` forbids one after a first letter ``a``. No list of words is used:
-the patterns say what the rules say, so they know a word nobody has written
-down, as ``hyphenate`` does.
+``3lar`` allows it before a suffix all the same, ``dek4lar`` takes that back in
+``deklaratsiya``, and ``.a8`` forbids one after a first letter ``a``. No list
+of words is used: the patterns say what the rules say, so they know a word
+nobody has written down, as ``hyphenate`` does.
 
 :func:`places` is a small reader of the patterns, by the same algorithm as
 TeX, and :func:`places_libhyphen` by that of libhyphen;
@@ -41,8 +42,14 @@ DATA = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 sys.path.insert(0, str(REPO / "src"))
 
 from akademtranslit import convert, hyphenation  # noqa: E402
-from akademtranslit.hyphenation import STOPS, may_open  # noqa: E402
-from akademtranslit.rules import CYRILLIC_WORD, LATIN_2026_WORD, PLAIN_WORD, cyrillic_letters_to_latin_1995  # noqa: E402
+from akademtranslit.hyphenation import NOT_SUFFIXES, STOPS, SUFFIX_STARTS, may_open  # noqa: E402
+from akademtranslit.rules import (  # noqa: E402
+    CYRILLIC_WORD,
+    LATIN_2026_WORD,
+    PLAIN_WORD,
+    cyrillic_letters_to_latin_1995,
+    latin_1995_word_to_cyrillic,
+)
 from akademtranslit.tables import CYRILLIC_ALPHABET, LATIN_1995_ALPHABET, LATIN_2026_ALPHABET, REFORM_PAIRS, TUTUQ  # noqa: E402
 
 #: Orthography -> (the class of a word in it, the name of the TeX file, the
@@ -82,10 +89,31 @@ def latin(new: bool) -> set:
         out |= {"s2h", "c2h"} | {f"n3gʻ{v}" for v in first}  # one letter; n + gʻ is not ng
         # What is said of s is not said of sh.
         out |= {f"{a}3sh{v}" for a in consonants for v in first if _unsure(a, "s") and not may_open(a, "sh")}
+    ours = {old: letter for letter, old in sound.items() if len(old) > 1}
+    out |= suffixes(lambda letters: [re.sub("oʻ|gʻ|sh|ch", lambda m: ours[m.group()], letters)])
     # One letter alone, and two consonants without a vowel.
     out |= {f".{letter}8" for letter in sound} | {f".{v}{TUTUQ}8" for v in vowels}
     out |= {f".{a}{b}8" for a in consonants for b in consonants + [TUTUQ]}
     out |= {f"8{v}{sign}." for v in vowels for sign in ("", TUTUQ)}
+    return out
+
+
+def suffixes(spell) -> set:
+    """The patterns of a suffix after a consonant: ``3lar`` over ``b2l``, and
+    ``dek4lar`` in ``deklaratsiya``. ``spell`` gives the spellings, in the
+    orthography of the patterns, of some letters of ``latin_1995``."""
+    out = {f"3{ours}" for start in SUFFIX_STARTS for ours in spell(start)}
+    return out | {f"{a}4{b}" for before, after in NOT_SUFFIXES for a in spell(before) for b in spell(after)}
+
+
+def _spell_cyrillic(letters: str) -> list:
+    """The spellings of ``letters`` in Cyrillic: ``е`` or ``э`` for ``e``, and
+    ``с`` or ``ц`` for ``s`` before a vowel."""
+    word = letters.strip(".")
+    ours = letters.replace(word, latin_1995_word_to_cyrillic(word).replace("э", "е"))
+    out = [ours]
+    for one, other in (("е", "э"), ("си", "ци"), ("са", "ца")):
+        out += [some.replace(one, other) for some in out if one in some and letters not in SUFFIX_STARTS]
     return out
 
 
@@ -121,6 +149,7 @@ def cyrillic() -> set:
     out |= {f"{c}1ц{v}" for c in consonants for v in plain + "е"}
     out |= {f"{x}{a}2ц" for x in before for a in consonants if _unsure(sound[a], "s")}
     out |= {f"ц2{b}" for b in consonants if may_open("s", sound[b])}
+    out |= suffixes(_spell_cyrillic)
     # One letter alone, and two consonants without a vowel.
     out |= {f".{ch}8" for ch in vowels + "ц"} | {f".{c}{sign}8" for c in consonants for sign in ["", "ъ", "ь", "ц"] + consonants}
     out |= {f".{v}ъ8" for v in vowels} | {f"8{v}{sign}." for v in vowels for sign in ("", "ъ", "ь")}

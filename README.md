@@ -503,6 +503,7 @@ hyphen); only these points differ:
 | The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
 | `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
+| The 90 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
 | `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
@@ -1187,14 +1188,26 @@ another, and leaves the rest of the file as it is, byte for byte:
 ```
 
 `words` is a dict, word → what to write for it, in any of the three
-orthographies. A word is replaced where it stands whole and in exactly this
-spelling: `xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a
-hyphen is a word (`xafta-xafta` is two), so a key with a hyphen or a space is
-never found. Neither is a word in which the file has a letter as two characters
-(`У` and U+0306 for `Ў`): give the document to `convert_document` first, with the
-orthography that it has as the target, and such letters become one. Links, e-mail
-addresses and the other protected spans stay. An empty word, or an empty text to
-write for it, is a `ValueError`.
+orthographies. A word is replaced where it stands whole and in this spelling:
+`xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a hyphen is a
+word (`xafta-xafta` is two), so a key with a hyphen or a space is never found.
+Links, e-mail addresses and the other protected spans stay. An empty word, or an
+empty text to write for it, is a `ValueError`.
+
+Since 0.15.0 it does not matter which character the file has for an apostrophe,
+nor whether a letter is one character or two (`Ў`, or `У` and U+0306). The report
+counts each word as the file has it:
+
+```python
+>>> page = "<p>Bir o'quvchi, ikki o‘quvchi</p>".encode()
+>>> result = replace_in_document(page, {"oʻquvchi": "talaba"}, format="html")
+>>> result.data.decode(), result.report["replaced"]
+('<p>Bir talaba, ikki talaba</p>', {"o'quvchi": 1, 'o‘quvchi': 1})
+
+```
+
+When the dict has the very spelling of the file too, that key is taken. When two
+other keys would do and give different words, the word stays as it is.
 
 - The texts are those that `convert_document` converts, counted as there: a
   text box, which Word writes twice, once, and a text of a workbook once,
@@ -1205,7 +1218,7 @@ write for it, is a `ValueError`.
   reading.
 - The report has what that of `convert_document` has, but for `ambiguous`;
   `changed` counts the words replaced, and `replaced` has each of them with
-  how often. A word that is not there was not found.
+  how often. A word that is there in none of its spellings was not found.
 - In a workbook, a formula that looks for the text of a cell changes with the
   cell (see "Workbooks"), and Excel is asked to calculate the formulas again.
   That and the texts are all that changes.
@@ -1417,6 +1430,20 @@ If your list has verbs in another shape, add `moq` to their stems first.
 - The plural of address, `-sizlar` and `-ngizlar`, is read since 0.14.0:
   `yozasizlar`, `yozdingizlar`, `yozgansizlar` are forms of `yozmoq`. After a
   noun it is not: `bolasizlar` are most often those without a child.
+- The defective verb is read since 0.15.0, as forms of `emoq`: `edi`, `edim`,
+  `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
+  `emasligi`, `esa`. If your list has `emas` or `ekan` as a word of its own,
+  that comes before `emoq`.
+- An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
+  (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
+  forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
+  the `g` after it a small letter: `dnkga` and `DNKGA` are forms of nothing, as
+  `bankga` is not a form of `bank` (`bankka`). A word of two letters that begins
+  with a consonant is no stem for any suffix, so `PQga` and `PQda` are not read.
+- **A misspelt form is a form of nothing**, so that `stems` can be used to check
+  words. `yozayapman` is one: after a consonant the present tense is `-yap-`
+  (`yozyapman`). `boʻlsada` is another: the particle `-da` is written with a
+  hyphen (`boʻlsa-da`).
 - What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
   a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
   `dohiysi`, `obroʻyi`. What only some words take is a closed list in
@@ -1450,7 +1477,9 @@ orthographies.
 >>> from akademtranslit import hyphenate, syllables
 >>> syllables("maktab"), syllables("sanʼat"), syllables("ўқитувчи"), syllables("şahar")
 (['mak', 'tab'], ['sanʼ', 'at'], ['ў', 'қи', 'тув', 'чи'], ['şa', 'har'])
->>> syllables("yaproq"), syllables("diagramma"), syllables("singil"), syllables("darslik")
+>>> syllables("kitoblar"), syllables("doʻstlik"), syllables("совуқроқ")
+(['ki', 'tob', 'lar'], ['doʻst', 'lik'], ['со', 'вуқ', 'роқ'])
+>>> syllables("taklif"), syllables("diagramma"), syllables("singil"), syllables("ilmdan")
 (None, None, None, None)
 >>> hyphenate("Kutubxonamizda yangi daftarlar bor.") == "Ku\u00adtub\u00adxo\u00adna\u00admiz\u00adda yangi daf\u00adtar\u00adlar bor."
 True
@@ -1464,9 +1493,15 @@ a word is parted, and there `syllables` gives `None`:
 
 | Between two vowels | Why | Examples |
 | --- | --- | --- |
-| `b p d t g k f v gʻ q x s z sh ch` before `r` or `l` | parted in some words and not in others | `yap-roq`, but `dia-gramma` |
+| `b p d t g k f v gʻ q x s z sh ch` before `r` or `l`, where no suffix begins | parted in some words and not in others | `tak-lif`, but `dia-gramma` |
 | `ng` | one sound or two | `si-ngil`, but `men-ga` |
-| three consonants or more | after the second or after the first | `qirq-lik`, but `silin-drik` |
+| three consonants or more | after the second or after the first | `ilm-dan`, but `silin-drik` |
+
+A suffix that begins with `l` or `r` is parted from any consonant (0.15.0):
+`-lar`, `-li`, `-lik` (`-liq`), `-lash`, `-lab`, `-lan`, `-la` in a verb, `-lim`
+and `-roq`, as in `maktab-lar`, `hisob-lash`, `sing-lim` and `sovuq-roq`. The
+rule knows them by the letters that follow, and by a short list the loanwords
+where the same letters are no suffix: `respublika`, `reklama`, `deklaratsiya`.
 
 It also gives `None` for a word of one vowel, and for what is not one word in
 one of the orthographies: with a letter Uzbek does not have (`Washington`), of
@@ -1476,7 +1511,7 @@ two alphabets, with a digit or a hyphen.
 and leaves out the others.
 
 - `ilmdan` is `ilm-dan` and `doʻstga` is `doʻst-ga`, since no syllable begins
-  with `md` or `tg`; `darslik` has no mark, since one may begin with `sl`.
+  with `md` or `tg`; `kongress` has no mark, since one may begin with `gr`.
 - One letter is never left alone at the end of a line or at its beginning:
   `oila` is `oi-la`, and `aka` has no mark.
 - Protected spans stay as they are (`protect` is that of `convert`), and so do
@@ -1509,19 +1544,23 @@ it is the `mus-haf` of the 2026 alphabet. In a text with a word of 2026
 `hyphenate` leaves such a word as it is.
 
 Measured on the 103,449 words of `evaluation/lexuz-2026-12/`, abbreviations
-among them: `syllables` divides 63.1 %, and `hyphenate` marks a place in 89.6 %.
-On a spelling list of 87,775 words, which is not in the repository, they are
-67.1 % and 93.8 %, and in 400 of its divided words, chosen at random and read
-by hand, no place was wrong.
+among them: `syllables` divides 78.6 %, and `hyphenate` marks a place in 90.6 %
+(63.1 % and 89.6 % before the suffixes of 0.15.0). On a spelling list of 87,775
+words, which is not in the repository, they are 78.7 % and 95.0 %. In 400 of its
+divided words, chosen at random and read by hand, no place was wrong, nor in 400
+more with a place that is new in 0.15.0. In the 5,000 most frequent words of
+`evaluation/lexuz-2026-12/` a word has 2.44 places instead of 2.30; all 692 that
+changed were read, and no place was wrong.
 
 **Patterns for TeX and LibreOffice.** [`hyphenation/`](hyphenation/README.md)
 has the same rules as Liang patterns, for each of the three orthographies: TeX
 files and `.dic` files, made by `tools/make_hyphenation.py`. A small reader of
 such patterns gives the places of `hyphenate` on all of those words, and others
 only in abbreviations (`bmt-da`), which patterns cannot tell from words; in
-Cyrillic 0.04 % of the places are missing. LuaTeX and LibreOffice divide 20,000
-of the words, chosen at random, exactly as that reader does. They are in the
-repository and in the source distribution, not in the installed package.
+Cyrillic 0.04 % of the places are missing. LuaTeX and LibreOffice divided 20,000
+of the words, chosen at random, exactly as that reader does; that was with the
+patterns of 0.13.0. They are in the repository and in the source distribution,
+not in the installed package.
 
 ### Suggest spellings (Python only)
 
@@ -1597,10 +1636,24 @@ is in the table as its `-moq` word.
 
 ```
 
+The dict is read at each call. If you check many texts, or one word at a time,
+read it once with `Mistakes(table)` and give that (0.15.0): with a table of 1,000
+words, a call for one word is then some 45 times as fast, and with a longer table
+more.
+
+```python
+>>> from akademtranslit import Mistakes
+>>> ready = Mistakes({"shaxar": "shahar", "kitop": "kitob"})
+>>> [suggest_spelling(word, words, mistakes=ready)[0].suggestions for word in ("shaxri", "kitopi")]
+[('shahri',), ('kitobi',)]
+
+```
+
 **A word near an unknown one.** `suggest_near(word, words, *, most=3,
 budget=None)` gives the spellings the list knows that differ from one word by
 one mistake, the likeliest first (0.14.0): `x` for `h`; a consonant once for
-twice, `e` for `ye`, `s` for `ts`, a tutuq left out; letters whose sounds are
+twice, `e` for `ye`, `s` for `ts`, a tutuq left out, since 0.15.0 at any place
+(`meyor`, `hayat`); letters whose sounds are
 near (`k` and `q`, `b` and `p`, `o` and `a`), a vowel left out; a letter too
 many, or two that changed places. A word the list knows, itself or by its stem
 as `stems` reads it, has none; nor has a word of another orthography or with a
@@ -1619,32 +1672,63 @@ A word takes about 1 ms with a list of 87,000 words. For a whole text give all
 its calls one `Budget(n)`: it counts the spellings that the list is asked about,
 up to about 100 for a word, and when it runs out the answers are empty.
 
+**One kind of mistake, at any number of places.** Two functions with the same
+arguments look for the words of the list that are typed like the given one
+(0.15.0). `suggest_marks` puts in the marks that were left out: `oʻ` and `gʻ` for
+`o` and `g`, and in Cyrillic `ў`, `қ`, `ғ` and `ҳ` for `у`, `к`, `г` and `х`.
+`suggest_x_h` has `x` and `h` in each other's place. The list is in `latin_1995`
+for both scripts.
+
+```python
+>>> from akademtranslit import suggest_marks, suggest_x_h
+>>> words = WordList(["toʻgʻri", "oʻzbek", "oʻquvchi", "ogʻil", "oʻgʻil", "rahmat", "xursand"])
+>>> [suggest_marks(word, words) for word in ("togri", "Ozbeklar", "укувчи", "ogil", "oʻzbek")]
+[['toʻgʻri'], ['Oʻzbeklar'], ['ўқувчи'], ['ogʻil', 'oʻgʻil'], []]
+>>> [suggest_x_h(word, words) for word in ("Raxmat", "hursandman", "рахмат", "rahmat")]
+[['Rahmat'], ['xursandman'], ['раҳмат'], []]
+
+```
+
+The word with the longest stem comes first. A mark that is there stays, and the
+`h` of `sh` and `ch` is not touched. A word that the list knows has no
+suggestion, though another may have been meant (`oz` for `oʻz`). On words of
+lex.uz with all their marks left out, or with every `x` and `h` in the other's
+place, the right word came first for 98 to 99 %. A call takes about 0.1 ms and
+one or two of the `Budget`, however many letters may be wrong; the first call
+with a list of 87,000 words takes 0.2 s more, to put them in order.
+
 **A word in Cyrillic.** `cyrillic_spelling(word)` gives a word that lacks a
 `ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
 library cannot tell to be wrong (0.14.0). It needs no list: it knows the
 loanwords of the
-[table of stems](#words-the-letters-cannot-tell-the-table-of-stems-040).
+[table of stems](#words-the-letters-cannot-tell-the-table-of-stems-040), and
+since 0.15.0 its names.
 
 ```python
 >>> from akademtranslit import cyrillic_spelling
 >>> [cyrillic_spelling(word) for word in ("албом", "Аксия", "патсиентлар", "альбом", "АТС")]
 ['альбом', 'Акция', 'пациентлар', None, None]
+>>> [cyrillic_spelling(word) for word in ("Марсел", "Ню-Йорк", "Марсель", "Иркутск")]
+['Марсель', 'Нью-Йорк', None, None]
 
 ```
 
 It adds those letters and changes nothing else, so `обьект` (for `объект`) is
 `None`. So is a word with a capital after its first letter, which may be an
-abbreviation: give the words of a heading in lowercase. A word with `тс` that is
-two parts of a compound, or an abbreviation in lowercase, can be read wrong
-(`соатсозлик`).
+abbreviation: give the words of a heading in lowercase. In a word of less than
+five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
+longer word with `тс` that is two parts of a compound, or an abbreviation in
+lowercase, can be read wrong (`соатсозлик`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without
 the `ʻ` of `gʻ` may read as a short word with the tutuq and a suffix:
 `tamga` (for `tamgʻa`) gets `taʼmga` when the list has `taʼm` (`taʼm` +
 `ga`), and `apply_spelling` makes it. The `ʻ` of `oʻ` and `gʻ` is not one
-of the fixes: tried on real text, it suggested far more wrong spellings than
-right ones (`oyda` → `oʻyda`). The suggestions are for a reader to accept.
+of the fixes of `suggest_spelling`: tried on real text, it suggested far more
+wrong spellings than right ones (`oyda` → `oʻyda`). `suggest_marks` tries it for
+one word, and `apply_spelling` does not use that. The suggestions are for a reader
+to accept.
 
 `WordList.from_file` reads the lines it is given and opens no file itself,
 and `Suggestion` and `Change` are plain immutable classes: the library still
@@ -1739,7 +1823,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.8
+rules: uz-2026-alphabet+project-2026.12.9
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1759,7 +1843,7 @@ with no dependencies, the same files in Node and in a browser. It reproduces
 the golden vectors of the same release byte for byte
 (`js/test/golden.test.js`, run in CI). It is not on npm; its README says how
 to use it from a clone of this repository. It has everything but the
-spelling suggestions of 0.5.0, which are Python only.
+spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
@@ -1828,7 +1912,8 @@ The `ц` rule, from Cyrillic to Latin, in order (0.3.2):
 | at the end of a word | `s` | марганец → marganes, ненец → nenes, шприц → shpris, кварц → kvars |
 | before Uzbek suffixes only: `-лар`, `-лари`, `-ларим`, `-ларинг`, `-ларимиз`, `-ларингиз`, then `-нинг`, `-ни`, `-га`, `-да`, `-дан`, `-даги` or `-гача`, each if it is there | `s` | ненецлар → neneslar, шприцни → shprisni, ненецларнинг → neneslarning |
 | after a vowel, anywhere else | `ts` | милиция → militsiya, лицей → litsey, боцман → botsman, плацдарм → platsdarm, шприци → shpritsi |
-| at the start of a word or after a consonant | `s` | цирк → sirk, функция → funksiya, the second `ц` of пицца → pitssa |
+| at the start of a word or after a consonant | `s` | цирк → sirk, функция → funksiya |
+| a double `ц` is read as one (0.15.0) | | пицца → pitsa, Ницца → Nitsa |
 
 The first row, measured on the 183 words with `ц` of the 1999
 Cyrillic-Latin spelling dictionary, gives 144 right where the `ts`/`s` rule
@@ -1889,8 +1974,9 @@ The known misses:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
   soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
   оцимон).
-- pitsa and nitsa are wrong either way: питса and нитса now, пица and ница
-  before 0.1.1, пицца and Ницца in fact.
+- pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
+  and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
+  and Ницца since 0.15.0.
 
 ### Two spellings from the official dictionary (0.4.0)
 
@@ -1934,11 +2020,11 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,812 stems, made from the words that
+library keeps them as data: a table of 1,846 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
-words, and since 0.14.0 from a list of loanwords. Converting to Cyrillic uses
-it by default;
+words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
+of misspelt ones. Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -1955,7 +2041,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). 114 stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). 116 stems take suffixes only, because
 as the start of any word they could change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`; `maz` → `мазь`, but `mazmun` →
 `мазмун`.
@@ -2026,6 +2112,22 @@ lex.uz writes in two ways (`neft`), and common words that are rare there
 
 ```
 
+The fifth source (0.15.0) is `evaluation/misspellings-2026-12/stems.tsv` (see
+the README there): 31 loanwords as they are often misspelt in Latin, where it is
+clear which word is meant. In Cyrillic they are written right; from one Latin
+alphabet to the other the word stays as it was typed. The list is not a rule: an
+`e` after a vowel is `э` in most words.
+
+```python
+>>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
+'клиент, объектлар, диета, проект, рецепт, процессор'
+>>> to_cyrillic("dielektrik, poliefir, duet, sezdi")
+'диэлектрик, полиэфир, дуэт, сезди'
+>>> to_latin("пицца, Ницца", "latin_1995"), convert("klient", "latin_1995", "latin_2026")
+('pitsa, Nitsa', 'klient')
+
+```
+
 The table also has the first parts of 49 compound loanwords (0.5.0;
 `prefixes.tsv` there): `aero`, `avto`, `foto`, `kino`, `tele`, `ultra` and
 others. A word that begins with one, ending where a letter ends, is written
@@ -2075,10 +2177,31 @@ converted as before:
 Of the other 225 short names of the classifier, the rules write 221 as the
 classifier does; four have another form in the other script, a Russian
 word or an apostrophe, and stay with the rules on purpose (see
-`evaluation/places-2026-12/README.md`). Any other foreign name is written
+`evaluation/places-2026-12/README.md`).
+
+Since 0.15.0 there are 90 names of places and of people after them
+(`evaluation/names-2026-12/`, AkademTranslit's choice): 65 places,
+15 people known by one name, and 10 first names. A place or a
+person is found in any case, but `versal`, which is also a kind of capital
+letter; a first name only with a capital, since `albert` in lowercase is no
+name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
+
+```python
+>>> to_cyrillic("Irkutsk, Nyu-York, Marsel, Nobel, Albert, IRKUTSK")
+'Иркутск, Нью-Йорк, Марсель, Нобель, Альберт, ИРКУТСК'
+>>> to_cyrillic("Irkutskda, Nyu-Yorklik, Marselga, Gogolning")
+'Иркутскда, Нью-Йорклик, Марселга, Гоголнинг'
+>>> to_cyrillic("Mendeleyev, Kazanova, permanganat, versal harflar, albert")
+'Менделеев, Казанова, перманганат, версал ҳарфлар, алберт'
+
+```
+
+Any other foreign name is written
 by the rules: keep one as it is written with `Protect(terms=...)`.
 `lexicon=False` leaves the names out too. A `Lexicon` of your own has none
-unless you give them: `Lexicon(entries, source, prefixes, names)`.
+unless you give them: `Lexicon(entries, source, prefixes, names)`, each name a
+pair, or three strings with its Cyrillic before a suffix, and in lowercase to be
+found in any case.
 
 Measured by `tools/evaluate.py`: a form is right when converting one side
 gives exactly the other, counted once per form and once per occurrence. On
@@ -2099,6 +2222,8 @@ the whole data, from which the table was made:
 | 0.13.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,288 / 105,832 (98.54 %) | 99.677 % |
 | 0.14.0, `lexicon=False` | 105,466 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
+| 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2112,6 +2237,13 @@ lex.uz does now differ from it: in 107 of them (2,225 occurrences) lex.uz has th
 new spelling more often (нефть 3,014 times, нефт 476), in 16 (267) as often or less
 (дистрибьютор 19, дистрибютор 65), and in 20 (91) it has that form in the old
 spelling only (лобектомиялар, next to лобэктомия).
+
+In 0.15.0, 12,848 occurrences of the 31,416,125 are wrong. The names of places and
+people bring 402 right (нью-йорк 392) and 3 wrong (ню-ёрк). Two choices of 0.15.0
+differ from lex.uz on purpose: six forms in 33 occurrences are its own
+misspellings, which the table now writes right (обект 20, объект here), and from
+Cyrillic four forms in 32 occurrences have a double `ц`, which lex.uz writes `tss`
+(кортина-дʼампеццо 20).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2140,6 +2272,8 @@ the table does to words it has not seen:
 | 0.13.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,737 / 21,518 (96.37 %) | 99.149 % |
 | 0.14.0, `lexicon=False` | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.14.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
+| 0.15.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the last row says less about words that the
@@ -2582,9 +2716,10 @@ Each is a choice, not an accident; the tests hold the library to it.
   is then foreign and stays as it is (since 0.9.0), `Brașov ва Тошкент`.
 - **`ts` and `s` in foreign proper names.** The rules write `ц` for `ts`
   (see "Context-dependent rules"), and the table of stems has common words.
-  Of names it has 24 only: the official names of countries and territories
+  Of names it has the official ones of countries and territories
   whose official Cyrillic no rule gives back, four since 0.8.0 with `тс`
-  or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0 (see the next
+  or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0, and since 0.15.0
+  a list of 90 places and people (`Irkutsk` → `Иркутск`; see the next
   item and "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
   `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
@@ -2597,7 +2732,8 @@ Each is a choice, not an accident; the tests hold the library to it.
   restores these letters only in the words lex.uz writes them in and, since
   0.9.0, in the 20 official names of the classifier that have them
   (`Belgiya` → `Бельгия`, `Pitkern` → `Питкэрн`, `Mayotta` → `Майотта`;
-  0.8.0 wrote `Белгия`, `Питкерн`, `Маётта`). A name of the table keeps
+  0.8.0 wrote `Белгия`, `Питкерн`, `Маётта`), and, since 0.15.0, in the
+  names of its list of places and people. An official name of the table keeps
   its Cyrillic before a suffix as it is: `Belarusda` → `Беларусьда`,
   `Tayvanga` → `Тайваньга`; whether official Cyrillic writes the `ь` there
   is an open question. `Men oroli` with its suffixes is the name (`Men
@@ -2651,7 +2787,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.8'
+'uz-2026-alphabet+project-2026.12.9'
 
 ```
 
@@ -2668,7 +2804,8 @@ quote that closes a word after `o` or `g` and the official names,
 Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
-the table of stems, is `2026.12.8`. A release that changes none of
+the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
+and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. A release that changes none of
 their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
@@ -2720,7 +2857,10 @@ A GitHub release has, besides the wheel and the sdist:
 
 - `inputs.json` and `golden-<version>.json`, the golden vectors of the
   release, and `SHA256SUMS`, the hashes of the golden files;
-- from 0.3.1, `SHA256SUMS-dist`, the hashes of the wheel and the sdist.
+- from 0.15.0, `akademtranslit-<version>.tgz`, the JavaScript port (`js/` without
+  its tests);
+- from 0.3.1, `SHA256SUMS-dist`, the hashes of the packages: the wheel, the sdist
+  and the `.tgz`.
 
 To check them, in the folder with the downloaded files:
 

@@ -90,6 +90,7 @@ from akademtranslit import (
     validate,
 )
 from akademtranslit.lexicon import Lexicon, builtin
+from akademtranslit.lexicon_data import PROPER_NAMES
 from akademtranslit.rules import (
     CYRILLIC_CLOSING_MARKS,
     LATIN_2026_WORD,
@@ -176,7 +177,7 @@ def _names_0_8_0() -> Lexicon:
     from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
 
     lines = [line for line in ENTRIES.splitlines(True) if line.split()[0] not in LOANWORDS_0_14_0]
-    return Lexicon("".join(lines), SOURCE, PREFIXES, [pair for pair in builtin().names if pair[0] in NAMES_0_8_0])
+    return Lexicon("".join(lines), SOURCE, PREFIXES, [pair for pair in PROPER_NAMES if pair[0] in NAMES_0_8_0])
 
 
 @pytest.mark.parametrize("text, source, new, old", NAMES)
@@ -211,7 +212,7 @@ def test_the_table_of_24_names():
 
     stems = Lexicon(ENTRIES, SOURCE, PREFIXES)  # no names
     rows = _rows()
-    assert builtin().names == tuple(rows) and len(rows) == 25  # 0.14.0: Sent-Kits
+    assert PROPER_NAMES == tuple(rows) and len(rows) == 25  # 0.14.0: Sent-Kits
     assert sorted(latin for latin, _ in rows) == sorted((*NAMES_0_8_0, *NAMES_0_9_0, "Sent-Kits"))
     for latin, cyrillic in rows:
         spelled_2026 = convert(latin, LATIN_1995, LATIN_2026)
@@ -274,7 +275,7 @@ def test_the_classifier_check():
     """classifier-check.tsv: the 24 rows of the table are the official
     Cyrillic, every other row is as 0.7.0 wrote it (the four other "other"
     rows among them); 225 -> 245 same."""
-    names = {latin.upper() for latin, _ in builtin().names}
+    names = {latin.upper() for latin, _ in PROPER_NAMES}
     header, same, taken = None, 0, 0
     for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):

@@ -40,7 +40,9 @@ does not show, and ``ц`` for a Latin ``s`` (``Polsha`` -> ``Польша``,
 ``Pitkern`` -> ``Питкэрн``, ``Fransiya`` -> ``Франция``); since 0.14.0,
 ``Sent-Kits`` on its own, as lex.uz writes it. A name is found
 whole, as it is written or in capitals, before the stems and the rules (see
-:meth:`Lexicon.name_forms`).
+:meth:`Lexicon.name_forms`). Since 0.15.0 the names of
+:data:`~akademtranslit.tables.KNOWN_NAMES` come after them: ``Irkutsk`` ->
+``Иркутск``, ``Nyu-York`` -> ``Нью-Йорк``.
 """
 
 from __future__ import annotations
@@ -48,7 +50,7 @@ from __future__ import annotations
 import re
 
 from .rules import STEM_SUFFIXES, latin_1995_word_to_2026, map_word
-from .tables import LATIN_1995, LATIN_2026
+from .tables import KNOWN_NAMES, LATIN_1995, LATIN_2026
 
 #: After a stem in the table: the stem is found only alone or before
 #: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
@@ -88,8 +90,13 @@ class Lexicon:
     ``(latin, cyrillic)``: the name in ``latin_1995``, its words of letters
     joined by one space or one hyphen, first letters capital as one writes
     it in a sentence, and its Cyrillic with the same words and separators.
-    None by default; the table that ``lexicon=True`` names has the 24 of
-    ``evaluation/places-2026-12/proper-names.tsv`` (four in 0.8.0).
+    A name in lowercase (0.15.0) is found in any case: in lowercase, with the
+    first letter of each word a capital, and in capitals. A third string is
+    its Cyrillic before a suffix, if that is another (``("marsel",
+    "марсель", "марсел")``).
+    None by default; the table that ``lexicon=True`` names has the 25 of
+    ``evaluation/places-2026-12/proper-names.tsv`` (four in 0.8.0), and
+    :data:`~akademtranslit.tables.KNOWN_NAMES` (0.15.0).
 
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
@@ -99,7 +106,7 @@ class Lexicon:
 
     __slots__ = (
         "_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start",
-        "names", "_names", "_names_2026",
+        "names", "_names", "_names_2026", "_names_before",
     )
 
     def __init__(self, entries: str, source: str = "", prefixes=(), names=()) -> None:
@@ -132,15 +139,17 @@ class Lexicon:
         for prefix in sorted(set(prefixes), key=lambda prefix: (-len(prefix), prefix)):
             by_start.setdefault(prefix[0], []).append(prefix)
         self._by_start = {start: tuple(group) for start, group in by_start.items()}
-        self.names, self._names, self._names_2026 = _read_names(names)
+        self.names, self._names, self._names_2026, self._names_before = _read_names(names)
 
     def name_forms(self, first: str, script: str = LATIN_1995) -> tuple:
         """The forms of the names that begin with the character ``first``
         (0.8.0), the names of more words first: ``(words, separators,
         cyrillic, capitals)``, for each name as it is written and in
-        capitals. ``words`` and ``cyrillic`` are the words of the name and
+        capitals, and for one in lowercase with first letters capital too
+        (0.15.0). ``words`` and ``cyrillic`` are the words of the name and
         of its Cyrillic, ``separators`` the space or hyphen between each two
         words; ``capitals`` is true for the form in capitals.
+        :meth:`name_before_suffix` has the Cyrillic before a suffix.
 
         ``script`` (0.9.0) is ``"latin_1995"``, the default, for the names
         as the table writes them, or ``"latin_2026"`` for the names as
@@ -151,6 +160,13 @@ class Lexicon:
         if script == LATIN_1995:
             return self._names.get(first, ())
         raise ValueError(f"script must be {LATIN_1995!r} or {LATIN_2026!r}, not {script!r}")
+
+    def name_before_suffix(self, cyrillic: tuple) -> str:
+        """The last word of a name before a suffix (0.15.0): of ``cyrillic``,
+        the Cyrillic of one of :meth:`name_forms`, its last word, without the
+        ``ь`` that ends it if the name has none there (``("Марсель",)``:
+        ``Марсел``)."""
+        return self._names_before.get(cyrillic, cyrillic[-1])
 
     def __len__(self) -> int:
         return len(self._stems)
@@ -204,33 +220,39 @@ class Lexicon:
 
 
 def _read_names(names) -> tuple:
-    """``names``, the argument of :class:`Lexicon`, as a tuple of pairs, and
-    the forms of :meth:`Lexicon.name_forms` by their first character: as the
-    names are written, and as ``latin_2026`` writes them (0.9.0)."""
+    """``names``, the argument of :class:`Lexicon`, as a tuple of tuples, the
+    forms of :meth:`Lexicon.name_forms` by their first character: as the
+    names are written, and as ``latin_2026`` writes them (0.9.0); and the last
+    words of :meth:`Lexicon.name_before_suffix`, by the Cyrillic words of a
+    form (0.15.0)."""
     if isinstance(names, str):
         raise TypeError("names takes a sequence of (latin, cyrillic) pairs, not one str")
-    pairs = []
+    given = []
     forms: dict = {}
     forms_2026: dict = {}
-    for pair in names:
-        if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(isinstance(s, str) for s in pair):
-            raise TypeError(f"a name must be a pair of str, (latin, cyrillic), not {pair!r}")
-        latin, cyrillic = pair
+    before_suffix: dict = {}
+    for name in names:
+        if not isinstance(name, (tuple, list)) or len(name) not in (2, 3) or not all(isinstance(s, str) for s in name):
+            raise TypeError(f"a name must be a pair of str, (latin, cyrillic), or three, not {name!r}")
+        latin, cyrillic, *before = name
         words, separators = _name_parts(latin, "Latin")
         cyrillic_words, cyrillic_separators = _name_parts(cyrillic, "Cyrillic")
         if cyrillic_separators != separators:
             raise ValueError(f"{cyrillic!r} must have the words and separators of {latin!r}")
-        pairs.append((latin, cyrillic))
+        if before and before[0] + "ь" != cyrillic:
+            raise ValueError(f"before a suffix {cyrillic!r} may only lose the ь that ends it, not be {before[0]!r}")
+        given.append(tuple(name))
         # The words as latin_2026 writes them, Polsha -> Polşa (0.9.0).
         words_2026 = tuple(map_word(word, latin_1995_word_to_2026) for word in words)
-        for spelled, by_first in ((words, forms), (words_2026, forms_2026)):
-            for capitals in (False, True):
-                if capitals:
-                    form = (
-                        tuple(w.upper() for w in spelled), separators, tuple(w.upper() for w in cyrillic_words), True
-                    )
-                else:
-                    form = (spelled, separators, cyrillic_words, False)
+        cases = [(str, False), (str.upper, True)]
+        if latin.islower():
+            cases.insert(1, (_first_capital, False))
+        for case, capitals in cases:
+            in_cyrillic = tuple(map(case, cyrillic_words))
+            if before:
+                before_suffix[in_cyrillic] = in_cyrillic[-1][:-1]
+            for spelled, by_first in ((words, forms), (words_2026, forms_2026)):
+                form = (tuple(map(case, spelled)), separators, in_cyrillic, capitals)
                 by_first.setdefault(form[0][0][0], []).append(form)
 
     def _sorted(forms: dict) -> dict:
@@ -239,22 +261,37 @@ def _read_names(names) -> tuple:
             for first, group in forms.items()
         }
 
-    return tuple(pairs), _sorted(forms), _sorted(forms_2026)
+    return tuple(given), _sorted(forms), _sorted(forms_2026), before_suffix
+
+
+def _first_capital(word: str) -> str:
+    return word[:1].upper() + word[1:]
 
 
 _BUILTIN = None
+_KNOWN = None
 
 
 def builtin() -> Lexicon:
     """The table made from lex.uz, the medical stems and the review
     (:mod:`akademtranslit.lexicon_data`), with its prefixes and, since 0.8.0,
-    the official foreign names, read on first use."""
+    the official foreign names, and since 0.15.0 the names of
+    :data:`~akademtranslit.tables.KNOWN_NAMES`, read on first use."""
     global _BUILTIN
     if _BUILTIN is None:
         from .lexicon_data import ENTRIES, PREFIXES, PROPER_NAMES, SOURCE
 
-        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES, PROPER_NAMES)
+        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES, PROPER_NAMES + KNOWN_NAMES)
     return _BUILTIN
+
+
+def known_names() -> Lexicon:
+    """:data:`~akademtranslit.tables.KNOWN_NAMES` alone, no stems, each found
+    in any case, for :func:`~akademtranslit.convert_name` (0.15.0)."""
+    global _KNOWN
+    if _KNOWN is None:
+        _KNOWN = Lexicon("", "known names", (), [tuple(map(str.lower, name)) for name in KNOWN_NAMES])
+    return _KNOWN
 
 
 def resolve(lexicon):

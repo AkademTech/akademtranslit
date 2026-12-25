@@ -831,7 +831,7 @@ TS_AS_BEFORE = [
     ("лицей", "litsey"),
     ("боцман", "botsman"),  # ман is not one of the suffixes
     ("плацдарм", "platsdarm"),
-    ("пицца", "pitssa"),
+    ("пицца", "pitsa"),  # one ц for two (0.15.0)
     ("милиция", "militsiya"),
     ("цирк", "sirk"),
     ("функция", "funksiya"),
@@ -968,8 +968,8 @@ NEW_INPUTS = {
               (None, "marganes, nenes, shpris, kvars", "marganes, nenes, şpris, kvars")),
     "c1223": ("ненецлар, шприцни, ненецларнинг, шприцдаги", "ts", "cyrillic",
               (None, "neneslar, shprisni, neneslarning, shprisdagi", "neneslar, şprisni, neneslarning, şprisdagi")),
-    "c1224": ("лицей, боцман, плацдарм, пицца, шприци", "ts", "cyrillic",
-              (None, "litsey, botsman, platsdarm, pitssa, shpritsi", "litsey, botsman, platsdarm, pitssa, şpritsi")),
+    "c1224": ("лицей, боцман, плацдарм, пицца, шприци", "ts", "cyrillic",  # pitssa before 0.15.0
+              (None, "litsey, botsman, platsdarm, pitsa, shpritsi", "litsey, botsman, platsdarm, pitsa, şpritsi")),
     "c1225": ("МАРГАНЕЦ, Марганец", "ts", "cyrillic", (None, "MARGANES, Marganes", "MARGANES, Marganes")),
     "c1226": ("marganes, neneslar, shpris", "ts", "latin_1995", ("марганес, ненеслар, шприц", None, "marganes, neneslar, şpris")),
     # One letter is a numeral only in context; a date's separator stays within one script.

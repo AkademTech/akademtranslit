@@ -829,8 +829,12 @@ def unpacked_texts(data: bytes) -> dict:
 
 def some_words(texts: list) -> dict:
     """Two of every three words of ``texts``, with what to write for each:
-    letters after it, or others in place of its first."""
-    words = sorted({match.group() for text in texts for match in lib_rules._words(text, closing=True)})
+    letters after it, or others in place of its first. The words are composed
+    (NFC), and every second one has the marks that the library writes, so some
+    are found in another spelling (0.15.0)."""
+    composed = [unicodedata.normalize("NFC", text) for text in texts]
+    words = sorted({match.group() for text in composed for match in lib_rules._words(text, closing=True)})
+    words = [lib_rules.canonicalize_marks(word) if n % 2 else word for n, word in enumerate(words)]
     return {word: word + "qx" if n % 3 else "xq" + word[1:] for n, word in enumerate(words) if n % 3 < 2}
 
 
@@ -910,7 +914,7 @@ def text_cases() -> list:
 
 def form_cases() -> dict:
     """The grammar of ``akademtranslit.forms`` and what it finds."""
-    names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "ENDS", "GI_WORDS",
+    names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "EMOQ", "ENDS", "GI_WORDS",
              "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "MY_PRONOUNS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
              "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
     samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS

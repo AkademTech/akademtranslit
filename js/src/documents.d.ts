@@ -101,7 +101,7 @@ export type ReadingOptions = Pick<DocumentOptions, "format" | "maxUnpacked">;
 export interface ReplacementReport extends Omit<DocumentReport, "ambiguous"> {
   /** How many words were replaced. */
   changed: number;
-  /** Each of them -> how many times. A word that is not here was not found, or had to stay. */
+  /** Each of them, as the document has it -> how many times. A word that is here in no spelling was not found, or had to stay. */
   replaced: { [word: string]: number };
 }
 
@@ -156,10 +156,12 @@ export declare function documentTexts(data: Uint8Array, options?: ReadingOptions
 /**
  * Write one word for another in a document (Python's replace_in_document,
  * 0.14.0). ``words`` is a plain object, word -> what to write for it. A word is
- * replaced where it stands whole and in this spelling, capitals and
- * apostrophes included, outside protected spans; not a word in which the file
- * has a letter as two characters (O and U+0308), which convertDocument() makes
- * one. The rest of the file stays
+ * replaced where it stands whole and in this spelling, capitals included,
+ * outside protected spans. Which character the file has for an apostrophe does
+ * not count, nor whether a letter is one character or two (O and U+0308):
+ * "oʻquvchi" is found in "o'quvchi" (0.15.0). A key in the very spelling of the
+ * file goes first; where two other keys would do and give different words, the
+ * word stays. The rest of the file stays
  * byte for byte, its language tags too. The promise is rejected as that of
  * convertDocument(); with a TypeError when ``words`` is not a plain object of
  * strings, and a RangeError when one of them is empty or what is to be written

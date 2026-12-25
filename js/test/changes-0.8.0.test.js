@@ -186,14 +186,14 @@ const NAMES = [
   ["Sent-Kits va Nevisga Botsvanadan", LATIN_1995, "Сент-Китс ва Невисга Ботсванадан", "Сент-Киц ва Невисга Боцванадан"],
 ];
 
-// [text, source, output]: as 0.7.0 gives them.
+// [text, source, output]: as 0.7.0 gives them, but Kits, a name since 0.15.0.
 const NOT_NAMES = [
   ["prinsipi", LATIN_1995, "принципи"],
   ["Prinsipi", LATIN_1995, "Принципи"],
   ["botsvana", LATIN_1995, "боцвана"],
   ["San-Tome Va Prinsipi", LATIN_1995, "Сан-Томе Ва Принципи"],
   ["San-Tome  va Prinsipi", LATIN_1995, "Сан-Томе  ва Принципи"],
-  ["Sent Kits va Nevis", LATIN_1995, "Сент Киц ва Невис"],
+  ["Sent Kits va Nevis", LATIN_1995, "Сент Китс ва Невис"],
   ["Botsvanax", LATIN_1995, "Боцванах"],
   ["BotsvanaDA", LATIN_1995, "BotsvanaDA"],
   ["Botsvana Тошкент шаҳри", "auto", "Botsvana Тошкент шаҳри"],
@@ -233,9 +233,10 @@ test("C: the table of names", () => {
     .slice(2)
     .filter(Boolean)
     .map((line) => line.split("\t").slice(0, 2));
-  assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
-  // 0.9.0: 24 names, the four of 0.8.0 among them (changes-0.9.0.test.js); 0.14.0: 25.
+  // 0.9.0: 24 names, the four of 0.8.0 among them (changes-0.9.0.test.js); 0.14.0: 25;
+  // 0.15.0: KNOWN_NAMES after them (changes-0.15.0.test.js).
   assert.equal(rows.length, 25);
+  assert.deepEqual(lexicon.names.slice(0, 25), rows);
   for (const name of NAMES_0_8_0) assert.ok(rows.some(([latin]) => latin === name), name);
   const table = new Lexicon("", "test", [], [["Botsvana", "Ботсвана"]]);
   assert.deepEqual(table.names.map((pair) => [...pair]), [["Botsvana", "Ботсвана"]]);
@@ -254,7 +255,7 @@ test("C: the classifier check, 221 -> 225 same", () => {
   // The 20 rows of the names that 0.9.0 adds, none of them the same at 0.8.0,
   // are left to changes-0.9.0.test.js (245 same); Sent-Kits alone (0.14.0) is not in the classifier.
   const earlier = new Set(NAMES_0_8_0.map((name) => name.toUpperCase()));
-  const later = new Set(lexicon.names.map(([latin]) => latin.toUpperCase()).filter((name) => !earlier.has(name)));
+  const later = new Set(lexicon.names.slice(0, 25).map(([latin]) => latin.toUpperCase()).filter((name) => !earlier.has(name)));
   assert.equal(later.size, 21);
   let header = null;
   let same = 0;

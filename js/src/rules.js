@@ -567,6 +567,10 @@ function cyrillicLetters(word, whole) {
     } else if (ch === "е") {
       const initialOrAfterVowel = i === 0 || CYRILLIC_VOWELS.has(prev) || prev === "ъ" || prev === "ь";
       out.push(initialOrAfterVowel ? "ye" : "e");
+    } else if (whole && ch === "ц" && nxt === "ц") {
+      // A double ц is written as one (0.15.0): пицца -> pitsa. The t of its ts
+      // is the first ц, the s the last.
+      out.push(i > 0 && CYRILLIC_VOWELS.has(prev) && !finalTs(word, i + 2) ? "t" : "");
     } else if (ch === "ц") {
       // At the end of the word, before Uzbek suffixes only: s (марганец ->
       // marganes). Otherwise ts only after a vowel; word-initially and after
@@ -847,39 +851,46 @@ function nameParts(name, what) {
 }
 
 /**
- * The names argument of Lexicon as frozen [latin, cyrillic] pairs, and the
- * forms of nameForms() by their first UTF-16 unit, the names of more words
- * first: as the names are written, and as latin_2026 writes them (0.9.0; see
- * lexicon.py, _read_names).
+ * The names argument of Lexicon as frozen arrays, the forms of nameForms() by
+ * their first UTF-16 unit, the names of more words first: as the names are
+ * written, and as latin_2026 writes them (0.9.0); and the last words of
+ * nameBeforeSuffix() by the Cyrillic of a form (0.15.0; see lexicon.py,
+ * _read_names).
  */
 function readNames(names) {
   if (typeof names === "string" || names === null || typeof names?.[Symbol.iterator] !== "function") {
     throw new TypeError("names takes a sequence of [latin, cyrillic] pairs, not one string");
   }
-  const pairs = [];
+  const given = [];
   const forms = new Map();
   const forms2026 = new Map();
-  for (const pair of names) {
-    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((s) => typeof s === "string")) {
-      throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], not ${repr(pair)}`);
+  const beforeSuffix = new Map();
+  for (const name of names) {
+    if (!Array.isArray(name) || ![2, 3].includes(name.length) || !name.every((s) => typeof s === "string")) {
+      throw new TypeError(`a name must be a pair of strings, [latin, cyrillic], or three, not ${repr(name)}`);
     }
-    const [latin, cyrillic] = pair;
+    const [latin, cyrillic, before] = name;
     const [words, separators] = nameParts(latin, "Latin");
     const [cyrillicWords, cyrillicSeparators] = nameParts(cyrillic, "Cyrillic");
     if (cyrillicSeparators.length !== separators.length || cyrillicSeparators.some((s, i) => s !== separators[i])) {
       throw new RangeError(`${repr(cyrillic)} must have the words and separators of ${repr(latin)}`);
     }
-    pairs.push(Object.freeze([latin, cyrillic]));
+    if (before !== undefined && before + "ь" !== cyrillic) {
+      throw new RangeError(`before a suffix ${repr(cyrillic)} may only lose the ь that ends it, not be ${repr(before)}`);
+    }
+    given.push(Object.freeze([...name]));
     // The words as latin_2026 writes them, Polsha -> Polşa (0.9.0).
     const words2026 = words.map((word) => mapWord(word, latin1995WordTo2026));
-    for (const [spelled, byFirst] of [
-      [words, forms],
-      [words2026, forms2026],
-    ]) {
-      for (const capitals of [false, true]) {
-        const form = capitals
-          ? [spelled.map((w) => w.toUpperCase()), separators, cyrillicWords.map((w) => w.toUpperCase()), true]
-          : [spelled, separators, cyrillicWords, false];
+    const cases = [[(w) => w, false], [(w) => w.toUpperCase(), true]];
+    if (isLowerText(latin)) cases.splice(1, 0, [(w) => w[0].toUpperCase() + w.slice(1), false]);
+    for (const [inCase, capitals] of cases) {
+      const inCyrillic = cyrillicWords.map(inCase);
+      if (before !== undefined) beforeSuffix.set(inCyrillic.join(" "), inCyrillic.at(-1).slice(0, -1));
+      for (const [spelled, byFirst] of [
+        [words, forms],
+        [words2026, forms2026],
+      ]) {
+        const form = [spelled.map(inCase), separators, inCyrillic, capitals];
         const first = form[0][0][0];
         if (!byFirst.has(first)) byFirst.set(first, []);
         byFirst.get(first).push(Object.freeze(form));
@@ -889,7 +900,7 @@ function readNames(names) {
   for (const byFirst of [forms, forms2026]) {
     for (const group of byFirst.values()) group.sort((a, b) => b[0].length - a[0].length);
   }
-  return [Object.freeze(pairs), forms, forms2026];
+  return [Object.freeze(given), forms, forms2026, beforeSuffix];
 }
 
 /**
@@ -903,9 +914,11 @@ function readNames(names) {
  * too (fotoobyektiv -> фото + объектив; see lexiconWordToCyrillic()); none
  * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
  * found whole, as written or in capitals, before the stems (Botsvana ->
- * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
- * ./lexicon.js, with 49 prefixes and 25 names (4 in 0.8.0), which index.js
- * does not import.
+ * Ботсвана); none by default. A name in lowercase is found in any case, and a
+ * third string is its Cyrillic before a suffix (Marsel -> Марсель, Marselga ->
+ * Марселга; 0.15.0). The one made from lex.uz is ``lexicon`` in
+ * ./lexicon.js, with 49 prefixes, 25 official names (4 in 0.8.0) and
+ * KNOWN_NAMES (0.15.0), which index.js does not import.
  */
 export class Lexicon {
   #stems;
@@ -917,6 +930,7 @@ export class Lexicon {
   #names;
   #nameForms;
   #nameForms2026;
+  #nameBefore;
 
   constructor(entries, source = "", prefixes = [], names = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
@@ -953,7 +967,7 @@ export class Lexicon {
       byStart.get(prefix[0]).push(prefix);
     }
     this.#byStart = byStart;
-    [this.#names, this.#nameForms, this.#nameForms2026] = readNames(names);
+    [this.#names, this.#nameForms, this.#nameForms2026, this.#nameBefore] = readNames(names);
     Object.freeze(this);
   }
 
@@ -962,7 +976,7 @@ export class Lexicon {
     return this.#stems.size;
   }
 
-  /** The proper names, as given: frozen [latin, cyrillic] pairs (0.8.0). */
+  /** The proper names, as given: frozen [latin, cyrillic] pairs (0.8.0), or three strings (0.15.0). */
   get names() {
     return this.#names;
   }
@@ -978,6 +992,11 @@ export class Lexicon {
     if (script === LATIN_2026) return this.#nameForms2026.get(first) ?? [];
     if (script === LATIN_1995) return this.#nameForms.get(first) ?? [];
     throw new RangeError(`script must be 'latin_1995' or 'latin_2026', not ${repr(script)}`);
+  }
+
+  /** The last word of ``cyrillic``, the Cyrillic of one of nameForms(), before a suffix (0.15.0). */
+  nameBeforeSuffix(cyrillic) {
+    return this.#nameBefore.get(cyrillic.join(" ")) ?? cyrillic.at(-1);
   }
 
   /** The first parts of compound words, as given (0.5.0); frozen. */
@@ -1220,7 +1239,7 @@ export function romanNumeralSuffix(word) {
 const ENDS_ALPHANUMERIC = /[\p{L}\p{N}]$/u;
 
 /**
- * The words of a name: [between, word] for each, where ``between`` is the text
+ * The words of a name: [between, match] for each, where ``between`` is the text
  * since the word before, and at the end [rest, null]. The marks right before a
  * word are dropped, and the quotes that close around that one word; marks
  * after a letter or a digit stay (see rules.py, name_words).
@@ -1234,7 +1253,7 @@ export function nameWords(text, closing) {
     let first = start;
     while (first > last && MARKS.has(text[first - 1])) first -= 1;
     if (first && !MARKS.has(text[first - 1]) && ENDS_ALPHANUMERIC.test(codePointBefore(text, first))) first = start;
-    out.push([text.slice(last, first), match[0]]);
+    out.push([text.slice(last, first), match]);
     last = start + match[0].length;
     for (let i = start - 1; i >= first; i--) {
       if (last === text.length || !(QUOTE_PAIRS.get(text[i]) ?? text[i]).includes(text[last])) break;

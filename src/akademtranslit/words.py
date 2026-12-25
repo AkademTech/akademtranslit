@@ -15,9 +15,21 @@ from __future__ import annotations
 import unicodedata
 
 from .apostrophes import _INVISIBLE_RE
-from .parts import _LETTER_RE, _has_words, _Rewriting
+from .detailed import nfc_bounds
+from .parts import _LETTER_RE, _composed, _has_words, _Rewriting
 from .protect import _settings, _spans
 from .rules import _words
+from .tables import APOSTROPHE_VARIANTS
+
+# Every apostrophe mark as one of them: what a mark means is told by the letter
+# before it, so two words that differ only in their marks are one.
+_ONE_MARK = dict.fromkeys(map(ord, APOSTROPHE_VARIANTS), "'")
+
+
+def _alike(word: str) -> str:
+    """``word`` as all its spellings are that differ in which character an
+    apostrophe is, or in a letter written as two characters."""
+    return _composed(word).translate(_ONE_MARK)
 
 
 class _Reading(_Rewriting):
@@ -32,15 +44,16 @@ class _Reading(_Rewriting):
 
 
 class _Replacement(_Rewriting):
-    """In the place of a ``_Conversion``: ``table``, word -> what is written
-    for it. A word is cut as :func:`~akademtranslit.suggest_spelling` cuts it,
-    so that what it finds is what is replaced."""
+    """In the place of a ``_Conversion``: ``table``, what
+    :func:`replacements` gives. A word is cut as
+    :func:`~akademtranslit.suggest_spelling` cuts it, so that what it finds is
+    what is replaced."""
 
     deleted = False
 
-    def __init__(self, table: dict):
+    def __init__(self, table: tuple):
         super().__init__()
-        self.table = table
+        self.exact, self.alike = table
         self.settings = _settings(True)
         self.replaced: dict = {}  # word -> how many times, those that are counted
 
@@ -53,20 +66,25 @@ class _Replacement(_Rewriting):
             if kind is not None:
                 words += _LETTER_RE.search(whole, a, b) is not None
                 continue
-            for match in _words(whole, a, b, closing=True):
+            for start, end in _word_places(whole, a, b):
                 words += 1
-                word = match.group()
-                new = self.table.get(word)
-                if new is None or not _is_whole(whole, match.start(), match.end()):
+                word = whole[start:end]
+                new = self.exact.get(word) or self.alike.get(_alike(word))
+                if new is None or new == word or not _is_whole(whole, start, end):
                     continue
                 if counted:
                     self.changed += 1
                     self.replaced[word] = self.replaced.get(word, 0) + 1
-                piece = self.put(out, ends, piece, match.start(), word, new)
+                piece = self.put(out, ends, piece, start, word, new)
         if counted:
             self.words += words
             self.paragraphs += words > 0
         return out
+
+    def reading(self, text: str, result: str) -> tuple:
+        """The word and what is written for it with one apostrophe mark, which
+        keeps their lengths, and the function that composes a part."""
+        return text.translate(_ONE_MARK), result.translate(_ONE_MARK), _composed
 
     def uncount(self, whole: str, found: list) -> None:
         super().uncount(whole, found)
@@ -75,6 +93,22 @@ class _Replacement(_Rewriting):
             self.replaced[word] -= 1
             if not self.replaced[word]:
                 del self.replaced[word]
+
+
+def _word_places(text: str, a: int, b: int):
+    """``(start, end)`` of each word of ``text[a:b]``, which is read composed
+    (NFC), as ``convert_document`` reads it: ``у`` and U+0306 are ``ў``."""
+    piece = text[a:b]
+    composed = piece if piece.isascii() else _composed(piece)
+    if composed == piece:
+        for match in _words(text, a, b, closing=True):
+            yield match.start(), match.end()
+        return
+    bounds = nfc_bounds(piece, composed)
+    for match in _words(composed, closing=True):
+        # A place that is not there is inside a character of the text.
+        if match.start() in bounds and match.end() in bounds:
+            yield a + bounds[match.start()], a + bounds[match.end()]
 
 
 def _is_whole(text: str, start: int, end: int) -> bool:
@@ -89,9 +123,13 @@ def _is_whole(text: str, start: int, end: int) -> bool:
     return True
 
 
-def replacements(words) -> dict:
-    """The ``words`` argument of ``replace_in_document``, read: without the
-    words that are to stay as they are."""
+def replacements(words) -> tuple:
+    """The ``words`` argument of ``replace_in_document``, read: ``(exact,
+    alike)``, two tables, word -> what is written for it. ``exact`` has the words
+    as they were given. ``alike`` has them as :func:`_alike` writes them, for a
+    word of the document in another of its spellings (0.15.0), but not those that
+    are to stay as they are; ``None`` where two of the words are one there and
+    are to be written differently: neither is taken."""
     if not isinstance(words, dict):
         raise TypeError(f"words must be a dict, not {type(words).__name__}")
     for word, new in words.items():
@@ -102,4 +140,9 @@ def replacements(words) -> dict:
                 raise ValueError(f"{name} must not be empty: {word!r}: {new!r}")
         if any(unicodedata.category(ch) in ("Cc", "Cs") or ch in "\u2028\u2029\ufffe\uffff" for ch in new):
             raise ValueError(f"what is written for a word must have no line end and no control character: {new!r}")
-    return {word: new for word, new in words.items() if word != new}
+    alike: dict = {}
+    for word, new in words.items():
+        if word != new:
+            key = _alike(word)
+            alike[key] = new if alike.get(key, new) == new else None
+    return dict(words), alike

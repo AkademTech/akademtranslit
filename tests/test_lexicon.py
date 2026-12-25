@@ -555,22 +555,30 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) == 1812
-    assert table.source == "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12"
+    assert len(table) == 1846
+    assert table.source == (
+        "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
+    )
     not_1995 = []
     for stem, alone, before, _ in table.items():
         if convert(alone, source=CYRILLIC, target=LATIN_1995) != stem:
             not_1995.append(stem)
         assert sum(ch not in "ʻʼ" for ch in stem) >= 3
         assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
-    # Only loanwords (0.14.0) may be spelt otherwise: budjet, whose 1995 spelling is byudjet.
-    loanwords = REPO / "evaluation" / "loanwords-2026-12" / "stems.tsv"
-    if not loanwords.is_file():
-        pytest.skip("evaluation/loanwords-2026-12 is not here")
-    lines = loanwords.read_bytes().decode("utf-8").splitlines()
-    rows = [line.split("\t")[0] for line in lines if not line.startswith("#")][1:]
+    # Only loanwords (0.14.0) and misspelt ones (0.15.0) may be spelt otherwise:
+    # budjet, whose 1995 spelling is byudjet; klient, whose is kliyent.
+    rows = []
+    for folder in ("loanwords-2026-12", "misspellings-2026-12"):
+        path = REPO / "evaluation" / folder / "stems.tsv"
+        if not path.is_file():
+            pytest.skip(f"evaluation/{folder} is not here")
+        lines = path.read_bytes().decode("utf-8").splitlines()
+        rows += [line.split("\t")[0] for line in lines if not line.startswith("#")][1:]
     assert set(not_1995) <= {row.rstrip("+") for row in rows}
-    assert {"budjet", "apellatsiya", "kostum", "batalon"} <= set(not_1995) and len(not_1995) == 35
+    assert {"budjet", "apellatsiya", "kostum", "batalon", "klient"} <= set(not_1995)
+    # 35 before 0.15.0: the misspelt ones, and the double ц (pitssa and pitsseriya
+    # for pitsa).
+    assert len(not_1995) == 35 + 31 + 2
     # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
     assert {stem for stem, *_, only in table.items() if only} == {
         "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
@@ -592,6 +600,9 @@ def test_the_javascript_table_has_the_same_entries():
     start = js.index("  [\n", js.index("`,\n"))
     array = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49
-    # The official names (0.8.0; 25 since 0.14.0), the fourth.
+    # The official names (0.8.0; 25 since 0.14.0), the fourth, with KNOWN_NAMES of tables.js after them (0.15.0).
+    from akademtranslit.lexicon_data import PROPER_NAMES
+
     names = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
-    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == builtin().names and len(builtin().names) == 25
+    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == PROPER_NAMES and len(PROPER_NAMES) == 25
+    assert names.endswith("    ...KNOWN_NAMES,\n")

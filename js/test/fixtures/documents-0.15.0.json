@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-documents/1",
- "library_version": "0.14.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.8",
+ "library_version": "0.15.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.9",
  "inputs_sha256": "2e9bd013d137787a394441ae62009b356e1692a4978705adcd299bf916897b1f",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
@@ -666,14 +666,11 @@
    },
    "replaced": {
     "words": {
-     "O": "xq",
-     "zbek": "zbekqx",
-     "О": "xq",
-     "У": "Уqx",
-     "збек": "xqбек",
-     "и": "иqx",
-     "ўл": "xqл",
-     "𝐀𝐁": "𝐀𝐁qx"
+     "Özbek": "xqzbek",
+     "Ўзбек": "Ўзбекqx",
+     "йўл": "xqўл",
+     "шаҳар": "шаҳарqx",
+     "𝐀𝐁": "xq𝐁"
     },
     "texts": [
      "😀 Ўзбек 𝐀𝐁 шаҳар",
@@ -681,7 +678,7 @@
      "Özbek 😀😀 шаҳар"
     ],
     "changed": {
-     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">😀 Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">збек 𝐀</w:t></w:r><w:r><w:t xml:space=\"preserve\">𝐁qx ш</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">аҳар</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">У</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">̆збек, и</w:t></w:r><w:r><w:t xml:space=\"preserve\">̆ўл ва О</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">̈</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">O</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">̈zbek 😀</w:t></w:r><w:r><w:t xml:space=\"preserve\">😀 шаҳар</w:t></w:r></w:p></w:body></w:document>"
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">😀 Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">збекqx xq</w:t></w:r><w:r><w:t xml:space=\"preserve\">𝐁 ш</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">аҳарqx</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">збекqx, xq</w:t></w:r><w:r><w:t xml:space=\"preserve\">ўл ва О</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">̈</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">xq</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">zbek 😀</w:t></w:r><w:r><w:t xml:space=\"preserve\">😀 шаҳарqx</w:t></w:r></w:p></w:body></w:document>"
     },
     "report": {
      "format": "docx",
@@ -689,10 +686,15 @@
       "word/document.xml"
      ],
      "paragraphs": 3,
-     "words": 12,
-     "changed": 1,
+     "words": 9,
+     "changed": 7,
      "replaced": {
-      "𝐀𝐁": 1
+      "Ўзбек": 1,
+      "𝐀𝐁": 1,
+      "шаҳар": 2,
+      "Ўзбек": 1,
+      "йўл": 1,
+      "Özbek": 1
      },
      "warnings": []
     }
@@ -9713,7 +9715,7 @@
    "replaced": {
     "words": {
      "Bog’": "xqog’",
-     "O'zbek": "O'zbekqx",
+     "Oʼzbek": "Oʼzbekqx",
      "tili": "xqili",
      "va": "vaqx"
     },
@@ -9722,7 +9724,7 @@
      "Bog’ va g‘oya, 1991-yil"
     ],
     "changed": {
-     "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>O'zbekqx xqili</dc:title><dc:language>uz-Latn</dc:language></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>",
+     "OEBPS/kitob.opf": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" xml:lang=\"uz-Cyrl\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Oʼzbekqx xqili</dc:title><dc:language>uz-Latn</dc:language></metadata><manifest><item id=\"i0\" href=\"1.xhtml\" media-type=\"application/xhtml+xml\"/></manifest><spine/></package>",
      "OEBPS/1.xhtml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"uz-Cyrl\" lang=\"uz-Cyrl\"><head></head><body><p>xqog’ vaqx g<i>&lsquo;</i>oya, 1991-<b>yil</b></p></body></html>"
     },
     "report": {
@@ -10830,21 +10832,22 @@
    "replaced": {
     "words": {
      "Ozod": "xqzod",
-     "Oʻzbek": "Oʻzbekqx",
-     "bog'": "xqog'",
+     "Oʼzbek": "Oʼzbekqx",
+     "bogʻ": "xqogʻ",
      "g‘oya": "g‘oyaqx"
     },
     "texts": [
      "ma’no O‘zbek bog' g‘oya g‘oya «Ozod» Oʻzbek"
     ],
-    "changed": "<p>ma&rsquo;no O&lsquo;zbek xqog' g‘oyaqx g‘oyaqx&nbsp;&laquo;xqzod&raquo; Oʻzbekqx</p>",
+    "changed": "<p>ma&rsquo;no Oʼzbekqx xqogʻ g‘oyaqx g‘oyaqx&nbsp;&laquo;xqzod&raquo; Oʼzbekqx</p>",
     "report": {
      "format": "html",
      "parts": [],
      "paragraphs": 1,
      "words": 7,
-     "changed": 5,
+     "changed": 6,
      "replaced": {
+      "O‘zbek": 1,
       "bog'": 1,
       "g‘oya": 2,
       "Ozod": 1,
@@ -10954,15 +10957,15 @@
    "replaced": {
     "words": {
      "b": "xq",
-     "bog'": "bog'qx",
-     "ma'no": "xqa'no",
+     "bogʻ": "bogʻqx",
+     "maʼno": "xqaʼno",
      "x": "xqx"
     },
     "texts": [
      "ma'no &copy=x ©",
      "<b> bog'"
     ],
-    "changed": "<img alt='xqa&#39;no &copy=xqx &copy' title=\"&lt;b&gt; bog&#39;qx\">",
+    "changed": "<img alt='xqaʼno &copy=xqx &copy' title=\"&lt;b&gt; bogʻqx\">",
     "report": {
      "format": "html",
      "parts": [],
@@ -11475,14 +11478,14 @@
    "replaced": {
     "words": {
      "Shahar": "xqhahar",
-     "bog'": "bog'qx",
+     "bogʻ": "bogʻqx",
      "shahar": "xqhahar"
     },
     "texts": [
      "Shahar haqida",
      "bog' shahar"
     ],
-    "changed": "﻿1\r\n00:00:01,000 --> 00:00:02,500\r\nxqhahar\r\nhaqida\r\n\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,500\r\nbog'qx {\\i1}xq{\\i0}hahar",
+    "changed": "﻿1\r\n00:00:01,000 --> 00:00:02,500\r\nxqhahar\r\nhaqida\r\n\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,500\r\nbogʻqx {\\i1}xq{\\i0}hahar",
     "report": {
      "format": "srt",
      "parts": [],
@@ -12156,13 +12159,13 @@
    "replaced": {
     "words": {
      "Toshkent": "xqoshkent",
-     "o'q": "o'qqx"
+     "oʻq": "oʻqqx"
     },
     "texts": [
      "Toshkent",
      "o'q"
     ],
-    "changed": "{\"title\": \"xqoshkent\", \"o'q\": \"o'qqx\"}",
+    "changed": "{\"title\": \"xqoshkent\", \"o'q\": \"oʻqqx\"}",
     "report": {
      "format": "json",
      "parts": [],

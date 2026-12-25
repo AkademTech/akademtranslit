@@ -27,6 +27,27 @@ const TO_1995 = new Map([...REFORM_PAIRS].map(([old, ours]) => [ours, old]));
 
 // The consonants that may stand before r or l at the beginning of a syllable.
 const STOPS = new Set(["b", "p", "d", "t", "g", "k", "f", "v", "g\u02bb", "q", "x", "s", "z", "sh", "ch"]);
+// How the suffixes -lar, -li, -lik, -lash, -lab, -lan, -la, -lim and -roq go
+// on (Python's SUFFIX_STARTS); a dot is the end of the word.
+const SUFFIX_STARTS = [
+  "lar", "lash", "lab.", "labk",
+  "lan.", "lana", "landi", "langa", "lang\u02bb", "lani", "lanm", "lansa", "lansi", "lantir", "lanu",
+  "lagan", "lagich", "lagu", "lam.", "lama", "lamch", "lamd", "lamg", "lami", "laml", "lamn", "lamo", "lams",
+  "lasa", "lasin", "latad", "latay", "latg", "latib", "latil", "latish", "latm", "latuv",
+  "laya", "laydi", "laym", "layo", "layv",
+  "li.", "licha", "lida.", "lidag", "lidan.", "liga.", "ligi", "lig\u02bb",
+  "lik.", "likch", "likd", "likk", "likl", "likn", "liks", "lilar", "liligi", "lilik",
+  "lim.", "limd", "limg", "limi", "liml", "limn", "limsh", "lini.", "lining.", "liq", "liroq", "lisi",
+  "roq.", "roqb", "roqch", "roqd", "roql", "roqn", "roqq", "roqs", "roqsh",
+];
+// Where one of them is a part of a loanword: what comes before it, and how it
+// begins (Python's NOT_SUFFIXES).
+const NOT_SUFFIXES = [
+  ["ag", "landi"], ["akk", "lam"], [".ap", "lana"], [".bub", "li"], ["dek", "lam"], ["dek", "lar"], ["df", "lam"],
+  ["dip", "lam"], ["drav", "li"], [".dub", "li."], [".keg", "li"], ["komp", "lana"], ["ktak", "li"], ["p", "lan."],
+  ["p", "lani."], ["pab", "li"], ["prok", "lam"], ["pub", "li"], ["rek", "lam"], [".rub", "li"], ["samb", "li"],
+  ["sik", "li"],
+];
 const NOT_AFTER_S = new Set(["b", "d", "g", "g\u02bb", "j", "s", "z", "sh"]);
 const HISSING = new Set(["s", "sh", "z"]);
 const BEFORE_S = new Set(["p", "t", "k", "b", "d", "g"]);
@@ -85,9 +106,16 @@ function mayOpen(first, second) {
   return OTHER_PAIRS.has(first + second);
 }
 
+/** The l or r at ``at`` in ``letters``, a word between dots, begins a suffix (Python's opens_suffix). */
+function opensSuffix(letters, at) {
+  if (!SUFFIX_STARTS.some((start) => letters.startsWith(start, at))) return false;
+  return !NOT_SUFFIXES.some(([before, after]) => letters.startsWith(after, at) && letters.startsWith(before, at - before.length));
+}
+
 /** How many of the letters between two vowels stay with the first, or null (Python's _cut). */
-function cutOf(middle, vowel, certain) {
+function cutOf(middle, vowel, certain, suffix) {
   const size = middle.length;
+  if (suffix) return size - 1;
   const mark = middle.indexOf(TUTUQ);
   if (mark >= 0) {
     if (size - mark - 1 < 2) return mark + 1;
@@ -106,6 +134,8 @@ function cuts(word, kind, certain) {
   const sounds = soundsOf(word, kind);
   if (sounds === null) return [null, null];
   const out = [];
+  const letters = `.${sounds.map((some) => some.join("")).join("")}.`;
+  let next = 1; // the offset in letters of the next sound
   // What follows the vowel before: the sounds, and the character of each,
   // after that of the vowel itself.
   let middle = null;
@@ -113,13 +143,16 @@ function cuts(word, kind, certain) {
   for (let at = 0; at < sounds.length; at++) {
     for (const sound of sounds[at]) {
       const vowel = VOWELS.has(sound);
+      const last = next - 1;
+      next += sound.length;
       if (middle !== null) owners.push(at);
       if (!vowel) {
         if (middle !== null) middle.push(sound);
         continue;
       }
       if (middle !== null) {
-        const cut = cutOf(middle, sound, certain);
+        const suffix = middle.length > 1 && "lr".includes(middle[middle.length - 1]) && opensSuffix(letters, last);
+        const cut = cutOf(middle, sound, certain, suffix);
         // Inside a letter (ц) there is no place.
         out.push(cut !== null && owners[cut] !== owners[cut + 1] ? owners[cut + 1] : null);
       }

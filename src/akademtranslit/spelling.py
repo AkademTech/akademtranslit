@@ -24,7 +24,11 @@ A caller who knows the mistakes of its readers gives them as a table,
 not have, :func:`suggest_near` finds the words of the list that differ from it
 in one letter or so (``xafta``: ``hafta``), and for a word in Cyrillic,
 :func:`cyrillic_spelling` gives the ``ь``, ``ъ``, ``ц`` or ``э`` that it lacks
-(``албом``: ``альбом``). Neither changes a text: they are for a reader to choose.
+(``албом``: ``альбом``). Two more look for a word of the list with any number of
+one kind of mistake (0.15.0): :func:`suggest_marks` for marks left out
+(``ozbek``: ``oʻzbek``, ``укувчи``: ``ўқувчи``), and :func:`suggest_x_h` for ``x``
+and ``h`` in each other's place (``raxmat``: ``rahmat``). None of them changes a
+text: they are for a reader to choose.
 
 Python only: the JavaScript port has no spelling functions.
 """
@@ -34,16 +38,19 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from .forms import MAX_WORD, _softens
+from .detailed import PROPER_NAME
+from .forms import DROPPED, MAX_WORD, _softens
 from .forms import _heads as _form_heads
 from .protect import _settings, _spans
 from .rules import (
+    CYRILLIC_WORD,
     LATIN_1995_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
     STEM_SUFFIXES,
     _WORD_RE,
     canonicalize_marks,
+    convert_cyrillic_word,
     foreign_word,
     word_class,
 )
@@ -53,12 +60,15 @@ from .tables import CYRILLIC, LATIN_1995, TURNED_COMMA, TUTUQ
 __all__ = [
     "Budget",
     "Change",
+    "Mistakes",
     "Suggestion",
     "WordList",
     "apply_spelling",
     "cyrillic_spelling",
+    "suggest_marks",
     "suggest_near",
     "suggest_spelling",
+    "suggest_x_h",
 ]
 
 #: The letters a head of a word must have for :meth:`WordList.known` (the marks
@@ -95,6 +105,45 @@ def normalize_word(word: str) -> str:
     return canonicalize_marks(unicodedata.normalize("NFC", word.lower()))
 
 
+# The letters of a word: oʻ, gʻ, sh and ch are one each.
+_LETTER_RE = re.compile(f"[og]{TURNED_COMMA}|[sc]h|.", re.S)
+
+# What is typed for a letter of latin_1995 when its mark is left out, in Latin
+# and in Cyrillic (ў қ ғ ҳ as у к г х), and h as x.
+_LATIN_MARKS = {f"o{TURNED_COMMA}": "o", f"g{TURNED_COMMA}": "g"}
+_CYRILLIC_MARKS = {f"o{TURNED_COMMA}": "u", "q": "k", f"g{TURNED_COMMA}": "g", "h": "x"}
+_X_H = {"h": "x"}
+_TYPED = {"latin": _LATIN_MARKS, "cyrillic": _CYRILLIC_MARKS, "x_h": _X_H}
+
+
+def _typed(letters, typed: dict) -> str:
+    """``letters``, a list, as they are typed: a spelling that the right word
+    and the wrong one share. ``sʼh`` is ``s`` and ``h``, with a mark that only
+    ``sh`` needs (``asʼhob``)."""
+    return "".join([typed.get(letter, letter) for letter in letters]).replace(f"s{TUTUQ}x", "sx")
+
+
+def _noun_heads(word: str) -> list:
+    """The spellings of ``word``, normalised, that a suffix of a noun may
+    follow: its own, with ``k`` or ``q`` changed (``qishlogʻ``) and with its last
+    vowel gone (``shahr``)."""
+    out = [word]
+    if word[-1] in "kq" and _softens(word):
+        out.append(word[:-1] + ("g" if word[-1] == "k" else "g" + TURNED_COMMA))
+    if word in DROPPED:
+        out.append(DROPPED[word])
+    return out
+
+
+def _verb_heads(word: str) -> list:
+    """The stem of ``word`` if it is a verb, a ``-moq`` word (``oʻqi``), and
+    with the vowel that it has before ``-v`` (``oʻqu`` in ``oʻquvchi``)."""
+    if not word.endswith("moq") or len(word) < 4:
+        return []
+    stem = word[:-3]
+    return [stem, stem[:-1] + ("o" if stem[-1] == "a" else "u")] if stem[-1] in "ai" else [stem]
+
+
 class WordList:
     """A list of correctly spelt ``latin_1995`` words.
 
@@ -113,7 +162,7 @@ class WordList:
     (True, False)
     """
 
-    __slots__ = ("_words", "_longest", "skipped")
+    __slots__ = ("_words", "_longest", "_by_typing", "skipped")
 
     def __init__(self, words=()) -> None:
         if isinstance(words, str):
@@ -132,6 +181,7 @@ class WordList:
             found.add(word)
         self._words = frozenset(found)
         self._longest = max(map(len, found), default=0)
+        self._by_typing: dict = {}
         #: How many words were left out because they have a space in them.
         self.skipped = skipped
 
@@ -202,6 +252,25 @@ class WordList:
                     and STEM_SUFFIXES.fullmatch(word, cut):
                 heads.append(cut)
         return heads
+
+    def _typed_as(self, kind: str) -> dict:
+        """The heads of the words (:func:`_noun_heads`, :func:`_verb_heads`)
+        that have a letter of ``kind``, a key of :data:`_TYPED`, by how they are
+        typed: made at the first call and kept. With it a word is looked up
+        once for each place where its stem may end, however many letters may be
+        wrong."""
+        table = self._by_typing.get(kind)
+        if table is None:
+            typed = _TYPED[kind]
+            wanted = {*typed, "x"} if kind == "x_h" else {*typed}
+            table = {}
+            for word in sorted(self._words):
+                for head in _noun_heads(word) + _verb_heads(word):
+                    letters = _LETTER_RE.findall(head)
+                    if not wanted.isdisjoint(letters):
+                        table.setdefault(_typed(letters, typed), []).append(head)
+            self._by_typing[kind] = table
+        return table
 
 
 class _Record:
@@ -364,50 +433,89 @@ def _words(text: str, protect):
             yield start, end, word
 
 
-def _mistakes(mistakes) -> dict:
-    """The ``mistakes`` argument, read: a wrong word, normalised -> the right
-    one, with its marks as the library writes them and its capitals."""
-    if mistakes is None:
-        return {}
-    if not isinstance(mistakes, dict):
-        raise TypeError(f"mistakes must be a dict, word -> right spelling, not {type(mistakes).__name__}")
-    out = {}
-    for wrong, right in mistakes.items():
-        for word in (wrong, right):
-            if not isinstance(word, str):
-                raise TypeError(f"a word of mistakes must be a str, not {type(word).__name__}")
-            if not word.strip():
-                raise ValueError(f"a word of mistakes must not be empty: {wrong!r}: {right!r}")
-        lower = normalize_word(right.strip())
-        composed = unicodedata.normalize("NFC", right.strip())
-        if len(lower) == len(composed):
-            right = "".join(a.upper() if b.isupper() else a for a, b in zip(lower, composed))
-        else:
-            right = lower
-        wrong = normalize_word(wrong.strip())
-        if wrong != right:
-            out[wrong] = right
-    return out
+class Mistakes:
+    """A table of mistakes for :func:`suggest_spelling` and
+    :func:`apply_spelling`, read once (0.15.0): a ``dict``, a wrong spelling ->
+    the right one, both in ``latin_1995``. The functions take the ``dict``
+    itself too, and then read it at each call. A change of the ``dict`` does not
+    change the object. ``len()`` is the number of mistakes: a word that the
+    table gives as its own right spelling is none.
 
+    >>> mistakes = Mistakes({"kitop": "kitob", "qishlok": "qishloq"})
+    >>> suggest_spelling("kitopi", WordList(["kitob"]), mistakes=mistakes)[0].suggestions
+    ('kitobi',)
+    >>> mistakes
+    <Mistakes: 2 words>
+    """
 
-def _corrected(word: str, mistakes: dict):
-    """The right spelling of ``word``, normalised, whose stem is a wrong one of
-    ``mistakes``, with its suffixes; or ``None``. What this gives has to be a
-    form of the right stem, so a suffix that does not fit it is no reason to
-    write a third spelling."""
-    for at, wrong in _form_heads(word, mistakes, False):
-        right, suffixes = mistakes[wrong], word[at:]
-        verb = wrong.endswith("moq") and right.endswith("moq") and at <= len(wrong) - 3
-        stem = right[:-3] if verb else right
-        spellings = [stem + suffixes]
-        if suffixes[0] in "gkq":  # qishlok: qishlokka is qishloqqa
-            spellings.append(stem + (stem[-1] if stem[-1:] in ("k", "q") else "g") + suffixes[1:])
-        if stem[-1:] in ("k", "q") and _softens(stem.lower()):  # qishlogi is qishlogʻi
-            spellings.append(stem[:-1] + ("g" if stem[-1] == "k" else "g" + TURNED_COMMA) + suffixes)
-        for new in spellings:
-            if _form_heads(new.lower(), {right.lower()}, False):
-                return new
-    return None
+    __slots__ = ("_table", "_heads", "_longest")
+
+    def __init__(self, table) -> None:
+        if not isinstance(table, dict):
+            raise TypeError(f"mistakes must be a dict, word -> right spelling, not {type(table).__name__}")
+        #: A wrong word, normalised -> the right one, with its marks as the
+        #: library writes them and its capitals.
+        self._table: dict = {}
+        #: A head of a wrong word that a suffix may follow -> (the right word,
+        #: its heads that may stand there), for each such word.
+        self._heads: dict = {}
+        for wrong, right in table.items():
+            for word in (wrong, right):
+                if not isinstance(word, str):
+                    raise TypeError(f"a word of mistakes must be a str, not {type(word).__name__}")
+                if not word.strip():
+                    raise ValueError(f"a word of mistakes must not be empty: {wrong!r}: {right!r}")
+            lower = normalize_word(right.strip())
+            composed = unicodedata.normalize("NFC", right.strip())
+            if len(lower) == len(composed):
+                right = "".join(a.upper() if b.isupper() else a for a, b in zip(lower, composed))
+            else:
+                right = lower
+            wrong = normalize_word(wrong.strip())
+            if wrong != right:
+                self._table[wrong] = right
+        for wrong, right in self._table.items():
+            lower = right.lower()
+            nouns = _noun_heads(wrong)
+            letters = _LETTER_RE.findall(wrong)
+            if lower in DROPPED and len(letters) > 2 and letters[-2][0] in _VOWELS and letters[-1][0] not in _VOWELS:
+                nouns.append("".join(letters[:-2]) + letters[-1])  # shaxr, as shahr
+            pairs = [(head, _noun_heads(lower)) for head in nouns]
+            pairs += [(head, [other]) for head, other in zip(_verb_heads(wrong), _verb_heads(lower))]
+            for head, heads in pairs:
+                self._heads.setdefault(head, []).append((right, heads))
+        self._longest = max(map(len, self._heads), default=0)
+
+    def __len__(self) -> int:
+        return len(self._table)
+
+    def __repr__(self) -> str:
+        return f"<Mistakes: {len(self)} words>"
+
+    def _corrected(self, word: str):
+        """The right spelling of ``word``, normalised, whose stem is a wrong
+        one of the table, with its suffixes; or ``None``. What this gives has
+        to be a form of the right stem, so a suffix that does not fit it is no
+        reason to write a third spelling. The end of the wrong stem may be
+        changed as that of the right one is before a suffix, or as its own
+        letters ask: ``shaxri`` is ``shahri``, and ``xuquqi`` ``huquqi``."""
+        if len(word) > MAX_WORD:
+            return None
+        for at in range(min(len(word) - 1, self._longest), 0, -1):
+            if word[at] in _MARKS:
+                continue
+            suffixes = word[at:]
+            for right, heads in self._heads.get(word[:at], ()):
+                for head in heads:
+                    # The head with the capitals of the right word.
+                    stem = "".join([a if a.lower() == b else b for a, b in zip(right, head)]) + head[len(right):]
+                    spellings = [stem + suffixes]
+                    if suffixes[0] in "gkq":  # qishlok: qishlokka is qishloqqa
+                        spellings.append(stem + (head[-1] if head[-1] in "kq" else "g") + suffixes[1:])
+                    for new in spellings:
+                        if _form_heads(new.lower(), {right.lower()}, False):
+                            return new
+        return None
 
 
 def suggest_spelling(
@@ -454,25 +562,27 @@ def suggest_spelling(
     a word that ``words`` does not know whose stem is in it, with its suffixes,
     as :func:`~akademtranslit.stems` reads them. ``rules`` is then
     ``("mistake",)``, and none of the fixes above is tried. A verb is in the
-    table as its ``-moq`` word.
+    table as its ``-moq`` word. A ``dict`` is read at each call; for many calls
+    make a :class:`Mistakes` of it once and give that (0.15.0).
 
     >>> suggest_spelling("Kitoplar", WordList(["kitob"]), mistakes={"kitop": "kitob"})
     [Suggestion(start=0, end=8, word='Kitoplar', suggestions=('Kitoblar',), rules=('mistake',))]
     """
     if not isinstance(words, WordList):
         raise TypeError(f"words must be a WordList, not {type(words).__name__}")
-    table = _mistakes(mistakes)
+    if mistakes is not None and not isinstance(mistakes, Mistakes):
+        mistakes = Mistakes(mistakes)
     out = []
     cache: dict = {}
     corrected: dict = {}
     limit = words._longest + MAX_SUFFIXES
     for start, end, word in _words(text, protect):
         lower = normalize_word(word)
-        if table:
+        if mistakes:
             if lower not in corrected:
-                corrected[lower] = table.get(lower)
-                if lower not in table and not _is_known(lower, words):
-                    corrected[lower] = _corrected(lower, table)
+                corrected[lower] = mistakes._table.get(lower)
+                if corrected[lower] is None and not _is_known(lower, words):
+                    corrected[lower] = mistakes._corrected(lower)
             if corrected[lower] is not None:
                 out.append(Suggestion(start, end, word, (_cased(word, corrected[lower]),), (MISTAKE,)))
                 continue
@@ -515,9 +625,6 @@ def apply_spelling(
 
 # --- words near an unknown one (0.14.0) ----------------------------------------------
 
-# The letters of a word: oʻ, gʻ, sh and ch are one each.
-_LETTER_RE = re.compile(f"[og]{TURNED_COMMA}|[sc]h|.", re.S)
-
 # Endings and stems that are written as they are said.
 _AS_SAID = (("yabdi", "yapti"), ("yabti", "yapti"), ("yapdi", "yapti"), ("ayap", "yap"), ("boʻma", "boʻlma"))
 
@@ -532,9 +639,9 @@ _NEAR_LETTERS = {
 
 
 class Budget:
-    """How many spellings :func:`suggest_near` may still ask a list about, in
-    ``left``. One for a text, given to each call, is the limit of the work for
-    the whole of it (0.14.0).
+    """How many spellings :func:`suggest_near`, :func:`suggest_marks` and
+    :func:`suggest_x_h` may still ask a list about, in ``left``. One for a text,
+    given to each call, is the limit of the work for the whole of it (0.14.0).
 
     >>> words = WordList(["hafta", "kitob"])
     >>> budget = Budget(100)
@@ -617,6 +724,12 @@ def _near(word: str) -> list:
             write(1, k, letter + letter)
         elif k and letters[k - 1][0] in _CONSONANTS:  # sanat
             write(1, k, TUTUQ + letter)
+    # The tutuq in every other place: meyor, hayat, mavzu, ashob (0.15.0).
+    for k in range(1, last + 2):
+        if TUTUQ not in (letters[k - 1], letters[min(k, last)]):
+            add(1, "".join(letters[:k]) + TUTUQ + "".join(letters[k:]))
+        if letters[k - 1] == "sh":
+            write(1, k - 1, f"s{TUTUQ}h")
     for k, letter in enumerate(letters):
         for new in _NEAR_LETTERS.get(letter, ()):
             write(2, k, new)
@@ -636,6 +749,19 @@ def _near(word: str) -> list:
     return out
 
 
+def _asked(word, words, most, budget) -> tuple:
+    """The arguments of a function that suggests, checked: ``most`` and the
+    :class:`Budget`, or ``None``."""
+    if not isinstance(word, str):
+        raise TypeError(f"word must be a str, not {type(word).__name__}")
+    if not isinstance(words, WordList):
+        raise TypeError(f"words must be a WordList, not {type(words).__name__}")
+    most = _count(most, "most", 1)
+    if budget is not None and not isinstance(budget, Budget):
+        budget = Budget(budget)
+    return most, budget
+
+
 def suggest_near(word: str, words: WordList, *, most: int = 3, budget=None) -> list:
     """The spellings that ``words`` knows near ``word``, which it does not
     know: at most ``most`` of them, the likeliest first (0.14.0).
@@ -653,8 +779,8 @@ def suggest_near(word: str, words: WordList, *, most: int = 3, budget=None) -> l
     1. ``x`` for ``h``, and ``h`` for ``x`` (``xafta``: ``hafta``);
     2. a consonant written once for twice, or twice for once
        (``mutaxasis``), ``e`` for ``ye`` (``etkazmoq``), ``s`` for ``ts``, a
-       tutuq too few or too many, ``-i`` for ``-iy``, ``-yabdi`` for
-       ``-yapti``;
+       tutuq too many, or too few at any place (``meyor``, ``hayat``; before
+       0.15.0 not beside ``y``), ``-i`` for ``-iy``, ``-yabdi`` for ``-yapti``;
     3. letters whose sounds are near, such as ``k`` and ``q``, ``o`` and ``a``,
        ``b`` and ``p``; ``oʻ`` and ``gʻ`` without their mark; a vowel left out
        between two consonants (``universtet``);
@@ -676,13 +802,7 @@ def suggest_near(word: str, words: WordList, *, most: int = 3, budget=None) -> l
     >>> suggest_near("kelyabdi", words), suggest_near("kitob", words)
     (['kelyapti'], [])
     """
-    if not isinstance(word, str):
-        raise TypeError(f"word must be a str, not {type(word).__name__}")
-    if not isinstance(words, WordList):
-        raise TypeError(f"words must be a WordList, not {type(words).__name__}")
-    most = _count(most, "most", 1)
-    if budget is not None and not isinstance(budget, Budget):
-        budget = Budget(budget)
+    most, budget = _asked(word, words, most, budget)
     if len(word) > MAX_WORD or not _WORD_RE.fullmatch(word):
         return []
     lower = normalize_word(word)
@@ -707,13 +827,141 @@ def suggest_near(word: str, words: WordList, *, most: int = 3, budget=None) -> l
     return out[:most]
 
 
+# --- one kind of mistake, at any number of places (0.15.0) ----------------------------
+
+_CYRILLIC_WORD_RE = re.compile("[а-яёўқғҳ]+", re.I)
+_UNMARKED = str.maketrans("ўқғҳ", "укгх")
+# Two letters for ю: left of йў without its mark.
+_SPLIT_RE = re.compile("йу")
+
+# Suffixes with a mark left out, in latin_1995: -rogʻi, -mogʻi; and in Cyrillic
+# also -roq, -moq (-рок, -мок) and -oq, -yoq.
+_ROGI_RE = re.compile("(ro|mo)g(?=i)")
+_ROK_RE = re.compile("(ro|mo)k|ok$")
+
+
+def _suffixes_marked(suffixes: str, head: str) -> str:
+    """``suffixes``, typed in Cyrillic without the marks and read in
+    ``latin_1995``, with them, after ``head``."""
+    if suffixes[:1] == "k" and head.endswith("q"):  # қишлокка
+        suffixes = "q" + suffixes[1:]
+    return _ROK_RE.sub(lambda m: m.group()[:-1] + "q", suffixes)
+
+
+def _respelt(word: str, words: WordList, marks: bool, most, budget) -> list:
+    """What :func:`suggest_marks` and, without ``marks``, :func:`suggest_x_h`
+    give. The list has its words by how they are typed (``WordList._typed_as``),
+    so the work grows with the length of ``word`` and with the words that are
+    typed alike, not with the number of ways to put the marks."""
+    most, budget = _asked(word, words, most, budget)
+    word = unicodedata.normalize("NFC", word)
+    if len(word) > MAX_WORD or not _WORD_RE.fullmatch(word):
+        return []
+    lower = normalize_word(word)
+    kind = word_class(lower)
+    cyrillic = kind == CYRILLIC_WORD
+    if not (_CYRILLIC_WORD_RE.fullmatch(lower) if cyrillic else kind in _LATIN_1995_CLASSES and not foreign_word(lower)):
+        return []
+    from . import convert
+
+    latin = convert_cyrillic_word(lower) if cyrillic else lower
+    if _letters(latin) < 2:
+        return []
+    # йул is read as yul, a word, but that is юл: here йўл was meant.
+    split = cyrillic and _SPLIT_RE.search(lower) and convert(latin, LATIN_1995, CYRILLIC, protect=False) != lower
+    if not split and _is_known(latin, words):
+        return []
+
+    kind = "x_h" if not marks else "cyrillic" if cyrillic else "latin"
+    table, typed = words._typed_as(kind), _TYPED[kind]
+    letters = _LETTER_RE.findall(latin)
+    spellings = []
+    for cut in range(len(letters), -1, -1):
+        rest = "".join(letters[cut:])
+        for head in table.get(_typed(letters[:cut], typed), ()) if cut else ("",):
+            suffixes = _suffixes_marked(rest, head) if kind == "cyrillic" else rest
+            if marks:
+                suffixes = _ROGI_RE.sub(r"\1g" + TURNED_COMMA, suffixes)
+            spellings += [head + rest, head + suffixes]
+    found, seen = [], {latin}
+    for spelling in spellings:
+        if spelling in seen:
+            continue
+        seen.add(spelling)
+        if kind == "latin":  # a mark that is there stays
+            there = _LETTER_RE.findall(spelling)
+            if any(a != b and typed.get(b) != a for a, b in zip(letters, there)):
+                continue
+        if budget is not None:
+            if not budget.left:
+                return []
+            budget.left -= 1
+        suffixes = _reading(spelling, words, 2)  # узи is ўз + и
+        if suffixes is None:
+            continue
+        if cyrillic:
+            spelling = convert(spelling, LATIN_1995, CYRILLIC, protect=False)
+            # Nothing but the marks may change, and those that are there stay.
+            if marks and any(a != b and b.translate(_UNMARKED) != a for a, b in zip(lower, spelling)) \
+                    or lower.translate(_UNMARKED) != spelling.translate(_UNMARKED):
+                continue
+        changed = sum(a != b for a, b in zip(lower, spelling)) if len(lower) == len(spelling) else len(spelling)
+        found.append((suffixes, changed, spelling))
+    return [_cased(word, spelling) for _, _, spelling in sorted(found)[:most]]
+
+
+def suggest_marks(word: str, words: WordList, *, most: int = 3, budget=None) -> list:
+    """The spellings that ``words`` knows of ``word``, which it does not know,
+    with the marks that were left out: at most ``most`` of them, the longest
+    stem first (0.15.0).
+
+    In Latin (``latin_1995``) ``o`` and ``g`` may be ``oʻ`` and ``gʻ``, and in
+    Cyrillic ``у``, ``к``, ``г`` and ``х`` may be ``ў``, ``қ``, ``ғ`` and ``ҳ``,
+    as they are typed where the keyboard has no such letters. Any number of them
+    may be wrong; a mark that is there stays. ``words`` is in ``latin_1995`` for
+    both, and what is suggested is in the script of ``word``.
+
+    What is known is as in :func:`suggest_near`, and so is ``budget``, of which a
+    word takes one or two; but a stem of two letters will do (``узи``: ``ўзи``).
+    For a known word the list is empty: ``oz`` is a word (few), though ``oʻz``
+    was meant. So it is for a word in ``latin_2026``, with a letter that Uzbek does
+    not have, with a digit or a hyphen in it, of one letter, or of more than 64
+    characters.
+
+    >>> words = WordList(["toʻgʻri", "oʻzbek", "oʻquvchi", "qishloq"])
+    >>> suggest_marks("togri", words), suggest_marks("Ozbeklar", words), suggest_marks("укувчи", words)
+    (['toʻgʻri'], ['Oʻzbeklar'], ['ўқувчи'])
+    >>> suggest_marks("qishlogi", words), suggest_marks("oʻzbek", words)
+    (['qishlogʻi'], [])
+    """
+    return _respelt(word, words, True, most, budget)
+
+
+def suggest_x_h(word: str, words: WordList, *, most: int = 3, budget=None) -> list:
+    """The spellings that ``words`` knows of ``word``, which it does not know,
+    with ``x`` for ``h`` or ``h`` for ``x``, in Cyrillic ``х`` for ``ҳ`` or ``ҳ``
+    for ``х``: at most ``most`` of them, the longest stem first (0.15.0).
+
+    Any number of the letters may be wrong. The ``h`` of ``sh`` and ``ch`` is
+    not one: ``shaxar`` is ``shahar``, and nothing is found for ``nusha``
+    (``nusxa``). The arguments, what is known, and what
+    has no suggestion are as for :func:`suggest_marks`.
+
+    >>> words = WordList(["rahmat", "xursand", "shahar"])
+    >>> suggest_x_h("raxmat", words), suggest_x_h("Hursandman", words), suggest_x_h("шахри", words)
+    (['rahmat'], ['Xursandman'], ['шаҳри'])
+    """
+    return _respelt(word, words, False, most, budget)
+
+
 # --- a word in Cyrillic (0.14.0) ------------------------------------------------------
 
 # The letters that are left out of a loanword, or written as they are said.
 _CYRILLIC_EXTRA = "ьъцэ"
-_CYRILLIC_WORD_RE = re.compile("[а-яёўқғҳ]+", re.I)
 # Russian words, and names, where the two letters are not ц: Братск, считается, отсутствие.
 _RUSSIAN_TS_RE = re.compile("тс[кят]|отсут")
+#: The shortest word whose тс may be ц inside it (0.15.0): атс, квтс.
+MIN_TS_LETTERS = 5
 
 
 def _as_said(word: str) -> str:
@@ -734,27 +982,41 @@ def cyrillic_spelling(word: str):
 
     ``None`` is for a word that is right, or that the library cannot tell to be
     wrong; for one of less than three letters, or with a letter that is not
-    Cyrillic; for one with the Russian ``-тск-``, ``-тся`` or ``-тств-``; and
-    for one with a capital after its first letter, since an abbreviation
-    (``АТС``) is not to be read as a word: give a heading in lowercase. ``е`` for ``э`` at the start
-    of a word or after a vowel (``електр``) is not found, since the Latin
-    letters of the two differ; nor is a missing ``ъ`` of most words (``обект``),
-    nor ``ь`` in its place (``обьект``).
+    Cyrillic; for one with the Russian ``-тск-``, ``-тся`` or ``-тств-``; for
+    ``тс`` inside a word of less than five letters (``атс``, but ``тсех`` is
+    ``цех``; 0.15.0); and for one with a capital after its first letter, since an
+    abbreviation (``АТС``) is not to be read as a word: give a heading in
+    lowercase. A word with a hyphen is read only if the library has the whole of
+    it as a name (``Ню-Йорк``: ``Нью-Йорк``; 0.15.0). ``е`` for ``э`` at the
+    start of a word or after a vowel (``електр``) is not found, since the Latin
+    letters of the two differ; nor is a missing ``ъ`` of most words
+    (``подезд``; ``обект`` and ``субект`` since 0.15.0), nor ``ь`` in its place
+    (``обьект``).
 
     >>> cyrillic_spelling("албом"), cyrillic_spelling("Аксия"), cyrillic_spelling("патсиентлар")
     ('альбом', 'Акция', 'пациентлар')
     >>> cyrillic_spelling("альбом"), cyrillic_spelling("китоб"), cyrillic_spelling("АТС")
     (None, None, None)
+    >>> cyrillic_spelling("Марсел"), cyrillic_spelling("Иркутск")
+    ('Марсель', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")
-    if len(word) < 3 or not _CYRILLIC_WORD_RE.fullmatch(word) or not word[1:].islower():
+    parts = word.split("-")
+    if len(word) < 3 or not all(_CYRILLIC_WORD_RE.fullmatch(part) and part[1:].islower() for part in parts):
         return None
-    from . import convert
+    from . import convert, convert_detailed
 
-    found = convert(convert(word, CYRILLIC, LATIN_1995, protect=False), LATIN_1995, CYRILLIC, protect=False)
+    latin = convert(word, CYRILLIC, LATIN_1995, protect=False)
+    if len(parts) > 1:
+        records = convert_detailed(latin, LATIN_1995, CYRILLIC, protect=False)
+        if not all(PROPER_NAME in record.reasons for record in records if record.result != "-"):
+            return None
+    found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
     old, new = word.lower(), found.lower()
     if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
+        return None
+    if len(old) < MIN_TS_LETTERS and "тс" in old[1:]:
         return None
     counts = [(old.count(letter), new.count(letter)) for letter in _CYRILLIC_EXTRA]
     return found if all(a <= b for a, b in counts) and any(a < b for a, b in counts) else None

@@ -154,9 +154,11 @@ module imports it. `tests/test_privacy.py` pins both.
   `unicodedata`; `WordList.from_file` reads the lines it is given (an open text
   file or any iterable), and `Suggestion` and `Change` are immutable records
   (`_Record`, with `__slots__`) rather than dataclasses. Since 0.14.0:
-  - `mistakes`, the caller's table. `_corrected` finds the wrong stem of a word
-    with the grammar of `forms`, puts the right one in its place, and gives the
-    word only if it is a form of the right stem by the same grammar. The library
+  - `mistakes`, the caller's table. `Mistakes` (0.15.0) reads it once: beside the
+    table it has the heads of the wrong words that a suffix may follow, each with
+    the heads of the right word that may stand there. `_corrected` looks up each
+    beginning of a word there, puts the right head in its place, and gives the
+    word only if it is a form of the right stem by the grammar of `forms`. The library
     has no such table and is not to get one: which mistakes are made depends on
     the texts.
   - `suggest_near`. `_near` makes the spellings that are one mistake away, in
@@ -166,6 +168,14 @@ module imports it. `tests/test_privacy.py` pins both.
     what is found in one list. A missing consonant is not tried: it would be some
     20 more spellings for each place in the word. `Budget` counts the questions,
     so the work has a limit that does not depend on the speed of the computer.
+  - `suggest_marks` and `suggest_x_h` (0.15.0). A word of 24 letters that may each
+    be wrong has 2 ** 24 spellings, so none is made. Instead `WordList._typed_as`
+    has the heads of the words of the list by how they are typed (`toʻgʻri` under
+    `togri`), one table for each kind of mistake, made at the first call. `_respelt`
+    looks up each beginning of the word, as it is typed, and asks the list about
+    what it finds with the suffixes: one question for most words. A word in
+    Cyrillic is read into Latin first; what is found goes back, and counts only if
+    nothing but the marks has changed.
   - `cyrillic_spelling`, a word converted into Latin and back with the table of
     stems. `_as_said` compares the two without the four letters, and nothing but
     more of them is let through.
@@ -175,6 +185,10 @@ module imports it. `tests/test_privacy.py` pins both.
   `DERIVED` adds the suffixes that make a new word. A second verb in one
   word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
   for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
+  The defective verb (0.15.0) has states of its own too, `EM` and those it leads
+  to, since `emoq` has five forms and no others. `_spelt` looks for a
+  capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
+  abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
   The port has the same text, and a test compares the two. What only some
   words take is a closed class, a set or a dict beside the grammar. `_heads`
   goes over the places
@@ -194,11 +208,16 @@ module imports it. `tests/test_privacy.py` pins both.
   between two vowels, and `cuts` gives the places as offsets into the word,
   `None` where there is no answer. With `certain`, as `hyphenate` asks, three
   consonants are parted before the last one if `may_open` says that the last two
-  begin no syllable. `hyphenate` takes its words from `rules._words` between the
+  begin no syllable. Before a suffix that begins with `l` or `r` the place is
+  always certain (`opens_suffix`, 0.15.0): `SUFFIX_STARTS` has the letters by
+  which such a suffix is known, and `NOT_SUFFIXES` the few loanwords with the
+  same letters. Both are written so that a pattern can say the same.
+  `hyphenate` takes its words from `rules._words` between the
   spans of `protect`, and looks at the character on each side of a word.
   `tools/make_hyphenation.py` writes the same rules as Liang patterns into
   `hyphenation/`: level 1 allows a place, 2 takes it back where the letters do
-  not tell, 3 is for a digraph, and 8 forbids a single letter. The `.dic` files
+  not tell, 3 is for a suffix and a digraph, 4 for the loanwords of
+  `NOT_SUFFIXES`, and 8 forbids a single letter. The `.dic` files
   also have the beginnings of patterns with what ends in them (`for_libhyphen`),
   since libhyphen takes one pattern at each letter. It has a reader of patterns,
   with which the tests compare the files and `hyphenate` (`marked`), and
@@ -378,7 +397,9 @@ From 0.3.2 more rules look at a whole word or at the text around it:
 - Word-final `ц`: `convert_cyrillic_word` writes `s` for a `ц` at the end of
   the word or followed by Uzbek suffixes only (`_FINAL_TS_SUFFIXES_RE`:
   `лар` with a possessive, then a case ending), and reads any other `ц` as
-  above. `cyrillic_word_to_latin_1995` does not.
+  above. `cyrillic_word_to_latin_1995` does not. Since 0.15.0 it reads a
+  double `ц` as one, `t` for the first and `s` for the last, so that a syllable
+  can still end between them (`пиц-ца`, `pit-sa`).
 - Month names: `convert_cyrillic_word` writes the `я` of `сентябр` and
   `октябр` as `a` (`_CYRILLIC_MONTHS_WITH_A`), and
   `latin_1995_word_to_cyrillic` the `a` of `sentabr` and `oktabr` as `я`
@@ -458,6 +479,16 @@ stems:
   it; the other per-word rules do not see it. `tools/build_lexicon.py` step
   9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`
   (24 names since 0.9.0, 25 since 0.14.0).
+- The names of places and people (0.15.0): `tables.KNOWN_NAMES`, written by
+  hand from `evaluation/names-2026-12/names.tsv` (a test compares them), and
+  not by `build_lexicon.py`, because `convert_name` reads them too, which has no
+  table of stems (`lexicon.known_names()`, a `Lexicon` of these names alone,
+  all in lowercase). A name in lowercase has three forms in `name_forms`:
+  lowercase, first letters capital, all capitals. A third string is the
+  Cyrillic before a suffix; `name_forms` does not show it,
+  `Lexicon.name_before_suffix` gives it. `_name_suffix` reads `-ka` and
+  `-kacha` after a `k` as `-ga` and `-gacha`, which is what `STEM_SUFFIXES` has.
+  In JavaScript they are in `tables.js`, and `lexicon.js` takes them from there.
 - The loanwords of the table (0.14.0): `evaluation/loanwords-2026-12/stems.tsv`,
   which `tools/build_lexicon.py` applies as step 10 (`add_loanwords`), after
   the names are checked against the table of steps 1-8. Each row takes the
@@ -465,7 +496,9 @@ stems:
   other steps is asked: they are what kept these words out. A row with a
   hyphen makes no entry, since a word is converted part by part. The rows
   `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
-  prefixes `poli` and `mezo`. `--report` lists the lex.uz pairs that the
+  prefixes `poli` and `mezo`. The misspelt loanwords (0.15.0),
+  `evaluation/misspellings-2026-12/stems.tsv`, have the same columns and follow
+  them in the same step; `sezdi` there keeps `sezd` out of the verb. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
 
@@ -776,7 +809,10 @@ code, and `documents._run` does the rest for all of them. Two attributes tell a
 part what else to do: with `script` `None` the language tags stay, and with
 `deleted` false a text marked as deleted is passed over. `_Replacement` cuts a
 text into words as `suggest_spelling` does, so what that finds is what is
-replaced; and a word with a letter, a digit or a combining mark beside it, also
+replaced. It has two dicts (0.15.0): the keys as they are given, and the keys
+composed (NFC) with every apostrophe as one character, for a word that the file
+spells differently. A text with letters of two characters is composed to find its
+words, and `detailed.nfc_bounds` gives their places in the file. And a word with a letter, a digit or a combining mark beside it, also
 behind a soft hyphen, is a part of a longer one and stays.
 `test_document_words.py` has the properties, on every sample of the other tests:
 the texts are as many as `convert_document` counts, the words too; after a
@@ -982,12 +1018,14 @@ run and no install is needed.
   `name_samples.py`);
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
-  the words that stay).
+  the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
+  and people).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
   (`WordList`, `suggest_spelling`; 0.14.0: `mistakes`, `suggest_near`,
-  `cyrillic_spelling`); `test_forms.py` (`stems` and `is_form` on
+  `cyrillic_spelling`; 0.15.0: `Mistakes`, `suggest_marks`, `suggest_x_h`);
+  `test_forms.py` (`stems` and `is_form` on
   the words of `form_samples.py`, and that the grammar is whole).
 - Syllables: `test_hyphenation.py` (`syllables` and `hyphenate` on the words and
   texts of `hyphenation_samples.py`; the files of `hyphenation/` against the tool
@@ -1055,10 +1093,13 @@ classifiers of `pyproject.toml`, in CI.
 - `release.yml` runs on `v*` tags. Its build job checks that the tag matches
   `__version__` and repeats the golden, classifier, build, `twine check` and
   wheel steps; it builds with `SOURCE_DATE_EPOCH` set to the time of the
-  commit and writes the packages' SHA-256 to `SHA256SUMS-dist`, outside
-  `dist/`. The publish job runs in the `pypi` environment and uploads
-  `dist/` with PyPI Trusted Publishing, with no API token in the workflow; the
-  workflow's header comment says that environment needs approval. A last job
+  commit. Since 0.15.0 it also packs `js/` with `npm pack`, as
+  `npm/akademtranslit-<version>.tgz`. It writes the SHA-256 of the three packages
+  to `SHA256SUMS-dist`. That file and `npm/` are outside `dist/`, for all of
+  `dist/` goes to PyPI; nothing goes to the npm registry. The publish job runs
+  in the `pypi` environment and uploads `dist/` with PyPI Trusted Publishing,
+  with no API token in the workflow; the workflow's header comment says that
+  environment needs approval. A last job
   checks the packages against `SHA256SUMS-dist` and creates the GitHub
   release with notes from `CHANGELOG.md`, the packages, `SHA256SUMS-dist`,
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists

@@ -793,7 +793,7 @@ const TS_AS_BEFORE = [
   ["лицей", "litsey"],
   ["боцман", "botsman"], // ман is not one of the suffixes
   ["плацдарм", "platsdarm"],
-  ["пицца", "pitssa"],
+  ["пицца", "pitsa"], // one ц for two (0.15.0)
   ["милиция", "militsiya"],
   ["цирк", "sirk"],
   ["функция", "funksiya"],

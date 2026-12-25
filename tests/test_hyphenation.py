@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hyphenation_samples as samples  # noqa: E402
 from akademtranslit import Protect, convert, hyphenate, normalize, syllables, validate_counts  # noqa: E402
-from akademtranslit.hyphenation import may_open  # noqa: E402
+from akademtranslit.hyphenation import NOT_SUFFIXES, SUFFIX_STARTS, may_open, opens_suffix  # noqa: E402
 from akademtranslit.tables import LATIN_1995_ALPHABET  # noqa: E402
 from timing import linear  # noqa: E402
 
@@ -31,6 +31,23 @@ SOFT_HYPHEN = chr(0x00AD)
 @pytest.mark.parametrize("divided", samples.SYLLABLES + samples.SYLLABLES_2026 + samples.SYLLABLES_CYRILLIC)
 def test_syllables(divided):
     assert syllables(divided.replace("|", "")) == divided.split("|")
+
+
+@pytest.mark.parametrize("start", SUFFIX_STARTS)
+def test_a_suffix_opens_a_syllable(start):
+    """After a stop or a fricative, and after two consonants (0.15.0)."""
+    rest = start.rstrip(".") + ("" if start.endswith(".") or start[-1] in "aiou" else "a")
+    for head in ("tob", "dost", "tuq", "tosh"):
+        found = hyphenate(head + rest, "|")
+        assert found.startswith(head + "|"), (start, found)
+
+
+@pytest.mark.parametrize("before, after", NOT_SUFFIXES)
+def test_a_loanword_with_the_letters_of_a_suffix_is_not_parted_there(before, after):
+    head = before[1:] if before.startswith(".") else "ta" + before
+    word = head + after.rstrip(".")
+    assert "|" not in hyphenate(word, "|")[len(head):len(head) + 2] and syllables(word) is None, word
+    assert opens_suffix(f".tob{after.rstrip('.')}.", 4)
 
 
 @pytest.mark.parametrize("word", samples.NO_ANSWER)
@@ -141,7 +158,7 @@ def test_arguments():
         hyphenate("a", "-", False)
 
 
-@pytest.mark.parametrize("piece", ["maktab ", "maktab", "\u02bca", "rr", "объе", "ь", "\u00ada", "a.", "\u02bb"])
+@pytest.mark.parametrize("piece", ["maktab ", "maktab", "reklamablar", "\u02bca", "rr", "объе", "ь", "\u00ada", "a.", "\u02bb"])
 def test_linear_time(piece):
     linear(lambda n: piece * (n // len(piece)), hyphenate, 40_000)
     linear(lambda n: piece * (n // len(piece)), syllables, 40_000)

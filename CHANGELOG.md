@@ -1,5 +1,84 @@
 # Changelog
 
+## 0.15.0 — 2026-12-25
+
+Names of places and people are written right in Cyrillic: `Irkutsk` → `Иркутск`,
+`Nyu-York` → `Нью-Йорк`. So are loanwords that are often misspelt: `klient` →
+`клиент`. Words are divided before `-lar`, `-lik` and `-roq`: `kitob-lar`. Two new
+functions help to check spelling: `togri` → `toʻgʻri`, `raxmat` → `rahmat`.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.9`. From Cyrillic to Latin only words with `цц`
+change. With `lexicon=False`, that is the only change in both directions.
+
+### Added
+
+- **90 names of places and people in Cyrillic** (`evaluation/names-2026-12/`), in
+  `convert` and in `convert_name`: `Irkutsk` → `Иркутск`, `Marsel` → `Марсель`,
+  `Albert` → `Альберт`. Suffixes may follow: `Marselga` → `Марселга`. Places are
+  found in lowercase too (`irkutsk`), first names only with a capital. Words that
+  only begin like a name stay as they were: `Mendeleyev`, `permanganat`.
+- **31 loanwords as they are often misspelt in Latin**
+  (`evaluation/misspellings-2026-12/`): `klient` → `клиент`, `obekt` → `объект`,
+  `resept` → `рецепт`. Only the Cyrillic is put right. From one Latin alphabet to the
+  other such a word stays as you typed it.
+- **`suggest_marks(word, words, *, most=3, budget=None)`** finds a word whose marks
+  were left out, any number of them: `togri` → `toʻgʻri`, `укувчи` → `ўқувчи`. Python
+  only.
+- **`suggest_x_h(word, words, *, most=3, budget=None)`** finds a word with `x` and `h`
+  in each other's place: `raxmat` → `rahmat`, `hursand` → `xursand`. Python only.
+- **`Mistakes(table)`** is your table of mistakes for `suggest_spelling` and
+  `apply_spelling`, read once. With 1,000 mistakes, a call for one word is some 45
+  times as fast as with a dict; a dict still works. Python only.
+- **`stems` and `is_form` read the verb `emoq`:** `edi`, `ekan`, `emish`, `emas`,
+  `esa`, with their persons and what is made of them (`ekanligi`, `emasmidi`). An
+  abbreviation in `K` or `Q` may take `-ga` as well: `DNKga` beside `DNKka`, and
+  `MJtKga`.
+- **The release on GitHub has the JavaScript port as a package,**
+  `akademtranslit-0.15.0.tgz`. Its hash is in `SHA256SUMS-dist`.
+
+### Changed
+
+- **`syllables` and `hyphenate` divide before a suffix that begins with `l` or
+  `r`,** from any consonant: `kitob-lar`, `doʻst-lik`, `sing-lim`, `sovuq-roq`. In
+  0.14.0 `syllables("kitoblar")` was `None`, and `hyphenate` left the place out. Of the
+  103,449 words of `evaluation/lexuz-2026-12/`, `syllables` now divides 78.6 %
+  (63.1 % before). No place of 0.14.0 is lost. The patterns for TeX and LibreOffice
+  have the new places too.
+- **`цц` is one `ts` in Latin:** `пицца` → `pitsa` (was `pitssa`), `Ницца` → `Nitsa`.
+  `normalize` reads it as before, so search keys do not change.
+- **`replace_in_document` finds a word in any spelling of its letters.** The key
+  `oʻquvchi` also replaces `o‘quvchi` and `o'quvchi`, and a word in which `й` is two
+  characters. In 0.14.0 only exactly the same characters were found. The report
+  counts each spelling as the document has it. To change one spelling and keep
+  another, give both: `{"o'quvchi": "oʻquvchi", "o‘quvchi": "o‘quvchi"}`. If two keys
+  are one word but ask for different words, a third spelling of it stays as it is.
+- **`suggest_near`** tries a left out `ʼ` at every place: `meyor` → `meʼyor`,
+  `hayat` → `hayʼat`.
+- **`suggest_spelling` with your table** also finds a form in which the end of the
+  stem changes: with `{"shaxar": "shahar"}`, `shaxri` → `shahri`.
+- **`cyrillic_spelling`** leaves `тс` inside a word of less than five letters
+  (`атс`), and knows the 90 names: `Ню-Йорк` → `Нью-Йорк`.
+- The table of stems has 1,846 stems (1,812 before). In the texts of lex.uz, 31.4
+  million words, 12,848 differ from what is written there, abbreviations not
+  counted; with 0.14.0 it was 13,214.
+- A few words that were as in lex.uz are not now. To Cyrillic they are 36 of the
+  31.4 million, all misspellings of its own that are now written right (`обект` 20
+  times, `ню-ёрк` 3). From Cyrillic they are 32, with `цц` (`кортина-дʼампеццо` 20).
+
+### Golden
+
+- **Golden diff 0.14.0 → 0.15.0, of 1441 inputs: 6** in the fields of conversion:
+  c1224 (`пицца` → `pitsa`), c1285 and c1286 (`Sent-Kits` in a name → `Сент-Китс`),
+  c1288 (`Kits` → `Китс`), c1302 (`Syerra-Leone` in a name → `Сьерра-Леоне`) and c1433
+  (`GOGOL` → `ГОГОЛЬ`). In 36 inputs `hyphenate` has new places. `tags` 0 / 57,
+  `scripts` 0 / 6. No inputs are added.
+
+### Data
+
+- `evaluation/names-2026-12/names.tsv` and `evaluation/misspellings-2026-12/stems.tsv`:
+  the names and the misspelt loanwords, each with its Cyrillic, and a README each.
+
 ## 0.14.0 — 2026-12-25
 
 737 loanwords are written right in Cyrillic: `budjet` → `бюджет`, `neft` →
