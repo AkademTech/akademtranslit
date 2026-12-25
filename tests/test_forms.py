@@ -72,6 +72,9 @@ def test_the_defective_verb_and_abbreviations_in_all_orthographies():
         assert len(stems(text, words)) == 1, text
     for text in ("днкга", "ДНКГА", "DNKGA", "Днкга"):
         assert stems(text, words) == [], text
+    # Small letters in it, in each orthography and with each apostrophe.
+    for text in ("МЖтКга", "MJtKga", "МЖтКка", "ЎРҚга", "OʻRQga", "O'RQga", "O\u2018RQga", "ÖRQga", "СЎҚга", "SO'Qga", "SÖQga"):
+        assert len(stems(text, {"mjtk", "oʻrq", "soʻq"})) == 1, text
     # As a word of the list, and as a form of the verb.
     assert stems("emasligi", {"emas", "emoq"}, derived=True) == ["emas", "emoq"]
     assert stems("emish", {"emmoq", "emoq"}) == ["emmoq", "emoq"]

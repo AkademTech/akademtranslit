@@ -333,13 +333,14 @@ def _part_key(part: str) -> str:
     return part
 
 
-# The end of an abbreviation in K or Q, before a g in lowercase.
-_SPELT_RE = re.compile("[A-ZĞÖŞÇА-ЯЁЎҚҒҲ][KQКҚ](?=[gг])")
+# The end of an abbreviation in K or Q, before a g in lowercase: DNKga, and
+# MJtKga and YuChQga, with small letters in them. Not the first letter of a part.
+_SPELT_RE = re.compile("(?<=[^-])[KQКҚ](?=[gг])")
 
 
 def _spelt(word: str, key: str) -> int:
     """Where in ``key``, that of ``word``, an abbreviation in ``K`` or ``Q``
-    ends that a ``g`` follows (``DNKga``), or 0. Only the capitals show it: in
+    ends that a ``g`` follows (``DNKga``), or 0. Only the capital shows it: in
     ``dnkga`` and ``DNKGA`` it cannot be told from a word."""
     word = unicodedata.normalize("NFC", word)
     found = _SPELT_RE.search(word)
@@ -554,8 +555,8 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     (['bormoq'], [])
 
     An abbreviation that ends in ``K`` or ``Q`` takes ``-ga`` as well as ``-ka``
-    and ``-qa``, since its letters are read by their names (0.15.0). The capitals
-    of ``word`` have to show it.
+    and ``-qa``, since its letters are read by their names (0.15.0). That letter
+    has to be a capital in ``word``, and the ``g`` after it a small one.
 
     >>> stems("DNKga", {"dnk"}), stems("DNKka", {"dnk"}), stems("dnkga", {"dnk"})
     (['dnk'], ['dnk'], [])

@@ -32,7 +32,8 @@ change. With `lexicon=False`, that is the only change in both directions.
   times as fast as with a dict; a dict still works. Python only.
 - **`stems` and `is_form` read the verb `emoq`:** `edi`, `ekan`, `emish`, `emas`,
   `esa`, with their persons and what is made of them (`ekanligi`, `emasmidi`). An
-  abbreviation in `K` or `Q` may take `-ga` as well: `DNKga` beside `DNKka`.
+  abbreviation in `K` or `Q` may take `-ga` as well: `DNKga` beside `DNKka`, and
+  `MJtKga`.
 - **The release on GitHub has the JavaScript port as a package,**
   `akademtranslit-0.15.0.tgz`. Its hash is in `SHA256SUMS-dist`.
 

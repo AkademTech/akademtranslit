@@ -98,6 +98,9 @@ FORMS = [
     # an abbreviation that ends in K or Q, by the names of its letters and by its end
     ("DNKga", "dnk"), ("DNKka", "dnk"), ("DNKgacha", "dnk"), ("DNKkacha", "dnk"), ("DNKning", "dnk"), ("DNKlarga", "dnk"),
     ("HHKga", "hhk"), ("HHKka", "hhk"), ("OAQga", "oaq"), ("OAQqa", "oaq"), ("DNK-RNKga", "dnk-rnk"), ("RNKga-chi", "rnk"),
+    # with small letters in it, and with two characters for its first letters
+    ("MJtKga", "mjtk"), ("MJtKka", "mjtk"), ("HEtKga", "hetk"), ("YuChQga", "yuchq"), ("ShNQga", "shnq"), ("OʻRQga", "oʻrq"),
+    ("OʻRQqa", "oʻrq"), ("SOʻQga", "soʻq"),
     # with the hyphen that the rules ask for
     ("boʻlsa-da", "boʻlmoq"),
 ]
@@ -140,6 +143,7 @@ OTHERS = [
     ("boʻlsada", "boʻlmoq"), ("kelsada", "kelmoq"), ("esada", "emoq"),
     # other words that begin as the defective verb, and what it does not have
     ("edinitsa", "emoq"), ("ekin", "emoq"), ("eman", "emoq"), ("emadi", "emoq"), ("emgan", "emoq"), ("esadi", "emoq"), ("ekandi", "emoq"),
-    # -ga after k and q is for an abbreviation, which its capitals show
+    # -ga after k and q is for an abbreviation, which its last letter shows
+    ("mjtkga", "mjtk"), ("Bankga", "bank"), ("Qoʻshiqga", "qoʻshiq"),
     ("dnkga", "dnk"), ("DNKGA", "dnk"), ("Dnkga", "dnk"), ("Tokga", "tok"), ("bankga", "bank"), ("DNKgi", "dnk"), ("DNKgadan", "dnk"),
 ]

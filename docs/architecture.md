@@ -186,9 +186,9 @@ module imports it. `tests/test_privacy.py` pins both.
   word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
   for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
   The defective verb (0.15.0) has states of its own too, `EM` and those it leads
-  to, since `emoq` has five forms and no others. `_spelt` looks at the capitals of
-  a word before they go: where an abbreviation in `K` or `Q` ends, `-ga` may stand
-  for `-ka` and `-qa`.
+  to, since `emoq` has five forms and no others. `_spelt` looks for a
+  capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
+  abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
   The port has the same text, and a test compares the two. What only some
   words take is a closed class, a set or a dict beside the grammar. `_heads`
   goes over the places

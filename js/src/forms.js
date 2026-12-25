@@ -201,8 +201,9 @@ const BITTA = "bitta";
 const EMOQ = "emoq";
 const CHA_LETTERS = 4;
 
-// The end of an abbreviation in K or Q, before a g in lowercase.
-const SPELT_RE = /[A-ZĞÖŞÇА-ЯЁЎҚҒҲ][KQКҚ](?=[gг])/u;
+// The end of an abbreviation in K or Q, before a g in lowercase: DNKga, and
+// MJtKga and YuChQga, with small letters in them. Not the first letter of a part.
+const SPELT_RE = /(?<=[^-])[KQКҚ](?=[gг])/u;
 
 const VOWELS = new Set("aeiou");
 const TURNED = "\u02bb";

@@ -1436,8 +1436,10 @@ If your list has verbs in another shape, add `moq` to their stems first.
   that comes before `emoq`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
-  forms of `dnk`. Its capitals have to show that it is one: `dnkga` is a form of
-  nothing, as `bankga` is not (`bankka`).
+  forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
+  the `g` after it a small letter: `dnkga` and `DNKGA` are forms of nothing, as
+  `bankga` is not a form of `bank` (`bankka`). A word of two letters that begins
+  with a consonant is no stem for any suffix, so `PQga` and `PQda` are not read.
 - **A misspelt form is a form of nothing**, so that `stems` can be used to check
   words. `yozayapman` is one: after a consonant the present tense is `-yap-`
   (`yozyapman`). `boʻlsada` is another: the particle `-da` is written with a
