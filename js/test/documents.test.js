@@ -221,8 +221,9 @@ for (const { id, format, text, error, replaced } of texts) {
   test(`${format} ${id}: Python's texts, and its words replaced`, async () => {
     const data = encoder.encode(text);
     if (error !== undefined) {
-      for (const promise of [documentTexts(data, { format }), replaceInDocument(data, { а: "б" }, { format })]) {
-        await assert.rejects(promise, (found) => {
+      // One after the other: a promise that is refused while another is awaited has no handler yet.
+      for (const read of [() => documentTexts(data, { format }), () => replaceInDocument(data, { а: "б" }, { format })]) {
+        await assert.rejects(read, (found) => {
           assert.deepEqual({ code: found.code, message: found.message }, error);
           return found instanceof DocumentError;
         });
@@ -242,8 +243,8 @@ test("the samples that convertDocument refuses: the same code and message", asyn
     // max_unpacked is the one option of a sample that these functions have too.
     const { maxUnpacked } = optionsOf(item);
     const archive = zip(item.parts);
-    for (const promise of [documentTexts(archive, { maxUnpacked }), replaceInDocument(archive, { а: "б" }, { maxUnpacked })]) {
-      await assert.rejects(promise, (error) => {
+    for (const read of [() => documentTexts(archive, { maxUnpacked }), () => replaceInDocument(archive, { а: "б" }, { maxUnpacked })]) {
+      await assert.rejects(read, (error) => {
         assert.deepEqual({ code: error.code, message: error.message }, item.error, item.id);
         return error instanceof DocumentError;
       });

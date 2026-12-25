@@ -981,7 +981,8 @@ run and no install is needed.
   `test_names.py` (0.12.0: `convert_name`; 0.13.0: the `ь`, on the names of
   `name_samples.py`);
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
-  case loses).
+  case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
+  the words that stay).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`

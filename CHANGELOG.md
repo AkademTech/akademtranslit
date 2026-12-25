@@ -1,5 +1,79 @@
 # Changelog
 
+## 0.14.0 — 2026-12-25
+
+737 loanwords are written right in Cyrillic: `budjet` → `бюджет`, `neft` →
+`нефть`. The texts of a document can be read, and words in them replaced. To check
+spelling, the library finds the known words near an unknown one, takes your own
+table of mistakes, and gives the `ь`, `ъ`, `ц` or `э` that a word in Cyrillic lacks.
+
+**The rules of `convert` change, from Latin to Cyrillic only:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.8`. From Cyrillic to Latin, and with
+`lexicon=False`, the output is that of 0.13.0.
+
+### Added
+
+- **`document_texts(data, *, format=None)`** in `akademtranslit.documents` gives the
+  paragraphs of a document, each whole, however many pieces the file cuts it into:
+  all formats that `convert_document` reads. Text marked as deleted, and the
+  instructions of fields and formulas, are not in it.
+- **`replace_in_document(data, words, *, format=None)`** writes one word for
+  another in a document: `{"xafta": "hafta"}`. A whole word in exactly that spelling is
+  replaced, not in links and other protected spans, and the rest of the file stays
+  byte for byte. In a workbook the formulas that look for the text of a cell change
+  with it. The report says how often each word was replaced. README, "The texts of a
+  document, and words in them".
+- **`suggest_near(word, words, *, most=3, budget=None)`** gives the words of your
+  list near one that it does not know, the likeliest first: `xafta` → `hafta`,
+  `mutaxasis` → `mutaxassis`, `universtet` → `universitet`, `kelyabdi` →
+  `kelyapti`. **`Budget(n)`** limits the work for a whole text. Python only.
+- **`cyrillic_spelling(word)`** gives a loanword in Cyrillic with the `ь`, `ъ`, `ц`
+  or `э` that it lacks: `албом` → `альбом`, `аксия` → `акция`, `патсиент` →
+  `пациент`; `None` for a word that is right, or that it does not know. Python only.
+- **`suggest_spelling(..., mistakes=...)`**, and `apply_spelling` too: a table of your
+  own, `{"kitop": "kitob"}`. The forms of a word are found by it as well
+  (`kitoplar` → `kitoblar`), and the rule of the suggestion is `mistake`. The
+  library has no such table.
+- The command `akademtranslit texts IN [--json]`: the paragraphs of a document, one
+  in a line.
+- The JavaScript port has `documentTexts` and `replaceInDocument`.
+
+### Changed
+
+- **The table of stems is made with a list of 737 loanwords too,** and has 1,812
+  stems (1,082 before). The letters of such a word in Latin do not show its `ь`,
+  `ъ`, `ц`, `э`, `ю` or `ё`:
+  `model` → `модель` (was `модел`), `abzas` → `абзац` (`абзас`), `duel` → `дуэль`
+  (`дуэл`), `rejissor` → `режиссёр` (`режиссор`). A `ь` at the end is written in
+  the word alone and not before a suffix: `neft` → `нефть`, `neftning` →
+  `нефтнинг`. In the texts of lex.uz, 31.4 million words, 13,214 now differ from
+  what is written there, abbreviations not counted; with 0.13.0 it was 89,878.
+- 143 forms that 0.13.0 wrote as they are in lex.uz are written otherwise now
+  (2,583 of those 31.4 million words): lex.uz has some words in two spellings
+  (`нефт` and `нефть`), and a few only in the old one (`лобектомиялар`, now
+  `лобэктомиялар`).
+- **`MAZ`** alone, the lorry, becomes `МАЗЬ`: `maz` is the ointment, which is more
+  frequent. Give `Protect(terms=["MAZ"])` to keep it.
+- **`Sent-Kits`** on its own is `Сент-Китс` (was `Сент-Киц`), as with `va Nevis`.
+- **`stems` and `is_form`** read the plural of address, `-sizlar` and `-ngizlar`:
+  `yozasizlar` and `yozdingizlar` are forms of `yozmoq`. Every other answer for the
+  103,449 words of `evaluation/lexuz-2026-12/` is as before.
+- `lexicon.js`, the table for the JavaScript port, is 20 KB compressed (was 13 KB);
+  the module for documents 50 KB (was 47 KB).
+
+### Golden
+
+- **Golden diff 0.13.0 → 0.14.0, of 1441 inputs: 6**, all in fields to Cyrillic:
+  c0510 (`siprofloksatsin` → `ципрофлоксацин`), c1014 (`syomka` → `съёмка`), c1015
+  (`adyutant` → `адъютант`), c1124 (`duel` → `дуэль`), c1226 (`shpris` → `шприц`)
+  and c1305 (`polsha` → `польша`). `tags` 0 / 57, `scripts` 0 / 6. No inputs are
+  added.
+
+### Data
+
+- `evaluation/loanwords-2026-12/stems.tsv`: the loanwords, each with its Cyrillic,
+  and a README that says how they were chosen.
+
 ## 0.13.0 — 2026-12-24
 
 Words can be divided at the end of a line: `syllables`, `hyphenate`, and patterns
