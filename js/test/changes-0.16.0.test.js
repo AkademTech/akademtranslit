@@ -5,6 +5,8 @@
 //    GES ГЭС, МЧЖ MChJ, in every direction and in capitals only; DXX ДХХ, but
 //    DXX yil; TS is ТС in a short word all in capitals; no mark between an
 //    abbreviation and a suffix in Cyrillic (AQSh'ga АҚШга).
+// B. More misspelt loanwords (reestr реестр), and t + s where two parts meet
+//    (soatsoz соатсоз), in the table of stems; emasmisiz is a form of emoq.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -23,6 +25,7 @@ import {
   toCyrillic,
   validate,
 } from "../src/index.js";
+import { stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
 import { TS_SHORT_WORDS, UZBEK_ABBREVIATIONS } from "../src/tables.js";
 
@@ -167,4 +170,61 @@ test("A: the keys do not change, nor the names", () => {
   assert.deepEqual(migrationReport("MChJning, YTTlar").check, []);
   assert.deepEqual(segments("QYoSV va SNiPga"), [["QYoSV va SNiPga", null]]);
   assert.equal(convertName("GES", LATIN_1995, CYRILLIC), "ГЕС");
+});
+
+// --- B: more misspelt loanwords, and t + s where two parts meet -----------------------------------
+
+const MISSPELT = [
+  ["dietik", "диетик"], ["gigienist", "гигиенист"], ["ierarxik", "иерархик"], ["kariera", "карьера"],
+  ["orientatsion", "ориентацион"], ["pietet", "пиетет"], ["proeksion", "проекцион"], ["proeksiya", "проекция"],
+  ["reestr", "реестр"], ["siesta", "сиеста"],
+];
+const TWO_PARTS = [["otsoqol", "отсоқол"], ["oʻtsochar", "ўтсочар"], ["soatsoz", "соатсоз"], ["yotsira", "ётсира"]];
+
+const FORMS = [
+  ["reestri", "реестри"], ["reestrlarda", "реестрларда"], ["proeksiyasi", "проекцияси"],
+  ["proeksiyalash", "проекциялаш"], ["proeksionlik", "проекционлик"], ["karierasi", "карьераси"],
+  ["karieramdan", "карьерамдан"], ["gigienistlar", "гигиенистлар"], ["ierarxiklik", "иерархиклик"],
+  ["soatsozlik", "соатсозлик"], ["soatsozning", "соатсознинг"], ["yotsiramoq", "ётсирамоқ"],
+  ["yotsirash", "ётсираш"], ["yotsiradi", "ётсиради"], ["yotsirab", "ётсираб"], ["yotsiramasdan", "ётсирамасдан"],
+  ["oʻtsocharlar", "ўтсочарлар"], ["otsoqolning", "отсоқолнинг"],
+];
+
+// Right before 0.16.0 too: by the rules, and by the table (samolyot).
+const RIGHT_BEFORE = [
+  ["hayotsevar", "ҳаётсевар"], ["davlatsevar", "давлатсевар"], ["soatsimon", "соатсимон"], ["baytsiz", "байтсиз"],
+  ["samolyotsozlik", "самолётсозлик"], ["ketsa", "кетса"], ["litsey", "лицей"], ["konditsioner", "кондиционер"],
+  ["reyestr", "реестр"], ["proyeksiya", "проекция"], ["karyera", "карьера"], ["proeksiyaviy", "проекциявий"],
+  ["karier", "кариэр"], ["poetik", "поэтик"], ["soat", "соат"], ["yot", "ёт"],
+];
+
+const first = (word) => word[0].toUpperCase() + word.slice(1);
+const withTable = (text, source, target) => convert(text, source, target, { lexicon });
+
+test("B: the new stems of the table, and their forms", () => {
+  for (const [latin, cyrillic] of [...MISSPELT, ...TWO_PARTS, ...FORMS, ...RIGHT_BEFORE]) {
+    const in2026 = convert(latin, LATIN_1995, LATIN_2026);
+    for (const [text, source] of [[latin, LATIN_1995], [latin, "auto"], [in2026, LATIN_2026]]) {
+      assert.equal(withTable(text, source, CYRILLIC), cyrillic);
+      assert.equal(withTable(text.toUpperCase(), source, CYRILLIC), cyrillic.toUpperCase());
+      assert.equal(withTable(first(text), source, CYRILLIC), first(cyrillic));
+    }
+  }
+  for (const [latin, cyrillic] of MISSPELT) {
+    assert.equal(withTable(latin, LATIN_1995, LATIN_2026), latin);
+    assert.equal(withTable(latin, LATIN_2026, LATIN_1995), latin);
+    const right = withTable(cyrillic, CYRILLIC, LATIN_1995);
+    assert.notEqual(right, latin);
+    assert.equal(withTable(right, LATIN_1995, CYRILLIC), cyrillic);
+  }
+  for (const [latin, cyrillic] of TWO_PARTS) assert.equal(withTable(cyrillic, CYRILLIC, LATIN_1995), latin);
+});
+
+test("B: the questions of the defective verb", () => {
+  for (const word of ["emasmisan", "emasmisiz", "emasmiz", "emasmidi", "Эмасмисиз", "EMASMISIZ"]) {
+    assert.deepEqual(stems(word, new Set(["emoq"])), ["emoq"], word);
+  }
+  for (const word of ["emasmisi", "emasmisizlar", "emasmiman", "emasmisanlar", "edimisiz"]) {
+    assert.deepEqual(stems(word, new Set(["emoq"])), [], word);
+  }
 });

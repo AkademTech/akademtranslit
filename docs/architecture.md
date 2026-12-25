@@ -498,7 +498,9 @@ stems:
   `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
   prefixes `poli` and `mezo`. The misspelt loanwords (0.15.0),
   `evaluation/misspellings-2026-12/stems.tsv`, have the same columns and follow
-  them in the same step; `sezdi` there keeps `sezd` out of the verb. `--report` lists the lex.uz pairs that the
+  them in the same step; `sezdi` there keeps `sezd` out of the verb. Four rows of
+  0.16.0 (`soatsoz`, `yotsira`, `otsoqol`, `oʻtsochar`) are Uzbek: `_ts_splits` has no
+  suffix to tell their т + с by. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
 

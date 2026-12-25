@@ -1,9 +1,10 @@
 # Misspelt loanwords, December 2026
 
-`stems.tsv` lists 34 stems in the 1995 Latin alphabet with their Cyrillic. Of
-them, 31 are loanwords as they are often misspelt, where the letters still say
+`stems.tsv` lists 48 stems in the 1995 Latin alphabet with their Cyrillic. Of
+them, 41 are loanwords as they are often misspelt, where the letters still say
 which word is meant: `klient` for `kliyent` (клиент), `obekt` for `obyekt`
-(объект), `resept` for `retsept` (рецепт). It is the fifth source of the
+(объект), `resept` for `retsept` (рецепт), and since 0.16.0 `reestr` for
+`reyestr` (реестр). It is the fifth source of the
 Latin → Cyrillic table: `tools/build_lexicon.py` reads it in its step 10, after
 `evaluation/loanwords-2026-12/`.
 
@@ -43,6 +44,10 @@ there is `suggest_spelling`.
 - `paparatsi` and `pitseriya` are not misspelt either. Since 0.15.0 the library
   writes a double `ц` as one (пицца → `pitsa`), and these two rows bring папарацци
   and пиццерия back. `pitsa` is in the loanwords, `Nitsa` in the names.
+- `otsoqol`, `oʻtsochar`, `soatsoz` and `yotsira` (0.16.0) are Uzbek and not
+  misspelt: a `t` and an `s` of two parts meet in them, and the rules read `ts`
+  before a vowel as `ц` (соацоз for соатсоз). `yotsira` is the stem of
+  `yotsiramoq`: ётсиради, ётсираш.
 
 ## License
 

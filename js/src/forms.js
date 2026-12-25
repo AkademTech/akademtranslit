@@ -103,7 +103,7 @@ MY iki>K
 EM di>DI kan>EN mish>EI mas>ES sa>EA
 EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
 EI @person lar>S
-ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E ki>E
+ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E misan>E misiz>E ki>E
 EA m>E ng>E k>E ngiz>E lar>E
 CG giz>W
 CQ qiz>W

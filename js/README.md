@@ -103,7 +103,7 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,846 stems that the
+The Python library writes Cyrillic with a table of 1,860 stems that the
 letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; since 0.14.0
 `budjet` → бюджет, `neft` → нефть), with
 the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,

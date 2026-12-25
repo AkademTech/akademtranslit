@@ -1477,8 +1477,8 @@ If your list has verbs in another shape, add `moq` to their stems first.
   noun it is not: `bolasizlar` are most often those without a child.
 - The defective verb is read since 0.15.0, as forms of `emoq`: `edi`, `edim`,
   `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
-  `emasligi`, `esa`. If your list has `emas` or `ekan` as a word of its own,
-  that comes before `emoq`.
+  `emasligi`, `esa`, and since 0.16.0 `emasmisan`, `emasmisiz`. If your list
+  has `emas` or `ekan` as a word of its own, that comes before `emoq`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
@@ -2065,7 +2065,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,846 stems, made from the words that
+library keeps them as data: a table of 1,860 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
 words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
@@ -2158,14 +2158,18 @@ lex.uz writes in two ways (`neft`), and common words that are rare there
 ```
 
 The fifth source (0.15.0) is `evaluation/misspellings-2026-12/stems.tsv` (see
-the README there): 31 loanwords as they are often misspelt in Latin, where it is
-clear which word is meant. In Cyrillic they are written right; from one Latin
-alphabet to the other the word stays as it was typed. The list is not a rule: an
-`e` after a vowel is `э` in most words.
+the README there): loanwords as they are often misspelt in Latin, where it is
+clear which word is meant, 31 in 0.15.0 and 41 since 0.16.0. In Cyrillic they are
+written right; from one Latin alphabet to the other the word stays as it was
+typed. The list is not a rule: an `e` after a vowel is `э` in most words. Since
+0.16.0 it also has four Uzbek stems in which a `t` and an `s` of two parts meet,
+which is not `ц` (`soatsoz`):
 
 ```python
 >>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
 'клиент, объектлар, диета, проект, рецепт, процессор'
+>>> to_cyrillic("reestr, proeksiya, kariera, soatsoz, yotsiradi")
+'реестр, проекция, карьера, соатсоз, ётсиради'
 >>> to_cyrillic("dielektrik, poliefir, duet, sezdi")
 'диэлектрик, полиэфир, дуэт, сезди'
 >>> to_latin("пицца, Ницца", "latin_1995"), convert("klient", "latin_1995", "latin_2026")
@@ -2269,6 +2273,8 @@ the whole data, from which the table was made:
 | 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
 | 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
+| 0.16.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2289,6 +2295,11 @@ differ from lex.uz on purpose: six forms in 33 occurrences are its own
 misspellings, which the table now writes right (обект 20, объект here), and from
 Cyrillic four forms in 32 occurrences have a double `ц`, which lex.uz writes `tss`
 (кортина-дʼампеццо 20).
+
+In 0.16.0, 12,826 are wrong: `reestri` (22) and `soatsozlik` (4) are right now, and
+lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The abbreviations are in
+lowercase in this data and are not converted as abbreviations; in capitals see
+"Abbreviations of Uzbek".
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2319,6 +2330,8 @@ the table does to words it has not seen:
 | 0.14.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 | 0.15.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
+| 0.16.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.16.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,805 / 21,518 (96.69 %) | 99.209 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the last row says less about words that the
@@ -2331,9 +2344,9 @@ all the same, which are not held out; the forms it writes wrong that the
 rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
 неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
-loanwords too, 37 forms in 796 occurrences, нефт (476) first. On the whole
-data, the table writes 250 forms (4,101 occurrences) wrong that the rules write
-right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518): the less common spelling of a stem
+loanwords too, 37 forms in 796 occurrences, нефт (476) first (0.16.0: 38, 798).
+On the whole data, the table writes 259 forms (4,141 occurrences) wrong that the
+rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137): the less common spelling of a stem
 the table has, such as автомобил (371 times, against автомобиль 16,367) and, of
 the medical stems, серебрал (49, against церебрал 249). What is still wrong in
 0.4.0 is mostly not the table's to fix: forms in fewer than 3 documents (611),

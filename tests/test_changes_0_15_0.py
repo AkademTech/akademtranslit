@@ -216,8 +216,8 @@ def test_the_misspelt_words_are_the_file():
     lines = path.read_bytes().decode("utf-8").splitlines()
     rows = [tuple(line.split("\t")) for line in lines[2:]]
     others = [("paparatsi", "папарацци"), ("pitseriya", "пиццерия"), ("sezdi", "сезди")]
-    assert [row[0].rstrip("+") for row in rows] == sorted(latin for latin, _ in MISSPELT + others)
-    assert {(latin.rstrip("+"), cyrillic) for latin, cyrillic in rows} == set(MISSPELT + others)
+    # tests/test_changes_0_16_0.py has the rows that came later.
+    assert {(latin.rstrip("+"), cyrillic) for latin, cyrillic in rows} >= set(MISSPELT + others)
 
 
 @pytest.mark.parametrize("latin, cyrillic", MISSPELT + MISSPELT_FORMS + NOT_MISSPELT)

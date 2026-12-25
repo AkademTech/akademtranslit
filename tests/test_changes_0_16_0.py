@@ -7,6 +7,9 @@ A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 42 of
    words beside them say so. In a short word all in capitals ``TS`` is ТС, not Ц.
    Going to Cyrillic, the mark between an abbreviation and a suffix is dropped
    (``AQSh'ga`` АҚШга). ``normalize`` is as it was.
+B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), and four
+   stems where a ``t`` and an ``s`` of two parts meet (``soatsoz`` соатсоз). The
+   questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
 
 ``js/test/changes-0.16.0.test.js`` has the same tables for the JavaScript
 port.
@@ -29,6 +32,7 @@ from akademtranslit import (
     migration_report,
     normalize,
     segments,
+    stems,
     to_ascii,
     to_cyrillic,
     validate,
@@ -255,3 +259,70 @@ def test_the_other_functions():
     assert segments("QYoSV va SNiPga") == [("QYoSV va SNiPga", None)]
     # A name is no text: the list is not for it.
     assert convert_name("GES", target=CYRILLIC) == "ГЕС"
+
+
+# --- B: more misspelt loanwords, and t + s where two parts meet -----------------------------------
+
+MISSPELT = [
+    ("dietik", "диетик"), ("gigienist", "гигиенист"), ("ierarxik", "иерархик"), ("kariera", "карьера"),
+    ("orientatsion", "ориентацион"), ("pietet", "пиетет"), ("proeksion", "проекцион"), ("proeksiya", "проекция"),
+    ("reestr", "реестр"), ("siesta", "сиеста"),
+]
+TWO_PARTS = [("otsoqol", "отсоқол"), ("oʻtsochar", "ўтсочар"), ("soatsoz", "соатсоз"), ("yotsira", "ётсира")]
+
+FORMS = [
+    ("reestri", "реестри"), ("reestrlarda", "реестрларда"), ("proeksiyasi", "проекцияси"),
+    ("proeksiyalash", "проекциялаш"), ("proeksionlik", "проекционлик"), ("karierasi", "карьераси"),
+    ("karieramdan", "карьерамдан"), ("gigienistlar", "гигиенистлар"), ("ierarxiklik", "иерархиклик"),
+    ("soatsozlik", "соатсозлик"), ("soatsozning", "соатсознинг"), ("yotsiramoq", "ётсирамоқ"),
+    ("yotsirash", "ётсираш"), ("yotsiradi", "ётсиради"), ("yotsirab", "ётсираб"), ("yotsiramasdan", "ётсирамасдан"),
+    ("oʻtsocharlar", "ўтсочарлар"), ("otsoqolning", "отсоқолнинг"),
+]
+
+# Right before 0.16.0 too: by the rules, and by the table (samolyot).
+RIGHT_BEFORE = [
+    ("hayotsevar", "ҳаётсевар"), ("davlatsevar", "давлатсевар"), ("soatsimon", "соатсимон"), ("baytsiz", "байтсиз"),
+    ("samolyotsozlik", "самолётсозлик"), ("ketsa", "кетса"), ("litsey", "лицей"), ("konditsioner", "кондиционер"),
+    ("reyestr", "реестр"), ("proyeksiya", "проекция"), ("karyera", "карьера"), ("proeksiyaviy", "проекциявий"),
+    ("karier", "кариэр"), ("poetik", "поэтик"), ("soat", "соат"), ("yot", "ёт"),
+]
+
+
+def test_the_new_stems_are_in_the_file():
+    path = REPO / "evaluation" / "misspellings-2026-12" / "stems.tsv"
+    if not path.is_file():
+        pytest.skip("evaluation/misspellings-2026-12 is not here")
+    rows = [tuple(line.split("\t")) for line in path.read_text(encoding="utf-8").splitlines()[2:]]
+    assert len(rows) == 34 + len(MISSPELT) + len(TWO_PARTS)
+    assert set(MISSPELT + TWO_PARTS) <= set(rows)
+    stems = [row[0].rstrip("+") for row in rows]
+    assert stems == sorted(set(stems))
+
+
+@pytest.mark.parametrize("latin, cyrillic", MISSPELT + TWO_PARTS + FORMS + RIGHT_BEFORE)
+def test_the_new_stems(latin, cyrillic):
+    in_2026 = convert(latin, LATIN_1995, LATIN_2026)
+    for text, source in ((latin, LATIN_1995), (latin, "auto"), (in_2026, LATIN_2026)):
+        assert convert(text, source, CYRILLIC) == cyrillic
+        assert convert(text.upper(), source, CYRILLIC) == cyrillic.upper()
+        assert convert(text[0].upper() + text[1:], source, CYRILLIC) == cyrillic[0].upper() + cyrillic[1:]
+
+
+@pytest.mark.parametrize("latin, cyrillic", MISSPELT)
+def test_a_misspelt_word_stays_so_in_latin(latin, cyrillic):
+    assert convert(latin, LATIN_1995, LATIN_2026) == latin == convert(latin, LATIN_2026, LATIN_1995)
+    # From Cyrillic the right word comes, and it goes back.
+    right = convert(cyrillic, CYRILLIC, LATIN_1995)
+    assert right != latin and convert(right, LATIN_1995, CYRILLIC) == cyrillic
+
+
+@pytest.mark.parametrize("latin, cyrillic", TWO_PARTS)
+def test_two_parts_go_both_ways(latin, cyrillic):
+    assert convert(cyrillic, CYRILLIC, LATIN_1995) == latin
+
+
+def test_the_questions_of_the_defective_verb():
+    for word in ("emasmisan", "emasmisiz", "emasmiz", "emasmidi", "Эмасмисиз", "emasmisiz".upper()):
+        assert stems(word, {"emoq"}) == ["emoq"], word
+    for word in ("emasmisi", "emasmisizlar", "emasmiman", "emasmisanlar", "edimisiz"):
+        assert stems(word, {"emoq"}) == [], word

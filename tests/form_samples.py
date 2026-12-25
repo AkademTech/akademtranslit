@@ -94,6 +94,7 @@ FORMS = [
     ("ekanligini", "emoq"), ("ekanliklari", "emoq"), ("ekani", "emoq"), ("ekanidan", "emoq"), ("emishlar", "emoq"),
     ("emassiz", "emoq"), ("emaslar", "emoq"), ("emasligi", "emoq"), ("emaslikning", "emoq"), ("emasdi", "emoq"),
     ("emasmidi", "emoq"), ("emaskan", "emoq"), ("emasdir", "emoq"), ("emasmi", "emoq"), ("esam", "emoq"), ("esangiz", "emoq"),
+    ("emasmisan", "emoq"), ("emasmisiz", "emoq"), ("emasmiz", "emoq"),
     ("emas-ku", "emoq"), ("esa-da", "emoq"),
     # an abbreviation that ends in K or Q, by the names of its letters and by its end
     ("DNKga", "dnk"), ("DNKka", "dnk"), ("DNKgacha", "dnk"), ("DNKkacha", "dnk"), ("DNKning", "dnk"), ("DNKlarga", "dnk"),

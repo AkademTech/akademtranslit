@@ -301,6 +301,7 @@ diafilm диафильм
 dibrometil дибромэтил
 dibromtetraftoretan дибромтетрафторэтан
 dieta+ диета
+dietik диетик
 dietiletilfosfonat диэтилэтилфосфонат
 dietolog диетолог
 differensi дифференци
@@ -536,6 +537,7 @@ gidrozol гидрозоль гидрозол
 gigagers гигагерц
 gigiena гигиена
 gigienik гигиеник
+gigienist гигиенист
 gilbert гильберт
 gildiya гильдия
 gilosh+ гильош
@@ -571,6 +573,7 @@ hetk ҳэтк
 hetkka ҳэткка
 idalgo идальго
 idensifikatsiya иденцификация
+ierarxik иерархик
 ierarxiya иерархия
 ieroglif иероглиф
 iezuit иезуит
@@ -687,6 +690,7 @@ kaputsin капуцин
 karakatitsa каракатица
 karate каратэ
 karboksimetilsellyuloza карбоксиметилцеллюлоза
+kariera карьера
 karser карцер
 karsinologiya карцинология
 karsinoma карцинома
@@ -1093,6 +1097,7 @@ opunsiya опунция
 ordinares ординарец
 organizasiya организация
 orientalist ориенталист
+orientatsion ориентацион
 orientatsiya ориентация
 orientir ориентир
 ossillograf осциллограф
@@ -1105,12 +1110,14 @@ osvobodit освободить освободит
 otel отель отел
 otelyer отельер
 otsek отсек
+otsoqol отсоқол
 otsutstvi отсутстви
 otsutstviya отсутствия
 otsutstviye отсутствие
 otvetstvennogo ответственного
 otvetstvennost ответственность ответственност
 ovarektomiya оварэктомия
+oʻtsochar ўтсочар
 oʻzdeuavto ўздэуавто
 oʻznaslelita ўзнаслэлита
 palma+ пальма
@@ -1165,6 +1172,7 @@ persepsiya перцепция
 persulfat персульфат
 peryodat перйодат
 petlitsa петлица
+pietet пиетет
 pinset пинцет
 pitsa+ пицца
 pitseriya пиццерия
@@ -1242,6 +1250,8 @@ prodovolstvennoy продовольственной
 produksi продукци
 produksiya продукция
 produksiyu продукцию
+proeksion проекцион
+proeksiya проекция
 proekt проект
 professionalnogo профессионального
 professionalnoy профессиональной
@@ -1318,6 +1328,7 @@ realgar реальгар
 reanimobil реанимобиль реанимобил
 reduksion редукцион
 reduksiya редукция
+reestr реестр
 reevakuatsiya реэвакуация
 referensiya референция
 refraksion рефракцион
@@ -1503,6 +1514,7 @@ siano циано
 sianokobalamin цианокобаламин
 sianoz цианоз
 sidenya сиденья
+siesta сиеста
 siferblat циферблат
 siflutrin цифлутрин
 sifra+ цифра
@@ -1613,6 +1625,7 @@ sledovatel следователь следовател
 slesar слесарь слесар
 smalta смальта
 smesitel смеситель смесител
+soatsoz соатсоз
 sobol+ соболь собол
 solvatatsiya сольватация
 solvent сольвент
@@ -1888,6 +1901,7 @@ yodid+ йодид
 yodlangan йодланган
 yoga йога
 yogurt йогурт
+yotsira ётсира
 yul+ йул
 yuqotgan йуқотган
 yurisdiksiya юрисдикция
