@@ -102,6 +102,8 @@ FORMS = [
     # with small letters in it, and with two characters for its first letters
     ("MJtKga", "mjtk"), ("MJtKka", "mjtk"), ("HEtKga", "hetk"), ("YuChQga", "yuchq"), ("ShNQga", "shnq"), ("OʻRQga", "oʻrq"),
     ("OʻRQqa", "oʻrq"), ("SOʻQga", "soʻq"),
+    # 0.16.0: of two letters
+    ("PQda", "pq"), ("PQga", "pq"), ("PQqa", "pq"), ("XKning", "xk"), ("JKda", "jk"), ("PQlarda", "pq"), ("PQda-chi", "pq"),
     # with the hyphen that the rules ask for
     ("boʻlsa-da", "boʻlmoq"),
 ]
@@ -155,4 +157,6 @@ OTHERS = [
     # 0.16.0: a third l, and -li after the -moq of a verb
     ("metallli", "metall"), ("metalllilar", "metall"), ("metallliligi", "metall"), ("yozmoqli", "yozmoq"),
     ("koʻtarmoqlilar", "koʻtarmoq"), ("bermoqli", "bermoq"),
+    # two letters, but not two capitals and a suffix in small letters
+    ("pqda", "pq"), ("PQDA", "pq"), ("Pqda", "pq"), ("PQka", "pq"), ("Tayoq", "ta"),
 ]

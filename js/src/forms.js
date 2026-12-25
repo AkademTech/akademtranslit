@@ -11,7 +11,7 @@ import {
   O_FORM_WORD,
   wordClass,
 } from "./rules.js";
-import { cpLength, readOptions, requireString, typeName } from "./unicode.js";
+import { cpLength, isLowerText, isUpper, readOptions, requireString, typeName } from "./unicode.js";
 
 /** The longest word that is read, in characters. */
 export const MAX_WORD = 64;
@@ -306,6 +306,14 @@ function speltEnd(word, key) {
   return key.startsWith(head) ? head.length : 0;
 }
 
+/** Where in ``key``, that of ``word``, an abbreviation of two capitals ends, before small letters only (PQda), or 0. */
+function twoCapitalsEnd(word, key) {
+  const [first = "", second = "", ...others] = word.normalize("NFC");
+  if (!isUpper(first) || !isUpper(second) || !isLowerText(others.join("").replaceAll("-", ""))) return 0;
+  const head = keyOf(first + second);
+  return key.startsWith(head) ? head.length : 0;
+}
+
 function letters(word) {
   let n = 0;
   for (const ch of word) if (!MARKS.has(ch)) n += 1;
@@ -329,9 +337,10 @@ function softens(head) {
   );
 }
 
-/** The suffixes of one word. What it has read it does not read again. ``spelt``: see speltEnd(). */
+/** The suffixes of one word. What it has read it does not read again. ``spelt``, ``two``: see speltEnd(), twoCapitalsEnd(). */
 class Reader {
-  constructor(word, states, spelt) {
+  constructor(word, states, spelt, two) {
+    this.two = two;
     this.word = word;
     this.states = states;
     this.spelt = spelt;
@@ -394,7 +403,7 @@ function notTaken(head, words) {
 function isNoun(reader, head, at, words, derived) {
   if (PRONOUNS.has(head)) return reader.reads(at, "U");
   const size = letters(head);
-  if (size < 2 || (size === 2 && !VOWELS.has(head[0]))) return false;
+  if (size < 2 || (size === 2 && !VOWELS.has(head[0]) && at !== reader.two)) return false;
   const { word } = reader;
   if (head.endsWith("ni") && word.startsWith("ng", at)) return false;
   if (head.endsWith("ll") && word.startsWith("ar", at) && reader.reads(at + 2, "P")) return true;
@@ -442,10 +451,10 @@ function stemsAt(reader, head, at, words, derived) {
 }
 
 /** The words of ``words`` that ``word``, a key, is a form of: the longest first. */
-function headsOf(word, words, derived, spelt) {
+function headsOf(word, words, derived, spelt, two) {
   const found = words.has(word) ? [word] : [];
   if (cpLength(word) > MAX_WORD) return found;
-  const reader = new Reader(word, statesOf(derived), spelt);
+  const reader = new Reader(word, statesOf(derived), spelt, two);
   const bitta = word.startsWith(BITTA) && words.has("bir") && reader.reads(5, "2");
   for (let at = word.length - 1; at > 0; at -= 1) {
     if (!MARKS.has(word[at])) found.push(...stemsAt(reader, word.slice(0, at), at, words, derived));
@@ -466,9 +475,10 @@ function checkedWords(words) {
 function find(word, words, derived) {
   const key = keyOf(word);
   const spelt = speltEnd(word, key);
-  const out = headsOf(key, words, derived, spelt);
+  const two = twoCapitalsEnd(word, key);
+  const out = headsOf(key, words, derived, spelt, two);
   const at = key.lastIndexOf("-");
-  if (at >= 0 && HYPHENATED.includes(key.slice(at + 1))) out.push(...headsOf(key.slice(0, at), words, derived, spelt));
+  if (at >= 0 && HYPHENATED.includes(key.slice(at + 1))) out.push(...headsOf(key.slice(0, at), words, derived, spelt, two));
   return [...new Set(out)];
 }
 

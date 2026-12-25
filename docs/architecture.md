@@ -79,7 +79,13 @@ module imports it. `tests/test_privacy.py` pins both.
   quotes and each quote on its own (`_russian`: the Cyrillic words of
   `rules._words`, `detection._UZBEK_LETTERS` and `_RUSSIAN_LETTERS`,
   `RUSSIAN_FUNCTION_WORDS`), and gives the Russian ones without the spaces
-  around them. `convert(..., skip_russian=True)` cuts them out of the
+  around them. Where `щ` or `ы` is the only sign, the Uzbek words are counted
+  against the function words (0.16.0; `_uzbek_word`: `UZBEK_WORDS`, a list, and
+  `UZBEK_ENDINGS`, one regular expression that the port has too). Both leave out
+  what Russian has as well: a Russian passage must not be lost to a word such as
+  `бор`, or to `найди`, which ends like `келди`. The whole sentence is then
+  converted: a span of the one Russian word would leave a word in Cyrillic in the
+  middle of Latin text. `convert(..., skip_russian=True)` cuts them out of the
   unprotected pieces (`_without_passages`, kind `russian`) when the source
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
@@ -202,7 +208,10 @@ module imports it. `tests/test_privacy.py` pins both.
   the length of the word; `MAX_WORD`). It uses `rules` (`word_class` and the
   conversions of one word) and `unicodedata`. `WordList.known` does not use
   it: without the derived suffixes it mended fewer slips in the measurement
-  of 0.12.0, and with them it would know more misspelt words.
+  of 0.12.0, and with them it would know more misspelt words. Its own list of
+  suffixes has `-ga` and not `-ka`, so it reads `DNKka` by a rule for a capital
+  `K` or `Q` (`_SPELT_KA_RE`, 0.16.0). `_two_capitals` lets an abbreviation of two
+  letters take a suffix, which no other short word does.
   `tools/evaluate_forms.py` measures it.
 - `hyphenation.py` (0.13.0; `js/src/hyphenation.js`) has `syllables` and
   `hyphenate`. `_sounds` reads a word of any orthography as letters of
@@ -1050,7 +1059,9 @@ run and no install is needed.
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
   the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
-  and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of Uzbek).
+  and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of
+  Uzbek, the new stems, the misspellings that `derived=True` read, abbreviations
+  of two letters, and a Russian word in an Uzbek sentence).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
@@ -1168,7 +1179,8 @@ points whose canonical combining class is not 0 (`nfc_bounds`), both
 checked on every code point against `unicode-<version>.json`. The fixtures
 hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
 golden file leaves out) on every golden and trap input, and the 100
-sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
+sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 300 of
+`one-word.tsv` there (`russian-<version>.json`).
 
 `englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:
 UTF-16 offsets inside, code points outside. The words and names it knows are

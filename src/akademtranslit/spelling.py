@@ -81,6 +81,10 @@ MIN_HEAD_LETTERS = 3
 #: of 100,000 letters, a line of a broken file, took 20 s and 8 GB.
 MAX_SUFFIXES = 40
 
+# An abbreviation in K or Q with -ka or -qa: its letters, and the suffix after
+# its first letter. STEM_SUFFIXES has -ga, as the names of the letters take it.
+_SPELT_KA_RE = re.compile("^(.*(?:K(?=k)|Q(?=q)))[kq](a.*)$", re.S)
+
 _MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _VOWELS = frozenset("aeiou")
 # The consonants before which the tutuq may be missing; y is not one here.
@@ -237,8 +241,15 @@ class WordList:
         """True if ``word`` is in the list, or begins with a word of the list
         of three letters or more that only Uzbek suffixes
         (:data:`~akademtranslit.rules.STEM_SUFFIXES`) follow: ``kitoblar``
-        with ``kitob``."""
-        return bool(self._heads(normalize_word(word)))
+        with ``kitob``. An abbreviation that ends in a capital ``K`` or ``Q``
+        may have ``-ka``, ``-qa`` as well as ``-ga`` (``DNKka``; 0.16.0)."""
+        if self._heads(normalize_word(word)):
+            return True
+        found = _SPELT_KA_RE.search(unicodedata.normalize("NFC", word))
+        if found is None:
+            return False
+        head = normalize_word(found.group(1))
+        return len(head) in self._heads(head + "g" + normalize_word(found.group(2)))
 
     def _heads(self, word: str) -> list:
         """The lengths of the heads of ``word``, normalised, that make it

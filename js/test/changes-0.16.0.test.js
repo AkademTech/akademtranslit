@@ -9,8 +9,12 @@
 //    (soatsoz соатсоз), in the table of stems; emasmisiz is a form of emoq.
 // C. With derived: true, stems() does not read boshlik where the list has
 //    boshliq, metallli for metalli, nor yozmoqli.
+// D. stems() reads an abbreviation of two capitals (PQda), and a Russian word in
+//    an Uzbek sentence does not make it Russian for russianSpans(). known() is
+//    in Python only.
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -22,6 +26,7 @@ import {
   convertName,
   migrationReport,
   normalize,
+  russianSpans,
   segments,
   toAscii,
   toCyrillic,
@@ -29,7 +34,9 @@ import {
 } from "../src/index.js";
 import { stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
+import { NOT_UZBEK_ENDINGS, UZBEK_ENDINGS, UZBEK_WORDS } from "../src/russian.js";
 import { TS_SHORT_WORDS, UZBEK_ABBREVIATIONS } from "../src/tables.js";
+import { readFixture, sha256 } from "./support.js";
 
 // --- A: the list ----------------------------------------------------------------------------
 
@@ -273,4 +280,64 @@ test("C: derived forms", () => {
     assert.deepEqual(stems(word, words, { derived: true }), list(derived), word);
     assert.deepEqual(stems(word, words), list(byDefault), word);
   }
+});
+
+// --- D: abbreviations of two letters, a Russian word in an Uzbek sentence --------------------
+
+const TWO_CAPITALS = [
+  ["PQda", "pq"], ["PQga", "pq"], ["PQqa", "pq"], ["PQning", "pq"], ["PQlarda", "pq"], ["PQda-chi", "pq"],
+  ["XKning", "xk"], ["XKka", "xk"], ["XKga", "xk"], ["JKda", "jk"], ["ПҚда", "pq"], ["ХКнинг", "xk"], ["ЖКга", "jk"],
+  ["PQ", "pq"], ["pq", "pq"], ["OʻTlar", "oʻt"], ["oʻtlar", "oʻt"],
+  ["pqda", ""], ["PQDA", ""], ["Pqda", ""], ["pQda", ""], ["пқда", ""], ["ПҚДА", ""], ["PQka", ""], ["Tayoq", ""], ["TAYoq", ""],
+  ["PQdA", ""], ["PQda1", ""],
+];
+
+test("D: abbreviations of two letters", () => {
+  const words = new Set(["pq", "xk", "jk", "sh", "ta", "oʻt"]);
+  for (const [word, stem] of TWO_CAPITALS) {
+    assert.deepEqual(stems(word, words), stem ? [stem] : [], word);
+    assert.deepEqual(stems(word, words, { derived: true }), stem ? [stem] : [], word);
+  }
+});
+
+const ONE_RUSSIAN_WORD = [
+  ["Сырдарё вилояти маркази.", []],
+  ["Дадам борщ пиширди.", []],
+  ["Бу товарищ келди.", []],
+  ["Плащ сотиб олди.", []],
+  ["ДАДАМ БОРЩ ПИШИРДИ.", []],
+  ["Она борщ пиширди.", []], // она: mother
+  ["Акам «Новый мир» журналини олди.", []],
+  ["Ҳужжат: «Дадам борщ пиширди».", []],
+  ["Он купил новый плащ", ["Он купил новый плащ"]],
+  ["Она варит борщ.", ["Она варит борщ."]],
+  ["Щука, борщ, плащ.", ["Щука, борщ, плащ."]],
+  ["Тренинг и скрининг выросли.", ["Тренинг и скрининг выросли."]],
+  ["Доллар вырос, суперлиги закрыты.", ["Доллар вырос, суперлиги закрыты."]],
+  ["Мы билан не вышли.", ["Мы билан не вышли."]], // two function words, as before
+  ["Я купил плащ билан.", ["Я купил плащ билан."]], // as many function words as Uzbek ones
+  ["Чемпион лыжани ечди.", ["Чемпион лыжани ечди."]], // a known limit
+  ["Дима Билан выступил вчера.", []], // a known limit: a name that is an Uzbek word
+  ["Ҳисобот тайёр. Он купил новый плащ. Плащ сотиб олди.", ["Он купил новый плащ."]],
+];
+
+test("D: a Russian word in an Uzbek sentence", () => {
+  for (const [text, found] of ONE_RUSSIAN_WORD) {
+    assert.deepEqual(russianSpans(text).map(([a, b]) => text.slice(a, b)), found, text); // all in the BMP
+    const kept = convert(text, "auto", LATIN_2026, { skipRussian: true });
+    if (found.length) for (const piece of found) assert.ok(kept.includes(piece), text);
+    else assert.equal(kept, convert(text, "auto", LATIN_2026), text);
+  }
+});
+
+test("D: the 300 sentences of evaluation/russian-2026-12/one-word.tsv, and the words, are Python's", () => {
+  const fixture = readFixture(/^russian-.*\.json$/u);
+  const data = readFileSync(new URL("../../evaluation/russian-2026-12/one-word.tsv", import.meta.url));
+  assert.equal(sha256(data), fixture.one_word_sha256);
+  const rows = data.toString("utf8").split("\n").filter((line) => /^u\d/u.test(line)).map((line) => line.split("\t"));
+  assert.equal(rows.length, 300);
+  for (const [id, , text] of rows) assert.deepEqual(russianSpans(text), fixture.one_word[id], id);
+  const { russian } = readFixture(/^tables-.*\.json$/u);
+  assert.deepEqual([...UZBEK_WORDS], russian.UZBEK_WORDS);
+  assert.deepEqual([UZBEK_ENDINGS, NOT_UZBEK_ENDINGS], [russian.UZBEK_ENDINGS, russian.NOT_UZBEK_ENDINGS]);
 });

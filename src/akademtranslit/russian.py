@@ -16,6 +16,8 @@ are missed or misread.
 
 from __future__ import annotations
 
+import re
+
 from .detection import _RUSSIAN_LETTERS, _UZBEK_LETTERS
 from .rules import CYRILLIC_WORD, _words, word_class
 
@@ -32,6 +34,69 @@ MIN_WORDS = 3
 
 #: The distinct function words a passage without ``щ`` or ``ы`` must have.
 MIN_FUNCTION_WORDS = 2
+
+#: Frequent Uzbek words without ``ў қ ғ ҳ``, in lowercase: a sentence with
+#: ``щ`` or ``ы`` and one of these may be Uzbek with a Russian word in it
+#: (0.16.0). A word that Russian has too is not here: ``бор``, ``дам``,
+#: ``ким``, ``она``, ``пул``, ``сон``, ``туман``.
+UZBEK_WORDS = frozenset(
+    # pronouns, particles, conjunctions, postpositions
+    "ва ёки ёхуд аммо лекин чунки агар балки масалан яъни билан учун каби сингари кейин олдин аввал сари буён "
+    "бу шу ушбу мен сен биз сиз улар мени сени уни бизни сизни уларни менга сенга унга бизга сизга уларга "
+    "менда унда бизда сизда уларда мендан ундан биздан сиздан менинг сенинг унинг бунинг шунинг бунда шунда "
+    "бундан шундан бундай шундай шунингдек нима нега нечта нечанчи баъзи барча бари бошка айрим энг жуда яна "
+    "эди эдим эдик эдилар экан эмиш эмас эса эга деб деди дея дейди деган илтимос албатта хайр майли борми "
+    # numbers and time
+    "бир икки уч беш олти етти саккиз минг битта иккита учта бешта олтита мингта биринчи иккинчи учинчи "
+    "бугун кеча эрта эртага эрталаб кечаси кечки йил йили йилда йилги йиллик кун куни кунда кунги соатда ойда "
+    "душанба сешанба чоршанба пайшанба шанба якшанба "
+    # adjectives and adverbs
+    "янги эски катта кичик яхши ёмон чиройли баланд паст узун оппок арзон тоза тез секин кам баъзан доим "
+    "керак лозим зарур мумкин тайёр мавжуд миллий олий умумий "
+    # people, places, things
+    "ота отам отаси онам онаси дада дадам ойим акам укам опам синглим бола одам одамлар аёл киши оила дустим "
+    "вилоят вилояти вилоятида маркази марказида тумани туманида тошкент тошкентда бухоро андижон жиззах "
+    "мактаб мактаби мактабда китоб китоби китобни дарс дарси дарсда дарсга уй уйи уйда уйга ишга ишда ишдан иши "
+    "нарх нархи нархлари эшик эшиги эшикни хат сув суви нон чой мева сабзавот дарё ёмгир бозор бозорда бозорга "
+    "вазири вазирлиги раиси кенгаши идораси хизмат хизмати ташкилоти корхонаси тили номи номли сони "
+    "бино биноси майдон майдони расм таржима тажриба бекор "
+    # of laws and documents
+    "давлат амалга ташкил таълим таълими ошириш асосида тегишли иш ишлар ишлари ахборот таъминлаш мазкур жорий "
+    "фаолият фаолияти фаолиятини тартибда тартиби тартибга махсус назорат назорати жумладан ижтимоий ички кейинги "
+    "хорижий жисмоний назарда киритиш божхона тайёрлаш асосий тизими тизимини ижро баён ариза жалб ваколатли ягона "
+    "савдо илмий тиббий марказий саноат тадбиркорлик жами мактабгача таъмирлаш масъул доир иштирок самарали янада "
+    "яратиш оид маданият шахсий нисбатан давомида замонавий асосан мурожаат рухсат бартараф риоя ичида шартнома "
+    "сифатида мажбурий расмий эълон оммавий ёрдам мерос яшаш "
+    # verbs
+    "олиб келиб бориб кириб кетиб етиб сотиб этиб бериб туриб юриб ишлаб бошлаб айтиб ёзиб очиб кутиб "
+    "олди келди кетди берди борди кирди этди турди тушди чекди очди ёзди ёпди айтди билди урди юрди ювди ошди тугади топди бажарди "
+    "олдим келдим бордим этдим олдик келдик бордик этдик "
+    "олинг келинг беринг боринг айтинг ёзинг кутинг олади келади беради боради киради туради юради этади "
+    "этиш олиш бериш бориш келиш ишлаш этган этилган берган олган келган борган ёзган турибди".split()
+)
+
+#: The ends of an Uzbek word that Russian words do not have, as a regular
+#: expression for a word in lowercase (0.16.0). Left out are the suffixes a
+#: Russian word may end like: ``найди``, ``продан``, ``команда``, ``книга``,
+#: ``корни``, ``столик``, ``шалаш``.
+UZBEK_ENDINGS = (
+    "^(?:.{2,}(?:лар(?:и|им|имиз|ингиз)?(?:ни|нинг|га|да|дан|даги)?|нинг|даги|[аи]диган|йдиган|ётган|япти|яптилар"
+    "|[иу]нгиз|[аий]миз|[аиу]сиз|изми|[бдклнт]ми|[злнтчш]ган|майди|[бзйклнрстчш]мади|тади|(?:ил|ин)(?:ди|ади)"
+    "|[аиу]лади|[нрш]лади|[аио]тди|[аиу]шди|[иуюё]рди|[аиоу][кпс]ди|изди|[аи]бди|[лнрт]дими|[лнт]дим|[аиу]рдим|[нрш]ладим"
+    "|[лртш]дик|[кмпстчш]да|увда|[дкпстчш]га|[клмнчш]дан|[оу]вчи|[аиу]рлик|чилик|(?:ил|ин|ан)син)"
+    "|.{3,}(?:лиги(?:ни|нинг|га|да|дан)?|[аиоу]си(?:ни|га|да|дан)|[зклмнрст]идан|ан(?:ди|ади)"
+    "|[тш]ириш|ланиш|ликка)"
+    "|.{4,}[рт]дан)$"
+)
+
+#: Russian words, and ends of them, that :data:`UZBEK_ENDINGS` would read.
+NOT_UZBEK_ENDINGS = "(?:доллар|(?:тре|скри|кли|тю|спин|^ин|^пин|^кер)нинг|(?:супер|евро|мини)лиги|^наманган)$"
+
+_UZBEK_END_RE = re.compile(UZBEK_ENDINGS)
+_NOT_UZBEK_END_RE = re.compile(NOT_UZBEK_ENDINGS)
+
+# The function words that are Uzbek words too: mother, horse, ten, trace.
+_FUNCTION_WORDS_OF_BOTH = frozenset("она от он из".split())
 
 # What ends a sentence, and a line: the line ends of str.splitlines().
 _SENTENCE_ENDS = frozenset(".!?\u2026")
@@ -57,9 +122,17 @@ def russian_spans(text: str) -> list:
 
     * it has at least :data:`MIN_WORDS` (3) words with a Cyrillic letter,
     * it has none of the Uzbek letters ``ў қ ғ ҳ`` (in either case),
-    * and it has ``щ`` or ``ы`` (in either case), or at least
-      :data:`MIN_FUNCTION_WORDS` (2) different words of
-      :data:`RUSSIAN_FUNCTION_WORDS`, in any case.
+    * and it has at least :data:`MIN_FUNCTION_WORDS` (2) different words of
+      :data:`RUSSIAN_FUNCTION_WORDS`, in any case; or it has ``щ`` or ``ы``
+      (in either case), and no more Uzbek words than function words.
+
+    The Uzbek words are those of :data:`UZBEK_WORDS` and those that end as
+    only an Uzbek word does, :data:`UZBEK_ENDINGS` (0.16.0): a Russian word
+    or name in an Uzbek sentence does not make it Russian. ``она``, ``от``,
+    ``он`` and ``из``, which are words of both, do not count against them.
+
+    >>> russian_spans("Дадам борщ пиширди."), russian_spans("Он купил новый плащ.")
+    ([], [(0, 20)])
 
     A Russian sentence is one passage, its quotes in it, but for a quote
     with an Uzbek letter, which is left out. In a sentence that is not
@@ -73,7 +146,8 @@ def russian_spans(text: str) -> list:
     words, or one without ``щ``, ``ы`` and two function words, is missed,
     and an Uzbek sentence of three or more words with none of ``ў қ ғ ҳ``
     and two of the words (``она``, ``от``, ``из``, ``он`` are Uzbek words
-    too) is read as Russian.
+    too) is read as Russian, and so is one with ``щ`` or ``ы`` whose other
+    words the lists do not know.
     """
     spans = []
     start = 0
@@ -176,7 +250,17 @@ def _russian(text: str, parts: list) -> bool:
         words += [m.group() for m in _words(text, a, b) if word_class(m.group()) == CYRILLIC_WORD]
     if len(words) < MIN_WORDS:
         return False
-    return letters or len({word.lower() for word in words} & RUSSIAN_FUNCTION_WORDS) >= MIN_FUNCTION_WORDS
+    lower = [word.lower() for word in words]
+    russian = RUSSIAN_FUNCTION_WORDS.intersection(lower)
+    if len(russian) >= MIN_FUNCTION_WORDS:
+        return True
+    return letters and sum(map(_uzbek_word, lower)) <= len(russian - _FUNCTION_WORDS_OF_BOTH)
+
+
+def _uzbek_word(word: str) -> bool:
+    """True if ``word``, in lowercase, is one of :data:`UZBEK_WORDS` or ends
+    as only an Uzbek word does (0.16.0)."""
+    return word in UZBEK_WORDS or bool(_UZBEK_END_RE.search(word)) and not _NOT_UZBEK_END_RE.search(word)
 
 
 def _trimmed(text: str, start: int, end: int) -> list:

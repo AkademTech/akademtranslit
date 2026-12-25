@@ -12,6 +12,9 @@ B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), 
    questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
 C. ``stems(..., derived=True)`` does not read ``boshlik`` where the list has
    ``boshliq``, ``metallli`` for ``metalli``, nor ``yozmoqli``.
+D. ``stems`` reads an abbreviation of two capitals (``PQda``), and
+   ``WordList.known`` knows ``DNKka``. A Russian word in an Uzbek sentence
+   (Дадам борщ пиширди.) does not make it Russian for ``russian_spans``.
 
 ``js/test/changes-0.16.0.test.js`` has the same tables for the JavaScript
 port.
@@ -22,24 +25,27 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from timing import linear
 
 from akademtranslit import (
     CYRILLIC,
     LATIN_1995,
     LATIN_2026,
+    WordList,
     convert,
     convert_detailed,
     convert_name,
     cyrillic_spelling,
     migration_report,
     normalize,
+    russian_spans,
     segments,
     stems,
     to_ascii,
     to_cyrillic,
     validate,
 )
-from akademtranslit import forms
+from akademtranslit import forms, russian
 from akademtranslit.lexicon import builtin
 from akademtranslit.tables import TS_SHORT_WORDS, UZBEK_ABBREVIATIONS
 
@@ -386,3 +392,93 @@ def test_the_nouns_in_moq():
         assert stems(noun + "li", {noun}) == []
     # Those that are the word of a verb too are read as its forms, as before.
     assert stems("chaqdi", {"chaqmoq"}) == ["chaqmoq"] and stems("tomdi", {"tomoq"}) == []
+
+
+# --- D: abbreviations of two letters, known(), a Russian word in an Uzbek sentence ------------------
+
+TWO_LETTERS = {"pq", "xk", "jk", "sh", "ta", "oʻt"}
+# word, the stem
+TWO_CAPITALS = [
+    ("PQda", "pq"), ("PQga", "pq"), ("PQqa", "pq"), ("PQning", "pq"), ("PQlarda", "pq"), ("PQda-chi", "pq"),
+    ("XKning", "xk"), ("XKka", "xk"), ("XKga", "xk"), ("JKda", "jk"), ("ПҚда", "pq"), ("ХКнинг", "xk"), ("ЖКга", "jk"),
+    ("PQ", "pq"), ("pq", "pq"), ("OʻTlar", "oʻt"), ("oʻtlar", "oʻt"),
+    ("pqda", ""), ("PQDA", ""), ("Pqda", ""), ("pQda", ""), ("пқда", ""), ("ПҚДА", ""), ("PQka", ""), ("Tayoq", ""), ("TAYoq", ""),
+    ("PQdA", ""), ("PQda1", ""),
+]
+
+
+@pytest.mark.parametrize("word, stem", TWO_CAPITALS)
+def test_abbreviations_of_two_letters(word, stem):
+    assert stems(word, TWO_LETTERS) == stem.split()
+    assert stems(word, TWO_LETTERS, derived=True) == stem.split()
+
+
+# word, known with the list of the next line
+KNOWN = [
+    ("DNK", True), ("DNKga", True), ("DNKka", True), ("DNKkacha", True), ("OAQqa", True), ("OAQga", True), ("MJtKka", True),
+    ("dnkka", False), ("DNKKA", False), ("OAQka", False), ("DNKqa", False), ("DNKkada", False), ("bankka", False), ("Kka", False),
+    ("DNKkaDNKka", False), ("BANKka", True), ("BankKka", False), ("PQqa", False), ("", False),
+]
+KNOWN_LIST = ["DNK", "OAQ", "MJtK", "bank", "PQ"]
+
+
+@pytest.mark.parametrize("word, known", KNOWN)
+def test_known_after_an_abbreviation(word, known):
+    words = WordList(KNOWN_LIST)
+    assert words.known(word) is known
+    assert (words | WordList(["kitob"])).known(word) is known
+
+
+def test_known_takes_linear_time():
+    linear(lambda n: "DNK" + "kaK" * (n // 3), WordList(KNOWN_LIST).known, 50_000)
+    linear(lambda n: "DNKka" + "siz" * (n // 3) + "x", WordList(KNOWN_LIST).known, 50_000)
+
+
+# text, the passages
+ONE_RUSSIAN_WORD = [
+    ("Сырдарё вилояти маркази.", []),
+    ("Дадам борщ пиширди.", []),
+    ("Бу товарищ келди.", []),
+    ("Плащ сотиб олди.", []),
+    ("ДАДАМ БОРЩ ПИШИРДИ.", []),
+    ("Она борщ пиширди.", []),  # она: mother
+    ("Акам «Новый мир» журналини олди.", []),
+    ("Ҳужжат: «Дадам борщ пиширди».", []),
+    ("Он купил новый плащ", ["Он купил новый плащ"]),
+    ("Она варит борщ.", ["Она варит борщ."]),
+    ("Щука, борщ, плащ.", ["Щука, борщ, плащ."]),
+    ("Тренинг и скрининг выросли.", ["Тренинг и скрининг выросли."]),
+    ("Доллар вырос, суперлиги закрыты.", ["Доллар вырос, суперлиги закрыты."]),
+    ("Мы билан не вышли.", ["Мы билан не вышли."]),  # two function words, as before
+    ("Я купил плащ билан.", ["Я купил плащ билан."]),  # as many function words as Uzbek ones
+    ("Чемпион лыжани ечди.", ["Чемпион лыжани ечди."]),  # a known limit
+    ("Дима Билан выступил вчера.", []),  # a known limit: a name that is an Uzbek word
+    ("Ҳисобот тайёр. Он купил новый плащ. Плащ сотиб олди.", ["Он купил новый плащ."]),
+]
+
+
+@pytest.mark.parametrize("text, found", ONE_RUSSIAN_WORD)
+def test_a_russian_word_in_an_uzbek_sentence(text, found):
+    assert [text[a:b] for a, b in russian_spans(text)] == found
+    kept = convert(text, target=LATIN_2026, skip_russian=True)
+    assert all(piece in kept for piece in found) and (found or kept == convert(text, target=LATIN_2026))
+
+
+def test_the_uzbek_words_it_counts():
+    words = russian.UZBEK_WORDS
+    assert len(words) > 300 and all(word == word.lower() and not set(word) & set("ўқғҳщы") for word in words)
+    # Not those that are Russian words too, nor a function word.
+    assert not words & (russian.RUSSIAN_FUNCTION_WORDS | set("бор дам ким пул сон туман банк бюджет орган салом".split()))
+    assert russian._FUNCTION_WORDS_OF_BOTH < russian.RUSSIAN_FUNCTION_WORDS
+    # Russian words that end like an Uzbek suffix.
+    for word in ("найди продан команда книга корни столик шалаш люди впереди дорога чемодан карлик ослаб гриб тренинг "
+                 "скрининг клининг тюнинг спиннинг доллар суперлиги наманган курган орган погоди видим подтвердим "
+                 "людьми накорми бумаги лиги шланг сёмга штанга правда кувалда звезда").split():
+        assert not russian._uzbek_word(word), word
+    for word in "китоблар болаларнинг туманидаги келаётган ишлаяпти берилди очилади борамиз кутдингиз вазирлиги доирасида".split():
+        assert russian._uzbek_word(word), word
+
+
+def test_russian_spans_takes_linear_time():
+    linear(lambda n: "лар" * (n // 3) + " борщ щи", russian_spans, 50_000)
+    linear(lambda n: "Дадам борщ пиширди " * (n // 19), russian_spans, 50_000)

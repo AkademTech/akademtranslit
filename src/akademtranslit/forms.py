@@ -359,6 +359,17 @@ def _spelt(word: str, key: str) -> int:
     return len(head) if key.startswith(head) else 0
 
 
+def _two_capitals(word: str, key: str) -> int:
+    """Where in ``key``, that of ``word``, an abbreviation of two letters ends
+    (``PQda``), or 0: two capitals, and only small letters after them (0.16.0)."""
+    word = unicodedata.normalize("NFC", word)
+    rest = word[2:].replace("-", "")
+    if not (word[:1].isupper() and word[1:2].isupper() and rest.islower()):
+        return 0
+    head = _key(word[:2])
+    return len(head) if key.startswith(head) else 0
+
+
 def _letters(word: str) -> int:
     return sum(ch not in _MARKS for ch in word)
 
@@ -382,11 +393,13 @@ class _Reader:
     """The suffixes of one word: which of its ends a state of the grammar
     reads. What it has read it does not read again, so the time for a word
     grows with its length. ``spelt``: where an abbreviation in ``k`` or ``q``
-    ends (:func:`_spelt`), or 0."""
+    ends (:func:`_spelt`), or 0; ``two``: where one of two letters does
+    (:func:`_two_capitals`), or 0."""
 
-    __slots__ = ("word", "states", "seen", "spelt")
+    __slots__ = ("word", "states", "seen", "spelt", "two")
 
-    def __init__(self, word: str, states: dict, spelt: int = 0) -> None:
+    def __init__(self, word: str, states: dict, spelt: int = 0, two: int = 0) -> None:
+        self.two = two
         self.word = word
         self.states = states
         self.seen: dict = {}
@@ -433,13 +446,13 @@ class _Reader:
         return False
 
 
-def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0) -> list:
+def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0, two: int = 0) -> list:
     """The words of ``words`` that ``word``, a key, is a form of, each as
     ``(its letters in word, the word)``: the longest first."""
     found = [(len(word), word)] if word in words else []
     if len(word) > MAX_WORD:
         return found
-    reader = _Reader(word, _states(derived), spelt)
+    reader = _Reader(word, _states(derived), spelt, two)
     for at in range(len(word) - 1, 0, -1):
         head = word[:at]
         if word[at] in _MARKS or _letters(head) < least:
@@ -510,8 +523,8 @@ def _noun(reader: _Reader, head: str, at: int, words, derived: bool) -> bool:
     if head in PRONOUNS:
         return reader.reads(at, "U")
     letters = _letters(head)
-    if letters < 2 or letters == 2 and head[0] not in _VOWELS:
-        return False  # ha + m, ta + yoq; not ot + lar
+    if letters < 2 or letters == 2 and head[0] not in _VOWELS and at != reader.two:
+        return False  # ha + m, ta + yoq; not ot + lar, PQ + da
     word = reader.word
     if head.endswith("ni") and word.startswith("ng", at):
         return False  # -ning is one suffix: kitobning is not kitobni + ng
@@ -595,6 +608,13 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     >>> stems("DNKga", {"dnk"}), stems("DNKka", {"dnk"}), stems("dnkga", {"dnk"})
     (['dnk'], ['dnk'], [])
 
+    A word of two letters that begins with a consonant is no stem (``ta`` in
+    ``tayoq``), but an abbreviation of two capitals is, before a suffix in small
+    letters (0.16.0).
+
+    >>> stems("PQda", {"pq"}), stems("ПҚнинг", {"pq"}), stems("pqda", {"pq"})
+    (['pq'], ['pq'], [])
+
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than
     :data:`MAX_WORD` characters is a form of itself only.
@@ -602,11 +622,11 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     key = _checked(word, "word")
     if isinstance(words, str) or not hasattr(words, "__contains__"):
         raise TypeError(f"words must be a collection of words, not {type(words).__name__}")
-    spelt = _spelt(word, key)
-    out = [stem for _, stem in _heads(key, words, derived, spelt=spelt)]
+    spelt, two = _spelt(word, key), _two_capitals(word, key)
+    out = [stem for _, stem in _heads(key, words, derived, 0, spelt, two)]
     head, hyphen, particle = key.rpartition("-")
     if hyphen and particle in HYPHENATED:
-        out.extend(stem for _, stem in _heads(head, words, derived, spelt=spelt) if stem not in out)
+        out.extend(stem for _, stem in _heads(head, words, derived, 0, spelt, two) if stem not in out)
     return out
 
 

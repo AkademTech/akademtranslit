@@ -899,13 +899,31 @@ when the source is Cyrillic or `auto`; from Latin it changes nothing:
 
 A passage is a sentence, or the inside of a quote (`«…»`, `"…"`, `„…“`) in
 a sentence; it is Russian when it has three Cyrillic words or more, none of
-`ў қ ғ ҳ`, and `щ` or `ы` or two different Russian function words (`в`,
-`на`, `и`, `не`, `что`, `это`, `он`, `мы` and 20 others). It is a heuristic,
-not language identification. On `evaluation/russian-2026-12/`, 100 short
-sentences written for it, it finds 24 of 40 Russian passages (18 of 30
-sentences, 6 of 10 quotes in Uzbek sentences) and marks 1 of 60 Uzbek
-sentences, one with `музыка` written the Russian way; no Uzbek input of the
-golden vectors has a passage. It is off by default.
+`ў қ ғ ҳ`, and two different Russian function words (`в`, `на`, `и`, `не`,
+`что`, `это`, `он`, `мы` and 20 others), or `щ` or `ы`.
+
+One Russian word or name does not make an Uzbek sentence Russian (0.16.0). A
+sentence with `щ` or `ы` is Uzbek if it has more Uzbek words than Russian
+function words: frequent words that Russian does not have (`билан`, `келди`,
+`янги`), and words that end as no Russian word does (`-лар`, `-нинг`, `-илди`).
+Then all of it is converted, the Russian word too:
+
+```python
+>>> russian_spans("Дадам борщ пиширди."), russian_spans("Он купил новый плащ.")
+([], [(0, 20)])
+>>> to_latin("Сырдарё вилояти маркази.", skip_russian=True)
+'Sirdaryo viloyati markazi.'
+
+```
+
+It is a heuristic, not language identification. On `evaluation/russian-2026-12/`,
+100 short sentences written for it, it finds 24 of 40 Russian passages (18 of 30
+sentences, 6 of 10 quotes in Uzbek sentences) and marks none of 60 Uzbek
+sentences. On 200 Uzbek sentences with one word in `щ` or `ы`, in the same
+place, it takes 3 of the 549 other words for Russian; 0.15.0 took all of them.
+The lists were made with these sentences at hand: of 53 written afterwards it
+still takes 12. No Uzbek input of the golden vectors has a passage. It is off by
+default.
 
 The JavaScript port has it since 0.9.0: `russianSpans(text)`, with the
 offsets in code points as Python counts them, and the option `skipRussian`
@@ -1490,8 +1508,11 @@ If your list has verbs in another shape, add `moq` to their stems first.
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
   the `g` after it a small letter: `dnkga` and `DNKGA` are forms of nothing, as
-  `bankga` is not a form of `bank` (`bankka`). A word of two letters that begins
-  with a consonant is no stem for any suffix, so `PQga` and `PQda` are not read.
+  `bankga` is not a form of `bank` (`bankka`).
+- An abbreviation of two letters is read since 0.16.0, if both are capitals and
+  the suffix is in small letters: `PQda`, `PQga` and `PQqa` are forms of `pq`, and
+  `XKning` of `xk`. `pqda` and `PQDA` are forms of nothing: any other word of two
+  letters that begins with a consonant is no stem for a suffix (`ta` in `tayoq`).
 - **A misspelt form is a form of nothing**, so that `stems` can be used to check
   words. `yozayapman` is one: after a consonant the present tense is `-yap-`
   (`yozyapman`). `boʻlsada` is another: the particle `-da` is written with a
@@ -1652,7 +1673,8 @@ it yours as a `WordList`.
   counted in `skipped`. `a | b` and `WordList.union(a, b, …)` join lists;
   `len()` and `in` work. `known(word)` is true for a word of the list, and
   for one that begins with a word of the list of three letters or more
-  followed only by Uzbek suffixes (`kitoblar`).
+  followed only by Uzbek suffixes (`kitoblar`). After an abbreviation that ends
+  in a capital `K` or `Q` they are `-ka` and `-qa` too (`DNKka`; 0.16.0).
 - **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5, mistakes=None)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
@@ -1770,7 +1792,7 @@ It adds those letters and changes nothing else, so `обьект` (for `объе
 abbreviation: give the words of a heading in lowercase. In a word of less than
 five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
 longer word with `тс` that is two parts of a compound, or an abbreviation in
-lowercase, can be read wrong (`соатсозлик`).
+lowercase, can be read wrong (`автоматсозлик`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without
@@ -2024,8 +2046,8 @@ The known misses:
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
-  оцимон).
+  avtomatsoz → автомацоз (автоматсоз). `-simon` was one until 0.4.1 (otsimon was
+  оцимон); the table of stems below has soatsoz (соатсоз) since 0.16.0.
 - pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
   and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
   and Ницца since 0.15.0.
@@ -2830,12 +2852,18 @@ Each is a choice, not an accident; the tests hold the library to it.
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
   mappings"). `skip_russian=True` (since 0.8.0; in JavaScript since
   0.9.0) keeps the passages `russian_spans` finds, but that is a
-  heuristic: it finds 24 of 40 Russian passages of its test set, and marks
-  1 of 60 Uzbek sentences (see "Russian passages"). A short Russian
-  sentence, or one without `щ`,
-  `ы` and two function words, is converted; an Uzbek sentence of three
-  words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
-  and `от` is kept.
+  heuristic: it finds 24 of 40 Russian passages of its test set (see "Russian
+  passages"). A short Russian sentence, or one without `щ`,
+  `ы` and two function words, is converted. An Uzbek sentence of three
+  words or more without `ў қ ғ ҳ` is kept if it has two words such as `она`
+  and `от`, or if it has `щ` or `ы` and no other word that the library knows to
+  be Uzbek (`Чемпион лыжани ечди.`).
+- **Words with two readings.** Some Latin words are two words in Cyrillic, and
+  the library writes one of them, whatever the text is about. `yod` is `ёд`
+  (memory) and `йод` (iodine): it gives `ёд`, and `yodli tuz` gives `ёдли туз`,
+  while `yodlangan` gives `йодланган`, as lex.uz has it. To Latin both are `yod`.
+  `convert_detailed` does not mark these words: read a text about iodine by
+  eye.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
   `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)

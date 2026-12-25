@@ -9,13 +9,19 @@ Uzbek sentence with a Russian quote; ``uz``, an Uzbek sentence, many of them
 with Russian loanwords. A Russian passage is *found* when
 ``russian_spans(text)`` has exactly its span (the sentence without the
 spaces around it, or the inside of the quote). A *false signal* is a span
-of an Uzbek row, or a span of a ``ru-quote`` row other than its quote. Not
-part of the installed package; the library is imported from ``src/``.
+of an Uzbek row, or a span of a ``ru-quote`` row other than its quote.
+
+The second file, ``one-word.tsv`` (0.16.0), has 200 Uzbek sentences with one
+word in ``щ`` or ``ы`` each, for which the *other* words that a span takes are
+counted, and 100 Russian sentences, which are found when the whole sentence
+is the span. Not part of the installed package; the library is imported from
+``src/``.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +29,9 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
 COLUMNS = ("id", "kind", "text", "russian")
 KINDS = ("ru", "ru-quote", "uz")
+ONE_WORD = REPO / "evaluation" / "russian-2026-12" / "one-word.tsv"
+ONE_WORD_COLUMNS = ("id", "kind", "text", "word")
+WORD_RE = re.compile("[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*")
 
 #: The library, once :func:`load_library` has imported it.
 lib = None
@@ -91,6 +100,52 @@ def measure(rows: list) -> dict:
     return {"rows": out, "counts": counts, "found": found_by_kind, "false": false_by_kind}
 
 
+def read_one_word(path: Path = ONE_WORD) -> list:
+    """The rows of ``one-word.tsv``, as dicts; each is checked: the word of an
+    Uzbek row is the only one in it with ``щ`` or ``ы``, and a Russian row,
+    whose empty last column may be left out, has one too."""
+    rows = []
+    header = None
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        if not line or line.startswith("#"):
+            continue
+        fields = tuple(line.split("\t"))
+        if header is None:
+            if fields != ONE_WORD_COLUMNS:
+                raise ValueError(f"{path.name}: the columns are {fields}, not {ONE_WORD_COLUMNS}")
+            header = fields
+            continue
+        row = dict(zip(header, fields + ("",)))
+        marked = [word for word in WORD_RE.findall(row["text"]) if re.search("[щыЩЫ]", word)]
+        if row["kind"] not in ("uz", "ru") or not marked or row["kind"] == "uz" and marked != [row["word"]]:
+            raise ValueError(f"{path.name}: {line!r}")
+        rows.append(row)
+    return rows
+
+
+def measure_one_word(rows: list) -> dict:
+    """``uz``: the rows, their words but the one, those that a span takes, and
+    the ids of the sentences these are in; ``ru``: the rows and the ids of
+    those that are not found whole."""
+    uzbek = {"rows": 0, "words": 0, "taken": 0, "ids": []}
+    russian = {"rows": 0, "missed": []}
+    for row in rows:
+        spans = lib.russian_spans(row["text"])
+        if row["kind"] == "ru":
+            russian["rows"] += 1
+            if spans != [(0, len(row["text"]))]:
+                russian["missed"].append(row["id"])
+            continue
+        others = [m for m in WORD_RE.finditer(row["text"]) if m.group() != row["word"]]
+        taken = sum(any(a <= m.start() and m.end() <= b for a, b in spans) for m in others)
+        uzbek["rows"] += 1
+        uzbek["words"] += len(others)
+        uzbek["taken"] += taken
+        if taken:
+            uzbek["ids"].append(row["id"])
+    return {"uz": uzbek, "ru": russian}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rows", action="store_true", help="print every row")
@@ -109,6 +164,15 @@ def main(argv=None) -> int:
         if args.rows or missed or false_signal:
             mark = "MISSED " if missed else "FALSE  " if false_signal else ""
             print(f"  {mark}{row['id']} {row['kind']}: {row['text']} -> {[row['text'][a:b] for a, b in spans]}")
+    rows = read_one_word()
+    one = measure_one_word(rows)
+    texts = {row["id"]: row["text"] for row in rows}
+    uzbek, russian = one["uz"], one["ru"]
+    print(f"{ONE_WORD.relative_to(REPO)}: {uzbek['taken']} of {uzbek['words']} Uzbek words taken for Russian, "
+          f"in {len(uzbek['ids'])} of {uzbek['rows']} sentences with one Russian word")
+    print(f"  found whole: {russian['rows'] - len(russian['missed'])} of {russian['rows']} Russian sentences")
+    for id_ in uzbek["ids"] + russian["missed"]:
+        print(f"  {'FALSE ' if id_ in uzbek['ids'] else 'MISSED'} {id_}: {texts[id_]}")
     return 0
 
 
