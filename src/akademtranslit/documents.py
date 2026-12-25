@@ -725,7 +725,10 @@ def replace_in_document(data: bytes, words: dict, *, format=None, max_unpacked: 
     apostrophes included: ``xafta`` is not replaced in ``Xafta`` nor in
     ``xaftalik``, and is in ``xafta-xafta``, twice, since each part of a word
     with a hyphen is a word, as for :func:`~akademtranslit.suggest_spelling`.
-    So a key with a space or a hyphen in it is never found. Protected spans (a
+    So a key with a space or a hyphen in it is never found, and neither is a word
+    in which the file has a letter as two characters (``У`` and U+0306 for
+    ``Ў``); ``convert_document`` writes it as one, also from an orthography to
+    itself. Protected spans (a
     link, an e-mail address: see :func:`~akademtranslit.segments`) stay, and so does
     all that :func:`document_texts` does not give. Each word is looked at once:
     ``{"a": "b", "b": "a"}`` changes the two places.

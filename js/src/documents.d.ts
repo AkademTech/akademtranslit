@@ -157,7 +157,9 @@ export declare function documentTexts(data: Uint8Array, options?: ReadingOptions
  * Write one word for another in a document (Python's replace_in_document,
  * 0.14.0). ``words`` is a plain object, word -> what to write for it. A word is
  * replaced where it stands whole and in this spelling, capitals and
- * apostrophes included, outside protected spans; the rest of the file stays
+ * apostrophes included, outside protected spans; not a word in which the file
+ * has a letter as two characters (O and U+0308), which convertDocument() makes
+ * one. The rest of the file stays
  * byte for byte, its language tags too. The promise is rejected as that of
  * convertDocument(); with a TypeError when ``words`` is not a plain object of
  * strings, and a RangeError when one of them is empty or what is to be written

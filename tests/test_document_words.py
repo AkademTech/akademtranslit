@@ -14,6 +14,7 @@ import io
 import random
 import re
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -110,6 +111,17 @@ def test_the_words_of_the_report_are_those_of_the_texts(name):
     assert report["parts"] == [] and report["changed"] == 0 and report["replaced"] == {}
     if name != "docx-astral":  # a letter written as two characters
         assert report["words"] == sum(word_count(text, {"skip_english": False}) for text in texts)
+
+
+@pytest.mark.parametrize("word, script", [("ўзбек", "cyrillic"), ("özbek", "latin_2026")])
+def test_a_letter_written_as_two_characters(word, script):
+    """Such a word is not found, whichever way it is given, until convert_document has made one letter of the two."""
+    apart = unicodedata.normalize("NFD", word)
+    data = f"<p>{apart} {word}</p>".encode()
+    result = replace_in_document(data, {word: "X", apart: "Y"}, format="html")
+    assert result.data.decode() == f"<p>{apart} X</p>" and result.report["replaced"] == {word: 1}
+    composed = convert_document(data, "auto", script, format="html").data
+    assert replace_in_document(composed, {word: "X"}, format="html").data == b"<p>X X</p>"
 
 
 def test_the_texts_of_a_docx():

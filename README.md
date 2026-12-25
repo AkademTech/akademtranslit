@@ -1190,8 +1190,11 @@ another, and leaves the rest of the file as it is, byte for byte:
 orthographies. A word is replaced where it stands whole and in exactly this
 spelling: `xafta`, but not `Xafta` or `xaftalik`. Each part of a word with a
 hyphen is a word (`xafta-xafta` is two), so a key with a hyphen or a space is
-never found. Links, e-mail addresses and the other protected spans stay. An
-empty word, or an empty text to write for it, is a `ValueError`.
+never found. Neither is a word in which the file has a letter as two characters
+(`У` and U+0306 for `Ў`): give the document to `convert_document` first, with the
+orthography that it has as the target, and such letters become one. Links, e-mail
+addresses and the other protected spans stay. An empty word, or an empty text to
+write for it, is a `ValueError`.
 
 - The texts are those that `convert_document` converts, counted as there: a
   text box, which Word writes twice, once, and a text of a workbook once,
