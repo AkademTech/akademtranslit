@@ -854,7 +854,8 @@ def test_ts_cyrillic_to_latin_2026(cyrillic, latin):
 def test_ts_latin_to_cyrillic_does_not_change():
     """Known loss (README): marganes comes back as марганес."""
     assert to_cyrillic("marganes") == "марганес"
-    assert to_cyrillic("neneslar va shpris") == "ненеслар ва шприс"
+    assert to_cyrillic("neneslar va shpris", lexicon=False) == "ненеслар ва шприс"
+    assert to_cyrillic("neneslar va shpris") == "ненеслар ва шприц"  # a loanword of the table (0.14.0)
     assert to_cyrillic("litsey, botsman") == "лицей, боцман"
 
 
@@ -970,7 +971,7 @@ NEW_INPUTS = {
     "c1224": ("лицей, боцман, плацдарм, пицца, шприци", "ts", "cyrillic",
               (None, "litsey, botsman, platsdarm, pitssa, shpritsi", "litsey, botsman, platsdarm, pitssa, şpritsi")),
     "c1225": ("МАРГАНЕЦ, Марганец", "ts", "cyrillic", (None, "MARGANES, Marganes", "MARGANES, Marganes")),
-    "c1226": ("marganes, neneslar, shpris", "ts", "latin_1995", ("марганес, ненеслар, шприс", None, "marganes, neneslar, şpris")),
+    "c1226": ("marganes, neneslar, shpris", "ts", "latin_1995", ("марганес, ненеслар, шприц", None, "marganes, neneslar, şpris")),
     # One letter is a numeral only in context; a date's separator stays within one script.
     "c1227": ("V harfi", "roman", "latin_1995", ("В ҳарфи", None, None)),
     "c1228": ("V asr", "roman", "latin_1995", ("V аср", None, None)),

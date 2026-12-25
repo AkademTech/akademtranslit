@@ -106,7 +106,7 @@ REVIEW_WORDS = [
     ("pultlari", "пультлари"),
     ("sinkretik", "синкретик"),  # sinkret keeps sink цинк out
     ("sink", "цинк"),
-    ("sinklinal", "синклинал"),
+    ("sinklinallar", "синклиналлар"),
     ("sinkopa", "синкопа"),
     ("konkistadorlar", "конкистадорлар"),  # konkistador keeps konki коньки out
     ("konkida", "конькида"),
@@ -152,7 +152,7 @@ NOT_COMPOUNDS = [
     ("transport", "транспорт"),
     ("monopoliya", "монополия"),
     ("biologiya", "биология"),
-    ("geosinklinal", "геосинклинал"),
+    ("geosinklinallar", "геосинклиналлар"),
 ]
 
 

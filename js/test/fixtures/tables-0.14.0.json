@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-tables/1",
- "library_version": "0.13.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.7",
+ "library_version": "0.14.0",
+ "rules_version": "uz-2026-alphabet+project-2026.12.8",
  "inputs_sha256": "a5a9de5e699ad4c0f9a60b03153d18669bb94abc07a3f2986b604a3c58a6af64",
  "made_by": "js/tools/make-fixtures.py",
  "tables": {
@@ -641,7 +641,7 @@
     "ö"
    ]
   ],
-  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.7",
+  "RULES_VERSION": "uz-2026-alphabet+project-2026.12.8",
   "RUSSIAN_BEGINNINGS": [
    [
     "лукян",
@@ -7133,6 +7133,7 @@
   }
  },
  "all": [
+  "Budget",
   "CYRILLIC",
   "CYRILLIC_ALPHABET",
   "Change",
@@ -7156,6 +7157,7 @@
   "convert_detailed",
   "convert_name",
   "cyrillic_language",
+  "cyrillic_spelling",
   "detect_script",
   "english_spans",
   "fold_cyrillic",
@@ -7174,6 +7176,7 @@
   "segments",
   "sort_key",
   "stems",
+  "suggest_near",
   "suggest_spelling",
   "syllables",
   "tag_for_script",

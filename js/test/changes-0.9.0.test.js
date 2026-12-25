@@ -121,24 +121,29 @@ const NOT_NAMES = [
   ["men oroli", LATIN_1995, "мен ороли"],
   ["Men  oroli", LATIN_1995, "Мен  ороли"],
   ["malta", LATIN_1995, "малта"],
-  ["polsha", LATIN_1995, "полша"],
+  ["shveysariya", LATIN_1995, "швейсария"],
   ["Polsha", LATIN_2026, "Полсҳа"],
   ["Polsha bilan şartnoma", "auto", "Полсҳа билан шартнома"],
-  ["Polshax", LATIN_1995, "Полшах"],
+  ["Maltax", LATIN_1995, "Малтах"],
   ["Polsha Тошкент шаҳри", "auto", "Polsha Тошкент шаҳри"],
 ];
 
-/** The stems and prefixes of ./lexicon.js, with ``names``. */
-function withNames(names) {
+// Four of them are stems of the table too since 0.14.0, so in lowercase as well.
+const LOANWORDS_0_14_0 = ["belarus", "belgiya", "polsha", "vyetnam"];
+
+/** The stems and prefixes of ./lexicon.js, but ``without``, with ``names``. */
+function withNames(names, without = []) {
   const entries = lexicon
     .items()
+    .filter(([stem]) => !without.includes(stem))
     .map(([stem, alone, before, only]) => `${stem}${only ? "+" : ""} ${alone}${before === alone ? "" : ` ${before}`}\n`)
     .join("");
   return new Lexicon(entries, lexicon.source, lexicon.prefixes, names);
 }
 
 test("A: the official names", () => {
-  const old = withNames(lexicon.names.filter(([latin]) => NAMES_0_8_0.includes(latin)).map((pair) => [...pair]));
+  const names = lexicon.names.filter(([latin]) => NAMES_0_8_0.includes(latin)).map((pair) => [...pair]);
+  const old = withNames(names, LOANWORDS_0_14_0);
   for (const [text, source, neu, before] of NAMES) {
     assert.equal(convert(text, source, CYRILLIC, { lexicon }), neu, text);
     assert.equal(convert(text, source, CYRILLIC, { lexicon: old }), before, text);
@@ -165,8 +170,8 @@ test("A: the table of 24 names", () => {
     .filter(Boolean)
     .map((line) => line.split("\t").slice(0, 2));
   assert.deepEqual(lexicon.names.map((pair) => [...pair]), rows);
-  assert.equal(rows.length, 24);
-  assert.deepEqual(rows.map(([latin]) => latin).sort(), [...NAMES_0_8_0, ...NAMES_0_9_0].sort());
+  assert.equal(rows.length, 25); // 0.14.0: Sent-Kits
+  assert.deepEqual(rows.map(([latin]) => latin).sort(), [...NAMES_0_8_0, ...NAMES_0_9_0, "Sent-Kits"].sort());
   for (const [latin, cyrillic] of rows) {
     const spelled2026 = convert(latin, LATIN_1995, LATIN_2026);
     for (const [text, source] of [
@@ -178,8 +183,13 @@ test("A: the table of 24 names", () => {
       assert.equal(convert(text.toUpperCase(), source, CYRILLIC, { lexicon }), cyrillic.toUpperCase(), text);
       assert.equal(convert(`${text}da`, source, CYRILLIC, { lexicon }), `${cyrillic}да`, text);
     }
-    assert.notEqual(convert(latin, LATIN_1995, CYRILLIC, { lexicon: stems }), cyrillic, latin);
+    const byStems = convert(latin, LATIN_1995, CYRILLIC, { lexicon: stems }) === cyrillic;
+    assert.equal(byStems, LOANWORDS_0_14_0.includes(latin.toLowerCase()), latin);
   }
+  assert.equal(
+    convert("polsha, Polshax, belarusning", LATIN_1995, CYRILLIC, { lexicon }),
+    "польша, Польшах, беларуснинг",
+  );
 });
 
 test("A: nameForms in latin_2026", () => {

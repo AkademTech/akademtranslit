@@ -301,7 +301,7 @@ export class Page extends Part {
   /** The paragraph ends. */
   flush() {
     const block = this.blocks.at(-1);
-    this.convert(block.deleted);
+    this.convert(block.deleted, true);
     this.convert(block.main);
   }
 

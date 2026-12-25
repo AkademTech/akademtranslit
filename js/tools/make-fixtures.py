@@ -40,7 +40,9 @@ The library is imported from ``src/`` of this repository, as
     makes of them: the parts that changed and the report, or the code and the
     message of the error. The parts as text, since the two languages compress
     differently. ``texts`` has the files that are texts: HTML pages, and those
-    of ``tests/text_samples.py`` (0.12.0).
+    of ``tests/text_samples.py`` (0.12.0). ``replaced`` of each has what
+    ``document_texts`` reads, and what ``replace_in_document`` makes with some
+    of its words (0.14.0).
 ``forms-<version>.json``
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
@@ -100,7 +102,8 @@ import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
-from akademtranslit.documents import DocumentError, convert_document  # noqa: E402
+from akademtranslit import rules as lib_rules  # noqa: E402
+from akademtranslit.documents import DocumentError, convert_document, document_texts, replace_in_document  # noqa: E402
 
 golden.lib = lib
 
@@ -824,6 +827,31 @@ def unpacked_texts(data: bytes) -> dict:
         return {info.filename: file.read(info).decode("utf-8") for info in file.infolist()}
 
 
+def some_words(texts: list) -> dict:
+    """Two of every three words of ``texts``, with what to write for each:
+    letters after it, or others in place of its first."""
+    words = sorted({match.group() for text in texts for match in lib_rules._words(text, closing=True)})
+    return {word: word + "qx" if n % 3 else "xq" + word[1:] for n, word in enumerate(words) if n % 3 < 2}
+
+
+def read_and_replaced(data: bytes, format=None) -> dict:
+    """What document_texts and replace_in_document make of a document (0.14.0)."""
+    texts = document_texts(data, format=format)
+    words = some_words(texts)
+    result = replace_in_document(data, words, format=format)
+    changed = result.data.decode("utf-8") if format is not None else changed_parts(result)
+    return {"words": words, "texts": texts, "changed": changed, "report": result.report}
+
+
+def changed_parts(result) -> dict:
+    """The parts that changed. The workbook of a chart, a ZIP file: the parts of it."""
+    with zipfile.ZipFile(io.BytesIO(result.data)) as file:
+        return {
+            name: unpacked_texts(file.read(name)) if name.endswith(".xlsx") else file.read(name).decode("utf-8")
+            for name in result.report["parts"]
+        }
+
+
 def document_cases() -> list:
     """Each sample of tests/document_samples.py, workbook_samples.py,
     program_workbooks.py and page_samples.py, with what the library makes of
@@ -852,12 +880,8 @@ def document_cases() -> list:
             case["error"] = {"code": error.code, "message": str(error)}
         else:
             case["report"] = result.report
-            with zipfile.ZipFile(io.BytesIO(result.data)) as file:
-                # The workbook of a chart, a ZIP file: the parts of it.
-                case["changed"] = {
-                    name: unpacked_texts(file.read(name)) if name.endswith(".xlsx") else file.read(name).decode("utf-8")
-                    for name in result.report["parts"]
-                }
+            case["changed"] = changed_parts(result)
+            case["replaced"] = read_and_replaced(archive.getvalue())
         out.append(case)
     return out
 
@@ -876,6 +900,7 @@ def text_cases() -> list:
             case["error"] = {"code": error.code, "message": str(error)}
         else:
             case.update(converted=result.data.decode("utf-8"), report=result.report)
+            case["replaced"] = read_and_replaced(text.encode("utf-8"), format)
         out.append(case)
     return out
 

@@ -230,7 +230,7 @@ NOT_NAMES = [
     ("Prinsipi", LATIN_1995, "Принципи"),  # alone, not the name
     ("botsvana", LATIN_1995, "боцвана"),  # neither as the table writes it nor in capitals
     ("San-Tome Va Prinsipi", LATIN_1995, "Сан-Томе Ва Принципи"),
-    ("Sent-Kits  va Nevis", LATIN_1995, "Сент-Киц  ва Невис"),  # two spaces
+    ("San-Tome  va Prinsipi", LATIN_1995, "Сан-Томе  ва Принципи"),  # two spaces
     ("Sent Kits va Nevis", LATIN_1995, "Сент Киц ва Невис"),  # a space for the hyphen
     ("Botsvanax", LATIN_1995, "Боцванах"),  # not a suffix
     ("BotsvanaDA", LATIN_1995, "BotsvanaDA"),  # irregular case: a token, protected
@@ -272,8 +272,8 @@ def test_the_table_of_names():
         tuple(line.split("\t")[:2])
         for line in (PLACES / "proper-names.tsv").read_text(encoding="utf-8").splitlines()[2:]
     ]
-    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py).
-    assert builtin().names == tuple(rows) and len(rows) == 24
+    # 0.9.0: 24 names, the four of 0.8.0 among them (test_changes_0_9_0.py); 0.14.0: 25.
+    assert builtin().names == tuple(rows) and len(rows) == 25
     assert set(NAMES_0_8_0) <= {latin for latin, _ in rows}
     table = Lexicon("", "test", (), [("Botsvana", "Ботсвана")])
     assert table.names == (("Botsvana", "Ботсвана"),) and len(table) == 0
@@ -308,7 +308,12 @@ def test_build_lexicon_step_9(tmp_path):
     bl = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bl)
     bl.lib = akademtranslit
-    table = _without_names()  # the table of steps 1-8, as main() passes it
+    # The table of steps 1-8, as main() passes it: no names, and no loanwords of step 10 (0.14.0).
+    from akademtranslit.lexicon_data import ENTRIES, PREFIXES, SOURCE
+
+    loanwords = {entry[0] for entry in bl.read_loanwords()}
+    lines = [line for line in ENTRIES.splitlines(True) if line.split()[0].rstrip("+") not in loanwords]
+    table = Lexicon("".join(lines), SOURCE, PREFIXES)
     assert tuple(bl.read_names(table=table)) == builtin().names
     with pytest.raises(ValueError):
         bl.read_names()  # the rules alone write Принсипи: only the stem prinsip writes ц
@@ -735,9 +740,10 @@ def test_the_classifier_check():
     """classifier-check.tsv: the four ts-or-s rows are now the official
     Cyrillic, and every other row is as 0.7.0 wrote it; 221 -> 225 same.
     The 20 rows of the names that 0.9.0 adds, none of them the same at
-    0.8.0, are left to test_changes_0_9_0.py (245 same)."""
+    0.8.0, are left to test_changes_0_9_0.py (245 same); Sent-Kits alone
+    (0.14.0) is not in the classifier."""
     later = {latin.upper() for latin, _ in builtin().names} - {latin.upper() for latin in NAMES_0_8_0}
-    assert len(later) == 20
+    assert len(later) == 21
     header, same = None, 0
     for line in (PLACES / "classifier-check.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):

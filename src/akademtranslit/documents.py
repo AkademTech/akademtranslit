@@ -7,6 +7,10 @@ converted.
     >>> result.report["changed"], result.report["warnings"]     # doctest: +SKIP
     (1204, [{'code': 'embedded-file', 'part': 'word/embeddings/oleObject1.bin'}])
 
+:func:`document_texts` gives the paragraphs of a document, and
+:func:`replace_in_document` writes one word for another in it, both as
+:func:`convert_document` reads it (0.14.0).
+
 A document is a ZIP file of XML parts. :func:`convert_document` changes the
 text in them and the language tags of Uzbek, and nothing else: the tags, the
 attributes, the spaces and the order of a part stay byte for byte, a part
@@ -47,7 +51,7 @@ from __future__ import annotations
 from . import _arguments
 from .archive import MAX_ENTRIES, DocumentError, read_archive, unpack, write_archive
 from .markup import MarkupError
-from .parts import _CONTENT_TYPES, _MANIFEST, _ODF, _OOXML, _RELATIONS, _Conversion, _in_paragraph, _Part
+from .parts import _CONTENT_TYPES, _MANIFEST, _ODF, _OOXML, _RELATIONS, _Conversion, _in_paragraph, _Part, _Rewriting
 from .tables import LATIN_2026
 
 __all__ = [
@@ -60,6 +64,8 @@ __all__ = [
     "WARNINGS",
     "convert_document",
     "document_format",
+    "document_texts",
+    "replace_in_document",
 ]
 
 #: The formats, as :func:`document_format` and ``report["format"]`` name them.
@@ -375,8 +381,8 @@ def _name_of_type(data: bytes) -> str:
 
 
 class DocumentResult:
-    """What :func:`convert_document` gives: ``data``, the bytes of the
-    converted document, and ``report``, a dict."""
+    """What :func:`convert_document` and :func:`replace_in_document` give:
+    ``data``, the bytes of the new document, and ``report``, a dict."""
 
     __slots__ = ("data", "report")
 
@@ -417,7 +423,7 @@ def document_format(data):
         return None
 
 
-def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool = False) -> tuple:
+def _converted(entries: list, limit: int, conversion: _Rewriting, inner: bool = False) -> tuple:
     """``(kind, changed, warnings)``: what :func:`convert_document` writes for
     each part that changes, in the order of the file. ``inner``: the file is
     the workbook of a chart, whose texts are counted in the chart."""
@@ -488,6 +494,10 @@ def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool =
         if kind.format == "xlsx" and book.formulas and kind.main in parts:
             recalculate(parts[kind.main])
         warnings += book.warnings(_sheets(kind, book, names) if book.notes or book.stays else {})
+    if conversion.collects and not inner:
+        texts = [text for part in parts.values() for text in _in_order(part)]
+        # A text of a workbook is one, however many cells have it.
+        conversion.texts = texts if book is None else list(dict.fromkeys(texts))
     changed = {}
     if any(part.changes for part in parts.values()) or any(files.values()):
         for name in names:
@@ -498,7 +508,13 @@ def _converted(entries: list, limit: int, conversion: _Conversion, inner: bool =
     return kind, changed, warnings
 
 
-def _converted_text(format: str, data: bytes, limit: int, conversion: _Conversion) -> bytes:
+def _in_order(part: _Part) -> list:
+    """The texts of a part, in the order in which they begin: a paragraph
+    ends after the text box that is in it."""
+    return [text for _, text in sorted(part.texts, key=lambda found: found[0])]
+
+
+def _converted_text(format: str, data: bytes, limit: int, conversion: _Rewriting) -> bytes:
     """The bytes of a text file converted: those given when no text changes."""
     if len(data) > limit:
         raise DocumentError("too-large", f"{len(data)} bytes; at most {limit}")
@@ -513,10 +529,28 @@ def _converted_text(format: str, data: bytes, limit: int, conversion: _Conversio
         from .texts import text_file
 
         part = text_file(format, text, conversion)
+    if conversion.collects:
+        conversion.texts = _in_order(part)
     return part.result().encode("utf-8") if part.changes else data
 
 
-def _workbook_of(data: bytes, room: int, conversion: _Conversion) -> tuple:
+def _run(data, conversion: _Rewriting, max_unpacked, format) -> tuple:
+    """``(result, format, names of the parts that changed, warnings)``: what
+    every function that reads a document does."""
+    limit = _limit(max_unpacked)
+    if format is not None and format not in FORMATS:
+        raise ValueError(f"unknown format: {format!r}; the formats are {', '.join(FORMATS)}")
+    data = _document(data)
+    if format in TEXT_FORMATS:
+        return _converted_text(format, data, limit, conversion), format, [], []
+    entries = read_archive(data, limit)
+    kind, changed, warnings = _converted(entries, limit, conversion)
+    if format not in (None, kind.format):
+        raise DocumentError("unsupported-format", f"the file is {kind.format}, not {format}")
+    return write_archive(entries, changed) if changed else data, kind.format, list(changed), warnings
+
+
+def _workbook_of(data: bytes, room: int, conversion: _Rewriting) -> tuple:
     """``(its size unpacked, the new bytes or b"", warnings)`` of the workbook of a chart."""
     entries = read_archive(data, room)
     _, changed, warnings = _converted(entries, room, conversion, True)
@@ -634,27 +668,114 @@ def convert_document(
     conversion = _Conversion(
         _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
     )
-    limit = _limit(max_unpacked)
-    if format is not None and format not in FORMATS:
-        raise ValueError(f"unknown format: {format!r}; the formats are {', '.join(FORMATS)}")
-    data = _document(data)
-    changed: dict = {}
-    if format in TEXT_FORMATS:
-        result, warnings = _converted_text(format, data, limit, conversion), []
-    else:
-        entries = read_archive(data, limit)
-        kind, changed, warnings = _converted(entries, limit, conversion)
-        if format not in (None, kind.format):
-            raise DocumentError("unsupported-format", f"the file is {kind.format}, not {format}")
-        format = kind.format
-        result = write_archive(entries, changed) if changed else data
+    result, format, parts, warnings = _run(data, conversion, max_unpacked, format)
     report = {
         "format": format,
-        "parts": list(changed),
+        "parts": parts,
         "paragraphs": conversion.paragraphs,
         "words": conversion.words,
         "changed": conversion.changed,
         "ambiguous": conversion.ambiguous,
+        "warnings": warnings,
+    }
+    return DocumentResult(result, report)
+
+
+def document_texts(data: bytes, *, format=None, max_unpacked: int = MAX_UNPACKED) -> list:
+    """The paragraphs of a document, as :func:`convert_document` reads them, for
+    a check of its spelling or a search (0.14.0).
+
+    ``data``, ``format`` and ``max_unpacked`` are those of
+    :func:`convert_document`, and so are the errors. Returns a list of ``str``:
+    each text with a word in it, which is what ``report["paragraphs"]``
+    counts. A paragraph is whole, however many runs it is cut into. A tab and a
+    line break in it are a tab and a line end, a picture or the mark of a note
+    is a space, and a character that is known only by its name is U+FFFC. The
+    spaces and line ends of a page of HTML are as the file has them.
+
+    A text is in the list where ``convert_document`` counts it: a text box,
+    which Word writes twice, once; a text of a workbook once, however many cells
+    have it; the workbook of a chart not at all, since its texts are in the
+    chart. The title of the document and the alternative texts of its pictures
+    are texts too.
+
+    **Not in the list:** what is marked as deleted, the instructions of fields,
+    formulas, and all else that ``convert_document`` does not convert; a part
+    that is not UTF-8.
+
+    The parts of the document come in the order of the file, and the texts of a
+    part in the order in which they begin.
+
+    >>> document_texts(b"<h1>Bosh sahifa</h1><p>Yangi <b>xaf</b>ta</p>", format="html")
+    ['Bosh sahifa', 'Yangi xafta']
+    """
+    from .words import _Reading
+
+    reading = _Reading()
+    _run(data, reading, max_unpacked, format)
+    return reading.texts
+
+
+def replace_in_document(data: bytes, words: dict, *, format=None, max_unpacked: int = MAX_UNPACKED) -> DocumentResult:
+    """Write one word for another in a document (0.14.0): the corrections that
+    someone has chosen for the words of :func:`document_texts`.
+
+    ``words`` is a ``dict``, word -> what to write for it, in any orthography.
+    A word is replaced where it stands whole and in this spelling, capitals and
+    apostrophes included: ``xafta`` is not replaced in ``Xafta`` nor in
+    ``xaftalik``, and is in ``xafta-xafta``, twice, since each part of a word
+    with a hyphen is a word, as for :func:`~akademtranslit.suggest_spelling`.
+    So a key with a space or a hyphen in it is never found, and neither is a word
+    in which the file has a letter as two characters (``У`` and U+0306 for
+    ``Ў``); ``convert_document`` writes it as one, also from an orthography to
+    itself. Protected spans (a
+    link, an e-mail address: see :func:`~akademtranslit.segments`) stay, and so does
+    all that :func:`document_texts` does not give. Each word is looked at once:
+    ``{"a": "b", "b": "a"}`` changes the two places.
+
+    The rest of the file is byte for byte the same, its language tags too;
+    when nothing is replaced, so is the file. A word cut into several runs is
+    given back to them as in ``convert_document``. In a workbook what looks
+    for a text of a cell changes with it, and a text that has to stay is named
+    in a warning, as there; and when it has formulas, Excel is asked to
+    calculate them again (``fullCalcOnLoad``), the one other thing that changes.
+
+    Returns a :class:`DocumentResult`. Its ``report`` has ``format``,
+    ``parts``, ``paragraphs``, ``words`` and ``warnings`` as that of
+    ``convert_document``, and:
+
+    ``changed``
+        how many words were replaced;
+    ``replaced``
+        each of them -> how many times. A word of ``words`` that is not here was
+        not found, or had to stay.
+
+    The words are counted once where :func:`document_texts` gives their text
+    once: a word in a text box, or in a text that three cells have, is one.
+
+    >>> page = b"<p>Yangi <b>xaf</b>ta, xaftalik reja</p>"
+    >>> result = replace_in_document(page, {"xafta": "hafta"}, format="html")
+    >>> result.data, result.report["replaced"]
+    (b'<p>Yangi <b>haf</b>ta, xaftalik reja</p>', {'xafta': 1})
+
+    :raises DocumentError: as :func:`convert_document`.
+    :raises ValueError: a word, or what is to be written for it, is empty; what
+        is to be written has a line end or a control character; or as
+        ``convert_document``.
+    :raises TypeError: ``words`` is not a ``dict`` of ``str``; or as
+        ``convert_document``.
+    """
+    from .words import _Replacement, replacements
+
+    replacement = _Replacement(replacements(words))
+    result, format, parts, warnings = _run(data, replacement, max_unpacked, format)
+    report = {
+        "format": format,
+        "parts": parts,
+        "paragraphs": replacement.paragraphs,
+        "words": replacement.words,
+        "changed": replacement.changed,
+        "replaced": replacement.replaced,
         "warnings": warnings,
     }
     return DocumentResult(result, report)

@@ -301,6 +301,66 @@ def test_the_medical_stems_file(bl):
     assert all(row.kind == "medical" and row.latn == row.latn.lower() for row in rows)
 
 
+def test_the_loanwords_come_over_everything(bl):
+    # Step 10 (0.14.0): each row as it is given, in the place of another entry
+    # for the stem, whatever the other steps would say of it.
+    rows = [
+        ("концлагер", "konslager", "word", 47, 5),  # with a suffix only, so no ь
+        ("нефть", "neft", "word", 60, 5), ("нефт", "neft", "word", 40, 5),  # below 90 %
+        ("мазмун", "mazmun", "word", 100, 10),
+    ]
+    assert entries(bl, rows) == {"konslager": ("концлагер", "концлагер")}
+    loanwords = [
+        ("konslager", "концлагерь", "концлагер", False),
+        ("neft", "нефть", "нефт", False),
+        ("maz", "мазь", "маз", True),
+        ("budjet", "бюджет", "бюджет", False),  # not the 1995 spelling
+        ("rolik", "ролик", "ролик", False),  # written so already: kept
+        ("lord-neft", "лорд-нефть", "лорд-нефт", False),  # each part is read on its own
+    ]
+    result = build(bl, rows, loanwords=loanwords)
+    assert result["entries"] == sorted(loanwords[:5])
+    assert result["reviewed"] == [("konslager", "концлагер", "концлагер", False)]
+    report = result["loanwords"]
+    assert report["added"] == ["konslager", "neft", "maz", "budjet", "rolik"]
+    assert report["replaced"] == [("konslager", "концлагер", "концлагер", False)]
+    assert report["guards"] == ["rolik"] and report["hyphen"] == ["lord-neft"]
+    # Right before the step and not after it: konslager alone, which the data
+    # have without the ь, and the less common spelling of neft.
+    assert [(pair.latn, pair.cyrl) for pair in report["lost"]] == [("konslager", "концлагер"), ("neft", "нефт")]
+    table = bl.table_of(result["entries"])
+    for latin, cyrillic in (("maz", "мазь"), ("mazlar", "мазлар"), ("mazmun", "мазмун"), ("budjetni", "бюджетни")):
+        assert convert(latin, source=LATIN_1995, target=CYRILLIC, lexicon=table) == cyrillic
+    assert build(bl, rows)["loanwords"]["added"] == []
+
+
+@pytest.mark.parametrize("row", [
+    "Neft\tнефть\tнефт\n",  # not in lowercase
+    "neft\t\n",  # no Cyrillic
+    "neft\tнефть\n",  # nothing says how it is before a suffix
+    "neft\tнефть\tнефть\n",  # the ь goes there
+    "albom\tальбом\tалбом\n",  # and no other changes
+    "neft\tнефть\tнефт\nneft+\tнефть\tнефт\n",  # twice
+])
+def test_a_row_of_the_loanwords_that_is_not_right(bl, tmp_path, row):
+    path = tmp_path / "stems.tsv"
+    path.write_bytes(("# a comment\nstem\tcyrl\tcyrl_suffix\n" + row).encode("utf-8"))
+    with pytest.raises(ValueError):
+        bl.read_loanwords(path)
+
+
+def test_the_loanwords_file(bl):
+    if not bl.LOANWORDS.is_file():
+        pytest.skip("evaluation/loanwords-2026-12 is not here")
+    rows = bl.read_loanwords()
+    table = builtin()
+    assert len(rows) == 737
+    entries = {entry[0]: entry for entry in table.items()}
+    hyphen = [row[0] for row in rows if "-" in row[0]]
+    assert hyphen == ["general-adyutant", "general-feldmarshal", "krep-diagonal", "lord-kansler", "vitse-kansler"]
+    assert all(entries[row[0]] == row for row in rows if "-" not in row[0])
+
+
 def test_the_files_are_written_from_one_list(bl):
     rows = [("автомобиль", "avtomobil", "word", 100, 10), ("объект", "obyekt", "word", 100, 10)]
     found = build(bl, rows)["entries"]
@@ -440,16 +500,23 @@ def test_table_words_in_latin_2026():
     assert convert("obyektşunos", source=LATIN_2026, target=CYRILLIC, lexicon=True) == "объектшунос"
 
 
-# Stems that most of lex.uz writes one way but not 90 % of it: the rules decide.
+# Stems that most of lex.uz writes one way but not 90 % of it: the rules decide,
+# unless the loanwords have the stem (0.14.0).
 @pytest.mark.parametrize("latin, cyrillic", [
-    ("neft", "нефт"),  # нефть 3014, нефт 476
-    ("model", "модел"),  # модель 572, модел 83
-    ("dvigatel", "двигател"),  # двигатель 614, двигател 110
     ("mobil", "мобил"),  # мобил 4861, мобиль 1196: the rules have it
     ("mat", "мат"),  # мат 235 (an abbreviation), мать 5
-    ("maz", "маз"),  # маз 19 (an abbreviation), мазь
 ])
 def test_uncertain_stems_are_not_in_the_table(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+@pytest.mark.parametrize("latin, cyrillic", [
+    ("neft", "нефть"),  # нефть 3014, нефт 476
+    ("model", "модель"),  # модель 572, модел 83
+    ("dvigatel", "двигатель"),  # двигатель 614, двигател 110
+    ("maz", "мазь"),  # мазь 49, маз 19 (an abbreviation)
+])
+def test_uncertain_stems_that_the_loanwords_have(latin, cyrillic):
     assert to_cyrillic(latin) == cyrillic
 
 
@@ -488,16 +555,27 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) > 1000 and table.source == "lexuz-core-2026-12-06+medical-2026-12+review-2026-12"
+    assert len(table) == 1812
+    assert table.source == "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12"
+    not_1995 = []
     for stem, alone, before, _ in table.items():
-        assert convert(alone, source=CYRILLIC, target=LATIN_1995) == stem
+        if convert(alone, source=CYRILLIC, target=LATIN_1995) != stem:
+            not_1995.append(stem)
         assert sum(ch not in "ʻʼ" for ch in stem) >= 3
         assert before in (alone, alone[:-1]) and (before == alone or alone.endswith("ь"))
+    # Only loanwords (0.14.0) may be spelt otherwise: budjet, whose 1995 spelling is byudjet.
+    loanwords = REPO / "evaluation" / "loanwords-2026-12" / "stems.tsv"
+    if not loanwords.is_file():
+        pytest.skip("evaluation/loanwords-2026-12 is not here")
+    lines = loanwords.read_bytes().decode("utf-8").splitlines()
+    rows = [line.split("\t")[0] for line in lines if not line.startswith("#")][1:]
+    assert set(not_1995) <= {row.rstrip("+") for row in rows}
+    assert {"budjet", "apellatsiya", "kostum", "batalon"} <= set(not_1995) and len(not_1995) == 35
     # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
-    assert [stem for stem, *_, only in table.items() if only] == [
+    assert {stem for stem, *_, only in table.items() if only} == {
         "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
         "volt", "yodid", "yul",
-    ]
+    } | {row[:-1] for row in rows if row.endswith("+")}
 
 
 def test_the_javascript_table_has_the_same_entries():
@@ -514,6 +592,6 @@ def test_the_javascript_table_has_the_same_entries():
     start = js.index("  [\n", js.index("`,\n"))
     array = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49
-    # The official names (0.8.0; 24 since 0.9.0), the fourth.
+    # The official names (0.8.0; 25 since 0.14.0), the fourth.
     names = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
-    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == builtin().names and len(builtin().names) == 24
+    assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == builtin().names and len(builtin().names) == 25

@@ -904,7 +904,7 @@ function readNames(names) {
  * by default. ``names`` (0.8.0), [latin, cyrillic] pairs, are proper names
  * found whole, as written or in capitals, before the stems (Botsvana ->
  * Ботсвана); none by default. The one made from lex.uz is ``lexicon`` in
- * ./lexicon.js, with 49 prefixes and 24 names (4 in 0.8.0), which index.js
+ * ./lexicon.js, with 49 prefixes and 25 names (4 in 0.8.0), which index.js
  * does not import.
  */
 export class Lexicon {

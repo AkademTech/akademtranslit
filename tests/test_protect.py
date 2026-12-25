@@ -828,11 +828,14 @@ CHANGED_BY_0_9_0 = [
 # in CHANGED_BY_0_5_0 too.
 CHANGED_BY_0_12_0 = ["c1032", "c1066"]
 
+# The same for 0.14.0 (tests/test_changes_0_14_0.py): four loanwords.
+CHANGED_BY_0_14_0 = ["c0510", "c1014", "c1015", "c1124"]
+
 # SHA-256 of the conversion output of 0.3.0 before protected spans: the 12
 # fields above on c0001-c1139 except CHANGED_BY_CASE_UNITS,
 # CHANGED_BY_WORD_LEVEL_AUTO, CHANGED_BY_NFC, CHANGED_BY_0_3_2_RULES,
-# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1, CHANGED_BY_0_5_0, CHANGED_BY_0_9_0 and
-# CHANGED_BY_0_12_0, from
+# CHANGED_BY_0_4_0_LEXICON, CHANGED_BY_0_4_1, CHANGED_BY_0_5_0, CHANGED_BY_0_9_0,
+# CHANGED_BY_0_12_0 and CHANGED_BY_0_14_0, from
 # golden-0.3.0.json at that commit, as {id: {field: output}} in the golden
 # files' canonical JSON. (0.3.0 to 0.4.1 give the same on these inputs with
 # protect=False; that is how the value was taken when
@@ -840,9 +843,10 @@ CHANGED_BY_0_12_0 = ["c1032", "c1066"]
 # alone, again, from the 0.3.2 wheel, when CHANGED_BY_0_4_0_LEXICON was
 # added, again, from 0.4.0, when CHANGED_BY_0_4_1 was, and again, from
 # 0.4.1, when CHANGED_BY_0_5_0 was, and when it took the four words with
-# other Latin letters, again, from 0.8.0, when CHANGED_BY_0_9_0 was, and
-# again, from 0.11.0, when CHANGED_BY_0_12_0 was.)
-BEFORE_PROTECTION_SHA256 = "f7ba941e29eca4ee8e7df197cda5d5e99033a0ac01bb9943187cc772f7b8a53f"
+# other Latin letters, again, from 0.8.0, when CHANGED_BY_0_9_0 was,
+# again, from 0.11.0, when CHANGED_BY_0_12_0 was, and again, from 0.13.0,
+# when CHANGED_BY_0_14_0 was.)
+BEFORE_PROTECTION_SHA256 = "c0bc0bbd8eab4dd55621fec9797f513b75739c16aa4a5bc32b16a81d1c675ff7"
 
 # The same with protect=False on CHANGED_BY_CASE_UNITS, after case units,
 # but for those that CHANGED_BY_0_5_0 changes again (McDonald, PaCO2): the
@@ -875,6 +879,9 @@ CHANGES_0_9_0_SHA256 = "8db56bab87aad20d48f116adc7bb860b75516c9b44a0f4c94440262c
 # The same on CHANGED_BY_0_12_0, with the rules of 0.12.0.
 CHANGES_0_12_0_SHA256 = "e7815ff362d8e2e168b32dbf4aae2c1eb639d360e10c4b0964c027bd3d5470cd"
 
+# The same on CHANGED_BY_0_14_0, with the table of 0.14.0.
+CHANGES_0_14_0_SHA256 = "3b3eedc0cf95538d2964d6580f0e6b0eb471df5dda22734eeb93aa89b3cd79ac"
+
 
 def _golden_cases_before_protection():
     doc = json.loads(GOLDEN_INPUTS.read_bytes().decode("utf-8"))
@@ -894,6 +901,7 @@ def test_protect_false_gives_the_output_from_before_protection():
     changed = (
         CHANGED_BY_CASE_UNITS + CHANGED_BY_WORD_LEVEL_AUTO + CHANGED_BY_NFC + CHANGED_BY_0_3_2_RULES
         + CHANGED_BY_0_4_0_LEXICON + CHANGED_BY_0_4_1 + CHANGED_BY_0_5_0 + CHANGED_BY_0_9_0 + CHANGED_BY_0_12_0
+        + CHANGED_BY_0_14_0
     )
     cases = [case for case in _golden_cases_before_protection() if case["id"] not in changed]
     assert _protect_false_sha256(cases) == BEFORE_PROTECTION_SHA256
@@ -954,6 +962,12 @@ def test_protect_false_on_the_inputs_that_0_12_0_changed():
     cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_12_0]
     assert [case["id"] for case in cases] == CHANGED_BY_0_12_0
     assert _protect_false_sha256(cases) == CHANGES_0_12_0_SHA256
+
+
+def test_protect_false_on_the_inputs_that_0_14_0_changed():
+    cases = [case for case in _golden_cases_before_protection() if case["id"] in CHANGED_BY_0_14_0]
+    assert [case["id"] for case in cases] == CHANGED_BY_0_14_0
+    assert _protect_false_sha256(cases) == CHANGES_0_14_0_SHA256
 
 
 def test_protect_false_on_the_inputs_that_0_9_0_changed():

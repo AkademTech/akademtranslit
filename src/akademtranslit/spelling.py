@@ -19,27 +19,47 @@ caller has opened: the library opens no file. It does not ship a list.
     >>> apply_spelling("Patsientga taqib kitoblar", words)[0]
     'Patsiyentga taʼqib kitoblar'
 
+A caller who knows the mistakes of its readers gives them as a table,
+``mistakes={"kitop": "kitob"}`` (0.14.0). For any other word that the list does
+not have, :func:`suggest_near` finds the words of the list that differ from it
+in one letter or so (``xafta``: ``hafta``), and for a word in Cyrillic,
+:func:`cyrillic_spelling` gives the ``ь``, ``ъ``, ``ц`` or ``э`` that it lacks
+(``албом``: ``альбом``). Neither changes a text: they are for a reader to choose.
+
 Python only: the JavaScript port has no spelling functions.
 """
 
 from __future__ import annotations
 
+import re
 import unicodedata
 
+from .forms import MAX_WORD, _softens
+from .forms import _heads as _form_heads
 from .protect import _settings, _spans
 from .rules import (
     LATIN_1995_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
     STEM_SUFFIXES,
+    _WORD_RE,
     canonicalize_marks,
     foreign_word,
     word_class,
 )
 from .rules import _words as _word_matches
-from .tables import TURNED_COMMA, TUTUQ
+from .tables import CYRILLIC, LATIN_1995, TURNED_COMMA, TUTUQ
 
-__all__ = ["Change", "Suggestion", "WordList", "apply_spelling", "suggest_spelling"]
+__all__ = [
+    "Budget",
+    "Change",
+    "Suggestion",
+    "WordList",
+    "apply_spelling",
+    "cyrillic_spelling",
+    "suggest_near",
+    "suggest_spelling",
+]
 
 #: The letters a head of a word must have for :meth:`WordList.known` (the marks
 #: ``ʻ`` and ``ʼ`` not counted).
@@ -58,8 +78,9 @@ _CONSONANTS = frozenset("bdfghjklmnpqrstvxz")
 # The orthographies of a word that suggest_spelling checks: the 1995 Latin.
 _LATIN_1995_CLASSES = frozenset((LATIN_1995_WORD, SH_CH_WORD, PLAIN_WORD))
 
-#: The names of the fixes, as :class:`Suggestion` and :class:`Change` give them.
-YE, TS, TUTUQ_RULE = "ye", "ts", "tutuq"
+#: The names of the fixes, as :class:`Suggestion` and :class:`Change` give them;
+#: the last is that of the caller's own table (0.14.0).
+YE, TS, TUTUQ_RULE, MISTAKE = "ye", "ts", "tutuq", "mistake"
 
 
 def _letters(word: str) -> int:
@@ -226,7 +247,8 @@ class Suggestion(_Record):
     spelt. ``text[start:end]`` is ``word``; ``suggestions`` are the
     spellings, sorted and each once, in the case of ``word``; ``rules`` are
     the names of the fixes that make them (``"ye"``, ``"ts"``,
-    ``"tutuq"``), sorted. Immutable, comparable and hashable."""
+    ``"tutuq"``), sorted, or ``("mistake",)`` for the caller's own table
+    (0.14.0). Immutable, comparable and hashable."""
 
     __slots__ = ("start", "end", "word", "suggestions", "rules")
     __match_args__ = __slots__
@@ -342,7 +364,55 @@ def _words(text: str, protect):
             yield start, end, word
 
 
-def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_length: int = 5) -> list:
+def _mistakes(mistakes) -> dict:
+    """The ``mistakes`` argument, read: a wrong word, normalised -> the right
+    one, with its marks as the library writes them and its capitals."""
+    if mistakes is None:
+        return {}
+    if not isinstance(mistakes, dict):
+        raise TypeError(f"mistakes must be a dict, word -> right spelling, not {type(mistakes).__name__}")
+    out = {}
+    for wrong, right in mistakes.items():
+        for word in (wrong, right):
+            if not isinstance(word, str):
+                raise TypeError(f"a word of mistakes must be a str, not {type(word).__name__}")
+            if not word.strip():
+                raise ValueError(f"a word of mistakes must not be empty: {wrong!r}: {right!r}")
+        lower = normalize_word(right.strip())
+        composed = unicodedata.normalize("NFC", right.strip())
+        if len(lower) == len(composed):
+            right = "".join(a.upper() if b.isupper() else a for a, b in zip(lower, composed))
+        else:
+            right = lower
+        wrong = normalize_word(wrong.strip())
+        if wrong != right:
+            out[wrong] = right
+    return out
+
+
+def _corrected(word: str, mistakes: dict):
+    """The right spelling of ``word``, normalised, whose stem is a wrong one of
+    ``mistakes``, with its suffixes; or ``None``. What this gives has to be a
+    form of the right stem, so a suffix that does not fit it is no reason to
+    write a third spelling."""
+    for at, wrong in _form_heads(word, mistakes, False):
+        right, suffixes = mistakes[wrong], word[at:]
+        verb = wrong.endswith("moq") and right.endswith("moq") and at <= len(wrong) - 3
+        stem = right[:-3] if verb else right
+        spellings = [stem + suffixes]
+        if suffixes[0] in "gkq":  # qishlok: qishlokka is qishloqqa
+            spellings.append(stem + (stem[-1] if stem[-1:] in ("k", "q") else "g") + suffixes[1:])
+        if stem[-1:] in ("k", "q") and _softens(stem.lower()):  # qishlogi is qishlogʻi
+            spellings.append(stem[:-1] + ("g" if stem[-1] == "k" else "g" + TURNED_COMMA) + suffixes)
+        for new in spellings:
+            if _form_heads(new.lower(), {right.lower()}, False):
+                return new
+    return None
+
+
+def suggest_spelling(
+    text: str, words: WordList, *, protect=True, tutuq_min_length: int = 5, mistakes=None
+) -> list:
     """The words of ``text`` that ``words`` does not know, with spellings it
     does know, as a list of :class:`Suggestion` in the order of the text.
 
@@ -377,14 +447,35 @@ def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_leng
     ``statusi`` is not ``statutsi`` (``statut`` + ``si``). Suggestions take
     the case of the word (``Patsient`` -> ``Patsiyent``, ``PATSIENT`` ->
     ``PATSIYENT``). The result depends only on the arguments.
+
+    ``mistakes`` (0.14.0) is a table of your own, a ``dict``: a wrong spelling
+    -> the right one, both in ``latin_1995``. The library has none. A word that
+    is in it is suggested as the table has it, even if ``words`` knows it; so is
+    a word that ``words`` does not know whose stem is in it, with its suffixes,
+    as :func:`~akademtranslit.stems` reads them. ``rules`` is then
+    ``("mistake",)``, and none of the fixes above is tried. A verb is in the
+    table as its ``-moq`` word.
+
+    >>> suggest_spelling("Kitoplar", WordList(["kitob"]), mistakes={"kitop": "kitob"})
+    [Suggestion(start=0, end=8, word='Kitoplar', suggestions=('Kitoblar',), rules=('mistake',))]
     """
     if not isinstance(words, WordList):
         raise TypeError(f"words must be a WordList, not {type(words).__name__}")
+    table = _mistakes(mistakes)
     out = []
     cache: dict = {}
+    corrected: dict = {}
     limit = words._longest + MAX_SUFFIXES
     for start, end, word in _words(text, protect):
         lower = normalize_word(word)
+        if table:
+            if lower not in corrected:
+                corrected[lower] = table.get(lower)
+                if lower not in table and not _is_known(lower, words):
+                    corrected[lower] = _corrected(lower, table)
+            if corrected[lower] is not None:
+                out.append(Suggestion(start, end, word, (_cased(word, corrected[lower]),), (MISTAKE,)))
+                continue
         if len(lower) > limit:
             continue
         if lower not in cache:
@@ -398,7 +489,9 @@ def suggest_spelling(text: str, words: WordList, *, protect=True, tutuq_min_leng
     return out
 
 
-def apply_spelling(text: str, words: WordList, *, protect=True, tutuq_min_length: int = 5) -> tuple:
+def apply_spelling(
+    text: str, words: WordList, *, protect=True, tutuq_min_length: int = 5, mistakes=None
+) -> tuple:
     """``text`` with the suggestions of :func:`suggest_spelling` made where
     a word has only one, and the list of :class:`Change` made, in the order
     of the text; ``start`` and ``end`` are in ``text`` as given. A word with
@@ -407,7 +500,9 @@ def apply_spelling(text: str, words: WordList, *, protect=True, tutuq_min_length
     """
     changes = []
     pieces, last = [], 0
-    for item in suggest_spelling(text, words, protect=protect, tutuq_min_length=tutuq_min_length):
+    for item in suggest_spelling(
+        text, words, protect=protect, tutuq_min_length=tutuq_min_length, mistakes=mistakes
+    ):
         if len(item.suggestions) != 1:
             continue
         new = item.suggestions[0]
@@ -416,3 +511,250 @@ def apply_spelling(text: str, words: WordList, *, protect=True, tutuq_min_length
         changes.append(Change(item.start, item.end, item.word, new, "+".join(item.rules)))
     pieces.append(text[last:])
     return "".join(pieces), changes
+
+
+# --- words near an unknown one (0.14.0) ----------------------------------------------
+
+# The letters of a word: oʻ, gʻ, sh and ch are one each.
+_LETTER_RE = re.compile(f"[og]{TURNED_COMMA}|[sc]h|.", re.S)
+
+# Endings and stems that are written as they are said.
+_AS_SAID = (("yabdi", "yapti"), ("yabti", "yapti"), ("yapdi", "yapti"), ("ayap", "yap"), ("boʻma", "boʻlma"))
+
+# Letters that are written for one another: the sounds are near, or the mark
+# of oʻ or gʻ is left out.
+_NEAR_LETTERS = {
+    "k": ("q", "g"), "q": ("k",), "g": ("gʻ", "k"), "gʻ": ("g",),
+    "o": ("a", "oʻ"), "a": ("o",), "oʻ": ("o", "u"), "u": ("i", "oʻ"), "i": ("u", "e"), "e": ("i",),
+    "b": ("p",), "p": ("b",), "d": ("t",), "t": ("d",), "z": ("s",), "s": ("z",), "v": ("f",), "f": ("v",),
+    "j": ("sh",), "sh": ("j",), "n": ("ng",),
+}
+
+
+class Budget:
+    """How many spellings :func:`suggest_near` may still ask a list about, in
+    ``left``. One for a text, given to each call, is the limit of the work for
+    the whole of it (0.14.0).
+
+    >>> words = WordList(["hafta", "kitob"])
+    >>> budget = Budget(100)
+    >>> suggest_near("xafta", words, budget=budget), budget.left < 100
+    (['hafta'], True)
+    >>> suggest_near("kitop", words, budget=Budget(1))
+    []
+    """
+
+    __slots__ = ("left",)
+
+    def __init__(self, left: int) -> None:
+        self.left = _count(left, "a budget", 0)
+
+    def __repr__(self) -> str:
+        return f"Budget({self.left})"
+
+
+def _count(value, name: str, least: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an int, not {type(value).__name__}")
+    if value < least:
+        raise ValueError(f"{name} must be at least {least}, not {value}")
+    return value
+
+
+def _reading(word: str, words: WordList, least: int = MIN_HEAD_LETTERS):
+    """How many letters of ``word``, normalised, are read as suffixes, at
+    least, for ``words`` to know it: 0 when it has the word itself; ``None``
+    when it does not know it. As :meth:`WordList.known`, and besides with the
+    grammar of :mod:`akademtranslit.forms`, which reads the verbs, for a stem of
+    ``least`` letters or more."""
+    heads = words._heads(word) or [at for at, _ in _form_heads(word, words._words, False, least)]
+    return len(word) - max(heads) if heads else None
+
+
+def _is_known(word: str, words: WordList) -> bool:
+    """True if ``word``, normalised, is right: the short stems count too
+    (``dedi`` of ``demoq``, ``otlar``), though none is suggested."""
+    return _reading(word, words, 0) is not None
+
+
+def _near(word: str) -> list:
+    """The spellings that differ from ``word``, normalised, by one mistake, in
+    four lists: what is confused most often, what is known as a mistake of
+    spelling, letters whose sounds are near, and slips of the hand. Each is in
+    one list, the first of them."""
+    letters = _LETTER_RE.findall(word)
+    last = len(letters) - 1
+    out: list = [[], [], [], []]
+    seen = {word}
+
+    def add(level: int, spelling: str) -> None:
+        if spelling not in seen:
+            seen.add(spelling)
+            out[level].append(spelling)
+
+    def write(level: int, k: int, new: str, count: int = 1) -> None:
+        """``new`` in place of ``count`` letters from the one numbered ``k``."""
+        add(level, "".join(letters[:k]) + new + "".join(letters[k + count:]))
+
+    for k, letter in enumerate(letters):
+        if letter in "hx":
+            write(0, k, "x" if letter == "h" else "h")
+    for said, written in _AS_SAID:
+        at = word.find(said)
+        while at >= 0:
+            add(1, word[:at] + written + word[at + len(said):])
+            at = word.find(said, at + 1)
+    for fix in _fixes(word, True):
+        add(1, _apply(word, (fix,))[0])
+    if letters[0] == "e":
+        write(1, 0, "ye")
+    if letters[last] == "i":
+        write(1, last, "iy")
+    for k, letter in enumerate(letters):
+        if letter == TUTUQ or k and letter == letters[k - 1]:
+            write(1, k, "")
+        elif letter[0] not in _VOWELS:
+            write(1, k, letter + letter)
+        elif k and letters[k - 1][0] in _CONSONANTS:  # sanat
+            write(1, k, TUTUQ + letter)
+    for k, letter in enumerate(letters):
+        for new in _NEAR_LETTERS.get(letter, ()):
+            write(2, k, new)
+        if k and letter[0] not in _VOWELS and letter != TUTUQ:
+            if letters[k - 1][0] not in _VOWELS and letters[k - 1] != TUTUQ:
+                for vowel in "iaueo":  # universtet
+                    write(2, k, vowel + letter)
+            elif letter == "y":  # ijtimoy
+                write(2, k, "iy")
+    for k, letter in enumerate(letters):
+        if k and letter[0] in _VOWELS and letters[k - 1][0] in _VOWELS:
+            write(3, k, "y" + letter)
+        if 0 < k < last:
+            write(3, k, "")
+        if k < last and TUTUQ not in (letter, letters[k + 1]):
+            write(3, k, letters[k + 1] + letter, 2)
+    return out
+
+
+def suggest_near(word: str, words: WordList, *, most: int = 3, budget=None) -> list:
+    """The spellings that ``words`` knows near ``word``, which it does not
+    know: at most ``most`` of them, the likeliest first (0.14.0).
+
+    ``word`` is one word in ``latin_1995``. It is known as
+    :meth:`WordList.known` says, or if :func:`~akademtranslit.stems` finds its
+    stem in ``words``, which reads the forms of a verb too. For a known word the
+    list is empty; so it is for a word in another orthography, with a letter
+    that Uzbek Latin does not have, with a digit or a hyphen in it, of one
+    letter, or of more than 64 characters. What is suggested is known in the
+    same way, by a stem of three letters or more.
+
+    What is tried is one mistake, in this order:
+
+    1. ``x`` for ``h``, and ``h`` for ``x`` (``xafta``: ``hafta``);
+    2. a consonant written once for twice, or twice for once
+       (``mutaxasis``), ``e`` for ``ye`` (``etkazmoq``), ``s`` for ``ts``, a
+       tutuq too few or too many, ``-i`` for ``-iy``, ``-yabdi`` for
+       ``-yapti``;
+    3. letters whose sounds are near, such as ``k`` and ``q``, ``o`` and ``a``,
+       ``b`` and ``p``; ``oʻ`` and ``gʻ`` without their mark; a vowel left out
+       between two consonants (``universtet``);
+    4. a letter too many, or two that changed places.
+
+    Of one kind, those that ``words`` has as they are come first, then those
+    with the fewest letters read as suffixes. Any other consonant that is
+    missing is not looked for, nor are two mistakes. Capitals are as in
+    ``word``.
+
+    ``budget`` limits the work: a :class:`Budget`, which the calls for all
+    words of a text share, or a number, for this word alone. It is of spellings
+    that ``words`` is asked about: up to about 100 for a word of 15 letters.
+    When it runs out before the word is done, the list is empty.
+
+    >>> words = WordList(["hafta", "kitob", "mutaxassis", "kelmoq"])
+    >>> suggest_near("Xaftada", words), suggest_near("mutaxasisi", words)
+    (['Haftada'], ['mutaxassisi'])
+    >>> suggest_near("kelyabdi", words), suggest_near("kitob", words)
+    (['kelyapti'], [])
+    """
+    if not isinstance(word, str):
+        raise TypeError(f"word must be a str, not {type(word).__name__}")
+    if not isinstance(words, WordList):
+        raise TypeError(f"words must be a WordList, not {type(words).__name__}")
+    most = _count(most, "most", 1)
+    if budget is not None and not isinstance(budget, Budget):
+        budget = Budget(budget)
+    if len(word) > MAX_WORD or not _WORD_RE.fullmatch(word):
+        return []
+    lower = normalize_word(word)
+    if _letters(lower) < 2 or word_class(lower) not in _LATIN_1995_CLASSES or foreign_word(lower):
+        return []
+    if _is_known(lower, words):
+        return []
+    out: list = []
+    for spellings in _near(lower):
+        found = []
+        for n, spelling in enumerate(spellings):
+            if budget is not None:
+                if not budget.left:
+                    return []
+                budget.left -= 1
+            suffixes = _reading(spelling, words)
+            if suffixes is not None:
+                found.append((suffixes, n, spelling))
+        out += [_cased(word, spelling) for _, _, spelling in sorted(found)]
+        if len(out) >= most:
+            break
+    return out[:most]
+
+
+# --- a word in Cyrillic (0.14.0) ------------------------------------------------------
+
+# The letters that are left out of a loanword, or written as they are said.
+_CYRILLIC_EXTRA = "ьъцэ"
+_CYRILLIC_WORD_RE = re.compile("[а-яёўқғҳ]+", re.I)
+# Russian words, and names, where the two letters are not ц: Братск, считается, отсутствие.
+_RUSSIAN_TS_RE = re.compile("тс[кят]|отсут")
+
+
+def _as_said(word: str) -> str:
+    """``word``, lowercase Cyrillic, as those spell it who leave those letters
+    out: ``ь`` and ``ъ`` are nothing, ``ц`` and ``тс`` are ``с``, ``э`` is ``е``."""
+    return word.replace("ь", "").replace("ъ", "").replace("ц", "с").replace("тс", "с").replace("э", "е")
+
+
+def cyrillic_spelling(word: str):
+    """The right spelling of a word in Cyrillic that lacks a ``ь``, ``ъ``,
+    ``ц`` or ``э``, or ``None`` (0.14.0).
+
+    The library writes such a loanword by its table of stems, so the word goes
+    into Latin and back. What comes is given when it has a letter of those four
+    that ``word`` has not, and lacks none that it has, and when the two are the
+    same without ``ь`` and ``ъ``, with ``ц`` and ``тс`` as ``с`` and ``э`` as
+    ``е``. Nothing else of the word changes.
+
+    ``None`` is for a word that is right, or that the library cannot tell to be
+    wrong; for one of less than three letters, or with a letter that is not
+    Cyrillic; for one with the Russian ``-тск-``, ``-тся`` or ``-тств-``; and
+    for one with a capital after its first letter, since an abbreviation
+    (``АТС``) is not to be read as a word: give a heading in lowercase. ``е`` for ``э`` at the start
+    of a word or after a vowel (``електр``) is not found, since the Latin
+    letters of the two differ; nor is a missing ``ъ`` of most words (``обект``),
+    nor ``ь`` in its place (``обьект``).
+
+    >>> cyrillic_spelling("албом"), cyrillic_spelling("Аксия"), cyrillic_spelling("патсиентлар")
+    ('альбом', 'Акция', 'пациентлар')
+    >>> cyrillic_spelling("альбом"), cyrillic_spelling("китоб"), cyrillic_spelling("АТС")
+    (None, None, None)
+    """
+    if not isinstance(word, str):
+        raise TypeError(f"word must be a str, not {type(word).__name__}")
+    if len(word) < 3 or not _CYRILLIC_WORD_RE.fullmatch(word) or not word[1:].islower():
+        return None
+    from . import convert
+
+    found = convert(convert(word, CYRILLIC, LATIN_1995, protect=False), LATIN_1995, CYRILLIC, protect=False)
+    old, new = word.lower(), found.lower()
+    if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
+        return None
+    counts = [(old.count(letter), new.count(letter)) for letter in _CYRILLIC_EXTRA]
+    return found if all(a <= b for a, b in counts) and any(a < b for a, b in counts) else None

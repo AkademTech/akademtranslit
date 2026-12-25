@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems and a review of the table.
+list of medical stems, a review of the table and a list of loanwords.
 
     python tools/build_lexicon.py --write    # write the table, in Python and in JavaScript
     python tools/build_lexicon.py --check    # exit 1 if the files differ from a fresh build
@@ -10,9 +10,10 @@ The data is ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz`` (see the
 README there): Cyrillic and 1995 Latin word forms that lex.uz pairs, with how
 often they occur and in how many documents; since 0.4.1,
 ``evaluation/medical-2026-12/stems.tsv``, medical stems with their Cyrillic
-(step 7); and, since 0.5.0, ``evaluation/lexicon-review-2026-12/review.tsv``,
-a review of the table (step 8). One list of entries is written
-twice, as ``src/akademtranslit/lexicon_data.py`` and ``js/src/lexicon.js``;
+(step 7); since 0.5.0, ``evaluation/lexicon-review-2026-12/review.tsv``,
+a review of the table (step 8); and, since 0.14.0,
+``evaluation/loanwords-2026-12/stems.tsv``, loanwords with their Cyrillic
+(step 10). One list of entries is written twice, as ``src/akademtranslit/lexicon_data.py`` and ``js/src/lexicon.js``;
 :mod:`akademtranslit.lexicon` says how the library uses it.
 
 How the table is made:
@@ -88,6 +89,19 @@ How the table is made:
    Latin otherwise. The files hold them as ``PROPER_NAMES``, the fourth
    argument of the ``Lexicon``; they take no part in the steps.
 
+10. The loanwords come over the table of steps 1-8 (0.14.0,
+    :func:`add_loanwords`): each row of
+    ``evaluation/loanwords-2026-12/stems.tsv`` is an entry as it is given,
+    its ``+`` and its Cyrillic before a suffix too, and takes the place of an
+    entry for the same stem. None of the tests above is asked: these are the
+    words that those tests keep out. ``budjet`` is not the 1995 spelling of
+    бюджет (step 1); нефть has less than 90 % of the occurrences of ``neft``
+    (step 4); lex.uz writes some of them in two ways (step 5); and
+    ``polimeriya`` полимерия, which the table wrote so before, keeps
+    ``meriya`` мэрия out of it. What the rows change for the worse in the
+    lex.uz pairs, ``--report`` lists. A row with a hyphen makes no entry: the
+    library reads each part of such a word on its own.
+
 The files also hold the first parts of compound loanwords,
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` (0.5.0), as ``PREFIXES``:
 :func:`akademtranslit.rules.lexicon_word_to_cyrillic` finds a stem of the
@@ -96,8 +110,8 @@ and take no part in the steps; :func:`table_of` takes them for
 ``tools/evaluate.py``, which measures the table as the library uses it.
 
 ``--report`` lists the stems left out at 4 and 5, those step 6 shortened or
-kept, what steps 7 and 8 made of each row, the prefixes and the size of the
-files.
+kept, what steps 7, 8 and 10 made of each row, the prefixes and the size of
+the files.
 :func:`build` takes a predicate for the pairs it may see, so that
 ``tools/evaluate.py`` can build a table without the held-out stems.
 
@@ -120,7 +134,8 @@ MEDICAL = REPO / "evaluation" / "medical-2026-12" / "stems.tsv"
 REVIEW = REPO / "evaluation" / "lexicon-review-2026-12" / "review.tsv"
 PREFIXES = REPO / "evaluation" / "lexicon-review-2026-12" / "prefixes.tsv"
 NAMES = REPO / "evaluation" / "places-2026-12" / "proper-names.tsv"
-SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12"
+LOANWORDS = REPO / "evaluation" / "loanwords-2026-12" / "stems.tsv"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12"
 PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
 JS_FILE = REPO / "js" / "src" / "lexicon.js"
 
@@ -292,6 +307,40 @@ def read_names(path: Path = NAMES, table=None) -> list:
         raise ValueError(f"{path.name}: the names are not sorted, or one is repeated")
     lib.lexicon.Lexicon("", "", (), names)  # the words and separators of each pair
     return names
+
+
+#: The first columns of the loanwords (step 10); two more say how often lex.uz writes each so.
+LOANWORD_COLUMNS = ("stem", "cyrl", "cyrl_suffix")
+_LOANWORD_RE = re.compile(r"[a-zʻʼ]+(?:-[a-zʻʼ]+)*\+?")
+
+
+def read_loanwords(path: Path = LOANWORDS) -> list:
+    """Step 10 (0.14.0): the loanwords at ``path``, after its ``#`` lines and
+    header, as entries ``(stem, alone, before, suffixes_only)`` in the order
+    of the file. A row may leave out its last columns when they are empty. A
+    stem that ends in ``ь`` in Cyrillic must say how it is before a suffix,
+    without it, and no other may differ there."""
+    entries = []
+    header = None
+    with open(path, encoding="utf-8", newline="\n") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            fields = tuple(line.rstrip("\n").split("\t"))
+            if header is None:
+                if fields[:3] != LOANWORD_COLUMNS:
+                    raise ValueError(f"{path.name}: the columns are {fields}, not {LOANWORD_COLUMNS} and the counts")
+                header = fields
+                continue
+            stem, cyrl, before = (fields + ("", ""))[:3]
+            if not _LOANWORD_RE.fullmatch(stem) or not cyrl:
+                raise ValueError(f"{path.name}: not a lowercase latin_1995 stem with its Cyrillic: {line!r}")
+            if before != (cyrl[:-1] if cyrl.endswith(SOFT_SIGN) else ""):
+                raise ValueError(f"{path.name}: {stem!r} is {cyrl!r} alone and {before!r} before a suffix")
+            entries.append((stem.rstrip(lib.lexicon.SUFFIXES_ONLY), cyrl, before or cyrl, stem.endswith("+")))
+    if len({entry[0] for entry in entries}) != len(entries):
+        raise ValueError(f"{path.name}: a stem is repeated")
+    return entries
 
 
 def letters(text: str) -> int:
@@ -664,10 +713,47 @@ def apply_review(entries: list, pairs: list, review: list, check: bool = True):
     return combined, report
 
 
+# --- step 10: the loanwords ----------------------------------------------------------------
+
+
+def add_loanwords(entries: list, pairs: list, loanwords: list):
+    """Step 10 (0.14.0): ``entries``, the table of steps 1-8, with
+    ``loanwords``, the entries of :func:`read_loanwords`, over it: each as it
+    is given, in the place of an entry for the same stem.
+
+    Returns ``(entries, report)``: ``report`` has ``added`` (the stems),
+    ``replaced`` (the entries that gave way to another), ``hyphen`` (the
+    stems with a hyphen, which make no entry: each part of such a word is
+    read on its own), ``guards`` (the stems that the rules and the table wrote
+    so before) and ``lost``, the pairs of lex.uz that the table before the
+    step wrote right and the table after it does not."""
+    report = {"added": [], "replaced": [], "hyphen": [], "guards": [], "lost": []}
+    if not loanwords:
+        return entries, report
+    before = table_of(entries)
+    table = {entry[0]: entry for entry in entries}
+    for entry in loanwords:
+        stem = entry[0]
+        if "-" in stem:
+            report["hyphen"].append(stem)
+            continue
+        if table.get(stem, entry) != entry:
+            report["replaced"].append(table[stem])
+        if _right(Pair(entry[1], stem), before):
+            report["guards"].append(stem)
+        table[stem] = entry
+        report["added"].append(stem)
+    entries = sorted(table.values())
+    after = table_of(entries)
+    report["lost"] = [pair for pair in pairs if _right(pair, before) and not _right(pair, after)]
+    return entries, report
+
+
 # --- the table ----------------------------------------------------------------------------
 
 
-def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = True, medical=(), review=()) -> dict:
+def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = True, medical=(), review=(),
+          loanwords=()) -> dict:
     """The table from ``pairs``, :func:`prepare` d, seeing only those that
     ``keep`` accepts (all, if it is ``None``).
 
@@ -680,9 +766,11 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     ``shortened``, a shorter stem -> its entry (``None`` if it was in the
     table already) and the stems it took the place of, and ``kept``, a stem
     that step 6 left as it was -> why; ``medical``, what step 7 made of
-    ``medical``, the rows of :func:`read_medical` (none by default); and
+    ``medical``, the rows of :func:`read_medical` (none by default);
     ``review``, what step 8 made of ``review``, the rows of
-    :func:`read_review` (none by default).
+    :func:`read_review` (none by default); ``reviewed``, the entries of steps
+    1-8; and ``loanwords``, what step 10 made of ``loanwords``, the entries of
+    :func:`read_loanwords` (none by default).
     """
     seen = [pair for pair in pairs if keep is None or keep(pair)]
     words = defaultdict(list)
@@ -727,22 +815,26 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
     # Step 7: the medical stems, after the table from lex.uz.
     entries, from_medical = add_medical(entries, seen, list(medical), check)
     # Step 8: the review, over the table of the two sources.
-    entries, from_review = apply_review(entries, seen, list(review), check)
+    reviewed, from_review = apply_review(entries, seen, list(review), check)
+    # Step 10: the loanwords, over all of that.
+    entries, from_loanwords = add_loanwords(reviewed, seen, list(loanwords))
     return {"entries": entries, "uncertain": uncertain, "rules": rules, "broken": broken,
             "suffixes_only": sorted(entry[0] for entry in entries if entry[3]), "candidates": len(candidates),
-            "shortened": shortened, "kept": kept, "medical": from_medical, "review": from_review}
+            "shortened": shortened, "kept": kept, "medical": from_medical, "review": from_review,
+            "reviewed": reviewed, "loanwords": from_loanwords}
 
 
 # --- the files ----------------------------------------------------------------------------
 
 _PYTHON_HEAD = '''\
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems and a review of the table.
+list of medical stems, a review of the table and a list of loanwords.
 
 Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/{data}``,
-``evaluation/medical-2026-12/{medical}`` and
-``evaluation/lexicon-review-2026-12/{review}``, with the prefixes of
+``evaluation/medical-2026-12/{medical}``,
+``evaluation/lexicon-review-2026-12/{review}`` and
+``evaluation/loanwords-2026-12/{loanwords}``, with the prefixes of
 ``evaluation/lexicon-review-2026-12/{prefixes}`` and the names of
 ``evaluation/places-2026-12/{names}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
@@ -768,19 +860,19 @@ ENTRIES = """\\
 
 _JS_HEAD = """\
 // The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a list
-// of medical stems and a review of the table.
+// of medical stems, a review of the table and a list of loanwords.
 //
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data},
-// evaluation/medical-2026-12/{medical} and
-// evaluation/lexicon-review-2026-12/{review}, with the prefixes of
+// evaluation/medical-2026-12/{medical},
+// evaluation/lexicon-review-2026-12/{review} and
+// evaluation/loanwords-2026-12/{loanwords}, with the prefixes of
 // evaluation/lexicon-review-2026-12/{prefixes} and the names of
 // evaluation/places-2026-12/{names}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
 // Then the source, the first parts of compound words, after which a stem of
-// the table is found, and official foreign names with their Cyrillic (0.8.0;
-// 24 since 0.9.0).
+// the table is found, and official foreign names with their Cyrillic (0.8.0).
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
@@ -788,7 +880,7 @@ _JS_HEAD = """\
 
 import {{ Lexicon }} from "./rules.js";
 
-/** The table made from lex.uz, the medical stems and the review ({count} stems). */
+/** The table made from lex.uz, the medical stems, the review and the loanwords ({count} stems). */
 export const lexicon = new Lexicon(
   `\\
 """
@@ -816,16 +908,17 @@ def _name_lines(names: list, indent: str, open_: str, close: str) -> str:
 
 def python_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return (_PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, prefixes=PREFIXES.name,
-                                names=NAMES.name, source=SOURCE, prefix_lines=_prefix_lines(prefixes, "    "),
+    return (_PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
+                                prefixes=PREFIXES.name, names=NAMES.name, source=SOURCE,
+                                prefix_lines=_prefix_lines(prefixes, "    "),
                                 name_lines=_name_lines(names, "    ", "(", ")"))
             + body + '"""\n')
 
 
 def js_text(entries: list, prefixes=(), names=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, prefixes=PREFIXES.name,
-                            names=NAMES.name, count=len(entries)) + body
+    return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
+                            prefixes=PREFIXES.name, names=NAMES.name, count=len(entries)) + body
             + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n'
             + f'  [\n{_name_lines(names, "    ", "[", "]")}  ],\n);\n')
 
@@ -911,6 +1004,16 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
     print(f"  left out by the break check, even taking suffixes only: {len(review['broken'])}")
     for stem, pair in sorted(review["broken"].items()):
         print(f"    {stem}: {pair.latn} -> {pair.cyrl}")
+    loanwords = result["loanwords"]
+    print(f"\nthe loanwords (step 10): {LOANWORDS.relative_to(REPO)}")
+    print(f"  entries: {len(loanwords['added'])}; in place of another entry: "
+          + ("; ".join(" ".join(map(str, entry[:3])) for entry in loanwords["replaced"]) or "none"))
+    print(f"  written so before, and kept so: {', '.join(loanwords['guards']) or 'none'}")
+    print(f"  with a hyphen, no entry: {', '.join(loanwords['hyphen']) or 'none'}")
+    print(f"  pairs of lex.uz that were right before the step and are not after it: {len(loanwords['lost'])}, "
+          f"{sum(pair.count for pair in loanwords['lost'])} occurrences")
+    for pair in sorted(loanwords["lost"], key=lambda pair: (-pair.count, pair.latn)):
+        print(f"    {pair.latn} [{pair.count}{', an abbreviation' if pair.kind == 'abbr' else ''}]: {pair.cyrl}")
 
 
 def _occurrences(stem: str, pairs: list) -> int:
@@ -926,10 +1029,11 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     load_library()
     pairs = prepare(read_pairs())
-    result = build(pairs, medical=read_medical(), review=read_review())
+    result = build(pairs, medical=read_medical(), review=read_review(), loanwords=read_loanwords())
     prefixes = read_prefixes()
-    # Step 9: the names, checked against the table of steps 1-8 (0.8.0).
-    names = read_names(table=table_of(result["entries"], prefixes))
+    # Step 9: the names, checked against the table of steps 1-8 (0.8.0): the
+    # loanwords have some of them too, in lowercase (polsha, vyetnam).
+    names = read_names(table=table_of(result["reviewed"], prefixes))
     texts = {
         PYTHON_FILE: python_text(result["entries"], prefixes, names),
         JS_FILE: js_text(result["entries"], prefixes, names),

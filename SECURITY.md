@@ -27,8 +27,8 @@ documented guarantee in a way that can be abused (such as a mixed-script
 string that `script_class` reports as single-script). How an application uses
 the output is out of scope.
 
-`convert_document` reads files that it does not trust, so these are in scope
-too: a document that raises anything but `DocumentError`, that is unpacked
+`convert_document`, `document_texts` and `replace_in_document` read files that
+they do not trust, so these are in scope too: a document that raises anything but `DocumentError`, that is unpacked
 past `max_unpacked`, that takes time out of proportion to its size, that
 makes the library open a file, or whose text comes out as something else than
 text (a tag, a formula, the end of a string); and `akademtranslit document`

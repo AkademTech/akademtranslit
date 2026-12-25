@@ -138,9 +138,109 @@ function remembered(func) {
   };
 }
 
+/** True if a text has a word, and is read: see MOST_MARKS. */
+export const hasWords = (whole) => LETTER_RE.test(whole) && !MARKS_RE.test(whole);
+
+/**
+ * What a Part asks about each text of one document, and the counts of the
+ * report: changes(whole, ends, counted) gives what is written in it (0.14.0).
+ * Here nothing changes. See parts.py, _Rewriting.
+ */
+export class Rewriting {
+  constructor() {
+    this.script = null; // the script that a language tag of Uzbek gets; null: the tags stay
+    this.deleted = true; // whether a text that is marked as deleted is read
+    this.collects = false; // whether the texts are kept, in Part.texts
+    this.paragraphs = 0;
+    this.words = 0;
+    this.changed = 0;
+  }
+
+  /**
+   * What changes in ``whole``, as [start, end, new] in order, none over two of
+   * the pieces that end at ``ends``. ``counted``: whether its words go into the
+   * counts of the report.
+   */
+  changes() {
+    return [];
+  }
+
+  /** ``whole`` was counted, and stays as it is: ``found``, all that was to change in it, does not. */
+  uncount(whole, found) {
+    for (const [a, b] of found) if (LETTER_RE.test(whole.slice(a, b))) this.changed -= 1;
+  }
+
+  /**
+   * Add to ``out`` what writes ``result`` for ``text``, the word at ``start``:
+   * a change for each piece, from the one numbered ``piece`` on, that has a
+   * part of it. The number of the first of them.
+   */
+  put(out, ends, piece, start, text, result) {
+    const end = start + text.length;
+    while (ends[piece] <= start) piece += 1;
+    if (end <= ends[piece]) {
+      out.push([start, end, result]);
+      return piece;
+    }
+    let last = piece;
+    while (ends[last] < end) last += 1;
+    const places = ends.slice(piece, last).map((place) => place - start);
+    const cuts = this.#cuts(text, result, places);
+    let done = 0;
+    let cut = 0;
+    for (let n = 0; n <= places.length; n++) {
+      const place = n < places.length ? places[n] : text.length;
+      const stop = n < places.length ? cuts[n] : result.length;
+      const written = result.slice(cut, stop);
+      if (text.slice(done, place) !== written) out.push([start + done, start + place, written]);
+      done = place;
+      cut = stop;
+    }
+    return piece;
+  }
+
+  /** Where in ``result`` each part of ``text``, a word cut at ``places``, ends (see parts.py, _cuts). */
+  #cuts(text, result, places) {
+    if (cpLength(text) > LONGEST) return places.map(() => result.length);
+    let read;
+    [text, result, read] = this.reading(text, result);
+    const cutAt = (cut) => {
+      const before = text.slice(0, cut);
+      for (const head of [before, read(before)]) if (result.startsWith(head)) return head.length;
+      const tail = read(text.slice(cut));
+      return result.endsWith(tail) ? result.length - tail.length : null;
+    };
+    const found = new Map();
+    let last = 0;
+    return places.map((place) => {
+      let stop = result.length;
+      for (let cut = place; cut < text.length; cut++) {
+        const unit = text.charCodeAt(cut);
+        if (unit >= 0xdc00 && unit < 0xe000) continue; // the second half of a character
+        if (!found.has(cut)) found.set(cut, cutAt(cut));
+        if (found.get(cut) !== null) {
+          stop = found.get(cut);
+          break;
+        }
+      }
+      last = Math.max(last, stop);
+      return last;
+    });
+  }
+
+  /**
+   * [text, result, read]: a word and its result as #cuts() compares them, and
+   * the function that converts a part of the word.
+   */
+  reading(text, result) {
+    return [text, result, (part) => part];
+  }
+}
+
 /** The arguments of one convertDocument(), read (readArguments), and its counts. */
-export class Conversion {
+export class Conversion extends Rewriting {
   constructor(read) {
+    super();
     const { source, target, table, fold } = read;
     this.read = read;
     this.source = source;
@@ -151,17 +251,10 @@ export class Conversion {
     );
     this.notes = (word, script) => notes[script](word);
     this.script = target === CYRILLIC ? "Cyrl" : "Latn";
-    this.paragraphs = 0;
-    this.words = 0;
-    this.changed = 0;
     this.ambiguous = new Map();
   }
 
-  /**
-   * What converting ``whole`` changes in it, as [start, end, new] in order,
-   * none over two of the pieces that end at ``ends``. ``counted``: whether its
-   * words go into the counts of the report.
-   */
+  /** What converting ``whole`` changes in it: see Rewriting. */
   changes(whole, ends, counted = true) {
     if (ASCII_RE.test(whole)) {
       if (!LETTER_RE.test(whole)) return [];
@@ -193,58 +286,11 @@ export class Conversion {
         for (let k = 0; k < text.length; k++) if (result[k] !== text[k]) out.push([start + k, start + k + 1, result[k]]);
         continue;
       }
-      while (ends[piece] <= start) piece += 1;
-      if (end <= ends[piece]) {
-        out.push([start, end, result]);
-        continue;
-      }
-      let last = piece;
-      while (ends[last] < end) last += 1;
-      const places = ends.slice(piece, last).map((place) => place - start);
-      const cuts = this.#cuts(text, result, places);
-      let done = 0;
-      let cut = 0;
-      for (let n = 0; n <= places.length; n++) {
-        const place = n < places.length ? places[n] : text.length;
-        const stop = n < places.length ? cuts[n] : result.length;
-        const written = result.slice(cut, stop);
-        if (text.slice(done, place) !== written) out.push([start + done, start + place, written]);
-        done = place;
-        cut = stop;
-      }
+      piece = this.put(out, ends, piece, start, text, result);
     }
     this.words += words;
     if (words > 0) this.paragraphs += 1;
     return out;
-  }
-
-  /** Where in ``result`` each part of ``text``, a word cut at ``places``, ends (see documents.py, _cuts). */
-  #cuts(text, result, places) {
-    if (cpLength(text) > LONGEST) return places.map(() => result.length);
-    let read;
-    [text, result, read] = this.#reading(text, result);
-    const cutAt = (cut) => {
-      const before = text.slice(0, cut);
-      for (const head of [before, read(before)]) if (result.startsWith(head)) return head.length;
-      const tail = read(text.slice(cut));
-      return result.endsWith(tail) ? result.length - tail.length : null;
-    };
-    const found = new Map();
-    let last = 0;
-    return places.map((place) => {
-      let stop = result.length;
-      for (let cut = place; cut < text.length; cut++) {
-        const unit = text.charCodeAt(cut);
-        if (unit >= 0xdc00 && unit < 0xe000) continue; // the second half of a character
-        if (!found.has(cut)) found.set(cut, cutAt(cut));
-        if (found.get(cut) !== null) {
-          stop = found.get(cut);
-          break;
-        }
-      }
-      last = Math.max(last, stop);
-      return last;
-    });
   }
 
   /**
@@ -252,7 +298,7 @@ export class Conversion {
    * keeps their lengths, and the function that converts a part of the word as
    * the word was read.
    */
-  #reading(text, result) {
+  reading(text, result) {
     if (this.fold && composed(text) === text) text = foldHomoglyphs(text);
     const lower = text.toLowerCase();
     const lowerResult = result.toLowerCase();
@@ -293,7 +339,9 @@ export const makeBlock = (mode) => ({ main: [], deleted: [], removed: 0, mode })
 
 /**
  * One XML part: read() goes over it once, and leaves in ``changes`` and
- * ``tags`` what is to be written in place of what, as [start, end, new].
+ * ``tags`` what is to be written in place of what, as [start, end, new]; and in
+ * ``texts``, if the conversion collects them, the texts that are counted, as
+ * [where it begins, text].
  */
 export class Part {
   constructor(text, openers, inside = null, conversion = null, prompts = false) {
@@ -322,6 +370,7 @@ export class Part {
     this.strict = false; // whether the attributes of every tag are read
     this.changes = [];
     this.tags = [];
+    this.texts = [];
     this.found = new Map();
   }
 
@@ -395,7 +444,7 @@ export class Part {
     if (this.mode === DELETED) {
       block.deleted.push(item);
     } else {
-      this.convert(block.deleted);
+      this.convert(block.deleted, true);
       block.main.push(item);
     }
   }
@@ -407,7 +456,7 @@ export class Part {
     if (block.removed) {
       block.deleted.push([text, null]);
     } else {
-      this.convert(block.deleted);
+      this.convert(block.deleted, true);
       block.main.push([text, null]);
     }
   }
@@ -423,9 +472,13 @@ export class Part {
     return [text, { at: start, places, form: AS_VALUE, strips: KEEPS, size: text.length }];
   }
 
-  /** Convert the texts of ``items`` together, and empty it. */
-  convert(items) {
+  /** Convert the texts of ``items`` together, and empty it. ``deleted``: they are marked as deleted. */
+  convert(items, deleted = false) {
     if (!items.length) return;
+    if (deleted && !this.conversion.deleted) {
+      items.length = 0;
+      return;
+    }
     const ends = [];
     let size = 0;
     let whole = "";
@@ -436,6 +489,7 @@ export class Part {
     }
     let piece = 0;
     const counted = !this.versions.length || this.isFirst(whole);
+    if (counted && this.conversion.collects) this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
     for (const [start, end, written] of this.conversion.changes(whole, ends, counted)) {
       while (ends[piece] <= start) piece += 1;
       const [text, node] = items[piece];
@@ -445,6 +499,11 @@ export class Part {
       }
     }
     items.length = 0;
+  }
+
+  /** Keep ``whole``, a text that begins at ``at``, if it has a word. */
+  collect(at, whole) {
+    if (hasWords(whole)) this.texts.push([at, whole]);
   }
 
   /**
@@ -496,10 +555,9 @@ export class Part {
 
   /** The language tag text[start:end]: the script of an Uzbek one. */
   tag(start, end) {
-    const match = LANGUAGE_RE.exec(this.text.slice(start, end));
-    if (match !== null && match[1].toLowerCase() !== this.conversion.script.toLowerCase()) {
-      this.tags.push([start + 3, start + 7, this.conversion.script]);
-    }
+    const { script } = this.conversion;
+    const match = script === null ? null : LANGUAGE_RE.exec(this.text.slice(start, end));
+    if (match !== null && match[1].toLowerCase() !== script.toLowerCase()) this.tags.push([start + 3, start + 7, script]);
   }
 
   /** The value of the attribute ``wanted``, a name with the known prefix, of a start tag, or null. */
@@ -552,7 +610,7 @@ export function textBlock(part) {
 export function endBlock(part) {
   const block = part.blocks.pop();
   part.mode = block.mode;
-  part.convert(block.deleted);
+  part.convert(block.deleted, true);
   part.convert(block.main);
 }
 
@@ -843,6 +901,8 @@ function odfFrame(part, name, start, end) {
 export const inParagraph = (name) => (name.startsWith("text:") || name.startsWith("?:") ? null : odfObject);
 
 function odfLanguage(part, name, start, end) {
+  const { script } = part.conversion;
+  if (script === null) return;
   let uzbek = false;
   const found = [];
   for (const [written, a, b] of attributes(part.text, start, end)) {
@@ -852,7 +912,6 @@ function odfLanguage(part, name, start, end) {
     else if (attribute === "fo:script" && (value === "Cyrl" || value === "Latn")) found.push([a, b, value]);
     else if (attribute === "style:rfc-language-tag") part.tag(a, b);
   }
-  const { script } = part.conversion;
   if (uzbek) for (const [a, b, value] of found) if (value !== script) part.tags.push([a, b, script]);
 }
 

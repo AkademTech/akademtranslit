@@ -8,7 +8,6 @@ import { attributes, nameAt, unescape } from "./markup.js";
 import {
   IN_TEXT,
   KEEPS,
-  LETTER_RE,
   ODF,
   OOXML,
   described,
@@ -113,6 +112,8 @@ export class Workbook {
     this.conversion = conversion;
     this.main = main; // the name of the main part
     this.script = conversion.script;
+    this.deleted = conversion.deleted;
+    this.collects = conversion.collects && counted;
     this.counted = counted;
     this.known = new Map(); // text -> what changes in it
     this.tallied = new Set(); // those of them that are in the counts of the report
@@ -156,9 +157,7 @@ export class Workbook {
 
   /** ``whole`` stays as it is. */
   forget(whole) {
-    if (this.tallied.has(whole)) {
-      for (const [a, b] of this.known.get(whole)) if (LETTER_RE.test(whole.slice(a, b))) this.conversion.changed -= 1;
-    }
+    if (this.tallied.has(whole)) this.conversion.uncount(whole, this.known.get(whole));
     this.known.set(whole, []);
   }
 
@@ -649,6 +648,7 @@ function listed(part, piece, at) {
   const value = piece.slice(start, end);
   const { book } = part.sheet;
   book.text(value);
+  if (book.collects) part.collect(part.at, value);
   return book.one(value, book.counted).map(([a, b, written]) => [at + start + a, at + start + b, written]);
 }
 

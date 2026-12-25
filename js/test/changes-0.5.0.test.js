@@ -81,7 +81,7 @@ const REVIEW_WORDS = [
   ["pultlari", "пультлари"],
   ["sinkretik", "синкретик"],
   ["sink", "цинк"],
-  ["sinklinal", "синклинал"],
+  ["sinklinallar", "синклиналлар"],
   ["sinkopa", "синкопа"],
   ["konkistadorlar", "конкистадорлар"],
   ["konkida", "конькида"],
@@ -124,7 +124,7 @@ const NOT_COMPOUNDS = [
   ["transport", "транспорт"],
   ["monopoliya", "монополия"],
   ["biologiya", "биология"],
-  ["geosinklinal", "геосинклинал"],
+  ["geosinklinallar", "геосинклиналлар"],
 ];
 
 test("A: compounds", () => {

@@ -31,7 +31,6 @@ import re
 from .markup import _NAME_RE, attributes, unescape
 from .parts import (
     _KEEPS,
-    _LETTER_RE,
     _ODF,
     _OOXML,
     _TEXT,
@@ -125,6 +124,8 @@ class _Workbook:
         self.conversion = conversion
         self.main = main  # the name of the main part
         self.script = conversion.script
+        self.deleted = conversion.deleted
+        self.collects = conversion.collects and counted
         self.counted = counted
         self.known: dict = {}  # text -> what changes in it
         self.tallied: set = set()  # those of them that are in the counts of the report
@@ -168,9 +169,7 @@ class _Workbook:
     def forget(self, whole: str) -> None:
         """``whole`` stays as it is."""
         if whole in self.tallied:
-            self.conversion.changed -= sum(
-                _LETTER_RE.search(whole[a:b]) is not None for a, b, _ in self.known[whole]
-            )
+            self.conversion.uncount(whole, self.known[whole])
         self.known[whole] = []
 
     def keep(self, part: str, texts: list) -> None:
@@ -612,8 +611,11 @@ def _listed(part, piece: str, at: int) -> list:
     if not value:
         return []
     at += piece.index(value)
-    part.sheet.book.text(value)
-    return [(at + a, at + b, new) for a, b, new in part.sheet.book.one(value, part.sheet.book.counted)]
+    book = part.sheet.book
+    book.text(value)
+    if book.collects:
+        part.collect(part.at, value)
+    return [(at + a, at + b, new) for a, b, new in book.one(value, book.counted)]
 
 
 def _write_list(part, items: list, inside: str, found: list, changes: list) -> None:
