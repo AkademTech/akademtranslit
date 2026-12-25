@@ -88,7 +88,7 @@ browser shows a soft hyphen only where it breaks the line:
 import { convert, hyphenate, syllables } from "./akademtranslit/js/src/index.js";
 
 syllables("maktab"); // ["mak", "tab"]
-syllables("yaproq"); // null: the letters do not tell
+syllables("taklif"); // null: the letters do not tell
 hyphenate("Maktabimizda", "-"); // "Mak-ta-bi-miz-da"
 element.textContent = hyphenate(convert("Мактабимизда янги дафтарлар бор.")); // convert first
 ```

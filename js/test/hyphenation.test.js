@@ -28,7 +28,17 @@ test("syllables: the rules, in the three orthographies", () => {
   assert.deepEqual(syllables("\u015fahar"), ["\u015fa", "har"]);
   assert.deepEqual(syllables("дарё"), ["дар", "ё"]);
   assert.deepEqual(syllables("объект"), ["объ", "ект"]);
-  for (const word of ["yaproq", "singil", "darslik", "non", "kitob2", "ota-ona", "", "Facebook"]) assert.equal(syllables(word), null, word);
+  for (const word of ["taklif", "singil", "ilmdan", "non", "kitob2", "ota-ona", "", "Facebook"]) assert.equal(syllables(word), null, word);
+});
+
+test("syllables: a suffix that begins with l or r opens one (0.15.0)", () => {
+  assert.deepEqual(syllables("kitoblar"), ["ki", "tob", "lar"]);
+  assert.deepEqual(syllables("do\u02bbstlik"), ["do\u02bbst", "lik"]);
+  assert.deepEqual(syllables("совуқроқ"), ["со", "вуқ", "роқ"]);
+  assert.equal(hyphenate("singlim odoblilar", "-"), "sing-lim odob-li-lar");
+  // A part of a loanword.
+  for (const word of ["respublika", "reklama", "deklaratsiya", "sikli", "ansambli", "цикли"]) assert.equal(syllables(word), null, word);
+  assert.equal(hyphenate("reklamalar", "-"), "rekla-ma-lar");
 });
 
 test("hyphenate: the mark, what is protected, and what is there already", () => {
@@ -58,7 +68,7 @@ test("hyphenate, syllables: arguments", () => {
 });
 
 test("syllables and hyphenate take linear time", async () => {
-  for (const piece of ["maktab ", "maktab", "ʼa", "rr", "объе", "ь", "\u00ada", "a.", "ʻ"]) {
+  for (const piece of ["maktab ", "maktab", "reklamablar", "ʼa", "rr", "объе", "ь", "\u00ada", "a.", "ʻ"]) {
     const make = (n) => piece.repeat(n / piece.length);
     await linear(make, (text) => hyphenate(text), 20_000, piece);
     await linear(make, (text) => syllables(text), 20_000, piece);

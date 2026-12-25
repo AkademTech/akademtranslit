@@ -397,9 +397,10 @@ export declare function homoglyphSpans(text: string): [start: number, stop: numb
 
 /**
  * The syllables of word, whose items joined are word, or null where the rules
- * give no one answer (0.13.0): a stop or a fricative before r or l (yap-roq,
- * dia-gramma), ng, three consonants between two vowels, a word of one vowel,
- * and what is not one word in one of the three orthographies.
+ * give no one answer (0.13.0): a stop or a fricative before r or l (tak-lif,
+ * dia-gramma) where no suffix begins (kitob-lar, 0.15.0), ng, three consonants
+ * between two vowels, a word of one vowel, and what is not one word in one of
+ * the three orthographies.
  */
 export declare function syllables(word: string): string[] | null;
 

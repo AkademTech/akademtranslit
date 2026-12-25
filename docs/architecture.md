@@ -194,11 +194,16 @@ module imports it. `tests/test_privacy.py` pins both.
   between two vowels, and `cuts` gives the places as offsets into the word,
   `None` where there is no answer. With `certain`, as `hyphenate` asks, three
   consonants are parted before the last one if `may_open` says that the last two
-  begin no syllable. `hyphenate` takes its words from `rules._words` between the
+  begin no syllable. Before a suffix that begins with `l` or `r` the place is
+  always certain (`opens_suffix`, 0.15.0): `SUFFIX_STARTS` has the letters by
+  which such a suffix is known, and `NOT_SUFFIXES` the few loanwords with the
+  same letters. Both are written so that a pattern can say the same.
+  `hyphenate` takes its words from `rules._words` between the
   spans of `protect`, and looks at the character on each side of a word.
   `tools/make_hyphenation.py` writes the same rules as Liang patterns into
   `hyphenation/`: level 1 allows a place, 2 takes it back where the letters do
-  not tell, 3 is for a digraph, and 8 forbids a single letter. The `.dic` files
+  not tell, 3 is for a suffix and a digraph, 4 for the loanwords of
+  `NOT_SUFFIXES`, and 8 forbids a single letter. The `.dic` files
   also have the beginnings of patterns with what ends in them (`for_libhyphen`),
   since libhyphen takes one pattern at each letter. It has a reader of patterns,
   with which the tests compare the files and `hyphenate` (`marked`), and

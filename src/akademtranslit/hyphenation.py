@@ -13,15 +13,18 @@ the 1995 spelling (resolution No. 339, rules 75, 77 and 78): one consonant
 opens the next syllable (``ki-tob``), two are parted (``mak-tab``), and the
 tutuq belgisi stays with what comes before it (``sanʼ-at``, ``maʼ-no``).
 
+A suffix that begins with ``l`` or ``r`` opens a syllable after any consonant
+(0.15.0): ``ki-tob-lar``, ``doʻst-lik``, ``so-vuq-roq``.
+
 **Where the letters do not tell, there is no answer.** A stop or a fricative
-with ``r`` or ``l`` after it may be parted or not (``yap-roq``, but
-``dia-gramma``); ``ng`` is one sound (``si-ngil``) or two (``men-ga``); three
-consonants are parted after the second in an Uzbek word and after the first in
-many others (``qirq-lik``, ``silin-drik``). :func:`syllables` then gives
-``None``: a word is divided whole or not at all. :func:`hyphenate` needs single
-places only, so it marks those that are certain and leaves out the rest:
-in ``darslikda`` only ``-da`` is parted, and ``ilmdan`` is ``ilm-dan``, since
-no syllable begins with ``md``.
+with ``r`` or ``l`` after it, and no suffix there (:data:`SUFFIX_STARTS`), may
+be parted or not (``tak-rim``, but ``dia-gramma``); ``ng`` is one sound
+(``si-ngil``) or two (``men-ga``); three consonants are parted after the second
+in an Uzbek word and after the first in many others (``ilm-dan``,
+``silin-drik``). :func:`syllables` then gives ``None``: a word is divided whole
+or not at all. :func:`hyphenate` needs single places only, so it marks those
+that are certain and leaves out the rest: in ``taklifda`` only ``-da`` is
+parted, and ``ilmdan`` is ``ilm-dan``, since no syllable begins with ``md``.
 
 The rules read the word in ``latin_1995``, so a word is divided at the same
 places in each orthography. In Cyrillic one letter may hold two sounds: ``ё``
@@ -61,6 +64,34 @@ _TO_1995 = {new: old for old, new in REFORM_PAIRS}
 
 #: The consonants that may stand before r or l at the beginning of a syllable.
 STOPS = frozenset(("b", "p", "d", "t", "g", "k", "f", "v", "gʻ", "q", "x", "s", "z", "sh", "ch"))
+
+#: How the suffixes ``-lar``, ``-li``, ``-lik`` (``-liq``), ``-lash``,
+#: ``-lab``, ``-lan``, ``-la``, ``-lim`` and ``-roq`` go on, in
+#: ``latin_1995``; a dot is the end of the word. After a consonant such a
+#: suffix opens a syllable (``ki-tob-lar``, ``so-vuq-roq``; 0.15.0). ``-la`` is
+#: here with what follows it in a verb, since ``la`` alone ends ``tesla`` too,
+#: and ``-lik`` without ``-lika``, which ends ``respublika``.
+SUFFIX_STARTS = (
+    "lar", "lash", "lab.", "labk",
+    "lan.", "lana", "landi", "langa", "langʻ", "lani", "lanm", "lansa", "lansi", "lantir", "lanu",
+    "lagan", "lagich", "lagu", "lam.", "lama", "lamch", "lamd", "lamg", "lami", "laml", "lamn", "lamo", "lams",
+    "lasa", "lasin", "latad", "latay", "latg", "latib", "latil", "latish", "latm", "latuv",
+    "laya", "laydi", "laym", "layo", "layv",
+    "li.", "licha", "lida.", "lidag", "lidan.", "liga.", "ligi", "ligʻ",
+    "lik.", "likch", "likd", "likk", "likl", "likn", "liks", "lilar", "liligi", "lilik",
+    "lim.", "limd", "limg", "limi", "liml", "limn", "limsh", "lini.", "lining.", "liq", "liroq", "lisi",
+    "roq.", "roqb", "roqch", "roqd", "roql", "roqn", "roqq", "roqs", "roqsh",
+)
+
+#: Where one of :data:`SUFFIX_STARTS` is not a suffix but a part of a
+#: loanword, as ``(what comes before it, how it begins)``: ``reklama``,
+#: ``deklaratsiya``, ``sikli``, ``ansambli``, ``publitsistik``.
+NOT_SUFFIXES = (
+    ("ag", "landi"), ("akk", "lam"), (".ap", "lana"), (".bub", "li"), ("dek", "lam"), ("dek", "lar"), ("df", "lam"),
+    ("dip", "lam"), ("drav", "li"), (".dub", "li."), (".keg", "li"), ("komp", "lana"), ("ktak", "li"), ("p", "lan."),
+    ("p", "lani."), ("pab", "li"), ("prok", "lam"), ("pub", "li"), ("rek", "lam"), (".rub", "li"), ("samb", "li"),
+    ("sik", "li"),
+)
 
 # What may not stand beside a word that hyphenate divides: a letter, a digit
 # or _ (a word with a number, the suffix of a protected token), an invisible
@@ -132,10 +163,20 @@ def may_open(first: str, second: str) -> bool:
     return first + second in ("pt", "ft", "pn", "gn", "kn")
 
 
-def _cut(middle: list, vowel: str, certain: bool):
+def opens_suffix(letters: str, at: int) -> bool:
+    """The ``l`` or ``r`` at ``at`` begins a suffix: one of
+    :data:`SUFFIX_STARTS`, and none of :data:`NOT_SUFFIXES`. ``letters`` is a
+    word in ``latin_1995``, with a dot before and after it."""
+    if not letters.startswith(SUFFIX_STARTS, at):
+        return False
+    return not any(letters.startswith(after, at) and letters.endswith(before, 0, at) for before, after in NOT_SUFFIXES)
+
+
+def _cut(middle: list, vowel: str, certain: bool, suffix: bool):
     """Where the letters between two vowels are parted: how many of ``middle``
     stay with the first, or ``None`` if the letters do not tell. ``vowel`` is
-    the second vowel.
+    the second vowel; with ``suffix`` the last of ``middle`` begins a suffix
+    (:func:`opens_suffix`), and the place before it is certain.
 
     With ``certain``, as :func:`hyphenate` asks: of three consonants or more
     the last one opens the syllable if it cannot do so with the one before it
@@ -143,6 +184,8 @@ def _cut(middle: list, vowel: str, certain: bool):
     (``de-byut``, ``rezyume``).
     """
     size = len(middle)
+    if suffix:
+        return size - 1
     if TUTUQ in middle:
         cut = middle.index(TUTUQ) + 1
         if size - cut < 2:
@@ -169,9 +212,14 @@ def cuts(word: str, kind: str, certain: bool):
     # Each sound, with its character and whether it is the first of it.
     flat = [(sound, at, not n) for at, some in enumerate(sounds) for n, sound in enumerate(some)]
     vowels = [i for i, (sound, _, _) in enumerate(flat) if sound in _VOWELS]
+    letters = f".{''.join([sound for sound, _, _ in flat])}."
+    starts = [1]  # of each sound in letters
+    for sound, _, _ in flat:
+        starts.append(starts[-1] + len(sound))
     out = []
     for a, b in zip(vowels, vowels[1:]):
-        cut = _cut([sound for sound, _, _ in flat[a + 1:b]], flat[b][0], certain)
+        suffix = b - a > 2 and flat[b - 1][0] in ("l", "r") and opens_suffix(letters, starts[b - 1])
+        cut = _cut([sound for sound, _, _ in flat[a + 1:b]], flat[b][0], certain, suffix)
         if cut is not None:
             _, at, first = flat[a + 1 + cut]
             cut = at if first else None  # inside a letter: ц
@@ -188,14 +236,20 @@ def syllables(word: str):
     >>> syllables("дарё"), syllables("объект"), syllables("mühim")
     (['дар', 'ё'], ['объ', 'ект'], None)
 
-    There is no answer, and no guess, for a stop or a fricative before ``r``
-    or ``l``, for ``ng`` and for three consonants between two vowels; for a
+    A suffix with ``l`` or ``r`` is parted from the consonant before it
+    (0.15.0; ``None`` before):
+
+    >>> syllables("kitoblar"), syllables("doʻstlik"), syllables("совуқроқ")
+    (['ki', 'tob', 'lar'], ['doʻst', 'lik'], ['со', 'вуқ', 'роқ'])
+
+    There is no answer, and no guess, for a stop or a fricative before another
+    ``r`` or ``l``, for ``ng`` and for three consonants between two vowels; for a
     word of one vowel or none, which has nothing to divide; and for what is
     not one word in one of the three orthographies: with a letter Uzbek does
     not have (``c``, ``w``, ``щ``, ``ы``), of both alphabets, with a digit, a
     space or a hyphen.
 
-    >>> [syllables(word) for word in ("yaproq", "singil", "darslik", "non", "ota-ona")]
+    >>> [syllables(word) for word in ("taklif", "singil", "ilmdan", "non", "ota-ona")]
     [None, None, None, None, None]
 
     A word may be in any of the three; one with ``sh`` or ``ch`` and no letter
