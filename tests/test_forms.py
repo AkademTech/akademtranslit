@@ -63,6 +63,21 @@ def test_all_three_orthographies():
     assert stems("o'qidi", words) == stems("o\u2018qidi", words) == ["oʻqimoq"]
 
 
+def test_the_defective_verb_and_abbreviations_in_all_orthographies():
+    """0.15.0."""
+    words = {"emoq", "dnk", "bobo", "oaq"}
+    for text in ("эдингиз", "ЭДИНГИЗ", "Edingiz", "экансиз", "эмасман", "эмиш", "эса"):
+        assert stems(text, words) == ["emoq"], text
+    for text in ("ДНКга", "ДНКка", "DNKga", "DNKka", "DNKgaça", "ДНКгача", "ОАҚга", "ОАҚқа", "OAQga"):
+        assert len(stems(text, words)) == 1, text
+    for text in ("днкга", "ДНКГА", "DNKGA", "Днкга"):
+        assert stems(text, words) == [], text
+    # As a word of the list, and as a form of the verb.
+    assert stems("emasligi", {"emas", "emoq"}, derived=True) == ["emas", "emoq"]
+    assert stems("emish", {"emmoq", "emoq"}) == ["emmoq", "emoq"]
+    assert stems("edi", {"ed", "e"}) == ["ed"] and stems("emoqda", {"emoq"}) == ["emoq"]
+
+
 def test_a_particle_with_a_hyphen():
     assert stems("sen-chi", {"sen"}) == ["sen"]
     assert stems("oldi-yu", {"olmoq"}) == ["olmoq"]
@@ -104,7 +119,7 @@ def test_the_search_key_does_not_change():
 def test_the_grammar_is_whole():
     """Every state that a suffix leads to is a line of the grammar, every line
     is used, and the closed classes are keys of the lists."""
-    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "DY", "MY", "D", "P", "L"}
+    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "DY", "MY", "EM", "D", "P", "L"}
     starts |= {state for states in forms.CAUSATIVES.values() for state in states}
     for derived in (False, True):
         states = forms._states(derived)

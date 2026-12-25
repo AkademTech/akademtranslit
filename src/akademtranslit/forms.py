@@ -23,9 +23,14 @@ form of a verb, its voices, participles and nouns of action with them, and
 since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
 ``kelaveradi``, ``topgandi``, ``borarkan``), in their literary spelling: not
 ``topvordi``, nor ``oʻqiolmadi``; since 0.14.0 the plural of address too
-(``yozasizlar``, ``yozdingizlar``). The imperative without a suffix is not
-read: ``yoz`` is also the summer, and ``yozma`` mostly an adjective. With
-``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
+(``yozasizlar``, ``yozdingizlar``), and since 0.15.0 the defective verb
+(``edi``, ``ekan``, ``emish``, ``emas``, ``esa``, with their persons) as forms
+of ``emoq``. The imperative without a suffix is not read: ``yoz`` is also the
+summer, and ``yozma`` mostly an adjective. Nor is a misspelt form, so that a
+word can be checked: not ``yozayapman`` for ``yozyapman``, nor ``boʻlsada`` for
+``boʻlsa-da``.
+
+With ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
 (``xam`` + ``kor``), so they are for linking words, not for checking them.
 
@@ -35,6 +40,7 @@ suffixes, and nothing here changes it.
 
 from __future__ import annotations
 
+import re
 import unicodedata
 
 from .rules import (
@@ -142,6 +148,11 @@ OV v>VN vchi>VN vdi>DI
 DE yil>W yin>W yish>VN yish>W
 DY ya>E
 MY iki>K
+EM di>DI kan>EN mish>EI mas>ES sa>EA
+EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
+EI @person lar>S
+ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E ki>E
+EA m>E ng>E k>E ngiz>E lar>E
 CG giz>W
 CQ qiz>W
 CK kaz>W
@@ -166,7 +177,7 @@ OV vchan>N2
 """
 
 # The states where a word may end.
-ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS EK VR VM PR PT YT O2 S N2".split())
+ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS EK VR VM PR PT YT O2 S EN EI ES EA N2".split())
 
 # --- closed classes: each a list, not a rule -----------------------------------
 #
@@ -247,6 +258,8 @@ CAUSATIVES = {
 NOUNS_IN_MOQ = frozenset(("barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq"))
 #: demoq and yemoq: deyilgan, yeyish.
 DE_YE = frozenset(("de", "ye"))
+#: The defective verb: edi, ekan, emish, emas and esa are all it has (0.15.0).
+EMOQ = "emoq"
 
 #: The particles that are written with a hyphen: sen-chi, oldi-yu.
 HYPHENATED = ("chi", "a", "ya", "ku", "u", "yu", "da")
@@ -320,6 +333,20 @@ def _part_key(part: str) -> str:
     return part
 
 
+# The end of an abbreviation in K or Q, before a g in lowercase.
+_SPELT_RE = re.compile("[A-ZĞÖŞÇА-ЯЁЎҚҒҲ][KQКҚ](?=[gг])")
+
+
+def _spelt(word: str, key: str) -> int:
+    """Where in ``key``, that of ``word``, an abbreviation in ``K`` or ``Q``
+    ends that a ``g`` follows (``DNKga``), or 0. Only the capitals show it: in
+    ``dnkga`` and ``DNKGA`` it cannot be told from a word."""
+    word = unicodedata.normalize("NFC", word)
+    found = _SPELT_RE.search(word)
+    head = _key(word[:found.end()]) if found else ""
+    return len(head) if key.startswith(head) else 0
+
+
 def _letters(word: str) -> int:
     return sum(ch not in _MARKS for ch in word)
 
@@ -342,14 +369,16 @@ def _softens(head: str) -> bool:
 class _Reader:
     """The suffixes of one word: which of its ends a state of the grammar
     reads. What it has read it does not read again, so the time for a word
-    grows with its length."""
+    grows with its length. ``spelt``: where an abbreviation in ``k`` or ``q``
+    ends (:func:`_spelt`), or 0."""
 
-    __slots__ = ("word", "states", "seen")
+    __slots__ = ("word", "states", "seen", "spelt")
 
-    def __init__(self, word: str, states: dict) -> None:
+    def __init__(self, word: str, states: dict, spelt: int = 0) -> None:
         self.word = word
         self.states = states
         self.seen: dict = {}
+        self.spelt = spelt
 
     def reads(self, at: int, state: str) -> bool:
         """``word[at:]`` is suffixes, from ``state`` on, that lead to a state
@@ -381,7 +410,9 @@ class _Reader:
                 if iy and piece == "i":  # dohiysi
                     piece = "si"
             elif piece[0] == "G":
-                piece = (before if before in "kq" else "g") + piece[1:]
+                # DNK is read de-en-ka, and takes -ga; it is written with -ka too.
+                spelt = at == self.spelt and word.startswith("g", at)
+                piece = (before if before in "kq" and not spelt else "g") + piece[1:]
             elif no_cha and piece == "cha":
                 continue
             if word.startswith(piece, at) and self.reads(at + len(piece), after):
@@ -389,13 +420,13 @@ class _Reader:
         return False
 
 
-def _heads(word: str, words, derived: bool, least: int = 0) -> list:
+def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0) -> list:
     """The words of ``words`` that ``word``, a key, is a form of, each as
     ``(its letters in word, the word)``: the longest first."""
     found = [(len(word), word)] if word in words else []
     if len(word) > MAX_WORD:
         return found
-    reader = _Reader(word, _states(derived))
+    reader = _Reader(word, _states(derived), spelt)
     for at in range(len(word) - 1, 0, -1):
         head = word[:at]
         if word[at] in _MARKS or _letters(head) < least:
@@ -431,6 +462,8 @@ def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
             yield whole
     if head in COLLECTIVES and COLLECTIVES[head] in words and reader.reads(at, "3"):  # ikkov
         yield COLLECTIVES[head]
+    if head == EMOQ[0] and EMOQ in words and reader.reads(at, "EM"):  # edi
+        yield EMOQ
     if _letters(head) < 2:
         return
     stem = head + _VERB
@@ -520,6 +553,13 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     >>> stems("bordik", {"bormoq"}), stems("bordik", {"bor"})
     (['bormoq'], [])
 
+    An abbreviation that ends in ``K`` or ``Q`` takes ``-ga`` as well as ``-ka``
+    and ``-qa``, since its letters are read by their names (0.15.0). The capitals
+    of ``word`` have to show it.
+
+    >>> stems("DNKga", {"dnk"}), stems("DNKka", {"dnk"}), stems("dnkga", {"dnk"})
+    (['dnk'], ['dnk'], [])
+
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than
     :data:`MAX_WORD` characters is a form of itself only.
@@ -527,10 +567,11 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     key = _checked(word, "word")
     if isinstance(words, str) or not hasattr(words, "__contains__"):
         raise TypeError(f"words must be a collection of words, not {type(words).__name__}")
-    out = [stem for _, stem in _heads(key, words, derived)]
+    spelt = _spelt(word, key)
+    out = [stem for _, stem in _heads(key, words, derived, spelt=spelt)]
     head, hyphen, particle = key.rpartition("-")
     if hyphen and particle in HYPHENATED:
-        out.extend(stem for _, stem in _heads(head, words, derived) if stem not in out)
+        out.extend(stem for _, stem in _heads(head, words, derived, spelt=spelt) if stem not in out)
     return out
 
 

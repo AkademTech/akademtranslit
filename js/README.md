@@ -207,6 +207,8 @@ stems("vazirligining", new Set(["vazirlik"])); // ["vazirlik"]
 stems("bordik", new Set(["bormoq"])); // ["bormoq"]: a verb is in the list as its -moq word
 stems("borolmadi", new Set(["bormoq"])); // ["bormoq"] (0.13.0)
 stems("bordingizlar", new Set(["bormoq"])); // ["bormoq"] (0.14.0)
+stems("ekanligi", new Set(["emoq"])); // ["emoq"]: edi, ekan, emish, emas, esa (0.15.0)
+stems("DNKga", new Set(["dnk"])); // ["dnk"], as "DNKka" is (0.15.0)
 stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```

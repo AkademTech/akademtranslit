@@ -86,6 +86,20 @@ FORMS = [
     ("yozarsizlar", "yozmoq"), ("yozmoqchisizlar", "yozmoq"), ("yozolmaysizlar", "yozmoq"), ("ishlatilasizlar", "ishlatmoq"),
     ("yozarkansizlar", "yozmoq"), ("yozgandingizlar", "yozmoq"), ("yozganmisizlar", "yozmoq"),
     ("talabamisizlar", "talaba"),
+    # 0.15.0: the defective verb
+    ("edi", "emoq"), ("edim", "emoq"), ("eding", "emoq"), ("edik", "emoq"), ("edingiz", "emoq"), ("edilar", "emoq"),
+    ("ekan", "emoq"), ("ekanman", "emoq"), ("ekansiz", "emoq"), ("emish", "emoq"), ("emas", "emoq"), ("emasman", "emoq"),
+    ("esa", "emoq"),
+    ("edinglar", "emoq"), ("edimi", "emoq"), ("ekansan", "emoq"), ("ekanlar", "emoq"), ("ekanmi", "emoq"),
+    ("ekanligini", "emoq"), ("ekanliklari", "emoq"), ("ekani", "emoq"), ("ekanidan", "emoq"), ("emishlar", "emoq"),
+    ("emassiz", "emoq"), ("emaslar", "emoq"), ("emasligi", "emoq"), ("emaslikning", "emoq"), ("emasdi", "emoq"),
+    ("emasmidi", "emoq"), ("emaskan", "emoq"), ("emasdir", "emoq"), ("emasmi", "emoq"), ("esam", "emoq"), ("esangiz", "emoq"),
+    ("emas-ku", "emoq"), ("esa-da", "emoq"),
+    # an abbreviation that ends in K or Q, by the names of its letters and by its end
+    ("DNKga", "dnk"), ("DNKka", "dnk"), ("DNKgacha", "dnk"), ("DNKkacha", "dnk"), ("DNKning", "dnk"), ("DNKlarga", "dnk"),
+    ("HHKga", "hhk"), ("HHKka", "hhk"), ("OAQga", "oaq"), ("OAQqa", "oaq"), ("DNK-RNKga", "dnk-rnk"), ("RNKga-chi", "rnk"),
+    # with the hyphen that the rules ask for
+    ("boʻlsa-da", "boʻlmoq"),
 ]
 
 # With derived=True only.
@@ -119,4 +133,13 @@ OTHERS = [
     ("kelavermayvermadi", "kelmoq"),
     # 0.14.0: the bare imperative is not read, nor -lar in a place of its own
     ("yoz", "yozmoq"), ("yozma", "yoz"), ("yozasizlarlar", "yozmoq"), ("yozdinglarngiz", "yozmoq"), ("yozasizingizlar", "yozmoq"),
+    # 0.15.0: misspelt, for yozyapman and boʻlsa-da, which are read. After a
+    # consonant the present tense is -yap-, with no a before it, and the
+    # particle -da is written with a hyphen.
+    ("yozayapman", "yozmoq"), ("yozayapti", "yozmoq"), ("kelayapsiz", "kelmoq"),
+    ("boʻlsada", "boʻlmoq"), ("kelsada", "kelmoq"), ("esada", "emoq"),
+    # other words that begin as the defective verb, and what it does not have
+    ("edinitsa", "emoq"), ("ekin", "emoq"), ("eman", "emoq"), ("emadi", "emoq"), ("emgan", "emoq"), ("esadi", "emoq"), ("ekandi", "emoq"),
+    # -ga after k and q is for an abbreviation, which its capitals show
+    ("dnkga", "dnk"), ("DNKGA", "dnk"), ("Dnkga", "dnk"), ("Tokga", "tok"), ("bankga", "bank"), ("DNKgi", "dnk"), ("DNKgadan", "dnk"),
 ]

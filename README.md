@@ -1430,6 +1430,18 @@ If your list has verbs in another shape, add `moq` to their stems first.
 - The plural of address, `-sizlar` and `-ngizlar`, is read since 0.14.0:
   `yozasizlar`, `yozdingizlar`, `yozgansizlar` are forms of `yozmoq`. After a
   noun it is not: `bolasizlar` are most often those without a child.
+- The defective verb is read since 0.15.0, as forms of `emoq`: `edi`, `edim`,
+  `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
+  `emasligi`, `esa`. If your list has `emas` or `ekan` as a word of its own,
+  that comes before `emoq`.
+- An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
+  (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
+  forms of `dnk`. Its capitals have to show that it is one: `dnkga` is a form of
+  nothing, as `bankga` is not (`bankka`).
+- **A misspelt form is a form of nothing**, so that `stems` can be used to check
+  words. `yozayapman` is one: after a consonant the present tense is `-yap-`
+  (`yozyapman`). `boʻlsada` is another: the particle `-da` is written with a
+  hyphen (`boʻlsa-da`).
 - What changes in the stem is known: `k` and `q` (`vazirligi`, but `huquqi`),
   a vowel that goes (`shahri`), one that changes (`saylovchi`), `metallar`,
   `dohiysi`, `obroʻyi`. What only some words take is a closed list in

@@ -100,6 +100,11 @@ OV v>VN vchi>VN vdi>DI
 DE yil>W yin>W yish>VN yish>W
 DY ya>E
 MY iki>K
+EM di>DI kan>EN mish>EI mas>ES sa>EA
+EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
+EI @person lar>S
+ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E ki>E
+EA m>E ng>E k>E ngiz>E lar>E
 CG giz>W
 CQ qiz>W
 CK kaz>W
@@ -124,7 +129,7 @@ OV vchan>N2
 
 // The closed classes: what each is, and why, is in forms.py.
 const ENDS = new Set([
-  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EK", "F", "GI", "IB", "K", "M", "MS", "N2",
+  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EA", "EI", "EK", "EN", "ES", "F", "GI", "IB", "K", "M", "MS", "N2",
   "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SI", "VM", "VN", "VR", "YT",
 ]);
 const PRONOUNS = new Set([
@@ -193,7 +198,11 @@ const KEEPS_END = ["bank", "park", "blok"];
 const HYPHENATED = ["chi", "a", "ya", "ku", "u", "yu", "da"];
 const Y_MAVZU = "mavzu";
 const BITTA = "bitta";
+const EMOQ = "emoq";
 const CHA_LETTERS = 4;
+
+// The end of an abbreviation in K or Q, before a g in lowercase.
+const SPELT_RE = /[A-ZĞÖŞÇА-ЯЁЎҚҒҲ][KQКҚ](?=[gг])/u;
 
 const VOWELS = new Set("aeiou");
 const TURNED = "\u02bb";
@@ -224,6 +233,7 @@ export const CLOSED = {
   COLLECTIVES,
   DE_YE,
   DROPPED,
+  EMOQ,
   ENDS,
   GI_WORDS,
   HYPHENATED,
@@ -280,6 +290,14 @@ function keyOf(word) {
   return canonicalizeMarks(word.toLowerCase().normalize("NFC")).split("-").map(partKey).join("-");
 }
 
+/** Where in ``key``, that of ``word``, an abbreviation in K or Q ends that a g follows (DNKga), or 0. */
+function speltEnd(word, key) {
+  word = word.normalize("NFC");
+  const found = SPELT_RE.exec(word);
+  const head = found === null ? "" : keyOf(word.slice(0, found.index + found[0].length));
+  return key.startsWith(head) ? head.length : 0;
+}
+
 function letters(word) {
   let n = 0;
   for (const ch of word) if (!MARKS.has(ch)) n += 1;
@@ -303,11 +321,12 @@ function softens(head) {
   );
 }
 
-/** The suffixes of one word. What it has read it does not read again. */
+/** The suffixes of one word. What it has read it does not read again. ``spelt``: see speltEnd(). */
 class Reader {
-  constructor(word, states) {
+  constructor(word, states, spelt) {
     this.word = word;
     this.states = states;
+    this.spelt = spelt;
     this.seen = new Map();
   }
 
@@ -337,7 +356,9 @@ class Reader {
         if (noPossessive) continue;
         if (iy && piece === "i") piece = "si";
       } else if (piece[0] === "G") {
-        piece = (before === "k" || before === "q" ? before : "g") + piece.slice(1);
+        // DNK is read de-en-ka, and takes -ga; it is written with -ka too.
+        const spelt = at === this.spelt && word[at] === "g";
+        piece = ((before === "k" || before === "q") && !spelt ? before : "g") + piece.slice(1);
       } else if (noCha && piece === "cha") {
         continue;
       }
@@ -381,6 +402,7 @@ function stemsAt(reader, head, at, words) {
   }
   const numeral = COLLECTIVES.get(head);
   if (numeral !== undefined && words.has(numeral) && reader.reads(at, "3")) out.push(numeral);
+  if (head === EMOQ[0] && words.has(EMOQ) && reader.reads(at, "EM")) out.push(EMOQ);
   if (letters(head) < 2) return out;
   let stem = head + VERB;
   if (words.has(stem) && !NOUNS_IN_MOQ.has(stem) && isVerb(reader, head, at)) out.push(stem);
@@ -392,10 +414,10 @@ function stemsAt(reader, head, at, words) {
 }
 
 /** The words of ``words`` that ``word``, a key, is a form of: the longest first. */
-function headsOf(word, words, derived) {
+function headsOf(word, words, derived, spelt) {
   const found = words.has(word) ? [word] : [];
   if (cpLength(word) > MAX_WORD) return found;
-  const reader = new Reader(word, statesOf(derived));
+  const reader = new Reader(word, statesOf(derived), spelt);
   const bitta = word.startsWith(BITTA) && words.has("bir") && reader.reads(5, "2");
   for (let at = word.length - 1; at > 0; at -= 1) {
     if (!MARKS.has(word[at])) found.push(...stemsAt(reader, word.slice(0, at), at, words));
@@ -414,21 +436,23 @@ function checkedWords(words) {
 }
 
 function find(word, words, derived) {
-  const out = headsOf(word, words, derived);
-  const at = word.lastIndexOf("-");
-  if (at >= 0 && HYPHENATED.includes(word.slice(at + 1))) out.push(...headsOf(word.slice(0, at), words, derived));
+  const key = keyOf(word);
+  const spelt = speltEnd(word, key);
+  const out = headsOf(key, words, derived, spelt);
+  const at = key.lastIndexOf("-");
+  if (at >= 0 && HYPHENATED.includes(key.slice(at + 1))) out.push(...headsOf(key.slice(0, at), words, derived, spelt));
   return [...new Set(out)];
 }
 
 /** The words of ``words`` that ``word`` may be a form of, the longest stem first (Python's stems). */
 export function stems(word, words, options) {
   const { derived = false } = readOptions(options, ["derived"], "stems");
-  return find(keyOf(requireString(word, "word", "stems")), checkedWords(words), derived);
+  return find(requireString(word, "word", "stems"), checkedWords(words), derived);
 }
 
 /** True if ``word`` may be a form of ``stem``, or is it (Python's is_form). */
 export function isForm(word, stem, options) {
   const { derived = false } = readOptions(options, ["derived"], "isForm");
   const key = keyOf(requireString(stem, "stem", "isForm"));
-  return find(keyOf(requireString(word, "word", "isForm")), new Set([key]), derived).includes(key);
+  return find(requireString(word, "word", "isForm"), new Set([key]), derived).includes(key);
 }
