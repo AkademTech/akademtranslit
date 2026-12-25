@@ -7,6 +7,8 @@
 //    abbreviation and a suffix in Cyrillic (AQSh'ga АҚШга).
 // B. More misspelt loanwords (reestr реестр), and t + s where two parts meet
 //    (soatsoz соатсоз), in the table of stems; emasmisiz is a form of emoq.
+// C. With derived: true, stems() does not read boshlik where the list has
+//    boshliq, metallli for metalli, nor yozmoqli.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -226,5 +228,49 @@ test("B: the questions of the defective verb", () => {
   }
   for (const word of ["emasmisi", "emasmisizlar", "emasmiman", "emasmisanlar", "edimisiz"]) {
     assert.deepEqual(stems(word, new Set(["emoq"])), [], word);
+  }
+});
+
+// --- C: three misspellings that derived: true read ------------------------------------------------
+
+// The word, the list, with derived: true, by default.
+const DERIVED = [
+  ["boshlik", "bosh boshliq", "", ""],
+  ["boshligi", "bosh boshliq", "", ""],
+  ["boshliklarning", "bosh boshliq", "", ""],
+  ["бошлиги", "bosh boshliq", "", ""],
+  ["boshligʻi", "bosh boshliq", "boshliq", "boshliq"],
+  ["boshliqlar", "bosh boshliq", "boshliq", "boshliq"],
+  ["boshlik", "bosh", "bosh", ""],
+  ["boshligi", "bosh", "bosh", ""],
+  ["boshli", "bosh boshliq", "bosh", ""],
+  ["boshligina", "bosh boshliq", "bosh", ""], // bosh + li + gina
+  ["sogʻligiga", "sogʻ sogʻliq", "", ""],
+  ["sogʻligʻiga", "sogʻ sogʻliq", "sogʻliq", "sogʻliq"],
+  ["otalikni", "ota otaliq", "", ""],
+  ["otalikni", "ota otaliq otalik", "otalik ota", "otalik"],
+  ["metallli", "metall", "", ""],
+  ["metalli", "metall", "metall", "metall"],
+  ["metallilarning", "metall", "metall", ""],
+  ["metalllilarning", "metall", "", ""],
+  ["metallli", "metal metall", "", ""],
+  ["koʻngilli", "koʻngil", "koʻngil", ""],
+  ["yozmoqli", "yozmoq", "", ""],
+  ["yozmoqlilar", "yozmoq yoz", "", ""],
+  ["yozmoqlik", "yozmoq", "yozmoq", ""],
+  ["yozmoqchi", "yozmoq", "yozmoq", "yozmoq"],
+  ["chaqmoqli", "chaqmoq", "chaqmoq", ""],
+  ["koʻp-tarmoqli", "koʻp-tarmoq", "koʻp-tarmoq", ""],
+  ["hurmatli", "hurmat", "hurmat", ""],
+  ["hurmatsizligi", "hurmat", "hurmat", ""],
+  ["asabiylik", "asab asabiy", "asabiy asab", ""],
+];
+
+test("C: derived forms", () => {
+  const list = (text) => text.split(" ").filter(Boolean);
+  for (const [word, listed, derived, byDefault] of DERIVED) {
+    const words = new Set(list(listed));
+    assert.deepEqual(stems(word, words, { derived: true }), list(derived), word);
+    assert.deepEqual(stems(word, words), list(byDefault), word);
   }
 });

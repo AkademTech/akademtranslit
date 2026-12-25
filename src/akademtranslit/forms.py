@@ -32,7 +32,9 @@ word can be checked: not ``yozayapman`` for ``yozyapman``, nor ``boʻlsada`` for
 
 With ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
-(``xam`` + ``kor``), so they are for linking words, not for checking them.
+(``xam`` + ``kor``), so they are for linking words, not for checking them. Three
+misspellings are known and not read (0.16.0): ``boshlik`` where the list has
+``boshliq``, ``metallli`` for ``metalli``, and ``yozmoqli``.
 
 This is not the search key: :func:`~akademtranslit.normalize` does not read
 suffixes, and nothing here changes it.
@@ -256,6 +258,15 @@ CAUSATIVES = {
 }
 #: Nouns that end in -moq as the verbs of a list do: tomoq is not to + moq.
 NOUNS_IN_MOQ = frozenset(("barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq"))
+#: Nouns in -moq that are no verbs, or the word of a verb too: they take -li
+#: with derived=True (ilmoqli), as those above do and yozmoq does not (0.16.0).
+MOQ_NOUNS = frozenset((
+    "argʻumoq", "boshmoq", "chaqmoq", "ilmoq", "maymoq", "paxmoq", "qalmoq", "qarmoq", "quymoq", "sirtmoq", "soʻqmoq",
+    "toʻqmoq", "tumoq",
+))
+#: And the words that end in one of these: muzqaymoqli. Not tarmoq: koʻtarmoq
+#: is a verb.
+MOQ_NOUNS_END = ("barmoq", "qaymoq", "tomoq")
 #: demoq and yemoq: deyilgan, yeyish.
 DE_YE = frozenset(("de", "ye"))
 #: The defective verb: edi, ekan, emish, emas and esa are all it has (0.15.0).
@@ -394,9 +405,10 @@ class _Reader:
             found = self.seen[key] = self.follows(at, state, self.word[at - 1] in "kq")
         return found
 
-    def follows(self, at: int, state: str, no_possessive: bool = False, no_cha: bool = False) -> bool:
+    def follows(self, at: int, state: str, no_possessive: bool = False, without: tuple = ()) -> bool:
         """As :meth:`reads`, without the memory: the first suffix after a
-        word may have limits that depend on the word."""
+        word may have limits that depend on the word. ``without``: suffixes
+        that the word does not take."""
         word = self.word
         vowel = _vowel_at(word, at)
         before = word[at - 1:at]
@@ -414,7 +426,7 @@ class _Reader:
                 # DNK is read de-en-ka, and takes -ga; it is written with -ka too.
                 spelt = at == self.spelt and word.startswith("g", at)
                 piece = (before if before in "kq" and not spelt else "g") + piece[1:]
-            elif no_cha and piece == "cha":
+            elif piece in without:
                 continue
             if word.startswith(piece, at) and self.reads(at + len(piece), after):
                 return True
@@ -451,7 +463,7 @@ def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0) -> l
 def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
     """The words of ``words`` that end at ``at`` in the word of ``reader``,
     as ``head`` or in the spelling that a suffix gives them."""
-    if head in words and _noun(reader, head, at, derived):
+    if head in words and _noun(reader, head, at, words, derived):
         yield head
     last = head[-1]
     if last == "g" or last == _TURNED and head[-2:-1] == "g":  # vazirligi, qishlogʻi
@@ -476,7 +488,25 @@ def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
             yield stem
 
 
-def _noun(reader: _Reader, head: str, at: int, derived: bool) -> bool:
+def _not_taken(head: str, words) -> tuple:
+    """The suffixes of :data:`DERIVED` that ``head`` does not take as they are
+    written, since the word would be misspelt (0.16.0): ``-lik`` where ``words``
+    has the word in ``-liq`` and not one in ``-lik`` (``boshlik`` for
+    ``boshliq``); a third ``l`` (``metallli`` for ``metalli``); and ``-li`` after
+    the ``-moq`` of a verb (``yozmoqli``)."""
+    out = ()
+    if head + "liq" in words and head + "lik" not in words:
+        out += ("lik", "lig")
+    if head.endswith("ll"):
+        out += ("li",)
+    if head.endswith(_VERB):
+        last = head[head.rfind("-") + 1:]
+        if last not in NOUNS_IN_MOQ and last not in MOQ_NOUNS and not last.endswith(MOQ_NOUNS_END):
+            out += ("li",)
+    return out
+
+
+def _noun(reader: _Reader, head: str, at: int, words, derived: bool) -> bool:
     if head in PRONOUNS:
         return reader.reads(at, "U")
     letters = _letters(head)
@@ -492,9 +522,13 @@ def _noun(reader: _Reader, head: str, at: int, derived: bool) -> bool:
     for name, state in _CLASSES:
         if head in name and reader.reads(at, state):
             return True
-    if head in DROPPED or head in Y_WORDS or head[-1] in "kq" and _softens(head):
-        return reader.follows(at, "N", no_possessive=True, no_cha=letters < CHA_LETTERS)
-    return reader.follows(at, "N", no_cha=letters < CHA_LETTERS)
+    without = ("cha",) if letters < CHA_LETTERS else ()
+    if derived:
+        if head.endswith("ll") and word.startswith("i", at) and reader.reads(at + 1, "N2"):  # metallilar
+            return True
+        without += _not_taken(head, words)
+    no_possessive = head in DROPPED or head in Y_WORDS or head[-1] in "kq" and _softens(head)
+    return reader.follows(at, "N", no_possessive, without)
 
 
 # The closed classes that add suffixes, with the state of each.

@@ -10,6 +10,8 @@ A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 42 of
 B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), and four
    stems where a ``t`` and an ``s`` of two parts meet (``soatsoz`` соатсоз). The
    questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
+C. ``stems(..., derived=True)`` does not read ``boshlik`` where the list has
+   ``boshliq``, ``metallli`` for ``metalli``, nor ``yozmoqli``.
 
 ``js/test/changes-0.16.0.test.js`` has the same tables for the JavaScript
 port.
@@ -37,6 +39,7 @@ from akademtranslit import (
     to_cyrillic,
     validate,
 )
+from akademtranslit import forms
 from akademtranslit.lexicon import builtin
 from akademtranslit.tables import TS_SHORT_WORDS, UZBEK_ABBREVIATIONS
 
@@ -326,3 +329,60 @@ def test_the_questions_of_the_defective_verb():
         assert stems(word, {"emoq"}) == ["emoq"], word
     for word in ("emasmisi", "emasmisizlar", "emasmiman", "emasmisanlar", "edimisiz"):
         assert stems(word, {"emoq"}) == [], word
+
+
+# --- C: three misspellings that derived=True read -------------------------------------------------
+
+# word, the list, with derived=True, by default
+DERIVED = [
+    # -lik for -liq, if the list has the word in -liq
+    ("boshlik", "bosh boshliq", "", ""),
+    ("boshligi", "bosh boshliq", "", ""),
+    ("boshliklarning", "bosh boshliq", "", ""),
+    ("бошлиги", "bosh boshliq", "", ""),
+    ("boshligʻi", "bosh boshliq", "boshliq", "boshliq"),
+    ("boshliqlar", "bosh boshliq", "boshliq", "boshliq"),
+    ("boshlik", "bosh", "bosh", ""),
+    ("boshligi", "bosh", "bosh", ""),
+    ("boshli", "bosh boshliq", "bosh", ""),
+    ("boshligina", "bosh boshliq", "bosh", ""),  # bosh + li + gina
+    ("sogʻligiga", "sogʻ sogʻliq", "", ""),
+    ("sogʻligʻiga", "sogʻ sogʻliq", "sogʻliq", "sogʻliq"),
+    # and not one in -lik: both are words then
+    ("otalikni", "ota otaliq", "", ""),
+    ("otalikni", "ota otaliq otalik", "otalik ota", "otalik"),
+    # a third l
+    ("metallli", "metall", "", ""),
+    ("metalli", "metall", "metall", "metall"),
+    ("metallilarning", "metall", "metall", ""),
+    ("metalllilarning", "metall", "", ""),
+    ("metallli", "metal metall", "", ""),
+    ("koʻngilli", "koʻngil", "koʻngil", ""),
+    # -li after a verb
+    ("yozmoqli", "yozmoq", "", ""),
+    ("yozmoqlilar", "yozmoq yoz", "", ""),
+    ("yozmoqlik", "yozmoq", "yozmoq", ""),
+    ("yozmoqchi", "yozmoq", "yozmoq", "yozmoq"),
+    ("chaqmoqli", "chaqmoq", "chaqmoq", ""),
+    ("koʻp-tarmoqli", "koʻp-tarmoq", "koʻp-tarmoq", ""),
+    # as before
+    ("hurmatli", "hurmat", "hurmat", ""),
+    ("hurmatsizligi", "hurmat", "hurmat", ""),
+    ("asabiylik", "asab asabiy", "asabiy asab", ""),
+]
+
+
+@pytest.mark.parametrize("word, listed, derived, default", DERIVED)
+def test_derived_forms(word, listed, derived, default):
+    words = set(listed.split())
+    assert stems(word, words, derived=True) == derived.split()
+    assert stems(word, words) == default.split()
+
+
+def test_the_nouns_in_moq():
+    assert not forms.MOQ_NOUNS & forms.NOUNS_IN_MOQ
+    for noun in sorted(forms.MOQ_NOUNS | forms.NOUNS_IN_MOQ):
+        assert stems(noun + "li", {noun}, derived=True) == [noun]
+        assert stems(noun + "li", {noun}) == []
+    # Those that are the word of a verb too are read as its forms, as before.
+    assert stems("chaqdi", {"chaqmoq"}) == ["chaqmoq"] and stems("tomdi", {"tomoq"}) == []

@@ -189,6 +189,10 @@ module imports it. `tests/test_privacy.py` pins both.
   to, since `emoq` has five forms and no others. `_spelt` looks for a
   capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
   abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
+  `_not_taken` (0.16.0) gives the suffixes of `DERIVED` that a noun does not take as
+  they are written: `-lik` if the list has the word in `-liq` and not in `-lik`, `-li`
+  after `ll`, and `-li` after the `-moq` of a verb, where `MOQ_NOUNS` are the nouns
+  in `-moq`. Only with `derived=True`: the default grammar has none of them.
   The port has the same text, and a test compares the two. What only some
   words take is a closed class, a set or a dict beside the grammar. `_heads`
   goes over the places

@@ -1467,6 +1467,13 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `kitobcha` of `kitob`, `onajon` of `ona`. They follow a misspelt word as
   easily (`xamkor`, for `hamkor`, is `xam` + `kor`): use them to link words,
   not to check them.
+- Three misspellings are not read with `derived=True` since 0.16.0. `boshlik` and
+  `boshligi` are not forms of `bosh` if your list has `boshliq` and does not have
+  `boshlik` (with both, as `otaliq` and `otalik`, they are two words and
+  `otalikni` is read). `metallli` is not a form of `metall`, `metalli` is: a third
+  `l` is not written. `yozmoqli` is not a form of `yozmoq`, since a verb takes no
+  `-li`; `tarmoqli` and `ilmoqli` are read, since those are nouns. `is_form` knows
+  only the two words that you give it, so it cannot see `boshliq`.
 - A second verb written in one word with the first is read since 0.13.0:
   `-ol-` (`topolmadim`, `oʻqiyolmadi`), `-aver-`, `-yver-` (`kelaveradi`,
   `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
