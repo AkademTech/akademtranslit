@@ -39,8 +39,9 @@ import re
 import unicodedata
 
 from .detailed import PROPER_NAME
-from .forms import DROPPED, MAX_WORD, _softens
+from .forms import DROPPED, MAX_WORD, _softens, _two_capitals
 from .forms import _heads as _form_heads
+from .forms import _key as _form_key
 from .protect import _settings, _spans
 from .rules import (
     CYRILLIC_WORD,
@@ -242,14 +243,37 @@ class WordList:
         of three letters or more that only Uzbek suffixes
         (:data:`~akademtranslit.rules.STEM_SUFFIXES`) follow: ``kitoblar``
         with ``kitob``. An abbreviation that ends in a capital ``K`` or ``Q``
-        may have ``-ka``, ``-qa`` as well as ``-ga`` (``DNKka``; 0.16.0)."""
-        if self._heads(normalize_word(word)):
+        may have ``-ka``, ``-qa`` as well as ``-ga`` (``DNKka``; 0.16.0).
+
+        An abbreviation of two letters is read before a suffix too, when both
+        are capitals and the suffix is in small letters, in any of the three
+        orthographies (0.16.0), as :func:`akademtranslit.stems` reads it.
+
+        >>> words = WordList(["pq"])
+        >>> [words.known(word) for word in ("PQda", "ПҚда", "pqda", "PQDA")]
+        [True, True, False, False]
+        """
+        if self._heads(normalize_word(word)) or self._after_two_capitals(word):
             return True
         found = _SPELT_KA_RE.search(unicodedata.normalize("NFC", word))
         if found is None:
             return False
         head = normalize_word(found.group(1))
         return len(head) in self._heads(head + "g" + normalize_word(found.group(2)))
+
+    def _after_two_capitals(self, word: str) -> bool:
+        """``word`` is an abbreviation of two letters that the list has, in
+        capitals, and suffixes in small letters: ``PQda``, ``GʻKda``."""
+        # Most words have no second capital.
+        if not word[:1].isupper() or word[1:].islower():
+            return False
+        key = _form_key(word)
+        end = _two_capitals(word, key)
+        if not end or key[:end] not in self._words:
+            return False
+        if key[end:end + 2] == key[end - 1] + "a" and key[end - 1] in "kq":
+            key = key[:end] + "g" + key[end + 1:]  # -ka, -qa: as -ga
+        return STEM_SUFFIXES.fullmatch(key, end) is not None
 
     def _heads(self, word: str) -> list:
         """The lengths of the heads of ``word``, normalised, that make it

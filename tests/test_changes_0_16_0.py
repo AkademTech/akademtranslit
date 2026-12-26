@@ -544,9 +544,15 @@ def test_abbreviations_of_two_letters(word, stem):
 KNOWN = [
     ("DNK", True), ("DNKga", True), ("DNKka", True), ("DNKkacha", True), ("OAQqa", True), ("OAQga", True), ("MJtKka", True),
     ("dnkka", False), ("DNKKA", False), ("OAQka", False), ("DNKqa", False), ("DNKkada", False), ("bankka", False), ("Kka", False),
-    ("DNKkaDNKka", False), ("BANKka", True), ("BankKka", False), ("PQqa", False), ("", False),
+    ("DNKkaDNKka", False), ("BANKka", True), ("BankKka", False), ("", False),
+    # Two capitals, and a suffix in small letters.
+    ("PQ", True), ("pq", True), ("PQda", True), ("PQga", True), ("PQqa", True), ("PQqacha", True), ("PQlarning", True),
+    ("ПҚда", True), ("ПҚқа", True), ("GʻKda", True), ("G'Kka", True), ("ҒКда", True), ("SHXda", False),
+    ("pqda", False), ("PQDA", False), ("Pqda", False), ("pQda", False), ("пқда", False), ("ПҚДА", False),
+    ("PQka", False), ("PQqina", False), ("PQdA", False), ("PQda1", False), ("PQ-da", False), ("PQchada", False),
+    ("AQda", False), ("Aqlar", False), ("AHlar", False),
 ]
-KNOWN_LIST = ["DNK", "OAQ", "MJtK", "bank", "PQ"]
+KNOWN_LIST = ["DNK", "OAQ", "MJtK", "bank", "PQ", "GʻK"]
 
 
 @pytest.mark.parametrize("word, known", KNOWN)
@@ -559,6 +565,17 @@ def test_known_after_an_abbreviation(word, known):
 def test_known_takes_linear_time():
     linear(lambda n: "DNK" + "kaK" * (n // 3), WordList(KNOWN_LIST).known, 50_000)
     linear(lambda n: "DNKka" + "siz" * (n // 3) + "x", WordList(KNOWN_LIST).known, 50_000)
+    linear(lambda n: "PQqa" + "siz" * (n // 3) + "x", WordList(KNOWN_LIST).known, 50_000)
+    linear(lambda n: "ПҚ" + "сиз" * (n // 3), WordList(KNOWN_LIST).known, 50_000)
+
+
+def test_known_and_stems_read_the_same_abbreviations_of_two_letters():
+    words = WordList(sorted(TWO_LETTERS))
+    for word, stem in TWO_CAPITALS:
+        # stems alone reads a particle after a hyphen, and a stem of two small letters.
+        if "-" not in word and word != "oʻtlar":
+            assert words.known(word) is bool(stem), word
+    assert not words.known("oʻtlar")
 
 
 # text, the passages

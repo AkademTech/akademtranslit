@@ -211,8 +211,9 @@ module imports it. `tests/test_privacy.py` pins both.
   of 0.12.0, and with them it would know more misspelt words. Its own list of
   suffixes has `-ga` and not `-ka`, so it reads `DNKka` by a rule for a capital
   `K` or `Q` (`_SPELT_KA_RE`, 0.16.0). `_two_capitals` lets an abbreviation of two
-  letters take a suffix, which no other short word does.
-  `tools/evaluate_forms.py` measures it.
+  letters take a suffix, which no other short word does; `WordList.known` asks it
+  too (`_after_two_capitals`), and then reads the suffix by its own list.
+  `tools/evaluate_forms.py` measures `forms.py`.
 - `hyphenation.py` (0.13.0; `js/src/hyphenation.js`) has `syllables` and
   `hyphenate`. `_sounds` reads a word of any orthography as letters of
   `latin_1995`, a tuple for each character (`ё` is `y` and `o`, `ь` nothing);

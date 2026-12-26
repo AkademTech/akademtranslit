@@ -1677,7 +1677,10 @@ it yours as a `WordList`.
   `len()` and `in` work. `known(word)` is true for a word of the list, and
   for one that begins with a word of the list of three letters or more
   followed only by Uzbek suffixes (`kitoblar`). After an abbreviation that ends
-  in a capital `K` or `Q` they are `-ka` and `-qa` too (`DNKka`; 0.16.0).
+  in a capital `K` or `Q` they are `-ka` and `-qa` too (`DNKka`; 0.16.0). An
+  abbreviation of two letters is read before a suffix when both are capitals and
+  the suffix is in small letters: with `pq` in the list, `PQda` and `ПҚда`, not
+  `pqda` or `PQDA` (0.16.0).
 - **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5, mistakes=None)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
