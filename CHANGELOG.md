@@ -3,27 +3,35 @@
 ## 0.16.0 — 2026-12-26
 
 Abbreviations of Uzbek are written right in every direction: `YTT` → `ЯТТ`, `GES` →
-`ГЭС`, `МЧЖ` → `MChJ`. More misspelt words are put right in Cyrillic: `reestr` →
+`ГЭС`, `МЧЖ` → `MChJ`. More words with `t` + `s` are right in Cyrillic: `sportsmen` →
+`спортсмен`, `avtomatsoz` → `автоматсоз`. So are more misspelt ones: `reestr` →
 `реестр`. With `skip_russian=True` one Russian word no longer keeps a whole Uzbek
 sentence in Cyrillic: `Дадам борщ пиширди.` is converted.
 
 **The rules of `convert` change:** `RULES_VERSION` is
 `uz-2026-alphabet+project-2026.12.10`. The changes are in words in capitals
-(abbreviations) and in 14 stems. The key of `normalize` does not change.
+(abbreviations), in words with `-soz`, `-sifat` or `-sira-` after a `t`, and in 29
+stems and 10 names. The key of `normalize` does not change.
 
 ### Added
 
-- **42 abbreviations of Uzbek** (`evaluation/abbreviations-2026-12/`) whose letters do
+- **41 abbreviations of Uzbek** (`evaluation/abbreviations-2026-12/`) whose letters do
   not show the other alphabet: `YTT` → `ЯТТ`, `DTS` → `ДТС`, `MAGATE` → `МАГАТЭ`,
   `ТДЮУ` → `TDYU`. A suffix may follow: `МЧЖнинг` → `MChJning`. They are read in
   capitals only: `ytt` and `Ges` are words like any other.
+- **`BYD` stays as it is, as `PDF` does:** `BYDga` → `BYDга` (was `БЙДга`). It is mostly
+  the make of cars. `БЮД`, *bojxona yuk deklaratsiyasi*, is `BYUD` in Latin, as before.
 - **10 more loanwords as they are often misspelt in Latin**
   (`evaluation/misspellings-2026-12/`): `reestr` → `реестр`, `proeksiya` → `проекция`,
   `kariera` → `карьера`. Only the Cyrillic is put right. From one Latin alphabet to the
   other such a word stays as you typed it.
-- **4 Uzbek stems in which a `t` and an `s` meet and are not `ц`:** `soatsoz` →
-  `соатсоз` (was `соацоз`), `yotsiradi` → `ётсиради`, `otsoqol` → `отсоқол`,
-  `oʻtsochar` → `ўтсочар`.
+- **`-soz`, `-sifat` and `-sira-` after a `t`:** the `ts` is `тс` and not `ц`, with any
+  suffix after them: `avtomatsozlik` → `автоматсозлик` (was `автомацозлик`), `itsifat` →
+  `итсифат`, `yotsiradi` → `ётсиради`.
+- **19 stems and 10 names in which a `t` and an `s` meet:** `sportsmen` → `спортсмен`
+  (was `спорцмен`), `detsad` → `детсад`, `sovetskiy` → `советский`, `otsoqol` →
+  `отсоқол`, `Vatson` → `Ватсон`, `Bratsk` → `Братск`. The names are found only with a
+  capital. There is no rule for `-tsk-`: `Donetsk` is `Донецк`, as before.
 - **`stems` and `is_form` read abbreviations of two letters:** `PQda`, `PQga` and
   `XKning`. Both letters have to be capitals and the suffix small: `pqda` is not read.
   `emasmisan` and `emasmisiz` are forms of `emoq` now.
@@ -48,11 +56,16 @@ sentence in Cyrillic: `Дадам борщ пиширди.` is converted.
   `boshlik` if your list has `boshliq` (`stems` only, since `is_form` does not see your
   list), `metallli`, and `yozmoqli`. `metallilar`, which is right, is read now. Without
   `derived=True` nothing changes here.
-- **`WordList.known`** knows `DNKka` and `OAQqa`, as it knows `DNKga`. Python only.
-- The table of stems has 1,860 stems (1,846 before). In the texts of lex.uz, 31.4
-  million words, 12,826 differ from what is written there, abbreviations not counted;
+- **`WordList.known`** knows `DNKka` and `OAQqa`, as it knows `DNKga`. An abbreviation
+  of two letters that is in your list is known before a suffix too: `PQda` and `ПҚда`,
+  but not `pqda` or `PQDA`. Python only.
+- **`cyrillic_spelling`** gives `спортсмен` for `спорцмен` and `Ватсон` for `Вацон`, and
+  no longer suggests a `ц` for `спортсмен` or `автоматсоз`, which are right. Python only.
+- The table of stems has 1,874 stems (1,846 before). In the texts of lex.uz, 31.4
+  million words, 12,824 differ from what is written there, abbreviations not counted;
   with 0.15.0 it was 12,848. Abbreviations in capitals, 349,909 of them: from Cyrillic
-  to Latin 145 differ (9,362 before), from Latin to Cyrillic 2,720 (14,402 before).
+  to Latin 324 differ (9,362 before), from Latin to Cyrillic 2,980 (14,402 before).
+  262 of each are `БЮД`, which lex.uz mostly writes `BYD`.
 - Two words that were as in lex.uz are not now, `реэстридан` and `реэстрдан`, 4 times
   in all. It misspells them, and they are written right now (`реестридан`).
 

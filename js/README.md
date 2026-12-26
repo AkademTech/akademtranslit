@@ -109,12 +109,12 @@ letters cannot tell (`obyekt` → объект, `avtomobil` → автомоби
 the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,
 since 0.8.0, with official foreign names, 25 since 0.14.0 (`Botsvana` →
 Ботсвана, `Polsha` → Польша), and since 0.15.0 with names of places and
-people, now 100 (`Irkutsk` → Иркутск), which `convertName` has without the table (see
-"Words the letters cannot tell" in its [README](../README.md)). Here the
-table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
-`package.json`), which `index.js` does not import: 64 KB, 20 KB gzipped,
-loaded only by the pages that write Cyrillic. Pass it to `convert`,
-`toCyrillic`, `validate` and `validateCounts`:
+people, now 100 (`Irkutsk` → Иркутск), which `convertName` has without the
+table (see "Words the letters cannot tell" in its [README](../README.md)).
+Here the table is a module of its own, `src/lexicon.js`
+(`akademtranslit/lexicon` in `package.json`), which `index.js` does not
+import: 64 KB, 20 KB gzipped, loaded only by the pages that write Cyrillic.
+Pass it to `convert`, `toCyrillic`, `validate` and `validateCounts`:
 
 ```js
 import { lexicon } from "./akademtranslit/js/src/lexicon.js";
