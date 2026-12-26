@@ -1789,6 +1789,27 @@ place, the right word came first for 98 to 99 %. A call takes about 0.1 ms and
 one or two of the `Budget`, however many letters may be wrong; the first call
 with a list of 87,000 words takes 0.2 s more, to put them in order.
 
+Some write `u` for `oʻ` in Latin: `tulov`, `uqituvchi`, `kursatish`. With `u=True`
+(0.17.0) `suggest_marks` looks for those too, along with `g` for `gʻ`, in a word of
+at least four letters and only if it finds nothing with `o`:
+
+```python
+>>> words = WordList(["toʻlov", "oʻqituvchi", "toʻgʻri", "koʻrsatmoq", "sutka", "boʻlmoq", "bulamoq"])
+>>> [suggest_marks(word, words, u=True) for word in ("tulov", "Uqituvchilar", "tugri", "kursatish", "sutka")]
+[['toʻlov'], ['Oʻqituvchilar'], ['toʻgʻri'], ['koʻrsatish'], []]
+>>> suggest_marks("tulov", words), suggest_marks("buladi", words, u=True)
+([], [])
+
+```
+
+Use it for a short text, a search or a message, that has no marks in it at all. In a
+text that has some, a `u` is most often a `u`: of the words of lex.uz that a list of
+87,000 words does not know, `kurilish` is `qurilish` and not `koʻrilish`. For a word
+that the list knows the function gives nothing, here as before: `buladi` may be
+`boʻladi`, but it is a form of `bulamoq` too. Of the words of that list with `oʻ`,
+typed with `u`, the right one came first for 92 %, and 5 % were words as they were
+typed. The longest words take 1.3 times as long as without `u`.
+
 **A word in Cyrillic.** `cyrillic_spelling(word)` gives a word that lacks a
 `ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
 library cannot tell to be wrong (0.14.0). It needs no list: it knows the

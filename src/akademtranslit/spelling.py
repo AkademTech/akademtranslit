@@ -26,9 +26,10 @@ in one letter or so (``xafta``: ``hafta``), and for a word in Cyrillic,
 :func:`cyrillic_spelling` gives the ``ь``, ``ъ``, ``ц`` or ``э`` that it lacks
 (``албом``: ``альбом``). Two more look for a word of the list with any number of
 one kind of mistake (0.15.0): :func:`suggest_marks` for marks left out
-(``ozbek``: ``oʻzbek``, ``укувчи``: ``ўқувчи``), and :func:`suggest_x_h` for ``x``
-and ``h`` in each other's place (``raxmat``: ``rahmat``). None of them changes a
-text: they are for a reader to choose.
+(``ozbek``: ``oʻzbek``, ``укувчи``: ``ўқувчи``; with ``u=True`` ``tulov``:
+``toʻlov`` too, 0.17.0), and :func:`suggest_x_h` for ``x`` and ``h`` in each
+other's place (``raxmat``: ``rahmat``). None of them changes a text: they are for
+a reader to choose.
 
 Python only: the JavaScript port has no spelling functions.
 """
@@ -118,7 +119,10 @@ _LETTER_RE = re.compile(f"[og]{TURNED_COMMA}|[sc]h|.", re.S)
 _LATIN_MARKS = {f"o{TURNED_COMMA}": "o", f"g{TURNED_COMMA}": "g"}
 _CYRILLIC_MARKS = {f"o{TURNED_COMMA}": "u", "q": "k", f"g{TURNED_COMMA}": "g", "h": "x"}
 _X_H = {"h": "x"}
-_TYPED = {"latin": _LATIN_MARKS, "cyrillic": _CYRILLIC_MARKS, "x_h": _X_H}
+_LATIN_U = {f"o{TURNED_COMMA}": "u", f"g{TURNED_COMMA}": "g"}  # as the ear has it: tulov (0.17.0)
+_TYPED = {"latin": _LATIN_MARKS, "cyrillic": _CYRILLIC_MARKS, "x_h": _X_H, "latin_u": _LATIN_U}
+#: The shortest word whose ``u`` :func:`suggest_marks` reads as ``oʻ`` (0.17.0).
+MIN_U_LETTERS = 4
 
 
 def _typed(letters, typed: dict) -> str:
@@ -883,7 +887,7 @@ def _suffixes_marked(suffixes: str, head: str) -> str:
     return _ROK_RE.sub(lambda m: m.group()[:-1] + "q", suffixes)
 
 
-def _respelt(word: str, words: WordList, marks: bool, most, budget) -> list:
+def _respelt(word: str, words: WordList, marks: bool, most, budget, u: bool = False) -> list:
     """What :func:`suggest_marks` and, without ``marks``, :func:`suggest_x_h`
     give. The list has its words by how they are typed (``WordList._typed_as``),
     so the work grows with the length of ``word`` and with the words that are
@@ -908,6 +912,19 @@ def _respelt(word: str, words: WordList, marks: bool, most, budget) -> list:
         return []
 
     kind = "x_h" if not marks else "cyrillic" if cyrillic else "latin"
+    found = _respelt_as(kind, latin, lower, words, budget)
+    if not found and u and kind == "latin" and "u" in latin and _letters(latin) >= MIN_U_LETTERS:
+        found = _respelt_as("latin_u", latin, lower, words, budget)
+    return [_cased(word, spelling) for _, _, spelling in found[:most]]
+
+
+def _respelt_as(kind: str, latin: str, lower: str, words: WordList, budget) -> list:
+    """The spellings of ``lower``, in ``latin_1995`` ``latin``, that ``words``
+    knows, with the letters of ``kind``, a key of :data:`_TYPED`: each after what
+    it is sorted by."""
+    from . import convert
+
+    marks, cyrillic = kind != "x_h", _CYRILLIC_WORD_RE.fullmatch(lower) is not None
     table, typed = words._typed_as(kind), _TYPED[kind]
     letters = _LETTER_RE.findall(latin)
     spellings = []
@@ -923,7 +940,7 @@ def _respelt(word: str, words: WordList, marks: bool, most, budget) -> list:
         if spelling in seen:
             continue
         seen.add(spelling)
-        if kind == "latin":  # a mark that is there stays
+        if kind in ("latin", "latin_u"):  # a mark that is there stays
             there = _LETTER_RE.findall(spelling)
             if any(a != b and typed.get(b) != a for a, b in zip(letters, there)):
                 continue
@@ -942,10 +959,10 @@ def _respelt(word: str, words: WordList, marks: bool, most, budget) -> list:
                 continue
         changed = sum(a != b for a, b in zip(lower, spelling)) if len(lower) == len(spelling) else len(spelling)
         found.append((suffixes, changed, spelling))
-    return [_cased(word, spelling) for _, _, spelling in sorted(found)[:most]]
+    return sorted(found)
 
 
-def suggest_marks(word: str, words: WordList, *, most: int = 3, budget=None) -> list:
+def suggest_marks(word: str, words: WordList, *, most: int = 3, budget=None, u: bool = False) -> list:
     """The spellings that ``words`` knows of ``word``, which it does not know,
     with the marks that were left out: at most ``most`` of them, the longest
     stem first (0.15.0).
@@ -968,8 +985,17 @@ def suggest_marks(word: str, words: WordList, *, most: int = 3, budget=None) -> 
     (['toʻgʻri'], ['Oʻzbeklar'], ['ўқувчи'])
     >>> suggest_marks("qishlogi", words), suggest_marks("oʻzbek", words)
     (['qishlogʻi'], [])
+
+    With ``u=True`` (0.17.0) ``u`` may be ``oʻ`` too, as some write it in Latin:
+    in a word of :data:`MIN_U_LETTERS` letters or more, and only if nothing is
+    found with ``o``. It is for a short text that has no marks in it at all. A word
+    that the list knows is still right: nothing is found for ``buladi``, a form of
+    ``bulamoq``, if ``words`` has that.
+
+    >>> suggest_marks("tugri", words), suggest_marks("tugri", words, u=True)
+    ([], ['toʻgʻri'])
     """
-    return _respelt(word, words, True, most, budget)
+    return _respelt(word, words, True, most, budget, u)
 
 
 def suggest_x_h(word: str, words: WordList, *, most: int = 3, budget=None) -> list:

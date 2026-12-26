@@ -9,6 +9,8 @@ B. The wish of a verb and more of what closes a form (``borgim``, ``tekkim``,
    ``borsamikan``, ``kimdirga``): ``tests/form_samples.py``. More of т + с
    (``ketsaydinglar`` кетсайдинглар, ``tijoratsaroy`` тижоратсарой), and
    ``kunitsa``, ``ostritsa``, ``indometatsin`` with ц.
+C. ``suggest_marks(word, words, u=True)``: ``u`` for ``oʻ`` (``tulov``
+   toʻlov). Python only, as all of the spelling functions.
 
 ``js/test/changes-0.17.0.test.js`` has the same tables for the JavaScript
 port.
@@ -25,11 +27,14 @@ from akademtranslit import (
     CYRILLIC,
     LATIN_1995,
     LATIN_2026,
+    Budget,
+    WordList,
     convert,
     convert_detailed,
     cyrillic_spelling,
     is_form,
     stems,
+    suggest_marks,
     to_cyrillic,
 )
 from akademtranslit.lexicon import Lexicon, builtin
@@ -243,7 +248,68 @@ def test_linear_time_of_t_and_s():
         linear(lambda n, piece=piece: "ket" + (piece * n)[:n], to_cyrillic, 4_000)
 
 
-# --- B: forms -----------------------------------------------------------------------------------
+# --- C: suggest_marks(u=True) --------------------------------------------------------------------
+
+
+MARKED = WordList([
+    "toʻlov", "oʻqituvchi", "toʻgʻri", "koʻrsatmoq", "oʻzbek", "sutka", "uchun", "kutubxona", "bulamoq", "boʻlmoq", "gʻuncha", "goʻncha",
+    "koʻl", "koʻzgu", "yoʻl",
+])
+
+
+@pytest.mark.parametrize("word,found", [
+    ("tulov", "toʻlov"), ("Uqituvchilar", "Oʻqituvchilar"), ("tugri", "toʻgʻri"), ("kursatish", "koʻrsatish"), ("UZBEKLAR", "OʻZBEKLAR"),
+    ("tulovlarimizdan", "toʻlovlarimizdan"), ("tugrirogi", "toʻgʻrirogʻi"), ("kuzgu", "koʻzgu"), ("koʻzgu", None), ("bulgan", "boʻlgan"),
+    # a known word, one of less than four letters, no such word, a mark that is there
+    ("sutka", None), ("uchun", None), ("kutubxona", None), ("buladi", None), ("kul", None), ("yul", None), ("tuluv", None), ("tuʻlov", None),
+    # not one word of latin_1995
+    ("tulov-tulov", None), ("töluv", None), ("tulov1", None), ("u" * 65, None),
+])
+def test_u_for_o_with_its_mark(word, found):
+    assert suggest_marks(word, MARKED, u=True) == ([found] if found else [])
+    assert suggest_marks(word, MARKED) == suggest_marks(word, MARKED, u=False) == []
+
+
+def test_u_comes_after_o_and_g():
+    # What is found without u is all there is: guncha is gʻuncha, not goʻncha.
+    assert suggest_marks("guncha", MARKED) == suggest_marks("guncha", MARKED, u=True) == ["gʻuncha"]
+    assert suggest_marks("togri", MARKED, u=True) == ["toʻgʻri"]
+    assert suggest_marks("тулов", MARKED, u=True) == suggest_marks("тулов", MARKED) == ["тўлов"]
+    assert suggest_marks("burgon", WordList(["boʻrgʻon", "burgʻon"]), u=True) == ["burgʻon"]
+    assert suggest_marks("burgon", WordList(["boʻrgʻon"]), u=True) == ["boʻrgʻon"]
+
+
+def test_the_budget_with_u():
+    for word in ("tulov", "Uqituvchilar"):
+        budget = Budget(100)
+        assert suggest_marks(word, MARKED, budget=budget, u=True)
+        spent = 100 - budget.left
+        assert 0 < spent < 10
+        assert suggest_marks(word, MARKED, budget=spent, u=True) and not suggest_marks(word, MARKED, budget=spent - 1, u=True)
+    # What costs nothing without u, a known word, costs nothing with it, and what is found without u costs the same.
+    for word in ("sutka", "togri", "guncha"):
+        one, other = Budget(100), Budget(100)
+        assert suggest_marks(word, MARKED, budget=one) == suggest_marks(word, MARKED, budget=other, u=True)
+        assert one.left == other.left
+    like = WordList(["goʻ" * n for n in range(1, 13)] + ["gʻu" * n for n in range(1, 13)])
+    budget = Budget(200)
+    suggest_marks("gu" * 12, like, budget=budget, u=True)
+    assert budget.left > 100
+
+
+@pytest.mark.parametrize("piece", ["u", "gu", "ug", "tugri", "ugi", "lar"])
+def test_linear_time_with_u(piece):
+    suggest_marks("tugri", MARKED, u=True)  # the tables of the list
+
+    def run(words):
+        for word in words:
+            suggest_marks(word, MARKED, u=True)
+
+    linear(lambda n: [(piece * n)[:n]] * 100, run, 32)
+    linear(lambda n: [(piece * n)[:n]], run, 50_000)
+
+
+# --- B: forms, with a list of several words ------------------------------------------------------
 
 
 def test_the_wish_of_a_verb():

@@ -182,7 +182,9 @@ module imports it. `tests/test_privacy.py` pins both.
     looks up each beginning of the word, as it is typed, and asks the list about
     what it finds with the suffixes: one question for most words. A word in
     Cyrillic is read into Latin first; what is found goes back, and counts only if
-    nothing but the marks has changed.
+    nothing but the marks has changed. `suggest_marks(u=True)` (0.17.0) is a second
+    look, with a table of its own (`toʻgʻri` under `tugri`), after a first that found
+    nothing.
   - `cyrillic_spelling`, a word converted into Latin and back with the table of
     stems. `_as_said` compares the two without the four letters, and nothing but
     more of them is let through.
