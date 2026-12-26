@@ -11,6 +11,8 @@ B. The wish of a verb and more of what closes a form (``borgim``, ``tekkim``,
    ``kunitsa``, ``ostritsa``, ``indometatsin`` with ц.
 C. ``suggest_marks(word, words, u=True)``: ``u`` for ``oʻ`` (``tulov``
    toʻlov). Python only, as all of the spelling functions.
+D. Five more abbreviations (``REV`` РЭВ), ``cyrillic_spelling`` of ``айцайдим``
+   (айтсайдим), and ``timing.linear``, which no short pause fails.
 
 ``js/test/changes-0.17.0.test.js`` has the same tables for the JavaScript
 port.
@@ -21,6 +23,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import timing
 from timing import linear
 
 from akademtranslit import (
@@ -307,6 +310,60 @@ def test_linear_time_with_u(piece):
 
     linear(lambda n: [(piece * n)[:n]] * 100, run, 32)
     linear(lambda n: [(piece * n)[:n]], run, 50_000)
+
+
+# --- D: abbreviations, т + с in cyrillic_spelling, and the measure of time ------------------------
+
+
+@pytest.mark.parametrize("latin,cyrillic", [
+    ("REV, REVni, REVGA", "РЭВ, РЭВни, РЭВГА"),
+    ("TAXE usuli, TAXEdan", "ТАХЭ усули, ТАХЭдан"),
+    ("VEJX, VEJXning", "ВЭЖХ, ВЭЖХнинг"),
+    ("MGES, MGESlar, GES", "МГЭС, МГЭСлар, ГЭС"),
+    ("MET, METlarda", "МЭТ, МЭТларда"),
+])
+def test_five_more_abbreviations(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+    for source, target in ((LATIN_1995, LATIN_2026), (LATIN_2026, LATIN_1995)):
+        assert convert(latin, source, target) == latin
+    for target in (LATIN_1995, LATIN_2026):
+        assert convert(cyrillic, CYRILLIC, target) == latin
+    # The words are not the abbreviations.
+    assert to_cyrillic("met, Rev, METRO, METAN, REVMATIZM") == "мет, Рев, МЕТРО, МЕТАН, РЕВМАТИЗМ"
+
+
+@pytest.mark.parametrize("word,right", [
+    ("айцайдим", "айтсайдим"), ("Кецайдинглар", "Кетсайдинглар"), ("ёцайдик", "ётсайдик"), ("айца", "айтса"), ("кецинки", "кетсинки"),
+    ("кецангларки", "кетсангларки"), ("ҳаёциз", "ҳаётсиз"), ("қобилияцизлик", "қобилиятсизлик"), ("тижорацарой", "тижоратсарой"),
+    ("спорцмен", "спортсмен"),
+    # right with ц, though their ends are as those of -са, -син and -сиз
+    ("лицей", None), ("концерт", None), ("меценат", None), ("столовица", None), ("живица", None), ("колпицалар", None), ("вакцин", None),
+    ("вакцинлар", None), ("резорцин", None), ("карбетоцин", None), ("пицца", None), ("пиццанглар", None), ("марганца", None), ("акциз", None),
+    ("нацизм", None), ("эксциз", None), ("царь", None), ("цирк", None), ("лица", None), ("куница", None), ("цинк", None), ("сцинки", None),
+    # т + с
+    ("айтсайдим", None), ("кетсинки", None), ("ҳаётсиз", None), ("тижоратсарой", None),
+])
+def test_cyrillic_spelling_of_t_and_s(word, right):
+    assert cyrillic_spelling(word) == right
+
+
+def test_the_measure_of_time(monkeypatch):
+    # Quadratic work fails, though its shorter time is less than a millisecond, and pauses do not fail linear work.
+    now = [0.0]
+    monkeypatch.setattr(timing, "_clock", lambda: now[0])
+
+    def work(cost):
+        def run(n):
+            now[0] += cost(n)
+        return run
+
+    for unit in (1e-3, 1e-5, 1e-6):
+        with pytest.raises(AssertionError, match="times, size 25"):
+            linear(lambda n: n, work(lambda n: unit * n * n), 100)
+        linear(lambda n: n, work(lambda n: unit * n), 100)
+    # 30 ms in each of the first runs of the long text.
+    pauses = [0.03] * 12
+    linear(lambda n: n, work(lambda n: 1e-6 * n + (pauses.pop() if n == 200 and pauses else 0)), 100)
 
 
 # --- B: forms, with a list of several words ------------------------------------------------------

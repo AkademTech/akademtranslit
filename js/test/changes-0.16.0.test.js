@@ -45,7 +45,7 @@ import { readFixture, sha256 } from "./support.js";
 const SUFFIXES = [["lar", "лар"], ["ga", "га"], ["ning", "нинг"], ["da", "да"], ["dagi", "даги"], ["i", "и"]];
 
 test("A: every abbreviation in every direction, alone and with suffixes", () => {
-  assert.equal(UZBEK_ABBREVIATIONS.length, 41);
+  assert.equal(UZBEK_ABBREVIATIONS.length, 46); // 41 in 0.16.0, 5 more in 0.17.0
   for (const options of [{ lexicon }, {}]) {
     for (const [latin, cyrillic] of UZBEK_ABBREVIATIONS) {
       const forms = { [LATIN_1995]: latin, [CYRILLIC]: cyrillic, [LATIN_2026]: convert(latin, LATIN_1995, LATIN_2026) };

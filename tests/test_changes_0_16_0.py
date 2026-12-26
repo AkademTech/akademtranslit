@@ -1,6 +1,6 @@
 """Changes in 0.16.0.
 
-A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 41 of
+A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 41 (46 since 0.17.0) of
    ``evaluation/abbreviations-2026-12/abbreviations.tsv``, in every direction
    (``YTT`` ЯТТ, ``GES`` ГЭС, МЧЖ ``MChJ``), in capitals only, alone or before a
    suffix. ``BYD``, the make of cars, stays as it is, and БЮД is ``BYUD``. ``DXX`` and ``MXX`` are abbreviations, and numerals only where the
@@ -68,7 +68,7 @@ def test_the_list_is_the_file():
     if not ABBREVIATIONS_FILE.is_file():
         pytest.skip("evaluation/abbreviations-2026-12 is not here")
     rows = _rows()
-    assert len(rows) == 41
+    assert len(rows) == 46  # 41 in 0.16.0, 5 more in 0.17.0
     assert [(latin, cyrillic) for latin, cyrillic, *_ in rows] == list(UZBEK_ABBREVIATIONS)
     assert [row[0] for row in rows] == sorted((row[0] for row in rows), key=str.upper)
     for latin, cyrillic, latin_2026, source, meaning in rows:

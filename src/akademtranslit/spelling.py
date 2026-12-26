@@ -1023,6 +1023,13 @@ _CYRILLIC_EXTRA = "ьъцэ"
 _RUSSIAN_TS_RE = re.compile("тс[кят]|отсут")
 #: The shortest word whose тс may be ц inside it (0.15.0): атс, квтс.
 MIN_TS_LETTERS = 5
+# A ц that is т + с before a suffix or in a compound (0.17.0), as versions of the
+# library before 0.16.0 wrote some: айцайдим, ҳаёциз, тижорацарой; and -са and -син
+# (кеца), as which many right words end (столовица, вакцин), after a few verbs only.
+_FORM_WITH_C_RE = re.compile(
+    "(?<=.)ц(?=а(?:йди|рой|ноат))|(?<=[аеёиоуэюяў])ц(?=из(?:$|ли|ла))"
+    "|^(?:ай|ке|ё|қай|кўрса|эши|уну|йўқо|ўқи|ишла)ц(?=а|ин)"
+)
 
 
 def _as_said(word: str) -> str:
@@ -1037,12 +1044,14 @@ def _with_ts(word: str):
 
     Only where the rules alone would write that ``ц`` for the ``ts`` of the
     right word: they are how it got there, and what the table says of it is
-    certain. ``лицей`` and ``карбетоцин`` have a ``ц`` of their own."""
+    certain. ``лицей`` and ``карбетоцин`` have a ``ц`` of their own. Or where
+    the rules read т + с and the ending is one of :data:`_FORM_WITH_C_RE`
+    (``айцайдим``: ``айтсайдим``; 0.17.0)."""
     from . import convert
 
     old = word.lower()
     latin = convert(word.replace("ц", "тс").replace("Ц", "Тс"), CYRILLIC, LATIN_1995, protect=False)
-    if convert(latin, LATIN_1995, CYRILLIC, lexicon=False, protect=False).lower() != old:
+    if not _FORM_WITH_C_RE.search(old) and convert(latin, LATIN_1995, CYRILLIC, lexicon=False, protect=False).lower() != old:
         return None
     found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
     new = found.lower()
@@ -1060,7 +1069,9 @@ def cyrillic_spelling(word: str):
     that ``word`` has not, and lacks none that it has, and when the two are the
     same without ``ь`` and ``ъ``, with ``ц`` and ``тс`` as ``с`` and ``э`` as
     ``е``. Nothing else of the word changes. A ``ц`` for the ``тс`` of a stem or
-    a name of the table is found too (``спорцмен``: ``спортсмен``; 0.16.0).
+    a name of the table is found too (``спорцмен``: ``спортсмен``; 0.16.0), and
+    one for the ``т`` and the ``с`` of a few endings (``айцайдим``:
+    ``айтсайдим``, ``ҳаёциз``: ``ҳаётсиз``; 0.17.0).
 
     ``None`` is for a word that is right, or that the library cannot tell to be
     wrong; for one of less than three letters, or with a letter that is not
@@ -1083,6 +1094,8 @@ def cyrillic_spelling(word: str):
     ('Марсель', None)
     >>> cyrillic_spelling("спорцмен"), cyrillic_spelling("спортсмен")
     ('спортсмен', None)
+    >>> cyrillic_spelling("айцайдим"), cyrillic_spelling("лицей")
+    ('айтсайдим', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")

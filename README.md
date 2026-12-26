@@ -307,8 +307,9 @@ letters of both alphabets itself. `script_spans` still calls the word `mixed`.
 
 **Abbreviations of Uzbek** (0.16.0). The letters of an abbreviation are the first
 letters of words, so one alphabet often does not show the other: `YTT` is ЯТТ,
-from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 41 of them in the three
-orthographies, and `convert` reads them in every direction, whatever `lexicon`
+from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 46 of them in the three
+orthographies (0.17.0 added `REV` РЭВ, `TAXE` ТАХЭ, `VEJX` ВЭЖХ, `MGES` МГЭС and
+`MET` МЭТ), and `convert` reads them in every direction, whatever `lexicon`
 is (0.15.0: `ЙТТ`, `ДЦ`, `ГЕС`, and `DXX` as a numeral):
 
 ```python
@@ -344,7 +345,7 @@ from one Latin alphabet to the other it stays:
 Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
 capitals (349,909 occurrences), 0.16.0 writes 324 occurrences otherwise than
 lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,980 the other
-way (0.15.0: 14,402). Many of those are numerals (`XX`) or abbreviations of another
+way (0.15.0: 14,402; 0.17.0: 2,347). Many of those are numerals (`XX`) or abbreviations of another
 language (`GPS`). 262 in each direction are БЮД (*bojxona yuk deklaratsiyasi*),
 which lex.uz writes `BYD` 262 times and `BYUD` 83 times. In other text `BYD` is
 mostly the make of cars, so it stays as it is, and БЮД is `BYUD`.
@@ -2391,7 +2392,7 @@ the whole data, from which the table was made:
 | 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 | 0.16.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
-| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
+| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,622 / 105,832 (98.86 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and

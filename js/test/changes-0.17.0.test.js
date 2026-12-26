@@ -192,6 +192,38 @@ test("B: t + s", () => {
   }
 });
 
+// --- D: five more abbreviations, and the measure of time ----------------------------------------
+
+test("D: REV, TAXE, VEJX, MGES and MET", () => {
+  for (const [latin, cyrl] of [
+    ["REV, REVni, REVGA", "РЭВ, РЭВни, РЭВГА"],
+    ["TAXE usuli, TAXEdan", "ТАХЭ усули, ТАХЭдан"],
+    ["VEJX, VEJXning", "ВЭЖХ, ВЭЖХнинг"],
+    ["MGES, MGESlar, GES", "МГЭС, МГЭСлар, ГЭС"],
+    ["MET, METlarda", "МЭТ, МЭТларда"],
+  ]) {
+    assert.equal(cyrillic(latin), cyrl);
+    assert.equal(toCyrillic(latin), cyrl);
+    assert.equal(convert(latin, LATIN_1995, LATIN_2026), latin);
+    for (const target of [LATIN_1995, LATIN_2026]) assert.equal(convert(cyrl, CYRILLIC, target), latin);
+  }
+  assert.equal(cyrillic("met, Rev, METRO, METAN, REVMATIZM"), "мет, Рев, МЕТРО, МЕТАН, РЕВМАТИЗМ");
+});
+
+test("D: pauses do not fail linear work", async () => {
+  // 30 ms in each of the first runs of the long text. Python's test has quadratic work too, which fails.
+  let pauses = 12;
+  const run = (n) => {
+    const end = process.cpuUsage().user + (n === 2400 && pauses-- > 0 ? 30_000 : 0);
+    let sum = 0;
+    for (let i = 0; i < 50 * n; i++) sum += Math.sqrt(i);
+    while (process.cpuUsage().user < end) sum += 1;
+    return sum;
+  };
+  await linear((n) => n, run, 1200);
+  assert.ok(pauses <= 0);
+});
+
 test("B: linear time of t + s", async () => {
   for (const piece of ["sanoat", "saroylar", "saydikan", "sanglar", "tsin"]) {
     await linear((n) => `ket${piece.repeat(n).slice(0, n)}`, cyrillic, 4_000);

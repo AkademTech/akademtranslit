@@ -600,7 +600,7 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
-In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 41 pairs,
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 46 pairs (41 then),
 `latin_1995` and Cyrillic, written by hand from
 `evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
 `latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by
@@ -1103,6 +1103,8 @@ run and no install is needed.
   are timed in turn, by the time the processor spent on this process (on
   Windows by the clock) and without the garbage collector, and the least of
   each counts, so that neither other programs nor other tests fail one.
+  Since 0.17.0 a ratio of short times fails nothing: the work is repeated until the
+  shorter of the two takes more than 20 ms, and that ratio decides.
   `js/test/support.js` has the same, but for the garbage collector.
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
