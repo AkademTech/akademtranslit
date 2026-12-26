@@ -7,7 +7,8 @@
 //    abbreviation and a suffix in Cyrillic (AQSh'ga АҚШга).
 // B. More misspelt loanwords (reestr реестр), and t + s where two parts meet
 //    (sportsmen спортсмен), in the table of stems; -soz, -sifat and -sira- after
-//    a t by the rules (soatsoz соатсоз); emasmisiz is a form of emoq.
+//    a t by the rules (soatsoz соатсоз), and the endings of a verb and -san
+//    (ketsaydi кетсайди, yigitsan йигитсан); emasmisiz is a form of emoq.
 // C. With derived: true, stems() does not read boshlik where the list has
 //    boshliq, metallli for metalli, nor yozmoqli.
 // D. stems() reads an abbreviation of two capitals (PQda), and a Russian word in
@@ -316,6 +317,51 @@ test("B: the suffixes -soz, -sifat and -sira- after a t, and words with ts that 
   assert.equal(toCyrillic("SPORTSMEN, DETSAD, BUTSI", { lexicon }), "СПОРТСМЕН, ДЕТСАД, БУТСИ");
   assert.equal(toCyrillic("METSO-SOPRANO, metso-soprano, Metso", { lexicon }), "МЕЦО-СОПРАНО, мецо-сопрано, Мецо");
   assert.equal(toCyrillic("BRATSK, VATSONGA, Vatsonning", { lexicon }), "БРАТСК, ВАТСОНГА, Ватсоннинг");
+});
+
+// --- B: the endings of a verb, and -san after a noun ----------------------------------------------
+
+const VERBS_AND_PERSONS = [
+  ["ketsaydi", "кетсайди"], ["aytsaydim", "айтсайдим"], ["yetsaydik", "етсайдик"],
+  ["kuzatsaydingiz", "кузатсайдингиз"], ["eshitsaydilar", "эшитсайдилар"], ["ketsaydimi", "кетсайдими"],
+  ["ketsaydingmi", "кетсайдингми"], ["ketsaydiyu", "кетсайдию"],
+  ["ketsamdi", "кетсамди"], ["ketsakdi", "кетсакди"], ["ketsangdi", "кетсангди"], ["ketsangizdi", "кетсангизди"],
+  ["ketsalardi", "кетсаларди"], ["ketsayam", "кетсаям"], ["ketsamam", "кетсамам"], ["ketsamikin", "кетсамикин"],
+  ["ketsaki", "кетсаки"], ["aytsalaringiz", "айтсаларингиз"], ["aytsalaringizmi", "айтсаларингизми"],
+  ["ketsinki", "кетсинки"], ["aytsinlarki", "айтсинларки"], ["ketsindi", "кетсинди"], ["aytsinlardi", "айтсинларди"],
+  ["ketsinikin", "кетсиникин"], ["ketsinam", "кетсинам"], ["aytsinlaryoq", "айтсинларёқ"],
+  ["yigitsan", "йигитсан"], ["yigitsanmi", "йигитсанми"], ["doʻstsan", "дўстсан"], ["baxtsan", "бахтсан"],
+  ["hayotsanki", "ҳаётсанки"], ["studentsan", "студентсан"], ["studentsanlar", "студентсанлар"],
+  ["yigitsanda", "йигитсанда"], ["yigitsanku", "йигитсанку"],
+];
+// Loanwords that end or go on like those: ц, with the table and without it.
+const LOANWORDS_LIKE_THEM = [
+  ["patsan", "пацан"], ["patsanlar", "пацанлар"], ["patsanmi", "пацанми"], ["patsanga", "пацанга"],
+  ["patsani", "пацани"], ["matsanov", "мацанов"], ["metsenat", "меценат"], ["glitsin", "глицин"],
+  ["glitsinki", "глицинки"], ["azitromitsin", "азитромицин"], ["azitromitsinmikan", "азитромицинмикан"],
+  ["natsist", "нацист"], ["meditsinam", "медицинам"], ["meditsinamda", "медицинамда"],
+  ["telemeditsinam", "телемедицинам"], ["vaktsinam", "вакцинам"], ["tablitsaki", "таблицаки"],
+  ["aktsizdi", "акцизди"],
+];
+
+test("B: the endings of a verb and -san after a t, and loanwords like them", () => {
+  for (const [latin, cyrillic] of [...VERBS_AND_PERSONS, ...LOANWORDS_LIKE_THEM]) {
+    for (const [text, source] of [[latin, LATIN_1995], [convert(latin, LATIN_1995, LATIN_2026), LATIN_2026]]) {
+      for (const options of [{ lexicon }, {}]) {
+        assert.equal(convert(text, source, CYRILLIC, options), cyrillic);
+        assert.equal(convert(text.toUpperCase(), source, CYRILLIC, options), cyrillic.toUpperCase());
+        assert.equal(convert(first(text), source, CYRILLIC, options), first(cyrillic));
+      }
+    }
+  }
+  // The table has these: the rules alone read -sa in them.
+  for (const [latin, cyrillic] of [["pitsada", "пиццада"], ["litsam", "лицам"]]) {
+    assert.equal(toCyrillic(latin, { lexicon }), cyrillic);
+    assert.equal(toCyrillic(latin.toUpperCase(), { lexicon }), cyrillic.toUpperCase());
+    assert.equal(toCyrillic(first(latin), { lexicon }), first(cyrillic));
+  }
+  // Only patsan is the loanword, not all that begins with pats.
+  assert.equal(toCyrillic("patsiz, patsizlik, patsimon", { lexicon }), "патсиз, патсизлик, патсимон");
 });
 
 test("B: the questions of the defective verb", () => {

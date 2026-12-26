@@ -11,7 +11,8 @@ B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), 
    stems and names where a ``t`` and an ``s`` of two parts meet (``sportsmen``
    спортсмен, ``Vatson`` Ватсон), which ``cyrillic_spelling`` knows too. The
    rules read ``-soz``, ``-sifat`` and ``-sira-`` after a ``t`` (``soatsoz``
-   соатсоз). The questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
+   соатсоз), and the endings of a verb and ``-san`` (``ketsaydi`` кетсайди,
+   ``yigitsan`` йигитсан). The questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
 C. ``stems(..., derived=True)`` does not read ``boshlik`` where the list has
    ``boshliq``, ``metallli`` for ``metalli``, nor ``yozmoqli``.
 D. ``stems`` reads an abbreviation of two capitals (``PQda``), and
@@ -402,9 +403,65 @@ def test_the_suffixes_after_a_t(latin, cyrillic, lexicon):
         assert convert(text[0].upper() + text[1:], source, CYRILLIC, lexicon=lexicon) == cyrillic[0].upper() + cyrillic[1:]
 
 
+# The conditional and the imperative with their persons, past and particles, and -san after a noun.
+VERBS_AND_PERSONS = [
+    ("ketsaydi", "кетсайди"), ("aytsaydim", "айтсайдим"), ("yetsaydik", "етсайдик"),
+    ("kuzatsaydingiz", "кузатсайдингиз"), ("eshitsaydilar", "эшитсайдилар"), ("ketsaydimi", "кетсайдими"),
+    ("ketsaydingmi", "кетсайдингми"), ("ketsaydiyu", "кетсайдию"),
+    ("ketsamdi", "кетсамди"), ("ketsakdi", "кетсакди"), ("ketsangdi", "кетсангди"), ("ketsangizdi", "кетсангизди"),
+    ("ketsalardi", "кетсаларди"), ("ketsayam", "кетсаям"), ("ketsamam", "кетсамам"), ("ketsamikin", "кетсамикин"),
+    ("ketsaki", "кетсаки"), ("aytsalaringiz", "айтсаларингиз"), ("aytsalaringizmi", "айтсаларингизми"),
+    ("ketsinki", "кетсинки"), ("aytsinlarki", "айтсинларки"), ("ketsindi", "кетсинди"), ("aytsinlardi", "айтсинларди"),
+    ("ketsinikin", "кетсиникин"), ("ketsinam", "кетсинам"), ("aytsinlaryoq", "айтсинларёқ"),
+    ("yigitsan", "йигитсан"), ("yigitsanmi", "йигитсанми"), ("doʻstsan", "дўстсан"), ("baxtsan", "бахтсан"),
+    ("hayotsanki", "ҳаётсанки"), ("studentsan", "студентсан"), ("studentsanlar", "студентсанлар"),
+    ("yigitsanda", "йигитсанда"), ("yigitsanku", "йигитсанку"),
+]
+# Loanwords that end or go on like those: ц, with the table and without it.
+LOANWORDS_LIKE_THEM = [
+    ("patsan", "пацан"), ("patsanlar", "пацанлар"), ("patsanmi", "пацанми"), ("patsanga", "пацанга"),
+    ("patsani", "пацани"), ("matsanov", "мацанов"), ("metsenat", "меценат"), ("glitsin", "глицин"),
+    ("glitsinki", "глицинки"), ("azitromitsin", "азитромицин"), ("azitromitsinmikan", "азитромицинмикан"),
+    ("natsist", "нацист"), ("meditsinam", "медицинам"), ("meditsinamda", "медицинамда"),
+    ("telemeditsinam", "телемедицинам"), ("vaktsinam", "вакцинам"), ("tablitsaki", "таблицаки"),
+    ("aktsizdi", "акцизди"),
+]
+
+
+@pytest.mark.parametrize("lexicon", [True, False])
+@pytest.mark.parametrize("latin, cyrillic", VERBS_AND_PERSONS + LOANWORDS_LIKE_THEM)
+def test_the_endings_of_a_verb_and_san_after_a_t(latin, cyrillic, lexicon):
+    in_2026 = convert(latin, LATIN_1995, LATIN_2026)
+    for text, source in ((latin, LATIN_1995), (in_2026, LATIN_2026)):
+        assert convert(text, source, CYRILLIC, lexicon=lexicon) == cyrillic
+        assert convert(text.upper(), source, CYRILLIC, lexicon=lexicon) == cyrillic.upper()
+        assert convert(text[0].upper() + text[1:], source, CYRILLIC, lexicon=lexicon) == cyrillic[0].upper() + cyrillic[1:]
+    assert convert(cyrillic, CYRILLIC, LATIN_1995) == latin or latin in ("vaktsinam", "aktsizdi")  # vaksinam, aksizdi
+
+
+# The table has these: the rules alone read -sa in them.
+@pytest.mark.parametrize("latin, cyrillic", [("pitsada", "пиццада"), ("litsam", "лицам")])
+def test_loanwords_of_the_table_like_a_verb(latin, cyrillic):
+    for text, wanted in ((latin, cyrillic), (latin.upper(), cyrillic.upper()), (latin.capitalize(), cyrillic.capitalize())):
+        assert to_cyrillic(text) == wanted
+
+
+def test_pat_is_a_word_too():
+    # Only patsan is the loanword, not all that begins with pats.
+    assert to_cyrillic("patsiz, patsizlik, patsimon") == "патсиз, патсизлик, патсимон"
+
+
+@pytest.mark.parametrize("latin, cyrillic", VERBS_AND_PERSONS)
+def test_cyrillic_spelling_says_nothing_of_them(latin, cyrillic):
+    assert cyrillic_spelling(cyrillic) is None
+    assert cyrillic_spelling(cyrillic[0].upper() + cyrillic[1:]) is None
+
+
 def test_the_suffixes_after_a_t_take_linear_time():
     for piece in ("tsoz", "tsozlik", "tsira", "tsiralar", "tsirashtir", "imiz", "ing", "lar"):
         linear(lambda n: ("yotsira" + piece * n)[:n], lambda text: to_cyrillic(text, lexicon=False), 20_000)
+    for start, piece in (("ketsa", "kimi"), ("ketsin", "mikinki"), ("yigitsan", "yamyu"), ("ketsa", "tsaydi")):
+        linear(lambda n: (start + piece * n)[:n - 1] + "x", lambda text: to_cyrillic(text, lexicon=False), 20_000)
 
 
 # Words with a ts that the change must not touch, and names in -тск- that Uzbek writes with ц.
@@ -560,6 +617,13 @@ def test_known_after_an_abbreviation(word, known):
     words = WordList(KNOWN_LIST)
     assert words.known(word) is known
     assert (words | WordList(["kitob"])).known(word) is known
+
+
+def test_known_reads_no_other_cyrillic():
+    # The README says so: a list in Latin, and a word in Cyrillic to convert first.
+    words = WordList(["kitob", "pq"])
+    assert [words.known(word) for word in ("китоб", "китоблар", "ПҚ", "пқ")] == [False] * 4
+    assert words.known("ПҚда") and words.known(convert("китоблар", CYRILLIC, LATIN_1995))
 
 
 def test_known_takes_linear_time():

@@ -634,9 +634,18 @@ const TS_VERB =
   "(?:y?di|ti|a?kan)?(?:m|ng|k|ngiz|man|san|miz|siz|dir)?(?:lar)?(?:mi|chi|gina|ki|mikan|midi|yoq|oq)?" +
   "|sirov(?:chi(?:si)?)?" + TS_NOUN + TS_PERSON;
 
+// The conditional and the imperative with their persons and past, and the person
+// -san of a noun, then particles (see rules.py, _TS_FORMS; 0.16.0).
+const TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq";
+const TS_FORMS =
+  "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)" +
+  "(?:y?am|" + TS_PARTICLES + ")*" +
+  "|sin(?:lar)?(?:di|ikin)?(?:am|" + TS_PARTICLES + ")*";
+
 // fullmatch: anchored at both ends.
 const TS_SUFFIX_RE = new RegExp(
-  "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" + TS_ADJECTIVE + "|" + TS_VERB + ")$",
+  "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" +
+  TS_FORMS + "|" + TS_ADJECTIVE + "|" + TS_VERB + ")$",
   "u",
 );
 
@@ -661,6 +670,8 @@ function tsSplits(word, i) {
   }
   if (stem === "ak") return false;
   if (TS_LOANWORD_STEMS.includes(word.slice(0, i + 2))) return false;
+  if (stem === "pa" && word.startsWith("an", i + 2)) return false;
+  if (word.startsWith("ina", i + 2) && (stem.endsWith("medi") || stem.endsWith("vak"))) return false;
   return TS_SUFFIX_RE.test(rest);
 }
 

@@ -246,6 +246,12 @@ for (const [name, make, size, expected] of TIMED) {
   });
 }
 
+test("0.16.0: linear time: the endings of a verb after ts", async () => {
+  for (const [start, piece] of [["ketsa", "kimi"], ["ketsin", "mikinki"], ["yigitsan", "yamyu"], ["ketsa", "tsaydi"]]) {
+    await linear((n) => (start + piece.repeat(n)).slice(0, n - 1) + "x", (text) => lib.toCyrillic(text), 20_000);
+  }
+});
+
 test("0.13.0: the measure of time tells quadratic work", async () => {
   const work = (times) => (n) => {
     let sum = 0;

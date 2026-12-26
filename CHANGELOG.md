@@ -10,8 +10,9 @@ sentence in Cyrillic: `Дадам борщ пиширди.` is converted.
 
 **The rules of `convert` change:** `RULES_VERSION` is
 `uz-2026-alphabet+project-2026.12.10`. The changes are in words in capitals
-(abbreviations), in words with `-soz`, `-sifat` or `-sira-` after a `t`, and in 29
-stems and 10 names. The key of `normalize` does not change.
+(abbreviations), in words with `-soz`, `-sifat`, `-sira-`, `-san` or more forms of
+`-sa` and `-sin` after a `t`, and in 29 stems and 10 names. The key of `normalize`
+does not change.
 
 ### Added
 
@@ -27,7 +28,10 @@ stems and 10 names. The key of `normalize` does not change.
   other such a word stays as you typed it.
 - **`-soz`, `-sifat` and `-sira-` after a `t`:** the `ts` is `тс` and not `ц`, with any
   suffix after them: `avtomatsozlik` → `автоматсозлик` (was `автомацозлик`), `itsifat` →
-  `итсифат`, `yotsiradi` → `ётсиради`.
+  `итсифат`, `yotsiradi` → `ётсиради`. So it is in more forms of a verb, and before
+  `-san`: `ketsaydi` → `кетсайди` (was `кецайди`), `aytsaydim` → `айтсайдим`,
+  `ketsinki` → `кетсинки`, `yigitsan` → `йигитсан` (was `йигицан`). `patsan` and
+  `meditsinam` (*my medicine*) keep their `ц`.
 - **19 stems and 10 names in which a `t` and an `s` meet:** `sportsmen` → `спортсмен`
   (was `спорцмен`), `detsad` → `детсад`, `sovetskiy` → `советский`, `otsoqol` →
   `отсоқол`, `Vatson` → `Ватсон`, `Bratsk` → `Братск`. The names are found only with a
@@ -60,7 +64,8 @@ stems and 10 names. The key of `normalize` does not change.
   of two letters that is in your list is known before a suffix too: `PQda` and `ПҚда`,
   but not `pqda` or `PQDA`. Python only.
 - **`cyrillic_spelling`** gives `спортсмен` for `спорцмен` and `Ватсон` for `Вацон`, and
-  no longer suggests a `ц` for `спортсмен` or `автоматсоз`, which are right. Python only.
+  no longer suggests a `ц` for `спортсмен`, `автоматсоз` or `айтсайдим`, which are
+  right. Python only.
 - The table of stems has 1,874 stems (1,846 before). In the texts of lex.uz, 31.4
   million words, 12,824 differ from what is written there, abbreviations not counted;
   with 0.15.0 it was 12,848. Abbreviations in capitals, 349,909 of them: from Cyrillic

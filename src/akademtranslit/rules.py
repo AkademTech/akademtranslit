@@ -27,11 +27,12 @@ Seven positional rules are implemented:
     The Latin -> Cyrillic side of the same letter. ``ts`` is ц in loanwords
     (operatsiya -> операция, leykotsit -> лейкоцит) but т + с where a stem
     ending in t meets an Uzbek suffix beginning with s (ketsa -> кетса,
-    hayotsiz -> ҳаётсиз, otsimon -> отсимон, rahatsizlantiradi ->
-    раҳатсизлантиради, avtomatsoz -> автоматсоз), and т + ш where the s opens
-    the ``sh`` digraph (adabiyotshunos -> адабиётшунос). Decided from the shape
-    of the whole word and a short list of loanwords; :func:`_ts_splits` lists
-    the checks in order.
+    ketsaydi -> кетсайди, yigitsan -> йигитсан, hayotsiz -> ҳаётсиз, otsimon
+    -> отсимон, rahatsizlantiradi -> раҳатсизлантиради, avtomatsoz ->
+    автоматсоз), and т + ш where the s opens the ``sh`` digraph
+    (adabiyotshunos -> адабиётшунос). Decided from the shape of the whole word
+    and a short list of loanwords; :func:`_ts_splits` lists the checks in
+    order.
 
 ``с`` before ``ҳ``
     Written ``sʼh`` in ``latin_1995`` so it is not misread as the ``sh``
@@ -884,9 +885,22 @@ _TS_VERB = (
     "|sirov(?:chi(?:si)?)?" + _TS_NOUN + _TS_PERSON
 )
 
+# The conditional with its persons and its past (aytsaydim, ketsamdi,
+# aytsalaringiz), the person -san of a noun (yigitsan, doʻstsanlar), and the
+# imperative with its past (ketsindi), then particles, any number of them
+# (ketsinki, hayotsanki, ketsayam): 0.16.0. Not in _TS_SUFFIXES: a case or
+# -lik, which may follow those, does not follow these. A run of particles can
+# be read in one way only, so a match takes linear time.
+_TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq"
+_TS_FORMS = (
+    "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)"
+    "(?:y?am|" + _TS_PARTICLES + ")*"
+    "|sin(?:lar)?(?:di|ikin)?(?:am|" + _TS_PARTICLES + ")*"
+)
+
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
-    "|" + _TS_ADJECTIVE + "|" + _TS_VERB
+    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB
 )
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
@@ -917,15 +931,18 @@ def _ts_splits(word: str, i: int) -> bool:
           would also take kontaktsiz and effektsiz, which are т + с.
        d. A stem from :data:`~akademtranslit.tables.TS_LOANWORD_STEMS`, the
           ``-ица`` nouns (tablitsa, teplitsalar).
+       e. ``patsan``, which would be pat + -san, and ``-meditsina`` and
+          ``vaktsina``, whose possessive would be -sin and the particle -am
+          (meditsinam, my medicine; 0.16.0). patsiz and ketsinam are т + с.
 
     4. The s opens an Uzbek suffix and everything after it is suffixes: т + с
-       (ketsa, ketsinmi, hayotsizlik). Starting with the right letters is not
-       enough -- meditsina and natsizm stay ц. After ``siz`` and ``simon``
-       the suffixes of a noun and of a verb made with ``lan`` or ``lash``
-       follow, each in its place (otsimonlar, harakatsizliklari,
-       rahatsizlantiradi; 0.4.1), and so after ``soz`` and ``sifat``
-       (avtomatsozlik, itsifat); after ``sira``, those of a verb
-       (yotsiradi, qimmatsiraganlik; 0.16.0).
+       (ketsa, ketsinmi, hayotsizlik; since 0.16.0 ketsaydi, ketsinki and
+       yigitsan too). Starting with the right letters is not enough --
+       meditsina and natsizm stay ц. After ``siz`` and ``simon`` the suffixes
+       of a noun and of a verb made with ``lan`` or ``lash`` follow, each in
+       its place (otsimonlar, harakatsizliklari, rahatsizlantiradi; 0.4.1),
+       and so after ``soz`` and ``sifat`` (avtomatsozlik, itsifat); after
+       ``sira``, those of a verb (yotsiradi, qimmatsiraganlik; 0.16.0).
     5. Otherwise ц, the table's reading (leykotsit, protsent, litsey).
     """
     rest = word[i + 1:]
@@ -946,6 +963,10 @@ def _ts_splits(word: str, i: int) -> bool:
     if word[:i] == "ak":
         return False
     if word[:i + 2] in TS_LOANWORD_STEMS:
+        return False
+    if word[:i] == "pa" and word.startswith("an", i + 2):
+        return False
+    if word.startswith("ina", i + 2) and word.endswith(("medi", "vak"), 0, i):
         return False
     return _TS_SUFFIX_RE.fullmatch(rest) is not None
 

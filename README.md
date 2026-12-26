@@ -1680,7 +1680,9 @@ it yours as a `WordList`.
   in a capital `K` or `Q` they are `-ka` and `-qa` too (`DNKka`; 0.16.0). An
   abbreviation of two letters is read before a suffix when both are capitals and
   the suffix is in small letters: with `pq` in the list, `PQda` and `ПҚда`, not
-  `pqda` or `PQDA` (0.16.0).
+  `pqda` or `PQDA` (0.16.0). Apart from that form it does not look for a word in
+  Cyrillic in a list in Latin, so `китоблар` and `ПҚ` are not known there: convert
+  the word first.
 - **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5, mistakes=None)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
@@ -2026,9 +2028,10 @@ run in order and the first that applies wins:
   `-mitsin`, `-rubitsin`, `-floksatsin` and `-leytsin`, plus `glitsin`,
   `oksitotsin`, `rifampitsin`, `amikatsin` and `aktsiz`; and words beginning
   with one of the `-ица` stems `tablits`, `teplits`, `stolits`, `ulits`,
-  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`).
-  Inflected forms count too: levofloksatsinni → левофлоксацинни, tablitsada →
-  таблицада. The list exists to split `ts`; it is not a dictionary and is not
+  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`); since
+  0.16.0 `patsan` (пацан), and `-meditsina` and `vaktsina` (meditsinam →
+  медицинам). Inflected forms count too: levofloksatsinni → левофлоксацинни,
+  tablitsada → таблицада. The list exists to split `ts`; it is not a dictionary and is not
   meant to grow. Uzbek words with the same endings keep `т` + `с` — bitsa,
   bitsin, oʻqitsa, koʻrsatsin, and nouns in `-kt` with `-siz` such as
   kontaktsiz;
@@ -2044,7 +2047,10 @@ run in order and the first that applies wins:
   harakatsizliklari → ҳаракатсизликлари, rahatsizlantiradi →
   раҳатсизлантиради. Since 0.16.0 the same may follow `-soz` and `-sifat`
   (avtomatsozlik → автоматсозлик, itsifat → итсифат), and the forms of a verb
-  follow `-sira-` (yotsiradi → ётсиради). Starting with the right letters is
+  follow `-sira-` (yotsiradi → ётсиради). Since 0.16.0 too, `-sa` and `-sin`
+  take more endings (ketsaydi → кетсайди, aytsalaringiz → айтсаларингиз,
+  ketsinki → кетсинки), and `-san` or `-sanlar` may follow a noun (yigitsan →
+  йигитсан), with particles after them. Starting with the right letters is
   not enough, so meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion
   keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
@@ -2057,10 +2063,10 @@ The known misses:
 - A stem on the list also takes a native ending: granitsiz (granite + `-siz`)
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
-  compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич), and `-sa` or
-  `-sin` with an ending that is not in the list, ketsaydi → кецайди (кетсайди).
-  `-simon` was one until 0.4.1 (otsimon was оцимон), and `-soz` until 0.16.0.
-  The table of stems below has some compounds, such as otsoqol (отсоқол).
+  compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
+  tijoratsaroy → тижорацарой (тижоратсарой). `-simon` was one until 0.4.1
+  (otsimon was оцимон), and `-soz` and ketsaydi until 0.16.0. The table of
+  stems below has some compounds, such as otsoqol (отсоқол).
 - pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
   and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
   and Ницца since 0.15.0.
@@ -2691,7 +2697,7 @@ checks one text and lists the words that do not come back (see "Migrate an
 existing corpus to the 2026 alphabet").
 Cyrillic → Latin → Cyrillic round-trips exactly over the native Uzbek letter
 inventory, with two gaps: `т` followed by `с` comes back as `ц` unless the `s`
-starts a suffix the `ts` rule knows (`ўтсўндиргич`, `кетсайди`; see
+starts a suffix the `ts` rule knows (`ўтсўндиргич`, `тижоратсарой`; see
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is

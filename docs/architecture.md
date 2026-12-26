@@ -521,9 +521,11 @@ stems:
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
-place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, and the
-verbs in `-sira-`, `_TS_VERB`); `_ROMAN_COUNTED` has `tip`, `trimestr`,
-`davr`, `faza` and `juft`; `_TLDS` in `protect` has `int`. The table has a
+place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, the
+verbs in `-sira-`, `_TS_VERB`, and the endings of `-sa`, `-sin` and `-san` that
+`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan);
+`_ROMAN_COUNTED` has `tip`, `trimestr`, `davr`, `faza` and `juft`; `_TLDS` in
+`protect` has `int`. The table has a
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
 two more steps: a shorter stem in place of an entry that is it and suffixes,
 and the medical stems. The library reads the table as before.
