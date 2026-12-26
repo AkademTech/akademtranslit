@@ -1,13 +1,14 @@
 """Changes in 0.15.0.
 
-A. Names of places and of people: ``tables.KNOWN_NAMES``, the 90 of
+A. Names of places and of people: ``tables.KNOWN_NAMES``, the 100 of
    ``evaluation/names-2026-12/names.tsv`` (``Irkutsk`` Иркутск, ``Nyu-York``
-   Нью-Йорк, ``Nobel`` Нобель). A name is found whole, alone or with Uzbek
-   suffixes, by ``convert`` with its table and by ``convert_name`` always. A
-   ``ь`` that ends it goes before a suffix (``Marselga`` Марселга). The places
-   and the people known by one name are found in lowercase too, except
-   ``versal``; the first names with a capital only, but in ``convert_name`` in
-   any case. Words that only begin as a name are as they were (``KEPT``).
+   Нью-Йорк, ``Nobel`` Нобель), ten of them since 0.16.0 (``Vatson`` Ватсон).
+   A name is found whole, alone or with Uzbek suffixes, by ``convert`` with its
+   table and by ``convert_name`` always. A ``ь`` that ends it goes before a
+   suffix (``Marselga`` Марселга). The places and the people known by one name
+   are found in lowercase too, except ``versal`` and the ten; the first names
+   with a capital only, but in ``convert_name`` in any case. Words that only
+   begin as a name are as they were (``KEPT``).
 B. Misspelt loanwords, ``evaluation/misspellings-2026-12/stems.tsv``, in the
    table of stems: ``klient`` клиент, ``obekt`` объект. Only to Cyrillic, and
    word by word: ``e`` after a vowel is still ``э`` in ``dielektrik``
@@ -62,15 +63,15 @@ def test_the_list_is_the_file():
     lines = NAMES_FILE.read_bytes().decode("utf-8").splitlines()
     assert lines[1].split("\t") == ["latin_1995", "cyrillic", "kind", "case"]
     rows = [line.split("\t") for line in lines[2:]]
-    assert len(rows) == 90 and rows == sorted(rows)
+    assert len(rows) == 100 and rows == sorted(rows)
     assert {(row[2], row[3]) for row in rows} == {
-        ("place", "any"), ("place", "capital"), ("person", "any"), ("first-name", "capital"),
+        ("place", "any"), ("place", "capital"), ("person", "any"), ("person", "capital"), ("first-name", "capital"),
     }
     in_table = {(name[0], name[1]) for name in KNOWN_NAMES}
     assert in_table == {
         (latin.lower(), cyrillic.lower()) if case == "any" else (latin, cyrillic) for latin, cyrillic, _, case in rows
     }
-    assert len(KNOWN_NAMES) == 90 and builtin().names == PROPER_NAMES + KNOWN_NAMES
+    assert len(KNOWN_NAMES) == 100 and builtin().names == PROPER_NAMES + KNOWN_NAMES
     # The ь that ends a name goes before a suffix.
     assert all((len(name) == 3) == name[1].endswith("ь") for name in KNOWN_NAMES)
 
@@ -116,7 +117,7 @@ KEPT = [
     ("Bazelyuk", "Базелюк"), ("Olimpiya", "Олимпия"), ("permanganat", "перманганат"), ("Permanent", "Перманент"),
     ("tverdogo", "твердого"), ("Lilliput", "Лиллипут"), ("kitsimon", "китсимон"), ("Danielyan", "Даниэлян"),
     ("Alberto", "Алберто"), ("Elzaxon", "Элзахон"), ("Sibiryak", "Сибиряк"), ("Nobeliy", "Нобелий"),
-    ("Perma", "Перма"), ("Kits-Kot", "Китс-Кот"),
+    ("Perma", "Перма"), ("Kits-Kot", "Китс-Кот"), ("bratsk", "брацк"), ("Vatsonov", "Вацонов"), ("Betsiy", "Беций"),
 ]
 
 
@@ -216,8 +217,8 @@ def test_the_misspelt_words_are_the_file():
     lines = path.read_bytes().decode("utf-8").splitlines()
     rows = [tuple(line.split("\t")) for line in lines[2:]]
     others = [("paparatsi", "папарацци"), ("pitseriya", "пиццерия"), ("sezdi", "сезди")]
-    assert [row[0].rstrip("+") for row in rows] == sorted(latin for latin, _ in MISSPELT + others)
-    assert {(latin.rstrip("+"), cyrillic) for latin, cyrillic in rows} == set(MISSPELT + others)
+    # tests/test_changes_0_16_0.py has the rows that came later.
+    assert {(latin.rstrip("+"), cyrillic) for latin, cyrillic in rows} >= set(MISSPELT + others)
 
 
 @pytest.mark.parametrize("latin, cyrillic", MISSPELT + MISSPELT_FORMS + NOT_MISSPELT)

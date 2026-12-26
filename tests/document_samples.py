@@ -221,6 +221,11 @@ SAMPLES = [
     Sample("docx-runs-rules", "the same by the rules alone, read as latin_1995",
            docx(LATIN_RUNS), source="latin_1995", target="cyrillic", lexicon=False),
     Sample("docx-runs-reform", "the same from the 1995 alphabet to the 2026 one", docx(LATIN_RUNS), source="uz-Latn-1995"),
+    Sample("docx-abbreviations", "abbreviations of Uzbek over runs, to Cyrillic (0.16.0)",
+           docx(p("YTT", "lar, Y", "TT", "lar") + p("MChJ", "ʼ", "ning, M", "C", "h", "Jʼning, AQSh", "'ga") + p("R", "TS", "ga, D", "XX")),
+           target="cyrillic"),
+    Sample("docx-abbreviations-1995", "the same from Cyrillic",
+           docx(p("ЯТТ", "лар, Я", "ТТ", "лар") + p("М", "Ч", "Ж", "нинг, Д", "ХХ", "га"))),
     Sample("docx-date-space", "a date whose space is at the edge of a text with no xml:space",
            docx(p("1991-", "yil", space=False) + p("1991", "-", "yil", space=False) + p("1991", "-yil", space=False)
                 + p("1991-", "yil") + p("2026-yil", " 25-mart", space=False)), target="cyrillic"),

@@ -32,7 +32,9 @@ word can be checked: not ``yozayapman`` for ``yozyapman``, nor ``boʻlsada`` for
 
 With ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
-(``xam`` + ``kor``), so they are for linking words, not for checking them.
+(``xam`` + ``kor``), so they are for linking words, not for checking them. Three
+misspellings are known and not read (0.16.0): ``boshlik`` where the list has
+``boshliq``, ``metallli`` for ``metalli``, and ``yozmoqli``.
 
 This is not the search key: :func:`~akademtranslit.normalize` does not read
 suffixes, and nothing here changes it.
@@ -52,6 +54,7 @@ from .rules import (
     latin_2026_word_to_1995,
     word_class,
 )
+from .tables import APOSTROPHE_VARIANTS
 
 __all__ = ["is_form", "stems"]
 
@@ -151,7 +154,7 @@ MY iki>K
 EM di>DI kan>EN mish>EI mas>ES sa>EA
 EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
 EI @person lar>S
-ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E ki>E
+ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E misan>E misiz>E ki>E
 EA m>E ng>E k>E ngiz>E lar>E
 CG giz>W
 CQ qiz>W
@@ -256,6 +259,15 @@ CAUSATIVES = {
 }
 #: Nouns that end in -moq as the verbs of a list do: tomoq is not to + moq.
 NOUNS_IN_MOQ = frozenset(("barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq"))
+#: Nouns in -moq that are no verbs, or the word of a verb too: they take -li
+#: with derived=True (ilmoqli), as those above do and yozmoq does not (0.16.0).
+MOQ_NOUNS = frozenset((
+    "argʻumoq", "boshmoq", "chaqmoq", "ilmoq", "maymoq", "paxmoq", "qalmoq", "qarmoq", "quymoq", "sirtmoq", "soʻqmoq",
+    "toʻqmoq", "tumoq",
+))
+#: And the words that end in one of these: muzqaymoqli. Not tarmoq: koʻtarmoq
+#: is a verb.
+MOQ_NOUNS_END = ("barmoq", "qaymoq", "tomoq")
 #: demoq and yemoq: deyilgan, yeyish.
 DE_YE = frozenset(("de", "ye"))
 #: The defective verb: edi, ekan, emish, emas and esa are all it has (0.15.0).
@@ -348,6 +360,22 @@ def _spelt(word: str, key: str) -> int:
     return len(head) if key.startswith(head) else 0
 
 
+def _two_capitals(word: str, key: str) -> int:
+    """Where in ``key``, that of ``word``, an abbreviation of two letters ends
+    (``PQda``, ``GʻKda``), or 0: two capitals, and only small letters after them
+    (0.16.0)."""
+    word = unicodedata.normalize("NFC", word)
+    at = 0
+    for _ in range(2):
+        if not word[at:at + 1].isupper():
+            return 0
+        at += 2 if word[at] in "OG" and word[at + 1:at + 2] in APOSTROPHE_VARIANTS else 1
+    if not word[at:].replace("-", "").islower():
+        return 0
+    head = _key(word[:at])
+    return len(head) if key.startswith(head) else 0
+
+
 def _letters(word: str) -> int:
     return sum(ch not in _MARKS for ch in word)
 
@@ -371,11 +399,13 @@ class _Reader:
     """The suffixes of one word: which of its ends a state of the grammar
     reads. What it has read it does not read again, so the time for a word
     grows with its length. ``spelt``: where an abbreviation in ``k`` or ``q``
-    ends (:func:`_spelt`), or 0."""
+    ends (:func:`_spelt`), or 0; ``two``: where one of two letters does
+    (:func:`_two_capitals`), or 0."""
 
-    __slots__ = ("word", "states", "seen", "spelt")
+    __slots__ = ("word", "states", "seen", "spelt", "two")
 
-    def __init__(self, word: str, states: dict, spelt: int = 0) -> None:
+    def __init__(self, word: str, states: dict, spelt: int = 0, two: int = 0) -> None:
+        self.two = two
         self.word = word
         self.states = states
         self.seen: dict = {}
@@ -394,9 +424,10 @@ class _Reader:
             found = self.seen[key] = self.follows(at, state, self.word[at - 1] in "kq")
         return found
 
-    def follows(self, at: int, state: str, no_possessive: bool = False, no_cha: bool = False) -> bool:
+    def follows(self, at: int, state: str, no_possessive: bool = False, without: tuple = ()) -> bool:
         """As :meth:`reads`, without the memory: the first suffix after a
-        word may have limits that depend on the word."""
+        word may have limits that depend on the word. ``without``: suffixes
+        that the word does not take."""
         word = self.word
         vowel = _vowel_at(word, at)
         before = word[at - 1:at]
@@ -414,20 +445,20 @@ class _Reader:
                 # DNK is read de-en-ka, and takes -ga; it is written with -ka too.
                 spelt = at == self.spelt and word.startswith("g", at)
                 piece = (before if before in "kq" and not spelt else "g") + piece[1:]
-            elif no_cha and piece == "cha":
+            elif piece in without:
                 continue
             if word.startswith(piece, at) and self.reads(at + len(piece), after):
                 return True
         return False
 
 
-def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0) -> list:
+def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0, two: int = 0) -> list:
     """The words of ``words`` that ``word``, a key, is a form of, each as
     ``(its letters in word, the word)``: the longest first."""
     found = [(len(word), word)] if word in words else []
     if len(word) > MAX_WORD:
         return found
-    reader = _Reader(word, _states(derived), spelt)
+    reader = _Reader(word, _states(derived), spelt, two)
     for at in range(len(word) - 1, 0, -1):
         head = word[:at]
         if word[at] in _MARKS or _letters(head) < least:
@@ -451,7 +482,7 @@ def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0) -> l
 def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
     """The words of ``words`` that end at ``at`` in the word of ``reader``,
     as ``head`` or in the spelling that a suffix gives them."""
-    if head in words and _noun(reader, head, at, derived):
+    if head in words and _noun(reader, head, at, words, derived):
         yield head
     last = head[-1]
     if last == "g" or last == _TURNED and head[-2:-1] == "g":  # vazirligi, qishlogʻi
@@ -476,12 +507,30 @@ def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
             yield stem
 
 
-def _noun(reader: _Reader, head: str, at: int, derived: bool) -> bool:
+def _not_taken(head: str, words) -> tuple:
+    """The suffixes of :data:`DERIVED` that ``head`` does not take as they are
+    written, since the word would be misspelt (0.16.0): ``-lik`` where ``words``
+    has the word in ``-liq`` and not one in ``-lik`` (``boshlik`` for
+    ``boshliq``); a third ``l`` (``metallli`` for ``metalli``); and ``-li`` after
+    the ``-moq`` of a verb (``yozmoqli``)."""
+    out = ()
+    if head + "liq" in words and head + "lik" not in words:
+        out += ("lik", "lig")
+    if head.endswith("ll"):
+        out += ("li",)
+    if head.endswith(_VERB):
+        last = head[head.rfind("-") + 1:]
+        if last not in NOUNS_IN_MOQ and last not in MOQ_NOUNS and not last.endswith(MOQ_NOUNS_END):
+            out += ("li",)
+    return out
+
+
+def _noun(reader: _Reader, head: str, at: int, words, derived: bool) -> bool:
     if head in PRONOUNS:
         return reader.reads(at, "U")
     letters = _letters(head)
-    if letters < 2 or letters == 2 and head[0] not in _VOWELS:
-        return False  # ha + m, ta + yoq; not ot + lar
+    if letters < 2 or letters == 2 and head[0] not in _VOWELS and at != reader.two:
+        return False  # ha + m, ta + yoq; not ot + lar, PQ + da
     word = reader.word
     if head.endswith("ni") and word.startswith("ng", at):
         return False  # -ning is one suffix: kitobning is not kitobni + ng
@@ -492,9 +541,13 @@ def _noun(reader: _Reader, head: str, at: int, derived: bool) -> bool:
     for name, state in _CLASSES:
         if head in name and reader.reads(at, state):
             return True
-    if head in DROPPED or head in Y_WORDS or head[-1] in "kq" and _softens(head):
-        return reader.follows(at, "N", no_possessive=True, no_cha=letters < CHA_LETTERS)
-    return reader.follows(at, "N", no_cha=letters < CHA_LETTERS)
+    without = ("cha",) if letters < CHA_LETTERS else ()
+    if derived:
+        if head.endswith("ll") and word.startswith("i", at) and reader.reads(at + 1, "N2"):  # metallilar
+            return True
+        without += _not_taken(head, words)
+    no_possessive = head in DROPPED or head in Y_WORDS or head[-1] in "kq" and _softens(head)
+    return reader.follows(at, "N", no_possessive, without)
 
 
 # The closed classes that add suffixes, with the state of each.
@@ -561,6 +614,13 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     >>> stems("DNKga", {"dnk"}), stems("DNKka", {"dnk"}), stems("dnkga", {"dnk"})
     (['dnk'], ['dnk'], [])
 
+    A word of two letters that begins with a consonant is no stem (``ta`` in
+    ``tayoq``), but an abbreviation of two capitals is, before a suffix in small
+    letters (0.16.0).
+
+    >>> stems("PQda", {"pq"}), stems("ПҚнинг", {"pq"}), stems("pqda", {"pq"})
+    (['pq'], ['pq'], [])
+
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than
     :data:`MAX_WORD` characters is a form of itself only.
@@ -568,11 +628,11 @@ def stems(word: str, words, *, derived: bool = False) -> list:
     key = _checked(word, "word")
     if isinstance(words, str) or not hasattr(words, "__contains__"):
         raise TypeError(f"words must be a collection of words, not {type(words).__name__}")
-    spelt = _spelt(word, key)
-    out = [stem for _, stem in _heads(key, words, derived, spelt=spelt)]
+    spelt, two = _spelt(word, key), _two_capitals(word, key)
+    out = [stem for _, stem in _heads(key, words, derived, 0, spelt, two)]
     head, hyphen, particle = key.rpartition("-")
     if hyphen and particle in HYPHENATED:
-        out.extend(stem for _, stem in _heads(head, words, derived, spelt=spelt) if stem not in out)
+        out.extend(stem for _, stem in _heads(head, words, derived, 0, spelt, two) if stem not in out)
     return out
 
 

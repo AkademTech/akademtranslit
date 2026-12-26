@@ -11,6 +11,7 @@ graft evaluation/lexicon-review-2026-12
 graft evaluation/places-2026-12
 graft evaluation/loanwords-2026-12
 graft evaluation/names-2026-12
+graft evaluation/abbreviations-2026-12
 graft evaluation/misspellings-2026-12
 graft evaluation/russian-2026-12
 graft evaluation/english-2026-12

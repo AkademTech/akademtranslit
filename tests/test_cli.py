@@ -247,14 +247,20 @@ def test_report(run, sample):
         "words: 8\n"
         "changed: 5\n"
         "protected: 1\n"
-        "round trip: no\n"
+        "round trip: yes\n"
         f"rules: {RULES_VERSION}\n"
-        "to check: 3\n"
+        "to check: 2\n"
         f"{sample}:2:18: separator: Isʼhoq -> Ishoq\n"
-        f"{sample}:2:28: round-trip: MChJning -> MCHJning\n"
         f"{sample}:3:1: mark-form: ma'no -> maʼno\n",
         "",
     )
+
+
+def test_report_of_a_word_that_does_not_come_back(run):
+    # MChJ does since 0.16.0; AQSh is not in the list.
+    code, out, _ = run(["report"], "MChJning va AQShda".encode("utf-8"))
+    assert code == 1
+    assert "round trip: no\n" in out and out.endswith("to check: 1\n<stdin>:1:13: round-trip: AQShda -> AQSHda\n")
 
 
 def test_report_with_only_separators_to_check_is_fine(run):
@@ -276,7 +282,7 @@ def test_report_json(run, sample):
     assert code == 1
     assert list(report) == ["words", "changed", "protected", "round_trip", "rules_version", "check", "result"]
     assert [(f["line"], f["column"], f["code"]) for f in report["check"]] == [
-        (2, 18, "separator"), (2, 28, "round-trip"), (3, 1, "mark-form")
+        (2, 18, "separator"), (3, 1, "mark-form")
     ]
     assert report["result"] == "Özbekiston Respublikasi\nToşkent şahri, Ishoq va MÇJning\nmaʼno https://shahar.uz\n"
 

@@ -685,10 +685,12 @@ def test_irregular_case_is_copied_letter_by_letter_when_the_length_is_kept():
 
 
 def test_known_limitation_cyrillic_and_2026_abbreviations_come_out_all_caps():
-    """МЧЖ and MÇJ have one letter for Ch; 1995 writes MChJ, but nothing in the
-    letters says so (see the README)."""
-    assert convert("МЧЖ", source=CYRILLIC, target=LATIN_1995) == "MCHJ"
-    assert convert("MÇJ", source=LATIN_2026, target=LATIN_1995) == "MCHJ"
+    """АҚШ and AQŞ have one letter for Sh; 1995 writes AQSh, but nothing in the
+    letters says so (see the README). МЧЖ is in the list of 0.16.0."""
+    assert convert("АҚШ", source=CYRILLIC, target=LATIN_1995) == "AQSH"
+    assert convert("AQŞ", source=LATIN_2026, target=LATIN_1995) == "AQSH"
+    assert convert("МЧЖ", source=CYRILLIC, target=LATIN_1995) == "MChJ"
+    assert convert("MÇJ", source=LATIN_2026, target=LATIN_1995) == "MChJ"
 
 
 # The golden inputs for case units, numbers with a suffix and Uzbek
@@ -702,7 +704,7 @@ CASE_UNIT_INPUTS = {
     "c1170": ("ТошДУ ва ЎзМУ", "cyrillic", None, "ToshDU va OʻzMU", "ToşDU va ÖzMU", "ToshDU va OzMU"),
     "c1171": ("OʻzMU talabasi", "latin_1995", "ЎзМУ талабаси", None, "ÖzMU talabasi", "OzMU talabasi"),
     "c1172": ("ChatGPT, PhD, AkademID", "mixed", None, None, None, None),
-    "c1173": ("MÇJ va AQŞ", "latin_2026", "МЧЖ ва АҚШ", "MCHJ va AQSH", None, "MCHJ va AQSH"),
+    "c1173": ("MÇJ va AQŞ", "latin_2026", "МЧЖ ва АҚШ", "MChJ va AQSH", None, "MChJ va AQSH"),  # MCHJ before 0.16.0
     "c1174": ("Тошкент ŞAHAR", "mixed", "Тошкент ШАҲАР", "Toshkent SHAHAR", "Toşkent ŞAHAR", "Toshkent SHAHAR"),
     "c1175": ("ShAHAR", "latin_1995", "ШАҲАР", None, "ŞAHAR", None),
 }
@@ -757,10 +759,11 @@ def test_an_abbreviation_with_a_suffix_keeps_its_case(latin_1995, latin_2026, cy
 @pytest.mark.parametrize(
     "cyrillic,latin_2026,latin_1995",
     [
-        # AQSHda and MCHJning: the known limitation of МЧЖ and MÇJ, which have
-        # one letter for Ch; the official 1995 spelling is AQShda, MChJning.
+        # AQSHda: the known limitation of АҚШ and AQŞ, which have one letter
+        # for Sh; the official 1995 spelling is AQShda. MChJ is in the list of
+        # 0.16.0.
         ("АҚШда", "AQŞda", "AQSHda"),
-        ("МЧЖнинг", "MÇJning", "MCHJning"),
+        ("МЧЖнинг", "MÇJning", "MChJning"),
     ],
 )
 def test_a_cyrillic_abbreviation_with_a_suffix(cyrillic, latin_2026, latin_1995):
@@ -922,7 +925,7 @@ SUFFIX_AUTO_HOMOGLYPH_INPUTS = {
 # (to_cyrillic, to_latin_1995, to_latin_2026); None is the text itself.
 SUFFIX_AUTO_HOMOGLYPH_CONVERSIONS = {
     "c1176": ("АҚШда ва МЧЖнинг", None, "AQŞda va MÇJning"),
-    "c1177": (None, "AQSHda va MCHJning", "AQŞda va MÇJning"),
+    "c1177": (None, "AQSHda va MChJning", "AQŞda va MÇJning"),
     "c1178": ("ТошДУга, СамДУда", None, "ToşDUga, SamDUda"),
     "c1179": ("ТерШ", None, "TerŞ"),
 }

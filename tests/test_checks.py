@@ -255,12 +255,14 @@ REPORTS = [
         "Ishoq va ashob",
     ),
     ("Toşkent va Toshkent", 3, 1, 0, False, [(0, 7, "latin-2026-word", "Toshkent")], "Toşkent va Toşkent"),
-    # A known limitation (README): MChJ and AQSh come back all capitals.
+    # A known limitation (README): AQSh comes back all capitals. MChJ does not
+    # since 0.16.0, and MCHJ comes back as MChJ.
     (
         "MChJning va AQSh", 3, 2, 0, False,
-        [(0, 8, "round-trip", "MCHJning"), (12, 16, "round-trip", "AQSH")],
+        [(12, 16, "round-trip", "AQSH")],
         "MÇJning va AQŞ",
     ),
+    ("MCHJning", 1, 1, 0, False, [(0, 8, "round-trip", "MChJning")], "MÇJning"),
     ("ma'no https://shahar.uz", 1, 0, 1, True, [(0, 5, "mark-form", "maʼno")], "maʼno https://shahar.uz"),
     ("", 0, 0, 0, True, [], ""),
 ]

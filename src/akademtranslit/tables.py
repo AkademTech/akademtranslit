@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.9"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.10"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -344,6 +344,11 @@ HOMOGLYPHS = (
 # Cyrillic form is also in wide use is not in it and is converted by the
 # rules (SMS SIM ATM POS ISO LED QR IP IT TV ID PIN), and so are the Uzbek
 # ones (MCHJ BMT OTM).
+#
+# BYD is no technical abbreviation. In Latin text it is mostly the make of
+# cars, which Cyrillic text writes in Latin too (BYD автомобили); that it is
+# also the Latin of БЮД (bojxona yuk deklaratsiyasi) is rarer. So it stays as
+# it is, and БЮД is BYUD by the rules, both ways (0.16.0).
 
 #: The abbreviations that conversion keeps as they are (0.12.0), in capitals
 #: only: ``PDF``, not ``pdf`` or ``Pdf``. What follows one in the same word is
@@ -359,6 +364,7 @@ TECHNICAL_ABBREVIATIONS = (
     "RAR", "EPUB",
     "ISBN", "ISSN", "DOI", "ORCID",
     "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+    "BYD",
 )
 
 #: The names that conversion keeps as they are (0.12.0), in this spelling only
@@ -369,6 +375,44 @@ TECHNICAL_ABBREVIATIONS = (
 TECHNICAL_NAMES = (
     "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
     "Bing",
+)
+
+# --- the abbreviations of Uzbek --------------------------------------------------
+#
+# An abbreviation has the first letters of its words, and each alphabet takes
+# them from its own spelling: yakka is якка, so YTT is ЯТТ, and yozish is
+# ёзиш, so FHDY is ФҲДЁ. Letter by letter they come out as ЙТТ and YATT.
+# The same with э (GES is ГЭС), тс (DTS is ДТС) and ц (PSR is ПЦР). Those are
+# data. The list is closed.
+
+#: The abbreviations whose letters the rules do not give (0.16.0):
+#: ``(latin_1995, cyrillic)``. The 2026 alphabet writes the Latin of 1995 with
+#: its own letters (``MÇJ``, ``ŞES``). Each is found in capitals only, as it is
+#: written here or all in capitals (``MChJ``, ``MCHJ``), alone or before a
+#: suffix (``YTTlar`` -> ``ЯТТлар``), in every direction and with
+#: ``lexicon=False`` too: :func:`akademtranslit.rules.uzbek_abbreviation`.
+#: ``normalize`` does not read the list. The rows of
+#: ``evaluation/abbreviations-2026-12/abbreviations.tsv``.
+UZBEK_ABBREVIATIONS = (
+    ("AES", "АЭС"), ("ATS", "АТС"), ("AYQSH", "АЁҚШ"), ("BSF", "БЦФ"), ("DTS", "ДТС"), ("DXX", "ДХХ"),
+    ("FES", "ФЭС"), ("FHDY", "ФҲДЁ"), ("GES", "ГЭС"), ("GRES", "ГРЭС"), ("GTES", "ГТЭС"),
+    ("IES", "ИЭС"), ("ITSI", "ИТСИ"), ("KBTEB", "КБТЭБ"), ("MAGATE", "МАГАТЭ"), ("MChJ", "МЧЖ"), ("MEI", "МЭИ"),
+    ("MEK", "МЭК"), ("MTS", "МТС"), ("MXX", "МХХ"), ("OKED", "ОКЭД"), ("PET", "ПЭТ"), ("PSR", "ПЦР"),
+    ("PTS", "ПТС"), ("QES", "ҚЭС"), ("QTEL", "ҚТЭЛ"), ("QYoSV", "ҚЙоСВ"), ("RSEM", "РСЭМ"), ("SES", "СЭС"),
+    ("SHES", "ШЭС"), ("SNiP", "СНиП"), ("TDYU", "ТДЮУ"), ("TEO", "ТЭО"), ("TEQQ", "ТЭҚҚ"), ("TES", "ТЭС"),
+    ("TETS", "ТЭЦ"), ("VED", "ВЭД"), ("XEB", "ХЭБ"), ("XEI", "ХЭИ"), ("YIDXP", "ЯИДХП"), ("YTT", "ЯТТ"),
+)
+
+#: The short words whose ``ts`` is ``ц`` in capitals too (0.16.0), in lowercase
+#: ``latin_1995``. In any other word of at most five capitals ``TS`` is ``ТС``,
+#: since it is most likely an abbreviation (``OITS``, ``RTS``):
+#: :func:`akademtranslit.rules.capitals_with_ts`. A word that begins with
+#: ``ts`` and has a vowel (``TSEX``) need not be here, nor one that the table of
+#: stems has (``PITSA``). The words of the lex.uz data and of the library's own
+#: lists, with some more of the kind.
+TS_SHORT_WORDS = (
+    "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "marts", "mets", "metso",
+    "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 )
 
 #: How the Russian names begin that :func:`akademtranslit.convert_name` writes
@@ -420,7 +464,8 @@ RUSSIAN_SOFT_NAMES = ("игор", "любов", "гогол", "равил", "ш�
 #: cyrillic)``, and for a name that ends in ``ь`` its Cyrillic before a suffix
 #: too, without it (``Marselga`` -> ``Марселга``). One in lowercase is found in
 #: any case; one with capitals only so, or all in capitals (``versal`` is
-#: another word, and the last of the list are first names). They are whole
+#: another word; the names after it, of 0.16.0, have ``т`` + ``с``, where the
+#: rules read ``ц``; and the last of the list are first names). They are whole
 #: names, alone or with Uzbek suffixes, not beginnings (``Mendeleyev``,
 #: ``Kazanova``). ``convert`` finds them with its table, and ``convert_name``
 #: always, in any case. The names of ``evaluation/names-2026-12/names.tsv``.
@@ -448,9 +493,12 @@ KNOWN_NAMES = (
     ("yaroslavl", "ярославль", "ярославл"), ("yeltsin", "ельцин"), ("yoxannesburg", "йоханнесбург"),
     ("zalsburg", "зальцбург"),
     ("Versal", "Версаль", "Версал"),
-    ("Adolf", "Адольф"), ("Albert", "Альберт"), ("Alfred", "Альфред"), ("Daniel", "Даниэль", "Даниэл"),
-    ("Elvira", "Эльвира"), ("Elza", "Эльза"), ("Gabriel", "Габриэль", "Габриэл"), ("Rudolf", "Рудольф"),
-    ("Valter", "Вальтер"), ("Vilgelm", "Вильгельм"),
+    ("Bratsk", "Братск"), ("Bratskiy", "Братский"), ("Getsbi", "Гэтсби"), ("Massachusets", "Массачусетс"),
+    ("Massachusetts", "Массачусетс"), ("Portsmut", "Портсмут"), ("Robertson", "Робертсон"), ("Uotson", "Уотсон"),
+    ("Vatson", "Ватсон"),
+    ("Adolf", "Адольф"), ("Albert", "Альберт"), ("Alfred", "Альфред"), ("Betsi", "Бетси"),
+    ("Daniel", "Даниэль", "Даниэл"), ("Elvira", "Эльвира"), ("Elza", "Эльза"), ("Gabriel", "Габриэль", "Габриэл"),
+    ("Rudolf", "Рудольф"), ("Valter", "Вальтер"), ("Vilgelm", "Вильгельм"),
 )
 
 #: The academic degrees that stay as they are beside a name (0.13.0):

@@ -11,7 +11,8 @@ import {
   O_FORM_WORD,
   wordClass,
 } from "./rules.js";
-import { cpLength, readOptions, requireString, typeName } from "./unicode.js";
+import { APOSTROPHE_VARIANTS } from "./tables.js";
+import { cpLength, isLowerText, isUpper, readOptions, requireString, typeName } from "./unicode.js";
 
 /** The longest word that is read, in characters. */
 export const MAX_WORD = 64;
@@ -103,7 +104,7 @@ MY iki>K
 EM di>DI kan>EN mish>EI mas>ES sa>EA
 EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
 EI @person lar>S
-ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E ki>E
+ES lik>GI lig>L di>DI kan>EK @was @person lar>S dir>E mi>E misan>E misiz>E ki>E
 EA m>E ng>E k>E ngiz>E lar>E
 CG giz>W
 CQ qiz>W
@@ -175,6 +176,11 @@ const NUMERALS = new Set([
 const NOUNS_IN_MOQ = new Set([
   "barmoq", "irmoq", "qamoq", "qaymoq", "qumoq", "salmoq", "tarmoq", "tomoq", "yamoq",
 ]);
+const MOQ_NOUNS = new Set([
+  "argʻumoq", "boshmoq", "chaqmoq", "ilmoq", "maymoq", "paxmoq", "qalmoq", "qarmoq", "quymoq",
+  "sirtmoq", "soʻqmoq", "toʻqmoq", "tumoq",
+]);
+const MOQ_NOUNS_END = ["barmoq", "qaymoq", "tomoq"];
 const DE_YE = new Set([
   "de", "ye",
 ]);
@@ -242,6 +248,8 @@ export const CLOSED = {
   KEEPS,
   KEEPS_END,
   KI_WORDS,
+  MOQ_NOUNS,
+  MOQ_NOUNS_END,
   MY_PRONOUNS,
   NOUNS_IN_MOQ,
   NUMERALS,
@@ -299,6 +307,19 @@ function speltEnd(word, key) {
   return key.startsWith(head) ? head.length : 0;
 }
 
+/** Where in ``key``, that of ``word``, an abbreviation of two capitals ends, before small letters only (PQda, GʻKda), or 0. */
+function twoCapitalsEnd(word, key) {
+  const chars = [...word.normalize("NFC")];
+  let at = 0;
+  for (let n = 0; n < 2; n += 1) {
+    if (at >= chars.length || !isUpper(chars[at])) return 0;
+    at += "OG".includes(chars[at]) && APOSTROPHE_VARIANTS.includes(chars[at + 1]) ? 2 : 1;
+  }
+  if (!isLowerText(chars.slice(at).join("").replaceAll("-", ""))) return 0;
+  const head = keyOf(chars.slice(0, at).join(""));
+  return key.startsWith(head) ? head.length : 0;
+}
+
 function letters(word) {
   let n = 0;
   for (const ch of word) if (!MARKS.has(ch)) n += 1;
@@ -322,9 +343,10 @@ function softens(head) {
   );
 }
 
-/** The suffixes of one word. What it has read it does not read again. ``spelt``: see speltEnd(). */
+/** The suffixes of one word. What it has read it does not read again. ``spelt``, ``two``: see speltEnd(), twoCapitalsEnd(). */
 class Reader {
-  constructor(word, states, spelt) {
+  constructor(word, states, spelt, two) {
+    this.two = two;
     this.word = word;
     this.states = states;
     this.spelt = spelt;
@@ -344,8 +366,11 @@ class Reader {
     return found;
   }
 
-  /** As reads(), without the memory: the first suffix after a word may have limits that depend on the word. */
-  follows(at, state, noPossessive = false, noCha = false) {
+  /**
+   * As reads(), without the memory: the first suffix after a word may have limits that depend on the word.
+   * ``without``: suffixes that the word does not take.
+   */
+  follows(at, state, noPossessive = false, without = []) {
     const { word } = this;
     const vowel = vowelAt(word, at);
     const before = word[at - 1];
@@ -360,7 +385,7 @@ class Reader {
         // DNK is read de-en-ka, and takes -ga; it is written with -ka too.
         const spelt = at === this.spelt && word[at] === "g";
         piece = ((before === "k" || before === "q") && !spelt ? before : "g") + piece.slice(1);
-      } else if (noCha && piece === "cha") {
+      } else if (without.includes(piece)) {
         continue;
       }
       if (word.startsWith(piece, at) && this.reads(at + piece.length, after)) return true;
@@ -369,18 +394,35 @@ class Reader {
   }
 }
 
-function isNoun(reader, head, at) {
+/** The suffixes of DERIVED that ``head`` does not take as they are written: boshlik, metallli, yozmoqli (0.16.0). */
+function notTaken(head, words) {
+  const out = [];
+  if (words.has(`${head}liq`) && !words.has(`${head}lik`)) out.push("lik", "lig");
+  if (head.endsWith("ll")) out.push("li");
+  if (head.endsWith(VERB)) {
+    const last = head.slice(head.lastIndexOf("-") + 1);
+    if (!NOUNS_IN_MOQ.has(last) && !MOQ_NOUNS.has(last) && !MOQ_NOUNS_END.some((end) => last.endsWith(end))) out.push("li");
+  }
+  return out;
+}
+
+function isNoun(reader, head, at, words, derived) {
   if (PRONOUNS.has(head)) return reader.reads(at, "U");
   const size = letters(head);
-  if (size < 2 || (size === 2 && !VOWELS.has(head[0]))) return false;
+  if (size < 2 || (size === 2 && !VOWELS.has(head[0]) && at !== reader.two)) return false;
   const { word } = reader;
   if (head.endsWith("ni") && word.startsWith("ng", at)) return false;
   if (head.endsWith("ll") && word.startsWith("ar", at) && reader.reads(at + 2, "P")) return true;
   if (head.endsWith("da") && word.startsWith("gi", at) && reader.reads(at, "D")) return true;
   for (const [names, state] of CLASSES) if (names.has(head) && reader.reads(at, state)) return true;
+  const without = size < CHA_LETTERS ? ["cha"] : [];
+  if (derived) {
+    if (head.endsWith("ll") && word[at] === "i" && reader.reads(at + 1, "N2")) return true; // metallilar
+    without.push(...notTaken(head, words));
+  }
   const last = head.at(-1);
   const noPossessive = DROPPED.has(head) || Y_WORDS.has(head) || ((last === "k" || last === "q") && softens(head));
-  return reader.follows(at, "N", noPossessive, size < CHA_LETTERS);
+  return reader.follows(at, "N", noPossessive, without);
 }
 
 function isVerb(reader, head, at) {
@@ -390,9 +432,9 @@ function isVerb(reader, head, at) {
 }
 
 /** The words of ``words`` that end at ``at`` in the word of ``reader``. */
-function stemsAt(reader, head, at, words) {
+function stemsAt(reader, head, at, words, derived) {
   const out = [];
-  if (words.has(head) && isNoun(reader, head, at)) out.push(head);
+  if (words.has(head) && isNoun(reader, head, at, words, derived)) out.push(head);
   const last = head.at(-1);
   if (last === "g" || (last === TURNED && head.at(-2) === "g")) {
     const whole = last === "g" ? `${head.slice(0, -1)}k` : `${head.slice(0, -2)}q`;
@@ -415,13 +457,13 @@ function stemsAt(reader, head, at, words) {
 }
 
 /** The words of ``words`` that ``word``, a key, is a form of: the longest first. */
-function headsOf(word, words, derived, spelt) {
+function headsOf(word, words, derived, spelt, two) {
   const found = words.has(word) ? [word] : [];
   if (cpLength(word) > MAX_WORD) return found;
-  const reader = new Reader(word, statesOf(derived), spelt);
+  const reader = new Reader(word, statesOf(derived), spelt, two);
   const bitta = word.startsWith(BITTA) && words.has("bir") && reader.reads(5, "2");
   for (let at = word.length - 1; at > 0; at -= 1) {
-    if (!MARKS.has(word[at])) found.push(...stemsAt(reader, word.slice(0, at), at, words));
+    if (!MARKS.has(word[at])) found.push(...stemsAt(reader, word.slice(0, at), at, words, derived));
     if (at === 5 && bitta) found.push("bir");
   }
   if (bitta && word.length === 5) found.push("bir");
@@ -439,9 +481,10 @@ function checkedWords(words) {
 function find(word, words, derived) {
   const key = keyOf(word);
   const spelt = speltEnd(word, key);
-  const out = headsOf(key, words, derived, spelt);
+  const two = twoCapitalsEnd(word, key);
+  const out = headsOf(key, words, derived, spelt, two);
   const at = key.lastIndexOf("-");
-  if (at >= 0 && HYPHENATED.includes(key.slice(at + 1))) out.push(...headsOf(key.slice(0, at), words, derived, spelt));
+  if (at >= 0 && HYPHENATED.includes(key.slice(at + 1))) out.push(...headsOf(key.slice(0, at), words, derived, spelt, two));
   return [...new Set(out)];
 }
 

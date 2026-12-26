@@ -58,6 +58,7 @@ from .rules import (
     _words,
     apply_case,
     canonicalize_marks,
+    capitals_with_ts,
     convert_cyrillic_word,
     cyrillic_word_to_latin_1995,
     dates,
@@ -79,8 +80,11 @@ from .rules import (
     name_soft_sign,
     name_word_to_cyrillic,
     name_words,
+    numeral_abbreviation,
     roman_numeral_suffix,
     technical_abbreviation,
+    uzbek_abbreviation,
+    without_suffix_mark,
     word_class,
 )
 from .scripts import _folded, fold_homoglyphs, homoglyph_spans, script_spans
@@ -115,7 +119,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 
 __all__ = [
     "Budget",
@@ -348,6 +352,11 @@ def _roman_numerals(piece: str, matches: list) -> set:
     cannot be told from a numeral (X – nomaʼlum, V – tezlik -> Х – номаълум,
     В – тезлик). Each word is looked at a fixed number of times, so this is
     linear in the length of the piece.
+
+    ``DXX`` and ``MXX`` are abbreviations (0.16.0), and are numerals only
+    before a word such as yil (:func:`~akademtranslit.rules.numeral_abbreviation`)
+    or in a series with a numeral that is none (DXX yil, DXIX–DXX; DXX va MXX
+    xodimlari -> ДХХ ва МХХ ходимлари).
     """
     count = len(matches)
 
@@ -364,7 +373,7 @@ def _roman_numerals(piece: str, matches: list) -> set:
     def alone(i: int) -> bool:
         word = matches[i].group()
         if len(word) != 1:
-            return is_roman_numeral(word, after(i))
+            return is_roman_numeral(word, after(i)) and not numeral_abbreviation(word, following(i))
         before = matches[i - 1].group() if i > 0 and between(i - 1, i) in _ONE_SPACE else ""
         return is_roman_numeral(word, after(i), before, following(i))
 
@@ -398,7 +407,9 @@ def _roman_numerals(piece: str, matches: list) -> set:
             if alone(i):
                 kept.add(i)
         elif _names_a_letter(following(series[-1])):
-            kept.update(k for k in series if len(matches[k].group()) > 1)
+            kept.update(
+                k for k in series if len(matches[k].group()) > 1 and not numeral_abbreviation(matches[k].group())
+            )
         elif any(alone(k) for k in series):
             kept.update(series)
         i = series[-1] + 1
@@ -903,6 +914,12 @@ def _convert_text(
             if suffix and not _foreign(suffix, script):
                 suffix = map_word(suffix, transforms[script])
             return kept + suffix, False
+        # YTT, and YTTlar: the table has the abbreviation, the suffix is
+        # converted (0.16.0). DXX may be a numeral: DXX yil.
+        listed = None if numeral else uzbek_abbreviation(word, script, target)
+        if listed is not None and not _foreign(word, script):
+            abbreviation, suffix = listed
+            return abbreviation + (map_word(suffix, transforms[script]) if suffix else ""), False
         if (script == CYRILLIC) != to_cyrillic:
             # The e of е-илова, e-ilova, read in the other script (0.4.0).
             lone_e = (E_PREFIX_TO_LATIN if script == CYRILLIC else E_PREFIX_TO_CYRILLIC).get(word)
@@ -921,7 +938,11 @@ def _convert_text(
                 return suffixed[0] + map_word(suffixed[1], transforms[script]), False
             if _foreign(word, script):
                 return word, False
-            return month_soft_sign(word, map_word(word, transforms[script])), True
+            # Any other abbreviation (0.16.0): AQSh'ga has no mark in
+            # Cyrillic, and the TS of RTS is ТС.
+            word = without_suffix_mark(word, script)
+            converted = capitals_with_ts(word, map_word(word, transforms[script]), script, table)
+            return month_soft_sign(word, converted), True
         if _foreign(word, script):
             # A word with c, w or another letter Uzbek does not have, read
             # as Latin, is not Uzbek (0.5.0); nor, read from latin_1995, one
@@ -1005,8 +1026,12 @@ def _convert_text(
             if _detailed.foreign_letter(word):
                 reasons.add(_detailed.FOREIGN_LETTER_C_W)
             if to_cyrillic and ruled:
+                word = without_suffix_mark(word, script)
                 more, alternatives = to_cyrillic_notes(word, script, table)
                 reasons |= more
+                if _detailed.TS_SPLIT in more:
+                    # The other form of РТС, which capitals_with_ts wrote, is РЦ (0.16.0).
+                    alternatives = [_other_reading(word, script), *alternatives]
         elif not to_cyrillic and _detailed.soft_sign_lost(word):
             reasons.add(_detailed.SOFT_SIGN_LOST)
         return reasons, alternatives

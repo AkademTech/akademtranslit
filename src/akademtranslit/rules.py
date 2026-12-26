@@ -27,8 +27,9 @@ Seven positional rules are implemented:
     The Latin -> Cyrillic side of the same letter. ``ts`` is ц in loanwords
     (operatsiya -> операция, leykotsit -> лейкоцит) but т + с where a stem
     ending in t meets an Uzbek suffix beginning with s (ketsa -> кетса,
-    hayotsiz -> ҳаётсиз, otsimon -> отсимон, rahatsizlantiradi ->
-    раҳатсизлантиради), and т + ш where the s opens the ``sh`` digraph
+    ketsaydi -> кетсайди, yigitsan -> йигитсан, hayotsiz -> ҳаётсиз, otsimon
+    -> отсимон, rahatsizlantiradi -> раҳатсизлантиради, avtomatsoz ->
+    автоматсоз), and т + ш where the s opens the ``sh`` digraph
     (adabiyotshunos -> адабиётшунос). Decided from the shape of the whole word
     and a short list of loanwords; :func:`_ts_splits` lists the checks in
     order.
@@ -114,6 +115,7 @@ from .tables import (
     CYRILLIC_TO_LATIN_1995,
     CYRILLIC_VOWELS,
     DEGREES,
+    LATIN_1995,
     LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
     LATIN_1995_TO_CYRILLIC,
@@ -130,8 +132,10 @@ from .tables import (
     TECHNICAL_ABBREVIATIONS,
     TECHNICAL_NAMES,
     TS_LOANWORD_STEMS,
+    TS_SHORT_WORDS,
     TURNED_COMMA,
     TUTUQ,
+    UZBEK_ABBREVIATIONS,
 )
 
 # --- tokenisation ------------------------------------------------------------
@@ -846,27 +850,57 @@ _TS_FOLLOWERS = (
     "gina", "kina", "yu", "u", "ku", "yoq", "mikan",  # particles that close a verb form
 )
 
-# siz (-less) and simon (-like) make words that take the suffixes of a noun
-# -- -lik or the plural, a possessive, a case, a particle, each if it is
-# there (harakatsizliklari, otsimonlar) -- and verbs with lan and lash, with
-# a causative, a passive, a negative and an ending, each if it is there
-# (rahatsizlantiradi, zararsizlantirilmagan, qadrsizlanishi): 0.4.1. Each
-# suffix in its place, so natsizm, mozaitsizm (m) and pretsizion (ion) stay
-# ц.
+# The suffixes of a noun, each in its place and each if it is there: -roq,
+# -lik, -gina, the plural, a possessive, -niki, a case; and then a person or a
+# particle. -ka comes after -lik only: glyantsirovka is no form of -sirov.
+_TS_NOUN = (
+    "(?:roq(?:qa)?)?(?:lik(?:ka(?:cha)?)?|lig(?=i))?(?:gina|kina)?(?:lar)?(?:i|im|ing|imiz|ingiz)?"
+    "(?:niki)?(?:ning|ni|ga|da|dan|dagi|gacha|cha|chalik|dek|day)?"
+)
+_TS_PERSON = "(?:man|san|miz|siz(?:lar)?|dir(?:lar)?|mi|chi|gina|kina)?"
+
+# siz (-less), simon (-like) and, since 0.16.0, soz (-maker: avtomatsoz,
+# vertolyotsozlik) and sifat (-natured: itsifat) make words that take the
+# suffixes of a noun (harakatsizliklari, otsimonlar) -- and verbs with lan and
+# lash, with a causative, a passive, a negative and an ending, each if it is
+# there (rahatsizlantiradi, zararsizlantirilmagan, qadrsizlanishi): 0.4.1.
+# Each suffix in its place, so natsizm, mozaitsizm (m) and pretsizion (ion)
+# stay ц.
 _TS_ADJECTIVE = (
-    "(?:siz|simon)"
+    "(?:siz|simon|soz|sifat(?:li)?)"
     "(?:(?:lan|lash)(?:tir)?(?:il)?(?:ma)?"
     "(?:ish|uv(?:chi)?|gan|gach|ib|adi(?:gan)?|a(?:man|san|miz|siz)|di(?:m|ng|k|ngiz)?"
-    "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?"
-    "(?:lik(?:lar)?|lig(?=i)|lar)?"
-    "(?:i|im|ing|imiz|ingiz)?"
-    "(?:ning|ni|ga|ka|da|dan|dagi|gacha|cha|dek|day)?"
-    "(?:man|san|miz|siz|dir(?:lar)?|mi|chi|gina)?"
+    "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?" + _TS_NOUN + _TS_PERSON
+)
+
+# sira makes a verb of a noun (yotsiramoq, qimmatsiradi): a voice, a negative,
+# a joined verb (-ver, -ol), the ending of a form, the suffixes of a noun, the
+# past, a person and a particle, each if it is there; its noun of action is
+# sirov (yotsirov, yotsirovchi): 0.16.0.
+_TS_VERB = (
+    "sira(?:t(?:tir)?|sh(?:tir)?|n(?:tir)?|l(?:tir)?)?(?:il|ish)?(?:ma)?(?:a?y(?:ver|ol)(?:ma)?)?"
+    "(?:moq(?:da|chi|qa)?|mogʻ(?=i)|i?b|a?y(?:otgan|otib|otir|ap|lik|in|ajak|digan)?|a(?:digan|jak)?"
+    "|gan|gach|gin|gun|gudek|gulik|gali|gay|gʻ?usi|sa|sin|i?sh|a?r|mas|i?ng(?:iz)?|uv(?:chi(?:si)?)?)?" + _TS_NOUN +
+    "(?:y?di|ti|a?kan)?(?:m|ng|k|ngiz|man|san|miz|siz|dir)?(?:lar)?(?:mi|chi|gina|ki|mikan|midi|yoq|oq)?"
+    "|sirov(?:chi(?:si)?)?" + _TS_NOUN + _TS_PERSON
+)
+
+# The conditional with its persons and its past (aytsaydim, ketsamdi,
+# aytsalaringiz), the person -san of a noun (yigitsan, doʻstsanlar), and the
+# imperative with its past (ketsindi), then particles, any number of them
+# (ketsinki, hayotsanki, ketsayam): 0.16.0. Not in _TS_SUFFIXES: a case or
+# -lik, which may follow those, does not follow these. A run of particles can
+# be read in one way only, so a match takes linear time.
+_TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq"
+_TS_FORMS = (
+    "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)"
+    "(?:y?am|" + _TS_PARTICLES + ")*"
+    "|sin(?:lar)?(?:di|ikin)?(?:am|" + _TS_PARTICLES + ")*"
 )
 
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
-    "|" + _TS_ADJECTIVE
+    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB
 )
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
@@ -897,13 +931,18 @@ def _ts_splits(word: str, i: int) -> bool:
           would also take kontaktsiz and effektsiz, which are т + с.
        d. A stem from :data:`~akademtranslit.tables.TS_LOANWORD_STEMS`, the
           ``-ица`` nouns (tablitsa, teplitsalar).
+       e. ``patsan``, which would be pat + -san, and ``-meditsina`` and
+          ``vaktsina``, whose possessive would be -sin and the particle -am
+          (meditsinam, my medicine; 0.16.0). patsiz and ketsinam are т + с.
 
     4. The s opens an Uzbek suffix and everything after it is suffixes: т + с
-       (ketsa, ketsinmi, hayotsizlik). Starting with the right letters is not
-       enough -- meditsina and natsizm stay ц. After ``siz`` and ``simon``
-       the suffixes of a noun and of a verb made with ``lan`` or ``lash``
-       follow, each in its place (otsimonlar, harakatsizliklari,
-       rahatsizlantiradi; 0.4.1).
+       (ketsa, ketsinmi, hayotsizlik; since 0.16.0 ketsaydi, ketsinki and
+       yigitsan too). Starting with the right letters is not enough --
+       meditsina and natsizm stay ц. After ``siz`` and ``simon`` the suffixes
+       of a noun and of a verb made with ``lan`` or ``lash`` follow, each in
+       its place (otsimonlar, harakatsizliklari, rahatsizlantiradi; 0.4.1),
+       and so after ``soz`` and ``sifat`` (avtomatsozlik, itsifat); after
+       ``sira``, those of a verb (yotsiradi, qimmatsiraganlik; 0.16.0).
     5. Otherwise ц, the table's reading (leykotsit, protsent, litsey).
     """
     rest = word[i + 1:]
@@ -924,6 +963,10 @@ def _ts_splits(word: str, i: int) -> bool:
     if word[:i] == "ak":
         return False
     if word[:i + 2] in TS_LOANWORD_STEMS:
+        return False
+    if word[:i] == "pa" and word.startswith("an", i + 2):
+        return False
+    if word.startswith("ina", i + 2) and word.endswith(("medi", "vak"), 0, i):
         return False
     return _TS_SUFFIX_RE.fullmatch(rest) is not None
 
@@ -1646,6 +1689,166 @@ def _name_and_suffix(m, script: str):
     if suffix and not (suffix.islower() and _is_suffix(suffix, script)):
         return None
     return _with_marks(kept, marks), suffix
+
+
+# --- the abbreviations of Uzbek (0.16.0) --------------------------------------------
+
+
+def _abbreviation_forms() -> dict:
+    """Orthography -> an abbreviation of
+    :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS` as it writes it -> the
+    same in every orthography. The forms of the list come before the ones all
+    in capitals: ``МЧЖ`` is ``MChJ``, not ``MCHJ``."""
+    out: dict = {CYRILLIC: {}, LATIN_1995: {}, LATIN_2026: {}}
+    for case in (str, str.upper):
+        for latin, cyrillic in UZBEK_ABBREVIATIONS:
+            forms = {
+                CYRILLIC: case(cyrillic),
+                LATIN_1995: case(latin),
+                LATIN_2026: case(map_word(latin, latin_1995_word_to_2026)),
+            }
+            for script, form in forms.items():
+                out[script].setdefault(form, forms)
+    return out
+
+
+_UZBEK = _abbreviation_forms()
+_UZBEK_RE = {
+    script: re.compile("(" + _any_of(forms) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
+    for script, forms in _UZBEK.items()
+}
+
+# The abbreviations that are Roman numerals by their letters (DXX, MXX), and
+# how the words begin that make them numerals: the year 520, not the service.
+# A bölim or a guruh of 520 is less likely than one of the service, so the
+# words of _ROMAN_COUNTED are not all here.
+_NUMERAL_ABBREVIATIONS = frozenset(
+    form for script in (LATIN_1995, LATIN_2026) for form in _UZBEK[script] if _ROMAN_NUMERAL_RE.fullmatch(form)
+)
+_ROMAN_YEARS = ("yil", "asr", "bob", "jild", "tom")
+
+
+def numeral_abbreviation(word: str, following: str = "") -> bool:
+    """True if ``word``, a Roman numeral by its letters, is an abbreviation of
+    :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS` (``DXX``, ``MXX``) and
+    ``following``, the word after it, does not say that it is a number: that
+    word does not begin, in any case, with ``yil``, ``asr``, ``bob``, ``jild``
+    or ``tom`` (``DXX yil``; 0.16.0)."""
+    return word in _NUMERAL_ABBREVIATIONS and not following.lower().startswith(_ROMAN_YEARS)
+
+
+def uzbek_abbreviation(word: str, source: str, target: str):
+    """``(converted, suffix)`` when ``word``, read in ``source``, is one of
+    :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS`, alone or with a suffix
+    after it: the abbreviation as ``target`` writes it, and the suffix, which
+    the rules convert; ``None`` otherwise, and when the two orthographies are
+    the same (0.16.0).
+
+    ``YTT`` -> ``ЯТТ`` and back, ``MÇJ`` -> ``МЧЖ``, ``МЧЖ`` -> ``MChJ``. The
+    abbreviation is in capitals, as the list writes it or all in capitals
+    (``MCHJ``); ``ytt`` and ``Ytt`` are words. The suffix is
+
+    * any lowercase letters (``YTTlar``, ``ДХХнинг``), but for an ``h`` after
+      ``S`` or ``C``, which is a part of the letter before it; or
+    * capitals that :data:`STEM_SUFFIXES` matches whole, in a heading in
+      capitals (``YTTLAR``). The abbreviation is then all in capitals too:
+      ``МЧЖЛАР`` -> ``MCHJLAR``.
+
+    A mark before the suffix is dropped in Cyrillic, which has none there
+    (``MChJʼning`` -> ``МЧЖнинг``), and stays in Latin.
+    """
+    if source == target or not word[:2].isupper():
+        return None
+    m = _UZBEK_RE[source].fullmatch(word)
+    if m is None:
+        return None
+    found, marks, suffix = m.groups()
+    converted = _UZBEK[source][found][target]
+    if suffix.isupper():
+        if not found.isupper() or not _is_suffix(suffix, source):
+            return None
+        converted = converted.upper()
+    elif suffix:
+        if not suffix.islower() or (suffix[0] == "h" and found[-1] in "SC"):
+            return None
+    elif marks:
+        return None
+    if marks and target != CYRILLIC:
+        converted = _with_marks(converted, marks)
+        if target == LATIN_2026:
+            converted = converted.replace(TURNED_COMMA, TUTUQ)
+    return converted, suffix
+
+
+def without_suffix_mark(word: str, script: str) -> str:
+    """``word``, read as Latin in ``script``, without the mark that joins an
+    Uzbek suffix in lowercase to an abbreviation: ``AQSh'ga`` -> ``AQShga``,
+    ``BMTʼning`` -> ``BMTning`` (0.16.0). Cyrillic writes no mark there, and as
+    a letter it would be ``ъ``.
+
+    The abbreviation ends in two capitals or more (``OʻzMU'ga``). The mark
+    stays after ``O`` and ``G``, where it is a part of the letter; after a
+    Roman numeral; and before anything that is not a suffix (``MAʼno``)."""
+    if _MARKS.isdisjoint(word) or word.islower():
+        return word
+    at = len(word)
+    while at and not word[at - 1].isupper():
+        at -= 1
+    if at and word[at - 1] in "SC" and word[at:at + 1] == "h":
+        at += 1
+    end = at
+    while end < len(word) and word[end] in _MARKS:
+        end += 1
+    head, suffix = word[:at], word[end:]
+    if not at or end == at or not suffix.islower() or head[-1] in "oOgG":
+        return word
+    if not _case_mask(head).replace(_NO_CASE, "").endswith(_UPPER * 2) or is_roman_numeral(head):
+        return word
+    # -ka after a K and -qa after a Q; -dagi before the suffixes of a noun.
+    lower = canonicalize_marks(suffix)
+    if lower[0] in "kq" and lower[0] == head[-1].lower():
+        lower = "g" + lower[1:]
+    before, dagi, after = lower.partition("dagi")
+    if _is_suffix(lower, script) or (dagi and _is_suffix(before + dagi, script) and _is_suffix(after, script)):
+        return head + suffix
+    return word
+
+
+#: The letters that a word in capitals may have for its ``TS`` to be ``ТС``
+#: (:func:`capitals_with_ts`): ``oʻ gʻ sh ch`` are one each.
+MAX_CAPITALS_WITH_TS = 5
+_LETTERS_1995_RE = re.compile(f"[og]{TURNED_COMMA}|[sc]h|[^{TURNED_COMMA}{TUTUQ}]", re.DOTALL)
+
+
+def capitals_with_ts(word: str, cyrillic: str, script: str, lexicon=None) -> str:
+    """``cyrillic``, what the rules and ``lexicon`` write for the Latin
+    ``word``, with ``ТС`` for ``Ц`` when the word is most likely an
+    abbreviation (0.16.0): ``OITS`` -> ``ОИТС``, ``RTSga`` -> ``РТСга``.
+
+    That is a word all in capitals, or its capitals before a suffix in
+    lowercase, of at most :data:`MAX_CAPITALS_WITH_TS` letters. It is not when
+    it is one of :data:`~akademtranslit.tables.TS_SHORT_WORDS` (``BLITS``) or a
+    stem of ``lexicon``; nor when it begins with ``TS`` and has a vowel
+    (``TSEX``, ``TSIRK``). So in a heading in capitals ``LITSEY`` and
+    ``KONSTITUTSIYA`` are as before, being longer. Known limits: a longer
+    abbreviation (``RTSLAR``), and a short name that is not in the lists."""
+    if "TS" not in word or "Ц" not in cyrillic:
+        return cyrillic
+    mask = _case_mask(word)
+    starts = _unit_starts(mask)
+    end = starts[1] if len(starts) == 2 else len(word)
+    if len(starts) > 2 or _LOWER in mask[:end]:
+        return cyrillic
+    lower = canonicalize_marks(word[:end].lower())
+    if script == LATIN_2026:
+        lower = latin_2026_word_to_1995(lower)
+    if len(_LETTERS_1995_RE.findall(lower)) > MAX_CAPITALS_WITH_TS or lower in TS_SHORT_WORDS:
+        return cyrillic
+    if lexicon is not None and lexicon.get(lower) is not None:
+        return cyrillic
+    if lower.startswith("ts") and not LATIN_VOWELS.isdisjoint(lower):
+        return cyrillic
+    return cyrillic.replace("Ц", "ТС")
 
 
 # A Roman numeral as roman_numeral_suffix reads it, and the letters after it.

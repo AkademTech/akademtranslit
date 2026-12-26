@@ -79,7 +79,13 @@ module imports it. `tests/test_privacy.py` pins both.
   quotes and each quote on its own (`_russian`: the Cyrillic words of
   `rules._words`, `detection._UZBEK_LETTERS` and `_RUSSIAN_LETTERS`,
   `RUSSIAN_FUNCTION_WORDS`), and gives the Russian ones without the spaces
-  around them. `convert(..., skip_russian=True)` cuts them out of the
+  around them. Where `щ` or `ы` is the only sign, the Uzbek words are counted
+  against the function words (0.16.0; `_uzbek_word`: `UZBEK_WORDS`, a list, and
+  `UZBEK_ENDINGS`, one regular expression that the port has too). Both leave out
+  what Russian has as well: a Russian passage must not be lost to a word such as
+  `бор`, or to `найди`, which ends like `келди`. The whole sentence is then
+  converted: a span of the one Russian word would leave a word in Cyrillic in the
+  middle of Latin text. `convert(..., skip_russian=True)` cuts them out of the
   unprotected pieces (`_without_passages`, kind `russian`) when the source
   is Cyrillic or `auto`; such a piece comes out as it is, as a protected
   one, and is not read by `_auto_sources`. A module of its own because
@@ -189,6 +195,10 @@ module imports it. `tests/test_privacy.py` pins both.
   to, since `emoq` has five forms and no others. `_spelt` looks for a
   capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
   abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
+  `_not_taken` (0.16.0) gives the suffixes of `DERIVED` that a noun does not take as
+  they are written: `-lik` if the list has the word in `-liq` and not in `-lik`, `-li`
+  after `ll`, and `-li` after the `-moq` of a verb, where `MOQ_NOUNS` are the nouns
+  in `-moq`. Only with `derived=True`: the default grammar has none of them.
   The port has the same text, and a test compares the two. What only some
   words take is a closed class, a set or a dict beside the grammar. `_heads`
   goes over the places
@@ -198,8 +208,12 @@ module imports it. `tests/test_privacy.py` pins both.
   the length of the word; `MAX_WORD`). It uses `rules` (`word_class` and the
   conversions of one word) and `unicodedata`. `WordList.known` does not use
   it: without the derived suffixes it mended fewer slips in the measurement
-  of 0.12.0, and with them it would know more misspelt words.
-  `tools/evaluate_forms.py` measures it.
+  of 0.12.0, and with them it would know more misspelt words. Its own list of
+  suffixes has `-ga` and not `-ka`, so it reads `DNKka` by a rule for a capital
+  `K` or `Q` (`_SPELT_KA_RE`, 0.16.0). `_two_capitals` lets an abbreviation of two
+  letters take a suffix, which no other short word does; `WordList.known` asks it
+  too (`_after_two_capitals`), and then reads the suffix by its own list.
+  `tools/evaluate_forms.py` measures `forms.py`.
 - `hyphenation.py` (0.13.0; `js/src/hyphenation.js`) has `syllables` and
   `hyphenate`. `_sounds` reads a word of any orthography as letters of
   `latin_1995`, a tuple for each character (`ё` is `y` and `o`, `ь` nothing);
@@ -498,14 +512,20 @@ stems:
   `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
   prefixes `poli` and `mezo`. The misspelt loanwords (0.15.0),
   `evaluation/misspellings-2026-12/stems.tsv`, have the same columns and follow
-  them in the same step; `sezdi` there keeps `sezd` out of the verb. `--report` lists the lex.uz pairs that the
+  them in the same step; `sezdi` there keeps `sezd` out of the verb. In 19 rows of
+  0.16.0 (`otsoqol`, `sportsmen`) `_ts_splits` has no suffix to tell their т + с by.
+  `postsovetsk` has a row beside `postsovet`: a stem ends where a letter does, and
+  the rules read the `ts` of `postsovetskiy` as one. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
-place (`_TS_ADJECTIVE`), as т + с; `_ROMAN_COUNTED` has `tip`, `trimestr`,
-`davr`, `faza` and `juft`; `_TLDS` in `protect` has `int`. The table has a
+place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, the
+verbs in `-sira-`, `_TS_VERB`, and the endings of `-sa`, `-sin` and `-san` that
+`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan);
+`_ROMAN_COUNTED` has `tip`, `trimestr`, `davr`, `faza` and `juft`; `_TLDS` in
+`protect` has `int`. The table has a
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
 two more steps: a shorter stem in place of an entry that is it and suffixes,
 and the medical stems. The library reads the table as before.
@@ -559,6 +579,31 @@ In 0.5.0:
   `validate`'s suggestions (`checks._convert`), so `validate` is unchanged,
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
+
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 41 pairs,
+`latin_1995` and Cyrillic, written by hand from
+`evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
+`latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by
+orthography, as the list writes them and in capitals. `map_word` works on letter
+units in lowercase, where `YTT` and `ytt` are one, so the list is read before it, on
+the word as it is written, in the per-word function of `_convert_text` (`_word`):
+
+1. `technical_abbreviation`, as before;
+2. `uzbek_abbreviation`: the abbreviation from the list, and its suffix, which
+   `map_word` converts; not for a word that `_roman_numerals` kept (`DXX yil`), nor
+   for a foreign one. `numeral_abbreviation` tells `_roman_numerals` when `DXX` and
+   `MXX` are none;
+3. the lone `e-`, the Roman numerals and the foreign words, as before;
+4. to Cyrillic, `without_suffix_mark` takes out the mark before a suffix, and after
+   `map_word`, `capitals_with_ts` writes `ТС` for the `Ц` of a short word in capitals.
+   The table of stems has no part in the first three; here a stem of it (`TSEX`) keeps
+   its `Ц`, as do `tables.TS_SHORT_WORDS`.
+
+`convert_detailed` gives a word of the list no reason, as it gives none to a technical
+abbreviation; one with `ТС` by rule 4 is `ts-split`, with `Ц` as the other reading.
+`protect._is_token` lets the forms with a small letter through (`QYoSV`, `SNiP`).
+`normalize`, `sort_key`, `convert_name` and `spelling.py` do not go through `_word`, so
+nothing changes there.
 
 In 0.5.1, `protect` only: `_Terms.regex` begins with `_TERM_START`, which
 also refuses a term after a letter or digit and a mark (`sh` in `boʻsh`),
@@ -1019,7 +1064,9 @@ run and no install is needed.
   `test_changes_0_13_0.py` (0.13.0: `validate` on the capitals that lower
   case loses); `test_changes_0_14_0.py` (0.14.0: the loanwords of the table, and
   the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
-  and people).
+  and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of
+  Uzbek, the new stems, the misspellings that `derived=True` read, abbreviations
+  of two letters, and a Russian word in an Uzbek sentence).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
@@ -1137,7 +1184,8 @@ points whose canonical combining class is not 0 (`nfc_bounds`), both
 checked on every code point against `unicode-<version>.json`. The fixtures
 hold `convert_detailed` in full (`start`, `end`, `alternatives`, which the
 golden file leaves out) on every golden and trap input, and the 100
-sentences of `evaluation/russian-2026-12/` (`russian-<version>.json`).
+sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 335 of
+`one-word.tsv` there (`russian-<version>.json`).
 
 `englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:
 UTF-16 offsets inside, code points outside. The words and names it knows are

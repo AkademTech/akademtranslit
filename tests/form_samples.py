@@ -94,6 +94,7 @@ FORMS = [
     ("ekanligini", "emoq"), ("ekanliklari", "emoq"), ("ekani", "emoq"), ("ekanidan", "emoq"), ("emishlar", "emoq"),
     ("emassiz", "emoq"), ("emaslar", "emoq"), ("emasligi", "emoq"), ("emaslikning", "emoq"), ("emasdi", "emoq"),
     ("emasmidi", "emoq"), ("emaskan", "emoq"), ("emasdir", "emoq"), ("emasmi", "emoq"), ("esam", "emoq"), ("esangiz", "emoq"),
+    ("emasmisan", "emoq"), ("emasmisiz", "emoq"), ("emasmiz", "emoq"),
     ("emas-ku", "emoq"), ("esa-da", "emoq"),
     # an abbreviation that ends in K or Q, by the names of its letters and by its end
     ("DNKga", "dnk"), ("DNKka", "dnk"), ("DNKgacha", "dnk"), ("DNKkacha", "dnk"), ("DNKning", "dnk"), ("DNKlarga", "dnk"),
@@ -101,6 +102,8 @@ FORMS = [
     # with small letters in it, and with two characters for its first letters
     ("MJtKga", "mjtk"), ("MJtKka", "mjtk"), ("HEtKga", "hetk"), ("YuChQga", "yuchq"), ("ShNQga", "shnq"), ("OʻRQga", "oʻrq"),
     ("OʻRQqa", "oʻrq"), ("SOʻQga", "soʻq"),
+    # 0.16.0: of two letters
+    ("PQda", "pq"), ("PQga", "pq"), ("PQqa", "pq"), ("XKning", "xk"), ("JKda", "jk"), ("PQlarda", "pq"), ("PQda-chi", "pq"),
     # with the hyphen that the rules ask for
     ("boʻlsa-da", "boʻlmoq"),
 ]
@@ -114,6 +117,11 @@ DERIVED_FORMS = [
     ("tilshunoslik", "til"), ("kitobcha", "kitob"), ("gullagan", "gul"), ("tezlashtirish", "tez"),
     ("otlangan", "ot"), ("yozgich", "yozmoq"), ("oʻzgaruvchan", "oʻzgarmoq"), ("saylovchilik", "saylamoq"),
     ("tozalovchi", "toza"), ("onajon", "ona"), ("akajonim", "aka"),
+    # 0.16.0: beside three misspellings that are not read (OTHERS)
+    ("hurmatli", "hurmat"), ("hurmatsizligi", "hurmat"), ("asabiylik", "asabiy"), ("boshlik", "bosh"), ("otalikni", "ota"),
+    ("metallilar", "metall"), ("metallilik", "metall"), ("kristallsimon", "kristall"), ("istiqbollilarini", "istiqbol"),
+    ("tarmoqli", "tarmoq"), ("tomoqlilar", "tomoq"), ("ilmoqli", "ilmoq"), ("muzqaymoqli", "muzqaymoq"),
+    ("kaft-barmoqli", "kaft-barmoq"), ("yozmoqlik", "yozmoq"), ("yozishli", "yozmoq"),
 ]
 
 # Not forms, with derived=True either: another word that begins the same, or
@@ -146,4 +154,9 @@ OTHERS = [
     # -ga after k and q is for an abbreviation, which its last letter shows
     ("mjtkga", "mjtk"), ("Bankga", "bank"), ("Qoʻshiqga", "qoʻshiq"),
     ("dnkga", "dnk"), ("DNKGA", "dnk"), ("Dnkga", "dnk"), ("Tokga", "tok"), ("bankga", "bank"), ("DNKgi", "dnk"), ("DNKgadan", "dnk"),
+    # 0.16.0: a third l, and -li after the -moq of a verb
+    ("metallli", "metall"), ("metalllilar", "metall"), ("metallliligi", "metall"), ("yozmoqli", "yozmoq"),
+    ("koʻtarmoqlilar", "koʻtarmoq"), ("bermoqli", "bermoq"),
+    # two letters, but not two capitals and a suffix in small letters
+    ("pqda", "pq"), ("PQDA", "pq"), ("Pqda", "pq"), ("PQka", "pq"), ("Tayoq", "ta"),
 ]

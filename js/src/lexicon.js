@@ -23,7 +23,7 @@
 import { Lexicon } from "./rules.js";
 import { KNOWN_NAMES } from "./tables.js";
 
-/** The table made from lex.uz, the medical stems, the review and the loanwords (1846 stems). */
+/** The table made from lex.uz, the medical stems, the review and the loanwords (1874 stems). */
 export const lexicon = new Lexicon(
   `\
 abduksiya абдукция
@@ -151,6 +151,7 @@ audiyensiya аудиенция
 auksion аукцион
 auskultatsiya аускультация
 autoinfeksiya аутоинфекция
+autsayder аутсайдер
 autsors аутсорс
 autsorser аутсорсер
 autstaff аутстафф
@@ -191,6 +192,7 @@ bemol+ бемоль бемол
 benzaldegid бензальдегид
 benzolsulfonat бензолсульфонат
 beshamel бешамель бешамел
+bestseller бестселлер
 betel+ бетель бетел
 bezopasnostyu безопасностью
 bilobektomiya билобэктомия
@@ -223,6 +225,7 @@ bulvar бульвар
 bulyon бульон
 bushel бушель бушел
 bussol буссоль буссол
+butsi+ бутси
 byef бьеф
 byennale бьеннале
 byulleten бюллетень бюллетен
@@ -252,7 +255,9 @@ demensiya деменция
 deskripsiya дескрипция
 desorbsiya десорбция
 destruksiya деструкция
+detsad детсад
 detsil дециль децил
+detskiy детский
 detskogo детского
 devalvatsiya девальвация
 deyatelnost деятельность деятельност
@@ -267,6 +272,7 @@ diafilm диафильм
 dibrometil дибромэтил
 dibromtetraftoretan дибромтетрафторэтан
 dieta+ диета
+dietik диетик
 dietiletilfosfonat диэтилэтилфосфонат
 dietolog диетолог
 differensi дифференци
@@ -502,6 +508,7 @@ gidrozol гидрозоль гидрозол
 gigagers гигагерц
 gigiena гигиена
 gigienik гигиеник
+gigienist гигиенист
 gilbert гильберт
 gildiya гильдия
 gilosh+ гильош
@@ -537,6 +544,7 @@ hetk ҳэтк
 hetkka ҳэткка
 idalgo идальго
 idensifikatsiya иденцификация
+ierarxik иерархик
 ierarxiya иерархия
 ieroglif иероглиф
 iezuit иезуит
@@ -579,6 +587,7 @@ intelligensiya интеллигенция
 intension интенцион
 intensiya интенция
 interferensiya интерференция
+internetsayt интернетсайт
 intervension интервенцион
 intervensiya интервенция
 intervyu интервью
@@ -612,6 +621,7 @@ jenshen женьшень женьшен
 jilya жилья
 jitelstva жительства
 jitelstvo жительство
+jitsu житсу
 jomye жомъе
 kabel кабель кабел
 kadensiya каденция
@@ -653,6 +663,7 @@ kaputsin капуцин
 karakatitsa каракатица
 karate каратэ
 karboksimetilsellyuloza карбоксиметилцеллюлоза
+kariera карьера
 karser карцер
 karsinologiya карцинология
 karsinoma карцинома
@@ -676,6 +687,7 @@ kervel кервель кервел
 keshyu кешью
 kge кгэ
 kges кгэс
+kibersportsmen киберспортсмен
 kilka килька
 kilogers килогерц
 kilovolt киловольт
@@ -1059,6 +1071,7 @@ opunsiya опунция
 ordinares ординарец
 organizasiya организация
 orientalist ориенталист
+orientatsion ориентацион
 orientatsiya ориентация
 orientir ориентир
 ossillograf осциллограф
@@ -1071,12 +1084,16 @@ osvobodit освободить освободит
 otel отель отел
 otelyer отельер
 otsek отсек
+otsoqol отсоқол
+otsos отсос
+otstavka отставка
 otsutstvi отсутстви
 otsutstviya отсутствия
 otsutstviye отсутствие
 otvetstvennogo ответственного
 otvetstvennost ответственность ответственност
 ovarektomiya оварэктомия
+oʻtsochar ўтсочар
 oʻzdeuavto ўздэуавто
 oʻznaslelita ўзнаслэлита
 palma+ пальма
@@ -1131,6 +1148,7 @@ persepsiya перцепция
 persulfat персульфат
 peryodat перйодат
 petlitsa петлица
+pietet пиетет
 pinset пинцет
 pitsa+ пицца
 pitseriya пиццерия
@@ -1163,6 +1181,9 @@ portsigar портсигар
 portye портье
 portyera портьера
 postrezeksion пострезекцион
+postskriptum постскриптум
+postsovet постсовет
+postsovetsk постсоветск
 potensial потенциал
 potensiala потенциала
 potensiometr потенциометр
@@ -1208,6 +1229,8 @@ prodovolstvennoy продовольственной
 produksi продукци
 produksiya продукция
 produksiyu продукцию
+proeksion проекцион
+proeksiya проекция
 proekt проект
 professionalnogo профессионального
 professionalnoy профессиональной
@@ -1284,6 +1307,7 @@ realgar реальгар
 reanimobil реанимобиль реанимобил
 reduksion редукцион
 reduksiya редукция
+reestr реестр
 reevakuatsiya реэвакуация
 referensiya референция
 refraksion рефракцион
@@ -1355,7 +1379,6 @@ salpingit сальпингит
 salsa+ сальса
 salto сальто
 salvarsan сальварсан
-samolyotsoz самолётсоз
 samostoyatelno самостоятельно
 samostoyatelnogo самостоятельного
 sanksiya санкция
@@ -1469,6 +1492,7 @@ siano циано
 sianokobalamin цианокобаламин
 sianoz цианоз
 sidenya сиденья
+siesta сиеста
 siferblat циферблат
 siflutrin цифлутрин
 sifra+ цифра
@@ -1593,6 +1617,7 @@ sorbsiya сорбция
 sostavlyat составлять составлят
 sotsialnogo социального
 sotsialnoy социальной
+sovetsk советск
 soxranyayetsya сохраняется
 spaniyel спаниель спаниел
 spektakl спектакль спектакл
@@ -1603,6 +1628,7 @@ spetsialnoy специальной
 spetsialnuyu специальную
 spitsa спица
 splenektomiya спленэктомия
+sportsmen спортсмен
 ssena+ сцена
 ssenarist сценарист
 ssenariy сценарий
@@ -1630,6 +1656,7 @@ stroitelstvo строительство
 stroitelstvu строительству
 stronsiy стронций
 stronsiya стронция
+studentskiy студентский
 subekt субъект
 subektiv субъектив
 subkultura субкультура
@@ -1845,6 +1872,7 @@ yachmen ячмень ячмен
 yakor+ якорь якор
 yavlyayetsya является
 yavlyayutsya являются
+yaxtsmen яхтсмен
 yena йена
 yildekabr йилдекабрь йилдекабр
 yiliyun йилиюнь йилиюн

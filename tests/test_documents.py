@@ -130,6 +130,16 @@ def test_words_over_runs_to_cyrillic():
     assert fourth == ["Ботсв", "ана ва Ботс", "ванада; XX", "Iда; Micro", "soft ва ", "pH"]
 
 
+def test_an_abbreviation_over_runs():
+    """0.16.0: the list has the abbreviation as a whole, the runs have its letters."""
+    first, second, third = map("".join, paragraphs(part(converted(BY_ID["docx-abbreviations"]))))
+    assert (first, second, third) == ("ЯТТлар, ЯТТлар", "МЧЖнинг, МЧЖнинг, АҚШга", "РТСга, ДХХ")
+    assert paragraphs(part(converted(BY_ID["docx-abbreviations"])))[0][:2] == ["ЯТТ", "лар, Я"]
+    first, second = paragraphs(part(converted(BY_ID["docx-abbreviations-1995"])))
+    assert "".join(first) == "YTTlar, YTTlar" and first[:2] == ["YTT", "lar, Y"]
+    assert "".join(second) == "MÇJning, DXXga"
+
+
 def test_the_joined_runs_are_convert_of_the_paragraph():
     checked = 0
     for sample in GOOD:

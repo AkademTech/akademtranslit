@@ -16,7 +16,7 @@
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
 import { stemSuffixes } from "./rules.js";
-import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES } from "./tables.js";
+import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UZBEK_ABBREVIATIONS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
   NOT_S,
@@ -528,6 +528,11 @@ const LOWER_THEN_UPPER_RE = /[a-z][A-Z]/u;
 const H_OF_SH_CH_RE = /(?<=[SC])h/gu;
 const NUMBER_WITH_SUFFIX_RE = /^[0-9]+[a-z]+$/u;
 const UZBEK_ABBREVIATION_RE = /^[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*$/u;
+// Those of the list with a small letter in them, QYoSV and SNiP (0.16.0).
+const LISTED_ABBREVIATION_RE = new RegExp(
+  `^(?:${UZBEK_ABBREVIATIONS.map(([latin]) => latin).filter((latin) => /[a-z]/u.test(latin)).join("|")})(?:${MARK}*[a-z]+)?$`,
+  "u",
+);
 
 const MESSAGE_SYNTAX_RE = /[{}#]/gu;
 const SPACE_RE = new RegExp(`${S}*`, "uy");
@@ -642,6 +647,7 @@ export function isToken(chunk) {
   if (!ASCII_CHUNK_RE.test(chunk) || UZBEK_RE.test(chunk)) return false;
   if (NUMBER_WITH_SUFFIX_RE.test(chunk)) return false; // 10ta, 2026yil, 100mg
   if (DIGIT_RE.test(chunk) && LETTER_RE.test(chunk)) return true;
+  if (LISTED_ABBREVIATION_RE.test(chunk)) return false;
   // Sh and Ch after a capital are one capital letter: MChJ, AQSh.
   chunk = chunk.replace(H_OF_SH_CH_RE, "H");
   if (UZBEK_ABBREVIATION_RE.test(chunk)) return false; // ToshDU, SamDU, ToshPTI, ToshDUga

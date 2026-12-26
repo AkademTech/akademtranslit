@@ -39,8 +39,9 @@ import re
 import unicodedata
 
 from .detailed import PROPER_NAME
-from .forms import DROPPED, MAX_WORD, _softens
+from .forms import DROPPED, MAX_WORD, _softens, _two_capitals
 from .forms import _heads as _form_heads
+from .forms import _key as _form_key
 from .protect import _settings, _spans
 from .rules import (
     CYRILLIC_WORD,
@@ -80,6 +81,10 @@ MIN_HEAD_LETTERS = 3
 #: at a time, so the time grows with the third power of the length: a "word"
 #: of 100,000 letters, a line of a broken file, took 20 s and 8 GB.
 MAX_SUFFIXES = 40
+
+# An abbreviation in K or Q with -ka or -qa: its letters, and the suffix after
+# its first letter. STEM_SUFFIXES has -ga, as the names of the letters take it.
+_SPELT_KA_RE = re.compile("^(.*(?:K(?=k)|Q(?=q)))[kq](a.*)$", re.S)
 
 _MARKS = frozenset((TURNED_COMMA, TUTUQ))
 _VOWELS = frozenset("aeiou")
@@ -237,8 +242,38 @@ class WordList:
         """True if ``word`` is in the list, or begins with a word of the list
         of three letters or more that only Uzbek suffixes
         (:data:`~akademtranslit.rules.STEM_SUFFIXES`) follow: ``kitoblar``
-        with ``kitob``."""
-        return bool(self._heads(normalize_word(word)))
+        with ``kitob``. An abbreviation that ends in a capital ``K`` or ``Q``
+        may have ``-ka``, ``-qa`` as well as ``-ga`` (``DNKka``; 0.16.0).
+
+        An abbreviation of two letters is read before a suffix too, when both
+        are capitals and the suffix is in small letters, in any of the three
+        orthographies (0.16.0), as :func:`akademtranslit.stems` reads it.
+
+        >>> words = WordList(["pq"])
+        >>> [words.known(word) for word in ("PQda", "ПҚда", "pqda", "PQDA")]
+        [True, True, False, False]
+        """
+        if self._heads(normalize_word(word)) or self._after_two_capitals(word):
+            return True
+        found = _SPELT_KA_RE.search(unicodedata.normalize("NFC", word))
+        if found is None:
+            return False
+        head = normalize_word(found.group(1))
+        return len(head) in self._heads(head + "g" + normalize_word(found.group(2)))
+
+    def _after_two_capitals(self, word: str) -> bool:
+        """``word`` is an abbreviation of two letters that the list has, in
+        capitals, and suffixes in small letters: ``PQda``, ``GʻKda``."""
+        # Most words have no second capital.
+        if not word[:1].isupper() or word[1:].islower():
+            return False
+        key = _form_key(word)
+        end = _two_capitals(word, key)
+        if not end or key[:end] not in self._words:
+            return False
+        if key[end:end + 2] == key[end - 1] + "a" and key[end - 1] in "kq":
+            key = key[:end] + "g" + key[end + 1:]  # -ka, -qa: as -ga
+        return STEM_SUFFIXES.fullmatch(key, end) is not None
 
     def _heads(self, word: str) -> list:
         """The lengths of the heads of ``word``, normalised, that make it
@@ -970,6 +1005,26 @@ def _as_said(word: str) -> str:
     return word.replace("ь", "").replace("ъ", "").replace("ц", "с").replace("тс", "с").replace("э", "е")
 
 
+def _with_ts(word: str):
+    """``word``, whose ``ц`` is ``тс`` in the table of stems or a name
+    (``спорцмен``: ``спортсмен``), in its right spelling, or ``None`` (0.16.0).
+
+    Only where the rules alone would write that ``ц`` for the ``ts`` of the
+    right word: they are how it got there, and what the table says of it is
+    certain. ``лицей`` and ``карбетоцин`` have a ``ц`` of their own."""
+    from . import convert
+
+    old = word.lower()
+    latin = convert(word.replace("ц", "тс").replace("Ц", "Тс"), CYRILLIC, LATIN_1995, protect=False)
+    if convert(latin, LATIN_1995, CYRILLIC, lexicon=False, protect=False).lower() != old:
+        return None
+    found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
+    new = found.lower()
+    if new.count("ц") >= old.count("ц") or _as_said(old) != _as_said(new):
+        return None
+    return found if all(old.count(letter) <= new.count(letter) for letter in "ьъэ") else None
+
+
 def cyrillic_spelling(word: str):
     """The right spelling of a word in Cyrillic that lacks a ``ь``, ``ъ``,
     ``ц`` or ``э``, or ``None`` (0.14.0).
@@ -978,7 +1033,8 @@ def cyrillic_spelling(word: str):
     into Latin and back. What comes is given when it has a letter of those four
     that ``word`` has not, and lacks none that it has, and when the two are the
     same without ``ь`` and ``ъ``, with ``ц`` and ``тс`` as ``с`` and ``э`` as
-    ``е``. Nothing else of the word changes.
+    ``е``. Nothing else of the word changes. A ``ц`` for the ``тс`` of a stem or
+    a name of the table is found too (``спорцмен``: ``спортсмен``; 0.16.0).
 
     ``None`` is for a word that is right, or that the library cannot tell to be
     wrong; for one of less than three letters, or with a letter that is not
@@ -999,6 +1055,8 @@ def cyrillic_spelling(word: str):
     (None, None, None)
     >>> cyrillic_spelling("Марсел"), cyrillic_spelling("Иркутск")
     ('Марсель', None)
+    >>> cyrillic_spelling("спорцмен"), cyrillic_spelling("спортсмен")
+    ('спортсмен', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")
@@ -1014,9 +1072,16 @@ def cyrillic_spelling(word: str):
             return None
     found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
     old, new = word.lower(), found.lower()
+    if "ц" in old[1:] and len(parts) == 1:
+        with_ts = _with_ts(word)
+        if with_ts is not None:
+            return with_ts
     if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
         return None
-    if len(old) < MIN_TS_LETTERS and "тс" in old[1:]:
-        return None
+    if "тс" in old[1:]:
+        # Too short; or a name in lowercase, which the table has with a capital (ватсон).
+        named = convert(latin[:1].upper() + latin[1:], LATIN_1995, CYRILLIC, protect=False)
+        if len(old) < MIN_TS_LETTERS or named.lower() == old:
+            return None
     counts = [(old.count(letter), new.count(letter)) for letter in _CYRILLIC_EXTRA]
     return found if all(a <= b for a, b in counts) and any(a < b for a, b in counts) else None

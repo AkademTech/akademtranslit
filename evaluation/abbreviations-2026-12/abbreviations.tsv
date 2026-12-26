@@ -1,0 +1,43 @@
+# Abbreviations of Uzbek whose Cyrillic or Latin the rules do not give, in the three orthographies (0.16.0)
+latin_1995	cyrillic	latin_2026	source	meaning
+AES	АЭС	AES	team	atom elektr stansiyasi
+ATS	АТС	ATS	lex.uz	avtomatik telefon stansiyasi
+AYQSH	АЁҚШ	AYQŞ	team	avtomobillarga yoqilgʻi quyish shoxobchasi
+BSF	БЦФ	BSF	lex.uz	bolalar serebral falaji
+DTS	ДТС	DTS	lex.uz	davlat taʼlim standarti
+DXX	ДХХ	DXX	lex.uz	Davlat xavfsizlik xizmati
+FES	ФЭС	FES	team	fotoelektr stansiyasi
+FHDY	ФҲДЁ	FHDY	lex.uz	fuqarolik holati dalolatnomalarini yozish
+GES	ГЭС	GES	lex.uz	gidroelektr stansiyasi
+GRES	ГРЭС	GRES	team	davlat tuman elektr stansiyasi
+GTES	ГТЭС	GTES	team	gidrotoʻplash elektr stansiyasi
+IES	ИЭС	IES	team	issiqlik elektr stansiyasi
+ITSI	ИТСИ	ITSI	lex.uz	ishga tushirish-sozlash ishlari
+KBTEB	КБТЭБ	KBTEB	lex.uz	kam baholi va tez eskiruvchi buyumlar
+MAGATE	МАГАТЭ	MAGATE	team	Atom energiyasi boʻyicha xalqaro agentlik
+MChJ	МЧЖ	MÇJ	team	masʼuliyati cheklangan jamiyat
+MEI	МЭИ	MEI	team	Moskva energetika instituti
+MEK	МЭК	MEK	lex.uz	markaziy ekspert komissiyasi
+MTS	МТС	MTS	team	mashina-traktor stansiyasi
+MXX	МХХ	MXX	team	Milliy xavfsizlik xizmati
+OKED	ОКЭД	OKED	team	iqtisodiy faoliyat turlari umumdavlat tasniflagichi
+PET	ПЭТ	PET	team	pozitron-emission tomografiya
+PSR	ПЦР	PSR	team	polimeraza zanjirli reaksiya
+PTS	ПТС	PTS	team	paspor texnik vositasi
+QES	ҚЭС	QES	team	quyosh elektr stansiyasi
+QTEL	ҚТЭЛ	QTEL	lex.uz	qurilishni tashkil etish loyihasi
+QYoSV	ҚЙоСВ	QYoSV	lex.uz	qoʻriqlash-yongʻin signalizatsiya vositalari
+RSEM	РСЭМ	RSEM	lex.uz	Respublika sud ekspertizasi markazi
+SES	СЭС	SES	team	sanitariya-epidemiologiya stansiyasi
+SHES	ШЭС	ŞES	lex.uz	shamol elektr stansiyasi
+SNiP	СНиП	SNiP	team	qurilish meʼyorlari va qoidalari
+TDYU	ТДЮУ	TDYU	lex.uz	Toshkent davlat yuridik universiteti
+TEO	ТЭО	TEO	team	texnik-iqtisodiy asos
+TEQQ	ТЭҚҚ	TEQQ	lex.uz	texnik ekspluatatsiya qilish qoidalari
+TES	ТЭС	TES	team	teploelektr stansiyasi
+TETS	ТЭЦ	TETS	team	issiqlik elektr markazi
+VED	ВЭД	VED	team	tashqi iqtisodiy faoliyat
+XEB	ХЭБ	XEB	team	Xalqaro epizootik byuro
+XEI	ХЭИ	XEI	lex.uz	Xalqaro elektraloqa ittifoqi
+YIDXP	ЯИДХП	YIDXP	lex.uz	Yagona interaktiv davlat xizmatlari portali
+YTT	ЯТТ	YTT	lex.uz	yakka tartibdagi tadbirkor

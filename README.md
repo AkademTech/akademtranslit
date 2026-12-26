@@ -172,7 +172,8 @@ abbreviation with `Sh` or `Ch` (`MChJ`, `AQSh`: `Sh` and `Ch` after a capital
 count as one capital); a number with a suffix or a unit, digits followed by
 lowercase letters only (`10ta`, `2026yil`, `100mg`); and an Uzbek abbreviation
 of a capital, one to four lowercase letters and two or more capitals
-(`ToshDU`, `SamDU`, `ToshPTI`), also with a suffix (`ToshDUga`, `SamDUda`).
+(`ToshDU`, `SamDU`, `ToshPTI`), also with a suffix (`ToshDUga`, `SamDUda`), or
+one of the list below with a small letter in it (`QYoSV`, `SNiP`; 0.16.0).
 `ChatGPT`, `PhD` and `AkademID` do not have that shape and stay tokens:
 
 ```python
@@ -256,7 +257,8 @@ unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 **Technical abbreviations and names** (0.12.0). The names of file formats,
 protocols, hardware and identifiers of a closed list of 73 stay as they are in
 every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
-`ҲТМЛ`, `ХЛСХ`, but `DOCXga`):
+`ҲТМЛ`, `ХЛСХ`, but `DOCXga`). Since 0.16.0 so does `BYD`, the make of cars
+(`BYDga` → `BYDга`):
 
 ```python
 >>> to_cyrillic("PDFga, HTML va XLSX, USB-kabel, DOCXda, PDF'ni")
@@ -302,6 +304,50 @@ Cyrillic suffix, is in two alphabets on purpose. `validate` and
 `migration_report` check the suffix only, so what the library writes passes its
 own check, and `fold=True` replaces no letter of the two unless one of them has
 letters of both alphabets itself. `script_spans` still calls the word `mixed`.
+
+**Abbreviations of Uzbek** (0.16.0). The letters of an abbreviation are the first
+letters of words, so one alphabet often does not show the other: `YTT` is ЯТТ,
+from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 41 of them in the three
+orthographies, and `convert` reads them in every direction, whatever `lexicon`
+is (0.15.0: `ЙТТ`, `ДЦ`, `ГЕС`, and `DXX` as a numeral):
+
+```python
+>>> to_cyrillic("YTTlar, DTS talablari, GES va MAGATE, TDYU, DXX")
+'ЯТТлар, ДТС талаблари, ГЭС ва МАГАТЭ, ТДЮУ, ДХХ'
+>>> to_latin("МЧЖнинг, ЯТТ, АЁҚШ", variant="latin_1995"), to_latin("МЧЖнинг, ЯТТ, АЁҚШ")
+('MChJning, YTT, AYQSH', 'MÇJning, YTT, AYQŞ')
+
+```
+
+They are read in capitals only, as the list has them or all in capitals (`MChJ`,
+`MCHJ`), alone or with a suffix: `ytt` and `Ges` are words, and give `йтт` and
+`Гес`. The list with its sources is in
+[evaluation/abbreviations-2026-12/](evaluation/abbreviations-2026-12/README.md).
+Two rules read the abbreviations that are not in it. In a word all in capitals
+of at most five letters `TS` is `ТС`, not `Ц`, unless the word is one the library
+knows, or begins with `TS` and has a vowel. And an apostrophe between an
+abbreviation and its suffix, which Cyrillic does not write, is dropped there;
+from one Latin alphabet to the other it stays:
+
+```python
+>>> to_cyrillic("RTSga, TST; LITSEY, TSEX, BLITS")
+'РТСга, ТСТ; ЛИЦЕЙ, ЦЕХ, БЛИЦ'
+>>> to_cyrillic("MChJʼning, AQSh'ga"), convert("MChJʼning", "latin_1995", "latin_2026")
+('МЧЖнинг, АҚШга', 'MÇJʼning')
+
+```
+
+`normalize` and `sort_key` do not read the list: ЯТТ and `YTT` have two keys,
+`yatt` and `ytt`. An index that should find the one by the other adds the key of
+`convert(word, target=...)`.
+
+Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
+capitals (349,909 occurrences), 0.16.0 writes 324 occurrences otherwise than
+lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,980 the other
+way (0.15.0: 14,402). Many of those are numerals (`XX`) or abbreviations of another
+language (`GPS`). 262 in each direction are БЮД (*bojxona yuk deklaratsiyasi*),
+which lex.uz writes `BYD` 262 times and `BYUD` 83 times. In other text `BYD` is
+mostly the make of cars, so it stays as it is, and БЮД is `BYUD`.
 
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the
@@ -470,9 +516,9 @@ the words without one: `round-trip`, a word that does not come back as it was
 (the suggestion is what comes back), and `separator`, a word with `sʼh`
 (`Isʼhoq`), which the 2026 alphabet writes as `sh` (`Ishoq`). A `separator`
 word is converted correctly; it is listed because `validate` on the 2026 text
-reports its `sh` as a `digraph`. `AQSh` and `MChJ` come back as `AQSH` and
-`MCHJ` (see Case, under "Guarantees, and their limits"), so the report lists
-them as `round-trip`.
+reports its `sh` as a `digraph`. `AQSh` comes back as `AQSH` (see Case, under
+"Guarantees, and their limits"), so the report lists it as `round-trip`. `MChJ`
+comes back as it is since 0.16.0, and `MCHJ` as `MChJ`.
 
 ### The names of people
 
@@ -503,11 +549,11 @@ hyphen); only these points differ:
 | The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
 | `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
-| The 90 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
+| The 100 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
 | `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
-| No technical abbreviations and names, no protected spans, no dates | `RAM KARIMOV` → `РАМ КАРИМОВ` | `RAM КАРИМОВ` |
+| No technical abbreviations and names, no abbreviations of Uzbek (0.16.0), no protected spans, no dates | `RAM KARIMOV` → `РАМ КАРИМОВ` | `RAM КАРИМОВ` |
 
 The Russian names are a closed list of 24 beginnings, `RUSSIAN_E_NAMES` in
 `tables.py`: `Elena Ekaterin Evgen Egor Elizavet Efim Evdokiy Evdokim Elisey
@@ -622,7 +668,9 @@ and `ASCII_CAPITALS` in `tables.py`, change only in a major release.
 
 `normalize` is idempotent and folds orthography, case, punctuation and every
 apostrophe style in use: all eight accepted marks (see below) give the same
-key, so `o'zbek`, `o’zbek`, `o´zbek` and `oʻzbek` all match.
+key, so `o'zbek`, `o’zbek`, `o´zbek` and `oʻzbek` all match. It reads letters, not
+words: `ЯТТ` and `YTT` are one abbreviation to `convert` (0.16.0) and two keys here,
+`yatt` and `ytt`.
 
 **Letters Uzbek does not have** (0.10.0). Such a letter, in a foreign name or
 in a word of another language, becomes the ASCII letter nearest to it. A Latin
@@ -854,13 +902,31 @@ when the source is Cyrillic or `auto`; from Latin it changes nothing:
 
 A passage is a sentence, or the inside of a quote (`«…»`, `"…"`, `„…“`) in
 a sentence; it is Russian when it has three Cyrillic words or more, none of
-`ў қ ғ ҳ`, and `щ` or `ы` or two different Russian function words (`в`,
-`на`, `и`, `не`, `что`, `это`, `он`, `мы` and 20 others). It is a heuristic,
-not language identification. On `evaluation/russian-2026-12/`, 100 short
-sentences written for it, it finds 24 of 40 Russian passages (18 of 30
-sentences, 6 of 10 quotes in Uzbek sentences) and marks 1 of 60 Uzbek
-sentences, one with `музыка` written the Russian way; no Uzbek input of the
-golden vectors has a passage. It is off by default.
+`ў қ ғ ҳ`, and two different Russian function words (`в`, `на`, `и`, `не`,
+`что`, `это`, `он`, `мы` and 20 others), or `щ` or `ы`.
+
+One Russian word or name does not make an Uzbek sentence Russian (0.16.0). A
+sentence with `щ` or `ы` is Uzbek if it has more Uzbek words than Russian
+function words: frequent words that Russian does not have (`билан`, `келди`,
+`янги`), and words that end as no Russian word does (`-лар`, `-нинг`, `-илди`).
+Then all of it is converted, the Russian word too:
+
+```python
+>>> russian_spans("Дадам борщ пиширди."), russian_spans("Он купил новый плащ.")
+([], [(0, 20)])
+>>> to_latin("Сырдарё вилояти маркази.", skip_russian=True)
+'Sirdaryo viloyati markazi.'
+
+```
+
+It is a heuristic, not language identification. On `evaluation/russian-2026-12/`,
+100 short sentences written for it, it finds 24 of 40 Russian passages (18 of 30
+sentences, 6 of 10 quotes in Uzbek sentences) and marks none of 60 Uzbek
+sentences. On 200 Uzbek sentences with one word in `щ` or `ы`, in the same
+place, it takes 3 of the 549 other words for Russian; 0.15.0 took all of them.
+The lists were made with these sentences at hand: of 35 written afterwards it
+still reads 7 as Russian. No Uzbek input of the golden vectors has a passage.
+It is off by default.
 
 The JavaScript port has it since 0.9.0: `russianSpans(text)`, with the
 offsets in code points as Python counts them, and the option `skipRussian`
@@ -1422,6 +1488,13 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `kitobcha` of `kitob`, `onajon` of `ona`. They follow a misspelt word as
   easily (`xamkor`, for `hamkor`, is `xam` + `kor`): use them to link words,
   not to check them.
+- Three misspellings are not read with `derived=True` since 0.16.0. `boshlik` and
+  `boshligi` are not forms of `bosh` if your list has `boshliq` and does not have
+  `boshlik` (with both, as `otaliq` and `otalik`, they are two words and
+  `otalikni` is read). `metallli` is not a form of `metall`, `metalli` is: a third
+  `l` is not written. `yozmoqli` is not a form of `yozmoq`, since a verb takes no
+  `-li`; `tarmoqli` and `ilmoqli` are read, since those are nouns. `is_form` knows
+  only the two words that you give it, so it cannot see `boshliq`.
 - A second verb written in one word with the first is read since 0.13.0:
   `-ol-` (`topolmadim`, `oʻqiyolmadi`), `-aver-`, `-yver-` (`kelaveradi`,
   `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
@@ -1432,14 +1505,17 @@ If your list has verbs in another shape, add `moq` to their stems first.
   noun it is not: `bolasizlar` are most often those without a child.
 - The defective verb is read since 0.15.0, as forms of `emoq`: `edi`, `edim`,
   `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
-  `emasligi`, `esa`. If your list has `emas` or `ekan` as a word of its own,
-  that comes before `emoq`.
+  `emasligi`, `esa`, and since 0.16.0 `emasmisan`, `emasmisiz`. If your list
+  has `emas` or `ekan` as a word of its own, that comes before `emoq`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
   the `g` after it a small letter: `dnkga` and `DNKGA` are forms of nothing, as
-  `bankga` is not a form of `bank` (`bankka`). A word of two letters that begins
-  with a consonant is no stem for any suffix, so `PQga` and `PQda` are not read.
+  `bankga` is not a form of `bank` (`bankka`).
+- An abbreviation of two letters is read since 0.16.0, if both are capitals and
+  the suffix is in small letters: `PQda`, `PQga` and `PQqa` are forms of `pq`, and
+  `XKning` of `xk`. `pqda` and `PQDA` are forms of nothing: any other word of two
+  letters that begins with a consonant is no stem for a suffix (`ta` in `tayoq`).
 - **A misspelt form is a form of nothing**, so that `stems` can be used to check
   words. `yozayapman` is one: after a consonant the present tense is `-yap-`
   (`yozyapman`). `boʻlsada` is another: the particle `-da` is written with a
@@ -1600,7 +1676,13 @@ it yours as a `WordList`.
   counted in `skipped`. `a | b` and `WordList.union(a, b, …)` join lists;
   `len()` and `in` work. `known(word)` is true for a word of the list, and
   for one that begins with a word of the list of three letters or more
-  followed only by Uzbek suffixes (`kitoblar`).
+  followed only by Uzbek suffixes (`kitoblar`). After an abbreviation that ends
+  in a capital `K` or `Q` they are `-ka` and `-qa` too (`DNKka`; 0.16.0). An
+  abbreviation of two letters is read before a suffix when both are capitals and
+  the suffix is in small letters: with `pq` in the list, `PQda` and `ПҚда`, not
+  `pqda` or `PQDA` (0.16.0). Apart from that form it does not look for a word in
+  Cyrillic in a list in Latin, so `китоблар` and `ПҚ` are not known there: convert
+  the word first.
 - **`suggest_spelling(text, words, *, protect=True, tutuq_min_length=5, mistakes=None)`**
   checks each word of the text outside the protected spans (`protect` as for
   `convert`; each part of a hyphenated word on its own) that is `latin_1995`:
@@ -1710,15 +1792,18 @@ since 0.15.0 its names.
 ['альбом', 'Акция', 'пациентлар', None, None]
 >>> [cyrillic_spelling(word) for word in ("Марсел", "Ню-Йорк", "Марсель", "Иркутск")]
 ['Марсель', 'Нью-Йорк', None, None]
+>>> [cyrillic_spelling(word) for word in ("спорцмен", "Вацон", "спортсмен", "автоматсоз")]
+['спортсмен', 'Ватсон', None, None]
 
 ```
 
-It adds those letters and changes nothing else, so `обьект` (for `объект`) is
+It adds those letters, writes `тс` for a `ц` where the table has a stem or a name
+with `тс` (0.16.0), and changes nothing else, so `обьект` (for `объект`) is
 `None`. So is a word with a capital after its first letter, which may be an
 abbreviation: give the words of a heading in lowercase. In a word of less than
 five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
 longer word with `тс` that is two parts of a compound, or an abbreviation in
-lowercase, can be read wrong (`соатсозлик`).
+lowercase, can be read wrong (`ўтсўндиргич`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without
@@ -1823,7 +1908,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.9
+rules: uz-2026-alphabet+project-2026.12.10
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1943,9 +2028,10 @@ run in order and the first that applies wins:
   `-mitsin`, `-rubitsin`, `-floksatsin` and `-leytsin`, plus `glitsin`,
   `oksitotsin`, `rifampitsin`, `amikatsin` and `aktsiz`; and words beginning
   with one of the `-ица` stems `tablits`, `teplits`, `stolits`, `ulits`,
-  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`).
-  Inflected forms count too: levofloksatsinni → левофлоксацинни, tablitsada →
-  таблицада. The list exists to split `ts`; it is not a dictionary and is not
+  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`); since
+  0.16.0 `patsan` (пацан), and `-meditsina` and `vaktsina` (meditsinam →
+  медицинам). Inflected forms count too: levofloksatsinni → левофлоксацинни,
+  tablitsada → таблицада. The list exists to split `ts`; it is not a dictionary and is not
   meant to grow. Uzbek words with the same endings keep `т` + `с` — bitsa,
   bitsin, oʻqitsa, koʻrsatsin, and nouns in `-kt` with `-siz` such as
   kontaktsiz;
@@ -1959,8 +2045,14 @@ run in order and the first that applies wins:
   its place (`-lik` or `-lar`, a possessive, a case, a particle), or a verb
   made with `-lan` or `-lash` and its suffixes: otsimonlar → отсимонлар,
   harakatsizliklari → ҳаракатсизликлари, rahatsizlantiradi →
-  раҳатсизлантиради. Starting with the right letters is not enough, so
-  meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion keep `ц`;
+  раҳатсизлантиради. Since 0.16.0 the same may follow `-soz` and `-sifat`
+  (avtomatsozlik → автоматсозлик, itsifat → итсифат), and the forms of a verb
+  follow `-sira-` (yotsiradi → ётсиради). Since 0.16.0 too, `-sa` and `-sin`
+  take more endings (ketsaydi → кетсайди, aytsalaringiz → айтсаларингиз,
+  ketsinki → кетсинки), and `-san` or `-sanlar` may follow a noun (yigitsan →
+  йигитсан), with particles after them. Starting with the right letters is
+  not enough, so meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion
+  keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
 
 The known misses:
@@ -1972,8 +2064,9 @@ The known misses:
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
   compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  soatsoz → соацоз (соатсоз). `-simon` was one until 0.4.1 (otsimon was
-  оцимон).
+  tijoratsaroy → тижорацарой (тижоратсарой). `-simon` was one until 0.4.1
+  (otsimon was оцимон), and `-soz` and ketsaydi until 0.16.0. The table of
+  stems below has some compounds, such as otsoqol (отсоқол).
 - pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
   and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
   and Ницца since 0.15.0.
@@ -2020,7 +2113,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,846 stems, made from the words that
+library keeps them as data: a table of 1,874 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
 words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
@@ -2113,14 +2206,21 @@ lex.uz writes in two ways (`neft`), and common words that are rare there
 ```
 
 The fifth source (0.15.0) is `evaluation/misspellings-2026-12/stems.tsv` (see
-the README there): 31 loanwords as they are often misspelt in Latin, where it is
-clear which word is meant. In Cyrillic they are written right; from one Latin
-alphabet to the other the word stays as it was typed. The list is not a rule: an
-`e` after a vowel is `э` in most words.
+the README there): loanwords as they are often misspelt in Latin, where it is
+clear which word is meant, 31 in 0.15.0 and 41 since 0.16.0. In Cyrillic they are
+written right; from one Latin alphabet to the other the word stays as it was
+typed. The list is not a rule: an `e` after a vowel is `э` in most words. Since
+0.16.0 it also has 19 stems in which a `t` and an `s` of two parts meet, which is
+not `ц`: `sportsmen`, `detsad`, `sovetskiy`, `otsoqol`. Only these words are
+changed: `Donetsk` and `Trotskiy` are written with `ц`, as before.
 
 ```python
 >>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
 'клиент, объектлар, диета, проект, рецепт, процессор'
+>>> to_cyrillic("reestr, proeksiya, kariera")
+'реестр, проекция, карьера'
+>>> to_cyrillic("sportsmenlar, detsad, sovetskiy, otsoqol, Donetsk, Trotskiy")
+'спортсменлар, детсад, советский, отсоқол, Донецк, Троцкий'
 >>> to_cyrillic("dielektrik, poliefir, duet, sezdi")
 'диэлектрик, полиэфир, дуэт, сезди'
 >>> to_latin("пицца, Ницца", "latin_1995"), convert("klient", "latin_1995", "latin_2026")
@@ -2179,12 +2279,13 @@ classifier does; four have another form in the other script, a Russian
 word or an apostrophe, and stay with the rules on purpose (see
 `evaluation/places-2026-12/README.md`).
 
-Since 0.15.0 there are 90 names of places and of people after them
-(`evaluation/names-2026-12/`, AkademTranslit's choice): 65 places,
-15 people known by one name, and 10 first names. A place or a
+Since 0.15.0 there are names of places and of people after them
+(`evaluation/names-2026-12/`, AkademTranslit's choice), 100 since 0.16.0: 70
+places, 19 people known by one name, and 11 first names. A place or a
 person is found in any case, but `versal`, which is also a kind of capital
 letter; a first name only with a capital, since `albert` in lowercase is no
-name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
+name, and so are the ten names of 0.16.0, which have `тс` (`Vatson`, `Bratsk`).
+A `ь` that ends such a name goes before a suffix, as in the loanwords:
 
 ```python
 >>> to_cyrillic("Irkutsk, Nyu-York, Marsel, Nobel, Albert, IRKUTSK")
@@ -2193,6 +2294,8 @@ name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
 'Иркутскда, Нью-Йорклик, Марселга, Гоголнинг'
 >>> to_cyrillic("Mendeleyev, Kazanova, permanganat, versal harflar, albert")
 'Менделеев, Казанова, перманганат, версал ҳарфлар, алберт'
+>>> to_cyrillic("Vatsonning, Bratsk, Massachusets, BRATSK")
+'Ватсоннинг, Братск, Массачусетс, БРАТСК'
 
 ```
 
@@ -2224,6 +2327,8 @@ the whole data, from which the table was made:
 | 0.14.0 | 105,466 / 105,832 (99.65 %) | 99.744 % | 104,624 / 105,832 (98.86 %) | 99.919 % |
 | 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
+| 0.16.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
+| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2244,6 +2349,11 @@ differ from lex.uz on purpose: six forms in 33 occurrences are its own
 misspellings, which the table now writes right (обект 20, объект here), and from
 Cyrillic four forms in 32 occurrences have a double `ц`, which lex.uz writes `tss`
 (кортина-дʼампеццо 20).
+
+In 0.16.0, 12,824 are wrong: `reestri` (22), `soatsozlik` (4) and `bestsellerlar`
+(2) are right now, and lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The
+abbreviations are in lowercase in this data and are not converted as
+abbreviations; in capitals see "Abbreviations of Uzbek".
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2274,6 +2384,8 @@ the table does to words it has not seen:
 | 0.14.0, a table without them | 21,453 / 21,518 (99.70 %) | 99.957 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 | 0.15.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
+| 0.16.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
+| 0.16.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,805 / 21,518 (96.69 %) | 99.209 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the last row says less about words that the
@@ -2286,9 +2398,9 @@ all the same, which are not held out; the forms it writes wrong that the
 rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
 неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
-loanwords too, 37 forms in 796 occurrences, нефт (476) first. On the whole
-data, the table writes 250 forms (4,101 occurrences) wrong that the rules write
-right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518): the less common spelling of a stem
+loanwords too, 37 forms in 796 occurrences, нефт (476) first (0.16.0: 38, 798).
+On the whole data, the table writes 259 forms (4,141 occurrences) wrong that the
+rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137): the less common spelling of a stem
 the table has, such as автомобил (371 times, against автомобиль 16,367) and, of
 the medical stems, серебрал (49, against церебрал 249). What is still wrong in
 0.4.0 is mostly not the table's to fix: forms in fewer than 3 documents (611),
@@ -2439,7 +2551,10 @@ word too: lowercase letters that make up the library's suffixes of a noun
 (`asrda` is no suffix, and one letter before a suffix, `Ida`, is a word:
 a name. With `L`, `C`, `D` or `M` before a suffix the word is more often
 an Uzbek abbreviation, `DXX` for Davlat xavfsizlik xizmati, and is
-converted as before; with `c` it is left as it is, `CDda`.) One `L`, `C`, `D`
+converted as before; with `c` it is left as it is, `CDda`.) `DXX` and `MXX`
+alone are abbreviations too since 0.16.0, `ДХХ` and `МХХ`, and numerals only
+before a word that begins with `yil`, `asr`, `bob`, `jild` or `tom` (`DXX yil`)
+or in a series with another numeral (`DXIX–DXX`). One `L`, `C`, `D`
 or `M` is always a letter, whatever stands beside it: such numerals are
 rare, the letters are not (`D guruhida` → `Д гуруҳида`, `C toifa` →
 `C тоифа`, `M harfi` → `М ҳарфи`; `C` is not in the alphabet and stays).
@@ -2576,12 +2691,13 @@ initial capital, or in all caps (`OʻZBEKISTON` included); protected spans,
 such as `McDonald`, come back as they were, and so does a word with a
 letter Uzbek does not have -- `c`, `w`, `ó`, `ı` (0.5.0) -- its marks
 included. Other input comes back
-canonicalised — `o'zbek` as `oʻzbek`, `MChJ` as `MCHJ`. `migration_report`
+canonicalised — `o'zbek` as `oʻzbek`, `AQSh` as `AQSH`, `MCHJ` as `MChJ`, which
+is how the list of abbreviations has it (0.16.0). `migration_report`
 checks one text and lists the words that do not come back (see "Migrate an
 existing corpus to the 2026 alphabet").
 Cyrillic → Latin → Cyrillic round-trips exactly over the native Uzbek letter
 inventory, with two gaps: `т` followed by `с` comes back as `ц` unless the `s`
-starts a suffix the `ts` rule knows (`ўтсўндиргич`, `соатсоз`; see
+starts a suffix the `ts` rule knows (`ўтсўндиргич`, `тижоратсарой`; see
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is
@@ -2614,10 +2730,10 @@ as the input:
 ```
 
 A word typed with broken case keeps it too: `OʻzBEKISTON` gives `ÖzBEKISTON`,
-as the CLDR transform does. One known limitation: `МЧЖ` and `MÇJ` have a
-single letter for `Ch`, so they give `MCHJ` in `latin_1995`, and `АҚШда` and
-`МЧЖнинг` give `AQSHda` and `MCHJning`, where the official spelling is `MChJ`,
-`AQShda`, `MChJning`. Telling the two apart takes a dictionary.
+as the CLDR transform does. One known limitation: `АҚШ` and `AQŞ` have a
+single letter for `Sh`, so they give `AQSH` in `latin_1995`, and `АҚШда` gives
+`AQSHda`, where the official spelling is `AQSh`, `AQShda`. Telling the two
+apart takes a list: `МЧЖ` is in that of 0.16.0, and gives `MChJ`.
 
 **Protected spans.** Every span that `segments` finds — a URL, an e-mail
 address, a DOI, markup, a placeholder, a path, a term, a token — comes out of
@@ -2719,7 +2835,7 @@ Each is a choice, not an accident; the tests hold the library to it.
   Of names it has the official ones of countries and territories
   whose official Cyrillic no rule gives back, four since 0.8.0 with `тс`
   or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0, and since 0.15.0
-  a list of 90 places and people (`Irkutsk` → `Иркутск`; see the next
+  a list of places and people, now 100 (`Irkutsk` → `Иркутск`; see the next
   item and "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
   `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote
@@ -2739,14 +2855,17 @@ Each is a choice, not an accident; the tests hold the library to it.
   is an open question. `Men oroli` with its suffixes is the name (`Men
   orolida` → `Мэн оролида`), even in a sentence that begins with the
   pronoun `Men` and goes on with `oroli...`.
-- **An abbreviation or a name, then an apostrophe and a suffix.** `BMT'ga`
-  and `Botsvanaʼga` are read by the rules for now, as one word with the
-  tutuq belgisi in it: `БМТЪга`, `Боцванаъга` (a name of the table is not
-  found with a mark after it). Whether the Cyrillic text should keep the
-  mark or drop it is an open question; until it is settled, keep such a
-  word as it is written with `Protect(terms=...)`. After a technical
-  abbreviation or name, which stays in Latin (0.12.0), the mark stays: `PDF'ga`
-  → `PDFʼга`.
+- **A name, then an apostrophe and a suffix.** After an abbreviation Cyrillic
+  drops the mark since 0.16.0 (`BMT'ga` → `БМТга`), but `Botsvanaʼga` is read by
+  the rules for now, as one word with the tutuq belgisi in it: `Боцванаъга` (a
+  name of the table is not found with a mark after it). Keep such a word as it
+  is written with `Protect(terms=...)`. After a technical abbreviation or name,
+  which stays in Latin (0.12.0), the mark stays: `PDF'ga` → `PDFʼга`.
+- **Abbreviations that are not in the list.** `RMK`, `BMT` and most others need no
+  list. One whose Cyrillic has a letter that the Latin does not show, `REV`
+  for `РЭВ`, is read by the rules (`РЕВ`) until it is in
+  `UZBEK_ABBREVIATIONS`. In a word of six capitals or more `TS` is `Ц`, also when
+  it is an abbreviation with its suffix in capitals (`RTSLAR` → `РЦЛАР`).
 - **A part beside a technical abbreviation.** The rule sees capitals, not
   words: `PDF-FAYL` stays, though `FAYL` is Uzbek, and `PDF/A-2b` gives
   `PDF/A-2б`, since it keeps one part and no more. `Google` and the other names
@@ -2758,12 +2877,19 @@ Each is a choice, not an accident; the tests hold the library to it.
   passages included: `щ` becomes `sh` and `ы` `i` (see "Known lossy
   mappings"). `skip_russian=True` (since 0.8.0; in JavaScript since
   0.9.0) keeps the passages `russian_spans` finds, but that is a
-  heuristic: it finds 24 of 40 Russian passages of its test set, and marks
-  1 of 60 Uzbek sentences (see "Russian passages"). A short Russian
-  sentence, or one without `щ`,
-  `ы` and two function words, is converted; an Uzbek sentence of three
-  words or more without `ў қ ғ ҳ` but with `ы` or two words such as `она`
-  and `от` is kept.
+  heuristic: it finds 24 of 40 Russian passages of its test set (see "Russian
+  passages"). A short Russian sentence, or one without `щ`,
+  `ы` and two function words, is converted. An Uzbek sentence of three
+  words or more without `ў қ ғ ҳ` is kept if it has two words such as `она`
+  and `от`, or if it has `щ` or `ы` and no other word that the library knows to
+  be Uzbek (`Чемпион лыжани ечди.`).
+- **Words with two readings.** Some Latin words are two words in Cyrillic, and
+  the library writes one of them, whatever the text is about. `yod` is `ёд`
+  (memory) and `йод` (iodine): it gives `ёд`, and `yodli tuz` gives `ёдли туз`,
+  while `yodlangan` gives `йодланган`, as lex.uz has it. To Latin both are `yod`.
+  `mol` is `мол` (cattle) and `моль` (the unit of chemistry): it gives `мол`.
+  `convert_detailed` does not mark these words: read a text about chemistry by
+  eye.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
   `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)
@@ -2787,7 +2913,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.9'
+'uz-2026-alphabet+project-2026.12.10'
 
 ```
 
@@ -2805,8 +2931,9 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 `latin_1995`, `2026.12.6`, and 0.12.0, with the technical abbreviations and
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
 the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
-and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. A release that changes none of
-their output keeps the value, as 0.7.0 does, and 0.11.0, whose
+and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
+0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`. A release
+that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
 as 0.6.0 does, or only the key of `normalize`, as 0.10.0 does. The table is

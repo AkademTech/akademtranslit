@@ -54,7 +54,8 @@ REPO = Path(__file__).resolve().parent.parent
 LIST = (
     "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP HTTP HTTPS FTP SFTP SSH "
     "SSL TLS TCP UDP DNS URL URI API SDK USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS PNG JPG JPEG GIF SVG TIFF BMP WEBP "
-    "AVI MKV WAV MP3 MP4 ZIP RAR EPUB ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT"
+    "AVI MKV WAV MP3 MP4 ZIP RAR EPUB ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT "
+    "BYD"  # 0.16.0
 ).split()
 
 # (Latin, Cyrillic), read from latin_1995, latin_2026 and "auto".
@@ -97,7 +98,7 @@ ABBREVIATIONS = [
 
 def test_the_list():
     assert sorted(TECHNICAL_ABBREVIATIONS) == sorted(LIST)
-    assert len(set(LIST)) == len(LIST) == 73
+    assert len(set(LIST)) == len(LIST) == 74
 
 
 @pytest.mark.parametrize("latin, cyrillic", ABBREVIATIONS)

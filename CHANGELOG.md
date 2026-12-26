@@ -1,5 +1,85 @@
 # Changelog
 
+## 0.16.0 — 2026-12-26
+
+Abbreviations of Uzbek are written right in every direction: `YTT` → `ЯТТ`, `GES` →
+`ГЭС`, `МЧЖ` → `MChJ`. More words with `t` + `s` are right in Cyrillic: `sportsmen` →
+`спортсмен`, `avtomatsoz` → `автоматсоз`. So are more misspelt ones: `reestr` →
+`реестр`. With `skip_russian=True` one Russian word no longer keeps a whole Uzbek
+sentence in Cyrillic: `Дадам борщ пиширди.` is converted.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.10`. The changes are in words in capitals
+(abbreviations), in words with `-soz`, `-sifat`, `-sira-`, `-san` or more forms of
+`-sa` and `-sin` after a `t`, and in 29 stems and 10 names. The key of `normalize`
+does not change.
+
+### Added
+
+- **41 abbreviations of Uzbek** (`evaluation/abbreviations-2026-12/`) whose letters do
+  not show the other alphabet: `YTT` → `ЯТТ`, `DTS` → `ДТС`, `MAGATE` → `МАГАТЭ`,
+  `ТДЮУ` → `TDYU`. A suffix may follow: `МЧЖнинг` → `MChJning`. They are read in
+  capitals only: `ytt` and `Ges` are words like any other.
+- **`BYD` stays as it is, as `PDF` does:** `BYDga` → `BYDга` (was `БЙДга`). It is mostly
+  the make of cars. `БЮД`, *bojxona yuk deklaratsiyasi*, is `BYUD` in Latin, as before.
+- **10 more loanwords as they are often misspelt in Latin**
+  (`evaluation/misspellings-2026-12/`): `reestr` → `реестр`, `proeksiya` → `проекция`,
+  `kariera` → `карьера`. Only the Cyrillic is put right. From one Latin alphabet to the
+  other such a word stays as you typed it.
+- **`-soz`, `-sifat` and `-sira-` after a `t`:** the `ts` is `тс` and not `ц`, with any
+  suffix after them: `avtomatsozlik` → `автоматсозлик` (was `автомацозлик`), `itsifat` →
+  `итсифат`, `yotsiradi` → `ётсиради`. So it is in more forms of a verb, and before
+  `-san`: `ketsaydi` → `кетсайди` (was `кецайди`), `aytsaydim` → `айтсайдим`,
+  `ketsinki` → `кетсинки`, `yigitsan` → `йигитсан` (was `йигицан`). `patsan` and
+  `meditsinam` (*my medicine*) keep their `ц`.
+- **19 stems and 10 names in which a `t` and an `s` meet:** `sportsmen` → `спортсмен`
+  (was `спорцмен`), `detsad` → `детсад`, `sovetskiy` → `советский`, `otsoqol` →
+  `отсоқол`, `Vatson` → `Ватсон`, `Bratsk` → `Братск`. The names are found only with a
+  capital. There is no rule for `-tsk-`: `Donetsk` is `Донецк`, as before.
+- **`stems` and `is_form` read abbreviations of two letters:** `PQda`, `PQga` and
+  `XKning`. Both letters have to be capitals and the suffix small: `pqda` is not read.
+  `emasmisan` and `emasmisiz` are forms of `emoq` now.
+
+### Changed
+
+- **`DXX` and `MXX` are abbreviations, `ДХХ` and `МХХ`.** They are Roman numerals only
+  before `yil`, `asr`, `bob`, `jild` and `tom`, or beside another numeral: `DXX yil` →
+  `DXX йил`.
+- **`TS` is `ТС` in a short word in capitals:** `RTSga` → `РТСга` (was `РЦга`). It is so
+  in words of at most five letters that the library does not know. `LITSEY` and `TSEX`
+  are `ЛИЦЕЙ` and `ЦЕХ`, as before.
+- **The apostrophe between an abbreviation and its suffix is left out in Cyrillic:**
+  `AQSh'ga` → `АҚШга` (was `АҚШЪга`). In Latin it stays.
+- **`russian_spans` and `skip_russian`:** a sentence with `щ` or `ы` is Uzbek if it has
+  more Uzbek words than Russian function words. `Сырдарё вилояти маркази.` is Uzbek
+  now, and `Он купил новый плащ` is Russian, as before. In 200 Uzbek sentences with one
+  such word (`evaluation/russian-2026-12/one-word.tsv`), 3 of the 549 other words are
+  still taken for Russian; before it was all of them. In 35 sentences that were not
+  used to make the rule it is 14 of 93 words.
+- **`stems` and `is_form` with `derived=True`** do not read three misspellings:
+  `boshlik` if your list has `boshliq` (`stems` only, since `is_form` does not see your
+  list), `metallli`, and `yozmoqli`. `metallilar`, which is right, is read now. Without
+  `derived=True` nothing changes here.
+- **`WordList.known`** knows `DNKka` and `OAQqa`, as it knows `DNKga`. An abbreviation
+  of two letters that is in your list is known before a suffix too: `PQda` and `ПҚда`,
+  but not `pqda` or `PQDA`. Python only.
+- **`cyrillic_spelling`** gives `спортсмен` for `спорцмен` and `Ватсон` for `Вацон`, and
+  no longer suggests a `ц` for `спортсмен`, `автоматсоз` or `айтсайдим`, which are
+  right. Python only.
+- The table of stems has 1,874 stems (1,846 before). In the texts of lex.uz, 31.4
+  million words, 12,824 differ from what is written there, abbreviations not counted;
+  with 0.15.0 it was 12,848. Abbreviations in capitals, 349,909 of them: from Cyrillic
+  to Latin 324 differ (9,362 before), from Latin to Cyrillic 2,980 (14,402 before).
+  262 of each are `БЮД`, which lex.uz mostly writes `BYD`.
+- Two words that were as in lex.uz are not now, `реэстридан` and `реэстрдан`, 4 times
+  in all. It misspells them, and they are written right now (`реестридан`).
+
+### Golden
+
+- **Golden diff 0.15.0 → 0.16.0, of 1441 inputs: 2:** c1173 (`MÇJ va AQŞ`) and c1177
+  (`АҚШда ва МЧЖнинг`), where `MCHJ` is now `MChJ` in the 1995 alphabet. `tags` 0 / 57,
+  `scripts` 0 / 6. No inputs are added.
+
 ## 0.15.0 — 2026-12-25
 
 Names of places and people are written right in Cyrillic: `Irkutsk` → `Иркутск`,

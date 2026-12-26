@@ -28,7 +28,7 @@ The library is imported from ``src/`` of this repository, as
     ``russian_spans(text)`` and ``to_latin(text, "latin_1995",
     skip_russian=True)`` for every sentence of
     ``evaluation/russian-2026-12/sentences.tsv`` (0.9.0, when the port got
-    them).
+    them); and ``russian_spans(text)`` for ``one-word.tsv`` there (0.16.0).
 ``english-<version>.json``
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
     every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
@@ -84,6 +84,7 @@ REPO = JS.parent
 FIXTURES = JS / "test" / "fixtures"
 INPUTS = REPO / "golden" / "inputs.json"
 SENTENCES = REPO / "evaluation" / "russian-2026-12" / "sentences.tsv"
+ONE_WORD = REPO / "evaluation" / "russian-2026-12" / "one-word.tsv"
 LEXUZ = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 ENGLISH_SENTENCES = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 
@@ -709,6 +710,10 @@ def tables() -> dict:
             "RUSSIAN_FUNCTION_WORDS": jsonable(russian.RUSSIAN_FUNCTION_WORDS),
             "MIN_WORDS": russian.MIN_WORDS,
             "MIN_FUNCTION_WORDS": russian.MIN_FUNCTION_WORDS,
+            # 0.16.0
+            "UZBEK_WORDS": jsonable(russian.UZBEK_WORDS),
+            "UZBEK_ENDINGS": russian.UZBEK_ENDINGS,
+            "NOT_UZBEK_ENDINGS": russian.NOT_UZBEK_ENDINGS,
             "_SENTENCE_ENDS": jsonable(russian._SENTENCE_ENDS),
             "_LINE_ENDS": jsonable(russian._LINE_ENDS),
             "_QUOTE_PAIRS": jsonable(russian._QUOTE_PAIRS),
@@ -915,8 +920,8 @@ def text_cases() -> list:
 def form_cases() -> dict:
     """The grammar of ``akademtranslit.forms`` and what it finds."""
     names = ("BITTA", "CAUSATIVES", "CHANGES", "CHA_LETTERS", "COLLECTIVES", "DE_YE", "DROPPED", "EMOQ", "ENDS", "GI_WORDS",
-             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "MY_PRONOUNS", "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS",
-             "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
+             "HYPHENATED", "I_WORDS", "KEEPS", "KEEPS_END", "KI_WORDS", "MOQ_NOUNS", "MOQ_NOUNS_END", "MY_PRONOUNS",
+             "NOUNS_IN_MOQ", "NUMERALS", "OQ_WORDS", "PRONOUNS", "QI_WORDS", "THAT_WORDS", "Y_MAVZU", "Y_WORDS")
     samples = form_samples.FORMS + form_samples.DERIVED_FORMS + form_samples.OTHERS
     counts = {}
     for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n"):
@@ -986,6 +991,10 @@ def documents() -> dict:
         }
         for row in sentence_rows(sentences)
     }
+    # 0.16.0: one Russian word in an Uzbek sentence (every row of one-word.tsv).
+    one_word = ONE_WORD.read_bytes()
+    russian["one_word_sha256"] = hashlib.sha256(one_word).hexdigest()
+    russian["one_word"] = {row["id"]: outcome(lambda r=row: lib.russian_spans(r["text"])) for row in sentence_rows(one_word)}
 
     # 0.11.0: the evaluation set of the English passages.
     sentences = ENGLISH_SENTENCES.read_bytes()

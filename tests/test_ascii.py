@@ -167,7 +167,7 @@ def test_capital_s_and_c_cedilla_have_two_forms():
     "text,expected",
     [
         ("Тошкент ŞAHAR", "Toshkent SHAHAR"),
-        ("MÇJ va AQŞ", "MCHJ va AQSH"),  # to_latin writes these itself
+        ("MÇJ va AQŞ", "MChJ va AQSH"),  # to_latin writes these itself (MChJ since 0.16.0)
         ("Şavkat", "Shavkat"),
         ("Тошкент Şahar", "Toshkent Shahar"),
         ("Тошкент ÇÖLPON, Çölpon", "Toshkent CHOLPON, Cholpon"),
