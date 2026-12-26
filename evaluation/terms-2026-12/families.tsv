@@ -1,0 +1,188 @@
+# Families of scientific terms: a root in the 1995 Latin alphabet and its Cyrillic. AkademTranslit, December 2026. README.md here.
+letter	before	root	after	cyrillic	example	example_cyrl
+ц	(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))	sito	(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)	цито	sitokin	цитокин
+ц	(?:(?<=[^bv]o)|(?<=trombo))	sit	(?=oz|ar|ur|~)	цит	leykositoz	лейкоцитоз
+ц	(?:(?<=^o)|(?<=^ovo))	sit	(?=~)	цит	oosit	ооцит
+ц	(?<=^peri)	sit	(?=~)	цит	perisit	перицит
+ц	(?<=trans)	sit	(?=oz)	цит	transsitoz	трансцитоз
+ц	^	sit	(?=idin)	цит	sitidin	цитидин
+ц	^	sitrul	(?!l)	цитрулл	sitrulin	цитруллин
+ц	^	sitr	(?=[aiu])	цитр	sitrullin	цитруллин
+ц	(?:(?<=^)|(?<=[aioey]))	sikl	(?=[eo][a-z]|i[ndt]|iz|$)	цикл	tetrasiklin	тетрациклин
+ц	(?:(?<=^)|(?<=[ioy]))	siklik		циклик	polisiklik	полициклик
+ц		siklovir		цикловир	gansiklovir	ганцикловир
+ц	^	sisplat		цисплат	sisplatin	цисплатин
+ц	^	seliak		целиак	seliakiya	целиакия
+ц	^	selenter		целентер	selenterat	целентерат
+ц		sirk	(?=ul|um|ad)	цирк	mikrosirkulyatsiya	микроциркуляция
+ц		sirr	(?=oz|ot)	цирр	sirrotik	цирротик
+ц		serebr	(?=al|um|it|ovas|o[a-uw-z][a-z])	церебр	intraserebral	интрацеребрал
+ц		serebell		церебелл	serebellum	церебеллум
+ц		servit?sit		цервицит	servitsit	цервицит
+ц		servik		цервик	endoservikal	эндоцервикал
+ц		ent?sefal		энцефал	diensefal	диэнцефал
+ц		sefal		цефал	gidrosefaliya	гидроцефалия
+ц	^	sef	(?=azol|iks|tri|tra|taz|tar|otak|oper|uro|epim|akl|podo|aman|dini|oksit)	цеф	seftazidim	цефтазидим
+ц		sistiserk		цистицерк	neyrosistiserkoz	нейроцистицеркоз
+ц	(?<=[ioy])	sist	(?=it|i[ns]|ein|o[a-km-z]|ek)	цист	dakriosistit	дакриоцистит
+ц	(?<=ole)	sist		цист	xolesistit	холецистит
+ц	(?<=til)	sist	(?=ein)	цист	atsetilsistein	ацетилцистеин
+ц	^	sist	(?=it|in|ein|o[a-km-z]|ek|aden)	цист	sistinuriya	цистинурия
+ц		kalt?semi	(?=ya|k)	кальциеми	gipokalsemiya	гипокальциемия
+ц		kalt?s	(?=i(?!z|mon|n(?:lar)?$)|et)	кальц	kalsitonin	кальцитонин
+ц	(?<=[aeou])	sian	(?=i[dn]|oz|ot|at|o[bgk])	циан	akrosianoz	акроцианоз
+ц	^	eksentr		эксцентр	eksentrik	эксцентрик
+ц		sentr		центр	sentrosoma	центросома
+ц		sellyu		целлю	metilsellyuloza	метилцеллюлоза
+ц		sello	(?=b|f)	целло	sellofan	целлофан
+ц	^	selom	(?=ik)	целом	selomik	целомик
+ц	^	set	(?=il|iriz|uks|rim)	цет	setilpiridin	цетилпиридин
+ц	^	seremon		церемон	seremoniya	церемония
+ц	^	serkari		церкари	serkariy	церкарий
+ц	^	ser	(?=umen|ulo)	цер	seruloplazmin	церулоплазмин
+ц	^	sinnar		циннар	sinnarizin	циннаризин
+ц	^	simetid		циметид	simetidin	циметидин
+ц		leysin		лейцин	izoleysin	изолейцин
+ц		floksasin		флоксацин	levofloksasin	левофлоксацин
+ц	(?<=[eoa])	misin	(?=~)	мицин	gentamisin	гентамицин
+ц	(?<=[ei])	sillin	(?=~)	циллин	ampisillin	ампициллин
+ц		aset	(?=il|on|aldeg|amin|amid)	ацет	asetilxolin	ацетилхолин
+ц	(?<!q)	asid	(?=oz|ofil|emi|uri|ogen)	ацид	ketoasidoz	кетоацидоз
+ц	(?<!n)	glis	(?=in|er|id|ir)	глиц	trigliserid	триглицерид
+ц	(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))	sid	(?=~)	цид	bakterisid	бактерицид
+ц	^	suisid		суицид	suisid	суицид
+ц		antasid		антацид	antasidlar	антацидлар
+ц		seno	(?=z(?!o)|tip)	цено	biosenoz	биоценоз
+ц		salisil		салицил	asetilsalisilat	ацетилсалицилат
+ц		basill		бацилл	basillyar	бацилляр
+ц		resess		рецесс	resessiv	рецессив
+ц		residiv		рецидив	residivlik	рецидивлик
+ц		spesif		специф	nospesifik	носпецифик
+ц		spesial		специал	spesializatsiya	специализация
+ц		septisem		септицем	septisemiya	септицемия
+ц		nosi	(?=sep)	ноци	nosiseptiv	ноцицептив
+ц	(?<=pa)	rasetam		рацетам	parasetamol	парацетамол
+ц		plasent		плацент	plasentar	плацентар
+ц		lesitin		лецитин	lesitin	лецитин
+ц		vaksin		вакцин	revaksinatsiya	ревакцинация
+ц		suksin		сукцин	suksinat	сукцинат
+ц		presipit		преципит	presipitat	преципитат
+ц		misell		мицелл	misella	мицелла
+ц		insident		инцидент	insidentlik	инцидентлик
+ц		koinsid		коинцид	koinsidensiya	коинциденция
+ц	^	pasi	(?=y?ent)	паци	pasiyent	пациент
+ц		siz	(?=iya|ion|or)	циз	insiziya	инцизия
+ц		eks?siz	(?=iya|ion)	эксциз	eksiziya	эксцизия
+ц		ekss?ess	(?!u)	эксцесс	eksess	эксцесс
+ц		viss	(?=er)	висц	visseral	висцерал
+ц		fass	(?=i[aiokty])	фасц	fassiotomiya	фасциотомия
+ц		ssin	(?=ti[gl])	сцин	ssintigrafiya	сцинтиграфия
+ц		ssiatik		сциатик	ssiatika	сциатика
+ц		dissiplin		дисциплин	multidissiplinar	мультидисциплинар
+ц	^	abss	(?=[ei])	абсц	abssizin	абсцизин
+ц	(?<=[flnrv]e)	ssens	(?=iya)	сценц	koalessensiya	коалесценция
+ц	(?<=[flnrv]e)	ss	(?=en[st]|ein)	сц	fluoressent	флуоресцент
+ц		inflyuen(?:ts|s)a		инфлюэнца	inflyuensa	инфлюэнца
+ц		influen(?:ts|s)a		инфлюэнца	influensa	инфлюэнца
+ц	(?:(?<=[dgjnv])|(?<=fer)|(?<=ist)|(?<=[ip][oei]t))	ens	(?=iya|iat)	енц	konvergensiya	конвергенция
+ц	(?<=iva)	lens	(?=iya)	ленц	ekvivalensiya	эквиваленция
+ц	(?<=i)	y?ens	(?=iya)	енц	insufitsiensiya	инсуфициенция
+ц		ensial		енциал	eksponensial	экспоненциал
+ц	(?<=v)	ension		енцион	konvension	конвенцион
+ц		stans	(?=iya|ion)	станц	substansiya	субстанция
+ц	(?<=toler)	ans	(?=iya)	анц	toleransiya	толеранция
+кц	(?:(?<=^)|(?<=inter))	aks	(?=iya|ion)	акц	interaksiya	интеракция
+кц	(?<![ap])(?<!ft)	raks	(?=iya|ion)	ракц	kontraksiya	контракция
+кц		duks	(?=iya|ion)	дукц	adduksiya	аддукция
+кц		feks	(?=iya|ion)	фекц	reinfeksiya	реинфекция
+кц		seks	(?=iya|ion)	секц	biseksiya	бисекция
+кц		zeks	(?=iya|ion)	зекц	mikrorezeksiya	микрорезекция
+кц	(?:(?<=^)|(?<=^e)|(?<=se)|(?<=ol)|(?<=tel))	leks	(?=iya|ion)	лекц	seleksiya	селекция
+кц		kompleks	(?=iya)	комплекц	kompleksiya	комплекция
+кц	(?:(?<=[kr]or)|(?<=di)|(?<=sur))	reks	(?=iya|ion)	рекц	korreksiya	коррекция
+кц	^	ereks	(?=iya|ion)	эрекц	ereksiya	эрекция
+кц		teks	(?=iya|ion)	текц	proteksiya	протекция
+кц	(?<=kon)	neks	(?=iya)	некц	konneksiya	коннекция
+кц		inyeks	(?=iya|ion)	инъекц	reinyeksiya	реинъекция
+кц	(?<=[aeo])	yeks	(?=iya|ion)	екц	proyeksiya	проекция
+кц		speks	(?=iya|ion)	спекц	retrospeksiya	ретроспекция
+кц		veks	(?=iya|ion)	векц	konveksiya	конвекция
+кц		riks	(?=iya|ion)	рикц	vazokonstriksiya	вазоконстрикция
+кц	(?<!e)	diks	(?=iya|ion)	дикц	yurisdiksiya	юрисдикция
+кц	(?<=tr)	uks	(?=iya|ion)	укц	obstruksiya	обструкция
+кц	^	auks	(?=ion)	аукц	auksion	аукцион
+кц		unks	(?=iya|ion)	ункц	disfunksiya	дисфункция
+кц	(?<!f)	inks	(?=iya)	инкц	ekstinksiya	экстинкция
+кц		sanks	(?=iya|ion)	санкц	sanksiya	санкция
+пц	(?<!anti)(?<!^a)(?<=[a-z])	seps	(?=iya|ion)	цепц	kontrasepsiya	контрацепция
+пц	(?<!anti)(?<!^a)(?<=[a-z])	tseps	(?=iya|ion)	цепц	propriotsepsiya	проприоцепция
+пц	(?<=[a-z])	sept	(?=iv|or)	цепт	proprioseptiv	проприоцептив
+пц	(?<=re)	sept		цепт	xemoreseptor	хеморецептор
+пц		konsept		концепт	konseptual	концептуал
+пц		rbs	(?=iya|ion)	рбц	reabsorbsiya	реабсорбция
+пц		skrips	(?=iya|ion)	скрипц	transkripsiya	транскрипция
+пц		rups	(?=iya|ion)	рупц	interrupsiya	интеррупция
+е		miel	(?=$|i|o)	миел	poliomielit	полиомиелит
+е		piel	(?=it|o)	пиел	pielonefrit	пиелонефрит
+е		ient	(?!er|ro|om|od)	иент	nutrient	нутриент
+е		iemi	(?=ya|k)	иеми	giperkaliemiya	гиперкалиемия
+е		gigien		гигиен	gigienologiya	гигиенология
+е	^	diet	(?=olog|oter)	диет	dietoterapiya	диетотерапия
+е		karies		кариес	kariesogen	кариесоген
+е		riet	(?=al|et)	риет	parietal	париетал
+э		ektomi		эктоми	appendektomiya	аппендэктомия
+э	(?<!at[ei]l)	ektaz	(?!a)	эктаз	flebektaziya	флебэктазия
+э		esteraz		эстераз	xolinesteraza	холинэстераза
+э		epiteli		эпители	subepitelial	субэпителиал
+э		epiderm		эпидерм	transepidermal	трансэпидермал
+э		ezofag		эзофаг	transezofageal	трансэзофагеал
+э		embol	(?=i|o|e)	эмбол	trombemboliya	тромбэмболия
+ь		mult	(?=i|o|fil)	мульт	multivitamin	мультивитамин
+ь	^	altern	(?=[aio])	альтерн	alternator	альтернатор
+ь		simultan		симультан	simultant	симультант
+ь		sulf		сульф	sulfadiazin	сульфадиазин
+ь		valv	(?=u|o|e|a(?!la))	вальв	valvulit	вальвулит
+ь	^	valg		вальг	valgus	вальгус
+ь	^	valpro		вальпро	valproat	вальпроат
+ь		salmonell		сальмонелл	salmonellyoz	сальмонеллёз
+ь		salpin	(?=g|ks)	сальпин	gidrosalpinks	гидросальпинкс
+ь		albumin		альбумин	gipoalbuminemiya	гипоальбуминемия
+ь	^	alb	(?=in[io]|it|end)	альб	albendazol	альбендазол
+ь	^	algolog		альголог	algologiya	альгология
+ь	^	algin		альгин	alginat	альгинат
+ь		analg	(?=e[tz]|in)	анальг	analgeziya	анальгезия
+ь		aldeg		альдег	atsetaldegid	ацетальдегид
+ь		aldoster		альдостер	giperaldosteronizm	гиперальдостеронизм
+ь	^	aldo	(?=z[ai]|la)	альдо	aldolaza	альдолаза
+ь	^	alfa	(?=[a-z]{3})(?!vit|lar)	альфа	alfavirus	альфавирус
+ь		alveol		альвеол	intraalveolyar	интраальвеоляр
+ь		oftalm		офтальм	ekzoftalm	экзофтальм
+ь		pulm	(?=on)	пульм	pulmonal	пульмонал
+ь		pulp	(?=[aeiou])(?!ar)	пульп	pulpotomiya	пульпотомия
+ь		pulver	(?=iz)	пульвер	pulverizator	пульверизатор
+ь		puls	(?=[aeio])(?!iz|imon)	пульс	kardiopulsatsiya	кардиопульсация
+ь		uls	(?=iya|ion|iv)	ульс	konvulsiya	конвульсия
+ь		emul	(?=g|s)	эмуль	fakoemulsifikatsiya	факоэмульсификация
+ь		kult	(?=ur|iv)	культ	mikrokultura	микрокультура
+ь	(?:(?<=^o)|(?<=^ok))	kult		культ	okkultizm	оккультизм
+ь		skulpt		скульпт	skulptura	скульптура
+ь		kulmin		кульмин	kulminatsion	кульминацион
+ь		delt	(?=a|oi)	дельт	deltoid	дельтоид
+ь		galvan		гальван	fotogalvanik	фотогальваник
+ь		filtr		фильтр	plazmofiltratsiya	плазмофильтрация
+ь	^	falsif		фальсиф	falsifikat	фальсификат
+ь		malt	(?=oz|az|ode)	мальт	maltaza	мальтаза
+ь	^	malform		мальформ	malformatsiya	мальформация
+ь		gelmint		гельминт	antigelmint	антигельминт
+ь		volt	(?!er)	вольт	voltmetr	вольтметр
+ь		vulv		вульв	vulvit	вульвит
+ь		vulg	(?=ar)	вульг	vulgar	вульгар
+ь		bulb	(?=ar|it|o|iy)	бульб	bulbar	бульбар
+ь		kolp	(?=it(?!s)|o[a-z])	кольп	kolposkopiya	кольпоскопия
+ь		kalkul		калькул	nefrokalkulyoz	нефрокалькулёз
+ь		kalmodul		кальмодул	kalmodulin	кальмодулин
+ь		palm	(?=it|ar)	пальм	palmitat	пальмитат
+ь		palpat		пальпат	palpator	пальпатор
+ь		solv	(?=at|ent|ol)	сольв	solvatatsiya	сольватация
+ь		pelv	(?=i|ek)	пельв	pelvimetriya	пельвиметрия
+ь		ultra	(?=[a-z])	ультра	ultrastruktura	ультраструктура

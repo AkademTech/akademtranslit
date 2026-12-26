@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and lists of loanwords and of
-misspelt ones.
+list of medical stems, a review of the table, lists of loanwords and of
+misspelt ones, and scientific terms.
 
     python tools/build_lexicon.py --write    # write the table, in Python and in JavaScript
     python tools/build_lexicon.py --check    # exit 1 if the files differ from a fresh build
@@ -14,8 +14,10 @@ often they occur and in how many documents; since 0.4.1,
 (step 7); since 0.5.0, ``evaluation/lexicon-review-2026-12/review.tsv``,
 a review of the table (step 8); since 0.14.0,
 ``evaluation/loanwords-2026-12/stems.tsv``, loanwords with their Cyrillic
-(step 10); and, since 0.15.0, ``evaluation/misspellings-2026-12/stems.tsv``,
-misspelt loanwords with the Cyrillic of the word that is meant (step 10 too).
+(step 10); since 0.15.0, ``evaluation/misspellings-2026-12/stems.tsv``,
+misspelt loanwords with the Cyrillic of the word that is meant (step 10 too);
+and, since 0.17.0, ``evaluation/terms-2026-12/``, a few scientific terms (step
+10 too) and the families that all others belong to (step 11).
 One list of entries is written twice, as ``src/akademtranslit/lexicon_data.py``
 and ``js/src/lexicon.js``; :mod:`akademtranslit.lexicon` says how the library
 uses it.
@@ -110,7 +112,16 @@ How the table is made:
     lex.uz pairs, ``--report`` lists. A row with a hyphen makes no entry: the
     library reads each part of such a word on its own. The rows of
     ``evaluation/misspellings-2026-12/stems.tsv`` follow them in the same way
-    (0.15.0): ``klient`` клиент, whose 1995 spelling is ``kliyent``.
+    (0.15.0): ``klient`` клиент, whose 1995 spelling is ``kliyent``; and those
+    of ``evaluation/terms-2026-12/stems.tsv`` last (0.17.0).
+
+11. The families of terms come apart from the stems, as the names do (0.17.0,
+    :func:`read_families`): ``evaluation/terms-2026-12/families.tsv``, the
+    roots that the library looks for inside a word, in what no stem of the
+    table writes. The files hold them as ``FAMILIES``, the fifth argument of
+    the ``Lexicon``, in the order of the file, which decides between two that
+    begin at one place. They take no part in the steps, but the table with
+    them must write each row's example as the row has it.
 
 The files also hold the first parts of compound loanwords,
 ``evaluation/lexicon-review-2026-12/prefixes.tsv`` (0.5.0), as ``PREFIXES``:
@@ -146,7 +157,9 @@ PREFIXES = REPO / "evaluation" / "lexicon-review-2026-12" / "prefixes.tsv"
 NAMES = REPO / "evaluation" / "places-2026-12" / "proper-names.tsv"
 LOANWORDS = REPO / "evaluation" / "loanwords-2026-12" / "stems.tsv"
 MISSPELLINGS = REPO / "evaluation" / "misspellings-2026-12" / "stems.tsv"
-SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
+TERMS = REPO / "evaluation" / "terms-2026-12" / "stems.tsv"
+FAMILIES = REPO / "evaluation" / "terms-2026-12" / "families.tsv"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12"
 PYTHON_FILE = REPO / "src" / "akademtranslit" / "lexicon_data.py"
 JS_FILE = REPO / "js" / "src" / "lexicon.js"
 
@@ -307,8 +320,8 @@ def read_names(path: Path = NAMES, table=None) -> list:
             latin, cyrillic, _source = fields
             if not _NAME_RE.fullmatch(latin) or not _NAME_RE.fullmatch(cyrillic):
                 raise ValueError(f"{path.name}: not words joined by one space or hyphen: {latin!r}, {cyrillic!r}")
-            spelled_2026 = lib.convert(latin, "latin_1995", "latin_2026", protect=False)
-            if lib.convert(spelled_2026, "latin_2026", "latin_1995", protect=False) != latin:
+            spelled_2026 = lib.convert(latin, "latin_1995", "latin_2026", protect=False, lexicon=False)
+            if lib.convert(spelled_2026, "latin_2026", "latin_1995", protect=False, lexicon=False) != latin:
                 raise ValueError(f"{path.name}: {latin!r} does not come back from latin_2026 {spelled_2026!r}")
             rules = lib.convert(latin, "latin_1995", "cyrillic", protect=False, lexicon=table or False)
             if rules == cyrillic:
@@ -331,7 +344,8 @@ def read_loanwords(path: Path = LOANWORDS) -> list:
     of the file. A row may leave out its last columns when they are empty. A
     stem that ends in ``ь`` in Cyrillic must say how it is before a suffix,
     without it, and no other may differ there. The misspelt loanwords
-    (:data:`MISSPELLINGS`, 0.15.0) are such a file too."""
+    (:data:`MISSPELLINGS`, 0.15.0) and the terms (:data:`TERMS`, 0.17.0) are
+    such files too."""
     entries = []
     header = None
     with open(path, encoding="utf-8", newline="\n") as f:
@@ -353,6 +367,50 @@ def read_loanwords(path: Path = LOANWORDS) -> list:
     if len({entry[0] for entry in entries}) != len(entries):
         raise ValueError(f"{path.name}: a stem is repeated")
     return entries
+
+
+#: The columns of the families (step 11), in their order.
+FAMILY_COLUMNS = ("letter", "before", "root", "after", "cyrillic", "example", "example_cyrl")
+
+
+def read_families(path: Path = FAMILIES) -> list:
+    """Step 11 (0.17.0): the rows of the families at ``path``, after its ``#``
+    lines and header, as tuples of :data:`FAMILY_COLUMNS`, in the order of the
+    file. :class:`akademtranslit.lexicon.Lexicon` checks the patterns."""
+    rows = []
+    header = None
+    with open(path, encoding="utf-8", newline="\n") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            fields = tuple(line.rstrip("\n").split("\t"))
+            if header is None:
+                if fields != FAMILY_COLUMNS:
+                    raise ValueError(f"{path.name}: the columns are {fields}, not {FAMILY_COLUMNS}")
+                header = fields
+                continue
+            if (len(fields) != len(FAMILY_COLUMNS) or any(ch in line for ch in '"\\`')
+                    or not all(field for name, field in zip(FAMILY_COLUMNS, fields) if name not in ("before", "after"))):
+                raise ValueError(f"{path.name}: not a family: {line!r}")
+            rows.append(fields)
+    if len({row[1:4] for row in rows}) != len(rows):
+        raise ValueError(f"{path.name}: a family is repeated")
+    return rows
+
+
+def families_of(rows: list) -> list:
+    """What the table holds of :func:`read_families`: ``(before, root, after,
+    cyrillic)``."""
+    return [row[1:5] for row in rows]
+
+
+def check_families(rows: list, table) -> None:
+    """Raise ``ValueError`` unless ``table`` writes the example of each row."""
+    wrong = [(example, wanted, found) for *_family, example, wanted in rows
+             if (found := lib.convert(example, "latin_1995", "cyrillic", protect=False, lexicon=table)) != wanted]
+    if wrong:
+        raise ValueError("the table does not write the examples of the families: "
+                         + "; ".join(f"{example} {found}, not {wanted}" for example, wanted, found in wrong))
 
 
 def letters(text: str) -> int:
@@ -380,7 +438,7 @@ def prepare(pairs: list) -> list:
         pair.stem = stem_of(pair.latn, attested)
         words = [lib.rules.canonicalize_marks(word.lower()) for word in lib.rules._WORD_RE.findall(pair.latn)]
         pair.words = tuple((word, pair.stem if word == pair.latn else stem_of(word, attested)) for word in words)
-        pair.consistent = lib.convert(pair.cyrl, source="cyrillic", target="latin_1995") == pair.latn
+        pair.consistent = lib.convert(pair.cyrl, source="cyrillic", target="latin_1995", lexicon=False) == pair.latn
         pair.rules = lib.convert(pair.latn, source="latin_1995", target="cyrillic", lexicon=False)
         pair.rules_ok = pair.rules == pair.cyrl
     return pairs
@@ -463,8 +521,9 @@ def decide(stem: str, forms: list, threshold: float = THRESHOLD, min_docs: int =
     agree = [form for form, cyrillic in stems if cyrillic == (alone if form.latn == stem else before)]
     if max((form.docs for form in agree), default=0) < min_docs:
         return None, f"documents: {max((form.docs for form in agree), default=0)}"
-    if lib.convert(alone, source="cyrillic", target="latin_1995") != stem:
-        return None, f"not consistent: {alone} -> {lib.convert(alone, source='cyrillic', target='latin_1995')}"
+    latin = lib.convert(alone, source="cyrillic", target="latin_1995", lexicon=False)
+    if latin != stem:
+        return None, f"not consistent: {alone} -> {latin}"
     if not any(not form.rules_ok for form in agree):
         return None, RULES_AGREE
     return entry, None
@@ -482,10 +541,11 @@ def _votes(votes: Counter) -> str:
 # --- step 5: an entry may not break another stem's pair ------------------------------------
 
 
-def table_of(entries: list, prefixes=(), names=()):
+def table_of(entries: list, prefixes=(), names=(), families=()):
     """The :class:`akademtranslit.lexicon.Lexicon` of ``entries``, with
-    ``prefixes`` and ``names`` (none: the steps do not use them)."""
-    return lib.lexicon.Lexicon("".join(entry_line(entry) for entry in entries), SOURCE, prefixes, names)
+    ``prefixes``, ``names`` and ``families`` (none: the steps do not use
+    them)."""
+    return lib.lexicon.Lexicon("".join(entry_line(entry) for entry in entries), SOURCE, prefixes, names, families)
 
 
 def entry_line(entry) -> str:
@@ -637,7 +697,7 @@ def add_medical(entries: list, pairs: list, medical: list, check: bool = True):
     table = table_of(entries)
     new = []
     for row in medical:
-        if lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False) != row.latn:
+        if lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False, lexicon=False) != row.latn:
             report["not_1995"].append(row)
         elif _right(row, table):
             report["right"].append(row)
@@ -704,7 +764,7 @@ def apply_review(entries: list, pairs: list, review: list, check: bool = True):
     for row in review:
         if row.row["action"] != ADD:
             continue
-        if lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False) != row.latn:
+        if lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False, lexicon=False) != row.latn:
             report["not_1995"].append(row)
         elif _right(row, current):
             report["right"].append(row)
@@ -840,17 +900,19 @@ def build(pairs: list, keep=None, threshold: float = THRESHOLD, check: bool = Tr
 
 _PYTHON_HEAD = '''\
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and lists of loanwords and of
-misspelt ones.
+list of medical stems, a review of the table, lists of loanwords and of
+misspelt ones, and scientific terms.
 
 Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/{data}``,
 ``evaluation/medical-2026-12/{medical}``,
 ``evaluation/lexicon-review-2026-12/{review}``,
-``evaluation/loanwords-2026-12/{loanwords}`` and
-``evaluation/misspellings-2026-12/{misspellings}``, with the prefixes of
-``evaluation/lexicon-review-2026-12/{prefixes}`` and the names of
-``evaluation/places-2026-12/{names}``: do not edit, run
+``evaluation/loanwords-2026-12/{loanwords}``,
+``evaluation/misspellings-2026-12/{misspellings}`` and
+``evaluation/terms-2026-12/{terms}``, with the prefixes of
+``evaluation/lexicon-review-2026-12/{prefixes}``, the names of
+``evaluation/places-2026-12/{names}`` and the families of
+``evaluation/terms-2026-12/{families}``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
 alone and, if it differs, before a suffix; ``+`` after a stem that takes
@@ -869,27 +931,36 @@ PREFIXES = (
 PROPER_NAMES = (
 {name_lines})
 
+#: The roots of scientific terms and their Cyrillic, found inside a word too
+#: (0.17.0); ``~`` is Uzbek suffixes, or nothing, up to the end of the word.
+FAMILIES = (
+{family_lines})
+
 ENTRIES = """\\
 '''
 
 _JS_HEAD = """\
 // The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a list
-// of medical stems, a review of the table and lists of loanwords and of
-// misspelt ones.
+// of medical stems, a review of the table, lists of loanwords and of misspelt
+// ones, and scientific terms.
 //
 // Made by tools/build_lexicon.py from evaluation/lexuz-2026-12/{data},
 // evaluation/medical-2026-12/{medical},
 // evaluation/lexicon-review-2026-12/{review},
-// evaluation/loanwords-2026-12/{loanwords} and
-// evaluation/misspellings-2026-12/{misspellings}, with the prefixes of
-// evaluation/lexicon-review-2026-12/{prefixes} and the names of
-// evaluation/places-2026-12/{names}:
+// evaluation/loanwords-2026-12/{loanwords},
+// evaluation/misspellings-2026-12/{misspellings} and
+// evaluation/terms-2026-12/{terms}, with the prefixes of
+// evaluation/lexicon-review-2026-12/{prefixes}, the names of
+// evaluation/places-2026-12/{names} and the families of
+// evaluation/terms-2026-12/{families}:
 // do not edit, run `python tools/build_lexicon.py --write`. The same entries
 // as src/akademtranslit/lexicon_data.py: one stem a line, its Cyrillic alone
 // and, if it differs, before a suffix; + after a stem that takes suffixes only.
 // Then the source, the first parts of compound words, after which a stem of
 // the table is found, and official foreign names with their Cyrillic (0.8.0);
-// the names of KNOWN_NAMES of tables.js come after them (0.15.0).
+// the names of KNOWN_NAMES of tables.js come after them (0.15.0). Last the
+// roots of scientific terms and their Cyrillic, found inside a word too
+// (0.17.0); ~ is Uzbek suffixes, or nothing, up to the end of the word.
 //
 // index.js does not import this module. Pass it to the functions that convert
 // to Cyrillic: convert(text, source, "cyrillic", {{ lexicon }}),
@@ -898,7 +969,7 @@ _JS_HEAD = """\
 import {{ Lexicon }} from "./rules.js";
 import {{ KNOWN_NAMES }} from "./tables.js";
 
-/** The table made from lex.uz, the medical stems, the review and the loanwords ({count} stems). */
+/** The table made from lex.uz, the medical stems, the review, the loanwords and the terms ({count} stems). */
 export const lexicon = new Lexicon(
   `\\
 """
@@ -920,28 +991,35 @@ def _prefix_lines(prefixes: list, indent: str, width: int = 80) -> str:
 
 
 def _name_lines(names: list, indent: str, open_: str, close: str) -> str:
-    """``names``, (latin, cyrillic) pairs, one a line, as tuples or arrays."""
-    return "".join(f'{indent}{open_}"{latin}", "{cyrillic}"{close},\n' for latin, cyrillic in names)
+    """``names``, (latin, cyrillic) pairs, one a line, as tuples or arrays; the
+    families (0.17.0), four strings each, too."""
+    return "".join(indent + open_ + ", ".join(f'"{text}"' for text in name) + close + ",\n" for name in names)
 
 
-def python_text(entries: list, prefixes=(), names=()) -> str:
+#: The names of the files that the heads of the two texts name.
+_SOURCES = dict(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
+                misspellings=MISSPELLINGS.name, terms=TERMS.name, prefixes=PREFIXES.name, names=NAMES.name,
+                families=FAMILIES.name)
+
+
+def python_text(entries: list, prefixes=(), names=(), families=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return (_PYTHON_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
-                                misspellings=MISSPELLINGS.name, prefixes=PREFIXES.name, names=NAMES.name, source=SOURCE,
+    return (_PYTHON_HEAD.format(**_SOURCES, source=SOURCE,
                                 prefix_lines=_prefix_lines(prefixes, "    "),
-                                name_lines=_name_lines(names, "    ", "(", ")"))
+                                name_lines=_name_lines(names, "    ", "(", ")"),
+                                family_lines=_name_lines(families, "    ", "(", ")"))
             + body + '"""\n')
 
 
-def js_text(entries: list, prefixes=(), names=()) -> str:
+def js_text(entries: list, prefixes=(), names=(), families=()) -> str:
     body = "".join(entry_line(entry) for entry in entries)
-    return (_JS_HEAD.format(data=DATA.name, medical=MEDICAL.name, review=REVIEW.name, loanwords=LOANWORDS.name,
-                            misspellings=MISSPELLINGS.name, prefixes=PREFIXES.name, names=NAMES.name, count=len(entries)) + body
+    return (_JS_HEAD.format(**_SOURCES, count=len(entries)) + body
             + f'`,\n  "{SOURCE}",\n  [\n{_prefix_lines(prefixes, "    ")}  ],\n'
-            + f'  [\n{_name_lines(names, "    ", "[", "]")}    ...KNOWN_NAMES,\n  ],\n);\n')
+            + f'  [\n{_name_lines(names, "    ", "[", "]")}    ...KNOWN_NAMES,\n  ],\n'
+            + f'  [\n{_name_lines(families, "    ", "[", "]")}  ],\n);\n')
 
 
-def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
+def report(result: dict, pairs: list, prefixes: list, names=(), families=()) -> None:
     entries = result["entries"]
     words = [p for p in pairs if p.kind == "word"]
     print(f"pairs {len(pairs)}, consistent {sum(p.consistent for p in pairs)}, "
@@ -960,8 +1038,9 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
           f"of them stems of the table: {', '.join(p for p in prefixes if any(e[0] == p for e in entries)) or 'none'}")
     print(f"official names (step 9): {len(names)} ({NAMES.relative_to(REPO)}): "
           + "; ".join(f"{latin} {cyrillic}" for latin, cyrillic in names))
-    for path, text in ((PYTHON_FILE, python_text(entries, prefixes, names)),
-                       (JS_FILE, js_text(entries, prefixes, names))):
+    print(f"families of terms (step 11): {len(families)} ({FAMILIES.relative_to(REPO)})")
+    for path, text in ((PYTHON_FILE, python_text(entries, prefixes, names, families)),
+                       (JS_FILE, js_text(entries, prefixes, names, families))):
         data = text.encode("utf-8")
         print(f"{path.relative_to(REPO)}: {len(data)} bytes, gzip {len(gzip.compress(data, mtime=0))} bytes")
     print("\nuncertain (step 4):")
@@ -985,7 +1064,7 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
     print(f"\nthe medical stems (step 7): {MEDICAL.relative_to(REPO)}")
     print(f"  not the 1995 spelling of their Cyrillic: {len(medical['not_1995'])}")
     for row in medical["not_1995"]:
-        back = lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False)
+        back = lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False, lexicon=False)
         print(f"    {row.latn} {row.cyrl}: the 1995 spelling is {back}")
     print(f"  right already, by the rules or the lex.uz table: {len(medical['right'])}")
     print(f"  lex.uz has the stem with other Cyrillic, and its entry stays: {len(medical['conflicts'])}")
@@ -1008,7 +1087,7 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
         print(f"    {row.latn} ({row.row['action']})")
     print(f"  add, not the 1995 spelling of their Cyrillic: {len(review['not_1995'])}")
     for row in review["not_1995"]:
-        back = lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False)
+        back = lib.convert(row.cyrl, source="cyrillic", target="latin_1995", protect=False, lexicon=False)
         print(f"    {row.latn} {row.cyrl}: the 1995 spelling is {back}")
     print(f"  add, right already, by the rules or the table: {len(review['right'])}")
     for row in review["right"]:
@@ -1023,7 +1102,8 @@ def report(result: dict, pairs: list, prefixes: list, names=()) -> None:
     for stem, pair in sorted(review["broken"].items()):
         print(f"    {stem}: {pair.latn} -> {pair.cyrl}")
     loanwords = result["loanwords"]
-    print(f"\nthe loanwords (step 10): {LOANWORDS.relative_to(REPO)}, {MISSPELLINGS.relative_to(REPO)}")
+    print(f"\nthe loanwords (step 10): {LOANWORDS.relative_to(REPO)}, {MISSPELLINGS.relative_to(REPO)}, "
+          f"{TERMS.relative_to(REPO)}")
     print(f"  entries: {len(loanwords['added'])}; in place of another entry: "
           + ("; ".join(" ".join(map(str, entry[:3])) for entry in loanwords["replaced"]) or "none"))
     print(f"  written so before, and kept so: {', '.join(loanwords['guards']) or 'none'}")
@@ -1048,16 +1128,20 @@ def main(argv=None) -> int:
     load_library()
     pairs = prepare(read_pairs())
     result = build(pairs, medical=read_medical(), review=read_review(),
-                   loanwords=read_loanwords() + read_loanwords(MISSPELLINGS))
+                   loanwords=read_loanwords() + read_loanwords(MISSPELLINGS) + read_loanwords(TERMS))
     prefixes = read_prefixes()
     # Step 9: the names, checked against the table of steps 1-8 (0.8.0): the
     # loanwords have some of them too, in lowercase (polsha, vyetnam).
     names = read_names(table=table_of(result["reviewed"], prefixes))
+    # Step 11: the families, checked with the whole table (0.17.0).
+    rows = read_families()
+    families = families_of(rows)
+    check_families(rows, table_of(result["entries"], prefixes, names, families))
     texts = {
-        PYTHON_FILE: python_text(result["entries"], prefixes, names),
-        JS_FILE: js_text(result["entries"], prefixes, names),
+        PYTHON_FILE: python_text(result["entries"], prefixes, names, families),
+        JS_FILE: js_text(result["entries"], prefixes, names, families),
     }
-    counts = f"{len(result['entries'])} stems, {len(prefixes)} prefixes and {len(names)} names"
+    counts = f"{len(result['entries'])} stems, {len(prefixes)} prefixes, {len(names)} names and {len(families)} families"
     if args.write:
         for path, text in texts.items():
             path.write_bytes(text.encode("utf-8"))
@@ -1071,7 +1155,7 @@ def main(argv=None) -> int:
             return 1
         print(f"ok: {counts}, both files match")
         return 0
-    report(result, pairs, prefixes, names)
+    report(result, pairs, prefixes, names, families)
     return 0
 
 

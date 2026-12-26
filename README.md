@@ -1932,7 +1932,7 @@ spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 20 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 23 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
@@ -2113,11 +2113,12 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,874 stems, made from the words that
+library keeps them as data: a table of 1,880 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
-words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
-of misspelt ones. Converting to Cyrillic uses it by default;
+words, since 0.14.0 from a list of loanwords, since 0.15.0 from a short list
+of misspelt ones, and since 0.17.0 with the roots of scientific terms.
+Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -2248,6 +2249,31 @@ if it is a stem of the table (`ultra`), and by the rules otherwise:
 stem of the table, and `transport` has no stem of the table after `trans`.
 A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
+
+Since 0.17.0 the table also has the roots of scientific terms, 186 of them
+(`evaluation/terms-2026-12/families.tsv`): `sit-` and `sefal-` цит-, цефал-,
+`-feksiya` -фекция, `-sepsiya` -цепция, `miel-` миел-, `-ektomiya` -эктомия,
+`mult-` мульт-. They are found inside a word too, in what no stem of the table
+writes, so a term need not be in any list. Both spellings of a term give the
+same Cyrillic:
+
+```python
+>>> to_cyrillic("sitokin, intraserebral, gidrosefaliya, reinfeksiya, kontrasepsiya")
+'цитокин, интрацеребрал, гидроцефалия, реинфекция, контрацепция'
+>>> to_cyrillic("mielitda, appendektomiya, multivitaminlar, nutrient")
+'миелитда, аппендэктомия, мультивитаминлар, нутриент'
+>>> to_cyrillic("mikrosirkulyatsiya, mikrotsirkulyatsiya, pielonefrit, piyelonefrit")
+'микроциркуляция, микроциркуляция, пиелонефрит, пиелонефрит'
+>>> to_cyrillic("sitora, sirka, serob, servis, refleksiya, epilepsiya, fonendoskop")
+'ситора, сирка, сероб, сервис, рефлексия, эпилепсия, фонендоскоп'
+
+```
+
+A root has conditions on the letters around it, which keep it out of the words of
+the last example. Only the way to Cyrillic uses the roots; the Latin of a
+Cyrillic term is as before. A `Lexicon` of your own takes them as its fifth
+argument, `families`, each as `(before, root, after, cyrillic)`: three parts of a
+regular expression and the Cyrillic of the root.
 
 Since 0.8.0 the table also has official foreign names
 (`evaluation/places-2026-12/`): 24 names of the classifier of the

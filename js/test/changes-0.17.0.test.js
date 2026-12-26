@@ -1,0 +1,166 @@
+// Changes in 0.17.0. The same tables as tests/test_changes_0_17_0.py, whose
+// head describes the changes.
+//
+// A. Families of scientific terms: roots that the table finds inside a word too
+//    (intraserebral интрацеребрал, reinfeksiya реинфекция, mielit миелит,
+//    appendektomiya аппендэктомия, multivitamin мультивитамин), the fifth
+//    argument of Lexicon.
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import { CYRILLIC, LATIN_1995, LATIN_2026, convert, convertDetailed, toCyrillic } from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
+import { Lexicon } from "../src/rules.js";
+import { linear } from "./support.js";
+
+const cyrillic = (text) => toCyrillic(text, { lexicon });
+
+function rows(name) {
+  const text = readFileSync(new URL(`../../evaluation/terms-2026-12/${name}`, import.meta.url), "utf8");
+  return text.split("\n").filter((line) => line && !line.startsWith("#")).slice(1).map((line) => line.split("\t"));
+}
+
+// --- A: the files ----------------------------------------------------------------------------
+
+test("A: every term of the table", () => {
+  const terms = rows("terms.tsv");
+  assert.equal(terms.length, 462);
+  for (const change of [(s) => s, (s) => s[0].toUpperCase() + s.slice(1), (s) => s.toUpperCase()]) {
+    assert.deepEqual(terms.filter(([latin, cyrl]) => cyrillic(change(latin)) !== change(cyrl)), []);
+  }
+});
+
+test("A: the families are the file", () => {
+  const families = rows("families.tsv");
+  assert.deepEqual(lexicon.families, families.map((row) => row.slice(1, 5)));
+  assert.ok(Object.isFrozen(lexicon.families) && lexicon.families.every(Object.isFrozen));
+  for (const [, , , , , latin, cyrl] of families) {
+    assert.equal(cyrillic(latin), cyrl);
+    assert.equal(cyrillic(latin.toUpperCase()), cyrl.toUpperCase());
+    assert.equal(cyrillic(`${latin}lar`), `${cyrl}лар`);
+  }
+});
+
+// --- A: words that are in no file --------------------------------------------------------------
+
+const FAMILY_WORDS = [
+  // ц
+  ["sitoliz, sitopeniya, immunositokimyo", "цитолиз, цитопения, иммуноцитокимё"],
+  ["mikrosefal, braxisefaliya, sefalotoraks", "микроцефал, брахицефалия, цефалоторакс"],
+  ["polisiklik, siklooksigenaza, siklotron", "полициклик, циклооксигеназа, циклотрон"],
+  ["infraserebral, serebrovaskulit", "инфрацеребрал, цереброваскулит"],
+  ["endoservitsit, servikobraxial", "эндоцервицит, цервикобрахиал"],
+  ["giperkalsiyemiya, giperkalsemiya, kalsifikat", "гиперкальциемия, гиперкальциемия, кальцификат"],
+  ["bakteritsid, insektitsidlar, virutsid", "бактерицид, инсектицидлар, вируцид"],
+  // кц, пц
+  ["superinfeksiya, dezinfeksiya, dezinfeksiyalash", "суперинфекция, дезинфекция, дезинфекциялаш"],
+  ["vazokonstriksiya, dissektsiya, transseksiya", "вазоконстрикция, диссекция, транссекция"],
+  ["nosisepsiya, notsitsepsiya, retseptiv", "ноцицепция, ноцицепция, рецептив"],
+  // е
+  ["mielografiya, meningomiyelit, mieloid", "миелография, менингомиелит, миелоид"],
+  ["piyelit, pieloektaziya, koeffitsient", "пиелит, пиелоэктазия, коэффициент"],
+  // э
+  ["tonzillektomiya, laminektomiya, gisterektomiya", "тонзиллэктомия, ламинэктомия, гистерэктомия"],
+  // ь
+  ["multisentrik, multifokal, ultratovushli", "мультицентрик, мультифокал, ультратовушли"],
+  ["sulfasalazin, sulfometoksazol, valvulotomiya", "сульфасалазин, сульфометоксазол, вальвулотомия"],
+  ["salmonellalar, SALMONELLYOZGA", "сальмонеллалар, САЛЬМОНЕЛЛЁЗГА"],
+];
+
+// Words that have the letters of a root and not the root.
+const LEFT_ALONE = [
+  ["sitora, Sitora, sitoralar, sitogʻ, yassitogʻ", "ситора, Ситора, ситоралар, ситоғ, ясситоғ"],
+  ["sirka, sirkor, sirkalash, sirkasi", "сирка, сиркор, сиркалаш, сиркаси"],
+  ["serob, servis, serjant, seriya, sessiya, sensor", "сероб, сервис, сержант, серия, сессия, сенсор"],
+  ["sifat, silliq, kalit, kalitlar, sentabr", "сифат, силлиқ, калит, калитлар, сентябрь"],
+  ["simob, sistema, sigir, sinov, sinfiy", "симоб, система, сигир, синов, синфий"],
+  ["refleksiya, fleksiya, apopleksiya", "рефлексия, флексия, апоплексия"],
+  ["gipoksiya, ataksiya, anafilaksiya, profilaktika", "гипоксия, атаксия, анафилаксия, профилактика"],
+  ["epilepsiya, biopsiya, sepsis, aseptik, antiseptik", "эпилепсия, биопсия, сепсис, асептик, антисептик"],
+  ["kesiklik, toksiklik, mumsiklik, trusiklar", "кесиклик, токсиклик, мумсиклик, трусиклар"],
+  ["valvala, sulton, algol, kultepa, multfilm", "валвала, султон, алгол, култепа, мультфильм"],
+  ["fonendoskop, densitometr, eksiton, oksitotsin", "фонендоскоп, денситометр, экситон, окситоцин"],
+  ["bemisli, tinglovchilar, saksovul, taksiga", "бемисли, тингловчилар, саксовул, таксига"],
+];
+
+test("A: families in words that are in no file, and words that are left alone", () => {
+  for (const [latin, cyrl] of [...FAMILY_WORDS, ...LEFT_ALONE]) {
+    assert.equal(cyrillic(latin), cyrl);
+    assert.equal(cyrillic(latin.toUpperCase()), cyrl.toUpperCase());
+  }
+  for (const [latin, cyrl] of FAMILY_WORDS) {
+    assert.equal(convert(convert(latin, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, { lexicon }), cyrl);
+  }
+});
+
+test("A: both spellings, with suffixes too", () => {
+  for (const [one, other, cyrl] of [
+    ["mikrosirkulyatsiya", "mikrotsirkulyatsiya", "микроциркуляция"],
+    ["pielonefrit", "piyelonefrit", "пиелонефрит"],
+    ["kontrasepsiya", "kontratsepsiya", "контрацепция"],
+    ["gidrosefaliya", "gidrotsefaliya", "гидроцефалия"],
+    ["nutrient", "nutriyent", "нутриент"],
+    ["mielit", "miyelit", "миелит"],
+    ["gipokalsemiya", "gipokalsiyemiya", "гипокальциемия"],
+  ]) {
+    for (const [suffix, written] of [["", ""], ["ni", "ни"], ["larning", "ларнинг"], ["da", "да"]]) {
+      assert.equal(cyrillic(one + suffix), cyrl + written);
+      assert.equal(cyrillic(other + suffix), cyrl + written);
+    }
+  }
+  assert.equal(cyrillic("sitokinlarning, Mielitda, VALVULITNI"), "цитокинларнинг, Миелитда, ВАЛЬВУЛИТНИ");
+});
+
+test("A: only from Latin to Cyrillic, and only with the table", () => {
+  assert.equal(toCyrillic("intraserebral"), "интрасеребрал");
+  assert.equal(convert("интрацеребрал, миелит, реинфекция", CYRILLIC, LATIN_1995), "intratserebral, miyelit, reinfeksiya");
+  assert.equal(convert("intraserebral", LATIN_1995, LATIN_2026, { lexicon }), "intraserebral");
+  const words = convertDetailed("Gidrosefaliyada intraserebral", LATIN_1995, CYRILLIC, { lexicon });
+  assert.equal(words.map((word) => word.result).join(""), "Гидроцефалияда интрацеребрал");
+});
+
+// --- A: the families argument of Lexicon --------------------------------------------------------
+
+test("A: findFamilies", () => {
+  const families = [["", "sefal", "", "цефал"], ["^", "sit", "(?=o)", "цит"], ["", "sid", "(?=~)", "цид"], ["", "sefa", "", "x"]];
+  const table = new Lexicon("neyro нейро\n", "", [], [], families);
+  assert.deepEqual(table.families[1], ["^", "sit", "(?=o)", "цит"]);
+  assert.deepEqual(table.findFamilies("mikrosefaliya"), [[5, 10, "цефал"]]);
+  assert.deepEqual(table.findFamilies("sitosefal"), [[0, 3, "цит"], [4, 9, "цефал"]]);
+  assert.deepEqual(table.findFamilies("sitosefal", 1), [[4, 9, "цефал"]]);
+  assert.deepEqual(table.findFamilies("bosit"), []);
+  assert.deepEqual(table.findFamilies(""), []);
+  assert.deepEqual(table.findFamilies("gomisidlarning"), [[4, 7, "цид"]]);
+  assert.deepEqual(table.findFamilies("sidor"), []);
+  assert.equal(convert("neyrosefal", LATIN_1995, CYRILLIC, { lexicon: table }), "нейроцефал");
+  const letters = new Lexicon("", "", [], [], [["", "s", "", "ц"]]);
+  assert.equal(convert("asosh", LATIN_1995, CYRILLIC, { lexicon: letters }), "ацош");
+  assert.deepEqual(new Lexicon("").families, []);
+  assert.deepEqual(new Lexicon("").findFamilies("sefal"), []);
+});
+
+test("A: families that are refused", () => {
+  for (const [families, error] of [
+    ["sefal", TypeError],
+    [null, TypeError],
+    [[["sefal", "цефал"]], TypeError],
+    [[["", "", "", "цефал"]], TypeError],
+    [[["", "sefal", "", ""]], TypeError],
+    [[["", "sefal", null, "цефал"]], TypeError],
+    [[["", "(sefal)", "", "цефал"]], RangeError],
+    [[["(?<=(a))", "sefal", "", "цефал"]], RangeError],
+    [[["", "s?", "", "ц"]], RangeError],
+  ]) {
+    assert.throws(() => new Lexicon("", "", [], [], families), error);
+  }
+});
+
+test("A: linear time of the families", async () => {
+  for (const piece of ["sefal", "sid", "seps", "sito", "siklsi", "ens", "sillinlar", "kals"]) {
+    const make = (n) => piece.repeat(n).slice(0, n);
+    await linear(make, (text) => lexicon.findFamilies(text), 20_000);
+    await linear(make, cyrillic, 4_000);
+  }
+});

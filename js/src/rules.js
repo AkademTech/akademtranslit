@@ -739,13 +739,45 @@ export function lexiconWordToCyrillic(word, lexicon) {
  * letters, starts, used]. ``head`` is what the table writes (the stem, or a
  * compound's prefix and stem) or ""; ``letters`` the Cyrillic of each letter
  * the rules write after it; ``starts`` where each of those letters begins in
- * ``word`` (UTF-16 units); ``used`` whether a stem of the table was used
- * (0.9.0, for convertDetailed; see rules.py, _lexicon_parts).
+ * ``word`` (UTF-16 units); ``used`` whether the table was used (0.9.0, for
+ * convertDetailed; see rules.py, _lexicon_parts). The root of a family
+ * (0.17.0) is one item of ``letters``, with one start.
  */
 export function lexiconParts(word, lexicon) {
-  const starts = [];
-  const out = latin1995Letters(word, starts);
-  if (lexicon === null) return ["", out, starts, false];
+  const all = [];
+  const out = latin1995Letters(word, all);
+  if (lexicon === null) return ["", out, all, false];
+  const [head, letters, starts, used] = stemParts(word, out, all, lexicon);
+  let index = null;
+  let done = 0;
+  const items = [];
+  const begins = [];
+  for (const [begin, end, cyrillic] of lexicon.findFamilies(word, starts.length ? starts[0] : word.length)) {
+    if (index === null) {
+      index = new Map(starts.map((start, k) => [start, k]));
+      index.set(word.length, starts.length);
+    }
+    const first = index.get(begin);
+    const next = index.get(end);
+    if (first === undefined || next === undefined) continue;
+    for (; done < first; done++) {
+      items.push(letters[done]);
+      begins.push(starts[done]);
+    }
+    items.push(cyrillic);
+    begins.push(begin);
+    done = next;
+  }
+  if (done === 0) return [head, letters, starts, used];
+  for (; done < letters.length; done++) {
+    items.push(letters[done]);
+    begins.push(starts[done]);
+  }
+  return [head, items, begins, true];
+}
+
+/** lexiconParts() without the families: ``out`` and ``starts`` are the rules' for ``word`` (see rules.py, _stem_parts). */
+function stemParts(word, out, starts, lexicon) {
   const found = lexicon.find(word, starts);
   if (lexicon.prefixes.length) {
     const compound = compoundParts(word, starts, found, lexicon);
@@ -769,7 +801,7 @@ const MARKS_NOT_LETTERS = new Set([TURNED_COMMA, TUTUQ]);
  * when no longer stem of the table begins the word and the rest, of four
  * letters or more, begins with a stem of the table. The prefix is the
  * table's (alone) if it is a stem of the table, the rules' otherwise. As
- * lexiconParts() gives it: [head, letters, starts, true], the prefix and the
+ * stemParts() gives it: [head, letters, starts, true], the prefix and the
  * stem, then the rest's letters by the rules and where each begins in
  * ``word`` (see rules.py, _compound_parts).
  */
@@ -928,6 +960,38 @@ function readNames(names) {
   return [Object.freeze(given), forms, forms2026, beforeSuffix];
 }
 
+// In the pattern of a family (0.17.0): only suffixes, or nothing, up to the end of the word.
+const ONLY_SUFFIXES = "~";
+
+/**
+ * The families argument of Lexicon as a frozen array, and two regular
+ * expressions: any of the roots, and the families with a group for each. null
+ * for both if there are none (0.17.0; see lexicon.py, _read_families).
+ */
+function readFamilies(families) {
+  if (typeof families === "string" || families === null || typeof families?.[Symbol.iterator] !== "function") {
+    throw new TypeError("families takes a sequence of [before, root, after, cyrillic], not one string");
+  }
+  const given = [];
+  for (const family of families) {
+    if (!Array.isArray(family) || family.length !== 4 || !family.every((s) => typeof s === "string") || !family[1] || !family[3]) {
+      throw new TypeError(`a family must be four strings, [before, root, after, cyrillic], not ${repr(family)}`);
+    }
+    const [before, root, after] = family;
+    // An alternative that matches the empty string: exec() then has one item for each group, and the match.
+    if (new RegExp(`${before}${root}${after}|`, "u").exec("").length > 1) {
+      throw new RangeError(`a family may have no capturing group: ${repr(family)}`);
+    }
+    if (new RegExp(`^(?:${root})`, "u").test("")) throw new RangeError(`a family's root may not be empty: ${repr(family)}`);
+    given.push(Object.freeze([...family]));
+  }
+  Object.freeze(given);
+  if (!given.length) return [given, null, null];
+  const suffixes = `(?:${STEM_SUFFIXES_RE.source})`; // it ends in $
+  const patterns = given.map(([before, root, after]) => `(${before}${root}${after.split(ONLY_SUFFIXES).join(suffixes)})`);
+  return [given, new RegExp(given.map(([, root]) => root).join("|"), "gu"), new RegExp(patterns.join("|"), "uy")];
+}
+
 /**
  * A table of latin_1995 stems and their Cyrillic: the exceptions table for
  * Latin -> Cyrillic (see src/akademtranslit/lexicon.py). ``entries`` has one
@@ -941,9 +1005,14 @@ function readNames(names) {
  * found whole, as written or in capitals, before the stems (Botsvana ->
  * Ботсвана); none by default. A name in lowercase is found in any case, and a
  * third string is its Cyrillic before a suffix (Marsel -> Марсель, Marselga ->
- * Марселга; 0.15.0). The one made from lex.uz is ``lexicon`` in
- * ./lexicon.js, with 49 prefixes, 25 official names (4 in 0.8.0) and
- * KNOWN_NAMES (0.15.0), which index.js does not import.
+ * Марселга; 0.15.0). ``families`` (0.17.0), [before, root, after, cyrillic]
+ * each, are roots of terms that findFamilies() finds inside a word too: the
+ * first three are the source of a regular expression with no capturing group,
+ * the root and, in lookarounds or "", what must stand around it; ~ in
+ * ``after`` is only suffixes, or nothing, up to the end of the word. None by
+ * default. The one made from lex.uz is ``lexicon`` in ./lexicon.js, with 49
+ * prefixes, 25 official names (4 in 0.8.0), KNOWN_NAMES (0.15.0) and the
+ * families of terms (0.17.0), which index.js does not import.
  */
 export class Lexicon {
   #stems;
@@ -956,8 +1025,11 @@ export class Lexicon {
   #nameForms;
   #nameForms2026;
   #nameBefore;
+  #families;
+  #rootsRe;
+  #familiesRe;
 
-  constructor(entries, source = "", prefixes = [], names = []) {
+  constructor(entries, source = "", prefixes = [], names = [], families = []) {
     if (typeof entries !== "string") throw new TypeError("Lexicon entries must be a string");
     if (typeof prefixes === "string" || prefixes === null || typeof prefixes[Symbol.iterator] !== "function") {
       throw new TypeError("Lexicon prefixes must be an array of strings");
@@ -993,7 +1065,38 @@ export class Lexicon {
     }
     this.#byStart = byStart;
     [this.#names, this.#nameForms, this.#nameForms2026, this.#nameBefore] = readNames(names);
+    [this.#families, this.#rootsRe, this.#familiesRe] = readFamilies(families);
     Object.freeze(this);
+  }
+
+  /** The families of terms, as given: frozen [before, root, after, cyrillic] (0.17.0). */
+  get families() {
+    return this.#families;
+  }
+
+  /**
+   * The families of the table in ``word``, a lowercase latin_1995 word, from
+   * the index ``at`` on (0.17.0): [begin, end, cyrillic] for each root found,
+   * from left to right, none over another (see lexicon.py, find_families).
+   */
+  findFamilies(word, at = 0) {
+    const out = [];
+    if (this.#rootsRe === null) return out;
+    // Few words have a root at all, so that is asked first, and what stands
+    // around it only where there is one.
+    this.#rootsRe.lastIndex = at;
+    for (let root; (root = this.#rootsRe.exec(word)) !== null; ) {
+      this.#familiesRe.lastIndex = root.index;
+      const m = this.#familiesRe.exec(word);
+      if (m === null) {
+        this.#rootsRe.lastIndex = root.index + 1;
+        continue;
+      }
+      const end = root.index + m[0].length;
+      out.push([root.index, end, this.#families[m.indexOf(m[0], 1) - 1][3]]);
+      this.#rootsRe.lastIndex = end;
+    }
+    return out;
   }
 
   /** The number of stems. */

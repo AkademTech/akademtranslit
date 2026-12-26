@@ -58,8 +58,9 @@ module imports it. `tests/test_privacy.py` pins both.
   and `validate`. A `Lexicon` holds the stems (`entries`; one with a `+`
   takes suffixes only), the first parts of compounds (`prefixes`, 0.5.0) and
   foreign names (`names`, 0.8.0), which are found whole, before the stems and
-  the rules. `lexicon_data.py` is the table made
-  from lex.uz, the medical stems, the review, the loanwords and the names (`evaluation/`),
+  the rules, and the roots of terms (`families`, 0.17.0), which are found inside a
+  word, after the stems. `lexicon_data.py` is the table made
+  from lex.uz, the medical stems, the review, the loanwords, the names and the terms (`evaluation/`),
   written by `tools/build_lexicon.py`, with `js/src/lexicon.js` beside it;
   `lexicon.builtin()` reads it on first use. It uses `rules`
   (`STEM_SUFFIXES`, `map_word`, `latin_1995_word_to_2026`) and `tables`.
@@ -518,6 +519,19 @@ stems:
   the rules read the `ts` of `postsovetskiy` as one. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
+- The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
+  `tools/build_lexicon.py` writes as `FAMILIES`, the fifth argument of `Lexicon`,
+  in its step 11. Each is `(before, root, after, cyrillic)`: a regular expression
+  in three parts, the lookaround before, the root and the lookaround after, with
+  no capturing groups. `_lexicon_parts` asks `Lexicon.find_families` for the
+  roots in what the stem or the compound leaves, and puts the Cyrillic of each
+  in place of the letters it covers, if it begins and ends where a letter does;
+  a root is one item of `letters`, so `cyrillic_notes` reads it like a letter.
+  `find_families` first searches for any root without its conditions, since few
+  words have one, and tries the families only there; Python's `re` compares
+  each branch of an alternation with every character, so the roots are grouped
+  by their first letter. Without the two steps a word took ten times as long.
+  The ten terms of `stems.tsv` there are entries, last in step 10.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its

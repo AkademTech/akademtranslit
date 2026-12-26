@@ -1034,6 +1034,12 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     longest such prefix is taken. ``telefon``, ``geolog`` (a rest of three
     letters) and ``avtomobil`` (a longer stem of the table) are written as
     before.
+
+    A family of terms (0.17.0): in what the stem or the compound leaves, or in
+    the whole word if there is none, the roots that
+    :meth:`~akademtranslit.lexicon.Lexicon.find_families` finds are written as
+    the table has them, those that begin and end where a letter does:
+    gidrosefaliya -> гидроцефалия, reinfeksiya -> реинфекция.
     """
     head, letters, _, _ = _lexicon_parts(word, lexicon)
     return head + "".join(letters)
@@ -1046,13 +1052,37 @@ def _lexicon_parts(word: str, lexicon) -> tuple:
     used)``. ``head`` is what the table writes, the stem or a compound's
     prefix and stem, or ``""``; ``letters`` the Cyrillic of each letter the
     rules write after it, ``starts`` the index in ``word`` where each of
-    those letters begins, and ``used`` whether a stem of the table was used.
+    those letters begins, and ``used`` whether the table was used.
     ``head + "".join(letters)`` is the word in Cyrillic (0.8.0, for
-    :func:`~akademtranslit.convert_detailed`)."""
+    :func:`~akademtranslit.convert_detailed`). The root of a family (0.17.0)
+    is one item of ``letters``, with one start."""
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
     if lexicon is None:
         return "", out, starts, False
+    head, letters, starts, used = _stem_parts(word, out, starts, lexicon)
+    at = starts[0] if starts else len(word)
+    index = None
+    done = 0
+    items: list[str] = []
+    begins: list[int] = []
+    for begin, end, cyrillic in lexicon.find_families(word, at):
+        if index is None:
+            index = {start: k for k, start in enumerate(starts)}
+            index[len(word)] = len(starts)
+        if begin not in index or end not in index:
+            continue
+        items += letters[done:index[begin]] + [cyrillic]
+        begins += starts[done:index[begin]] + [begin]
+        done = index[end]
+    if not done:
+        return head, letters, starts, used
+    return head, items + letters[done:], begins + starts[done:], True
+
+
+def _stem_parts(word: str, out: list, starts: list, lexicon) -> tuple:
+    """:func:`_lexicon_parts` without the families: ``out`` and ``starts``
+    are what the rules write for ``word`` and where each letter begins."""
     found = lexicon.find(word, starts)
     if lexicon.prefixes:
         compound = _compound_parts(word, starts, found, lexicon)

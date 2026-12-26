@@ -358,7 +358,14 @@ def test_the_loanwords_file(bl):
     entries = {entry[0]: entry for entry in table.items()}
     hyphen = [row[0] for row in rows if "-" in row[0]]
     assert hyphen == ["general-adyutant", "general-feldmarshal", "krep-diagonal", "lord-kansler", "vitse-kansler"]
-    assert all(entries[row[0]] == row for row in rows if "-" not in row[0])
+    # Three have other Cyrillic in the terms, which come last (0.17.0).
+    terms = {row[0]: row for row in bl.read_loanwords(bl.TERMS)}
+    assert all(entries[row[0]] == terms.get(row[0], row) for row in rows if "-" not in row[0])
+    assert {row[0]: (row[1], terms[row[0]][1]) for row in rows if row[0] in terms} == {
+        "artralgiya": ("артральгия", "артралгия"),
+        "servikalgiya": ("цервикальгия", "цервикалгия"),
+        "torakalgiya": ("торакальгия", "торакалгия"),
+    }
 
 
 def test_the_files_are_written_from_one_list(bl):
@@ -534,7 +541,7 @@ def test_uncertain_stems_that_the_loanwords_have(latin, cyrillic):
     ("seldan", "селдан"),
     ("yodidan", "ёдидан"),
     ("qatʼiy", "қатъий"),
-    ("sentrilobulyar", "сентрилобуляр"),
+    ("sentrilobulyar", "центрилобуляр"),  # not by the stem sentr, but by the family of terms (0.17.0)
 ])
 def test_words_the_break_check_keeps(latin, cyrillic):
     assert to_cyrillic(latin) == cyrillic
@@ -555,9 +562,9 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) == 1874
+    assert len(table) == 1880
     assert table.source == (
-        "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
+        "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12"
     )
     not_1995 = []
     for stem, alone, before, _ in table.items():
@@ -568,7 +575,7 @@ def test_every_entry_is_consistent_and_long_enough():
     # Only loanwords (0.14.0) and misspelt ones (0.15.0) may be spelt otherwise:
     # budjet, whose 1995 spelling is byudjet; klient, whose is kliyent.
     rows = []
-    for folder in ("loanwords-2026-12", "misspellings-2026-12"):
+    for folder in ("loanwords-2026-12", "misspellings-2026-12", "terms-2026-12"):
         path = REPO / "evaluation" / folder / "stems.tsv"
         if not path.is_file():
             pytest.skip(f"evaluation/{folder} is not here")
@@ -577,8 +584,9 @@ def test_every_entry_is_consistent_and_long_enough():
     assert set(not_1995) <= {row.rstrip("+") for row in rows}
     assert {"budjet", "apellatsiya", "kostum", "batalon", "klient"} <= set(not_1995)
     # 35 before 0.15.0: the misspelt ones, and the double ц (pitssa and pitsseriya
-    # for pitsa). 10 more misspelt ones in 0.16.0.
-    assert len(not_1995) == 35 + 31 + 2 + 10
+    # for pitsa). 10 more misspelt ones in 0.16.0. bakteremiya, diseksiya and
+    # selofan in 0.17.0.
+    assert len(not_1995) == 35 + 31 + 2 + 10 + 3
     # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
     assert {stem for stem, *_, only in table.items() if only} == {
         "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
@@ -601,8 +609,12 @@ def test_the_javascript_table_has_the_same_entries():
     array = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'"([^"]+)",', array)) == builtin().prefixes and len(builtin().prefixes) == 49
     # The official names (0.8.0; 25 since 0.14.0), the fourth, with KNOWN_NAMES of tables.js after them (0.15.0).
-    from akademtranslit.lexicon_data import PROPER_NAMES
+    from akademtranslit.lexicon_data import FAMILIES, PROPER_NAMES
 
-    names = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
+    start = js.index("  [\n", js.index("  ],\n", start))
+    names = js[start:js.index("  ],\n", start)]
     assert tuple(re.findall(r'\["([^"]+)", "([^"]+)"\],', names)) == PROPER_NAMES and len(PROPER_NAMES) == 25
     assert names.endswith("    ...KNOWN_NAMES,\n")
+    # The families of terms (0.17.0), the fifth.
+    families = js[js.index("  [\n", js.index("  ],\n", start)):js.index("  ],\n);")]
+    assert tuple(re.findall(r'\["(.*)", "(.+)", "(.*)", "(.+)"\],', families)) == FAMILIES == builtin().families
