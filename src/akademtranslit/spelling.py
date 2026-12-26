@@ -981,6 +981,26 @@ def _as_said(word: str) -> str:
     return word.replace("ь", "").replace("ъ", "").replace("ц", "с").replace("тс", "с").replace("э", "е")
 
 
+def _with_ts(word: str):
+    """``word``, whose ``ц`` is ``тс`` in the table of stems or a name
+    (``спорцмен``: ``спортсмен``), in its right spelling, or ``None`` (0.16.0).
+
+    Only where the rules alone would write that ``ц`` for the ``ts`` of the
+    right word: they are how it got there, and what the table says of it is
+    certain. ``лицей`` and ``карбетоцин`` have a ``ц`` of their own."""
+    from . import convert
+
+    old = word.lower()
+    latin = convert(word.replace("ц", "тс").replace("Ц", "Тс"), CYRILLIC, LATIN_1995, protect=False)
+    if convert(latin, LATIN_1995, CYRILLIC, lexicon=False, protect=False).lower() != old:
+        return None
+    found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
+    new = found.lower()
+    if new.count("ц") >= old.count("ц") or _as_said(old) != _as_said(new):
+        return None
+    return found if all(old.count(letter) <= new.count(letter) for letter in "ьъэ") else None
+
+
 def cyrillic_spelling(word: str):
     """The right spelling of a word in Cyrillic that lacks a ``ь``, ``ъ``,
     ``ц`` or ``э``, or ``None`` (0.14.0).
@@ -989,7 +1009,8 @@ def cyrillic_spelling(word: str):
     into Latin and back. What comes is given when it has a letter of those four
     that ``word`` has not, and lacks none that it has, and when the two are the
     same without ``ь`` and ``ъ``, with ``ц`` and ``тс`` as ``с`` and ``э`` as
-    ``е``. Nothing else of the word changes.
+    ``е``. Nothing else of the word changes. A ``ц`` for the ``тс`` of a stem or
+    a name of the table is found too (``спорцмен``: ``спортсмен``; 0.16.0).
 
     ``None`` is for a word that is right, or that the library cannot tell to be
     wrong; for one of less than three letters, or with a letter that is not
@@ -1010,6 +1031,8 @@ def cyrillic_spelling(word: str):
     (None, None, None)
     >>> cyrillic_spelling("Марсел"), cyrillic_spelling("Иркутск")
     ('Марсель', None)
+    >>> cyrillic_spelling("спорцмен"), cyrillic_spelling("спортсмен")
+    ('спортсмен', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")
@@ -1025,9 +1048,16 @@ def cyrillic_spelling(word: str):
             return None
     found = convert(latin, LATIN_1995, CYRILLIC, protect=False)
     old, new = word.lower(), found.lower()
+    if "ц" in old[1:] and len(parts) == 1:
+        with_ts = _with_ts(word)
+        if with_ts is not None:
+            return with_ts
     if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
         return None
-    if len(old) < MIN_TS_LETTERS and "тс" in old[1:]:
-        return None
+    if "тс" in old[1:]:
+        # Too short; or a name in lowercase, which the table has with a capital (ватсон).
+        named = convert(latin[:1].upper() + latin[1:], LATIN_1995, CYRILLIC, protect=False)
+        if len(old) < MIN_TS_LETTERS or named.lower() == old:
+            return None
     counts = [(old.count(letter), new.count(letter)) for letter in _CYRILLIC_EXTRA]
     return found if all(a <= b for a, b in counts) and any(a < b for a, b in counts) else None

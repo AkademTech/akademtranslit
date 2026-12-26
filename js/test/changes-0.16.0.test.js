@@ -6,7 +6,8 @@
 //    DXX yil; TS is ТС in a short word all in capitals; no mark between an
 //    abbreviation and a suffix in Cyrillic (AQSh'ga АҚШга).
 // B. More misspelt loanwords (reestr реестр), and t + s where two parts meet
-//    (soatsoz соатсоз), in the table of stems; emasmisiz is a form of emoq.
+//    (sportsmen спортсмен), in the table of stems; -soz, -sifat and -sira- after
+//    a t by the rules (soatsoz соатсоз); emasmisiz is a form of emoq.
 // C. With derived: true, stems() does not read boshlik where the list has
 //    boshliq, metallli for metalli, nor yozmoqli.
 // D. stems() reads an abbreviation of two capitals (PQda), and a Russian word in
@@ -188,7 +189,14 @@ const MISSPELT = [
   ["orientatsion", "ориентацион"], ["pietet", "пиетет"], ["proeksion", "проекцион"], ["proeksiya", "проекция"],
   ["reestr", "реестр"], ["siesta", "сиеста"],
 ];
-const TWO_PARTS = [["otsoqol", "отсоқол"], ["oʻtsochar", "ўтсочар"], ["soatsoz", "соатсоз"], ["yotsira", "ётсира"]];
+const TWO_PARTS = [
+  ["otsoqol", "отсоқол"], ["oʻtsochar", "ўтсочар"],
+  ["autsayder", "аутсайдер"], ["bestseller", "бестселлер"], ["butsi", "бутси"], ["detsad", "детсад"],
+  ["detskiy", "детский"], ["internetsayt", "интернетсайт"], ["jitsu", "житсу"], ["kibersportsmen", "киберспортсмен"],
+  ["otsos", "отсос"], ["otstavka", "отставка"], ["postskriptum", "постскриптум"], ["postsovet", "постсовет"],
+  ["postsovetsk", "постсоветск"], ["sovetsk", "советск"], ["sportsmen", "спортсмен"],
+  ["studentskiy", "студентский"], ["yaxtsmen", "яхтсмен"],
+];
 
 const FORMS = [
   ["reestri", "реестри"], ["reestrlarda", "реестрларда"], ["proeksiyasi", "проекцияси"],
@@ -197,6 +205,10 @@ const FORMS = [
   ["soatsozlik", "соатсозлик"], ["soatsozning", "соатсознинг"], ["yotsiramoq", "ётсирамоқ"],
   ["yotsirash", "ётсираш"], ["yotsiradi", "ётсиради"], ["yotsirab", "ётсираб"], ["yotsiramasdan", "ётсирамасдан"],
   ["oʻtsocharlar", "ўтсочарлар"], ["otsoqolning", "отсоқолнинг"],
+  ["sportsmenlar", "спортсменлар"], ["sportsmenka", "спортсменка"], ["sportsmenlik", "спортсменлик"],
+  ["avtosportsmen", "автоспортсмен"], ["kibersportsmenlarning", "киберспортсменларнинг"], ["butsilar", "бутсилар"],
+  ["butsisi", "бутсиси"], ["detsadga", "детсадга"], ["sovetskiy", "советский"], ["postsovetskiy", "постсоветский"],
+  ["jiu-jitsu", "жиу-житсу"], ["otstavkada", "отставкада"], ["internetsaytsiz", "интернетсайтсиз"],
 ];
 
 // Right before 0.16.0 too: by the rules, and by the table (samolyot).
@@ -227,6 +239,62 @@ test("B: the new stems of the table, and their forms", () => {
     assert.equal(withTable(right, LATIN_1995, CYRILLIC), cyrillic);
   }
   for (const [latin, cyrillic] of TWO_PARTS) assert.equal(withTable(cyrillic, CYRILLIC, LATIN_1995), latin);
+});
+
+// --- B: -soz, -sifat and -sira- after a t --------------------------------------------------------
+
+// By the rules, with the table and without it.
+const BY_THE_RULES = [
+  ["avtomatsoz", "автоматсоз"], ["avtomatsozlik", "автоматсозлик"], ["vertolyotsozlik", "вертолётсозлик"],
+  ["samolyotsozlik", "самолётсозлик"], ["fotosuratsoz", "фотосуратсоз"], ["soatsozlar", "соатсозлар"],
+  ["dastursoz", "дастурсоз"], ["itsifat", "итсифат"], ["yotsiramoq", "ётсирамоқ"], ["yotsiradi", "ётсиради"],
+  ["qimmatsiramoq", "қимматсирамоқ"],
+  ["soatsoz", "соатсоз"], ["soatsozi", "соатсози"], ["soatsozniki", "соатсозники"], ["soatsozman", "соатсозман"],
+  ["avtomatsozlarimizdan", "автоматсозларимиздан"], ["avtomatsozligiga", "автоматсозлигига"],
+  ["avtomatsozlikka", "автоматсозликка"], ["avtomatsozlikkacha", "автоматсозликкача"],
+  ["itsifatlar", "итсифатлар"], ["itsifatli", "итсифатли"], ["itsifatroq", "итсифатроқ"], ["otsimonroq", "отсимонроқ"],
+  ["yotsira", "ётсира"], ["yotsirab", "ётсираб"], ["yotsirama", "ётсирама"], ["yotsiraydi", "ётсирайди"],
+  ["yotsirayapti", "ётсираяпти"], ["yotsirayotgan", "ётсираётган"], ["yotsiragandi", "ётсираганди"],
+  ["yotsiraganlardan", "ётсираганлардан"], ["yotsiramaslikka", "ётсирамасликка"], ["yotsirasa", "ётсираса"],
+  ["yotsirashmoqda", "ётсирашмоқда"], ["yotsirashi", "ётсираши"], ["yotsiratgan", "ётсиратган"],
+  ["yotsiragunicha", "ётсирагунича"], ["yotsirarkan", "ётсираркан"], ["yotsirardim", "ётсирардим"],
+  ["yotsirayveribdi", "ётсирайверибди"], ["yotsiramogʻi", "ётсирамоғи"], ["yotsirov", "ётсиров"],
+  ["yotsirovchining", "ётсировчининг"], ["qimmatsiradi", "қимматсиради"], ["qimmatsiraganlik", "қимматсираганлик"],
+];
+// These stay ц, with the table and without it: nothing of them begins one of the three.
+const STAY = [
+  ["tsirk", "цирк"], ["tsirkuldan", "циркулдан"], ["natsist", "нацист"], ["natsizm", "нацизм"],
+  ["leykotsitoz", "лейкоцитоз"], ["fagotsitoz", "фагоцитоз"], ["litsey", "лицей"], ["mototsikl", "мотоцикл"],
+  ["bitseps", "бицепс"], ["militsiyasiz", "милициясиз"], ["mozaitsizm", "мозаицизм"], ["pretsizion", "прецизион"],
+  ["glyantsirovka", "глянцировка"], ["glyantsirovkaning", "глянцировканинг"], ["meditsina", "медицина"],
+];
+// Words with a ts that the change must not touch, and names in -тск- that Uzbek writes with ц.
+const WITH_TS = [
+  ["donetsk", "донецк"], ["Donetsk", "Донецк"], ["Lipetsk", "Липецк"], ["Visotskiy", "Висоцкий"],
+  ["Trotskiy", "Троцкий"], ["Gorodetskiy", "Городецкий"], ["Kamchatskiy", "Камчацкий"], ["botsman", "боцман"],
+  ["lotsman", "лоцман"], ["Potsdam", "Поцдам"], ["Motsart", "Моцарт"], ["Artsimovich", "Арцимович"],
+  ["blits", "блиц"], ["marts", "марц"], ["transsendent", "трансцендент"], ["bratsk", "брацк"], ["vatson", "вацон"],
+  ["portsmut", "порцмут"],
+];
+
+test("B: the suffixes -soz, -sifat and -sira- after a t, and words with ts that stay", () => {
+  for (const [latin, cyrillic] of [...BY_THE_RULES, ...STAY]) {
+    for (const [text, source] of [[latin, LATIN_1995], [convert(latin, LATIN_1995, LATIN_2026), LATIN_2026]]) {
+      for (const options of [{ lexicon }, {}]) {
+        assert.equal(convert(text, source, CYRILLIC, options), cyrillic);
+        assert.equal(convert(text.toUpperCase(), source, CYRILLIC, options), cyrillic.toUpperCase());
+        assert.equal(convert(first(text), source, CYRILLIC, options), first(cyrillic));
+      }
+    }
+  }
+  for (const [latin, cyrillic] of WITH_TS) {
+    assert.equal(toCyrillic(latin, { lexicon }), cyrillic);
+    if (["bratsk", "vatson", "portsmut"].includes(latin)) continue; // in capitals these are the names
+    assert.equal(toCyrillic(latin.toUpperCase(), { lexicon }), cyrillic.toUpperCase());
+  }
+  assert.equal(toCyrillic("SPORTSMEN, DETSAD, BUTSI", { lexicon }), "СПОРТСМЕН, ДЕТСАД, БУТСИ");
+  assert.equal(toCyrillic("METSO-SOPRANO, metso-soprano, Metso", { lexicon }), "МЕЦО-СОПРАНО, мецо-сопрано, Мецо");
+  assert.equal(toCyrillic("BRATSK, VATSONGA, Vatsonning", { lexicon }), "БРАТСК, ВАТСОНГА, Ватсоннинг");
 });
 
 test("B: the questions of the defective verb", () => {

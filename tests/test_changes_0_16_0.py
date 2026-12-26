@@ -7,9 +7,11 @@ A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 42 of
    words beside them say so. In a short word all in capitals ``TS`` is ТС, not Ц.
    Going to Cyrillic, the mark between an abbreviation and a suffix is dropped
    (``AQSh'ga`` АҚШга). ``normalize`` is as it was.
-B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), and four
-   stems where a ``t`` and an ``s`` of two parts meet (``soatsoz`` соатсоз). The
-   questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
+B. Ten more misspelt loanwords in the table of stems (``reestr`` реестр), and
+   stems and names where a ``t`` and an ``s`` of two parts meet (``sportsmen``
+   спортсмен, ``Vatson`` Ватсон), which ``cyrillic_spelling`` knows too. The
+   rules read ``-soz``, ``-sifat`` and ``-sira-`` after a ``t`` (``soatsoz``
+   соатсоз). The questions ``emasmisan`` and ``emasmisiz`` are forms of ``emoq``.
 C. ``stems(..., derived=True)`` does not read ``boshlik`` where the list has
    ``boshliq``, ``metallli`` for ``metalli``, nor ``yozmoqli``.
 D. ``stems`` reads an abbreviation of two capitals (``PQda``), and
@@ -277,7 +279,14 @@ MISSPELT = [
     ("orientatsion", "ориентацион"), ("pietet", "пиетет"), ("proeksion", "проекцион"), ("proeksiya", "проекция"),
     ("reestr", "реестр"), ("siesta", "сиеста"),
 ]
-TWO_PARTS = [("otsoqol", "отсоқол"), ("oʻtsochar", "ўтсочар"), ("soatsoz", "соатсоз"), ("yotsira", "ётсира")]
+TWO_PARTS = [
+    ("otsoqol", "отсоқол"), ("oʻtsochar", "ўтсочар"),
+    ("autsayder", "аутсайдер"), ("bestseller", "бестселлер"), ("butsi", "бутси"), ("detsad", "детсад"),
+    ("detskiy", "детский"), ("internetsayt", "интернетсайт"), ("jitsu", "житсу"), ("kibersportsmen", "киберспортсмен"),
+    ("otsos", "отсос"), ("otstavka", "отставка"), ("postskriptum", "постскриптум"), ("postsovet", "постсовет"),
+    ("postsovetsk", "постсоветск"), ("sovetsk", "советск"), ("sportsmen", "спортсмен"),
+    ("studentskiy", "студентский"), ("yaxtsmen", "яхтсмен"),
+]
 
 FORMS = [
     ("reestri", "реестри"), ("reestrlarda", "реестрларда"), ("proeksiyasi", "проекцияси"),
@@ -286,6 +295,10 @@ FORMS = [
     ("soatsozlik", "соатсозлик"), ("soatsozning", "соатсознинг"), ("yotsiramoq", "ётсирамоқ"),
     ("yotsirash", "ётсираш"), ("yotsiradi", "ётсиради"), ("yotsirab", "ётсираб"), ("yotsiramasdan", "ётсирамасдан"),
     ("oʻtsocharlar", "ўтсочарлар"), ("otsoqolning", "отсоқолнинг"),
+    ("sportsmenlar", "спортсменлар"), ("sportsmenka", "спортсменка"), ("sportsmenlik", "спортсменлик"),
+    ("avtosportsmen", "автоспортсмен"), ("kibersportsmenlarning", "киберспортсменларнинг"), ("butsilar", "бутсилар"),
+    ("butsisi", "бутсиси"), ("detsadga", "детсадга"), ("sovetskiy", "советский"), ("postsovetskiy", "постсоветский"),
+    ("jiu-jitsu", "жиу-житсу"), ("otstavkada", "отставкада"), ("internetsaytsiz", "интернетсайтсиз"),
 ]
 
 # Right before 0.16.0 too: by the rules, and by the table (samolyot).
@@ -303,7 +316,8 @@ def test_the_new_stems_are_in_the_file():
         pytest.skip("evaluation/misspellings-2026-12 is not here")
     rows = [tuple(line.split("\t")) for line in path.read_text(encoding="utf-8").splitlines()[2:]]
     assert len(rows) == 34 + len(MISSPELT) + len(TWO_PARTS)
-    assert set(MISSPELT + TWO_PARTS) <= set(rows)
+    assert set(MISSPELT + TWO_PARTS) <= {(latin.rstrip("+"), cyrillic) for latin, cyrillic, *_ in rows}
+    assert ("butsi+", "бутси") in rows  # with suffixes only
     stems = [row[0].rstrip("+") for row in rows]
     assert stems == sorted(set(stems))
 
@@ -328,6 +342,99 @@ def test_a_misspelt_word_stays_so_in_latin(latin, cyrillic):
 @pytest.mark.parametrize("latin, cyrillic", TWO_PARTS)
 def test_two_parts_go_both_ways(latin, cyrillic):
     assert convert(cyrillic, CYRILLIC, LATIN_1995) == latin
+
+
+# --- B: -soz, -sifat and -sira- after a t --------------------------------------------------------
+
+# By the rules, with the table and without it.
+BY_THE_RULES = [
+    ("avtomatsoz", "автоматсоз"), ("avtomatsozlik", "автоматсозлик"), ("vertolyotsozlik", "вертолётсозлик"),
+    ("samolyotsozlik", "самолётсозлик"), ("fotosuratsoz", "фотосуратсоз"), ("soatsozlar", "соатсозлар"),
+    ("dastursoz", "дастурсоз"), ("itsifat", "итсифат"), ("yotsiramoq", "ётсирамоқ"), ("yotsiradi", "ётсиради"),
+    ("qimmatsiramoq", "қимматсирамоқ"),
+    ("soatsoz", "соатсоз"), ("soatsozi", "соатсози"), ("soatsozniki", "соатсозники"), ("soatsozman", "соатсозман"),
+    ("avtomatsozlarimizdan", "автоматсозларимиздан"), ("avtomatsozligiga", "автоматсозлигига"),
+    ("avtomatsozlikka", "автоматсозликка"), ("avtomatsozlikkacha", "автоматсозликкача"),
+    ("itsifatlar", "итсифатлар"), ("itsifatli", "итсифатли"), ("itsifatroq", "итсифатроқ"), ("otsimonroq", "отсимонроқ"),
+    ("yotsira", "ётсира"), ("yotsirab", "ётсираб"), ("yotsirama", "ётсирама"), ("yotsiraydi", "ётсирайди"),
+    ("yotsirayapti", "ётсираяпти"), ("yotsirayotgan", "ётсираётган"), ("yotsiragandi", "ётсираганди"),
+    ("yotsiraganlardan", "ётсираганлардан"), ("yotsiramaslikka", "ётсирамасликка"), ("yotsirasa", "ётсираса"),
+    ("yotsirashmoqda", "ётсирашмоқда"), ("yotsirashi", "ётсираши"), ("yotsiratgan", "ётсиратган"),
+    ("yotsiragunicha", "ётсирагунича"), ("yotsirarkan", "ётсираркан"), ("yotsirardim", "ётсирардим"),
+    ("yotsirayveribdi", "ётсирайверибди"), ("yotsiramogʻi", "ётсирамоғи"), ("yotsirov", "ётсиров"),
+    ("yotsirovchining", "ётсировчининг"), ("qimmatsiradi", "қимматсиради"), ("qimmatsiraganlik", "қимматсираганлик"),
+]
+# These stay ц, with the table and without it: nothing of them begins one of the three.
+STAY = [
+    ("tsirk", "цирк"), ("tsirkuldan", "циркулдан"), ("natsist", "нацист"), ("natsizm", "нацизм"),
+    ("leykotsitoz", "лейкоцитоз"), ("fagotsitoz", "фагоцитоз"), ("litsey", "лицей"), ("mototsikl", "мотоцикл"),
+    ("bitseps", "бицепс"), ("militsiyasiz", "милициясиз"), ("mozaitsizm", "мозаицизм"), ("pretsizion", "прецизион"),
+    ("glyantsirovka", "глянцировка"), ("glyantsirovkaning", "глянцировканинг"), ("meditsina", "медицина"),
+]
+
+
+@pytest.mark.parametrize("lexicon", [True, False])
+@pytest.mark.parametrize("latin, cyrillic", BY_THE_RULES + STAY)
+def test_the_suffixes_after_a_t(latin, cyrillic, lexicon):
+    in_2026 = convert(latin, LATIN_1995, LATIN_2026)
+    for text, source in ((latin, LATIN_1995), (in_2026, LATIN_2026)):
+        assert convert(text, source, CYRILLIC, lexicon=lexicon) == cyrillic
+        assert convert(text.upper(), source, CYRILLIC, lexicon=lexicon) == cyrillic.upper()
+        assert convert(text[0].upper() + text[1:], source, CYRILLIC, lexicon=lexicon) == cyrillic[0].upper() + cyrillic[1:]
+
+
+def test_the_suffixes_after_a_t_take_linear_time():
+    for piece in ("tsoz", "tsozlik", "tsira", "tsiralar", "tsirashtir", "imiz", "ing", "lar"):
+        linear(lambda n: ("yotsira" + piece * n)[:n], lambda text: to_cyrillic(text, lexicon=False), 20_000)
+
+
+# Words with a ts that the change must not touch, and names in -тск- that Uzbek writes with ц.
+WITH_TS = [
+    ("donetsk", "донецк"), ("Donetsk", "Донецк"), ("Lipetsk", "Липецк"), ("Visotskiy", "Висоцкий"),
+    ("Trotskiy", "Троцкий"), ("Gorodetskiy", "Городецкий"), ("Kamchatskiy", "Камчацкий"), ("botsman", "боцман"),
+    ("lotsman", "лоцман"), ("Potsdam", "Поцдам"), ("Motsart", "Моцарт"), ("Artsimovich", "Арцимович"),
+    ("blits", "блиц"), ("marts", "марц"), ("transsendent", "трансцендент"), ("bratsk", "брацк"), ("vatson", "вацон"),
+    ("portsmut", "порцмут"),
+]
+
+
+@pytest.mark.parametrize("latin, cyrillic", WITH_TS)
+def test_other_words_with_ts(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+    if latin not in ("bratsk", "vatson", "portsmut"):  # in capitals these are the names
+        assert to_cyrillic(latin.upper()) == cyrillic.upper()
+
+
+def test_ts_in_capitals_after_the_change():
+    assert to_cyrillic("SPORTSMEN, DETSAD, BUTSI") == "СПОРТСМЕН, ДЕТСАД, БУТСИ"
+    assert to_cyrillic("METSO-SOPRANO, metso-soprano, Metso") == "МЕЦО-СОПРАНО, мецо-сопрано, Мецо"
+    assert to_cyrillic("BRATSK, VATSONGA, Vatsonning") == "БРАТСК, ВАТСОНГА, Ватсоннинг"
+
+
+# ц where the table has т + с, and right words.
+SPELLING = [
+    ("спорцмен", "спортсмен"), ("Спорцменлар", "Спортсменлар"), ("киберспорцмен", "киберспортсмен"),
+    ("децад", "детсад"), ("буци", "бутси"), ("совецкий", "советский"), ("Вацон", "Ватсон"), ("Гецби", "Гэтсби"),
+    ("Брацк", "Братск"), ("Иркуцк", "Иркутск"), ("Массачусец", "Массачусетс"),
+    ("спортсмен", None), ("спортсменлар", None), ("детсад", None), ("яхтсмен", None), ("вертолётсозлик", None),
+    ("автоматсоз", None), ("Ватсон", None), ("Ватсонга", None), ("ватсон", None), ("вацон", None), ("бутси", None),
+    ("ётсирайди", None), ("итсифат", None), ("Гэтсби", None), ("Массачусетс", None), ("советский", None),
+    ("лицей", None), ("цирк", None), ("карбетоцин", None), ("донецк", None), ("Донецк", None), ("лейкоцит", None),
+    ("акция", None), ("пицца", None), ("глянцировка", None),
+]
+
+
+@pytest.mark.parametrize("word, right", SPELLING)
+def test_cyrillic_spelling_of_t_and_s(word, right):
+    assert cyrillic_spelling(word) == right
+    assert right is None or cyrillic_spelling(right) is None
+
+
+@pytest.mark.parametrize("latin, cyrillic", TWO_PARTS + BY_THE_RULES + WITH_TS)
+def test_cyrillic_spelling_says_nothing_of_a_right_word(latin, cyrillic):
+    if latin not in ("bratsk", "vatson", "portsmut"):
+        assert cyrillic_spelling(cyrillic) is None
+        assert cyrillic_spelling(cyrillic[0].upper() + cyrillic[1:]) is None
 
 
 def test_the_questions_of_the_defective_verb():

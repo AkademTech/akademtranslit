@@ -555,7 +555,7 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) == 1860
+    assert len(table) == 1874
     assert table.source == (
         "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
     )

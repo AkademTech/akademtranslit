@@ -21,7 +21,7 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
     return before === alone ? `${key} ${alone}\n` : `${key} ${alone} ${before}\n`;
   });
   assert.equal(lines.join(""), body);
-  assert.equal(lexicon.size, 1860);
+  assert.equal(lexicon.size, 1874);
   assert.equal(
     lexicon.source,
     "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12",

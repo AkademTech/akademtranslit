@@ -1,10 +1,11 @@
 # Misspelt loanwords, December 2026
 
-`stems.tsv` lists 48 stems in the 1995 Latin alphabet with their Cyrillic. Of
+`stems.tsv` lists 63 stems in the 1995 Latin alphabet with their Cyrillic. Of
 them, 41 are loanwords as they are often misspelt, where the letters still say
 which word is meant: `klient` for `kliyent` (клиент), `obekt` for `obyekt`
 (объект), `resept` for `retsept` (рецепт), and since 0.16.0 `reestr` for
-`reyestr` (реестр). It is the fifth source of the
+`reyestr` (реестр). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
+`с`, not `ц`: `sportsmen` (спортсмен). It is the fifth source of the
 Latin → Cyrillic table: `tools/build_lexicon.py` reads it in its step 10, after
 `evaluation/loanwords-2026-12/`.
 
@@ -44,10 +45,14 @@ there is `suggest_spelling`.
 - `paparatsi` and `pitseriya` are not misspelt either. Since 0.15.0 the library
   writes a double `ц` as one (пицца → `pitsa`), and these two rows bring папарацци
   and пиццерия back. `pitsa` is in the loanwords, `Nitsa` in the names.
-- `otsoqol`, `oʻtsochar`, `soatsoz` and `yotsira` (0.16.0) are Uzbek and not
-  misspelt: a `t` and an `s` of two parts meet in them, and the rules read `ts`
-  before a vowel as `ц` (соацоз for соатсоз). `yotsira` is the stem of
-  `yotsiramoq`: ётсиради, ётсираш.
+- 19 words of 0.16.0 are not misspelt: a `t` and an `s` of two parts meet in them,
+  and the rules would read `ts` as `ц` (спорцмен for спортсмен). Two are Uzbek,
+  `otsoqol` and `oʻtsochar`. The others are loanwords: `autsayder`, `bestseller`,
+  `butsi`, `detsad`, `detskiy`, `internetsayt`, `jitsu`, `kibersportsmen`, `otsos`,
+  `otstavka`, `postskriptum`, `postsovet`, `postsovetsk`, `sovetsk`, `sportsmen`,
+  `studentskiy` and `yaxtsmen`. `butsi` takes suffixes only. There is no rule for
+  `-tsk-`: `Donetsk` is Донецк, and `Trotskiy` Троцкий. `soatsoz` and `yotsiramoq`
+  need no row: the rules read `-soz` and `-sira-` after a `t`.
 
 ## License
 

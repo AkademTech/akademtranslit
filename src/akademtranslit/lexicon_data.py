@@ -185,6 +185,7 @@ audiyensiya аудиенция
 auksion аукцион
 auskultatsiya аускультация
 autoinfeksiya аутоинфекция
+autsayder аутсайдер
 autsors аутсорс
 autsorser аутсорсер
 autstaff аутстафф
@@ -225,6 +226,7 @@ bemol+ бемоль бемол
 benzaldegid бензальдегид
 benzolsulfonat бензолсульфонат
 beshamel бешамель бешамел
+bestseller бестселлер
 betel+ бетель бетел
 bezopasnostyu безопасностью
 bilobektomiya билобэктомия
@@ -257,6 +259,7 @@ bulvar бульвар
 bulyon бульон
 bushel бушель бушел
 bussol буссоль буссол
+butsi+ бутси
 byef бьеф
 byennale бьеннале
 byulleten бюллетень бюллетен
@@ -286,7 +289,9 @@ demensiya деменция
 deskripsiya дескрипция
 desorbsiya десорбция
 destruksiya деструкция
+detsad детсад
 detsil дециль децил
+detskiy детский
 detskogo детского
 devalvatsiya девальвация
 deyatelnost деятельность деятельност
@@ -616,6 +621,7 @@ intelligensiya интеллигенция
 intension интенцион
 intensiya интенция
 interferensiya интерференция
+internetsayt интернетсайт
 intervension интервенцион
 intervensiya интервенция
 intervyu интервью
@@ -649,6 +655,7 @@ jenshen женьшень женьшен
 jilya жилья
 jitelstva жительства
 jitelstvo жительство
+jitsu житсу
 jomye жомъе
 kabel кабель кабел
 kadensiya каденция
@@ -714,6 +721,7 @@ kervel кервель кервел
 keshyu кешью
 kge кгэ
 kges кгэс
+kibersportsmen киберспортсмен
 kilka килька
 kilogers килогерц
 kilovolt киловольт
@@ -1111,6 +1119,8 @@ otel отель отел
 otelyer отельер
 otsek отсек
 otsoqol отсоқол
+otsos отсос
+otstavka отставка
 otsutstvi отсутстви
 otsutstviya отсутствия
 otsutstviye отсутствие
@@ -1205,6 +1215,9 @@ portsigar портсигар
 portye портье
 portyera портьера
 postrezeksion пострезекцион
+postskriptum постскриптум
+postsovet постсовет
+postsovetsk постсоветск
 potensial потенциал
 potensiala потенциала
 potensiometr потенциометр
@@ -1400,7 +1413,6 @@ salpingit сальпингит
 salsa+ сальса
 salto сальто
 salvarsan сальварсан
-samolyotsoz самолётсоз
 samostoyatelno самостоятельно
 samostoyatelnogo самостоятельного
 sanksiya санкция
@@ -1625,7 +1637,6 @@ sledovatel следователь следовател
 slesar слесарь слесар
 smalta смальта
 smesitel смеситель смесител
-soatsoz соатсоз
 sobol+ соболь собол
 solvatatsiya сольватация
 solvent сольвент
@@ -1640,6 +1651,7 @@ sorbsiya сорбция
 sostavlyat составлять составлят
 sotsialnogo социального
 sotsialnoy социальной
+sovetsk советск
 soxranyayetsya сохраняется
 spaniyel спаниель спаниел
 spektakl спектакль спектакл
@@ -1650,6 +1662,7 @@ spetsialnoy специальной
 spetsialnuyu специальную
 spitsa спица
 splenektomiya спленэктомия
+sportsmen спортсмен
 ssena+ сцена
 ssenarist сценарист
 ssenariy сценарий
@@ -1677,6 +1690,7 @@ stroitelstvo строительство
 stroitelstvu строительству
 stronsiy стронций
 stronsiya стронция
+studentskiy студентский
 subekt субъект
 subektiv субъектив
 subkultura субкультура
@@ -1892,6 +1906,7 @@ yachmen ячмень ячмен
 yakor+ якорь якор
 yavlyayetsya является
 yavlyayutsya являются
+yaxtsmen яхтсмен
 yena йена
 yildekabr йилдекабрь йилдекабр
 yiliyun йилиюнь йилиюн
@@ -1901,7 +1916,6 @@ yodid+ йодид
 yodlangan йодланган
 yoga йога
 yogurt йогурт
-yotsira ётсира
 yul+ йул
 yuqotgan йуқотган
 yurisdiksiya юрисдикция

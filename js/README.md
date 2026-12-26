@@ -103,13 +103,13 @@ module script or a module Worker (see "Browsers" below).
 
 ### The table of stems
 
-The Python library writes Cyrillic with a table of 1,860 stems that the
+The Python library writes Cyrillic with a table of 1,874 stems that the
 letters cannot tell (`obyekt` → объект, `avtomobil` → автомобиль; since 0.14.0
 `budjet` → бюджет, `neft` → нефть), with
 the first parts of 49 compound words (`fotoobyektiv` → фотообъектив) and,
 since 0.8.0, with official foreign names, 25 since 0.14.0 (`Botsvana` →
-Ботсвана, `Polsha` → Польша), and since 0.15.0 with 90 names of places and
-people (`Irkutsk` → Иркутск), which `convertName` has without the table (see
+Ботсвана, `Polsha` → Польша), and since 0.15.0 with names of places and
+people, now 100 (`Irkutsk` → Иркутск), which `convertName` has without the table (see
 "Words the letters cannot tell" in its [README](../README.md)). Here the
 table is a module of its own, `src/lexicon.js` (`akademtranslit/lexicon` in
 `package.json`), which `index.js` does not import: 64 KB, 20 KB gzipped,

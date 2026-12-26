@@ -610,21 +610,33 @@ const TS_FOLLOWERS = [
   "gina", "kina", "yu", "u", "ku", "yoq", "mikan",
 ];
 
-// After siz and simon: the suffixes of a noun, and of a verb made with lan or
-// lash, each in its place (see rules.py, _TS_ADJECTIVE; 0.4.1).
+// The suffixes of a noun, and then a person or a particle, each in its place
+// (see rules.py, _TS_NOUN).
+const TS_NOUN =
+  "(?:roq(?:qa)?)?(?:lik(?:ka(?:cha)?)?|lig(?=i))?(?:gina|kina)?(?:lar)?(?:i|im|ing|imiz|ingiz)?" +
+  "(?:niki)?(?:ning|ni|ga|da|dan|dagi|gacha|cha|chalik|dek|day)?";
+const TS_PERSON = "(?:man|san|miz|siz(?:lar)?|dir(?:lar)?|mi|chi|gina|kina)?";
+
+// After siz, simon, soz and sifat: those, and the suffixes of a verb made
+// with lan or lash (see rules.py, _TS_ADJECTIVE; 0.4.1, 0.16.0).
 const TS_ADJECTIVE =
-  "(?:siz|simon)" +
+  "(?:siz|simon|soz|sifat(?:li)?)" +
   "(?:(?:lan|lash)(?:tir)?(?:il)?(?:ma)?" +
   "(?:ish|uv(?:chi)?|gan|gach|ib|adi(?:gan)?|a(?:man|san|miz|siz)|di(?:m|ng|k|ngiz)?" +
-  "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?" +
-  "(?:lik(?:lar)?|lig(?=i)|lar)?" +
-  "(?:i|im|ing|imiz|ingiz)?" +
-  "(?:ning|ni|ga|ka|da|dan|dagi|gacha|cha|dek|day)?" +
-  "(?:man|san|miz|siz|dir(?:lar)?|mi|chi|gina)?";
+  "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?" + TS_NOUN + TS_PERSON;
+
+// The verbs in -sira- and their nouns in -sirov (see rules.py, _TS_VERB;
+// 0.16.0).
+const TS_VERB =
+  "sira(?:t(?:tir)?|sh(?:tir)?|n(?:tir)?|l(?:tir)?)?(?:il|ish)?(?:ma)?(?:a?y(?:ver|ol)(?:ma)?)?" +
+  "(?:moq(?:da|chi|qa)?|mogʻ(?=i)|i?b|a?y(?:otgan|otib|otir|ap|lik|in|ajak|digan)?|a(?:digan|jak)?" +
+  "|gan|gach|gin|gun|gudek|gulik|gali|gay|gʻ?usi|sa|sin|i?sh|a?r|mas|i?ng(?:iz)?|uv(?:chi(?:si)?)?)?" + TS_NOUN +
+  "(?:y?di|ti|a?kan)?(?:m|ng|k|ngiz|man|san|miz|siz|dir)?(?:lar)?(?:mi|chi|gina|ki|mikan|midi|yoq|oq)?" +
+  "|sirov(?:chi(?:si)?)?" + TS_NOUN + TS_PERSON;
 
 // fullmatch: anchored at both ends.
 const TS_SUFFIX_RE = new RegExp(
-  "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" + TS_ADJECTIVE + ")$",
+  "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" + TS_ADJECTIVE + "|" + TS_VERB + ")$",
   "u",
 );
 

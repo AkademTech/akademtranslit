@@ -511,15 +511,17 @@ stems:
   `polimeriya` and `mezomeriya` only keep `meriya` out of them, after the
   prefixes `poli` and `mezo`. The misspelt loanwords (0.15.0),
   `evaluation/misspellings-2026-12/stems.tsv`, have the same columns and follow
-  them in the same step; `sezdi` there keeps `sezd` out of the verb. Four rows of
-  0.16.0 (`soatsoz`, `yotsira`, `otsoqol`, `oʻtsochar`) are Uzbek: `_ts_splits` has no
-  suffix to tell their т + с by. `--report` lists the lex.uz pairs that the
+  them in the same step; `sezdi` there keeps `sezd` out of the verb. In 19 rows of
+  0.16.0 (`otsoqol`, `sportsmen`) `_ts_splits` has no suffix to tell their т + с by.
+  `postsovetsk` has a row beside `postsovet`: a stem ends where a letter does, and
+  the rules read the `ts` of `postsovetskiy` as one. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
-place (`_TS_ADJECTIVE`), as т + с; `_ROMAN_COUNTED` has `tip`, `trimestr`,
+place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, and the
+verbs in `-sira-`, `_TS_VERB`); `_ROMAN_COUNTED` has `tip`, `trimestr`,
 `davr`, `faza` and `juft`; `_TLDS` in `protect` has `int`. The table has a
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
 two more steps: a shorter stem in place of an entry that is it and suffixes,

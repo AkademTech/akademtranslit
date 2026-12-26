@@ -342,7 +342,7 @@ from one Latin alphabet to the other it stays:
 
 Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
 capitals (349,909 occurrences), 0.16.0 writes 145 occurrences otherwise than
-lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,720 the other
+lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,718 the other
 way (0.15.0: 14,402). Many of those are numerals (`XX`), abbreviations of another
 language (`GPS`), or ones that lex.uz writes in two ways (БЮД, `BYD` and `BYUD`).
 
@@ -546,7 +546,7 @@ hyphen); only these points differ:
 | The `ь` of a Russian name (0.13.0) | `Vasilyeva Olga` → `Васильева Ольга` | `Василева Олга` |
 | `PhD`, `DSc`, `MD` and `MBA` stay (0.13.0) | `Karimov I, MBA` → `Каримов И, MBA` | `Каримов I, МБА` |
 | A mark before a word is dropped, with the quote that closes around that word | `ʻAli`, `'Ali'` → `Али` | `ʻАли`, `'Али'` |
-| The 90 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
+| The 100 names of places and people of the table are found in any case (0.15.0) | `albert` → `альберт` | `алберт` |
 | The table of stems is not used | `Unsiya` → `Унсия` | `Унция` |
 | One letter is an initial, not a Roman numeral | `Karimov I` → `Каримов И` | `Каримов I` |
 | `LI`, `DI` in capitals are names; `II`, `III`, `IV` are numerals | `LI VIKTOR` → `ЛИ ВИКТОР` | `LI ВИКТОР` |
@@ -1784,15 +1784,18 @@ since 0.15.0 its names.
 ['альбом', 'Акция', 'пациентлар', None, None]
 >>> [cyrillic_spelling(word) for word in ("Марсел", "Ню-Йорк", "Марсель", "Иркутск")]
 ['Марсель', 'Нью-Йорк', None, None]
+>>> [cyrillic_spelling(word) for word in ("спорцмен", "Вацон", "спортсмен", "автоматсоз")]
+['спортсмен', 'Ватсон', None, None]
 
 ```
 
-It adds those letters and changes nothing else, so `обьект` (for `объект`) is
+It adds those letters, writes `тс` for a `ц` where the table has a stem or a name
+with `тс` (0.16.0), and changes nothing else, so `обьект` (for `объект`) is
 `None`. So is a word with a capital after its first letter, which may be an
 abbreviation: give the words of a heading in lowercase. In a word of less than
 five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
 longer word with `тс` that is two parts of a compound, or an abbreviation in
-lowercase, can be read wrong (`автоматсозлик`).
+lowercase, can be read wrong (`ўтсўндиргич`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
 the list knows in another sense can be suggested. A word written without
@@ -2033,8 +2036,11 @@ run in order and the first that applies wins:
   its place (`-lik` or `-lar`, a possessive, a case, a particle), or a verb
   made with `-lan` or `-lash` and its suffixes: otsimonlar → отсимонлар,
   harakatsizliklari → ҳаракатсизликлари, rahatsizlantiradi →
-  раҳатсизлантиради. Starting with the right letters is not enough, so
-  meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion keep `ц`;
+  раҳатсизлантиради. Since 0.16.0 the same may follow `-soz` and `-sifat`
+  (avtomatsozlik → автоматсозлик, itsifat → итсифат), and the forms of a verb
+  follow `-sira-` (yotsiradi → ётсиради). Starting with the right letters is
+  not enough, so meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion
+  keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
 
 The known misses:
@@ -2045,9 +2051,10 @@ The known misses:
 - A stem on the list also takes a native ending: granitsiz (granite + `-siz`)
   → границиз, not гранитсиз.
 - An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
-  compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  avtomatsoz → автомацоз (автоматсоз). `-simon` was one until 0.4.1 (otsimon was
-  оцимон); the table of stems below has soatsoz (соатсоз) since 0.16.0.
+  compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич), and `-sa` or
+  `-sin` with an ending that is not in the list, ketsaydi → кецайди (кетсайди).
+  `-simon` was one until 0.4.1 (otsimon was оцимон), and `-soz` until 0.16.0.
+  The table of stems below has some compounds, such as otsoqol (отсоқол).
 - pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
   and ница before 0.1.1. The table of stems below has them, пицца since 0.14.0
   and Ницца since 0.15.0.
@@ -2094,7 +2101,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,860 stems, made from the words that
+library keeps them as data: a table of 1,874 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
 words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
@@ -2191,14 +2198,17 @@ the README there): loanwords as they are often misspelt in Latin, where it is
 clear which word is meant, 31 in 0.15.0 and 41 since 0.16.0. In Cyrillic they are
 written right; from one Latin alphabet to the other the word stays as it was
 typed. The list is not a rule: an `e` after a vowel is `э` in most words. Since
-0.16.0 it also has four Uzbek stems in which a `t` and an `s` of two parts meet,
-which is not `ц` (`soatsoz`):
+0.16.0 it also has 19 stems in which a `t` and an `s` of two parts meet, which is
+not `ц`: `sportsmen`, `detsad`, `sovetskiy`, `otsoqol`. Only these words are
+changed: `Donetsk` and `Trotskiy` are written with `ц`, as before.
 
 ```python
 >>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
 'клиент, объектлар, диета, проект, рецепт, процессор'
->>> to_cyrillic("reestr, proeksiya, kariera, soatsoz, yotsiradi")
-'реестр, проекция, карьера, соатсоз, ётсиради'
+>>> to_cyrillic("reestr, proeksiya, kariera")
+'реестр, проекция, карьера'
+>>> to_cyrillic("sportsmenlar, detsad, sovetskiy, otsoqol, Donetsk, Trotskiy")
+'спортсменлар, детсад, советский, отсоқол, Донецк, Троцкий'
 >>> to_cyrillic("dielektrik, poliefir, duet, sezdi")
 'диэлектрик, полиэфир, дуэт, сезди'
 >>> to_latin("пицца, Ницца", "latin_1995"), convert("klient", "latin_1995", "latin_2026")
@@ -2257,12 +2267,13 @@ classifier does; four have another form in the other script, a Russian
 word or an apostrophe, and stay with the rules on purpose (see
 `evaluation/places-2026-12/README.md`).
 
-Since 0.15.0 there are 90 names of places and of people after them
-(`evaluation/names-2026-12/`, AkademTranslit's choice): 65 places,
-15 people known by one name, and 10 first names. A place or a
+Since 0.15.0 there are names of places and of people after them
+(`evaluation/names-2026-12/`, AkademTranslit's choice), 100 since 0.16.0: 70
+places, 19 people known by one name, and 11 first names. A place or a
 person is found in any case, but `versal`, which is also a kind of capital
 letter; a first name only with a capital, since `albert` in lowercase is no
-name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
+name, and so are the ten names of 0.16.0, which have `тс` (`Vatson`, `Bratsk`).
+A `ь` that ends such a name goes before a suffix, as in the loanwords:
 
 ```python
 >>> to_cyrillic("Irkutsk, Nyu-York, Marsel, Nobel, Albert, IRKUTSK")
@@ -2271,6 +2282,8 @@ name. A `ь` that ends such a name goes before a suffix, as in the loanwords:
 'Иркутскда, Нью-Йорклик, Марселга, Гоголнинг'
 >>> to_cyrillic("Mendeleyev, Kazanova, permanganat, versal harflar, albert")
 'Менделеев, Казанова, перманганат, версал ҳарфлар, алберт'
+>>> to_cyrillic("Vatsonning, Bratsk, Massachusets, BRATSK")
+'Ватсоннинг, Братск, Массачусетс, БРАТСК'
 
 ```
 
@@ -2325,10 +2338,10 @@ misspellings, which the table now writes right (обект 20, объект here
 Cyrillic four forms in 32 occurrences have a double `ц`, which lex.uz writes `tss`
 (кортина-дʼампеццо 20).
 
-In 0.16.0, 12,826 are wrong: `reestri` (22) and `soatsozlik` (4) are right now, and
-lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The abbreviations are in
-lowercase in this data and are not converted as abbreviations; in capitals see
-"Abbreviations of Uzbek".
+In 0.16.0, 12,824 are wrong: `reestri` (22), `soatsozlik` (4) and `bestsellerlar`
+(2) are right now, and lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The
+abbreviations are in lowercase in this data and are not converted as
+abbreviations; in capitals see "Abbreviations of Uzbek".
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2672,7 +2685,7 @@ checks one text and lists the words that do not come back (see "Migrate an
 existing corpus to the 2026 alphabet").
 Cyrillic → Latin → Cyrillic round-trips exactly over the native Uzbek letter
 inventory, with two gaps: `т` followed by `с` comes back as `ц` unless the `s`
-starts a suffix the `ts` rule knows (`ўтсўндиргич`, `соатсоз`; see
+starts a suffix the `ts` rule knows (`ўтсўндиргич`, `кетсайди`; see
 Context-dependent rules), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the table of stems, the default, a word whose stem is
@@ -2810,7 +2823,7 @@ Each is a choice, not an accident; the tests hold the library to it.
   Of names it has the official ones of countries and territories
   whose official Cyrillic no rule gives back, four since 0.8.0 with `тс`
   or `с` there (`Botsvana` → `Ботсвана`) and 20 since 0.9.0, and since 0.15.0
-  a list of 90 places and people (`Irkutsk` → `Иркутск`; see the next
+  a list of places and people, now 100 (`Irkutsk` → `Иркутск`; see the next
   item and "Words the letters cannot tell"). Any other name is
   written by the rules; keep one as it is written with
   `Protect(terms=...)`. `convert_detailed` marks each `ц` the rules wrote

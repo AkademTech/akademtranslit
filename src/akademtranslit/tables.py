@@ -405,8 +405,8 @@ UZBEK_ABBREVIATIONS = (
 #: stems has (``PITSA``). The words of the lex.uz data and of the library's own
 #: lists, with some more of the kind.
 TS_SHORT_WORDS = (
-    "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "mets", "natsi",
-    "otets", "ovets", "plats", "setse", "spets", "vitse",
+    "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "marts", "mets", "metso",
+    "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 )
 
 #: How the Russian names begin that :func:`akademtranslit.convert_name` writes
@@ -458,7 +458,8 @@ RUSSIAN_SOFT_NAMES = ("игор", "любов", "гогол", "равил", "ш�
 #: cyrillic)``, and for a name that ends in ``ь`` its Cyrillic before a suffix
 #: too, without it (``Marselga`` -> ``Марселга``). One in lowercase is found in
 #: any case; one with capitals only so, or all in capitals (``versal`` is
-#: another word, and the last of the list are first names). They are whole
+#: another word; the names after it, of 0.16.0, have ``т`` + ``с``, where the
+#: rules read ``ц``; and the last of the list are first names). They are whole
 #: names, alone or with Uzbek suffixes, not beginnings (``Mendeleyev``,
 #: ``Kazanova``). ``convert`` finds them with its table, and ``convert_name``
 #: always, in any case. The names of ``evaluation/names-2026-12/names.tsv``.
@@ -486,9 +487,12 @@ KNOWN_NAMES = (
     ("yaroslavl", "ярославль", "ярославл"), ("yeltsin", "ельцин"), ("yoxannesburg", "йоханнесбург"),
     ("zalsburg", "зальцбург"),
     ("Versal", "Версаль", "Версал"),
-    ("Adolf", "Адольф"), ("Albert", "Альберт"), ("Alfred", "Альфред"), ("Daniel", "Даниэль", "Даниэл"),
-    ("Elvira", "Эльвира"), ("Elza", "Эльза"), ("Gabriel", "Габриэль", "Габриэл"), ("Rudolf", "Рудольф"),
-    ("Valter", "Вальтер"), ("Vilgelm", "Вильгельм"),
+    ("Bratsk", "Братск"), ("Bratskiy", "Братский"), ("Getsbi", "Гэтсби"), ("Massachusets", "Массачусетс"),
+    ("Massachusetts", "Массачусетс"), ("Portsmut", "Портсмут"), ("Robertson", "Робертсон"), ("Uotson", "Уотсон"),
+    ("Vatson", "Ватсон"),
+    ("Adolf", "Адольф"), ("Albert", "Альберт"), ("Alfred", "Альфред"), ("Betsi", "Бетси"),
+    ("Daniel", "Даниэль", "Даниэл"), ("Elvira", "Эльвира"), ("Elza", "Эльза"), ("Gabriel", "Габриэль", "Габриэл"),
+    ("Rudolf", "Рудольф"), ("Valter", "Вальтер"), ("Vilgelm", "Вильгельм"),
 )
 
 #: The academic degrees that stay as they are beside a name (0.13.0):

@@ -707,6 +707,42 @@
     "Версал"
    ],
    [
+    "Bratsk",
+    "Братск"
+   ],
+   [
+    "Bratskiy",
+    "Братский"
+   ],
+   [
+    "Getsbi",
+    "Гэтсби"
+   ],
+   [
+    "Massachusets",
+    "Массачусетс"
+   ],
+   [
+    "Massachusetts",
+    "Массачусетс"
+   ],
+   [
+    "Portsmut",
+    "Портсмут"
+   ],
+   [
+    "Robertson",
+    "Робертсон"
+   ],
+   [
+    "Uotson",
+    "Уотсон"
+   ],
+   [
+    "Vatson",
+    "Ватсон"
+   ],
+   [
     "Adolf",
     "Адольф"
    ],
@@ -717,6 +753,10 @@
    [
     "Alfred",
     "Альфред"
+   ],
+   [
+    "Betsi",
+    "Бетси"
    ],
    [
     "Daniel",
@@ -1296,7 +1336,9 @@
    "litso",
    "litsu",
    "lutsk",
+   "marts",
    "mets",
+   "metso",
    "natsi",
    "otets",
    "ovets",

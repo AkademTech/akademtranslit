@@ -36,7 +36,7 @@ const capital = (word) =>
 const withTable = (text, source, target) => convert(text, source, target, { lexicon });
 
 test("A: every name, in every case, alphabet and with suffixes", () => {
-  assert.equal(KNOWN_NAMES.length, 90);
+  assert.equal(KNOWN_NAMES.length, 100);
   for (const name of KNOWN_NAMES) {
     const [latin, cyrillic, before] = [name[0], name[1], name.at(-1)].map(capital);
     const in2026 = convert(latin, LATIN_1995, LATIN_2026);
@@ -84,7 +84,7 @@ const KEPT = [
   ["Bazelyuk", "Базелюк"], ["Olimpiya", "Олимпия"], ["permanganat", "перманганат"], ["Permanent", "Перманент"],
   ["tverdogo", "твердого"], ["Lilliput", "Лиллипут"], ["kitsimon", "китсимон"], ["Danielyan", "Даниэлян"],
   ["Alberto", "Алберто"], ["Elzaxon", "Элзахон"], ["Sibiryak", "Сибиряк"], ["Nobeliy", "Нобелий"],
-  ["Perma", "Перма"], ["Kits-Kot", "Китс-Кот"],
+  ["Perma", "Перма"], ["Kits-Kot", "Китс-Кот"], ["bratsk", "брацк"], ["Vatsonov", "Вацонов"], ["Betsiy", "Беций"],
 ];
 
 test("A: texts, and words that begin as a name", () => {

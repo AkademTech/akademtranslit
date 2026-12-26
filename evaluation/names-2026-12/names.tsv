@@ -7,6 +7,9 @@ Arxangelsk	Архангельск	place	any
 Astraxan	Астрахань	place	any
 Balzak	Бальзак	person	any
 Bazel	Базель	place	any
+Betsi	Бетси	first-name	capital
+Bratsk	Братск	place	capital
+Bratskiy	Братский	place	capital
 Bristol	Бристоль	place	any
 Buxenvald	Бухенвальд	place	any
 Dalton	Дальтон	person	any
@@ -24,6 +27,7 @@ Gaskon	Гасконь	place	any
 Gdansk	Гданьск	place	any
 Gegel	Гегель	person	any
 Gelmgols	Гельмгольц	person	any
+Getsbi	Гэтсби	person	capital
 Gogol	Гоголь	person	any
 Grenobl	Гренобль	place	any
 Irkutsk	Иркутск	place	any
@@ -42,6 +46,8 @@ Lodz	Лодзь	place	any
 Lvov	Львов	place	any
 Lyej	Льеж	place	any
 Marsel	Марсель	place	any
+Massachusets	Массачусетс	place	capital
+Massachusetts	Массачусетс	place	capital
 Melburn	Мельбурн	place	any
 Melnikov	Мельников	person	any
 Mendel	Мендель	person	any
@@ -56,8 +62,10 @@ Nyu-Meksiko	Нью-Мексико	place	any
 Nyu-York	Нью-Йорк	place	any
 Perm	Пермь	place	any
 Podgoritsa	Подгорица	place	any
+Portsmut	Портсмут	place	capital
 Poznan	Познань	place	any
 Pxenyan	Пхеньян	place	any
+Robertson	Робертсон	person	capital
 Rudolf	Рудольф	first-name	capital
 Ryazan	Рязань	place	any
 San-Fransisko	Сан-Франциско	place	any
@@ -77,8 +85,10 @@ Transilvaniya	Трансильвания	place	any
 Tver	Тверь	place	any
 Tyumen	Тюмень	place	any
 Uels	Уэльс	place	any
+Uotson	Уотсон	person	capital
 Valparaiso	Вальпараисо	place	any
 Valter	Вальтер	first-name	capital
+Vatson	Ватсон	person	capital
 Versal	Версаль	place	capital
 Vilgelm	Вильгельм	first-name	capital
 Vilnyus	Вильнюс	place	any

@@ -28,10 +28,10 @@ Seven positional rules are implemented:
     (operatsiya -> операция, leykotsit -> лейкоцит) but т + с where a stem
     ending in t meets an Uzbek suffix beginning with s (ketsa -> кетса,
     hayotsiz -> ҳаётсиз, otsimon -> отсимон, rahatsizlantiradi ->
-    раҳатсизлантиради), and т + ш where the s opens the ``sh`` digraph
-    (adabiyotshunos -> адабиётшунос). Decided from the shape of the whole word
-    and a short list of loanwords; :func:`_ts_splits` lists the checks in
-    order.
+    раҳатсизлантиради, avtomatsoz -> автоматсоз), and т + ш where the s opens
+    the ``sh`` digraph (adabiyotshunos -> адабиётшунос). Decided from the shape
+    of the whole word and a short list of loanwords; :func:`_ts_splits` lists
+    the checks in order.
 
 ``с`` before ``ҳ``
     Written ``sʼh`` in ``latin_1995`` so it is not misread as the ``sh``
@@ -849,27 +849,44 @@ _TS_FOLLOWERS = (
     "gina", "kina", "yu", "u", "ku", "yoq", "mikan",  # particles that close a verb form
 )
 
-# siz (-less) and simon (-like) make words that take the suffixes of a noun
-# -- -lik or the plural, a possessive, a case, a particle, each if it is
-# there (harakatsizliklari, otsimonlar) -- and verbs with lan and lash, with
-# a causative, a passive, a negative and an ending, each if it is there
-# (rahatsizlantiradi, zararsizlantirilmagan, qadrsizlanishi): 0.4.1. Each
-# suffix in its place, so natsizm, mozaitsizm (m) and pretsizion (ion) stay
-# ц.
+# The suffixes of a noun, each in its place and each if it is there: -roq,
+# -lik, -gina, the plural, a possessive, -niki, a case; and then a person or a
+# particle. -ka comes after -lik only: glyantsirovka is no form of -sirov.
+_TS_NOUN = (
+    "(?:roq(?:qa)?)?(?:lik(?:ka(?:cha)?)?|lig(?=i))?(?:gina|kina)?(?:lar)?(?:i|im|ing|imiz|ingiz)?"
+    "(?:niki)?(?:ning|ni|ga|da|dan|dagi|gacha|cha|chalik|dek|day)?"
+)
+_TS_PERSON = "(?:man|san|miz|siz(?:lar)?|dir(?:lar)?|mi|chi|gina|kina)?"
+
+# siz (-less), simon (-like) and, since 0.16.0, soz (-maker: avtomatsoz,
+# vertolyotsozlik) and sifat (-natured: itsifat) make words that take the
+# suffixes of a noun (harakatsizliklari, otsimonlar) -- and verbs with lan and
+# lash, with a causative, a passive, a negative and an ending, each if it is
+# there (rahatsizlantiradi, zararsizlantirilmagan, qadrsizlanishi): 0.4.1.
+# Each suffix in its place, so natsizm, mozaitsizm (m) and pretsizion (ion)
+# stay ц.
 _TS_ADJECTIVE = (
-    "(?:siz|simon)"
+    "(?:siz|simon|soz|sifat(?:li)?)"
     "(?:(?:lan|lash)(?:tir)?(?:il)?(?:ma)?"
     "(?:ish|uv(?:chi)?|gan|gach|ib|adi(?:gan)?|a(?:man|san|miz|siz)|di(?:m|ng|k|ngiz)?"
-    "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?"
-    "(?:lik(?:lar)?|lig(?=i)|lar)?"
-    "(?:i|im|ing|imiz|ingiz)?"
-    "(?:ning|ni|ga|ka|da|dan|dagi|gacha|cha|dek|day)?"
-    "(?:man|san|miz|siz|dir(?:lar)?|mi|chi|gina)?"
+    "|moq|mas(?:dan)?|may|sa|sin|ar|ayotgan|yapti)?)?" + _TS_NOUN + _TS_PERSON
+)
+
+# sira makes a verb of a noun (yotsiramoq, qimmatsiradi): a voice, a negative,
+# a joined verb (-ver, -ol), the ending of a form, the suffixes of a noun, the
+# past, a person and a particle, each if it is there; its noun of action is
+# sirov (yotsirov, yotsirovchi): 0.16.0.
+_TS_VERB = (
+    "sira(?:t(?:tir)?|sh(?:tir)?|n(?:tir)?|l(?:tir)?)?(?:il|ish)?(?:ma)?(?:a?y(?:ver|ol)(?:ma)?)?"
+    "(?:moq(?:da|chi|qa)?|mogʻ(?=i)|i?b|a?y(?:otgan|otib|otir|ap|lik|in|ajak|digan)?|a(?:digan|jak)?"
+    "|gan|gach|gin|gun|gudek|gulik|gali|gay|gʻ?usi|sa|sin|i?sh|a?r|mas|i?ng(?:iz)?|uv(?:chi(?:si)?)?)?" + _TS_NOUN +
+    "(?:y?di|ti|a?kan)?(?:m|ng|k|ngiz|man|san|miz|siz|dir)?(?:lar)?(?:mi|chi|gina|ki|mikan|midi|yoq|oq)?"
+    "|sirov(?:chi(?:si)?)?" + _TS_NOUN + _TS_PERSON
 )
 
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
-    "|" + _TS_ADJECTIVE
+    "|" + _TS_ADJECTIVE + "|" + _TS_VERB
 )
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
@@ -906,7 +923,9 @@ def _ts_splits(word: str, i: int) -> bool:
        enough -- meditsina and natsizm stay ц. After ``siz`` and ``simon``
        the suffixes of a noun and of a verb made with ``lan`` or ``lash``
        follow, each in its place (otsimonlar, harakatsizliklari,
-       rahatsizlantiradi; 0.4.1).
+       rahatsizlantiradi; 0.4.1), and so after ``soz`` and ``sifat``
+       (avtomatsozlik, itsifat); after ``sira``, those of a verb
+       (yotsiradi, qimmatsiraganlik; 0.16.0).
     5. Otherwise ц, the table's reading (leykotsit, protsent, litsey).
     """
     rest = word[i + 1:]

@@ -301,8 +301,8 @@ export const UZBEK_ABBREVIATIONS = pairs([
  * latin_1995; TS is ТС in the other words of at most five capitals: see tables.py.
  */
 export const TS_SHORT_WORDS = freeze([
-  "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "mets", "natsi",
-  "otets", "ovets", "plats", "setse", "spets", "vitse",
+  "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "marts", "mets", "metso",
+  "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 ]);
 
 /**
@@ -391,9 +391,12 @@ export const KNOWN_NAMES = freeze(
     ["yaroslavl", "ярославль", "ярославл"], ["yeltsin", "ельцин"], ["yoxannesburg", "йоханнесбург"],
     ["zalsburg", "зальцбург"],
     ["Versal", "Версаль", "Версал"],
-    ["Adolf", "Адольф"], ["Albert", "Альберт"], ["Alfred", "Альфред"], ["Daniel", "Даниэль", "Даниэл"],
-    ["Elvira", "Эльвира"], ["Elza", "Эльза"], ["Gabriel", "Габриэль", "Габриэл"], ["Rudolf", "Рудольф"],
-    ["Valter", "Вальтер"], ["Vilgelm", "Вильгельм"],
+    ["Bratsk", "Братск"], ["Bratskiy", "Братский"], ["Getsbi", "Гэтсби"], ["Massachusets", "Массачусетс"],
+    ["Massachusetts", "Массачусетс"], ["Portsmut", "Портсмут"], ["Robertson", "Робертсон"], ["Uotson", "Уотсон"],
+    ["Vatson", "Ватсон"],
+    ["Adolf", "Адольф"], ["Albert", "Альберт"], ["Alfred", "Альфред"], ["Betsi", "Бетси"],
+    ["Daniel", "Даниэль", "Даниэл"], ["Elvira", "Эльвира"], ["Elza", "Эльза"], ["Gabriel", "Габриэль", "Габриэл"],
+    ["Rudolf", "Рудольф"], ["Valter", "Вальтер"], ["Vilgelm", "Вильгельм"],
   ].map(freeze),
 );
 
