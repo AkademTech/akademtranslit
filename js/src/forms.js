@@ -30,7 +30,7 @@ export const GRAMMAR = `
 @voice il/l in/n ish/sh tir/t dir/-
 @tense ib/b>IB ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP di>DI Gan>PT sa>SA sin>SI ar/r>AR mas>MS
 @joint ol/yol>OL aver/yver>VR uvdi/->DI movdi>DI Gulik>E gusida>D
-@was midi>DI mikan>EK
+@was midi>DI mikan>EK mikin>E
 
 N roq>R rogʻ>L lar>P @possessive @case @tail
 R lar>P @case @tail siz>E
@@ -44,10 +44,14 @@ C @tail siz>E oq/yoq>E
 D gi>GI lik>GI lig>L @tail siz>E oq/yoq>E
 B lar>P @case @tail
 F @possessive @case dir>E mi>M
-M man>E san>E miz>E siz>E sizlar>E
+M man>E san>E miz>E siz>E sizlar>E kan>E kin>E
 E
 
-U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F
+U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F ningcha>E
+PC ningcha>E
+KD dir>KE
+KE lar>KF @case
+KF @case
 A lar>P @possessive @case @tail oq/yoq>E
 T gi>GI
 I ki>GI
@@ -64,8 +68,11 @@ Z i>Q
 4 @possessive @case @tail
 
 V @voice>W ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E Gi>WG
+W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E Gi>WG
+WI Gi>WG
+WG m>E ng>E si>E miz>E ngiz>E lar>WL
+WL i>E
 G @form -/yver>VM
 OL ma>NO a>AO ish>OS @tense
 OS ma>NO a>AO @tense
@@ -76,31 +83,34 @@ VM ish>G2 @form
 G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
 Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
-ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
+ar/r>AR Gach>GC Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
 AO di>AD digan>PT @person
-AD lar>S mi>E mikan>E ki>E oq/yoq>E
-DI @past mikan>E
-SA m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
-SI lar>S mi>E ki>E
+AD lar>S mi>E mikan>E mikin>E ki>E oq/yoq>E
+DI @past mikan>E mikin>E
+SA m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E mikan>E mikin>E ki>E gina>E ydi>SD
+SD @past mikan>E mikin>E kan>E
+SI lar>S mi>E mikan>E mikin>E ki>E
 IB @person di>S dilar>S mi>E oq>E
-AR di>DI kan>EK @was @person lar>S dir>S mi>E ki>E
-MS dan>O2 di>DI kan>EK @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+AR di>DI kan>EK mish>EI @was @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI kan>EK mish>EI @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
 EK @person lar>S
 MQ dan>E
-PR @person lar>S dir>S mi>E ki>E
-PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E sizlar>E ki>E cha>E
+PR @person mish>EI lar>S dir>S mi>E ki>E
+PT di>DI akan>EK mish>EI dir>DR @was lik>GI lig>L lar>P @possessive @case @tail siz>E sizlar>E ki>E cha>E
+DR man>E san>E miz>E siz>E sizlar>E
 YP @person ti>YT
-YT lar>S mi>E mikan>E ki>E
+YT lar>S mi>E mikan>E mikin>E ki>E
 GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
 GL @possessive>GQ
 GQ cha>E Ga>E Gacha>E
 O2 oq>E
-S mi>E ki>E
+GC oq>E Gina>E
+S mi>E mikan>E mikin>E ki>E
 OV v>VN vchi>VN vdi>DI
 DE yil>W yin>W yish>VN yish>W
 DY ya>E
-MY iki>K
+MY iki>B
 EM di>DI kan>EN mish>EI mas>ES sa>EA
 EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
 EI @person lar>S
@@ -130,14 +140,20 @@ OV vchan>N2
 
 // The closed classes: what each is, and why, is in forms.py.
 const ENDS = new Set([
-  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EA", "EI", "EK", "EN", "ES", "F", "GI", "IB", "K", "M", "MS", "N2",
-  "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SI", "VM", "VN", "VR", "YT",
+  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EA", "EI", "EK", "EN", "ES", "F", "GC", "GI", "IB", "K", "M", "MS",
+  "N2", "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SD", "SI", "VM", "VN", "VR", "YT",
 ]);
 const PRONOUNS = new Set([
   "bu", "oʻsha", "shu", "u",
 ]);
 const MY_PRONOUNS = new Set([
   "men", "sen",
+]);
+const OUR_PRONOUNS = new Set([
+  "biz", "siz",
+]);
+const SOME_PRONOUNS = new Set([
+  "kim", "nima", "qaysi",
 ]);
 const Y_WORDS = new Set([
   "avzo", "mavqe", "obroʻ", "parvo",
@@ -163,7 +179,8 @@ const QI_WORDS = new Set([
   "sirt", "tash",
 ]);
 const OQ_WORDS = new Set([
-  "avval", "bilan", "bugun", "darhol", "erta", "hozir", "ilgari", "kecha", "keyin", "oldin",
+  "avval", "bilan", "bugun", "darhol", "erta", "ertaga", "hozir", "ilgari", "kecha", "keyin",
+  "oldin",
 ]);
 const THAT_WORDS = new Set([
   "aniq", "iborat", "joiz", "kerak", "lozim", "maʼlum", "mumkin", "ravshan", "tabiiy", "zarur",
@@ -229,6 +246,8 @@ const CLASSES = [
   [new Set([...Y_WORDS, Y_MAVZU]), "Y"],
   [I_WORDS, "Z"],
   [MY_PRONOUNS, "MY"],
+  [OUR_PRONOUNS, "PC"],
+  [SOME_PRONOUNS, "KD"],
 ];
 
 /** The lists, for the test that compares them with Python's. */
@@ -254,8 +273,10 @@ export const CLOSED = {
   NOUNS_IN_MOQ,
   NUMERALS,
   OQ_WORDS,
+  OUR_PRONOUNS,
   PRONOUNS,
   QI_WORDS,
+  SOME_PRONOUNS,
   THAT_WORDS,
   Y_MAVZU,
   Y_WORDS,
@@ -428,6 +449,7 @@ function isNoun(reader, head, at, words, derived) {
 function isVerb(reader, head, at) {
   if ((DE_YE.has(head) && reader.reads(at, "DE")) || (head === "de" && reader.reads(at, "DY"))) return true;
   if ((CAUSATIVES.get(head) ?? []).some((state) => reader.reads(at, state))) return true;
+  if (!/g\u02bb?$/u.test(head) && reader.reads(at, "WI")) return true; // borgim
   return reader.follows(at, "V");
 }
 
@@ -449,6 +471,10 @@ function stemsAt(reader, head, at, words, derived) {
   if (letters(head) < 2) return out;
   let stem = head + VERB;
   if (words.has(stem) && !NOUNS_IN_MOQ.has(stem) && isVerb(reader, head, at)) out.push(stem);
+  if ((last === "k" || last === "q") && reader.word[at] === last) {
+    stem = head.slice(0, -1) + (last === "k" ? "g" : `g${TURNED}`) + VERB; // tekkim, soqqim: of tegmoq, sogʻmoq (0.17.0)
+    if (words.has(stem) && reader.reads(at, "WI")) out.push(stem);
+  }
   if (reader.word[at] === "v" && (last === "o" || last === "u")) {
     stem = head.slice(0, -1) + (last === "o" ? "a" : "i") + VERB;
     if (words.has(stem) && reader.reads(at, "OV")) out.push(stem);

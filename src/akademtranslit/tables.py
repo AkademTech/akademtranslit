@@ -209,6 +209,8 @@ LATIN_VOWELS = frozenset("aeiouö")
 #: this short.
 TS_LOANWORD_STEMS = (
     "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
+    # 0.17.0
+    "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
 )
 
 # --- the 2026 reform ---------------------------------------------------------

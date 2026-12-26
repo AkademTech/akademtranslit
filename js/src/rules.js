@@ -635,17 +635,23 @@ const TS_VERB =
   "|sirov(?:chi(?:si)?)?" + TS_NOUN + TS_PERSON;
 
 // The conditional and the imperative with their persons and past, and the person
-// -san of a noun, then particles (see rules.py, _TS_FORMS; 0.16.0).
+// -san of a noun, then particles (see rules.py, _TS_FORMS; 0.16.0, 0.17.0).
 const TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq";
 const TS_FORMS =
-  "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)" +
+  "(?:sa(?:ydi(?:m|k|ng|ngiz|nglar|ngizlar|lar|kan)?|(?:m|k|ng|ngiz|nglar|ngizlar|lar|laringiz)(?:di)?)?|san(?:lar)?)" +
   "(?:y?am|" + TS_PARTICLES + ")*" +
   "|sin(?:lar)?(?:di|ikin)?(?:am|" + TS_PARTICLES + ")*";
+
+// The second word of a compound: tijoratsaroy, oziqovqatsanoat (0.17.0).
+const TS_COMPOUND = "(?:saroy|(?:sut)?sanoat)" + TS_NOUN + TS_PERSON;
+
+// Names of substances in -tsin that read as a verb and its -sin (0.17.0).
+const TS_BEFORE_IN = ["indometa", "amina", "karbeto", "melano", "pentazo", "tetrade"];
 
 // fullmatch: anchored at both ends.
 const TS_SUFFIX_RE = new RegExp(
   "^(?:(?:" + TS_SUFFIXES.join("|") + ")(?:" + TS_FOLLOWERS.join("|") + ")*|" +
-  TS_FORMS + "|" + TS_ADJECTIVE + "|" + TS_VERB + ")$",
+  TS_FORMS + "|" + TS_ADJECTIVE + "|" + TS_VERB + "|" + TS_COMPOUND + ")$",
   "u",
 );
 
@@ -672,6 +678,7 @@ function tsSplits(word, i) {
   if (TS_LOANWORD_STEMS.includes(word.slice(0, i + 2))) return false;
   if (stem === "pa" && word.startsWith("an", i + 2)) return false;
   if (word.startsWith("ina", i + 2) && (stem.endsWith("medi") || stem.endsWith("vak"))) return false;
+  if (word.startsWith("in", i + 2) && TS_BEFORE_IN.some((end) => stem.endsWith(end))) return false;
   return TS_SUFFIX_RE.test(rest);
 }
 

@@ -12,7 +12,7 @@ from form_samples import DERIVED_FORMS, FORMS, OTHERS
 from timing import linear
 
 #: What a word is repeated of, for the time.
-TAILS = ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz", "olma", "aver", "avermayver", "arkan")
+TAILS = ("la", "lashla", "li", "chi", "da", "dagi", "lar", "siz", "olma", "aver", "avermayver", "arkan", "gilar", "mishlar", "dirlar")
 
 
 @pytest.mark.parametrize("form, stem", FORMS)
@@ -122,7 +122,7 @@ def test_the_search_key_does_not_change():
 def test_the_grammar_is_whole():
     """Every state that a suffix leads to is a line of the grammar, every line
     is used, and the closed classes are keys of the lists."""
-    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "DY", "MY", "EM", "D", "P", "L"}
+    starts = {"N", "U", "T", "I", "J", "O", "H", "Y", "X", "Z", "1", "2", "3", "V", "OV", "DE", "DY", "MY", "EM", "D", "P", "L", "PC", "KD", "WI"}
     starts |= {state for states in forms.CAUSATIVES.values() for state in states}
     for derived in (False, True):
         states = forms._states(derived)

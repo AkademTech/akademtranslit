@@ -164,6 +164,7 @@ export const LATIN_VOWELS = freeze(new Set("aeiouö"));
 /** Loanword stems whose final ts is ц: the Russian -ица nouns. */
 export const TS_LOANWORD_STEMS = freeze([
   "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
+  "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
 ]);
 
 // --- the 2026 reform ---------------------------------------------------------

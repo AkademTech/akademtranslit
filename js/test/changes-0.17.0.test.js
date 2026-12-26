@@ -5,12 +5,17 @@
 //    (intraserebral интрацеребрал, reinfeksiya реинфекция, mielit миелит,
 //    appendektomiya аппендэктомия, multivitamin мультивитамин), the fifth
 //    argument of Lexicon.
+// B. The wish of a verb and more of what closes a form (borgim, tekkim,
+//    borsamikan, kimdirga): the forms fixture. More of т + с (ketsaydinglar
+//    кетсайдинглар, tijoratsaroy тижоратсарой), and kunitsa, ostritsa,
+//    indometatsin with ц.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { CYRILLIC, LATIN_1995, LATIN_2026, convert, convertDetailed, toCyrillic } from "../src/index.js";
+import { isForm, stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
 import { Lexicon } from "../src/rules.js";
 import { linear } from "./support.js";
@@ -163,4 +168,43 @@ test("A: linear time of the families", async () => {
     await linear(make, (text) => lexicon.findFamilies(text), 20_000);
     await linear(make, cyrillic, 4_000);
   }
+});
+
+// --- B: t + s -----------------------------------------------------------------------------------
+
+test("B: t + s", () => {
+  for (const [latin, cyrl] of [
+    ["ketsaydinglar, ketsaydingizlar, aytsaydinglar", "кетсайдинглар, кетсайдингизлар, айтсайдинглар"],
+    ["ketsaydikan, yotsaydikanmi, ketsaydimikan", "кетсайдикан, ётсайдиканми, кетсайдимикан"],
+    ["ketsanglarki, ketsanglar, ketsangizlar, ketsangizlarchi", "кетсангларки, кетсанглар, кетсангизлар, кетсангизларчи"],
+    ["tijoratsaroy, tijoratsaroyi, tijoratsaroylarida", "тижоратсарой, тижоратсаройи, тижоратсаройларида"],
+    ["oziqovqatsanoat, goʻshtsutsanoat", "озиқовқатсаноат, гўштсутсаноат"],
+    // and ц
+    ["kunitsa, kunitsalar, ostritsa, ostritsaning", "куница, куницалар, острица, острицанинг"],
+    ["yedinitsa, pshenitsa, mokritsa", "единица, пшеница, мокрица"],
+    ["indometatsin, indometatsinni, karbetotsin", "индометацин, индометацинни, карбетоцин"],
+    ["litsey, konsert, abzats, abzatsi", "лицей, концерт, абзац, абзаци"],
+  ]) {
+    assert.equal(cyrillic(latin), cyrl);
+    assert.equal(cyrillic(latin.toUpperCase()), cyrl.toUpperCase());
+    assert.equal(convert(convert(latin, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, { lexicon }), cyrl);
+    if (!latin.includes("konsert")) assert.equal(toCyrillic(latin), cyrl);
+  }
+});
+
+test("B: linear time of t + s", async () => {
+  for (const piece of ["sanoat", "saroylar", "saydikan", "sanglar", "tsin"]) {
+    await linear((n) => `ket${piece.repeat(n).slice(0, n)}`, cyrillic, 4_000);
+  }
+});
+
+// --- B: forms -----------------------------------------------------------------------------------
+
+test("B: the wish of a verb", () => {
+  const words = new Set(["bor", "bormoq", "ekmoq", "egmoq", "bildirgi", "bilmoq", "yangi", "yanmoq"]);
+  assert.deepEqual(stems("borgim", words), ["bormoq"]);
+  assert.deepEqual(stems("Экким", words), ["ekmoq", "egmoq"]);
+  assert.deepEqual(stems("yangisi", words), ["yangi", "yanmoq"]);
+  assert.deepEqual(stems("bildirgisi", words), ["bildirgi", "bilmoq"]);
+  assert.ok(isForm("БОРГИНГИЗ", "bormoq") && isForm("uxlagisi", "ухламоқ"));
 });

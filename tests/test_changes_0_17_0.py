@@ -5,6 +5,10 @@ A. Families of scientific terms (``evaluation/terms-2026-12/``): roots that the
    ``reinfeksiya`` реинфекция, ``mielit`` миелит, ``appendektomiya``
    аппендэктомия, ``multivitamin`` мультивитамин), the fifth argument of
    ``Lexicon``. Cyrillic to Latin is as it was.
+B. The wish of a verb and more of what closes a form (``borgim``, ``tekkim``,
+   ``borsamikan``, ``kimdirga``): ``tests/form_samples.py``. More of т + с
+   (``ketsaydinglar`` кетсайдинглар, ``tijoratsaroy`` тижоратсарой), and
+   ``kunitsa``, ``ostritsa``, ``indometatsin`` with ц.
 
 ``js/test/changes-0.17.0.test.js`` has the same tables for the JavaScript
 port.
@@ -24,6 +28,8 @@ from akademtranslit import (
     convert,
     convert_detailed,
     cyrillic_spelling,
+    is_form,
+    stems,
     to_cyrillic,
 )
 from akademtranslit.lexicon import Lexicon, builtin
@@ -205,3 +211,45 @@ def test_linear_time_of_the_families():
     for piece in ("sefal", "sid", "seps", "sito", "siklsi", "ens", "sillinlar", "kals"):
         linear(lambda n, piece=piece: (piece * n)[:n], table.find_families, 20_000)
         linear(lambda n, piece=piece: (piece * n)[:n], to_cyrillic, 4_000)
+
+
+# --- B: t + s -----------------------------------------------------------------------------------
+
+T_AND_S = [
+    ("ketsaydinglar, ketsaydingizlar, aytsaydinglar", "кетсайдинглар, кетсайдингизлар, айтсайдинглар"),
+    ("ketsaydikan, yotsaydikanmi, ketsaydimikan", "кетсайдикан, ётсайдиканми, кетсайдимикан"),
+    ("ketsanglarki, ketsanglar, ketsangizlar, ketsangizlarchi", "кетсангларки, кетсанглар, кетсангизлар, кетсангизларчи"),
+    ("tijoratsaroy, tijoratsaroyi, tijoratsaroylarida", "тижоратсарой, тижоратсаройи, тижоратсаройларида"),
+    ("oziqovqatsanoat, goʻshtsutsanoat", "озиқовқатсаноат, гўштсутсаноат"),
+    # and ц
+    ("kunitsa, kunitsalar, ostritsa, ostritsaning", "куница, куницалар, острица, острицанинг"),
+    ("yedinitsa, pshenitsa, mokritsa", "единица, пшеница, мокрица"),
+    ("indometatsin, indometatsinni, karbetotsin", "индометацин, индометацинни, карбетоцин"),
+    ("litsey, konsert, abzats, abzatsi", "лицей, концерт, абзац, абзаци"),
+]
+
+
+@pytest.mark.parametrize("latin,cyrillic", T_AND_S)
+def test_t_and_s(latin, cyrillic):
+    for lexicon in (True, False):
+        if lexicon or "konsert" not in latin:
+            assert to_cyrillic(latin, lexicon=lexicon) == cyrillic
+            assert to_cyrillic(latin.upper(), lexicon=lexicon) == cyrillic.upper()
+    assert convert(convert(latin, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC) == cyrillic
+
+
+def test_linear_time_of_t_and_s():
+    for piece in ("sanoat", "saroylar", "saydikan", "sanglar", "tsin"):
+        linear(lambda n, piece=piece: "ket" + (piece * n)[:n], to_cyrillic, 4_000)
+
+
+# --- B: forms -----------------------------------------------------------------------------------
+
+
+def test_the_wish_of_a_verb():
+    words = {"bor", "bormoq", "ekmoq", "egmoq", "bildirgi", "bilmoq", "yangi", "yanmoq"}
+    assert stems("borgim", words) == ["bormoq"]
+    assert stems("Экким", words) == ["ekmoq", "egmoq"]
+    assert stems("yangisi", words) == ["yangi", "yanmoq"]  # his new one; he feels like burning
+    assert stems("bildirgisi", words) == ["bildirgi", "bilmoq"]
+    assert is_form("БОРГИНГИЗ", "bormoq") and is_form("uxlagisi", "ухламоқ")

@@ -212,6 +212,7 @@ stems("bordingizlar", new Set(["bormoq"])); // ["bormoq"] (0.14.0)
 stems("ekanligi", new Set(["emoq"])); // ["emoq"]: edi, ekan, emish, emas, esa (0.15.0)
 stems("DNKga", new Set(["dnk"])); // ["dnk"], as "DNKka" is (0.15.0)
 stems("PQda", new Set(["pq"])); // ["pq"], and "pqda" is not (0.16.0)
+stems("borgim", new Set(["bor", "bormoq"])); // ["bormoq"]: only a verb has the wish (0.17.0)
 stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```

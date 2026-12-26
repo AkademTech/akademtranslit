@@ -25,10 +25,13 @@ since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
 ``topvordi``, nor ``oʻqiolmadi``; since 0.14.0 the plural of address too
 (``yozasizlar``, ``yozdingizlar``), and since 0.15.0 the defective verb
 (``edi``, ``ekan``, ``emish``, ``emas``, ``esa``, with their persons) as forms
-of ``emoq``. The imperative without a suffix is not read: ``yoz`` is also the
-summer, and ``yozma`` mostly an adjective. Nor is a misspelt form, so that a
-word can be checked: not ``yozayapman`` for ``yozyapman``, nor ``boʻlsada`` for
-``boʻlsa-da``.
+of ``emoq``; since 0.17.0 the wish (``borgim``, ``chiqqisi``, ``tekkim`` of
+``tegmoq``), which only a verb has, and more of what closes a form
+(``borsamikan``, ``borgandirsan``, ``yozganmishsan``, ``borgachgina``,
+``ketsaydikan``, ``kimdirga``). The imperative without a suffix is not read:
+``yoz`` is also the summer, and ``yozma`` mostly an adjective. Nor is a misspelt
+form, so that a word can be checked: not ``yozayapman`` for ``yozyapman``, nor
+``boʻlsada`` for ``boʻlsa-da``, nor ``chiqgim`` for ``chiqqim``.
 
 With ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
@@ -80,7 +83,7 @@ GRAMMAR = """
 @voice il/l in/n ish/sh tir/t dir/-
 @tense ib/b>IB ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP di>DI Gan>PT sa>SA sin>SI ar/r>AR mas>MS
 @joint ol/yol>OL aver/yver>VR uvdi/->DI movdi>DI Gulik>E gusida>D
-@was midi>DI mikan>EK
+@was midi>DI mikan>EK mikin>E
 
 N roq>R rogʻ>L lar>P @possessive @case @tail
 R lar>P @case @tail siz>E
@@ -94,10 +97,14 @@ C @tail siz>E oq/yoq>E
 D gi>GI lik>GI lig>L @tail siz>E oq/yoq>E
 B lar>P @case @tail
 F @possessive @case dir>E mi>M
-M man>E san>E miz>E siz>E sizlar>E
+M man>E san>E miz>E siz>E sizlar>E kan>E kin>E
 E
 
-U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F
+U lar>P ning>K ni>K niki>B nga>C nda>D ndan>C ngacha>C nday>A ndek>E ncha>A nchalik>E dir>E mi>M gina>F ningcha>E
+PC ningcha>E
+KD dir>KE
+KE lar>KF @case
+KF @case
 A lar>P @possessive @case @tail oq/yoq>E
 T gi>GI
 I ki>GI
@@ -114,8 +121,11 @@ Z i>Q
 4 @possessive @case @tail
 
 V @voice>W ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
-W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E
+W @voice>W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E Gi>WG
+W2 ma>G @form @joint mas>MS moqchi>PR movchi/->VN Gani>E Gali>E Gi>WG
+WI Gi>WG
+WG m>E ng>E si>E miz>E ngiz>E lar>WL
+WL i>E
 G @form -/yver>VM
 OL ma>NO a>AO ish>OS @tense
 OS ma>NO a>AO @tense
@@ -126,31 +136,34 @@ VM ish>G2 @form
 G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
 Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
-ar/r>AR Gach>O2 Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
+ar/r>AR Gach>GC Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
 AO di>AD digan>PT @person
-AD lar>S mi>E mikan>E ki>E oq/yoq>E
-DI @past mikan>E
-SA m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E ki>E gina>E ydi>DI
-SI lar>S mi>E ki>E
+AD lar>S mi>E mikan>E mikin>E ki>E oq/yoq>E
+DI @past mikan>E mikin>E
+SA m>S ng>S k>S ngiz>S ngizlar>S nglar>S lar>S mi>E mikan>E mikin>E ki>E gina>E ydi>SD
+SD @past mikan>E mikin>E kan>E
+SI lar>S mi>E mikan>E mikin>E ki>E
 IB @person di>S dilar>S mi>E oq>E
-AR di>DI kan>EK @was @person lar>S dir>S mi>E ki>E
-MS dan>O2 di>DI kan>EK @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
+AR di>DI kan>EK mish>EI @was @person lar>S dir>S mi>E ki>E
+MS dan>O2 di>DI kan>EK mish>EI @was lik>GI lig>L @before @person lar>S dir>S mi>E ki>E
 EK @person lar>S
 MQ dan>E
-PR @person lar>S dir>S mi>E ki>E
-PT di>DI akan>EK @was lik>GI lig>L lar>P @possessive @case @tail siz>E sizlar>E ki>E cha>E
+PR @person mish>EI lar>S dir>S mi>E ki>E
+PT di>DI akan>EK mish>EI dir>DR @was lik>GI lig>L lar>P @possessive @case @tail siz>E sizlar>E ki>E cha>E
+DR man>E san>E miz>E siz>E sizlar>E
 YP @person ti>YT
-YT lar>S mi>E mikan>E ki>E
+YT lar>S mi>E mikan>E mikin>E ki>E
 GU cha>E Ga>E Gacha>E lar>GL @possessive>GQ
 GL @possessive>GQ
 GQ cha>E Ga>E Gacha>E
 O2 oq>E
-S mi>E ki>E
+GC oq>E Gina>E
+S mi>E mikan>E mikin>E ki>E
 OV v>VN vchi>VN vdi>DI
 DE yil>W yin>W yish>VN yish>W
 DY ya>E
-MY iki>K
+MY iki>B
 EM di>DI kan>EN mish>EI mas>ES sa>EA
 EN lik>GI lig>L @possessive @person lar>S mi>E ki>E
 EI @person lar>S
@@ -180,7 +193,7 @@ OV vchan>N2
 """
 
 # The states where a word may end.
-ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SI AR MS EK VR VM PR PT YT O2 S EN EI ES EA N2".split())
+ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SD SI AR MS EK VR VM PR PT YT O2 GC S EN EI ES EA N2".split())
 
 # --- closed classes: each a list, not a rule -----------------------------------
 #
@@ -193,6 +206,14 @@ PRONOUNS = frozenset(("u", "bu", "shu", "oʻsha"))
 
 #: men, sen: the n of -niki falls in with theirs, meniki (0.13.0).
 MY_PRONOUNS = frozenset(("men", "sen"))
+
+#: biz, siz: bizningcha, as we see it (0.17.0). meningcha is read without a
+#: list, and uningcha with PRONOUNS.
+OUR_PRONOUNS = frozenset(("biz", "siz"))
+
+#: Pronouns that -dir makes indefinite, and the cases follow it: kimdirga,
+#: nimadirni (0.17.0). After any other word -dir is the last suffix.
+SOME_PRONOUNS = frozenset(("kim", "nima", "qaysi"))
 
 #: Nouns whose last vowel goes before a possessive: shahar, shahrim.
 DROPPED = {
@@ -231,7 +252,7 @@ QI_WORDS = frozenset(("sirt", "tash"))
 #: Adverbs that take -oq, -yoq themselves (bilanoq); after a suffix it may
 #: follow any word. (On any bare word it would read quloq as qul + oq.)
 OQ_WORDS = frozenset((
-    "avval", "bilan", "bugun", "darhol", "erta", "hozir", "ilgari", "kecha", "keyin", "oldin",
+    "avval", "bilan", "bugun", "darhol", "erta", "ertaga", "hozir", "ilgari", "kecha", "keyin", "oldin",
 ))
 #: Predicates that take -ki themselves (maʼlumki), as every finite verb does.
 #: (On any bare word it would read kulki as kul + ki.)
@@ -501,6 +522,10 @@ def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
     stem = head + _VERB
     if stem in words and stem not in NOUNS_IN_MOQ and _verb(reader, head, at):
         yield stem
+    if last in "kq" and reader.word.startswith(last, at):  # tekkim, soqqim: of tegmoq, sogʻmoq (0.17.0)
+        stem = head[:-1] + ("g" if last == "k" else "g" + _TURNED) + _VERB
+        if stem in words and reader.reads(at, "WI"):
+            yield stem
     if reader.word.startswith("v", at) and last in "ou":  # saylovchi, oʻquvchi
         stem = head[:-1] + ("a" if last == "o" else "i") + _VERB
         if stem in words and reader.reads(at, "OV"):
@@ -562,6 +587,8 @@ _CLASSES = (
     (Y_WORDS | {Y_MAVZU}, "Y"),
     (I_WORDS, "Z"),
     (MY_PRONOUNS, "MY"),
+    (OUR_PRONOUNS, "PC"),
+    (SOME_PRONOUNS, "KD"),
 )
 
 
@@ -571,6 +598,8 @@ def _verb(reader: _Reader, head: str, at: int) -> bool:
     for state in CAUSATIVES.get(head, ()):
         if reader.reads(at, state):
             return True
+    if not head.endswith(("g", "g" + _TURNED)) and reader.reads(at, "WI"):  # borgim
+        return True
     # Without the memory: a verb in -k takes -ib as it is (chiqib).
     return reader.follows(at, "V")
 

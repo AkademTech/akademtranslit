@@ -1324,7 +1324,14 @@
    "ulits",
    "bolnits",
    "granits",
-   "gostinits"
+   "gostinits",
+   "kunits",
+   "ostrits",
+   "yedinits",
+   "pivnits",
+   "pshenits",
+   "mokrits",
+   "chechevits"
   ],
   "TS_SHORT_WORDS": [
    "blits",

@@ -193,7 +193,10 @@ module imports it. `tests/test_privacy.py` pins both.
   word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
   for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
   The defective verb (0.15.0) has states of its own too, `EM` and those it leads
-  to, since `emoq` has five forms and no others. `_spelt` looks for a
+  to, since `emoq` has five forms and no others. The wish (`borgim`, 0.17.0) is
+  `WG`, which only a possessive leaves; `_verb` starts it from `WI`, but not after
+  `g` or `gʻ`, whose stems change (`tekkim` of `tegmoq`): `_stems_at` finds those by
+  the double letter. `_spelt` looks for a
   capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
   abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
   `_not_taken` (0.16.0) gives the suffixes of `DERIVED` that a noun does not take as
@@ -537,7 +540,8 @@ In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
 place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, the
 verbs in `-sira-`, `_TS_VERB`, and the endings of `-sa`, `-sin` and `-san` that
-`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan);
+`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan; since 0.17.0
+the compounds in `-saroy` and `-sanoat`, `_TS_COMPOUND`);
 `_ROMAN_COUNTED` has `tip`, `trimestr`, `davr`, `faza` and `juft`; `_TLDS` in
 `protect` has `int`. The table has a
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`

@@ -1507,6 +1507,16 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
   `emasligi`, `esa`, and since 0.16.0 `emasmisan`, `emasmisiz`. If your list
   has `emas` or `ekan` as a word of its own, that comes before `emoq`.
+- The wish of a verb is read since 0.17.0: `borgim`, `koʻrgingiz`, `uxlagisi`
+  (as in `uxlagisi keldi`, he felt sleepy). After `k` and `g` it is `-ki`
+  (`ekkim` of `ekmoq`, `tekkim` of `tegmoq`), after `q` and `gʻ` `-qi` (`chiqqim`
+  of `chiqmoq`, `soqqim` of `sogʻmoq`). Only a verb has it: `borgim` is a form of
+  `bormoq` and not of `bor`, and `ekgim`, `chiqgim` and `kitobgim` are forms of
+  nothing. `yangisi` is then a form of `yangi`, and of `yanmoq` if your list has it.
+- More of what closes a form is read since 0.17.0: `borsamikan`, `borganmikin`,
+  `borgandirsan`, `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`,
+  `ertagayoq`, and after a few pronouns `kimdirga`, `nimadirni`, `bizningcha`,
+  `menikidan`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
@@ -2028,9 +2038,12 @@ run in order and the first that applies wins:
   `-mitsin`, `-rubitsin`, `-floksatsin` and `-leytsin`, plus `glitsin`,
   `oksitotsin`, `rifampitsin`, `amikatsin` and `aktsiz`; and words beginning
   with one of the `-ица` stems `tablits`, `teplits`, `stolits`, `ulits`,
-  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`); since
-  0.16.0 `patsan` (пацан), and `-meditsina` and `vaktsina` (meditsinam →
-  медицинам). Inflected forms count too: levofloksatsinni → левофлоксацинни,
+  `bolnits`, `granits`, `gostinits`, and since 0.17.0 `kunits`, `ostrits`,
+  `yedinits`, `pivnits`, `pshenits`, `mokrits`, `chechevits`
+  (`TS_LOANWORD_STEMS` in `tables.py`); since 0.16.0 `patsan` (пацан), and
+  `-meditsina` and `vaktsina` (meditsinam → медицинам); since 0.17.0
+  `indometatsin`, `aminatsin`, `karbetotsin`, `melanotsin`, `pentazotsin` and
+  names in `-tetradetsin`. Inflected forms count too: levofloksatsinni → левофлоксацинни,
   tablitsada → таблицада. The list exists to split `ts`; it is not a dictionary and is not
   meant to grow. Uzbek words with the same endings keep `т` + `с` — bitsa,
   bitsin, oʻqitsa, koʻrsatsin, and nouns in `-kt` with `-siz` such as
@@ -2050,7 +2063,10 @@ run in order and the first that applies wins:
   follow `-sira-` (yotsiradi → ётсиради). Since 0.16.0 too, `-sa` and `-sin`
   take more endings (ketsaydi → кетсайди, aytsalaringiz → айтсаларингиз,
   ketsinki → кетсинки), and `-san` or `-sanlar` may follow a noun (yigitsan →
-  йигитсан), with particles after them. Starting with the right letters is
+  йигитсан), with particles after them; since 0.17.0 also ketsaydinglar →
+  кетсайдинглар, ketsaydikan → кетсайдикан and ketsanglarki → кетсангларки,
+  and the compounds in `-saroy` and `-sanoat` (tijoratsaroy → тижоратсарой,
+  oziqovqatsanoat → озиқовқатсаноат). Starting with the right letters is
   not enough, so meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion
   keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
@@ -2058,7 +2074,7 @@ run in order and the first that applies wins:
 The known misses:
 
 - A loanword off that list whose tail looks like a suffix gets `т` + `с`:
-  karbetotsin → карбетотсин (карбетоцин). oksitotsin, rifampitsin and the
+  stolovitsa → столовитса (столовица). oksitotsin, rifampitsin and the
   `-rubitsin` names had this problem in 0.1.1 and are on the list since 0.2.0.
 - A stem on the list also takes a native ending: granitsiz (granite + `-siz`)
   → границиз, not гранитсиз.

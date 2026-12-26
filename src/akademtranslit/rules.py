@@ -888,20 +888,29 @@ _TS_VERB = (
 # The conditional with its persons and its past (aytsaydim, ketsamdi,
 # aytsalaringiz), the person -san of a noun (yigitsan, doʻstsanlar), and the
 # imperative with its past (ketsindi), then particles, any number of them
-# (ketsinki, hayotsanki, ketsayam): 0.16.0. Not in _TS_SUFFIXES: a case or
-# -lik, which may follow those, does not follow these. A run of particles can
-# be read in one way only, so a match takes linear time.
+# (ketsinki, hayotsanki, ketsayam): 0.16.0; the persons -nglar and -ngizlar,
+# and ekan after the past (ketsaydinglar, ketsanglarki, ketsaydikan): 0.17.0.
+# Not in _TS_SUFFIXES: a case or -lik, which may follow those, does not follow
+# these. A run of particles can be read in one way only, so a match takes
+# linear time.
 _TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq"
 _TS_FORMS = (
-    "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)"
+    "(?:sa(?:ydi(?:m|k|ng|ngiz|nglar|ngizlar|lar|kan)?|(?:m|k|ng|ngiz|nglar|ngizlar|lar|laringiz)(?:di)?)?|san(?:lar)?)"
     "(?:y?am|" + _TS_PARTICLES + ")*"
     "|sin(?:lar)?(?:di|ikin)?(?:am|" + _TS_PARTICLES + ")*"
 )
 
+# The second word of a compound: tijoratsaroy, oziqovqatsanoat (0.17.0).
+_TS_COMPOUND = "(?:saroy|(?:sut)?sanoat)" + _TS_NOUN + _TS_PERSON
+
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
-    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB
+    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB + "|" + _TS_COMPOUND
 )
+
+# Names of substances in -tsin that read as a verb and its -sin: indometatsin
+# (0.17.0).
+_TS_BEFORE_IN = ("indometa", "amina", "karbeto", "melano", "pentazo", "tetrade")
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
 
@@ -933,11 +942,13 @@ def _ts_splits(word: str, i: int) -> bool:
           ``-ица`` nouns (tablitsa, teplitsalar).
        e. ``patsan``, which would be pat + -san, and ``-meditsina`` and
           ``vaktsina``, whose possessive would be -sin and the particle -am
-          (meditsinam, my medicine; 0.16.0). patsiz and ketsinam are т + с.
+          (meditsinam, my medicine; 0.16.0), and a few substances in -tsin
+          (``indometatsin``; 0.17.0). patsiz and ketsinam are т + с.
 
     4. The s opens an Uzbek suffix and everything after it is suffixes: т + с
        (ketsa, ketsinmi, hayotsizlik; since 0.16.0 ketsaydi, ketsinki and
-       yigitsan too). Starting with the right letters is not enough --
+       yigitsan too), or one of two words of a compound (tijoratsaroy,
+       oziqovqatsanoat; 0.17.0). Starting with the right letters is not enough --
        meditsina and natsizm stay ц. After ``siz`` and ``simon`` the suffixes
        of a noun and of a verb made with ``lan`` or ``lash`` follow, each in
        its place (otsimonlar, harakatsizliklari, rahatsizlantiradi; 0.4.1),
@@ -967,6 +978,8 @@ def _ts_splits(word: str, i: int) -> bool:
     if word[:i] == "pa" and word.startswith("an", i + 2):
         return False
     if word.startswith("ina", i + 2) and word.endswith(("medi", "vak"), 0, i):
+        return False
+    if word.startswith("in", i + 2) and word.endswith(_TS_BEFORE_IN, 0, i):
         return False
     return _TS_SUFFIX_RE.fullmatch(rest) is not None
 
