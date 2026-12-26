@@ -1,17 +1,21 @@
 # Abbreviations of Uzbek, December 2026
 
-`abbreviations.tsv` lists 42 abbreviations in the three orthographies. The
+`abbreviations.tsv` lists 41 abbreviations in the three orthographies. The
 letters of one alphabet do not give the other: `YTT` is ЯТТ, from *yakka*, `TDYU`
 ТДЮУ, `GES` ГЭС, `DTS` ДТС and not ДЦ, `DXX` ДХХ and not the numeral 520, and
 МЧЖ is `MChJ` in the 1995 Latin alphabet and `MÇJ` in that of 2026.
 
 ## Source
 
-19 are marked `lex.uz`: they are taken from pairs of one document in both
+18 are marked `lex.uz`: they are taken from pairs of one document in both
 alphabets on lex.uz (`evaluation/lexuz-2026-12/` has the counts). lex.uz does
-not always write them alike: МЭК and МЕК, ГЭС and ГЕС, БЮД as `BYD` and as `BYUD`.
+not always write them alike: МЭК and МЕК, ГЭС and ГЕС.
 The other 23, marked `team`, are AkademTranslit's choice, December 2026, from
 general knowledge.
+
+БЮД (*bojxona yuk deklaratsiyasi*) is not in the list. lex.uz writes it `BYD` and
+`BYUD`, and in other text `BYD` is mostly the make of cars. So `BYD` stays as it is
+in every direction, in `TECHNICAL_ABBREVIATIONS`, and БЮД is `BYUD` by the rules.
 
 ## Format
 

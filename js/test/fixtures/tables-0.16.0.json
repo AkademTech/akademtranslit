@@ -1299,7 +1299,8 @@
    "RFID",
    "IMEI",
    "IBAN",
-   "SWIFT"
+   "SWIFT",
+   "BYD"
   ],
   "TECHNICAL_NAMES": [
    "Wi-Fi",
@@ -1365,10 +1366,6 @@
    [
     "BSF",
     "БЦФ"
-   ],
-   [
-    "BYD",
-    "БЮД"
    ],
    [
     "DTS",

@@ -44,7 +44,7 @@ import { readFixture, sha256 } from "./support.js";
 const SUFFIXES = [["lar", "лар"], ["ga", "га"], ["ning", "нинг"], ["da", "да"], ["dagi", "даги"], ["i", "и"]];
 
 test("A: every abbreviation in every direction, alone and with suffixes", () => {
-  assert.equal(UZBEK_ABBREVIATIONS.length, 42);
+  assert.equal(UZBEK_ABBREVIATIONS.length, 41);
   for (const options of [{ lexicon }, {}]) {
     for (const [latin, cyrillic] of UZBEK_ABBREVIATIONS) {
       const forms = { [LATIN_1995]: latin, [CYRILLIC]: cyrillic, [LATIN_2026]: convert(latin, LATIN_1995, LATIN_2026) };
@@ -114,6 +114,27 @@ test("A: abbreviations from Cyrillic and from 2026", () => {
   }
   assert.equal(convert("MÇJ, ŞESga", LATIN_2026, LATIN_1995), "MChJ, SHESga");
   assert.equal(convert("MCHJ, MChJ", LATIN_1995, LATIN_1995), "MCHJ, MChJ");
+});
+
+// BYD is a make of cars, and stays; БЮД goes by the rules, both ways.
+const BYD = [
+  ["BYD avtomobili", "BYD автомобили"],
+  ["BYDga, BYDning, BYDlar, BYD'da", "BYDга, BYDнинг, BYDлар, BYDʼда"],
+  ["BYD, «BYD», BYD-avtomobil", "BYD, «BYD», BYD-автомобиль"],
+  ["BYUD, BYUDga, BYUDNING", "БЮД, БЮДга, БЮДНИНГ"],
+];
+
+test("A: BYD stays as it is", () => {
+  for (const [latin, cyrillic] of BYD) {
+    for (const source of [LATIN_1995, LATIN_2026, "auto"]) {
+      assert.equal(convert(latin, source, CYRILLIC, { lexicon }), cyrillic);
+    }
+    const canonical = latin.replace("'", "ʼ");
+    for (const target of [LATIN_1995, LATIN_2026]) {
+      assert.equal(convert(cyrillic, CYRILLIC, target), canonical);
+      assert.equal(convert(latin, LATIN_1995, target), canonical);
+    }
+  }
 });
 
 test("A: ts-split gives both readings", () => {

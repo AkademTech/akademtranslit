@@ -270,6 +270,7 @@ export const TECHNICAL_ABBREVIATIONS = freeze([
   "EPUB",
   "ISBN", "ISSN", "DOI", "ORCID",
   "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+  "BYD", // the make of cars; БЮД is BYUD by the rules (0.16.0)
 ]);
 
 /**
@@ -287,8 +288,8 @@ export const TECHNICAL_NAMES = freeze([
  * the option lexicon too: see tables.py.
  */
 export const UZBEK_ABBREVIATIONS = pairs([
-  ["AES", "АЭС"], ["ATS", "АТС"], ["AYQSH", "АЁҚШ"], ["BSF", "БЦФ"], ["BYD", "БЮД"], ["DTS", "ДТС"],
-  ["DXX", "ДХХ"], ["FES", "ФЭС"], ["FHDY", "ФҲДЁ"], ["GES", "ГЭС"], ["GRES", "ГРЭС"], ["GTES", "ГТЭС"],
+  ["AES", "АЭС"], ["ATS", "АТС"], ["AYQSH", "АЁҚШ"], ["BSF", "БЦФ"], ["DTS", "ДТС"], ["DXX", "ДХХ"],
+  ["FES", "ФЭС"], ["FHDY", "ФҲДЁ"], ["GES", "ГЭС"], ["GRES", "ГРЭС"], ["GTES", "ГТЭС"],
   ["IES", "ИЭС"], ["ITSI", "ИТСИ"], ["KBTEB", "КБТЭБ"], ["MAGATE", "МАГАТЭ"], ["MChJ", "МЧЖ"], ["MEI", "МЭИ"],
   ["MEK", "МЭК"], ["MTS", "МТС"], ["MXX", "МХХ"], ["OKED", "ОКЭД"], ["PET", "ПЭТ"], ["PSR", "ПЦР"],
   ["PTS", "ПТС"], ["QES", "ҚЭС"], ["QTEL", "ҚТЭЛ"], ["QYoSV", "ҚЙоСВ"], ["RSEM", "РСЭМ"], ["SES", "СЭС"],

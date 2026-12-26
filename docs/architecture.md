@@ -577,7 +577,7 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
-In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 42 pairs,
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 41 pairs,
 `latin_1995` and Cyrillic, written by hand from
 `evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
 `latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by

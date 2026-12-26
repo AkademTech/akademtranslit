@@ -40,7 +40,8 @@ import { linear } from "./support.js";
 
 const LIST = (
   "PDF DOC DOCX XLS XLSX PPT PPTX ODT ODS ODP RTF CSV XML HTML XHTML CSS JSON YAML SQL PHP HTTP HTTPS FTP SFTP SSH SSL TLS TCP UDP DNS URL URI API SDK " +
-  "USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT"
+  "USB HDMI VGA CPU GPU RAM ROM SSD HDD BIOS PNG JPG JPEG GIF SVG TIFF BMP WEBP AVI MKV WAV MP3 MP4 ZIP RAR EPUB ISBN ISSN DOI ORCID GPS GSM LTE VPN NFC RFID IMEI IBAN SWIFT " +
+  "BYD" // 0.16.0
 ).split(" ");
 
 // [Latin, Cyrillic], read from latin_1995, latin_2026 and "auto" (ABBREVIATIONS).
@@ -113,7 +114,7 @@ const cyrillic = (text, options = {}) => toCyrillic(text, { lexicon, ...options 
 
 test("B: the list of technical abbreviations", () => {
   assert.deepEqual([...TECHNICAL_ABBREVIATIONS].sort(), [...LIST].sort());
-  assert.equal(new Set(LIST).size, 73);
+  assert.equal(new Set(LIST).size, 74);
 });
 
 test("B: an abbreviation stays in Cyrillic, its suffix is converted", () => {

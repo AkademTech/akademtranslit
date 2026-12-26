@@ -344,6 +344,11 @@ HOMOGLYPHS = (
 # Cyrillic form is also in wide use is not in it and is converted by the
 # rules (SMS SIM ATM POS ISO LED QR IP IT TV ID PIN), and so are the Uzbek
 # ones (MCHJ BMT OTM).
+#
+# BYD is no technical abbreviation. In Latin text it is mostly the make of
+# cars, which Cyrillic text writes in Latin too (BYD автомобили); that it is
+# also the Latin of БЮД (bojxona yuk deklaratsiyasi) is rarer. So it stays as
+# it is, and БЮД is BYUD by the rules, both ways (0.16.0).
 
 #: The abbreviations that conversion keeps as they are (0.12.0), in capitals
 #: only: ``PDF``, not ``pdf`` or ``Pdf``. What follows one in the same word is
@@ -359,6 +364,7 @@ TECHNICAL_ABBREVIATIONS = (
     "RAR", "EPUB",
     "ISBN", "ISSN", "DOI", "ORCID",
     "GPS", "GSM", "LTE", "VPN", "NFC", "RFID", "IMEI", "IBAN", "SWIFT",
+    "BYD",
 )
 
 #: The names that conversion keeps as they are (0.12.0), in this spelling only
@@ -388,8 +394,8 @@ TECHNICAL_NAMES = (
 #: ``normalize`` does not read the list. The rows of
 #: ``evaluation/abbreviations-2026-12/abbreviations.tsv``.
 UZBEK_ABBREVIATIONS = (
-    ("AES", "АЭС"), ("ATS", "АТС"), ("AYQSH", "АЁҚШ"), ("BSF", "БЦФ"), ("BYD", "БЮД"), ("DTS", "ДТС"),
-    ("DXX", "ДХХ"), ("FES", "ФЭС"), ("FHDY", "ФҲДЁ"), ("GES", "ГЭС"), ("GRES", "ГРЭС"), ("GTES", "ГТЭС"),
+    ("AES", "АЭС"), ("ATS", "АТС"), ("AYQSH", "АЁҚШ"), ("BSF", "БЦФ"), ("DTS", "ДТС"), ("DXX", "ДХХ"),
+    ("FES", "ФЭС"), ("FHDY", "ФҲДЁ"), ("GES", "ГЭС"), ("GRES", "ГРЭС"), ("GTES", "ГТЭС"),
     ("IES", "ИЭС"), ("ITSI", "ИТСИ"), ("KBTEB", "КБТЭБ"), ("MAGATE", "МАГАТЭ"), ("MChJ", "МЧЖ"), ("MEI", "МЭИ"),
     ("MEK", "МЭК"), ("MTS", "МТС"), ("MXX", "МХХ"), ("OKED", "ОКЭД"), ("PET", "ПЭТ"), ("PSR", "ПЦР"),
     ("PTS", "ПТС"), ("QES", "ҚЭС"), ("QTEL", "ҚТЭЛ"), ("QYoSV", "ҚЙоСВ"), ("RSEM", "РСЭМ"), ("SES", "СЭС"),

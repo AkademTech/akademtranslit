@@ -257,7 +257,8 @@ unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 **Technical abbreviations and names** (0.12.0). The names of file formats,
 protocols, hardware and identifiers of a closed list of 73 stay as they are in
 every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
-`ҲТМЛ`, `ХЛСХ`, but `DOCXga`):
+`ҲТМЛ`, `ХЛСХ`, but `DOCXga`). Since 0.16.0 so does `BYD`, the make of cars
+(`BYDga` → `BYDга`):
 
 ```python
 >>> to_cyrillic("PDFga, HTML va XLSX, USB-kabel, DOCXda, PDF'ni")
@@ -306,7 +307,7 @@ letters of both alphabets itself. `script_spans` still calls the word `mixed`.
 
 **Abbreviations of Uzbek** (0.16.0). The letters of an abbreviation are the first
 letters of words, so one alphabet often does not show the other: `YTT` is ЯТТ,
-from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 42 of them in the three
+from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 41 of them in the three
 orthographies, and `convert` reads them in every direction, whatever `lexicon`
 is (0.15.0: `ЙТТ`, `ДЦ`, `ГЕС`, and `DXX` as a numeral):
 
@@ -341,10 +342,12 @@ from one Latin alphabet to the other it stays:
 `convert(word, target=...)`.
 
 Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
-capitals (349,909 occurrences), 0.16.0 writes 145 occurrences otherwise than
-lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,718 the other
-way (0.15.0: 14,402). Many of those are numerals (`XX`), abbreviations of another
-language (`GPS`), or ones that lex.uz writes in two ways (БЮД, `BYD` and `BYUD`).
+capitals (349,909 occurrences), 0.16.0 writes 324 occurrences otherwise than
+lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,980 the other
+way (0.15.0: 14,402). Many of those are numerals (`XX`) or abbreviations of another
+language (`GPS`). 262 in each direction are БЮД (*bojxona yuk deklaratsiyasi*),
+which lex.uz writes `BYD` 262 times and `BYUD` 83 times. In other text `BYD` is
+mostly the make of cars, so it stays as it is, and БЮД is `BYUD`.
 
 Read from `latin_1995` (`source="latin_1995"`), a word with a letter that the
 1995 alphabet does not have is not Uzbek either (since 0.9.0): one of the

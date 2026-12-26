@@ -1,9 +1,9 @@
 """Changes in 0.16.0.
 
-A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 42 of
+A. Abbreviations of Uzbek: ``tables.UZBEK_ABBREVIATIONS``, the 41 of
    ``evaluation/abbreviations-2026-12/abbreviations.tsv``, in every direction
    (``YTT`` ЯТТ, ``GES`` ГЭС, МЧЖ ``MChJ``), in capitals only, alone or before a
-   suffix. ``DXX`` and ``MXX`` are abbreviations, and numerals only where the
+   suffix. ``BYD``, the make of cars, stays as it is, and БЮД is ``BYUD``. ``DXX`` and ``MXX`` are abbreviations, and numerals only where the
    words beside them say so. In a short word all in capitals ``TS`` is ТС, not Ц.
    Going to Cyrillic, the mark between an abbreviation and a suffix is dropped
    (``AQSh'ga`` АҚШга). ``normalize`` is as it was.
@@ -67,7 +67,7 @@ def test_the_list_is_the_file():
     if not ABBREVIATIONS_FILE.is_file():
         pytest.skip("evaluation/abbreviations-2026-12 is not here")
     rows = _rows()
-    assert len(rows) == 42
+    assert len(rows) == 41
     assert [(latin, cyrillic) for latin, cyrillic, *_ in rows] == list(UZBEK_ABBREVIATIONS)
     assert [row[0] for row in rows] == sorted((row[0] for row in rows), key=str.upper)
     for latin, cyrillic, latin_2026, source, meaning in rows:
@@ -139,6 +139,25 @@ def test_abbreviations_from_cyrillic(cyrillic, latin_1995, latin_2026):
     assert convert(cyrillic, CYRILLIC, LATIN_1995) == latin_1995
     assert convert(cyrillic, CYRILLIC, LATIN_2026) == latin_2026
     assert convert(cyrillic, CYRILLIC, CYRILLIC) == cyrillic
+
+
+# BYD is a make of cars, and stays; БЮД goes by the rules, both ways.
+BYD = [
+    ("BYD avtomobili", "BYD автомобили"),
+    ("BYDga, BYDning, BYDlar, BYD'da", "BYDга, BYDнинг, BYDлар, BYDʼда"),
+    ("BYD, «BYD», BYD-avtomobil", "BYD, «BYD», BYD-автомобиль"),
+    ("BYUD, BYUDga, BYUDNING", "БЮД, БЮДга, БЮДНИНГ"),
+]
+
+
+@pytest.mark.parametrize("latin,cyrillic", BYD)
+def test_byd_stays(latin, cyrillic):
+    for source in (LATIN_1995, LATIN_2026, "auto"):
+        assert convert(latin, source, CYRILLIC) == cyrillic
+    canonical = latin.replace("'", "ʼ")
+    for target in (LATIN_1995, LATIN_2026):
+        assert convert(cyrillic, CYRILLIC, target) == canonical
+        assert convert(latin, LATIN_1995, target) == canonical
 
 
 def test_an_abbreviation_of_2026_in_1995():
