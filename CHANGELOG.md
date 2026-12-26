@@ -1,5 +1,78 @@
 # Changelog
 
+## 0.17.0 — 2026-12-27
+
+Scientific and medical terms are written right in Cyrillic, also those that are in no
+list: `intraserebral` → `интрацеребрал`, `reinfeksiya` → `реинфекция`, `mielit` →
+`миелит`. `stems` and `is_form` read `borgim` (*my wish to go*) and more particles.
+`suggest_marks(..., u=True)` finds `toʻlov` for `tulov`.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.11`. Only the conversion from Latin to Cyrillic
+changes: in scientific terms, in some words in which a `t` and an `s` meet, and in five
+abbreviations in capitals. Cyrillic to Latin and the key of `normalize` do not change.
+
+### Added
+
+- **186 roots of scientific terms** (`evaluation/terms-2026-12/families.tsv`), which the
+  library finds inside a word too. The Latin alphabet of 1995 does not show the `ц`, the
+  `ь` or the `э` of such a word, and until now the table had to have its stem. Now
+  `intraserebral` → `интрацеребрал` (was `интрасеребрал`), `kontrasepsiya` →
+  `контрацепция` (was `контрасепсия`), `tonzillektomiya` → `тонзиллэктомия` (was
+  `тонзиллектомия`), `multivitamin` → `мультивитамин` (was `мултивитамин`). Both spellings
+  of a term give the same: `pielonefrit` and `piyelonefrit` → `пиелонефрит`. Words that
+  only look like a term stay as they were: `sitora` → `ситора`, `sirka` → `сирка`,
+  `refleksiya` → `рефлексия`. Ten terms that no root writes are stems of the table
+  (`niatsin` → `ниацин`).
+- **`stems` and `is_form` read the wish of a verb:** `borgim`, `koʻrgingiz`, `uxlagisi`
+  (as in `uxlagisi keldi`), also after a letter that changes: `chiqqim` of `chiqmoq`,
+  `tekkim` of `tegmoq`. Only a verb has it: `borgim` is a form of `bormoq` and not of
+  `bor`, and `kitobgim` is a form of nothing.
+- **More of what closes a form:** `borsamikan`, `borganmikin`, `borgandirsan`,
+  `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`, `ertagayoq` (of `ertaga`;
+  before only of `erta`), and after a few pronouns `kimdirga`, `nimadirni`,
+  `bizningcha`, `menikidan`.
+- **`suggest_marks(word, words, u=True)`** also looks for a word whose `oʻ` was typed as
+  `u`: `tulov` → `toʻlov`, `uqituvchi` → `oʻqituvchi`, `tugri` → `toʻgʻri`. It does so
+  in a word of at least four letters, and only if it finds nothing with `o`. A word that
+  your list knows, such as `sutka`, has no suggestion. It is off by default, and without
+  it nothing changes. The longest words take 1.3 times as long with it. Python only.
+- **Five more abbreviations,** in capitals only: `REV` → `РЭВ`, `TAXE` → `ТАХЭ`, `VEJX` →
+  `ВЭЖХ`, `MGES` → `МГЭС`, `MET` → `МЭТ`. The list has 46 now.
+- `Lexicon` takes the roots as a fifth argument, `families`. A `Lexicon` made without it
+  works as before.
+
+### Changed
+
+- **`ts` is `тс` in more words:** `ketsaydinglar` → `кетсайдинглар` (was `кецайдинглар`),
+  `ketsaydikan` → `кетсайдикан`, `ketsanglarki` → `кетсангларки`, and in compounds with
+  `saroy` and `sanoat`: `tijoratsaroy` → `тижоратсарой` (was `тижорацарой`). It is `ц`
+  in `kunitsa` → `куница` (was `кунитса`), `ostritsa` → `острица`, `indometatsin` →
+  `индометацин`, `karbetotsin` → `карбетоцин` and a few more.
+- **`cyrillic_spelling`** gives `айтсайдим` for `айцайдим`, `ҳаётсиз` for `ҳаёциз` and
+  `кетса` for `кеца`, as versions before 0.16.0 wrote them. It also knows the roots of terms:
+  `сервикал` → `цервикал`. Words that are right with a `ц` have no suggestion: `лицей`,
+  `концерт`, `меценат`. Python only.
+- **51 words of lex.uz that were written as lex.uz writes them are not now,** 269 times
+  in 31.4 million words. lex.uz has these terms without the `ц`, the `ь` or the `э` of
+  the root: `valgus` → `вальгус` (lex.uz: `валгус`), `servikal` → `цервикал`
+  (`сервикал`), `laringektomiya` → `ларингэктомия` (`ларингектомия`). 120 others (423
+  times) are right now, so 12,670 words differ in all; with 0.16.0 it was 12,824.
+- Abbreviations in capitals, 349,909 of them in lex.uz: from Latin to Cyrillic 2,347
+  differ (2,980 before). From Cyrillic to Latin it is 324, as before.
+- A few nouns in `-gi` with a possessive are now forms of a verb too, if your list has
+  it: `bildirgisi` of `bildirgi`, as before, and of `bildirmoq`; `yangisi` of `yangi` and
+  of `yanmoq`.
+- The table has 1,880 stems (1,874 before). `lexicon.js` is 74 KB, 23 KB compressed (64
+  and 20 before). Latin to Cyrillic takes some 15 % longer with the roots.
+- The README said that 0.16.0 writes 104,620 of the 105,832 forms of lex.uz as they are
+  there. It is 104,622 (98.86 %). 0.17.0 writes 104,692 (98.92 %).
+
+### Golden
+
+- **Golden diff 0.16.0 → 0.17.0, of 1441 inputs: 0.** None of the inputs has one of the
+  new words. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
+
 ## 0.16.0 — 2026-12-26
 
 Abbreviations of Uzbek are written right in every direction: `YTT` → `ЯТТ`, `GES` →

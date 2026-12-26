@@ -187,7 +187,11 @@ module imports it. `tests/test_privacy.py` pins both.
     nothing.
   - `cyrillic_spelling`, a word converted into Latin and back with the table of
     stems. `_as_said` compares the two without the four letters, and nothing but
-    more of them is let through.
+    more of them is let through. `_with_ts` lets `тс` through for a `ц`: where the
+    table has a stem or a name with it (0.16.0), and where the word ends in one of a
+    short list of endings (`_FORM_WITH_C_RE`, 0.17.0) and the rules read it so
+    (`айцайдим` айтсайдим). Most words in `-ца` and `-цин` are right (`столовица`,
+    `вакцин`), so those are read only after a closed list of verbs (`кеца`).
 - `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
   has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
   each state, with the suffixes that may follow and the state each leads to;
@@ -600,8 +604,8 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
-In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 46 pairs (41 then),
-`latin_1995` and Cyrillic, written by hand from
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 46 pairs (41
+then), `latin_1995` and Cyrillic, written by hand from
 `evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
 `latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by
 orthography, as the list writes them and in capitals. `map_word` works on letter
@@ -1086,7 +1090,10 @@ run and no install is needed.
   the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
   and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of
   Uzbek, the new stems, the misspellings that `derived=True` read, abbreviations
-  of two letters, and a Russian word in an Uzbek sentence).
+  of two letters, and a Russian word in an Uzbek sentence);
+  `test_changes_0_17_0.py` (0.17.0: the roots of scientific terms, on the 462 of
+  `evaluation/terms-2026-12/terms.tsv` and on words in no file; т + с;
+  `suggest_marks(u=True)`; the five new abbreviations; `linear` itself).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`

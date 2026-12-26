@@ -345,8 +345,9 @@ from one Latin alphabet to the other it stays:
 Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
 capitals (349,909 occurrences), 0.16.0 writes 324 occurrences otherwise than
 lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,980 the other
-way (0.15.0: 14,402; 0.17.0: 2,347). Many of those are numerals (`XX`) or abbreviations of another
-language (`GPS`). 262 in each direction are БЮД (*bojxona yuk deklaratsiyasi*),
+way (0.15.0: 14,402; 0.17.0: 2,347). Many of those are numerals (`XX`) or
+abbreviations of another language (`GPS`). 262 in each direction are БЮД
+(*bojxona yuk deklaratsiyasi*),
 which lex.uz writes `BYD` 262 times and `BYUD` 83 times. In other text `BYD` is
 mostly the make of cars, so it stays as it is, and БЮД is `BYUD`.
 
@@ -1826,15 +1827,18 @@ since 0.15.0 its names.
 ['Марсель', 'Нью-Йорк', None, None]
 >>> [cyrillic_spelling(word) for word in ("спорцмен", "Вацон", "спортсмен", "автоматсоз")]
 ['спортсмен', 'Ватсон', None, None]
+>>> [cyrillic_spelling(word) for word in ("айцайдим", "ҳаёциз", "сервикал", "лицей", "концерт")]
+['айтсайдим', 'ҳаётсиз', 'цервикал', None, None]
 
 ```
 
 It adds those letters, writes `тс` for a `ц` where the table has a stem or a name
-with `тс` (0.16.0), and changes nothing else, so `обьект` (for `объект`) is
-`None`. So is a word with a capital after its first letter, which may be an
-abbreviation: give the words of a heading in lowercase. In a word of less than
-five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
-longer word with `тс` that is two parts of a compound, or an abbreviation in
+with `тс` (0.16.0) or where the word ends as a form in `т` + `с` does (`айцайдим`;
+0.17.0), writes the roots of scientific terms (0.17.0), and changes nothing else, so
+`обьект` (for `объект`) is `None`. So is a word with a capital after its first
+letter, which may be an abbreviation: give the words of a heading in lowercase. In a
+word of less than five letters `тс` is `ц` only at the start (`тсех`, but not `атс`;
+0.15.0). A longer word with `тс` that is two parts of a compound, or an abbreviation in
 lowercase, can be read wrong (`ўтсўндиргич`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
@@ -1940,7 +1944,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.10
+rules: uz-2026-alphabet+project-2026.12.11
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -2393,6 +2397,8 @@ the whole data, from which the table was made:
 | 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 | 0.16.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,622 / 105,832 (98.86 %) | 99.920 % |
+| 0.17.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
+| 0.17.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,692 / 105,832 (98.92 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2418,6 +2424,13 @@ In 0.16.0, 12,824 are wrong: `reestri` (22), `soatsozlik` (4) and `bestsellerlar
 (2) are right now, and lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The
 abbreviations are in lowercase in this data and are not converted as
 abbreviations; in capitals see "Abbreviations of Uzbek".
+
+In 0.17.0, 12,670 are wrong. The roots of scientific terms and the new forms in
+`т` + `с` bring 120 forms right (423 occurrences). 51 forms (269 occurrences) that
+were as in lex.uz differ from it now: it writes these terms without the `ц`, the `ь`
+or the `э` of the root, as валгус for вальгус, сервикал for цервикал and
+ларингектомия for ларингэктомия. Some of these roots it writes both ways (церебрал
+249 times, серебрал 49).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2450,10 +2463,13 @@ the table does to words it has not seen:
 | 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 | 0.16.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.16.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,805 / 21,518 (96.69 %) | 99.209 % |
+| 0.17.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
+| 0.17.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,976 / 21,518 (97.48 %) | 99.300 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
-the errors on all of this data, so the last row says less about words that the
-table has not seen than the rows before it.
+the errors on all of this data, so the rows from 0.14.0 on say less about words that
+the table has not seen than the rows before them. So do those of 0.17.0: a root is
+found in a word that is in no list, but each root was tried on all of this data.
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -2463,8 +2479,11 @@ rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
 неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
 loanwords too, 37 forms in 796 occurrences, нефт (476) first (0.16.0: 38, 798).
-On the whole data, the table writes 259 forms (4,141 occurrences) wrong that the
-rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137): the less common spelling of a stem
+With the roots of 0.17.0 it is 56 forms in 928 occurrences in all, валгус and
+лобектомиялар among them.
+On the whole data, the table writes 307 forms (4,401 occurrences) wrong that the
+rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137;
+0.16.0: 259, 4,141): the less common spelling of a stem
 the table has, such as автомобил (371 times, against автомобиль 16,367) and, of
 the medical stems, серебрал (49, against церебрал 249). What is still wrong in
 0.4.0 is mostly not the table's to fix: forms in fewer than 3 documents (611),
@@ -2977,7 +2996,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.10'
+'uz-2026-alphabet+project-2026.12.11'
 
 ```
 
@@ -2996,7 +3015,8 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
 the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
 and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
-0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`. A release
+0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`, and that
+of 0.17.0, with the roots of scientific terms, is `2026.12.11`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
