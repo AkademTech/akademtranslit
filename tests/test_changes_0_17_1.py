@@ -5,6 +5,9 @@ A. ``-sit`` is -цит only in the names of cells (``leykosit`` лейкоцит
    Loanwords with ``s`` for ``z`` (``deposit`` депозит, ``visa`` виза), and
    ``meyoz`` мейоз, ``stupitsa`` ступица, ``sokol`` цоколь.
    ``cyrillic_spelling("депосит")`` is депозит.
+B. ``timing.linear`` measures again after a wait, so that a machine that is slow
+   for some seconds fails nothing. A long word of many ``ts`` is read in a time
+   that grows with its length.
 
 ``js/test/changes-0.17.1.test.js`` has the same tables for the JavaScript
 port.
@@ -15,6 +18,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import timing
+from timing import linear
 
 from akademtranslit import (
     CYRILLIC,
@@ -167,3 +172,72 @@ def test_cyrillic_spelling_of_the_file():
         as_spelt = to_cyrillic(latin, lexicon=False)
         if kind == "misspelt" and as_spelt != "висит":
             assert cyrillic_spelling(as_spelt) == cyrillic
+
+
+# --- B: the measure of time ------------------------------------------------------------------------
+
+
+def _machine(monkeypatch, cost):
+    """A clock that only ``run(n)``, by ``cost(n, now)`` seconds, and the waits move; and the waits."""
+    now, waits = [0.0], []
+
+    def wait(seconds):
+        waits.append(seconds)
+        now[0] += seconds
+
+    def run(n):
+        now[0] += cost(n, now[0])
+
+    monkeypatch.setattr(timing, "_clock", lambda: now[0])
+    monkeypatch.setattr(timing, "_now", lambda: now[0])
+    monkeypatch.setattr(timing, "_wait", wait)
+    return run, now, waits
+
+
+def test_a_slow_spell_fails_nothing(monkeypatch):
+    # The times of the run that failed by chance: 36.9 ms and 1,042.8 ms, where the long one takes 295 ms on a quiet machine.
+    slow_until = 18
+    run, now, waits = _machine(
+        monkeypatch, lambda n, at: 0.0369 if n == 5_000 else 1.0428 if at < slow_until else 0.295
+    )
+    linear(lambda n: n, run, 20_000)
+    # Twelve turns and a measure of three took it to 16.5 s; it waited, and measured until the machine was itself again.
+    assert waits == [0.5] and slow_until < now[0] < slow_until + 5
+
+
+@pytest.mark.parametrize("unit", [1e-8, 1e-7, 3e-7])
+def test_quadratic_work_fails_after_all_the_waits(monkeypatch, unit):
+    run, now, waits = _machine(monkeypatch, lambda n, at: unit * n * n)
+    with pytest.raises(AssertionError, match="times, size 250: .* ms; size 2000: .* ms"):
+        linear(lambda n: n, run, 1_000)
+    assert waits == list(timing.PAUSES[:len(waits)]) and waits
+    # The turns before the first measure, and then no more than twenty seconds.
+    first = 12 * unit * (250 ** 2 + 2_000 ** 2)
+    assert now[0] < first + 1 + timing.IN_ALL
+
+
+def test_linear_work_does_not_wait(monkeypatch):
+    run, now, waits = _machine(monkeypatch, lambda n, at: 1e-5 * n)
+    linear(lambda n: n, run, 1_000)
+    assert waits == [] and now[0] < 1
+
+
+# --- B: a long word of many ts -----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("piece", ["ц", "ца", "тс"])
+def test_a_long_word_of_ts(piece):
+    # Eight times as long took 22 times as long at 5,000 and 40,000 letters, and more at these.
+    linear(lambda n: (piece * n)[:n], cyrillic_spelling, 60_000)
+
+
+def test_ts_by_what_stands_around_it():
+    # The words before a ts, whole and as the end or the beginning of a longer one.
+    for latin, cyrillic in (
+        ("glitsin, oksitotsin, rifampitsin, amikatsin, aktsiz, patsan", "глицин, окситоцин, рифампицин, амикацин, акциз, пацан"),
+        ("azitromitsin, doksorubitsin, levofloksatsin, meditsinam", "азитромицин, доксорубицин, левофлоксацин, медицинам"),
+        ("tablitsada, chechevitsa, chechevitsasi", "таблицада, чечевица, чечевицаси"),
+        ("kontaktsiz, bitsin, ketsa, patsiz, hayotsizlik", "контактсиз, битсин, кетса, патсиз, ҳаётсизлик"),
+        ("adabiyotshunos, tsement, operatsiya, tijoratsaroy", "адабиётшунос, цемент, операция, тижоратсарой"),
+    ):
+        assert to_cyrillic(latin, lexicon=False) == cyrillic

@@ -912,6 +912,9 @@ _TS_SUFFIX_RE = re.compile(
 # (0.17.0).
 _TS_BEFORE_IN = ("indometa", "amina", "karbeto", "melano", "pentazo", "tetrade")
 
+# No word that _ts_splits compares the whole of what stands before a ts with is longer.
+_TS_LONGEST = max(map(len, TS_LOANWORD_STEMS))
+
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
 
 # The vowels after which a bare e is э: poeziya -> поэзия.
@@ -955,33 +958,38 @@ def _ts_splits(word: str, i: int) -> bool:
        and so after ``soz`` and ``sifat`` (avtomatsozlik, itsifat); after
        ``sira``, those of a verb (yotsiradi, qimmatsiraganlik; 0.16.0).
     5. Otherwise ц, the table's reading (leykotsit, protsent, litsey).
+
+    No part of ``word`` is copied that grows with its length, so that a word of
+    many ts takes a time that grows with its length and not with its square
+    (0.17.1).
     """
-    rest = word[i + 1:]
-    if rest.startswith("sh") or rest.startswith("s" + TUTUQ + "h"):
+    if word.startswith(("sh", "s" + TUTUQ + "h"), i + 1):
         return True
     if i == 0:
         return False
     if word[i + 2:i + 3] == "i" and word[i + 3:i + 4] in _VOWELS_AND_Y:
         return False
+    # What stands before the ts, where it is short enough to be one of the words below.
+    before = word[:i] if i < _TS_LONGEST else ""
     if word.startswith("in", i + 2) and (
-        word.endswith(("mi", "rubi"), 0, i) or word[:i] in ("gli", "oksito", "rifampi")
+        word.endswith(("mi", "rubi"), 0, i) or before in ("gli", "oksito", "rifampi")
     ):
         return False
     if word.startswith("in", i + 2) and (
-        word.endswith(("floksa", "ley"), 0, i) or word[:i] == "amika"
+        word.endswith(("floksa", "ley"), 0, i) or before == "amika"
     ):
         return False
-    if word[:i] == "ak":
+    if before == "ak":
         return False
-    if word[:i + 2] in TS_LOANWORD_STEMS:
+    if before and before + "ts" in TS_LOANWORD_STEMS:
         return False
-    if word[:i] == "pa" and word.startswith("an", i + 2):
+    if before == "pa" and word.startswith("an", i + 2):
         return False
     if word.startswith("ina", i + 2) and word.endswith(("medi", "vak"), 0, i):
         return False
     if word.startswith("in", i + 2) and word.endswith(_TS_BEFORE_IN, 0, i):
         return False
-    return _TS_SUFFIX_RE.fullmatch(rest) is not None
+    return _TS_SUFFIX_RE.fullmatch(word, i + 1) is not None
 
 
 # The month names whose a Cyrillic writes as я, and where the a is: sentabr

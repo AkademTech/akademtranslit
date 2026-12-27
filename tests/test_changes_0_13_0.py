@@ -22,6 +22,7 @@ import pytest
 
 from akademtranslit import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS, convert, migration_report, validate, validate_counts
 from akademtranslit import checks
+import timing
 from timing import linear
 
 GOLDEN = Path(__file__).resolve().parent.parent / "golden"
@@ -134,9 +135,10 @@ def test_a_changed_convert_name_does_not_need_a_new_rules_version(tmp_path):
         assert len(tool.rules_version_problems(tmp_path)) == problems
 
 
-def test_the_measure_of_time_tells_quadratic_work():
+def test_the_measure_of_time_tells_quadratic_work(monkeypatch):
     """``timing.linear``: work that grows with the length passes, and work that
     grows with its square does not."""
     linear(range, lambda numbers: sum(n for n in numbers), 100_000)
+    monkeypatch.setattr(timing, "PAUSES", ())  # the waits of 0.17.1 would only make this longer
     with pytest.raises(AssertionError, match="ms"):
         linear(range, lambda numbers: sum(1 for _ in numbers for _ in numbers), 1_000)

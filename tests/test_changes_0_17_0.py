@@ -408,6 +408,7 @@ def test_the_measure_of_time(monkeypatch):
     # Quadratic work fails, though its shorter time is less than a millisecond, and pauses do not fail linear work.
     now = [0.0]
     monkeypatch.setattr(timing, "_clock", lambda: now[0])
+    monkeypatch.setattr(timing, "_wait", lambda seconds: None)
 
     def work(cost):
         def run(n):

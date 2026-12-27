@@ -1117,7 +1117,11 @@ run and no install is needed.
   Windows by the clock) and without the garbage collector, and the least of
   each counts, so that neither other programs nor other tests fail one.
   Since 0.17.0 a ratio of short times fails nothing: the work is repeated until the
-  shorter of the two takes more than 20 ms, and that ratio decides.
+  shorter of the two takes more than 20 ms, and that ratio decides. Since 0.17.1 a
+  ratio that is still too large is measured again after 0.5, 1, 2, 4 and 8 seconds,
+  for 20 seconds in all, and the least of each size over all of that counts: a machine
+  can be slow for seconds on end, which failed a test by chance. Only quadratic work is
+  too slow every time.
   `js/test/support.js` has the same, but for the garbage collector.
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with
