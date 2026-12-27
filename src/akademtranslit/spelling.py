@@ -1017,8 +1017,12 @@ def suggest_x_h(word: str, words: WordList, *, most: int = 3, budget=None) -> li
 
 # --- a word in Cyrillic (0.14.0) ------------------------------------------------------
 
-# The letters that are left out of a loanword, or written as they are said.
-_CYRILLIC_EXTRA = "ьъцэ"
+# The letters that are left out of a loanword, or written as they are said; and з, for
+# which some have с (0.17.1).
+_CYRILLIC_EXTRA = "ьъцэз"
+# Words with с that a stem of the table would write with another letter, but that are
+# words of their own (0.17.1): висит (визит), сокол (цоколь), with suffixes too.
+_OWN_WORD_RE = re.compile("висит$|сокол")
 # Russian words, and names, where the two letters are not ц: Братск, считается, отсутствие.
 _RUSSIAN_TS_RE = re.compile("тс[кят]|отсут")
 #: The shortest word whose тс may be ц inside it (0.15.0): атс, квтс.
@@ -1034,8 +1038,9 @@ _FORM_WITH_C_RE = re.compile(
 
 def _as_said(word: str) -> str:
     """``word``, lowercase Cyrillic, as those spell it who leave those letters
-    out: ``ь`` and ``ъ`` are nothing, ``ц`` and ``тс`` are ``с``, ``э`` is ``е``."""
-    return word.replace("ь", "").replace("ъ", "").replace("ц", "с").replace("тс", "с").replace("э", "е")
+    out: ``ь`` and ``ъ`` are nothing, ``ц`` and ``тс`` are ``с``, ``э`` is ``е``; and
+    ``з`` is ``с`` (0.17.1)."""
+    return word.replace("ь", "").replace("ъ", "").replace("ц", "с").replace("тс", "с").replace("э", "е").replace("з", "с")
 
 
 def _with_ts(word: str):
@@ -1062,19 +1067,21 @@ def _with_ts(word: str):
 
 def cyrillic_spelling(word: str):
     """The right spelling of a word in Cyrillic that lacks a ``ь``, ``ъ``,
-    ``ц`` or ``э``, or ``None`` (0.14.0).
+    ``ц``, ``э`` or ``з``, or ``None`` (0.14.0).
 
     The library writes such a loanword by its table of stems, so the word goes
-    into Latin and back. What comes is given when it has a letter of those four
+    into Latin and back. What comes is given when it has a letter of those five
     that ``word`` has not, and lacks none that it has, and when the two are the
-    same without ``ь`` and ``ъ``, with ``ц`` and ``тс`` as ``с`` and ``э`` as
-    ``е``. Nothing else of the word changes. A ``ц`` for the ``тс`` of a stem or
+    same without ``ь`` and ``ъ``, with ``ц``, ``тс`` and ``з`` as ``с`` and ``э``
+    as ``е``. Nothing else of the word changes. A ``ц`` for the ``тс`` of a stem or
     a name of the table is found too (``спорцмен``: ``спортсмен``; 0.16.0), and
     one for the ``т`` and the ``с`` of a few endings (``айцайдим``:
-    ``айтсайдим``, ``ҳаёциз``: ``ҳаётсиз``; 0.17.0).
+    ``айтсайдим``, ``ҳаёциз``: ``ҳаётсиз``; 0.17.0); and a ``с`` for the ``з`` of
+    a stem (``депосит``: ``депозит``; 0.17.1).
 
     ``None`` is for a word that is right, or that the library cannot tell to be
-    wrong; for one of less than three letters, or with a letter that is not
+    wrong (``висит`` and ``сокол`` are words too, not only визит and цоколь
+    misspelt); for one of less than three letters, or with a letter that is not
     Cyrillic; for one with the Russian ``-тск-``, ``-тся`` or ``-тств-``; for
     ``тс`` inside a word of less than five letters (``атс``, but ``тсех`` is
     ``цех``; 0.15.0); and for one with a capital after its first letter, since an
@@ -1096,6 +1103,8 @@ def cyrillic_spelling(word: str):
     ('спортсмен', None)
     >>> cyrillic_spelling("айцайдим"), cyrillic_spelling("лицей")
     ('айтсайдим', None)
+    >>> cyrillic_spelling("депосит"), cyrillic_spelling("висит")
+    ('депозит', None)
     """
     if not isinstance(word, str):
         raise TypeError(f"word must be a str, not {type(word).__name__}")
@@ -1115,7 +1124,7 @@ def cyrillic_spelling(word: str):
         with_ts = _with_ts(word)
         if with_ts is not None:
             return with_ts
-    if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old):
+    if old == new or _as_said(old) != _as_said(new) or _RUSSIAN_TS_RE.search(old) or _OWN_WORD_RE.match(old):
         return None
     if "тс" in old[1:]:
         # Too short; or a name in lowercase, which the table has with a capital (ватсон).

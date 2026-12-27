@@ -743,6 +743,10 @@
     "Ватсон"
    ],
    [
+    "Sokol",
+    "Сокол"
+   ],
+   [
     "Adolf",
     "Адольф"
    ],
@@ -1331,7 +1335,8 @@
    "pivnits",
    "pshenits",
    "mokrits",
-   "chechevits"
+   "chechevits",
+   "stupits"
   ],
   "TS_SHORT_WORDS": [
    "blits",

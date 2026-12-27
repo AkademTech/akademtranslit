@@ -165,6 +165,7 @@ export const LATIN_VOWELS = freeze(new Set("aeiouö"));
 export const TS_LOANWORD_STEMS = freeze([
   "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
   "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
+  "stupits",
 ]);
 
 // --- the 2026 reform ---------------------------------------------------------
@@ -397,6 +398,7 @@ export const KNOWN_NAMES = freeze(
     ["Bratsk", "Братск"], ["Bratskiy", "Братский"], ["Getsbi", "Гэтсби"], ["Massachusets", "Массачусетс"],
     ["Massachusetts", "Массачусетс"], ["Portsmut", "Портсмут"], ["Robertson", "Робертсон"], ["Uotson", "Уотсон"],
     ["Vatson", "Ватсон"],
+    ["Sokol", "Сокол"],
     ["Adolf", "Адольф"], ["Albert", "Альберт"], ["Alfred", "Альфред"], ["Betsi", "Бетси"],
     ["Daniel", "Даниэль", "Даниэл"], ["Elvira", "Эльвира"], ["Elza", "Эльза"], ["Gabriel", "Габриэль", "Габриэл"],
     ["Rudolf", "Рудольф"], ["Valter", "Вальтер"], ["Vilgelm", "Вильгельм"],

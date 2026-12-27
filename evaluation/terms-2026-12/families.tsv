@@ -1,9 +1,9 @@
 # Families of scientific terms: a root in the 1995 Latin alphabet and its Cyrillic. AkademTranslit, December 2026. README.md here.
 letter	before	root	after	cyrillic	example	example_cyrl
-ц	(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))	sito	(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)	цито	sitokin	цитокин
-ц	(?:(?<=[^bv]o)|(?<=trombo))	sit	(?=oz(?!or)|ar|ur|cha|simon|~)	цит	leykositoz	лейкоцитоз
-ц	(?:(?<=^o)|(?<=^ovo))	sit	(?=cha|~)	цит	oosit	ооцит
-ц	(?<=^peri)	sit	(?=~)	цит	perisit	перицит
+ц	(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[dl]ipo)|(?<=[aioy])(?<![bpv]o))	sito	(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)	цито	sitokin	цитокин
+ц	(?:(?<=[a-z][a-z][ac-oq-uw-z]o)|(?<=^[bm]io)|(?<=[dl]ipo)|(?<=trombo))	sit	(?=oz(?!or)|ar|ur|cha|simon|~)	цит	leykositoz	лейкоцитоз
+ц	(?:(?<=^oo)|(?<=^ovo)|(?<=amebo))	sit	(?=oz|ar|cha|~)	цит	oosit	ооцит
+ц	(?<=^peri)	sit	(?=ar|cha|~)	цит	perisit	перицит
 ц	(?<=trans)	sit	(?=oz)	цит	transsitoz	трансцитоз
 ц	^	sit	(?=idin)	цит	sitidin	цитидин
 ц	^	sitrul	(?!l)	цитрулл	sitrulin	цитруллин

@@ -5,7 +5,8 @@ What the Latin → Cyrillic table knows about scientific and medical terms since
 
 - `families.tsv`, 200 roots (`sito-` цито-, `-feksiya` -фекция, `miel-` миел-),
   which the library finds **inside a word too**;
-- `stems.tsv`, 14 terms that no root writes (`niatsin` ниацин);
+- `stems.tsv`, 16 terms that no root writes (`niatsin` ниацин; `meyoz` мейоз and
+  `sokol` цоколь since 0.17.1);
 - `terms.tsv`, 462 terms with their Cyrillic, to measure the two with;
 - `borders.tsv`, 154 words and terms where a word and its suffix meet as the
   letters of a root do (`sirkadan` сиркадан, `gentamisini` гентамицини), for the
@@ -91,6 +92,13 @@ not on the words that were found:
 A new antibiotic whose front is not in the list is written with `ц` in every form
 but the ones with `i` after it.
 
+`-sit` is -цит in the names of cells, and there only (0.17.1). What tells `leykosit`
+(лейкоцит) from `opposit`, `kosit` and `tosit` is the shape of the front: `o`, a letter
+before it that is not `b`, `p` or `v`, and two letters more (`mono-sit`, `podo-sit`).
+A shorter front, or one with those letters, is in a short list: `oo-`, `ovo-`, `mio-`,
+`bio-`, `peri-`, `lipo-`, `adipo-`, `trombo-`, `amebo-`. So the name of a new cell is
+written right too, and `deposit` and `vosita` are not cells.
+
 ## What is left alone
 
 | Words | Why |
@@ -98,6 +106,7 @@ but the ones with `i` after it.
 | `sitora`, `sitogʻ`, `sirka`, `sirkor`, `serob`, `servis`, `serjant`, `sifat`, `seriya`, `sessiya`, `sensor` | `с`: the root has a condition, or there is none |
 | `refleksiya`, `fleksiya`, `apopleksiya`, `gipoksiya`, `ataksiya`, `anafilaksiya` | `-ксия`, not `-кция` |
 | `epilepsiya`, `biopsiya`, `sepsis`, `aseptik`, `antiseptik` | `-псия`, `септ-` |
+| `opposit`, `apposit`, `reposit`, `kosit`, `tosit`, `rosit`, `bosit` | `-сит`: not a cell |
 | `kesiklik`, `toʻsiqlik`, `toksiklik` | `-sik` + `-lik`, not `sikl-` |
 | `sirkadan`, `jamisini`, `nemising`, `taglisida`, `tirkalsinmi`, `kesiklida` | a word and its suffix |
 | `valvala`, `algol`, `sulton`, `kultepa`, `bepulsa`, `valga` | no `ь` |
