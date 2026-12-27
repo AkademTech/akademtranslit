@@ -585,11 +585,12 @@ def test_every_entry_is_consistent_and_long_enough():
     assert {"budjet", "apellatsiya", "kostum", "batalon", "klient"} <= set(not_1995)
     # 35 before 0.15.0: the misspelt ones, and the double ц (pitssa and pitsseriya
     # for pitsa). 10 more misspelt ones in 0.16.0. absess, bakteremiya, diseksiya
-    # and selofan in 0.17.0. The 75 with s for z in 0.17.1.
-    assert len(not_1995) == 35 + 31 + 2 + 10 + 4 + 75
+    # and selofan in 0.17.0. The 75 with s for z, and motosikl, in 0.17.1.
+    assert len(not_1995) == 35 + 31 + 2 + 10 + 4 + 76
     # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
+    # albumin was one until 0.17.1: the family writes it, in albuminlangan too.
     assert {stem for stem, *_, only in table.items() if only} == {
-        "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
+        "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",
         "volt", "yodid", "yul",
     } | {row[:-1] for row in rows if row.endswith("+")}
 

@@ -1,11 +1,11 @@
 # Misspelt loanwords, December 2026
 
-`stems.tsv` lists 138 stems in the 1995 Latin alphabet with their Cyrillic. Of
-them, 116 are loanwords as they are often misspelt, where the letters still say
+`stems.tsv` lists 139 stems in the 1995 Latin alphabet with their Cyrillic. Of
+them, 117 are loanwords as they are often misspelt, where the letters still say
 which word is meant: `klient` for `kliyent` (клиент), `obekt` for `obyekt`
 (объект), `resept` for `retsept` (рецепт), since 0.16.0 `reestr` for
-`reyestr` (реестр), and since 0.17.1 75 with `s` for `z`: `deposit` for `depozit`
-(депозит). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
+`reyestr` (реестр), and since 0.17.1 75 with `s` for `z`, `deposit` for `depozit`
+(депозит), and `motosikl` for `mototsikl` (мотоцикл). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
 `с`, not `ц`: `sportsmen` (спортсмен). It is the fifth source of the
 Latin → Cyrillic table: `tools/build_lexicon.py` reads it in its step 10, after
 `evaluation/loanwords-2026-12/`.

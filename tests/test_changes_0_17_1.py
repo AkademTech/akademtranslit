@@ -8,6 +8,9 @@ A. ``-sit`` is -цит only in the names of cells (``leykosit`` лейкоцит
 B. ``timing.linear`` measures again after a wait, so that a machine that is slow
    for some seconds fails nothing. A long word of many ``ts`` is read in a time
    that grows with its length.
+C. A root, a stem that takes suffixes only, and a name are found before a
+   particle and before a verb made with ``-la-`` too (``leykositku`` лейкоцитку,
+   ``dietalab`` диеталаб): ``rules.STEM_ENDINGS``.
 
 ``js/test/changes-0.17.1.test.js`` has the same tables for the JavaScript
 port.
@@ -241,3 +244,78 @@ def test_ts_by_what_stands_around_it():
         ("adabiyotshunos, tsement, operatsiya, tijoratsaroy", "адабиётшунос, цемент, операция, тижоратсарой"),
     ):
         assert to_cyrillic(latin, lexicon=False) == cyrillic
+
+
+# --- C: what may close a word after a root, a stem and a name ----------------------------------------------
+
+ENDINGS = [
+    ("ku", "ку"), ("ki", "ки"), ("chi", "чи"), ("mikan", "микан"), ("mikin", "микин"), ("larku", "ларку"), ("niki", "ники"),
+    ("dirki", "дирки"), ("lab", "лаб"), ("laydi", "лайди"), ("lagan", "лаган"), ("lamoq", "ламоқ"), ("lash", "лаш"),
+    ("lashgan", "лашган"), ("lanish", "ланиш"), ("lanmaydi", "ланмайди"), ("lantirildi", "лантирилди"), ("latish", "латиш"),
+]
+
+
+@pytest.mark.parametrize("latin,cyrillic", [
+    # roots
+    ("leykosit", "лейкоцит"), ("oosit", "ооцит"), ("perisit", "перицит"), ("gentamisin", "гентамицин"), ("motosikl", "мотоцикл"),
+    ("retrobulbar", "ретробульбар"), ("pulsar", "пульсар"),
+    # stems that take suffixes only
+    ("dieta", "диета"), ("rezba", "резьба"), ("visa", "виза"), ("puls", "пульс"), ("sentr", "центр"), ("alfa", "альфа"),
+    # words with no root
+    ("vosita", "восита"), ("nemis", "немис"), ("kanal", "канал"),
+])
+def test_a_particle_and_a_verb_change_nothing_before_them(latin, cyrillic):
+    for ending, written in ENDINGS:
+        for case in (str, str.upper):
+            assert to_cyrillic(case(latin + ending)) == case(cyrillic + written)
+
+
+def test_my_and_your_after_a_vowel():
+    assert to_cyrillic("visam, visang, visamni, visangda, plasmamga, dietam, dietangmi, rezbamku, VISAM") == (
+        "визам, визанг, визамни, визангда, плазмамга, диетам, диетангми, резьбамку, ВИЗАМ"
+    )
+    assert to_cyrillic("Nitsam, Yaltamni, Yaltangda") == "Ниццам, Ялтамни, Ялтангда"
+    # After a consonant they are no suffixes, and a longer word is another one.
+    assert to_cyrillic("sexm, visantiya, dietantioat, protestm") == "сехм, висантия, диэтантиоат, протестм"
+
+
+def test_valva_and_valvala():
+    # The one word whose root goes away: valva is вальва, and valvalamoq (to burn) another word.
+    assert to_cyrillic("valva, valvaku, valvalar, valvalarni") == "вальва, вальваку, вальвалар, вальваларни"
+    assert to_cyrillic("valvala, valvalab, valvaladi, valvalagan") == "валвала, валвалаб, валвалади, валвалаган"
+
+
+def test_a_name_before_a_particle():
+    assert to_cyrillic("Marselku, Irkutskmi, Irkutskku, Nyu-Yorkmikan, SYURIXKU") == (
+        "Марселку, Иркутскми, Иркутскку, Нью-Йоркмикан, ЦЮРИХКУ"
+    )
+    assert to_cyrillic("Sokolku, sokolku") == "Соколку, цоколку"
+    assert convert_name("Albertku, Volterki", target=CYRILLIC) == "Альбертку, Вольтерки"
+
+
+def test_words_that_only_begin_as_a_stem():
+    # The endings are whole ones: replantatsiya and sentroq are not рэп and центр.
+    assert to_cyrillic("replantatsiya, replika, sentroq, sentrogʻ") == "реплантация, реплика, сентроқ, сентроғ"
+    assert to_cyrillic("protestlar, plasmassaku, dietantioat") == "протестлар, пласмассаку, диэтантиоат"
+
+
+# Where a word and its suffix met as the letters of a root do: 12 pairs in 0.17.0.
+@pytest.mark.parametrize("latin,cyrillic", [
+    ("abssizingina, abssizin, abssizini", "абсцизингина, абсцизин, абсцизини"),
+    ("ortoftalmi, ortoftalmikan, oftalmolog", "ортофталми, ортофталмикан, офтальмолог"),
+    ("tirkalsinidir, kalsinid", "тиркалсинидир, кальцинид"),
+    ("laplasianidor, akrosianoz", "лапласианидор, акроцианоз"),
+    ("setilov, setili, setilpiridin", "сетилов, сетили, цетилпиридин"),
+    ("geologlisinoma, glisin, poliglisini", "геологлисинома, глицин, полиглицини"),
+    ("kesiklik, kesiklikda, motosikllar, tetrasiklinlarda", "кесиклик, кесикликда, мотоцикллар, тетрациклинларда"),
+    # A front in -o and a word that begins with sit-: not a cell.
+    ("mikrosituatsiya, makrosituatsiyada, leykosituriya", "микроситуация, макроситуацияда, лейкоцитурия"),
+])
+def test_the_borders_that_were_left(latin, cyrillic):
+    assert to_cyrillic(latin) == cyrillic
+
+
+def test_the_endings_in_linear_time():
+    for piece in ("lash", "lashtir", "lan", "chi", "lik", "la"):
+        for start in ("dieta", "leykosit", "sentr"):
+            linear(lambda n: (start + piece * n)[:n] + "x", to_cyrillic, 6_000)

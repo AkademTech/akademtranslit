@@ -86,7 +86,6 @@ albinizm альбинизм
 albinos альбинос
 albit+ альбит
 albom альбом
-albumin+ альбумин
 albuminat альбуминат
 albuminuriya альбуминурия
 aldegid альдегид
@@ -995,6 +994,7 @@ monokl монокль монокл
 moral+ мораль морал
 motodeltaplan мотодельтаплан
 motokultivator мотокультиватор
+motosikl мотоцикл
 mozaitsizm мозаицизм
 moʻjiza мўъжиза
 moʻtabar мўътабар
@@ -2030,14 +2030,14 @@ zvenya звенья
   ],
   [
     ["(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[dl]ipo)|(?<=[aioy])(?<![bpv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"],
-    ["(?:(?<=[a-z][a-z][ac-oq-uw-z]o)|(?<=^[bm]io)|(?<=[dl]ipo)|(?<=trombo))", "sit", "(?=oz(?!or)|ar|ur|cha|simon|~)", "цит"],
-    ["(?:(?<=^oo)|(?<=^ovo)|(?<=amebo))", "sit", "(?=oz|ar|cha|~)", "цит"],
-    ["(?<=^peri)", "sit", "(?=ar|cha|~)", "цит"],
+    ["(?:(?<=[a-z][a-z][ac-oq-uw-z]o)|(?<=^[bm]io)|(?<=[dl]ipo)|(?<=trombo))", "sit", "(?!et|iv|u(?!r)|o(?!z(?!or)))", "цит"],
+    ["(?:(?<=^oo)|(?<=^ovo)|(?<=amebo))", "sit", "(?!et|iv|u(?!r)|o(?!z(?!or)))", "цит"],
+    ["(?<=^peri)", "sit", "(?!et|iv|u(?!r)|o)", "цит"],
     ["(?<=trans)", "sit", "(?=oz)", "цит"],
     ["^", "sit", "(?=idin)", "цит"],
     ["^", "sitrul", "(?!l)", "цитрулл"],
     ["^", "sitr", "(?=[aiu])", "цитр"],
-    ["(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|$)", "цикл"],
+    ["(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|[b-df-hj-np-tv-z]|$)", "цикл"],
     ["(?:(?<=^re)|(?<=tra|ksi|ino|ige|eta|ime|klo|ava|ada|are))", "sikl", "(?=in)", "цикл"],
     ["(?:(?<=^)|(?<=[io]))", "siklik", "", "циклик"],
     ["", "siklovir", "", "цикловир"],
@@ -2060,15 +2060,15 @@ zvenya звенья
     ["(?<=til)", "sist", "(?=ein)", "цист"],
     ["^", "sist", "(?=it|in|ein|o[a-km-z]|ek|aden)", "цист"],
     ["", "kalt?semi", "(?=ya|k)", "кальциеми"],
-    ["", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"],
-    ["(?<=[aeo])", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"],
+    ["", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a|ir|ek)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"],
+    ["(?<=[aeo])(?<!^lapla)", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"],
     ["(?:(?<=anto|fiko|mero|talo|gemo|akto|arbo)|(?<=^pio|izo))", "sian", "(?=in)", "циан"],
     ["^", "eksentr", "", "эксцентр"],
     ["", "sentr", "(?!oq|ogʻ)", "центр"],
     ["", "sellyu", "", "целлю"],
     ["", "sello", "(?=bi|fan)", "целло"],
     ["^", "selom", "(?=ik)", "целом"],
-    ["^", "set", "(?=il(?![ai])|iriz|uks|rim)", "цет"],
+    ["^", "set", "(?=il(?![ai]|ov)|iriz|uks|rim)", "цет"],
     ["^", "seremon", "", "церемон"],
     ["^", "serkari", "", "церкари"],
     ["^", "ser", "(?=umen|ulo)", "цер"],
@@ -2081,8 +2081,8 @@ zvenya звенья
     ["(?<=[bmnpst]i)", "sillin", "", "циллин"],
     ["", "aset", "(?=il|on|aldeg|amin|amid)", "ацет"],
     ["(?<!q)", "asid", "(?=oz|ofil|emi|uri|ogen)", "ацид"],
-    ["(?<!n)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"],
-    ["(?:^|(?<=[dr]i|il)|(?<=oli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"],
+    ["(?<!n)(?<!olo)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"],
+    ["(?:^|(?<=[dr]i|il)|(?<=poli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"],
     ["(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))", "sid", "", "цид"],
     ["^", "suisid", "", "суицид"],
     ["^", "antasid", "", "антацид"],
@@ -2115,7 +2115,7 @@ zvenya звенья
     ["", "ssiatik", "", "сциатик"],
     ["", "dissiplin", "", "дисциплин"],
     ["(?:^|(?<=[aio]))", "s?sint", "(?=igr|ill)", "сцинт"],
-    ["^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i)))", "абсц"],
+    ["^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i(?!na))))", "абсц"],
     ["(?<=[flnrv]e)", "s?sens", "(?=iya)", "сценц"],
     ["(?<=[flnrv]e)", "ss", "(?=en[st]|ein)", "сц"],
     ["(?<=uore|mine)", "sent", "", "сцент"],
@@ -2198,7 +2198,7 @@ zvenya звенья
     ["^", "aldo", "(?=z[ai]|la)", "альдо"],
     ["^", "alfa", "(?=[a-z]{3})(?!vit|lar)", "альфа"],
     ["", "alveol", "", "альвеол"],
-    ["", "oftalm", "", "офтальм"],
+    ["(?<!^ort)", "oftalm", "", "офтальм"],
     ["", "pulm", "(?=on)", "пульм"],
     ["", "pulp", "(?=a(?![rxy])|it|ekt|o(?:s(?!h)|[tz]|vo))", "пульп"],
     ["", "pulver", "(?=iz)", "пульвер"],

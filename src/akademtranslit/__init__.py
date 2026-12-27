@@ -47,7 +47,7 @@ from .rules import (
     O_FORM_WORD,
     PLAIN_WORD,
     SH_CH_WORD,
-    STEM_SUFFIXES,
+    STEM_ENDINGS,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
     _REACH,
@@ -119,7 +119,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.17.0"
+__version__ = "0.17.1"
 
 __all__ = [
     "Budget",
@@ -419,7 +419,7 @@ def _roman_numerals(piece: str, matches: list) -> set:
 def _name_suffix(name: str, rest: str, capitals: bool, script: str) -> bool:
     """True if ``rest``, what follows ``name``, the last word of a name, in a
     word read in ``script``, is Uzbek suffixes
-    (:data:`~akademtranslit.rules.STEM_SUFFIXES`): in lowercase, or in capitals
+    (:data:`~akademtranslit.rules.STEM_ENDINGS`): in lowercase, or in capitals
     after a name in capitals (0.8.0). ``-ga`` and ``-gacha`` are ``-ka`` and
     ``-kacha`` after a ``k`` (``Nyu-Yorkka``, ``Nyu-Yorklikka``; 0.15.0)."""
     if not (rest.islower() or (capitals and rest.isupper())):
@@ -428,7 +428,7 @@ def _name_suffix(name: str, rest: str, capitals: bool, script: str) -> bool:
     if script == LATIN_2026:
         lower = latin_2026_word_to_1995(lower)
     lower = (name[-1:].lower() + lower).replace("kka", "kga")
-    return STEM_SUFFIXES.fullmatch(lower, 1) is not None
+    return STEM_ENDINGS.fullmatch(lower, 1) is not None
 
 
 def _proper_names(piece: str, matches: list, table, source_of) -> dict:

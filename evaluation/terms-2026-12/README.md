@@ -45,8 +45,10 @@ UTF-8 TSV: a comment line starting with `#`, a header, then one row each.
 `before`, `root` and `after` are three parts of one regular expression, as Python
 and JavaScript both read it. `before` and `after` are lookarounds, and there are
 no capturing groups. `~` in `after` is the suffixes of
-`akademtranslit.rules.STEM_SUFFIXES`, or nothing, up to the end of the word:
-`-sid~` is цид in `bakteritsid` and `bakteritsidlar`.
+`akademtranslit.rules.STEM_ENDINGS`, or nothing, up to the end of the word:
+`-sid~` is цид in `bakteritsid` and `bakteritsidlar`. Since 0.17.1 a particle,
+the forms of a verb in `-la-`, and `-m` and `-ng` after a vowel are suffixes too:
+`bakteritsidku`, `bakteritsidlab`.
 
 `stems.tsv` has the columns of `evaluation/loanwords-2026-12/stems.tsv`: `stem`,
 `cyrl`, and `cyrl_suffix` where it is another before a suffix. `terms.tsv` has
@@ -97,7 +99,20 @@ but the ones with `i` after it.
 before it that is not `b`, `p` or `v`, and two letters more (`mono-sit`, `podo-sit`).
 A shorter front, or one with those letters, is in a short list: `oo-`, `ovo-`, `mio-`,
 `bio-`, `peri-`, `lipo-`, `adipo-`, `trombo-`, `amebo-`. So the name of a new cell is
-written right too, and `deposit` and `vosita` are not cells.
+written right too, and `deposit` and `vosita` are not cells. What follows may be
+anything but `-et`, `-iv`, `-o-` and `-u-` (`mikrosituatsiya` is микроситуация), where only
+`-oz` and `-ur-` are of a cell (`leykositoz`, `leykosituriya`). So a suffix changes
+nothing: `leykositku`, `leykositlanish`, `leykositmas`.
+
+Of all the words of lex.uz and all the chains of suffixes that were tried, five pairs
+are left (12 in 0.17.0). The word before the suffix is hardly a word in any of them:
+
+| Pair | Written | Why it stays |
+| --- | --- | --- |
+| `ab` or `abs` + `sizini` | абсцизини | `abssizin` is a term (абсцизин) |
+| `insi` + `zor` | инцизор | `insizor` is a term (инцизор) |
+| `setil` + `i` | сетили | `setil` alone is цетил, a term; `setili` can be `seti` + `li` too |
+| `valva` + `lab`, `ladi` | валвалаб | `valva` is вальва, but `valvalamoq` (to burn) another word |
 
 ## What is left alone
 
@@ -114,14 +129,14 @@ written right too, and `deposit` and `vosita` are not cells.
 
 ## Measure
 
-| | 0.16.0 | 0.17.0 |
-| --- | ---: | ---: |
-| `terms.tsv`, 462 terms | 390 | 462 |
+| | 0.16.0 | 0.17.0 | 0.17.1 |
+| --- | ---: | ---: | ---: |
+| `terms.tsv`, 462 terms | 390 | 462 | 462 |
 
 The terms were known while the roots were chosen, so this is a check and not an
 estimate for new terms. On 591 other terms, chosen beforehand and not looked at
 until the roots were ready, it was 424 before and 544 after (92 %). With the roots
-as they are now it is 550.
+as they are now it is 550, in 0.17.0 and in 0.17.1.
 
 On the lex.uz pairs, 124 word forms are right in 0.17.0 that were not in 0.16.0, and
 55 now differ from lex.uz. In all 55 lex.uz writes a term otherwise, most of them

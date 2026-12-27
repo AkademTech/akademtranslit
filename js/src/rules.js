@@ -699,12 +699,26 @@ const LATIN_MAVQE_YI = ["mavqeyi", 5];
 // Uzbek suffixes as they follow a stem in latin_1995 (see rules.py,
 // STEM_SUFFIXES; chilik is chi and lik). Sticky and anchored at the end:
 // Python's fullmatch(word, pos).
-const STEM_SUFFIXES_RE = new RegExp(
-  "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*" +
-    "(?:lar)?" +
-    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?" +
-    "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?" +
-    "(?:mi|dir|gina)?$",
+const STEM_DERIVED = "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*";
+const stemNoun = (own) =>
+  "(?:lar)?" +
+  `(?:${own})?` + // a possessive
+  "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?" +
+  "(?:mi|dir|gina)?";
+const STEM_OWN = "i|si|im|ing|imiz|ingiz|miz|ngiz";
+const STEM_SUFFIXES_RE = new RegExp(STEM_DERIVED + stemNoun(STEM_OWN) + "$", "uy");
+
+// A verb made of the stem with -la-, and its forms: dietalab, plazmalanish (0.17.1).
+const STEM_VERB =
+  "la(?:(?:n|sh|t)(?:tir)?(?:il)?)?(?:ma)?" +
+  "(?:i?b|i?sh|u?v(?:chi)?|gan|gach|guncha|gin|moq(?:da|chi)?|mas(?:dan)?" +
+  "|a?y(?:di(?:gan)?|otgan|otir|apti|ap|man|san|miz|siz)?|a(?:di(?:gan)?|man|san|miz|siz)|a?r" +
+  "|di(?:m|ng|k|ngiz)?|sa(?:m|ng|k|ngiz)?|sin|ng(?:iz)?)?";
+
+// STEM_SUFFIXES, the forms of that verb, -m and -ng after a vowel, and one particle (see
+// rules.py, STEM_ENDINGS; 0.17.1).
+const STEM_ENDINGS_RE = new RegExp(
+  STEM_DERIVED + "(?:" + STEM_VERB + ")?" + stemNoun(STEM_OWN + "|(?<=[aeiou])(?:m|ng)") + "(?:ku|ki|yu|chi|mikan|mikin)?$",
   "uy",
 );
 
@@ -712,6 +726,12 @@ const STEM_SUFFIXES_RE = new RegExp(
 export function stemSuffixes(word, at) {
   STEM_SUFFIXES_RE.lastIndex = at;
   return STEM_SUFFIXES_RE.test(word);
+}
+
+/** True if only what may close a word after a stem (STEM_ENDINGS), or nothing, follows word.slice(0, at). */
+export function stemEndings(word, at) {
+  STEM_ENDINGS_RE.lastIndex = at;
+  return STEM_ENDINGS_RE.test(word);
 }
 
 // After a stem in the table: the stem takes suffixes only.
@@ -994,7 +1014,7 @@ function readFamilies(families) {
   }
   Object.freeze(given);
   if (!given.length) return [given, null, null];
-  const suffixes = `(?:${STEM_SUFFIXES_RE.source})`; // it ends in $
+  const suffixes = `(?:${STEM_ENDINGS_RE.source})`; // it ends in $
   const patterns = given.map(([before, root, after]) => `(${before}${root}${after.split(ONLY_SUFFIXES).join(suffixes)})`);
   return [given, new RegExp(given.map(([, root]) => root).join("|"), "gu"), new RegExp(patterns.join("|"), "uy")];
 }
@@ -1172,7 +1192,7 @@ export class Lexicon {
       const stem = word.slice(0, end);
       const entry = this.#stems.get(stem);
       if (entry === undefined) continue;
-      if (end !== length && this.#suffixesOnly.has(stem) && !stemSuffixes(word, end)) continue;
+      if (end !== length && this.#suffixesOnly.has(stem) && !stemEndings(word, end)) continue;
       return [letters, end === length ? entry[0] : entry[1]];
     }
     return null;

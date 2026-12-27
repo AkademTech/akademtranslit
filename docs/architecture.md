@@ -496,9 +496,9 @@ stems:
   "latin_2026")`: `Polşa` for `Polsha`). Before the words
   of a piece are converted to Cyrillic, `_proper_names` (in `__init__.py`)
   finds the names in them: all the words of one, with its separators, read
-  as Latin, the last one with `STEM_SUFFIXES` after it or nothing
-  (`_name_suffix`); the names of more words first; the `latin_2026` forms
-  when the first word is read as `latin_2026`. Such a word is the
+  as Latin, the last one with `STEM_ENDINGS` after it or nothing
+  (`_name_suffix`; `STEM_SUFFIXES` until 0.17.1); the names of more words first; the
+  `latin_2026` forms when the first word is read as `latin_2026`. Such a word is the
   name's Cyrillic word (`apply_case`) and its suffix as `map_word` writes
   it; the other per-word rules do not see it. `tools/build_lexicon.py` step
   9 writes `PROPER_NAMES` from `evaluation/places-2026-12/proper-names.tsv`
@@ -525,9 +525,11 @@ stems:
   them in the same step; `sezdi` there keeps `sezd` out of the verb. In 19 rows of
   0.16.0 (`otsoqol`, `sportsmen`) `_ts_splits` has no suffix to tell their т + с by.
   `postsovetsk` has a row beside `postsovet`: a stem ends where a letter does, and
-  the rules read the `ts` of `postsovetskiy` as one. `--report` lists the lex.uz pairs that the
-  step makes wrong; the README has their number. The library reads the table
-  as before.
+  the rules read the `ts` of `postsovetskiy` as one. 75 rows of 0.17.1 have `s` for `z`
+  (`deposit`); there is no rule, because `resurs` and `hosil` have the same letters, and
+  `sz.tsv` there has the words that the tests ask, both kinds. `--report` lists the
+  lex.uz pairs that the step makes wrong; the README has their number. The library
+  reads the table as before.
 - The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
   `tools/build_lexicon.py` writes as `FAMILIES`, the fifth argument of `Lexicon`,
   in its step 11. Each is `(before, root, after, cyrillic)`: a regular expression
@@ -540,13 +542,22 @@ stems:
   words have one, and tries the families only there; Python's `re` compares
   each branch of an alternation with every character, so the roots are grouped
   by their first letter. Without the two steps a word took ten times as long.
-  The 14 terms of `stems.tsv` there are entries, last in step 10.
+  The 16 terms of `stems.tsv` there are entries, last in step 10.
   A root must not lie across the border of a word and its suffix (`sirka` + `dan`,
   `nemis` + `ing`, `kanal` + `gina`), nor come or go with a suffix. A condition is
   therefore about what tells the two apart, and not about the words that were
   found: `-misin` is `-мицин` before anything but an `i`, and before an `i`
   (`gentamisini`, but `jamisini`) only after the front of an antibiotic's name.
   `borders.tsv` there has the words and terms that the tests ask.
+- What may close a word after a stem that takes suffixes only, after a root with `~`
+  and after a name is `rules.STEM_ENDINGS` since 0.17.1: `STEM_SUFFIXES`, which is of
+  nouns only, with the forms of a verb made with `-la-` between its two halves, `-m` and
+  `-ng` after a vowel among the possessives, and one particle after it (`dietalab`,
+  `visam`, `leykositku`). Until then the root went away before
+  such an ending. `STEM_SUFFIXES` itself is as it was, for `protect`, the Roman
+  numerals, the spelling functions and the steps of `tools/build_lexicon.py` that look
+  for a stem. `-oq` is in neither: `sentroq` is not центр. Since the endings also reach
+  words like `albuminlangan`, `albumin` is no entry any more; its family writes it.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
@@ -1099,7 +1110,10 @@ run and no install is needed.
   of two letters, and a Russian word in an Uzbek sentence);
   `test_changes_0_17_0.py` (0.17.0: the roots of scientific terms, on the 462 of
   `evaluation/terms-2026-12/terms.tsv` and on words in no file; т + с;
-  `suggest_marks(u=True)`; the five new abbreviations; `linear` itself).
+  `suggest_marks(u=True)`; the five new abbreviations; `linear` itself);
+  `test_changes_0_17_1.py` (0.17.1: `-sit` and `s` for `z`, on the 155 words of
+  `evaluation/misspellings-2026-12/sz.tsv`; `linear` with a clock of its own; a long
+  word of `ц`; `STEM_ENDINGS`, and the borders of words that were left in 0.17.0).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`

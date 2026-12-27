@@ -55,16 +55,16 @@ from __future__ import annotations
 
 import re
 
-from .rules import STEM_SUFFIXES, latin_1995_word_to_2026, map_word
+from .rules import STEM_ENDINGS, latin_1995_word_to_2026, map_word
 from .tables import KNOWN_NAMES, LATIN_1995, LATIN_2026
 
 #: After a stem in the table: the stem is found only alone or before
-#: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
+#: :data:`~akademtranslit.rules.STEM_ENDINGS` (``STEM_SUFFIXES`` until 0.17.1).
 SUFFIXES_ONLY = "+"
 
 #: In the pattern of a family (0.17.0): only
-#: :data:`~akademtranslit.rules.STEM_SUFFIXES`, or nothing, up to the end of
-#: the word.
+#: :data:`~akademtranslit.rules.STEM_ENDINGS` (``STEM_SUFFIXES`` until 0.17.1),
+#: or nothing, up to the end of the word.
 ONLY_SUFFIXES = "~"
 
 # The words of a name and what separates them: one space or one hyphen.
@@ -92,7 +92,7 @@ class Lexicon:
     its Cyrillic before a suffix, separated by one space. A ``+`` after the
     stem (``sex+ цех``) marks a stem that takes suffixes only: it is found in
     a word only alone or followed by
-    :data:`~akademtranslit.rules.STEM_SUFFIXES` (``sexlar``, not ``sexrli``).
+    :data:`~akademtranslit.rules.STEM_ENDINGS` (``sexlar``, not ``sexrli``).
     ``source`` names the data it was made from. ``prefixes`` (0.5.0) are the
     first parts of compound words, in lowercase ``latin_1995``, after which
     a stem of the table is found too; none by default. The table that
@@ -232,7 +232,7 @@ class Lexicon:
             entry = self._stems.get(stem)
             if entry is None:
                 continue
-            if end != length and stem in self._suffixes_only and STEM_SUFFIXES.fullmatch(word, end) is None:
+            if end != length and stem in self._suffixes_only and STEM_ENDINGS.fullmatch(word, end) is None:
                 continue
             return letters, entry[0] if end == length else entry[1]
         return None
@@ -282,7 +282,7 @@ def _read_families(families) -> tuple:
         given.append(tuple(family))
     if not given:
         return (), None, None
-    suffixes = f"(?:{STEM_SUFFIXES.pattern})$"
+    suffixes = f"(?:{STEM_ENDINGS.pattern})$"
     # The roots that begin with one letter together: re compares each branch
     # with every character of a word, so 20 branches are quicker than 180.
     by_letter: dict = {}

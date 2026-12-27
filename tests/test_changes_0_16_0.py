@@ -335,7 +335,7 @@ def test_the_new_stems_are_in_the_file():
     if not path.is_file():
         pytest.skip("evaluation/misspellings-2026-12 is not here")
     rows = [tuple(line.split("\t")) for line in path.read_text(encoding="utf-8").splitlines()[2:]]
-    assert len(rows) == 34 + len(MISSPELT) + len(TWO_PARTS) + 75  # 75 more, with s for z, in 0.17.1
+    assert len(rows) == 34 + len(MISSPELT) + len(TWO_PARTS) + 76  # 75 more, with s for z, and motosikl, in 0.17.1
     assert set(MISSPELT + TWO_PARTS) <= {(latin.rstrip("+"), cyrillic) for latin, cyrillic, *_ in rows}
     assert ("butsi+", "бутси") in rows  # with suffixes only
     stems = [row[0].rstrip("+") for row in rows]

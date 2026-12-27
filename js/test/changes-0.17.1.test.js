@@ -7,6 +7,9 @@
 //    (cyrillic_spelling is Python only.)
 // B. linear() measures again after a wait, so that a machine that is slow for
 //    some seconds fails nothing.
+// C. A root, a stem that takes suffixes only, and a name are found before a
+//    particle and before a verb made with -la- too (leykositku лейкоцитку,
+//    dietalab диеталаб).
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -186,5 +189,78 @@ test("B: ts by what stands around it", () => {
     ["adabiyotshunos, tsement, operatsiya, tijoratsaroy", "адабиётшунос, цемент, операция, тижоратсарой"],
   ]) {
     assert.equal(toCyrillic(latin), cyrl);
+  }
+});
+
+// --- C: what may close a word after a root, a stem and a name ----------------------------------------------
+
+const ENDINGS = [
+  ["ku", "ку"], ["ki", "ки"], ["chi", "чи"], ["mikan", "микан"], ["mikin", "микин"], ["larku", "ларку"], ["niki", "ники"],
+  ["dirki", "дирки"], ["lab", "лаб"], ["laydi", "лайди"], ["lagan", "лаган"], ["lamoq", "ламоқ"], ["lash", "лаш"],
+  ["lashgan", "лашган"], ["lanish", "ланиш"], ["lanmaydi", "ланмайди"], ["lantirildi", "лантирилди"], ["latish", "латиш"],
+];
+
+test("C: a particle and a verb change nothing before them", () => {
+  for (const [latin, cyrl] of [
+    // roots
+    ["leykosit", "лейкоцит"], ["oosit", "ооцит"], ["perisit", "перицит"], ["gentamisin", "гентамицин"], ["motosikl", "мотоцикл"],
+    ["retrobulbar", "ретробульбар"], ["pulsar", "пульсар"],
+    // stems that take suffixes only
+    ["dieta", "диета"], ["rezba", "резьба"], ["visa", "виза"], ["puls", "пульс"], ["sentr", "центр"], ["alfa", "альфа"],
+    // words with no root
+    ["vosita", "восита"], ["nemis", "немис"], ["kanal", "канал"],
+  ]) {
+    for (const [ending, written] of ENDINGS) {
+      assert.equal(cyrillic(latin + ending), cyrl + written);
+      assert.equal(cyrillic(upper(latin + ending)), upper(cyrl + written));
+    }
+  }
+});
+
+test("C: -m and -ng after a vowel", () => {
+  assert.equal(
+    cyrillic("visam, visang, visamni, visangda, plasmamga, dietam, dietangmi, rezbamku, VISAM"),
+    "визам, визанг, визамни, визангда, плазмамга, диетам, диетангми, резьбамку, ВИЗАМ",
+  );
+  assert.equal(cyrillic("Nitsam, Yaltamni, Yaltangda"), "Ниццам, Ялтамни, Ялтангда");
+  // After a consonant they are no suffixes, and a longer word is another one.
+  assert.equal(cyrillic("sexm, visantiya, dietantioat, protestm"), "сехм, висантия, диэтантиоат, протестм");
+});
+
+test("C: valva, valvala, names, and words that only begin as a stem", () => {
+  assert.equal(cyrillic("valva, valvaku, valvalar, valvalarni"), "вальва, вальваку, вальвалар, вальваларни");
+  assert.equal(cyrillic("valvala, valvalab, valvaladi, valvalagan"), "валвала, валвалаб, валвалади, валвалаган");
+  assert.equal(
+    cyrillic("Marselku, Irkutskmi, Irkutskku, Nyu-Yorkmikan, SYURIXKU"),
+    "Марселку, Иркутскми, Иркутскку, Нью-Йоркмикан, ЦЮРИХКУ",
+  );
+  assert.equal(cyrillic("Sokolku, sokolku"), "Соколку, цоколку");
+  assert.equal(convertName("Albertku, Volterki", LATIN_1995, CYRILLIC), "Альбертку, Вольтерки");
+  assert.equal(cyrillic("replantatsiya, replika, sentroq, sentrogʻ"), "реплантация, реплика, сентроқ, сентроғ");
+  assert.equal(cyrillic("protestlar, plasmassaku, dietantioat"), "протестлар, пласмассаку, диэтантиоат");
+});
+
+// Where a word and its suffix met as the letters of a root do: 12 pairs in 0.17.0.
+test("C: the borders that were left", () => {
+  for (const [latin, cyrl] of [
+    ["abssizingina, abssizin, abssizini", "абсцизингина, абсцизин, абсцизини"],
+    ["ortoftalmi, ortoftalmikan, oftalmolog", "ортофталми, ортофталмикан, офтальмолог"],
+    ["tirkalsinidir, kalsinid", "тиркалсинидир, кальцинид"],
+    ["laplasianidor, akrosianoz", "лапласианидор, акроцианоз"],
+    ["setilov, setili, setilpiridin", "сетилов, сетили, цетилпиридин"],
+    ["geologlisinoma, glisin, poliglisini", "геологлисинома, глицин, полиглицини"],
+    ["kesiklik, kesiklikda, motosikllar, tetrasiklinlarda", "кесиклик, кесикликда, мотоцикллар, тетрациклинларда"],
+    // A front in -o and a word that begins with sit-: not a cell.
+    ["mikrosituatsiya, makrosituatsiyada, leykosituriya", "микроситуация, макроситуацияда, лейкоцитурия"],
+  ]) {
+    assert.equal(cyrillic(latin), cyrl);
+  }
+});
+
+test("C: the endings in linear time", async () => {
+  for (const piece of ["lash", "lashtir", "lan", "chi", "lik", "la"]) {
+    for (const start of ["dieta", "leykosit", "sentr"]) {
+      await linear((n) => (start + piece.repeat(n)).slice(0, n) + "x", cyrillic, 6_000);
+    }
   }
 });

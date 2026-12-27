@@ -1006,12 +1006,34 @@ _LATIN_MONTHS_WITH_YA = (("sentabr", 4), ("oktabr", 3))
 #: grammar of Uzbek: the suffixes of the nouns that the table holds.
 #: ``chilik`` is ``chi`` and ``lik``: as one of the group too, a run of n of
 #: them was read in 2**n ways before the match failed (0.12.0).
-STEM_SUFFIXES = re.compile(
-    "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+_STEM_DERIVED = "(?:lik|ligi|li|siz|chi|dor|lash(?:tir(?:il)?)?(?:ish|uv|gan)?)*"
+_STEM_NOUN = (
     "(?:lar)?"
-    "(?:i|si|im|ing|imiz|ingiz|miz|ngiz)?"
+    "(?:%s)?"  # a possessive
     "(?:ning|ni|ga|da|dan|gacha|dagi|niki|dek|day)?"
     "(?:mi|dir|gina)?"
+)
+_STEM_OWN = "i|si|im|ing|imiz|ingiz|miz|ngiz"
+STEM_SUFFIXES = re.compile(_STEM_DERIVED + _STEM_NOUN % _STEM_OWN)
+
+# A verb made of the stem with -la-, -lan-, -lash- or -lat-, and its forms: dietalab,
+# visalagan, plazmalanish, leykositlanmaydi (0.17.1).
+_STEM_VERB = (
+    "la(?:(?:n|sh|t)(?:tir)?(?:il)?)?(?:ma)?"
+    "(?:i?b|i?sh|u?v(?:chi)?|gan|gach|guncha|gin|moq(?:da|chi)?|mas(?:dan)?"
+    "|a?y(?:di(?:gan)?|otgan|otir|apti|ap|man|san|miz|siz)?|a(?:di(?:gan)?|man|san|miz|siz)|a?r"
+    "|di(?:m|ng|k|ngiz)?|sa(?:m|ng|k|ngiz)?|sin|ng(?:iz)?)?"
+)
+
+#: :data:`STEM_SUFFIXES`, and what else may close a word after a stem: the forms
+#: of a verb made with ``-la-`` (``dietalab``), *my* and *your* after a vowel
+#: (``visam``, ``visangni``) and one particle (``dietaku``, ``leykositmikan``;
+#: 0.17.1). For what the table finds: a stem that takes suffixes only, a root of
+#: a family and a name must not go away before them. Not ``-oq``: ``sentroq`` is
+#: not центр.
+STEM_ENDINGS = re.compile(
+    _STEM_DERIVED + "(?:" + _STEM_VERB + ")?" + _STEM_NOUN % (_STEM_OWN + "|(?<=[aeiou])(?:m|ng)")
+    + "(?:ku|ki|yu|chi|mikan|mikin)?"
 )
 
 # mavqe with the third-person possessive, -yi, which Cyrillic writes и
