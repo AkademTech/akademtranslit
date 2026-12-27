@@ -5,7 +5,7 @@ A. Families of scientific terms (``evaluation/terms-2026-12/``): roots that the
    ``reinfeksiya`` реинфекция, ``mielit`` миелит, ``appendektomiya``
    аппендэктомия, ``multivitamin`` мультивитамин), the fifth argument of
    ``Lexicon``. Cyrillic to Latin is as it was.
-B. The wish of a verb and more of what closes a form (``borgim``, ``tekkim``,
+B. The wish of a verb and more of what closes a form (``borgim``, ``teggim``,
    ``borsamikan``, ``kimdirga``): ``tests/form_samples.py``. More of т + с
    (``ketsaydinglar`` кетсайдинглар, ``tijoratsaroy`` тижоратсарой), and
    ``kunitsa``, ``ostritsa``, ``indometatsin`` with ц.
@@ -70,7 +70,7 @@ def test_every_term_of_the_table(case):
 
 def test_the_families_are_the_file():
     rows = _rows("families.tsv")
-    assert builtin().families == tuple(tuple(row[1:5]) for row in rows) and len(rows) == 186
+    assert builtin().families == tuple(tuple(row[1:5]) for row in rows) and len(rows) == 200
     assert {row[0] for row in rows} == {"ц", "кц", "пц", "е", "э", "ь"}
     # Each row's example, alone, with suffixes and in capitals.
     for *_, latin, cyrillic in rows:
@@ -157,6 +157,63 @@ LEFT_ALONE = [
 def test_words_that_are_left_alone(latin, cyrillic):
     assert to_cyrillic(latin) == cyrillic
     assert to_cyrillic(latin.upper()) == cyrillic.upper()
+
+
+# --- A: where a word and its suffix meet -------------------------------------------------------
+
+
+@pytest.mark.parametrize("case", [str, _capital, str.upper])
+def test_borders(case):
+    # sirka + dan is not sirkad-, jami + si + ni not -misin, tirkal + sin + mi not kalsi-; and a term keeps its root before a suffix.
+    rows = _rows("borders.tsv")
+    assert len(rows) == 154 and {row[2] for row in rows} == {"word", "term"}
+    assert [row for row in rows if to_cyrillic(case(row[0])) != case(row[1])] == []
+
+
+def test_borders_in_cyrillic_spelling():
+    # The Cyrillic of such a word is right: no root says anything of сиркадан, жамисини, немисини.
+    assert [row for row in _rows("borders.tsv") if cyrillic_spelling(row[1]) is not None] == []
+
+
+SUFFIXES = [
+    ("lar", "лар"), ("i", "и"), ("ini", "ини"), ("ining", "ининг"), ("im", "им"), ("ingiz", "ингиз"), ("larimizdan", "ларимиздан"),
+    ("li", "ли"), ("lik", "лик"), ("siz", "сиз"), ("chi", "чи"), ("cha", "ча"), ("dagi", "даги"), ("niki", "ники"), ("dir", "дир"),
+    ("mi", "ми"), ("roq", "роқ"), ("ga", "га"),
+]
+WITH_SUFFIXES = [
+    # terms
+    ("gentamisin", "гентамицин"), ("eritromisin", "эритромицин"), ("penisillin", "пенициллин"), ("doksisiklin", "доксициклин"),
+    ("gliserin", "глицерин"), ("glisin", "глицин"), ("leysin", "лейцин"), ("antasid", "антацид"), ("fungisid", "фунгицид"),
+    ("sianid", "цианид"), ("kalsitonin", "кальцитонин"), ("bulbar", "бульбар"), ("pnevmoimpuls", "пневмоимпульс"), ("silfon", "сильфон"),
+    ("nutrient", "нутриент"), ("multik", "мультик"), ("absess", "абсцесс"), ("insiziv", "инцизив"),
+    # words that end as a root begins
+    ("nemis", "немис"), ("kesik", "кесик"), ("kanal", "канал"), ("usul", "усул"), ("qabul", "қабул"), ("laplasian", "лапласиан"),
+    ("marketpleys", "маркетплейс"), ("haykal", "ҳайкал"), ("bepul", "бепул"), ("asos", "асос"), ("raqam", "рақам"),
+]
+
+
+@pytest.mark.parametrize("latin,cyrillic", WITH_SUFFIXES)
+def test_a_suffix_changes_nothing_before_it(latin, cyrillic):
+    for suffix, written in SUFFIXES:
+        assert to_cyrillic(latin + suffix) == cyrillic + written
+
+
+VERBS = [("tirkal", "тиркал"), ("tikal", "тикал"), ("isit", "исит"), ("kesil", "кесил"), ("sanal", "санал"), ("yoʻqol", "йўқол")]
+
+
+@pytest.mark.parametrize("latin,cyrillic", VERBS)
+def test_a_suffix_of_a_verb_changes_nothing_before_it(latin, cyrillic):
+    for suffix, written in [
+        ("sin", "син"), ("sinmi", "синми"), ("sinlarki", "синларки"), ("sa", "са"), ("sami", "сами"), ("san", "сан"), ("ib", "иб"),
+        ("ish", "иш"), ("ishidan", "ишидан"), ("magan", "маган"),
+    ]:
+        assert to_cyrillic(latin + suffix) == cyrillic + written
+
+
+def test_a_short_stem_that_begins_a_longer_term():
+    # multik мультик takes suffixes only, so multikultural is not multik + ultural.
+    assert to_cyrillic("multik, multikni, multiklarda") == "мультик, мультикни, мультикларда"
+    assert to_cyrillic("multikultural, multikulturalizm, multikomponent") == "мультикультурал, мультикультурализм, мультикомпонент"
 
 
 def test_only_from_latin_to_cyrillic_and_only_with_the_table():
@@ -372,7 +429,9 @@ def test_the_measure_of_time(monkeypatch):
 def test_the_wish_of_a_verb():
     words = {"bor", "bormoq", "ekmoq", "egmoq", "bildirgi", "bilmoq", "yangi", "yanmoq"}
     assert stems("borgim", words) == ["bormoq"]
-    assert stems("Экким", words) == ["ekmoq", "egmoq"]
+    # The rules of 1995, § 37: k after k, q after q, and g after anything else, g and gʻ too.
+    assert stems("Экким", words) == ["ekmoq"] and stems("Эггим", words) == ["egmoq"]
+    assert is_form("йиғгиси", "yigʻmoq") and is_form("yigʻgisi", "yigʻmoq") and not is_form("yiqqisi", "yigʻmoq")
     assert stems("yangisi", words) == ["yangi", "yanmoq"]  # his new one; he feels like burning
     assert stems("bildirgisi", words) == ["bildirgi", "bilmoq"]
     assert is_form("БОРГИНГИЗ", "bormoq") and is_form("uxlagisi", "ухламоқ")

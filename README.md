@@ -1510,11 +1510,12 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `emasligi`, `esa`, and since 0.16.0 `emasmisan`, `emasmisiz`. If your list
   has `emas` or `ekan` as a word of its own, that comes before `emoq`.
 - The wish of a verb is read since 0.17.0: `borgim`, `koʻrgingiz`, `uxlagisi`
-  (as in `uxlagisi keldi`, he felt sleepy). After `k` and `g` it is `-ki`
-  (`ekkim` of `ekmoq`, `tekkim` of `tegmoq`), after `q` and `gʻ` `-qi` (`chiqqim`
-  of `chiqmoq`, `soqqim` of `sogʻmoq`). Only a verb has it: `borgim` is a form of
-  `bormoq` and not of `bor`, and `ekgim`, `chiqgim` and `kitobgim` are forms of
-  nothing. `yangisi` is then a form of `yangi`, and of `yanmoq` if your list has it.
+  (as in `uxlagisi keldi`, he felt sleepy). By § 37 of the rules of 1995 it is `-ki`
+  after `k` (`ekkim` of `ekmoq`), `-qi` after `q` (`chiqqim` of `chiqmoq`), and `-gi`
+  after anything else, `g` and `gʻ` too (`teggim` of `tegmoq`, `yigʻgisi` of
+  `yigʻmoq`). Only a verb has it: `borgim` is a form of `bormoq` and not of `bor`,
+  and `ekgim`, `chiqgim`, `tekkim` and `kitobgim` are forms of nothing. `yangisi` is
+  then a form of `yangi`, and of `yanmoq` if your list has it.
 - More of what closes a form is read since 0.17.0: `borsamikan`, `borganmikin`,
   `borgandirsan`, `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`,
   `ertagayoq`, and after a few pronouns `kimdirga`, `nimadirni`, `bizningcha`,
@@ -1968,7 +1969,7 @@ spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 23 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 24 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
@@ -2155,7 +2156,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,880 stems, made from the words that
+library keeps them as data: a table of 1,883 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
 words, since 0.14.0 from a list of loanwords, since 0.15.0 from a short list
@@ -2177,7 +2178,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). 116 stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). 118 stems take suffixes only, because
 as the start of any word they could change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`; `maz` → `мазь`, but `mazmun` →
 `мазмун`.
@@ -2292,7 +2293,7 @@ stem of the table, and `transport` has no stem of the table after `trans`.
 A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
 
-Since 0.17.0 the table also has the roots of scientific terms, 186 of them
+Since 0.17.0 the table also has the roots of scientific terms, 200 of them
 (`evaluation/terms-2026-12/families.tsv`): `sit-` and `sefal-` цит-, цефал-,
 `-feksiya` -фекция, `-sepsiya` -цепция, `miel-` миел-, `-ektomiya` -эктомия,
 `mult-` мульт-. They are found inside a word too, in what no stem of the table
@@ -2308,11 +2309,14 @@ same Cyrillic:
 'микроциркуляция, микроциркуляция, пиелонефрит, пиелонефрит'
 >>> to_cyrillic("sitora, sirka, serob, servis, refleksiya, epilepsiya, fonendoskop")
 'ситора, сирка, сероб, сервис, рефлексия, эпилепсия, фонендоскоп'
+>>> to_cyrillic("sirkadan, jamisini, nemising, kesiklida; gentamisini, glisini")
+'сиркадан, жамисини, немисинг, кесиклида; гентамицини, глицини'
 
 ```
 
 A root has conditions on the letters around it, which keep it out of the words of
-the last example. Only the way to Cyrillic uses the roots; the Latin of a
+the last two examples, also where a word and its suffix only look like a root
+together. Only the way to Cyrillic uses the roots; the Latin of a
 Cyrillic term is as before. A `Lexicon` of your own takes them as its fifth
 argument, `families`, each as `(before, root, after, cyrillic)`: three parts of a
 regular expression and the Cyrillic of the root.
@@ -2425,12 +2429,12 @@ In 0.16.0, 12,824 are wrong: `reestri` (22), `soatsozlik` (4) and `bestsellerlar
 abbreviations are in lowercase in this data and are not converted as
 abbreviations; in capitals see "Abbreviations of Uzbek".
 
-In 0.17.0, 12,670 are wrong. The roots of scientific terms and the new forms in
-`т` + `с` bring 120 forms right (423 occurrences). 51 forms (269 occurrences) that
+In 0.17.0, 12,662 are wrong. The roots of scientific terms and the new forms in
+`т` + `с` bring 124 forms right (447 occurrences). 55 forms (285 occurrences) that
 were as in lex.uz differ from it now: it writes these terms without the `ц`, the `ь`
 or the `э` of the root, as валгус for вальгус, сервикал for цервикал and
-ларингектомия for ларингэктомия. Some of these roots it writes both ways (церебрал
-249 times, серебрал 49).
+ларингектомия for ларингэктомия, or without another letter (абцесс for абсцесс).
+Some of these roots it writes both ways (церебрал 249 times, серебрал 49).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2464,7 +2468,7 @@ the table does to words it has not seen:
 | 0.16.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.16.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,805 / 21,518 (96.69 %) | 99.209 % |
 | 0.17.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
-| 0.17.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,976 / 21,518 (97.48 %) | 99.300 % |
+| 0.17.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the rows from 0.14.0 on say less about words that
@@ -2479,9 +2483,9 @@ rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
 неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
 loanwords too, 37 forms in 796 occurrences, нефт (476) first (0.16.0: 38, 798).
-With the roots of 0.17.0 it is 56 forms in 928 occurrences in all, валгус and
+With the roots of 0.17.0 it is 57 forms in 934 occurrences in all, валгус and
 лобектомиялар among them.
-On the whole data, the table writes 307 forms (4,401 occurrences) wrong that the
+On the whole data, the table writes 308 forms (4,403 occurrences) wrong that the
 rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137;
 0.16.0: 259, 4,141): the less common spelling of a stem
 the table has, such as автомобил (371 times, against автомобиль 16,367) and, of

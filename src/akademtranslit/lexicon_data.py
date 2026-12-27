@@ -64,23 +64,24 @@ PROPER_NAMES = (
 #: The roots of scientific terms and their Cyrillic, found inside a word too
 #: (0.17.0); ``~`` is Uzbek suffixes, or nothing, up to the end of the word.
 FAMILIES = (
-    ("(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"),
-    ("(?:(?<=[^bv]o)|(?<=trombo))", "sit", "(?=oz|ar|ur|~)", "цит"),
-    ("(?:(?<=^o)|(?<=^ovo))", "sit", "(?=~)", "цит"),
+    ("(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"),
+    ("(?:(?<=[^bv]o)|(?<=trombo))", "sit", "(?=oz(?!or)|ar|ur|cha|simon|~)", "цит"),
+    ("(?:(?<=^o)|(?<=^ovo))", "sit", "(?=cha|~)", "цит"),
     ("(?<=^peri)", "sit", "(?=~)", "цит"),
     ("(?<=trans)", "sit", "(?=oz)", "цит"),
     ("^", "sit", "(?=idin)", "цит"),
     ("^", "sitrul", "(?!l)", "цитрулл"),
     ("^", "sitr", "(?=[aiu])", "цитр"),
-    ("(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=[eo][a-z]|i[ndt]|iz|$)", "цикл"),
-    ("(?:(?<=^)|(?<=[ioy]))", "siklik", "", "циклик"),
+    ("(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|$)", "цикл"),
+    ("(?:(?<=^re)|(?<=tra|ksi|ino|ige|eta|ime|klo|ava|ada|are))", "sikl", "(?=in)", "цикл"),
+    ("(?:(?<=^)|(?<=[io]))", "siklik", "", "циклик"),
     ("", "siklovir", "", "цикловир"),
     ("^", "sisplat", "", "цисплат"),
     ("^", "seliak", "", "целиак"),
     ("^", "selenter", "", "целентер"),
-    ("", "sirk", "(?=ul|um|ad)", "цирк"),
+    ("", "sirk", "(?=ul|um|adi(?:an|y))", "цирк"),
     ("", "sirr", "(?=oz|ot)", "цирр"),
-    ("", "serebr", "(?=al|um|it|ovas|o[a-uw-z][a-z])", "церебр"),
+    ("", "serebr", "(?=al|um|it|o(?:[aei]|va|pat|pl|sp|st|sit|t[eo]|kor|li[tz]|gen|me|re|z(?!or)))", "церебр"),
     ("", "serebell", "", "церебелл"),
     ("", "servit?sit", "", "цервицит"),
     ("", "servik", "", "цервик"),
@@ -88,34 +89,38 @@ FAMILIES = (
     ("", "sefal", "", "цефал"),
     ("^", "sef", "(?=azol|iks|tri|tra|taz|tar|otak|oper|uro|epim|akl|podo|aman|dini|oksit)", "цеф"),
     ("", "sistiserk", "", "цистицерк"),
-    ("(?<=[ioy])", "sist", "(?=it|i[ns]|ein|o[a-km-z]|ek)", "цист"),
+    ("(?<=[ioy])", "sist", "(?=it|is(?!h)|ein|o[a-km-z]|ek)", "цист"),
+    ("(?<=[oy])", "sist", "(?=in)", "цист"),
     ("(?<=ole)", "sist", "", "цист"),
     ("(?<=til)", "sist", "(?=ein)", "цист"),
     ("^", "sist", "(?=it|in|ein|o[a-km-z]|ek|aden)", "цист"),
     ("", "kalt?semi", "(?=ya|k)", "кальциеми"),
-    ("", "kalt?s", "(?=i(?!z|mon|n(?:lar)?$)|et)", "кальц"),
-    ("(?<=[aeou])", "sian", "(?=i[dn]|oz|ot|at|o[bgk])", "циан"),
+    ("", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"),
+    ("(?<=[aeo])", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"),
+    ("(?:(?<=anto|fiko|mero|talo|gemo|akto|arbo)|(?<=^pio|izo))", "sian", "(?=in)", "циан"),
     ("^", "eksentr", "", "эксцентр"),
-    ("", "sentr", "", "центр"),
+    ("", "sentr", "(?!oq|ogʻ)", "центр"),
     ("", "sellyu", "", "целлю"),
-    ("", "sello", "(?=b|f)", "целло"),
+    ("", "sello", "(?=bi|fan)", "целло"),
     ("^", "selom", "(?=ik)", "целом"),
-    ("^", "set", "(?=il|iriz|uks|rim)", "цет"),
+    ("^", "set", "(?=il(?![ai])|iriz|uks|rim)", "цет"),
     ("^", "seremon", "", "церемон"),
     ("^", "serkari", "", "церкари"),
     ("^", "ser", "(?=umen|ulo)", "цер"),
     ("^", "sinnar", "", "циннар"),
     ("^", "simetid", "", "циметид"),
-    ("", "leysin", "", "лейцин"),
+    ("(?:^|(?<=izo|nor)|(?<=poli|allo))", "leysin", "", "лейцин"),
     ("", "floksasin", "", "флоксацин"),
-    ("(?<=[eoa])", "misin", "(?=~)", "мицин"),
-    ("(?<=[ei])", "sillin", "(?=~)", "циллин"),
+    ("(?<=[eoa])(?<!^ka)", "misin", "(?!i)(?=~|cha|simon|roq)", "мицин"),
+    ("(?:(?<=nta|tro|ira|osa|nda|nko|reo|leo|neo|bra|ndo|ino|kso|gro|sfo|ito|uro|sto|asa|ivo|lbo|ido|era|igo|ixo|nia|^bio|^geo|^vio)|(?<=kana|rapa|itra|etra|tina|lika|suga|epto|apto|sizo|mono|romo|^nata))", "misin", "", "мицин"),
+    ("(?<=[bmnpst]i)", "sillin", "", "циллин"),
     ("", "aset", "(?=il|on|aldeg|amin|amid)", "ацет"),
     ("(?<!q)", "asid", "(?=oz|ofil|emi|uri|ogen)", "ацид"),
-    ("(?<!n)", "glis", "(?=in|er|id|ir)", "глиц"),
-    ("(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))", "sid", "(?=~)", "цид"),
+    ("(?<!n)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"),
+    ("(?:^|(?<=[dr]i|il)|(?<=oli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"),
+    ("(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))", "sid", "", "цид"),
     ("^", "suisid", "", "суицид"),
-    ("", "antasid", "", "антацид"),
+    ("^", "antasid", "", "антацид"),
     ("", "seno", "(?=z(?!o)|tip)", "цено"),
     ("", "salisil", "", "салицил"),
     ("", "basill", "", "бацилл"),
@@ -128,14 +133,15 @@ FAMILIES = (
     ("(?<=pa)", "rasetam", "", "рацетам"),
     ("", "plasent", "", "плацент"),
     ("", "lesitin", "", "лецитин"),
-    ("", "vaksin", "", "вакцин"),
+    ("(?<!tu)(?<!gʻo)", "vaksin", "", "вакцин"),
     ("", "suksin", "", "сукцин"),
     ("", "presipit", "", "преципит"),
     ("", "misell", "", "мицелл"),
     ("", "insident", "", "инцидент"),
-    ("", "koinsid", "", "коинцид"),
+    ("", "koinsid", "(?=e|ir)", "коинцид"),
     ("^", "pasi", "(?=y?ent)", "паци"),
-    ("", "siz", "(?=iya|ion|or)", "циз"),
+    ("", "siz", "(?=iya|ion)", "циз"),
+    ("(?<!j)", "insiz", "(?=iv|or)", "инциз"),
     ("", "eks?siz", "(?=iya|ion)", "эксциз"),
     ("", "ekss?ess", "(?!u)", "эксцесс"),
     ("", "viss", "(?=er)", "висц"),
@@ -143,9 +149,12 @@ FAMILIES = (
     ("", "ssin", "(?=ti[gl])", "сцин"),
     ("", "ssiatik", "", "сциатик"),
     ("", "dissiplin", "", "дисциплин"),
-    ("^", "abss", "(?=[ei])", "абсц"),
-    ("(?<=[flnrv]e)", "ssens", "(?=iya)", "сценц"),
+    ("(?:^|(?<=[aio]))", "s?sint", "(?=igr|ill)", "сцинт"),
+    ("^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i)))", "абсц"),
+    ("(?<=[flnrv]e)", "s?sens", "(?=iya)", "сценц"),
     ("(?<=[flnrv]e)", "ss", "(?=en[st]|ein)", "сц"),
+    ("(?<=uore|mine)", "sent", "", "сцент"),
+    ("(?:^|(?<=ko))", "sili", "(?=ya|ar|at|of)", "цили"),
     ("", "inflyuen(?:ts|s)a", "", "инфлюэнца"),
     ("", "influen(?:ts|s)a", "", "инфлюэнца"),
     ("(?:(?<=[dgjnv])|(?<=fer)|(?<=ist)|(?<=[ip][oei]t))", "ens", "(?=iya|iat)", "енц"),
@@ -186,35 +195,39 @@ FAMILIES = (
     ("", "rbs", "(?=iya|ion)", "рбц"),
     ("", "skrips", "(?=iya|ion)", "скрипц"),
     ("", "rups", "(?=iya|ion)", "рупц"),
-    ("", "miel", "(?=$|i|o)", "миел"),
+    ("", "miel", "(?=i|o|~)", "миел"),
     ("", "piel", "(?=it|o)", "пиел"),
-    ("", "ient", "(?!er|ro|om|od)", "иент"),
+    ("", "ient", "(?!er|ro(?!q|gʻ)|om|od)", "иент"),
     ("", "iemi", "(?=ya|k)", "иеми"),
     ("", "gigien", "", "гигиен"),
     ("^", "diet", "(?=olog|oter)", "диет"),
     ("", "karies", "", "кариес"),
     ("", "riet", "(?=al|et)", "риет"),
     ("", "ektomi", "", "эктоми"),
-    ("(?<!at[ei]l)", "ektaz", "(?!a)", "эктаз"),
+    ("(?<!at[ei]l)", "ektaz", "(?![ao])", "эктаз"),
     ("", "esteraz", "", "эстераз"),
     ("", "epiteli", "", "эпители"),
     ("", "epiderm", "", "эпидерм"),
     ("", "ezofag", "", "эзофаг"),
     ("", "embol", "(?=i|o|e)", "эмбол"),
-    ("", "mult", "(?=i|o|fil)", "мульт"),
+    ("", "mult", "(?=i|o[a-z]|fil)", "мульт"),
+    ("^", "malnutr", "", "мальнутр"),
+    ("^", "silfon", "", "сильфон"),
+    ("^", "silvestr", "", "сильвестр"),
     ("^", "altern", "(?=[aio])", "альтерн"),
     ("", "simultan", "", "симультан"),
-    ("", "sulf", "", "сульф"),
-    ("", "valv", "(?=u|o|e|a(?!la))", "вальв"),
-    ("^", "valg", "", "вальг"),
+    ("", "sulf", "(?!uru|iqh)", "сульф"),
+    ("", "valv", "(?=u|o|e|a(?!la(?!r(?!o[qg]))))", "вальв"),
+    ("^", "valg", "(?=us|iz|at?si[yo])", "вальг"),
     ("^", "valpro", "", "вальпро"),
     ("", "salmonell", "", "сальмонелл"),
-    ("", "salpin", "(?=g|ks)", "сальпин"),
+    ("", "salpin", "(?=g[eio]|ks)", "сальпин"),
     ("", "albumin", "", "альбумин"),
     ("^", "alb", "(?=in[io]|it|end)", "альб"),
     ("^", "algolog", "", "альголог"),
-    ("^", "algin", "", "альгин"),
-    ("", "analg", "(?=e[tz]|in)", "анальг"),
+    ("^", "algin", "(?!a(?!t))", "альгин"),
+    ("", "analg", "(?=e[tz])", "анальг"),
+    ("^", "analgin", "(?!a)", "анальгин"),
     ("", "aldeg", "", "альдег"),
     ("", "aldoster", "", "альдостер"),
     ("^", "aldo", "(?=z[ai]|la)", "альдо"),
@@ -222,9 +235,10 @@ FAMILIES = (
     ("", "alveol", "", "альвеол"),
     ("", "oftalm", "", "офтальм"),
     ("", "pulm", "(?=on)", "пульм"),
-    ("", "pulp", "(?=[aeiou])(?!ar)", "пульп"),
+    ("", "pulp", "(?=a(?![rxy])|it|ekt|o(?:s(?!h)|[tz]|vo))", "пульп"),
     ("", "pulver", "(?=iz)", "пульвер"),
-    ("", "puls", "(?=[aeio])(?!iz|imon)", "пульс"),
+    ("", "puls", "(?=at|ar~|asiy|i(?:on|ro)|o(?:ks|met|ter|gr))", "пульс"),
+    ("(?<=im)", "puls", "", "пульс"),
     ("", "uls", "(?=iya|ion|iv)", "ульс"),
     ("", "emul", "(?=g|s)", "эмуль"),
     ("", "kult", "(?=ur|iv)", "культ"),
@@ -235,17 +249,17 @@ FAMILIES = (
     ("", "galvan", "", "гальван"),
     ("", "filtr", "", "фильтр"),
     ("^", "falsif", "", "фальсиф"),
-    ("", "malt", "(?=oz|az|ode)", "мальт"),
+    ("", "malt", "(?=oz|az(?!o)|ode)", "мальт"),
     ("^", "malform", "", "мальформ"),
     ("", "gelmint", "", "гельминт"),
-    ("", "volt", "(?!er)", "вольт"),
-    ("", "vulv", "", "вульв"),
+    ("", "volt", "(?![ei]r)", "вольт"),
+    ("", "vulv", "(?=a|it|o[a-z]|ek)", "вульв"),
     ("", "vulg", "(?=ar)", "вульг"),
-    ("", "bulb", "(?=ar|it|o|iy)", "бульб"),
+    ("", "bulb", "(?=ar(?!o[qg])|it|iya|o(?:sp|ka|ur|to|mem|ven))", "бульб"),
     ("", "kolp", "(?=it(?!s)|o[a-z])", "кольп"),
     ("", "kalkul", "", "калькул"),
     ("", "kalmodul", "", "кальмодул"),
-    ("", "palm", "(?=it|ar)", "пальм"),
+    ("(?<!y)", "palm", "(?=it|ar(?!o[qg]))", "пальм"),
     ("", "palpat", "", "пальпат"),
     ("", "solv", "(?=at|ent|ol)", "сольв"),
     ("", "pelv", "(?=i|ek)", "пельв"),
@@ -254,7 +268,7 @@ FAMILIES = (
 
 ENTRIES = """\
 abduksiya абдукция
-absess абцесс
+absess абсцесс
 absorbsion абсорбцион
 absorbsiya абсорбция
 absses абсцес
@@ -641,6 +655,7 @@ feldmarshal фельдмаршал
 feldsher фельдшер
 feldyeger фельдъегер
 felyeton фельетон
+fensiklidin фенциклидин
 fentezi фэнтези
 fenxel фенхель фенхел
 ferromarganes ферромарганец
@@ -1087,6 +1102,7 @@ lichnost личность личност
 limfadenektomiya лимфаденэктомия
 limfangioleyomiomatoz лимфангиолейомиоматоз
 limfodisseksiya лимфодиссекция
+lipofussin липофусцин
 liposaksiya липосакция
 lisenziya лицензия
 lisey лицей
@@ -1197,7 +1213,7 @@ multibiometrik мультибиометрик
 multidissiplinar мультидисциплинар
 multifokal мультифокал
 multiindikator мультииндикатор
-multik мультик
+multik+ мультик
 multilift мультилифт
 multilist мультилист
 multimedia мультимедиа
@@ -1729,6 +1745,7 @@ siferblat циферблат
 siflutrin цифлутрин
 sifra+ цифра
 sifrovoy цифровой
+sigalotrin цигалотрин
 sigan+ циган
 sikada цикада
 sikl цикл

@@ -21,7 +21,7 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
     return before === alone ? `${key} ${alone}\n` : `${key} ${alone} ${before}\n`;
   });
   assert.equal(lines.join(""), body);
-  assert.equal(lexicon.size, 1880);
+  assert.equal(lexicon.size, 1883);
   assert.equal(
     lexicon.source,
     "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12",
@@ -42,7 +42,7 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
   const from = python.indexOf("FAMILIES = (\n");
   const families = python.slice(from, python.indexOf("\n)\n", from));
   assert.deepEqual(lexicon.families, [...families.matchAll(/^ {4}\("(.*)", "(.+)", "(.*)", "(.+)"\),$/gmu)].map((m) => m.slice(1)));
-  assert.equal(lexicon.families.length, 186);
+  assert.equal(lexicon.families.length, 200);
 });
 
 test("Lexicon", () => {

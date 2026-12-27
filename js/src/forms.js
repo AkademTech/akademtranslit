@@ -449,7 +449,7 @@ function isNoun(reader, head, at, words, derived) {
 function isVerb(reader, head, at) {
   if ((DE_YE.has(head) && reader.reads(at, "DE")) || (head === "de" && reader.reads(at, "DY"))) return true;
   if ((CAUSATIVES.get(head) ?? []).some((state) => reader.reads(at, state))) return true;
-  if (!/g\u02bb?$/u.test(head) && reader.reads(at, "WI")) return true; // borgim
+  if (reader.reads(at, "WI")) return true; // borgim, chiqqim, teggim
   return reader.follows(at, "V");
 }
 
@@ -471,10 +471,6 @@ function stemsAt(reader, head, at, words, derived) {
   if (letters(head) < 2) return out;
   let stem = head + VERB;
   if (words.has(stem) && !NOUNS_IN_MOQ.has(stem) && isVerb(reader, head, at)) out.push(stem);
-  if ((last === "k" || last === "q") && reader.word[at] === last) {
-    stem = head.slice(0, -1) + (last === "k" ? "g" : `g${TURNED}`) + VERB; // tekkim, soqqim: of tegmoq, sogʻmoq (0.17.0)
-    if (words.has(stem) && reader.reads(at, "WI")) out.push(stem);
-  }
   if (reader.word[at] === "v" && (last === "o" || last === "u")) {
     stem = head.slice(0, -1) + (last === "o" ? "a" : "i") + VERB;
     if (words.has(stem) && reader.reads(at, "OV")) out.push(stem);

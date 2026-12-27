@@ -14,7 +14,7 @@ abbreviations in capitals. Cyrillic to Latin and the key of `normalize` do not c
 
 ### Added
 
-- **186 roots of scientific terms** (`evaluation/terms-2026-12/families.tsv`), which the
+- **200 roots of scientific terms** (`evaluation/terms-2026-12/families.tsv`), which the
   library finds inside a word too. The Latin alphabet of 1995 does not show the `ц`, the
   `ь` or the `э` of such a word, and until now the table had to have its stem. Now
   `intraserebral` → `интрацеребрал` (was `интрасеребрал`), `kontrasepsiya` →
@@ -22,12 +22,13 @@ abbreviations in capitals. Cyrillic to Latin and the key of `normalize` do not c
   `тонзиллектомия`), `multivitamin` → `мультивитамин` (was `мултивитамин`). Both spellings
   of a term give the same: `pielonefrit` and `piyelonefrit` → `пиелонефрит`. Words that
   only look like a term stay as they were: `sitora` → `ситора`, `sirka` → `сирка`,
-  `refleksiya` → `рефлексия`. Ten terms that no root writes are stems of the table
-  (`niatsin` → `ниацин`).
+  `refleksiya` → `рефлексия`. So do words that look like one with their suffix:
+  `sirkadan` → `сиркадан`, `jamisini` → `жамисини`, `tirkalsinmi` → `тиркалсинми`.
+  14 terms that no root writes are stems of the table (`niatsin` → `ниацин`).
 - **`stems` and `is_form` read the wish of a verb:** `borgim`, `koʻrgingiz`, `uxlagisi`
-  (as in `uxlagisi keldi`), also after a letter that changes: `chiqqim` of `chiqmoq`,
-  `tekkim` of `tegmoq`. Only a verb has it: `borgim` is a form of `bormoq` and not of
-  `bor`, and `kitobgim` is a form of nothing.
+  (as in `uxlagisi keldi`), with the consonant that the rules of 1995 ask for: `ekkim` of
+  `ekmoq`, `chiqqim` of `chiqmoq`, `teggim` of `tegmoq`. Only a verb has it: `borgim` is a
+  form of `bormoq` and not of `bor`, and `kitobgim` is a form of nothing.
 - **More of what closes a form:** `borsamikan`, `borganmikin`, `borgandirsan`,
   `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`, `ertagayoq` (of `ertaga`;
   before only of `erta`), and after a few pronouns `kimdirga`, `nimadirni`,
@@ -53,17 +54,18 @@ abbreviations in capitals. Cyrillic to Latin and the key of `normalize` do not c
   `кетса` for `кеца`, as versions before 0.16.0 wrote them. It also knows the roots of terms:
   `сервикал` → `цервикал`. Words that are right with a `ц` have no suggestion: `лицей`,
   `концерт`, `меценат`. Python only.
-- **51 words of lex.uz that were written as lex.uz writes them are not now,** 269 times
+- **55 words of lex.uz that were written as lex.uz writes them are not now,** 285 times
   in 31.4 million words. lex.uz has these terms without the `ц`, the `ь` or the `э` of
   the root: `valgus` → `вальгус` (lex.uz: `валгус`), `servikal` → `цервикал`
-  (`сервикал`), `laringektomiya` → `ларингэктомия` (`ларингектомия`). 120 others (423
-  times) are right now, so 12,670 words differ in all; with 0.16.0 it was 12,824.
+  (`сервикал`), `laringektomiya` → `ларингэктомия` (`ларингектомия`), or without another
+  letter: `absess` → `абсцесс` (`абцесс`). 124 others (447 times) are right now, so 12,662
+  of the 31.4 million differ in all; with 0.16.0 it was 12,824.
 - Abbreviations in capitals, 349,909 of them in lex.uz: from Latin to Cyrillic 2,347
   differ (2,980 before). From Cyrillic to Latin it is 324, as before.
 - A few nouns in `-gi` with a possessive are now forms of a verb too, if your list has
   it: `bildirgisi` of `bildirgi`, as before, and of `bildirmoq`; `yangisi` of `yangi` and
   of `yanmoq`.
-- The table has 1,880 stems (1,874 before). `lexicon.js` is 74 KB, 23 KB compressed (64
+- The table has 1,883 stems (1,874 before). `lexicon.js` is 76 KB, 24 KB compressed (64
   and 20 before). Latin to Cyrillic takes some 15 % longer with the roots.
 - The README said that 0.16.0 writes 104,620 of the 105,832 forms of lex.uz as they are
   there. It is 104,622 (98.86 %). 0.17.0 writes 104,692 (98.92 %).

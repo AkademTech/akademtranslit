@@ -1,12 +1,15 @@
 # Scientific terms, December 2026
 
 What the Latin → Cyrillic table knows about scientific and medical terms since
-0.17.0. Three files:
+0.17.0. Four files:
 
-- `families.tsv`, 186 roots (`sito-` цито-, `-feksiya` -фекция, `miel-` миел-),
+- `families.tsv`, 200 roots (`sito-` цито-, `-feksiya` -фекция, `miel-` миел-),
   which the library finds **inside a word too**;
-- `stems.tsv`, 10 terms that no root writes (`niatsin` ниацин);
-- `terms.tsv`, 462 terms with their Cyrillic, to measure the two with.
+- `stems.tsv`, 14 terms that no root writes (`niatsin` ниацин);
+- `terms.tsv`, 462 terms with their Cyrillic, to measure the two with;
+- `borders.tsv`, 154 words and terms where a word and its suffix meet as the
+  letters of a root do (`sirkadan` сиркадан, `gentamisini` гентамицини), for the
+  tests.
 
 The 1995 Latin alphabet writes `ц` as `s` at the beginning of a word and after a
 consonant, and does not write `ь` at all. The rules cannot tell `sitokin`
@@ -46,7 +49,8 @@ no capturing groups. `~` in `after` is the suffixes of
 
 `stems.tsv` has the columns of `evaluation/loanwords-2026-12/stems.tsv`: `stem`,
 `cyrl`, and `cyrl_suffix` where it is another before a suffix. `terms.tsv` has
-`latn` and `cyrl`.
+`latn` and `cyrl`; `borders.tsv` these and `kind`: `word`, which no root may
+touch, or `term`, which a root writes.
 
 Three rows of `stems.tsv` take the place of a loanword that has a `ь` too many:
 артралгия, цервикалгия and торакалгия were артральгия, цервикальгия and
@@ -68,6 +72,25 @@ out otherwise.
   пиелонефрит.
 - **Only from Latin to Cyrillic.** The Latin of a Cyrillic word is as before.
 
+## Where a word and its suffix meet
+
+A word and its suffix can have the letters of a root between them: `sirka` + `dan`
+has `sirkad-` (`sirkadian` циркадиан), `jami` + `si` + `ni` has `-misin`
+(`gentamisin` гентамицин), `tirkal` + `sin` + `mi` has `kalsi-` (`kalsitonin`
+кальцитонин). A root must not be found there, and must not come or go because of a
+suffix. Each root was cut in two at every letter, and each cut was tried with the
+suffixes that `akademtranslit.forms` knows, of a noun and of a verb. Where the two
+sides can be a word and a suffix, the condition is on what tells them apart, and
+not on the words that were found:
+
+- what follows, if that is enough: `kals-` is кальц- before `itonin`, `inoz`, `ium`,
+  and not before `in` + `mi`;
+- what stands before, if the rest is the same: `-misini` is -мицини after `genta-`,
+  `strepto-`, `eritro-` and the fronts of other antibiotics, and nowhere else.
+
+A new antibiotic whose front is not in the list is written with `ц` in every form
+but the ones with `i` after it.
+
 ## What is left alone
 
 | Words | Why |
@@ -76,7 +99,8 @@ out otherwise.
 | `refleksiya`, `fleksiya`, `apopleksiya`, `gipoksiya`, `ataksiya`, `anafilaksiya` | `-ксия`, not `-кция` |
 | `epilepsiya`, `biopsiya`, `sepsis`, `aseptik`, `antiseptik` | `-псия`, `септ-` |
 | `kesiklik`, `toʻsiqlik`, `toksiklik` | `-sik` + `-lik`, not `sikl-` |
-| `valvala`, `algol`, `sulton`, `kultepa` | no `ь` |
+| `sirkadan`, `jamisini`, `nemising`, `taglisida`, `tirkalsinmi`, `kesiklida` | a word and its suffix |
+| `valvala`, `algol`, `sulton`, `kultepa`, `bepulsa`, `valga` | no `ь` |
 | `endo-`, `-ekt-` in general | `э` after a consonant is only in the roots listed: `fonendoskop` is фонендоскоп |
 
 ## Measure
@@ -87,12 +111,14 @@ out otherwise.
 
 The terms were known while the roots were chosen, so this is a check and not an
 estimate for new terms. On 591 other terms, chosen beforehand and not looked at
-until the roots were ready, it was 424 before and 544 after (92 %).
+until the roots were ready, it was 424 before and 544 after (92 %). With the roots
+as they are now it is 550.
 
-On the lex.uz pairs, 114 word forms are newly right and 51 now differ from
-lex.uz. In all 51 lex.uz writes a term without its `ь`, `ц` or `э`: валгус
-beside вальгус, гидросефалия, ацеталдегид, аппендектомия. The library writes
-вальгус, гидроцефалия, ацетальдегид, аппендэктомия.
+On the lex.uz pairs, 124 word forms are right in 0.17.0 that were not in 0.16.0, and
+55 now differ from lex.uz. In all 55 lex.uz writes a term otherwise, most of them
+without its `ь`, `ц` or `э`: валгус beside вальгус, гидросефалия, ацеталдегид,
+аппендектомия, абцесс. The library writes вальгус, гидроцефалия, ацетальдегид,
+аппендэктомия, абсцесс.
 
 ## License
 

@@ -200,11 +200,11 @@ module imports it. `tests/test_privacy.py` pins both.
   for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
   The defective verb (0.15.0) has states of its own too, `EM` and those it leads
   to, since `emoq` has five forms and no others. The wish (`borgim`, 0.17.0) is
-  `WG`, which only a possessive leaves; `_verb` starts it from `WI`, but not after
-  `g` or `gʻ`, whose stems change (`tekkim` of `tegmoq`): `_stems_at` finds those by
-  the double letter. `_spelt` looks for a
-  capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
-  abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
+  `WG`, which only a possessive leaves; `_verb` starts it from `WI`. Its `G` is that of
+  every other suffix: `k` after `k`, `q` after `q`, and `g` after anything else, `g` and
+  `gʻ` too (`teggim`). `_spelt` looks for a capital `K` or `Q` before the capitals of a
+  word go: with a small `g` after it, an abbreviation ends there, and `-ga` may stand
+  for `-ka` and `-qa`.
   `_not_taken` (0.16.0) gives the suffixes of `DERIVED` that a noun does not take as
   they are written: `-lik` if the list has the word in `-liq` and not in `-lik`, `-li`
   after `ll`, and `-li` after the `-moq` of a verb, where `MOQ_NOUNS` are the nouns
@@ -540,7 +540,13 @@ stems:
   words have one, and tries the families only there; Python's `re` compares
   each branch of an alternation with every character, so the roots are grouped
   by their first letter. Without the two steps a word took ten times as long.
-  The ten terms of `stems.tsv` there are entries, last in step 10.
+  The 14 terms of `stems.tsv` there are entries, last in step 10.
+  A root must not lie across the border of a word and its suffix (`sirka` + `dan`,
+  `nemis` + `ing`, `kanal` + `gina`), nor come or go with a suffix. A condition is
+  therefore about what tells the two apart, and not about the words that were
+  found: `-misin` is `-мицин` before anything but an `i`, and before an `i`
+  (`gentamisini`, but `jamisini`) only after the front of an antibiotic's name.
+  `borders.tsv` there has the words and terms that the tests ask.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its

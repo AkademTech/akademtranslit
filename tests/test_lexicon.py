@@ -562,7 +562,7 @@ def test_stems_that_take_suffixes_only(latin, cyrillic):
 
 def test_every_entry_is_consistent_and_long_enough():
     table = builtin()
-    assert len(table) == 1880
+    assert len(table) == 1883
     assert table.source == (
         "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12"
     )
@@ -584,9 +584,9 @@ def test_every_entry_is_consistent_and_long_enough():
     assert set(not_1995) <= {row.rstrip("+") for row in rows}
     assert {"budjet", "apellatsiya", "kostum", "batalon", "klient"} <= set(not_1995)
     # 35 before 0.15.0: the misspelt ones, and the double ц (pitssa and pitsseriya
-    # for pitsa). 10 more misspelt ones in 0.16.0. bakteremiya, diseksiya and
-    # selofan in 0.17.0.
-    assert len(not_1995) == 35 + 31 + 2 + 10 + 3
+    # for pitsa). 10 more misspelt ones in 0.16.0. absess, bakteremiya, diseksiya
+    # and selofan in 0.17.0.
+    assert len(not_1995) == 35 + 31 + 2 + 10 + 4
     # puls and serebro are medical stems (0.4.1); pult and senti, the review (0.5.0).
     assert {stem for stem, *_, only in table.items() if only} == {
         "albumin", "mev", "multi", "puls", "pult", "seld", "senti", "sentr", "serebro", "sex", "sirk", "uns",

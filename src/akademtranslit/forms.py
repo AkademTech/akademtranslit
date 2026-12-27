@@ -25,13 +25,14 @@ since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
 ``topvordi``, nor ``oʻqiolmadi``; since 0.14.0 the plural of address too
 (``yozasizlar``, ``yozdingizlar``), and since 0.15.0 the defective verb
 (``edi``, ``ekan``, ``emish``, ``emas``, ``esa``, with their persons) as forms
-of ``emoq``; since 0.17.0 the wish (``borgim``, ``chiqqisi``, ``tekkim`` of
-``tegmoq``), which only a verb has, and more of what closes a form
+of ``emoq``; since 0.17.0 the wish (``borgim``, ``chiqqisi``, ``teggim``),
+which only a verb has, and more of what closes a form
 (``borsamikan``, ``borgandirsan``, ``yozganmishsan``, ``borgachgina``,
 ``ketsaydikan``, ``kimdirga``). The imperative without a suffix is not read:
 ``yoz`` is also the summer, and ``yozma`` mostly an adjective. Nor is a misspelt
 form, so that a word can be checked: not ``yozayapman`` for ``yozyapman``, nor
-``boʻlsada`` for ``boʻlsa-da``, nor ``chiqgim`` for ``chiqqim``.
+``boʻlsada`` for ``boʻlsa-da``, nor ``chiqgim`` for ``chiqqim``, nor ``tekkim``
+for ``teggim``.
 
 With ``derived=True`` also those that make a new word (``aql`` -> ``aqlli``,
 ``bogʻ`` -> ``bogʻdor``). They follow a misspelt word as easily as a right one
@@ -522,10 +523,6 @@ def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
     stem = head + _VERB
     if stem in words and stem not in NOUNS_IN_MOQ and _verb(reader, head, at):
         yield stem
-    if last in "kq" and reader.word.startswith(last, at):  # tekkim, soqqim: of tegmoq, sogʻmoq (0.17.0)
-        stem = head[:-1] + ("g" if last == "k" else "g" + _TURNED) + _VERB
-        if stem in words and reader.reads(at, "WI"):
-            yield stem
     if reader.word.startswith("v", at) and last in "ou":  # saylovchi, oʻquvchi
         stem = head[:-1] + ("a" if last == "o" else "i") + _VERB
         if stem in words and reader.reads(at, "OV"):
@@ -598,7 +595,7 @@ def _verb(reader: _Reader, head: str, at: int) -> bool:
     for state in CAUSATIVES.get(head, ()):
         if reader.reads(at, state):
             return True
-    if not head.endswith(("g", "g" + _TURNED)) and reader.reads(at, "WI"):  # borgim
+    if reader.reads(at, "WI"):  # borgim, chiqqim, teggim
         return True
     # Without the memory: a verb in -k takes -ib as it is (chiqib).
     return reader.follows(at, "V")

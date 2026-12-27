@@ -5,7 +5,7 @@
 //    (intraserebral интрацеребрал, reinfeksiya реинфекция, mielit миелит,
 //    appendektomiya аппендэктомия, multivitamin мультивитамин), the fifth
 //    argument of Lexicon.
-// B. The wish of a verb and more of what closes a form (borgim, tekkim,
+// B. The wish of a verb and more of what closes a form (borgim, teggim,
 //    borsamikan, kimdirga): the forms fixture. More of т + с (ketsaydinglar
 //    кетсайдинглар, tijoratsaroy тижоратсарой), and kunitsa, ostritsa,
 //    indometatsin with ц.
@@ -116,6 +116,46 @@ test("A: both spellings, with suffixes too", () => {
     }
   }
   assert.equal(cyrillic("sitokinlarning, Mielitda, VALVULITNI"), "цитокинларнинг, Миелитда, ВАЛЬВУЛИТНИ");
+});
+
+test("A: where a word and its suffix meet", () => {
+  const borders = rows("borders.tsv");
+  assert.equal(borders.length, 154);
+  for (const change of [(s) => s, (s) => s[0].toUpperCase() + s.slice(1), (s) => s.toUpperCase()]) {
+    assert.deepEqual(borders.filter(([latin, cyrl]) => cyrillic(change(latin)) !== change(cyrl)), []);
+  }
+});
+
+test("A: a suffix changes nothing before it", () => {
+  const suffixes = [
+    ["lar", "лар"], ["i", "и"], ["ini", "ини"], ["ining", "ининг"], ["im", "им"], ["ingiz", "ингиз"], ["larimizdan", "ларимиздан"],
+    ["li", "ли"], ["lik", "лик"], ["siz", "сиз"], ["chi", "чи"], ["cha", "ча"], ["dagi", "даги"], ["niki", "ники"], ["dir", "дир"],
+    ["mi", "ми"], ["roq", "роқ"], ["ga", "га"],
+  ];
+  const words = [
+    // terms
+    ["gentamisin", "гентамицин"], ["eritromisin", "эритромицин"], ["penisillin", "пенициллин"], ["doksisiklin", "доксициклин"],
+    ["gliserin", "глицерин"], ["glisin", "глицин"], ["leysin", "лейцин"], ["antasid", "антацид"], ["fungisid", "фунгицид"],
+    ["sianid", "цианид"], ["kalsitonin", "кальцитонин"], ["bulbar", "бульбар"], ["pnevmoimpuls", "пневмоимпульс"], ["silfon", "сильфон"],
+    ["nutrient", "нутриент"], ["multik", "мультик"], ["absess", "абсцесс"], ["insiziv", "инцизив"],
+    // words that end as a root begins
+    ["nemis", "немис"], ["kesik", "кесик"], ["kanal", "канал"], ["usul", "усул"], ["qabul", "қабул"], ["laplasian", "лапласиан"],
+    ["marketpleys", "маркетплейс"], ["haykal", "ҳайкал"], ["bepul", "бепул"], ["asos", "асос"], ["raqam", "рақам"],
+  ];
+  for (const [latin, cyrl] of words) {
+    for (const [suffix, written] of suffixes) assert.equal(cyrillic(latin + suffix), cyrl + written);
+  }
+  const ofVerbs = [
+    ["sin", "син"], ["sinmi", "синми"], ["sinlarki", "синларки"], ["sa", "са"], ["sami", "сами"], ["san", "сан"], ["ib", "иб"],
+    ["ish", "иш"], ["ishidan", "ишидан"], ["magan", "маган"],
+  ];
+  const verbs = [
+    ["tirkal", "тиркал"], ["tikal", "тикал"], ["isit", "исит"], ["kesil", "кесил"], ["sanal", "санал"], ["yoʻqol", "йўқол"],
+  ];
+  for (const [latin, cyrl] of verbs) {
+    for (const [suffix, written] of ofVerbs) assert.equal(cyrillic(latin + suffix), cyrl + written);
+  }
+  assert.equal(cyrillic("multik, multiklarda, multikultural, multikomponent"), "мультик, мультикларда, мультикультурал, мультикомпонент");
 });
 
 test("A: only from Latin to Cyrillic, and only with the table", () => {
@@ -235,7 +275,10 @@ test("B: linear time of t + s", async () => {
 test("B: the wish of a verb", () => {
   const words = new Set(["bor", "bormoq", "ekmoq", "egmoq", "bildirgi", "bilmoq", "yangi", "yanmoq"]);
   assert.deepEqual(stems("borgim", words), ["bormoq"]);
-  assert.deepEqual(stems("Экким", words), ["ekmoq", "egmoq"]);
+  // The rules of 1995, § 37: k after k, q after q, and g after anything else, g and gʻ too.
+  assert.deepEqual(stems("Экким", words), ["ekmoq"]);
+  assert.deepEqual(stems("Эггим", words), ["egmoq"]);
+  assert.ok(isForm("йиғгиси", "yigʻmoq") && isForm("yigʻgisi", "yigʻmoq") && !isForm("yiqqisi", "yigʻmoq"));
   assert.deepEqual(stems("yangisi", words), ["yangi", "yanmoq"]);
   assert.deepEqual(stems("bildirgisi", words), ["bildirgi", "bilmoq"]);
   assert.ok(isForm("БОРГИНГИЗ", "bormoq") && isForm("uxlagisi", "ухламоқ"));
