@@ -205,6 +205,10 @@ export async function cpuTime(run) {
   return (user + system) / 1000;
 }
 
+/** How long linear() waits before each new measure, in milliseconds. */
+const PAUSES = [500, 1_000, 2_000, 4_000, 8_000];
+const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
 /**
  * ``run(make(2 * size))`` takes at most 24 times as long as
  * ``run(make(size / 4))`` (0.13.0): tests/timing.py, which says why a ratio
@@ -212,13 +216,24 @@ export async function cpuTime(run) {
  * Here the garbage collector cannot be kept out of it.
  * A ratio of short times fails nothing (0.17.0): the work is repeated, for both
  * sizes as many times, until the shorter takes more than 20 ms.
- * ``make`` is not timed; ``run`` may be async.
+ * Where the ratio is still too large, the measure is taken again after 0.5, 1,
+ * 2, 4 and 8 seconds, for 20 seconds in all, and the shortest time of each size
+ * over all of that counts (0.17.1): a machine can be slow for seconds on end.
+ * ``make`` is not timed; ``run`` may be async. The last argument is for the tests
+ * of this function: the time of a run, the clock that the wait is counted by, and
+ * the wait, all in milliseconds.
  */
-export async function linear(make, run, size, name = "") {
+export async function linear(
+  make,
+  run,
+  size,
+  name = "",
+  { clock = cpuTime, now = () => performance.now(), wait = sleep, pauses = PAUSES } = {},
+) {
   const sizes = [Math.floor(size / 4), 2 * size];
   const inputs = sizes.map((n) => make(n));
   const time = (given, times) =>
-    cpuTime(async () => {
+    clock(async () => {
       for (let i = 0; i < times; i++) await run(given);
     });
   let best = [Infinity, Infinity];
@@ -229,9 +244,20 @@ export async function linear(make, run, size, name = "") {
   let times = 1;
   while ((await time(inputs[0], times)) <= 20) times *= 2;
   best = [Infinity, Infinity];
-  for (let turn = 1; turn <= 3; turn++) {
-    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await time(given, times));
-    if (best[1] <= 24 * best[0]) return;
+  const start = now();
+  let took = 0;
+  for (const pause of [0, ...pauses]) {
+    if (pause > 0) {
+      // The next measure takes about as long as the last one.
+      if (now() - start + pause + took > 20_000) break;
+      await wait(pause);
+    }
+    const began = now();
+    for (let turn = 1; turn <= 3; turn++) {
+      for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await time(given, times));
+      if (best[1] <= 24 * best[0]) return;
+    }
+    took = now() - began;
   }
   throw new Error(
     `${name} ${times} times, size ${sizes[0]}: ${best[0].toFixed(1)} ms; size ${sizes[1]}: ${best[1].toFixed(1)} ms`,

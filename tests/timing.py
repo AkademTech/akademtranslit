@@ -17,6 +17,13 @@ one measure, for both sizes as many times, until the shorter of the two takes
 more than 20 ms, and the ratio of those is what counts. Quadratic work is 64
 times as long there too.
 
+A machine can be slow for some seconds on end, and all of those runs lie within
+them. So where the ratio is still too large, the measure waits and is taken
+again, after 0.5, 1, 2, 4 and 8 seconds, for 20 seconds in all (0.17.1). The
+shortest time of each size over all of that counts: what slows a machine only
+adds time. Work that is linear passes when the machine is itself once, and
+quadratic work never does. Only a test that is about to fail waits.
+
 The garbage collector is off meanwhile. It looks through all that the process
 holds, the other tests' data too, and does so more often for a long text than for
 a short one: with it a text twice as long took up to 4.4 times as long in
@@ -36,9 +43,15 @@ LIMIT = 24
 FLOOR = 0.001
 #: The shortest time whose ratio may fail a test, in seconds.
 SURE = 0.02
+#: How long to wait before each new measure, in seconds, and for how long in all.
+PAUSES = (0.5, 1, 2, 4, 8)
+IN_ALL = 20
 
 #: The processor's clock of Windows moves in steps of 16 ms.
 _clock = time.perf_counter if sys.platform == "win32" else time.process_time
+#: The wait, and the clock it is counted by: a test of this file has its own.
+_wait = time.sleep
+_now = time.monotonic
 
 
 def _time(run, given, times: int) -> float:
@@ -66,11 +79,20 @@ def linear(make, run, size: int) -> None:
         while _time(run, inputs[0], times) <= SURE:
             times *= 2
         best = [float("inf"), float("inf")]
-        for _ in range(3):
-            for n, given in enumerate(inputs):
-                best[n] = min(best[n], _time(run, given, times))
-            if best[1] <= LIMIT * best[0]:
-                return
+        start, took = _now(), 0.0
+        for pause in (0, *PAUSES):
+            if pause:
+                # The next measure takes about as long as the last one.
+                if _now() - start + pause + took > IN_ALL:
+                    break
+                _wait(pause)
+            began = _now()
+            for _ in range(3):
+                for n, given in enumerate(inputs):
+                    best[n] = min(best[n], _time(run, given, times))
+                if best[1] <= LIMIT * best[0]:
+                    return
+            took = _now() - began
     finally:
         if collects:
             gc.enable()

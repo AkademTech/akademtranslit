@@ -1,6 +1,6 @@
 """Changes in 0.15.0.
 
-A. Names of places and of people: ``tables.KNOWN_NAMES``, the 100 of
+A. Names of places and of people: ``tables.KNOWN_NAMES``, the 100 (101 since 0.17.1) of
    ``evaluation/names-2026-12/names.tsv`` (``Irkutsk`` Иркутск, ``Nyu-York``
    Нью-Йорк, ``Nobel`` Нобель), ten of them since 0.16.0 (``Vatson`` Ватсон).
    A name is found whole, alone or with Uzbek suffixes, by ``convert`` with its
@@ -63,7 +63,7 @@ def test_the_list_is_the_file():
     lines = NAMES_FILE.read_bytes().decode("utf-8").splitlines()
     assert lines[1].split("\t") == ["latin_1995", "cyrillic", "kind", "case"]
     rows = [line.split("\t") for line in lines[2:]]
-    assert len(rows) == 100 and rows == sorted(rows)
+    assert len(rows) == 101 and rows == sorted(rows)  # 100 until 0.17.1: Sokol
     assert {(row[2], row[3]) for row in rows} == {
         ("place", "any"), ("place", "capital"), ("person", "any"), ("person", "capital"), ("first-name", "capital"),
     }
@@ -71,7 +71,7 @@ def test_the_list_is_the_file():
     assert in_table == {
         (latin.lower(), cyrillic.lower()) if case == "any" else (latin, cyrillic) for latin, cyrillic, _, case in rows
     }
-    assert len(KNOWN_NAMES) == 100 and builtin().names == PROPER_NAMES + KNOWN_NAMES
+    assert len(KNOWN_NAMES) == 101 and builtin().names == PROPER_NAMES + KNOWN_NAMES
     # The ь that ends a name goes before a suffix.
     assert all((len(name) == 3) == name[1].endswith("ь") for name in KNOWN_NAMES)
 

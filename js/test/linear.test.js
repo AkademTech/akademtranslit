@@ -259,5 +259,6 @@ test("0.13.0: the measure of time tells quadratic work", async () => {
     return sum;
   };
   await linear((n) => n, work(() => 100), 40_000);
-  await assert.rejects(linear((n) => n, work((n) => n), 6_000), / ms; size 12000: /);
+  // Without the waits of 0.17.1: they would only make this longer.
+  await assert.rejects(linear((n) => n, work((n) => n), 6_000, "", { pauses: [] }), / ms; size 12000: /);
 });

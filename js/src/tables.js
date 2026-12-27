@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.11";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.12";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -165,6 +165,7 @@ export const LATIN_VOWELS = freeze(new Set("aeiouö"));
 export const TS_LOANWORD_STEMS = freeze([
   "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
   "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
+  "stupits",
 ]);
 
 // --- the 2026 reform ---------------------------------------------------------
@@ -397,6 +398,7 @@ export const KNOWN_NAMES = freeze(
     ["Bratsk", "Братск"], ["Bratskiy", "Братский"], ["Getsbi", "Гэтсби"], ["Massachusets", "Массачусетс"],
     ["Massachusetts", "Массачусетс"], ["Portsmut", "Портсмут"], ["Robertson", "Робертсон"], ["Uotson", "Уотсон"],
     ["Vatson", "Ватсон"],
+    ["Sokol", "Сокол"],
     ["Adolf", "Адольф"], ["Albert", "Альберт"], ["Alfred", "Альфред"], ["Betsi", "Бетси"],
     ["Daniel", "Даниэль", "Даниэл"], ["Elvira", "Эльвира"], ["Elza", "Эльза"], ["Gabriel", "Габриэль", "Габриэл"],
     ["Rudolf", "Рудольф"], ["Valter", "Вальтер"], ["Vilgelm", "Вильгельм"],

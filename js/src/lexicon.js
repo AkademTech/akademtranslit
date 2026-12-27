@@ -27,7 +27,7 @@
 import { Lexicon } from "./rules.js";
 import { KNOWN_NAMES } from "./tables.js";
 
-/** The table made from lex.uz, the medical stems, the review, the loanwords and the terms (1883 stems). */
+/** The table made from lex.uz, the medical stems, the review, the loanwords and the terms (1960 stems). */
 export const lexicon = new Lexicon(
   `\
 abduksiya абдукция
@@ -86,7 +86,6 @@ albinizm альбинизм
 albinos альбинос
 albit+ альбит
 albom альбом
-albumin+ альбумин
 albuminat альбуминат
 albuminuriya альбуминурия
 aldegid альдегид
@@ -118,6 +117,8 @@ ampervoltmetr ампервольтметр
 analget анальгет
 analgin анальгин
 analgiya анальгия
+analis+ анализ
+analisator анализатор
 andezibazalt андезибазальт
 anensefaliya анэнцефалия
 anoftalm анофтальм
@@ -196,6 +197,7 @@ belorus белорусь белорус
 belveder бельведер
 belyo бельё
 bemol+ бемоль бемол
+bensin бензин
 benzaldegid бензальдегид
 benzolsulfonat бензолсульфонат
 beshamel бешамель бешамел
@@ -253,13 +255,19 @@ degelmintizatsiya дегельминтизация
 dekalkomaniya декалькомания
 dekalsinatsiya декальцинация
 dekolte декольте
+dekompositsi декомпозици
 dekonstruksiya деконструкция
 delfin дельфин
 delta дельта
 deltametrin дельтаметрин
 deltaplan дельтаплан
 demensiya деменция
+deposit депозит
+dermatomiosit дерматомиозит
+desinfeksi дезинфекци
+desinfektsi дезинфекци
 deskripsiya дескрипция
+desodorant дезодорант
 desorbsiya десорбция
 destruksiya деструкция
 detsad детсад
@@ -276,6 +284,7 @@ dezinfeksiyalangan дезинфекцияланган
 dezinfeksiyalov дезинфекциялов
 dezinseksiya дезинсекция
 diafilm диафильм
+diagnos+ диагноз
 dibrometil дибромэтил
 dibromtetraftoretan дибромтетрафторэтан
 dieta+ диета
@@ -296,10 +305,12 @@ diksiya дикция
 dipol+ диполь дипол
 direksiya дирекция
 dirijor дирижёр
+disayn дизайн
 diseksiya диссекция
 disfunksional дисфункционал
 disfunksiya дисфункция
 disol дисоль дисол
+dispositsi диспозици
 disproporsional диспропорционал
 disproporsiya диспропорция
 disseksiya диссекция
@@ -325,6 +336,7 @@ dopolnitelno дополнительно
 dopolnitelnogo дополнительного
 dopuskayetsya допускается
 doshkolnogo дошкольного
+dosimetr дозиметр
 dosye досье
 drel дрель дрел
 drob дробь дроб
@@ -342,6 +354,9 @@ edelveys эдельвейс
 efiroaldegid эфироальдегид
 ekoaksiya экоакция
 ekokultura экокультура
+eksamen экзамен
+ekspertisa экспертиза
+ekspositsi экспозици
 ekssentrik эксцентрик
 ekssentrisitet эксцентриситет
 ekssess эксцесс
@@ -409,6 +424,7 @@ falsifikator фальсификатор
 falsifikatsiya фальсификация
 falsovka фальцовка
 falstart фальстарт
+fantasiya фантазия
 fassial фасциал
 fassikulyatsiya фасцикуляция
 fassiya фасция
@@ -431,6 +447,8 @@ filtratsiya фильтрация
 filtrlangan фильтрланган
 filtrlov фильтрлов
 filyer фильер
+fisik физик
+fisiolog физиолог
 fizkultura физкультура
 flanel фланель фланел
 flanes фланец
@@ -525,9 +543,12 @@ gilotina гильотина
 gilyotina гильотина
 gilza гильза
 gilzoteka гильзотека
+gimnasiya гимназия
 giperaldosteronizm гиперальдостеронизм
 giperalgeziya гиперальгезия
 giperfunksiya гиперфункция
+gipnos+ гипноз
+gipotesa гипотеза
 gisterektomiya гистерэктомия
 glagolitsa глаголица
 glemping глэмпинг
@@ -582,6 +603,8 @@ inflatsion инфляцион
 inflatsiya инфляция
 ingredient ингредиент
 injeksiya инжекция
+inkvisi инквизи
+inosit инозит
 insident инцидент
 inspeksi инспекци
 inspeksion инспекцион
@@ -683,6 +706,7 @@ karusel карусель карусел
 karyer карьер
 karyera карьера
 karyeraviy карьеравий
+kasino казино
 kastanyet кастаньет
 kastryulka кастрюлька
 katapulta катапульта
@@ -740,6 +764,8 @@ kompetensiyaviy компетенциявий
 kompetentnost компетентность компетентност
 komplaens комплаенс
 kompleksiya комплекция
+komposit композит
+kompositsi композици
 kompyuter компьютер
 konfeksion конфекцион
 konferansye конферансье
@@ -825,6 +851,7 @@ krapivnitsa крапивница
 kremen кремень кремен
 kreml+ кремль кремл
 krendel крендель крендел
+krisis кризис
 krol+ кроль крол
 kronsirku кронцирку
 kronsirkul кронциркуль кронциркул
@@ -865,6 +892,7 @@ lichnost личность личност
 limfadenektomiya лимфаденэктомия
 limfangioleyomiomatoz лимфангиолейомиоматоз
 limfodisseksiya лимфодиссекция
+limusin лимузин
 lipofussin липофусцин
 liposaksiya липосакция
 lisenziya лицензия
@@ -882,6 +910,7 @@ losyon лосьон
 lyuminessensiya люминесценция
 lyuminessent люминесцент
 mademuazel мадемуазель мадемуазел
+magasin магазин
 magnitostriksiya магнитострикция
 makrel макрель макрел
 makroprudensial макропруденциал
@@ -928,6 +957,7 @@ meteostansiya метеостанция
 metiletilketon метилэтилкетон
 mev+ мэв
 meyotik мейотик
+meyoz мейоз
 mezalyans мезальянс
 mezomeriya мезомерия
 mgs мгц
@@ -955,6 +985,7 @@ mmol ммоль ммол
 mnojitel множитель множител
 model модель модел
 modelyer модельер
+modernisatsi модернизаци
 mojjevelnik можжевельник
 molbert мольберт
 molva мольва
@@ -963,6 +994,7 @@ monokl монокль монокл
 moral+ мораль морал
 motodeltaplan мотодельтаплан
 motokultivator мотокультиватор
+motosikl мотоцикл
 mozaitsizm мозаицизм
 moʻjiza мўъжиза
 moʻtabar мўътабар
@@ -997,6 +1029,7 @@ multispektral мультиспектрал
 multispiral мультиспирал
 multivibrator мультивибратор
 mundial мундиаль мундиал
+musey музей
 mustye мустье
 nachalnik начальник
 nachalnika начальника
@@ -1005,6 +1038,7 @@ nachalnikov начальников
 nanositsya наносится
 napravlyayetsya направляется
 napravlyayutsya направляются
+narkos+ наркоз
 narsissizm нарциссизм
 nastursiya настурция
 natsionalnaya национальная
@@ -1018,6 +1052,7 @@ neft нефть нефт
 nekrektomiya некрэктомия
 nekropol некрополь некропол
 nelma+ нельма
+nevros+ невроз
 niatsin ниацин
 nikel никель никел
 nimstansiya нимстанция
@@ -1074,12 +1109,14 @@ okun+ окунь окун
 olivye оливье
 omentektomiya оментэктомия
 opalessensiya опалесценция
+oppositsi оппозици
 opredelit определить определит
 opredelyayetsya определяется
 opsion опцион
 opsiya опция
 opunsiya опунция
 ordinares ординарец
+organisa организа
 organizasiya организация
 orientalist ориенталист
 orientatsion ориентацион
@@ -1122,6 +1159,7 @@ papye папье
 paraformaldegid параформальдегид
 paralel паралель паралел
 parashut парашют
+parasit паразит
 parol+ пароль парол
 parsellyatsiya парцелляция
 parsial парциал
@@ -1165,6 +1203,7 @@ pitsa+ пицца
 pitseriya пиццерия
 pitssa пицца
 pitsseriya пиццерия
+plasma+ плазма
 plebissit плебисцит
 plener пленэр
 pnevmonektomiya пневмонэктомия
@@ -1173,6 +1212,7 @@ podpis подпись подпис
 podstansiya подстанция
 podyezd подъезд
 podyomnik подъёмник
+poesiya поэзия
 pokazatel показатель показател
 polimeriya полимерия
 polioensefalit полиоэнцефалит
@@ -1191,6 +1231,9 @@ portlandsement портландцемент
 portsigar портсигар
 portye портье
 portyera портьера
+positiv позитив
+positron позитрон
+positsi позици
 postrezeksion пострезекцион
 postskriptum постскриптум
 postsovet постсовет
@@ -1221,6 +1264,9 @@ prekanseroz преканцероз
 premyer премьер
 premyera премьера
 prepodavatel преподаватель преподавател
+presentatsi презентаци
+president президент
+presidium президиум
 prevyu превью
 prezumpsiya презумпция
 prilagayutsya прилагаются
@@ -1245,6 +1291,7 @@ proeksiya проекция
 proekt проект
 professionalnogo профессионального
 professionalnoy профессиональной
+prognos+ прогноз
 propilenglikol пропиленгликоль пропиленгликол
 proporsional пропорционал
 proporsiya пропорция
@@ -1254,9 +1301,11 @@ prostatektomiya простатэктомия
 proteksionist протекционист
 proteksionizm протекционизм
 proteksiya протекция
+protes+ протез
 protuberanes протуберанец
 provinsial провинциал
 provinsiya провинция
+provisor провизор
 provoditsya проводится
 proyavitel проявитель проявител
 proyeksion проекцион
@@ -1336,6 +1385,7 @@ rekonsturksiya реконстуркция
 rekostruksiya рекострукция
 rektopeksiya ректопекция
 rekultivatsiya рекультивация
+rekvisit реквизит
 rels рельс
 relyef рельеф
 remen ремень ремен
@@ -1346,15 +1396,29 @@ rentgenendobiliar рентгенэндобилиар
 rentgenendovaskulyar рентгенэндоваскуляр
 reoensefalografiya реоэнцефалография
 rep+ рэп
+repositori репозитори
 reproduksion репродукцион
 reproduksiya репродукция
+reseksi резекци
 resept рецепт
+reserv резерв
+residensi резиденци
+resident резидент
+residentsi резиденци
+resina резина
+resist резист
+resolyutsi резолюци
+resonan резонан
+resonator резонатор
 restriksiya рестрикция
+resultat результат
 retensiya ретенция
 retraksiya ретракция
 retsepsiya рецепция
 revaksinatsiya ревакцинация
 revalvatsiya ревальвация
+revisi ревизи
+revisor ревизор
 revni рэвни
 revolver револьвер
 reyxskansler рейхсканцлер
@@ -1375,6 +1439,7 @@ ritsar рицарь рицар
 riturnel ритурнель ритурнел
 rogulka рогулька
 rol+ роль рол
+rosetka розетка
 rubilnik рубильник
 rubl рубль рубл
 rukavitsa рукавица
@@ -1533,6 +1598,7 @@ silindrov цилиндров
 silindrsimon цилиндрсимон
 silvin сильвин
 simpatektomiya симпатэктомия
+simposium симпозиум
 sinerariya цинерария
 sinizm цинизм
 sink цинк
@@ -1544,6 +1610,7 @@ sinkop синкоп
 sinkret синкрет
 sinniya цинния
 sinsitiy синцитий
+sintes+ синтез
 sinyor синьор
 sipermetrin циперметрин
 siprofloksatsin ципрофлоксацин
@@ -1617,6 +1684,7 @@ slesar слесарь слесар
 smalta смальта
 smesitel смеситель смесител
 sobol+ соболь собол
+sokol+ цоколь цокол
 solvatatsiya сольватация
 solvent сольвент
 sootvetstvenno соответственно
@@ -1704,7 +1772,9 @@ sultamitsillin сультамициллин
 sunami цунами
 superelita суперэлита
 superkompyuter суперкомпьютер
+superpositsi суперпозици
 supersulfat суперсульфат
+suppositori суппозитори
 surepitsa сурепица
 sutemizuv сутэмизув
 svetilnik светильник
@@ -1728,6 +1798,7 @@ tekstil текстиль текстил
 telefilm телефильм
 telekonferensiya телеконференция
 telesyomka телесъёмка
+televis телевиз
 telfer+ тельфер
 temporalektomiya темпоралэктомия
 tendensiya тенденция
@@ -1754,8 +1825,11 @@ traksion тракцион
 traksiya тракция
 transaksiya трансакция
 transduksiya трансдукция
+transistor транзистор
+transit транзит
 transkripsiya транскрипция
 translatsiya трансляция
+transpositsi транспозици
 transsendent трансцендент
 tranzaksion транзакцион
 tranzaksiya транзакция
@@ -1836,7 +1910,10 @@ videozapis видеозапись видеозапис
 viklyuchatel виключатель виключател
 vinyetka виньетка
 violonchel виолончель виолончел
+visa+ виза
+visit визит
 visseral висцерал
+visual визуал
 vitrektomiya витрэктомия
 viviseksiya вивисекция
 vixuxol вихухоль вихухол
@@ -1952,15 +2029,15 @@ zvenya звенья
     ...KNOWN_NAMES,
   ],
   [
-    ["(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"],
-    ["(?:(?<=[^bv]o)|(?<=trombo))", "sit", "(?=oz(?!or)|ar|ur|cha|simon|~)", "цит"],
-    ["(?:(?<=^o)|(?<=^ovo))", "sit", "(?=cha|~)", "цит"],
-    ["(?<=^peri)", "sit", "(?=~)", "цит"],
+    ["(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[dl]ipo)|(?<=[aioy])(?<![bpv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"],
+    ["(?:(?<=[a-z][a-z][ac-oq-uw-z]o)|(?<=^[bm]io)|(?<=[dl]ipo)|(?<=trombo))", "sit", "(?!et|iv|u(?!r)|o(?!z(?!or)))", "цит"],
+    ["(?:(?<=^oo)|(?<=^ovo)|(?<=amebo))", "sit", "(?!et|iv|u(?!r)|o(?!z(?!or)))", "цит"],
+    ["(?<=^peri)", "sit", "(?!et|iv|u(?!r)|o)", "цит"],
     ["(?<=trans)", "sit", "(?=oz)", "цит"],
     ["^", "sit", "(?=idin)", "цит"],
     ["^", "sitrul", "(?!l)", "цитрулл"],
     ["^", "sitr", "(?=[aiu])", "цитр"],
-    ["(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|$)", "цикл"],
+    ["(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|[b-df-hj-np-tv-z]|$)", "цикл"],
     ["(?:(?<=^re)|(?<=tra|ksi|ino|ige|eta|ime|klo|ava|ada|are))", "sikl", "(?=in)", "цикл"],
     ["(?:(?<=^)|(?<=[io]))", "siklik", "", "циклик"],
     ["", "siklovir", "", "цикловир"],
@@ -1983,15 +2060,15 @@ zvenya звенья
     ["(?<=til)", "sist", "(?=ein)", "цист"],
     ["^", "sist", "(?=it|in|ein|o[a-km-z]|ek|aden)", "цист"],
     ["", "kalt?semi", "(?=ya|k)", "кальциеми"],
-    ["", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"],
-    ["(?<=[aeo])", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"],
+    ["", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a|ir|ek)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"],
+    ["(?<=[aeo])(?<!^lapla)", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"],
     ["(?:(?<=anto|fiko|mero|talo|gemo|akto|arbo)|(?<=^pio|izo))", "sian", "(?=in)", "циан"],
     ["^", "eksentr", "", "эксцентр"],
     ["", "sentr", "(?!oq|ogʻ)", "центр"],
     ["", "sellyu", "", "целлю"],
     ["", "sello", "(?=bi|fan)", "целло"],
     ["^", "selom", "(?=ik)", "целом"],
-    ["^", "set", "(?=il(?![ai])|iriz|uks|rim)", "цет"],
+    ["^", "set", "(?=il(?![ai]|ov)|iriz|uks|rim)", "цет"],
     ["^", "seremon", "", "церемон"],
     ["^", "serkari", "", "церкари"],
     ["^", "ser", "(?=umen|ulo)", "цер"],
@@ -2004,8 +2081,8 @@ zvenya звенья
     ["(?<=[bmnpst]i)", "sillin", "", "циллин"],
     ["", "aset", "(?=il|on|aldeg|amin|amid)", "ацет"],
     ["(?<!q)", "asid", "(?=oz|ofil|emi|uri|ogen)", "ацид"],
-    ["(?<!n)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"],
-    ["(?:^|(?<=[dr]i|il)|(?<=oli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"],
+    ["(?<!n)(?<!olo)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"],
+    ["(?:^|(?<=[dr]i|il)|(?<=poli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"],
     ["(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))", "sid", "", "цид"],
     ["^", "suisid", "", "суицид"],
     ["^", "antasid", "", "антацид"],
@@ -2038,7 +2115,7 @@ zvenya звенья
     ["", "ssiatik", "", "сциатик"],
     ["", "dissiplin", "", "дисциплин"],
     ["(?:^|(?<=[aio]))", "s?sint", "(?=igr|ill)", "сцинт"],
-    ["^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i)))", "абсц"],
+    ["^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i(?!na))))", "абсц"],
     ["(?<=[flnrv]e)", "s?sens", "(?=iya)", "сценц"],
     ["(?<=[flnrv]e)", "ss", "(?=en[st]|ein)", "сц"],
     ["(?<=uore|mine)", "sent", "", "сцент"],
@@ -2121,7 +2198,7 @@ zvenya звенья
     ["^", "aldo", "(?=z[ai]|la)", "альдо"],
     ["^", "alfa", "(?=[a-z]{3})(?!vit|lar)", "альфа"],
     ["", "alveol", "", "альвеол"],
-    ["", "oftalm", "", "офтальм"],
+    ["(?<!^ort)", "oftalm", "", "офтальм"],
     ["", "pulm", "(?=on)", "пульм"],
     ["", "pulp", "(?=a(?![rxy])|it|ekt|o(?:s(?!h)|[tz]|vo))", "пульп"],
     ["", "pulver", "(?=iz)", "пульвер"],

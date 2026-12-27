@@ -65,7 +65,7 @@ import {
   resolveLexicon,
   romanNumeralSuffix,
   romanSeriesMember,
-  stemSuffixes,
+  stemEndings,
   technicalAbbreviation,
   uzbekAbbreviation,
   withoutSuffixMark,
@@ -259,15 +259,15 @@ function romanNumerals(piece, matches) {
 
 /**
  * True if ``rest``, what follows ``name``, the last word of a name, in a word
- * read in ``script``, is Uzbek suffixes (STEM_SUFFIXES): in lowercase, or in
- * capitals after a name in capitals; -ga is -ka after a k (0.15.0; see
- * __init__.py, _name_suffix; 0.8.0).
+ * read in ``script``, is Uzbek suffixes (STEM_ENDINGS; STEM_SUFFIXES until
+ * 0.17.1): in lowercase, or in capitals after a name in capitals; -ga is -ka
+ * after a k (0.15.0; see __init__.py, _name_suffix; 0.8.0).
  */
 function nameSuffix(name, rest, capitals, script) {
   if (!(isLowerText(rest) || (capitals && isUpperText(rest)))) return false;
   let lower = canonicalizeMarks(rest.toLowerCase());
   if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
-  return stemSuffixes((name.at(-1).toLowerCase() + lower).replaceAll("kka", "kga"), 1);
+  return stemEndings((name.at(-1).toLowerCase() + lower).replaceAll("kka", "kga"), 1);
 }
 
 /**

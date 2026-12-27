@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.17.1 — 2026-12-27
+
+Loanwords typed with `s` for `z` are written right in Cyrillic: `deposit` → `депозит`,
+`president` → `президент`. Only the name of a cell has `-цит`: `leykosit` → `лейкоцит`,
+but `opposit` → `оппосит`. A root is found before a particle and before a verb in `-la-`
+too.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.12`. Only the conversion from Latin to Cyrillic
+changes, in the words below. Cyrillic to Latin and the key of `normalize` do not change.
+
+### Added
+
+- **75 stems of loanwords with `s` for `z`** (`evaluation/misspellings-2026-12/`):
+  `deposit` → `депозит` (was `депоцит`), `positsiya` → `позиция`, `magasin` → `магазин`,
+  `visa` → `виза`, `reseksiya` → `резекция`. There is no rule: `resurs`, `visol`, `tasir`,
+  `hosil`, `vosita` and `musika` have an `s` of their own and stay. `sz.tsv` there has 155
+  words to check it with; 155 are right, and 46 were in 0.17.0.
+- `motosikl` → `мотоцикл` with every suffix (`motosikllar` was `мотосикллар`), `meyoz` →
+  `мейоз`, `stupitsa` → `ступица`, `sokol` → `цоколь` (the ground floor).
+- **`cyrillic_spelling`** gives `депозит` for `депосит`. It says nothing of `висит` and
+  `сокол`, which are words too. Python only.
+
+### Changed
+
+- **`-sit` is `-цит` in the names of cells only,** and in all of them: `leykosit`, `monosit`,
+  `oosit`, `podosit`. What tells them is the front of the word. `opposit`, `kosit`,
+  `rosit` and `tosit` have `с` again, as before 0.17.0.
+- **A root, a stem that takes suffixes only, and a name are found before a particle,
+  before a verb made with `-la-`, and before `-m` and `-ng` after a vowel:** `leykositku` →
+  `лейкоцитку` (was `лейкоситку`), `dietalab` → `диеталаб`, `sexmikan` → `цехмикан`,
+  `Irkutskku` → `Иркутскку`, `dietam` → `диетам` (was `диэтам`).
+- Of the places where a word and its suffix look like a root, five pairs are left of
+  12: `laplasianidor`, `ortoftalmi` and `tirkalsinidir` have `с` and no `ь` now.
+- **`sokol` in lowercase is `цоколь`,** and `Sokol` and `SOKOL` are the name, `Сокол`. In
+  lex.uz that makes five forms right (82 times) and one wrong, the abbreviation `СОКОЛ`
+  typed in lowercase (9 times). 104,696 of its 105,832 forms are written as they are
+  there (104,692 before), and 12,580 of 31.4 million words differ (12,662 before).
+- The table has 1,960 stems (1,883 before) and 101 names. `lexicon.js` is 78 KB, 25 KB
+  compressed.
+
+### Fixed
+
+- **`cyrillic_spelling` took quadratic time on a long word of `ц`:** 40,000 letters took 17
+  times as long as 5,000, and take 8 times as long now. Python only; the JavaScript
+  library had linear time. Latin to Cyrillic takes as long as in 0.17.0.
+- The tests of time no longer fail on a machine that is slow for some seconds: a ratio
+  that is too large is measured again after a wait.
+
+### Golden
+
+- **Golden diff 0.17.0 → 0.17.1, of 1441 inputs: 0.** None of the inputs has one of the
+  changed words. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
+
 ## 0.17.0 — 2026-12-27
 
 Scientific and medical terms are written right in Cyrillic, also those that are in no

@@ -1,13 +1,17 @@
 # Misspelt loanwords, December 2026
 
-`stems.tsv` lists 63 stems in the 1995 Latin alphabet with their Cyrillic. Of
-them, 41 are loanwords as they are often misspelt, where the letters still say
+`stems.tsv` lists 139 stems in the 1995 Latin alphabet with their Cyrillic. Of
+them, 117 are loanwords as they are often misspelt, where the letters still say
 which word is meant: `klient` for `kliyent` (клиент), `obekt` for `obyekt`
-(объект), `resept` for `retsept` (рецепт), and since 0.16.0 `reestr` for
-`reyestr` (реестр). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
+(объект), `resept` for `retsept` (рецепт), since 0.16.0 `reestr` for
+`reyestr` (реестр), and since 0.17.1 75 with `s` for `z`, `deposit` for `depozit`
+(депозит), and `motosikl` for `mototsikl` (мотоцикл). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
 `с`, not `ц`: `sportsmen` (спортсмен). It is the fifth source of the
 Latin → Cyrillic table: `tools/build_lexicon.py` reads it in its step 10, after
 `evaluation/loanwords-2026-12/`.
+
+`sz.tsv` is for the tests: 155 words, those with `s` for `z` and words that look
+like them.
 
 The rules read such a word by its letters, and an `e` after a vowel is `э` for
 them: `klient` gave клиэнт, `dieta` диэта. That is right in other words
@@ -31,6 +35,10 @@ the order of the letters. The columns are those of
 | `cyrl` | the Cyrillic of the word that is meant |
 | `cyrl_suffix` | its Cyrillic before a suffix, where it is another (here in no row) |
 
+`sz.tsv` has `latn`, `cyrl` and `kind`: `misspelt` (`s` for `z`), `cell` (the name of
+a cell, `leykosit` лейкоцит), `as-before` (a word with an `s` of its own, `vosita`
+восита, `opposit` оппосит) or `other`.
+
 ## How the table uses it
 
 Only from Latin to Cyrillic: `obekt` → объект, `obektlar` → объектлар. From the
@@ -53,6 +61,14 @@ there is `suggest_spelling`.
   `studentskiy` and `yaxtsmen`. `butsi` takes suffixes only. There is no rule for
   `-tsk-`: `Donetsk` is Донецк, and `Trotskiy` Троцкий. `soatsoz` and `yotsiramoq`
   need no row: the rules read `-soz` and `-sira-` after a `t`.
+- There is no rule for `s` and `z` either: `resurs`, `visol`, `tasir`, `hosil`, `vosita`,
+  `nosir` and `musika` have an `s` of their own. With the 75 stems of 0.17.1 no word of
+  `evaluation/lexuz-2026-12/`, and no name or place of `evaluation/`, is written
+  otherwise than before. `analis`, `diagnos`,
+  `gipnos`, `narkos`, `nevros`, `plasma`, `prognos`, `protes`, `sintes` and `visa` take
+  suffixes only: `protest`, `plasmassa` and `diagnostika` begin with three of them.
+- `visit` is визит, but the Cyrillic word висит is a word too, and
+  `cyrillic_spelling` says nothing of it.
 
 ## License
 

@@ -1,14 +1,14 @@
 # Families of scientific terms: a root in the 1995 Latin alphabet and its Cyrillic. AkademTranslit, December 2026. README.md here.
 letter	before	root	after	cyrillic	example	example_cyrl
-ц	(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))	sito	(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)	цито	sitokin	цитокин
-ц	(?:(?<=[^bv]o)|(?<=trombo))	sit	(?=oz(?!or)|ar|ur|cha|simon|~)	цит	leykositoz	лейкоцитоз
-ц	(?:(?<=^o)|(?<=^ovo))	sit	(?=cha|~)	цит	oosit	ооцит
-ц	(?<=^peri)	sit	(?=~)	цит	perisit	перицит
+ц	(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[dl]ipo)|(?<=[aioy])(?<![bpv]o))	sito	(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)	цито	sitokin	цитокин
+ц	(?:(?<=[a-z][a-z][ac-oq-uw-z]o)|(?<=^[bm]io)|(?<=[dl]ipo)|(?<=trombo))	sit	(?!et|iv|u(?!r)|o(?!z(?!or)))	цит	leykositoz	лейкоцитоз
+ц	(?:(?<=^oo)|(?<=^ovo)|(?<=amebo))	sit	(?!et|iv|u(?!r)|o(?!z(?!or)))	цит	oosit	ооцит
+ц	(?<=^peri)	sit	(?!et|iv|u(?!r)|o)	цит	perisit	перицит
 ц	(?<=trans)	sit	(?=oz)	цит	transsitoz	трансцитоз
 ц	^	sit	(?=idin)	цит	sitidin	цитидин
 ц	^	sitrul	(?!l)	цитрулл	sitrulin	цитруллин
 ц	^	sitr	(?=[aiu])	цитр	sitrullin	цитруллин
-ц	(?:(?<=^)|(?<=[aioey]))	sikl	(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|$)	цикл	tetrasiklin	тетрациклин
+ц	(?:(?<=^)|(?<=[aioey]))	sikl	(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|[b-df-hj-np-tv-z]|$)	цикл	tetrasiklin	тетрациклин
 ц	(?:(?<=^re)|(?<=tra|ksi|ino|ige|eta|ime|klo|ava|ada|are))	sikl	(?=in)	цикл	tigesiklini	тигециклини
 ц	(?:(?<=^)|(?<=[io]))	siklik		циклик	polisiklik	полициклик
 ц		siklovir		цикловир	gansiklovir	ганцикловир
@@ -31,15 +31,15 @@ letter	before	root	after	cyrillic	example	example_cyrl
 ц	(?<=til)	sist	(?=ein)	цист	atsetilsistein	ацетилцистеин
 ц	^	sist	(?=it|in|ein|o[a-km-z]|ek|aden)	цист	sistinuriya	цистинурия
 ц		kalt?semi	(?=ya|k)	кальциеми	gipokalsemiya	гипокальциемия
-ц		kalt?s	(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)	кальц	kalsitonin	кальцитонин
-ц	(?<=[aeo])	sian	(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))	циан	akrosianoz	акроцианоз
+ц		kalt?s	(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a|ir|ek)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)	кальц	kalsitonin	кальцитонин
+ц	(?<=[aeo])(?<!^lapla)	sian	(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))	циан	akrosianoz	акроцианоз
 ц	(?:(?<=anto|fiko|mero|talo|gemo|akto|arbo)|(?<=^pio|izo))	sian	(?=in)	циан	antosianini	антоцианини
 ц	^	eksentr		эксцентр	eksentrik	эксцентрик
 ц		sentr	(?!oq|ogʻ)	центр	sentrosoma	центросома
 ц		sellyu		целлю	metilsellyuloza	метилцеллюлоза
 ц		sello	(?=bi|fan)	целло	sellofan	целлофан
 ц	^	selom	(?=ik)	целом	selomik	целомик
-ц	^	set	(?=il(?![ai])|iriz|uks|rim)	цет	setilpiridin	цетилпиридин
+ц	^	set	(?=il(?![ai]|ov)|iriz|uks|rim)	цет	setilpiridin	цетилпиридин
 ц	^	seremon		церемон	seremoniya	церемония
 ц	^	serkari		церкари	serkariy	церкарий
 ц	^	ser	(?=umen|ulo)	цер	seruloplazmin	церулоплазмин
@@ -52,8 +52,8 @@ letter	before	root	after	cyrillic	example	example_cyrl
 ц	(?<=[bmnpst]i)	sillin		циллин	ampisillin	ампициллин
 ц		aset	(?=il|on|aldeg|amin|amid)	ацет	asetilxolin	ацетилхолин
 ц	(?<!q)	asid	(?=oz|ofil|emi|uri|ogen)	ацид	ketoasidoz	кетоацидоз
-ц	(?<!n)	glis	(?=er|irr|ira|id[io]l|in(?![gi]))	глиц	trigliserid	триглицерид
-ц	(?:^|(?<=[dr]i|il)|(?<=oli)|(?<=beta))	glis	(?=i[nd])	глиц	diglisini	диглицини
+ц	(?<!n)(?<!olo)	glis	(?=er|irr|ira|id[io]l|in(?![gi]))	глиц	trigliserid	триглицерид
+ц	(?:^|(?<=[dr]i|il)|(?<=poli)|(?<=beta))	glis	(?=i[nd])	глиц	diglisini	диглицини
 ц	(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))	sid		цид	bakterisid	бактерицид
 ц	^	suisid		суицид	suisid	суицид
 ц	^	antasid		антацид	antasidlar	антацидлар
@@ -86,7 +86,7 @@ letter	before	root	after	cyrillic	example	example_cyrl
 ц		ssiatik		сциатик	ssiatika	сциатика
 ц		dissiplin		дисциплин	multidissiplinar	мультидисциплинар
 ц	(?:^|(?<=[aio]))	s?sint	(?=igr|ill)	сцинт	sintigrafiya	сцинтиграфия
-ц	^	abss?	(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i)))	абсц	abssizin	абсцизин
+ц	^	abss?	(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i(?!na))))	абсц	abssizin	абсцизин
 ц	(?<=[flnrv]e)	s?sens	(?=iya)	сценц	koalessensiya	коалесценция
 ц	(?<=[flnrv]e)	ss	(?=en[st]|ein)	сц	fluoressent	флуоресцент
 ц	(?<=uore|mine)	sent		сцент	lyuminesent	люминесцент
@@ -169,7 +169,7 @@ letter	before	root	after	cyrillic	example	example_cyrl
 ь	^	aldo	(?=z[ai]|la)	альдо	aldolaza	альдолаза
 ь	^	alfa	(?=[a-z]{3})(?!vit|lar)	альфа	alfavirus	альфавирус
 ь		alveol		альвеол	intraalveolyar	интраальвеоляр
-ь		oftalm		офтальм	ekzoftalm	экзофтальм
+ь	(?<!^ort)	oftalm		офтальм	ekzoftalm	экзофтальм
 ь		pulm	(?=on)	пульм	pulmonal	пульмонал
 ь		pulp	(?=a(?![rxy])|it|ekt|o(?:s(?!h)|[tz]|vo))	пульп	pulpotomiya	пульпотомия
 ь		pulver	(?=iz)	пульвер	pulverizator	пульверизатор

@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.11"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.12"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -211,6 +211,8 @@ TS_LOANWORD_STEMS = (
     "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
     # 0.17.0
     "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
+    # 0.17.1
+    "stupits",
 )
 
 # --- the 2026 reform ---------------------------------------------------------
@@ -468,7 +470,8 @@ RUSSIAN_SOFT_NAMES = ("игор", "любов", "гогол", "равил", "ш�
 #: too, without it (``Marselga`` -> ``Марселга``). One in lowercase is found in
 #: any case; one with capitals only so, or all in capitals (``versal`` is
 #: another word; the names after it, of 0.16.0, have ``т`` + ``с``, where the
-#: rules read ``ц``; and the last of the list are first names). They are whole
+#: rules read ``ц``; ``Sokol``, of 0.17.1, has no such letter, but ``sokol`` in
+#: lowercase is ``цоколь``; and the last of the list are first names). They are whole
 #: names, alone or with Uzbek suffixes, not beginnings (``Mendeleyev``,
 #: ``Kazanova``). ``convert`` finds them with its table, and ``convert_name``
 #: always, in any case. The names of ``evaluation/names-2026-12/names.tsv``.
@@ -499,6 +502,7 @@ KNOWN_NAMES = (
     ("Bratsk", "Братск"), ("Bratskiy", "Братский"), ("Getsbi", "Гэтсби"), ("Massachusets", "Массачусетс"),
     ("Massachusetts", "Массачусетс"), ("Portsmut", "Портсмут"), ("Robertson", "Робертсон"), ("Uotson", "Уотсон"),
     ("Vatson", "Ватсон"),
+    ("Sokol", "Сокол"),
     ("Adolf", "Адольф"), ("Albert", "Альберт"), ("Alfred", "Альфред"), ("Betsi", "Бетси"),
     ("Daniel", "Даниэль", "Даниэл"), ("Elvira", "Эльвира"), ("Elza", "Эльза"), ("Gabriel", "Габриэль", "Габриэл"),
     ("Rudolf", "Рудольф"), ("Valter", "Вальтер"), ("Vilgelm", "Вильгельм"),

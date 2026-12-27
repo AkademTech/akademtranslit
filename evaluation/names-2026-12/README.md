@@ -1,16 +1,17 @@
 # Names of places and of people, December 2026
 
-`names.tsv` lists 100 names in the 1995 Latin alphabet with their Cyrillic.
-Each has a letter in Cyrillic that its Latin spelling does not show: `ь`
+`names.tsv` lists 101 names in the 1995 Latin alphabet with their Cyrillic.
+Each but `Sokol` has a letter in Cyrillic that its Latin spelling does not show: `ь`
 (`Marsel` Марсель), `ц` (`Syurix` Цюрих), `й` (`Nyu-York` Нью-Йорк), `ё`
 (`Kyoln` Кёльн), `э` (`Uels` Уэльс), or `т` + `с` where the rules read `ц`
 (`Irkutsk` Иркутск). Ten of the last kind are of 0.16.0: `Betsi`, `Bratsk`,
 `Bratskiy`, `Getsbi`, `Massachusets`, `Massachusetts`, `Portsmut`, `Robertson`,
-`Uotson` and `Vatson`. The other 90 are of 0.15.0.
+`Uotson` and `Vatson`. `Sokol` (Сокол) is of 0.17.1: `sokol` in lowercase is
+цоколь, and the name must not become that. The other 90 are of 0.15.0.
 
 ## Source
 
-AkademTranslit's choice, December 2026, from general knowledge: 70 places, 19
+AkademTranslit's choice, December 2026, from general knowledge: 71 places, 19
 people known by one name, and 11 first names. No list was copied. lex.uz has
 three of them (`evaluation/lexuz-2026-12/`): `nyu-york` нью-йорк 392 times and
 ню-ёрк 3 times, `syurix` цюрих twice, and `versal`, which there is an ordinary
@@ -29,7 +30,7 @@ sorted by the Latin.
 | `case` | `any`: found in lowercase too. `capital`: only with its first letter a capital, or all in capitals |
 
 `capital` is for the first names, for `Versal`, since `versal` in lowercase
-is another word, and for the ten names of 0.16.0. From Cyrillic Массачусетс comes
+is another word, for the ten names of 0.16.0, and for `Sokol`. From Cyrillic Массачусетс comes
 as `Massachusets`; `Massachusetts` is there for texts that have it so.
 
 ## How the library uses it
