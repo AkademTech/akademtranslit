@@ -65,5 +65,6 @@ test("A: the rules alone and the other direction are as before", () => {
 });
 
 test("A: the file of the table stays small", () => {
-  assert.ok(statSync(new URL("../src/lexicon.js", import.meta.url)).size <= 70_000);
+  // 70,000 until 0.17.0, which has the families of terms too.
+  assert.ok(statSync(new URL("../src/lexicon.js", import.meta.url)).size <= 80_000);
 });

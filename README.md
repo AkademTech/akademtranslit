@@ -307,8 +307,9 @@ letters of both alphabets itself. `script_spans` still calls the word `mixed`.
 
 **Abbreviations of Uzbek** (0.16.0). The letters of an abbreviation are the first
 letters of words, so one alphabet often does not show the other: `YTT` is ЯТТ,
-from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 41 of them in the three
-orthographies, and `convert` reads them in every direction, whatever `lexicon`
+from *yakka*. `UZBEK_ABBREVIATIONS` in `tables.py` has 46 of them in the three
+orthographies (0.17.0 added `REV` РЭВ, `TAXE` ТАХЭ, `VEJX` ВЭЖХ, `MGES` МГЭС and
+`MET` МЭТ), and `convert` reads them in every direction, whatever `lexicon`
 is (0.15.0: `ЙТТ`, `ДЦ`, `ГЕС`, and `DXX` as a numeral):
 
 ```python
@@ -344,8 +345,9 @@ from one Latin alphabet to the other it stays:
 Of the 1,951 abbreviations of `evaluation/lexuz-2026-12/`, with their suffixes, in
 capitals (349,909 occurrences), 0.16.0 writes 324 occurrences otherwise than
 lex.uz from Cyrillic to the 1995 alphabet (0.15.0: 9,362) and 2,980 the other
-way (0.15.0: 14,402). Many of those are numerals (`XX`) or abbreviations of another
-language (`GPS`). 262 in each direction are БЮД (*bojxona yuk deklaratsiyasi*),
+way (0.15.0: 14,402; 0.17.0: 2,347). Many of those are numerals (`XX`) or
+abbreviations of another language (`GPS`). 262 in each direction are БЮД
+(*bojxona yuk deklaratsiyasi*),
 which lex.uz writes `BYD` 262 times and `BYUD` 83 times. In other text `BYD` is
 mostly the make of cars, so it stays as it is, and БЮД is `BYUD`.
 
@@ -1507,6 +1509,17 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `edingiz`, `ekan`, `ekanman`, `ekanligi`, `emish`, `emas`, `emasman`,
   `emasligi`, `esa`, and since 0.16.0 `emasmisan`, `emasmisiz`. If your list
   has `emas` or `ekan` as a word of its own, that comes before `emoq`.
+- The wish of a verb is read since 0.17.0: `borgim`, `koʻrgingiz`, `uxlagisi`
+  (as in `uxlagisi keldi`, he felt sleepy). By § 37 of the rules of 1995 it is `-ki`
+  after `k` (`ekkim` of `ekmoq`), `-qi` after `q` (`chiqqim` of `chiqmoq`), and `-gi`
+  after anything else, `g` and `gʻ` too (`teggim` of `tegmoq`, `yigʻgisi` of
+  `yigʻmoq`). Only a verb has it: `borgim` is a form of `bormoq` and not of `bor`,
+  and `ekgim`, `chiqgim`, `tekkim` and `kitobgim` are forms of nothing. `yangisi` is
+  then a form of `yangi`, and of `yanmoq` if your list has it.
+- More of what closes a form is read since 0.17.0: `borsamikan`, `borganmikin`,
+  `borgandirsan`, `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`,
+  `ertagayoq`, and after a few pronouns `kimdirga`, `nimadirni`, `bizningcha`,
+  `menikidan`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
@@ -1779,6 +1792,27 @@ place, the right word came first for 98 to 99 %. A call takes about 0.1 ms and
 one or two of the `Budget`, however many letters may be wrong; the first call
 with a list of 87,000 words takes 0.2 s more, to put them in order.
 
+Some write `u` for `oʻ` in Latin: `tulov`, `uqituvchi`, `kursatish`. With `u=True`
+(0.17.0) `suggest_marks` looks for those too, along with `g` for `gʻ`, in a word of
+at least four letters and only if it finds nothing with `o`:
+
+```python
+>>> words = WordList(["toʻlov", "oʻqituvchi", "toʻgʻri", "koʻrsatmoq", "sutka", "boʻlmoq", "bulamoq"])
+>>> [suggest_marks(word, words, u=True) for word in ("tulov", "Uqituvchilar", "tugri", "kursatish", "sutka")]
+[['toʻlov'], ['Oʻqituvchilar'], ['toʻgʻri'], ['koʻrsatish'], []]
+>>> suggest_marks("tulov", words), suggest_marks("buladi", words, u=True)
+([], [])
+
+```
+
+Use it for a short text, a search or a message, that has no marks in it at all. In a
+text that has some, a `u` is most often a `u`: of the words of lex.uz that a list of
+87,000 words does not know, `kurilish` is `qurilish` and not `koʻrilish`. For a word
+that the list knows the function gives nothing, here as before: `buladi` may be
+`boʻladi`, but it is a form of `bulamoq` too. Of the words of that list with `oʻ`,
+typed with `u`, the right one came first for 92 %, and 5 % were words as they were
+typed. The longest words take 1.3 times as long as without `u`.
+
 **A word in Cyrillic.** `cyrillic_spelling(word)` gives a word that lacks a
 `ь`, `ъ`, `ц` or `э` with it, and `None` for one that is right or that the
 library cannot tell to be wrong (0.14.0). It needs no list: it knows the
@@ -1794,15 +1828,18 @@ since 0.15.0 its names.
 ['Марсель', 'Нью-Йорк', None, None]
 >>> [cyrillic_spelling(word) for word in ("спорцмен", "Вацон", "спортсмен", "автоматсоз")]
 ['спортсмен', 'Ватсон', None, None]
+>>> [cyrillic_spelling(word) for word in ("айцайдим", "ҳаёциз", "сервикал", "лицей", "концерт")]
+['айтсайдим', 'ҳаётсиз', 'цервикал', None, None]
 
 ```
 
 It adds those letters, writes `тс` for a `ц` where the table has a stem or a name
-with `тс` (0.16.0), and changes nothing else, so `обьект` (for `объект`) is
-`None`. So is a word with a capital after its first letter, which may be an
-abbreviation: give the words of a heading in lowercase. In a word of less than
-five letters `тс` is `ц` only at the start (`тсех`, but not `атс`; 0.15.0). A
-longer word with `тс` that is two parts of a compound, or an abbreviation in
+with `тс` (0.16.0) or where the word ends as a form in `т` + `с` does (`айцайдим`;
+0.17.0), writes the roots of scientific terms (0.17.0), and changes nothing else, so
+`обьект` (for `объект`) is `None`. So is a word with a capital after its first
+letter, which may be an abbreviation: give the words of a heading in lowercase. In a
+word of less than five letters `тс` is `ц` only at the start (`тсех`, but not `атс`;
+0.15.0). A longer word with `тс` that is two parts of a compound, or an abbreviation in
 lowercase, can be read wrong (`ўтсўндиргич`).
 
 **Known limitations.** The fixes are tried on the letters alone, so a word
@@ -1908,7 +1945,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.10
+rules: uz-2026-alphabet+project-2026.12.11
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1932,7 +1969,7 @@ spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 20 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 24 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
@@ -2028,9 +2065,12 @@ run in order and the first that applies wins:
   `-mitsin`, `-rubitsin`, `-floksatsin` and `-leytsin`, plus `glitsin`,
   `oksitotsin`, `rifampitsin`, `amikatsin` and `aktsiz`; and words beginning
   with one of the `-ица` stems `tablits`, `teplits`, `stolits`, `ulits`,
-  `bolnits`, `granits`, `gostinits` (`TS_LOANWORD_STEMS` in `tables.py`); since
-  0.16.0 `patsan` (пацан), and `-meditsina` and `vaktsina` (meditsinam →
-  медицинам). Inflected forms count too: levofloksatsinni → левофлоксацинни,
+  `bolnits`, `granits`, `gostinits`, and since 0.17.0 `kunits`, `ostrits`,
+  `yedinits`, `pivnits`, `pshenits`, `mokrits`, `chechevits`
+  (`TS_LOANWORD_STEMS` in `tables.py`); since 0.16.0 `patsan` (пацан), and
+  `-meditsina` and `vaktsina` (meditsinam → медицинам); since 0.17.0
+  `indometatsin`, `aminatsin`, `karbetotsin`, `melanotsin`, `pentazotsin` and
+  names in `-tetradetsin`. Inflected forms count too: levofloksatsinni → левофлоксацинни,
   tablitsada → таблицада. The list exists to split `ts`; it is not a dictionary and is not
   meant to grow. Uzbek words with the same endings keep `т` + `с` — bitsa,
   bitsin, oʻqitsa, koʻrsatsin, and nouns in `-kt` with `-siz` such as
@@ -2050,7 +2090,10 @@ run in order and the first that applies wins:
   follow `-sira-` (yotsiradi → ётсиради). Since 0.16.0 too, `-sa` and `-sin`
   take more endings (ketsaydi → кетсайди, aytsalaringiz → айтсаларингиз,
   ketsinki → кетсинки), and `-san` or `-sanlar` may follow a noun (yigitsan →
-  йигитсан), with particles after them. Starting with the right letters is
+  йигитсан), with particles after them; since 0.17.0 also ketsaydinglar →
+  кетсайдинглар, ketsaydikan → кетсайдикан and ketsanglarki → кетсангларки,
+  and the compounds in `-saroy` and `-sanoat` (tijoratsaroy → тижоратсарой,
+  oziqovqatsanoat → озиқовқатсаноат). Starting with the right letters is
   not enough, so meditsina (`sin` + `a`), natsizm (`siz` + `m`) and pretsizion
   keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
@@ -2058,7 +2101,7 @@ run in order and the first that applies wins:
 The known misses:
 
 - A loanword off that list whose tail looks like a suffix gets `т` + `с`:
-  karbetotsin → карбетотсин (карбетоцин). oksitotsin, rifampitsin and the
+  stolovitsa → столовитса (столовица). oksitotsin, rifampitsin and the
   `-rubitsin` names had this problem in 0.1.1 and are on the list since 0.2.0.
 - A stem on the list also takes a native ending: granitsiz (granite + `-siz`)
   → границиз, not гранитсиз.
@@ -2113,11 +2156,12 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,874 stems, made from the words that
+library keeps them as data: a table of 1,883 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
-words, since 0.14.0 from a list of loanwords, and since 0.15.0 from a short list
-of misspelt ones. Converting to Cyrillic uses it by default;
+words, since 0.14.0 from a list of loanwords, since 0.15.0 from a short list
+of misspelt ones, and since 0.17.0 with the roots of scientific terms.
+Converting to Cyrillic uses it by default;
 `lexicon=False` gives the rules alone:
 
 ```python
@@ -2134,7 +2178,7 @@ table has it, and the rest of the word by the rules; the case is the word's
 (`AVTOMOBILLAR` → `АВТОМОБИЛЛАР`). A stem has two forms: alone, and before a
 suffix, where lex.uz drops a final `ь` (`avtomobil` → `автомобиль`,
 `avtomobillar` → `автомобиллар`). A `ь` inside the stem stays
-(`kompyuterlar` → `компьютерлар`). 116 stems take suffixes only, because
+(`kompyuterlar` → `компьютерлар`). 118 stems take suffixes only, because
 as the start of any word they could change another one: `sex` → `цех` and
 `sexlar` → `цехлар`, but `sexrli` → `сехрли`; `maz` → `мазь`, but `mazmun` →
 `мазмун`.
@@ -2249,6 +2293,34 @@ stem of the table, and `transport` has no stem of the table after `trans`.
 A `Lexicon` of your own has no such parts unless you give them:
 `Lexicon(entries, source, prefixes)`.
 
+Since 0.17.0 the table also has the roots of scientific terms, 200 of them
+(`evaluation/terms-2026-12/families.tsv`): `sit-` and `sefal-` цит-, цефал-,
+`-feksiya` -фекция, `-sepsiya` -цепция, `miel-` миел-, `-ektomiya` -эктомия,
+`mult-` мульт-. They are found inside a word too, in what no stem of the table
+writes, so a term need not be in any list. Both spellings of a term give the
+same Cyrillic:
+
+```python
+>>> to_cyrillic("sitokin, intraserebral, gidrosefaliya, reinfeksiya, kontrasepsiya")
+'цитокин, интрацеребрал, гидроцефалия, реинфекция, контрацепция'
+>>> to_cyrillic("mielitda, appendektomiya, multivitaminlar, nutrient")
+'миелитда, аппендэктомия, мультивитаминлар, нутриент'
+>>> to_cyrillic("mikrosirkulyatsiya, mikrotsirkulyatsiya, pielonefrit, piyelonefrit")
+'микроциркуляция, микроциркуляция, пиелонефрит, пиелонефрит'
+>>> to_cyrillic("sitora, sirka, serob, servis, refleksiya, epilepsiya, fonendoskop")
+'ситора, сирка, сероб, сервис, рефлексия, эпилепсия, фонендоскоп'
+>>> to_cyrillic("sirkadan, jamisini, nemising, kesiklida; gentamisini, glisini")
+'сиркадан, жамисини, немисинг, кесиклида; гентамицини, глицини'
+
+```
+
+A root has conditions on the letters around it, which keep it out of the words of
+the last two examples, also where a word and its suffix only look like a root
+together. Only the way to Cyrillic uses the roots; the Latin of a
+Cyrillic term is as before. A `Lexicon` of your own takes them as its fifth
+argument, `families`, each as `(before, root, after, cyrillic)`: three parts of a
+regular expression and the Cyrillic of the root.
+
 Since 0.8.0 the table also has official foreign names
 (`evaluation/places-2026-12/`): 24 names of the classifier of the
 countries of the world (State Customs Committee, 2016) whose official
@@ -2328,7 +2400,9 @@ the whole data, from which the table was made:
 | 0.15.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
 | 0.15.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
 | 0.16.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,359 / 105,832 (95.77 %) | 98.668 % |
-| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,620 / 105,832 (98.85 %) | 99.920 % |
+| 0.16.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,622 / 105,832 (98.86 %) | 99.920 % |
+| 0.17.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
+| 0.17.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,692 / 105,832 (98.92 %) | 99.920 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2354,6 +2428,13 @@ In 0.16.0, 12,824 are wrong: `reestri` (22), `soatsozlik` (4) and `bestsellerlar
 (2) are right now, and lex.uz has реэстридан and реэстрдан, misspelt, 4 times. The
 abbreviations are in lowercase in this data and are not converted as
 abbreviations; in capitals see "Abbreviations of Uzbek".
+
+In 0.17.0, 12,662 are wrong. The roots of scientific terms and the new forms in
+`т` + `с` bring 124 forms right (447 occurrences). 55 forms (285 occurrences) that
+were as in lex.uz differ from it now: it writes these terms without the `ц`, the `ь`
+or the `э` of the root, as валгус for вальгус, сервикал for цервикал and
+ларингектомия for ларингэктомия, or without another letter (абцесс for абсцесс).
+Some of these roots it writes both ways (церебрал 249 times, серебрал 49).
 
 0.5.0 writes 30 forms (151 occurrences) right that 0.4.1 wrote wrong, and
 10 (201 occurrences) differ from lex.uz that did not: seven are lex.uz's own
@@ -2386,10 +2467,13 @@ the table does to words it has not seen:
 | 0.15.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,806 / 21,518 (96.69 %) | 99.209 % |
 | 0.16.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,605 / 21,518 (95.76 %) | 99.032 % |
 | 0.16.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,805 / 21,518 (96.69 %) | 99.209 % |
+| 0.17.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
+| 0.17.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
-the errors on all of this data, so the last row says less about words that the
-table has not seen than the rows before it.
+the errors on all of this data, so the rows from 0.14.0 on say less about words that
+the table has not seen than the rows before them. So do those of 0.17.0: a root is
+found in a word that is in no list, but each root was tried on all of this data.
 
 The table made without them gains little on those forms: most words are
 stems of their own, and a stem the table has not seen is written by the
@@ -2399,8 +2483,11 @@ rules write right are lex.uz's less common spellings of three medical stems
 and one compound, 4 forms in 20 occurrences: мўжизаси, ултра, консултант and
 неоадювант (0.4.0: none; 0.4.1: the first three), and since 0.14.0 of the
 loanwords too, 37 forms in 796 occurrences, нефт (476) first (0.16.0: 38, 798).
-On the whole data, the table writes 259 forms (4,141 occurrences) wrong that the
-rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137): the less common spelling of a stem
+With the roots of 0.17.0 it is 57 forms in 934 occurrences in all, валгус and
+лобектомиялар among them.
+On the whole data, the table writes 308 forms (4,403 occurrences) wrong that the
+rules write right (0.4.1: 105, 1,497; 0.5.0: 107, 1,518; 0.15.0: 257, 4,137;
+0.16.0: 259, 4,141): the less common spelling of a stem
 the table has, such as автомобил (371 times, against автомобиль 16,367) and, of
 the medical stems, серебрал (49, against церебрал 249). What is still wrong in
 0.4.0 is mostly not the table's to fix: forms in fewer than 3 documents (611),
@@ -2913,7 +3000,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.10'
+'uz-2026-alphabet+project-2026.12.11'
 
 ```
 
@@ -2932,7 +3019,8 @@ Cyrillic, the quote that pairs on its line and the foreign words of
 names that stay as they are, is `2026.12.7`. That of 0.14.0, with the loanwords of
 the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
 and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
-0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`. A release
+0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`, and that
+of 0.17.0, with the roots of scientific terms, is `2026.12.11`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

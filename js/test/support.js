@@ -210,17 +210,32 @@ export async function cpuTime(run) {
  * ``run(make(size / 4))`` (0.13.0): tests/timing.py, which says why a ratio
  * and not a limit in seconds, why this one, and why the time of the processor.
  * Here the garbage collector cannot be kept out of it.
+ * A ratio of short times fails nothing (0.17.0): the work is repeated, for both
+ * sizes as many times, until the shorter takes more than 20 ms.
  * ``make`` is not timed; ``run`` may be async.
  */
 export async function linear(make, run, size, name = "") {
   const sizes = [Math.floor(size / 4), 2 * size];
   const inputs = sizes.map((n) => make(n));
-  const best = [Infinity, Infinity];
+  const time = (given, times) =>
+    cpuTime(async () => {
+      for (let i = 0; i < times; i++) await run(given);
+    });
+  let best = [Infinity, Infinity];
   for (let turn = 1; turn <= 12; turn++) {
-    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await cpuTime(() => run(given)));
+    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await time(given, 1));
     if (turn >= 3 && best[1] <= 24 * Math.max(best[0], 1)) return;
   }
-  throw new Error(`${name} size ${sizes[0]}: ${best[0].toFixed(1)} ms; size ${sizes[1]}: ${best[1].toFixed(1)} ms`);
+  let times = 1;
+  while ((await time(inputs[0], times)) <= 20) times *= 2;
+  best = [Infinity, Infinity];
+  for (let turn = 1; turn <= 3; turn++) {
+    for (const [n, given] of inputs.entries()) best[n] = Math.min(best[n], await time(given, times));
+    if (best[1] <= 24 * best[0]) return;
+  }
+  throw new Error(
+    `${name} ${times} times, size ${sizes[0]}: ${best[0].toFixed(1)} ms; size ${sizes[1]}: ${best[1].toFixed(1)} ms`,
+  );
 }
 
 /** Python's name for a JavaScript error: ValueError is RangeError here. */

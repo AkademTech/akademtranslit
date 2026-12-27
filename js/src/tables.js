@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.10";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.11";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -164,6 +164,7 @@ export const LATIN_VOWELS = freeze(new Set("aeiouö"));
 /** Loanword stems whose final ts is ц: the Russian -ица nouns. */
 export const TS_LOANWORD_STEMS = freeze([
   "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
+  "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
 ]);
 
 // --- the 2026 reform ---------------------------------------------------------
@@ -291,10 +292,11 @@ export const UZBEK_ABBREVIATIONS = pairs([
   ["AES", "АЭС"], ["ATS", "АТС"], ["AYQSH", "АЁҚШ"], ["BSF", "БЦФ"], ["DTS", "ДТС"], ["DXX", "ДХХ"],
   ["FES", "ФЭС"], ["FHDY", "ФҲДЁ"], ["GES", "ГЭС"], ["GRES", "ГРЭС"], ["GTES", "ГТЭС"],
   ["IES", "ИЭС"], ["ITSI", "ИТСИ"], ["KBTEB", "КБТЭБ"], ["MAGATE", "МАГАТЭ"], ["MChJ", "МЧЖ"], ["MEI", "МЭИ"],
-  ["MEK", "МЭК"], ["MTS", "МТС"], ["MXX", "МХХ"], ["OKED", "ОКЭД"], ["PET", "ПЭТ"], ["PSR", "ПЦР"],
-  ["PTS", "ПТС"], ["QES", "ҚЭС"], ["QTEL", "ҚТЭЛ"], ["QYoSV", "ҚЙоСВ"], ["RSEM", "РСЭМ"], ["SES", "СЭС"],
-  ["SHES", "ШЭС"], ["SNiP", "СНиП"], ["TDYU", "ТДЮУ"], ["TEO", "ТЭО"], ["TEQQ", "ТЭҚҚ"], ["TES", "ТЭС"],
-  ["TETS", "ТЭЦ"], ["VED", "ВЭД"], ["XEB", "ХЭБ"], ["XEI", "ХЭИ"], ["YIDXP", "ЯИДХП"], ["YTT", "ЯТТ"],
+  ["MEK", "МЭК"], ["MET", "МЭТ"], ["MGES", "МГЭС"], ["MTS", "МТС"], ["MXX", "МХХ"], ["OKED", "ОКЭД"],
+  ["PET", "ПЭТ"], ["PSR", "ПЦР"], ["PTS", "ПТС"], ["QES", "ҚЭС"], ["QTEL", "ҚТЭЛ"], ["QYoSV", "ҚЙоСВ"],
+  ["REV", "РЭВ"], ["RSEM", "РСЭМ"], ["SES", "СЭС"], ["SHES", "ШЭС"], ["SNiP", "СНиП"], ["TAXE", "ТАХЭ"],
+  ["TDYU", "ТДЮУ"], ["TEO", "ТЭО"], ["TEQQ", "ТЭҚҚ"], ["TES", "ТЭС"], ["TETS", "ТЭЦ"], ["VED", "ВЭД"],
+  ["VEJX", "ВЭЖХ"], ["XEB", "ХЭБ"], ["XEI", "ХЭИ"], ["YIDXP", "ЯИДХП"], ["YTT", "ЯТТ"],
 ]);
 
 /**

@@ -43,6 +43,12 @@ whole, as it is written or in capitals, before the stems and the rules (see
 :meth:`Lexicon.name_forms`). Since 0.15.0 the names of
 :data:`~akademtranslit.tables.KNOWN_NAMES` come after them: ``Irkutsk`` ->
 ``Иркутск``, ``Nyu-York`` -> ``Нью-Йорк``.
+
+Since 0.17.0 it also has the families of scientific terms
+(``evaluation/terms-2026-12/families.tsv``): not stems but roots, which are
+found inside a word too, in what no stem of the table writes. ``sefal`` is
+``цефал`` in ``gidrosefaliya`` and ``mikrosefal``, ``feks`` is ``фекц`` in
+``reinfeksiya``. :meth:`Lexicon.find_families` says how.
 """
 
 from __future__ import annotations
@@ -56,9 +62,16 @@ from .tables import KNOWN_NAMES, LATIN_1995, LATIN_2026
 #: :data:`~akademtranslit.rules.STEM_SUFFIXES`.
 SUFFIXES_ONLY = "+"
 
+#: In the pattern of a family (0.17.0): only
+#: :data:`~akademtranslit.rules.STEM_SUFFIXES`, or nothing, up to the end of
+#: the word.
+ONLY_SUFFIXES = "~"
+
 # The words of a name and what separates them: one space or one hyphen.
 _NAME_PARTS_RE = re.compile("([ -])")
 _NAME_WORD_RE = re.compile(r"[^\W\d_]+")
+# The root of a family that begins with two letters as they are (0.17.0).
+_TWO_LETTERS_RE = re.compile("[a-z]{2}")
 
 
 def _name_parts(name: str, what: str) -> tuple:
@@ -98,6 +111,15 @@ class Lexicon:
     ``evaluation/places-2026-12/proper-names.tsv`` (four in 0.8.0), and
     :data:`~akademtranslit.tables.KNOWN_NAMES` (0.15.0).
 
+    ``families`` (0.17.0) are roots of terms and their Cyrillic, as
+    ``(before, root, after, cyrillic)``, the first three parts of a regular
+    expression for a lowercase ``latin_1995`` word: ``root`` matches the root,
+    ``before`` and ``after``, which may be empty, say in lookarounds what must
+    or must not stand around it. None may have a capturing group. ``~`` in
+    ``after`` is :data:`ONLY_SUFFIXES`. :meth:`find_families` finds them. None
+    by default; the table that ``lexicon=True`` names has those of
+    ``evaluation/terms-2026-12/families.tsv``.
+
     :func:`~akademtranslit.rules.lexicon_word_to_cyrillic` uses it through
     :meth:`find`: the longest stem that a word begins with, and that ends
     where a letter of the word ends, so that a stem ending in ``s`` is not
@@ -106,10 +128,10 @@ class Lexicon:
 
     __slots__ = (
         "_stems", "_suffixes_only", "_shortest", "_longest", "source", "prefixes", "_by_start",
-        "names", "_names", "_names_2026", "_names_before",
+        "names", "_names", "_names_2026", "_names_before", "families", "_roots_re", "_families_re",
     )
 
-    def __init__(self, entries: str, source: str = "", prefixes=(), names=()) -> None:
+    def __init__(self, entries: str, source: str = "", prefixes=(), names=(), families=()) -> None:
         stems = {}
         suffixes_only = set()
         for line in entries.split("\n"):
@@ -140,6 +162,8 @@ class Lexicon:
             by_start.setdefault(prefix[0], []).append(prefix)
         self._by_start = {start: tuple(group) for start, group in by_start.items()}
         self.names, self._names, self._names_2026, self._names_before = _read_names(names)
+        #: The families of terms, as given (0.17.0).
+        self.families, self._roots_re, self._families_re = _read_families(families)
 
     def name_forms(self, first: str, script: str = LATIN_1995) -> tuple:
         """The forms of the names that begin with the character ``first``
@@ -218,6 +242,59 @@ class Lexicon:
         first (0.5.0)."""
         return [prefix for prefix in self._by_start.get(word[:1], ()) if word.startswith(prefix)]
 
+    def find_families(self, word: str, at: int = 0) -> list:
+        """The families of the table in ``word``, a lowercase ``latin_1995``
+        word, from the index ``at`` on (0.17.0): ``(begin, end, cyrillic)``
+        for each root found, from left to right, none over another. Where two
+        begin at one place, the one that the table has first is taken."""
+        found = []
+        if self._roots_re is None:
+            return found
+        # Few words have a root at all, so that is asked first, and what
+        # stands around it only where there is one.
+        root = self._roots_re.search(word, at)
+        while root is not None:
+            at = root.start() + 1
+            match = self._families_re.match(word, root.start())
+            if match is not None:
+                at = match.end()
+                found.append((root.start(), at, self.families[match.lastindex - 1][3]))
+            root = self._roots_re.search(word, at)
+        return found
+
+
+def _read_families(families) -> tuple:
+    """``families``, the argument of :class:`Lexicon`, as a tuple of tuples,
+    and two regular expressions: any of the roots, and the families with a
+    group for each. ``None`` for both if there are none (0.17.0)."""
+    if isinstance(families, str):
+        raise TypeError("families takes a sequence of (before, root, after, cyrillic), not one str")
+    given = []
+    for family in families:
+        if (not isinstance(family, (tuple, list)) or len(family) != 4 or not all(isinstance(s, str) for s in family)
+                or not family[1] or not family[3]):
+            raise TypeError(f"a family must be four str, (before, root, after, cyrillic), not {family!r}")
+        before, root, after, _ = family
+        if re.compile(before + root + after).groups:
+            raise ValueError(f"a family may have no capturing group: {family!r}")
+        if re.compile(root).match(""):
+            raise ValueError(f"a family's root may not be empty: {family!r}")
+        given.append(tuple(family))
+    if not given:
+        return (), None, None
+    suffixes = f"(?:{STEM_SUFFIXES.pattern})$"
+    # The roots that begin with one letter together: re compares each branch
+    # with every character of a word, so 20 branches are quicker than 180.
+    by_letter: dict = {}
+    for _, root, _, _ in given:
+        letter = root[0] if _TWO_LETTERS_RE.match(root) else ""
+        by_letter.setdefault(letter, []).append(root[len(letter):])
+    return (
+        tuple(given),
+        re.compile("|".join(f"{letter}(?:{'|'.join(rest)})" for letter, rest in by_letter.items())),
+        re.compile("|".join(f"({before}{root}{after.replace(ONLY_SUFFIXES, suffixes)})" for before, root, after, _ in given)),
+    )
+
 
 def _read_names(names) -> tuple:
     """``names``, the argument of :class:`Lexicon`, as a tuple of tuples, the
@@ -275,13 +352,14 @@ _KNOWN = None
 def builtin() -> Lexicon:
     """The table made from lex.uz, the medical stems and the review
     (:mod:`akademtranslit.lexicon_data`), with its prefixes and, since 0.8.0,
-    the official foreign names, and since 0.15.0 the names of
-    :data:`~akademtranslit.tables.KNOWN_NAMES`, read on first use."""
+    the official foreign names, since 0.15.0 the names of
+    :data:`~akademtranslit.tables.KNOWN_NAMES`, and since 0.17.0 the families
+    of terms, read on first use."""
     global _BUILTIN
     if _BUILTIN is None:
-        from .lexicon_data import ENTRIES, PREFIXES, PROPER_NAMES, SOURCE
+        from .lexicon_data import ENTRIES, FAMILIES, PREFIXES, PROPER_NAMES, SOURCE
 
-        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES, PROPER_NAMES + KNOWN_NAMES)
+        _BUILTIN = Lexicon(ENTRIES, SOURCE, PREFIXES, PROPER_NAMES + KNOWN_NAMES, FAMILIES)
     return _BUILTIN
 
 

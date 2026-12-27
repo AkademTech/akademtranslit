@@ -21,10 +21,10 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
     return before === alone ? `${key} ${alone}\n` : `${key} ${alone} ${before}\n`;
   });
   assert.equal(lines.join(""), body);
-  assert.equal(lexicon.size, 1874);
+  assert.equal(lexicon.size, 1883);
   assert.equal(
     lexicon.source,
-    "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12",
+    "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12",
   );
   assert.equal(python.match(/^SOURCE = "(.*)"$/mu)[1], lexicon.source);
   // The prefixes of compound words (0.5.0): PREFIXES = (...) in Python.
@@ -38,6 +38,11 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
   const official = [...names.matchAll(/\("([^"]+)", "([^"]+)"\),/gu)].map((m) => [m[1], m[2]]);
   assert.equal(official.length, 25);
   assert.deepEqual(lexicon.names, [...official, ...KNOWN_NAMES]);
+  // The families of terms (0.17.0): FAMILIES = (...) in Python.
+  const from = python.indexOf("FAMILIES = (\n");
+  const families = python.slice(from, python.indexOf("\n)\n", from));
+  assert.deepEqual(lexicon.families, [...families.matchAll(/^ {4}\("(.*)", "(.+)", "(.*)", "(.+)"\),$/gmu)].map((m) => m.slice(1)));
+  assert.equal(lexicon.families.length, 200);
 });
 
 test("Lexicon", () => {

@@ -58,8 +58,9 @@ module imports it. `tests/test_privacy.py` pins both.
   and `validate`. A `Lexicon` holds the stems (`entries`; one with a `+`
   takes suffixes only), the first parts of compounds (`prefixes`, 0.5.0) and
   foreign names (`names`, 0.8.0), which are found whole, before the stems and
-  the rules. `lexicon_data.py` is the table made
-  from lex.uz, the medical stems, the review, the loanwords and the names (`evaluation/`),
+  the rules, and the roots of terms (`families`, 0.17.0), which are found inside a
+  word, after the stems. `lexicon_data.py` is the table made
+  from lex.uz, the medical stems, the review, the loanwords, the names and the terms (`evaluation/`),
   written by `tools/build_lexicon.py`, with `js/src/lexicon.js` beside it;
   `lexicon.builtin()` reads it on first use. It uses `rules`
   (`STEM_SUFFIXES`, `map_word`, `latin_1995_word_to_2026`) and `tables`.
@@ -181,10 +182,16 @@ module imports it. `tests/test_privacy.py` pins both.
     looks up each beginning of the word, as it is typed, and asks the list about
     what it finds with the suffixes: one question for most words. A word in
     Cyrillic is read into Latin first; what is found goes back, and counts only if
-    nothing but the marks has changed.
+    nothing but the marks has changed. `suggest_marks(u=True)` (0.17.0) is a second
+    look, with a table of its own (`toʻgʻri` under `tugri`), after a first that found
+    nothing.
   - `cyrillic_spelling`, a word converted into Latin and back with the table of
     stems. `_as_said` compares the two without the four letters, and nothing but
-    more of them is let through.
+    more of them is let through. `_with_ts` lets `тс` through for a `ц`: where the
+    table has a stem or a name with it (0.16.0), and where the word ends in one of a
+    short list of endings (`_FORM_WITH_C_RE`, 0.17.0) and the rules read it so
+    (`айцайдим` айтсайдим). Most words in `-ца` and `-цин` are right (`столовица`,
+    `вакцин`), so those are read only after a closed list of verbs (`кеца`).
 - `forms.py` (0.12.0; in JavaScript `js/src/forms.js`, a module of its own)
   has `stems` and `is_form`. The grammar is a text, `GRAMMAR`: a line for
   each state, with the suffixes that may follow and the state each leads to;
@@ -192,9 +199,12 @@ module imports it. `tests/test_privacy.py` pins both.
   word with the first (0.13.0) has states of its own, `OL` for `-ol-`, `VR`
   for `-aver-`, `EK` for `ekan`; none leads back to `V`, so each is read once.
   The defective verb (0.15.0) has states of its own too, `EM` and those it leads
-  to, since `emoq` has five forms and no others. `_spelt` looks for a
-  capital `K` or `Q` before the capitals of a word go: with a small `g` after it, an
-  abbreviation ends there, and `-ga` may stand for `-ka` and `-qa`.
+  to, since `emoq` has five forms and no others. The wish (`borgim`, 0.17.0) is
+  `WG`, which only a possessive leaves; `_verb` starts it from `WI`. Its `G` is that of
+  every other suffix: `k` after `k`, `q` after `q`, and `g` after anything else, `g` and
+  `gʻ` too (`teggim`). `_spelt` looks for a capital `K` or `Q` before the capitals of a
+  word go: with a small `g` after it, an abbreviation ends there, and `-ga` may stand
+  for `-ka` and `-qa`.
   `_not_taken` (0.16.0) gives the suffixes of `DERIVED` that a noun does not take as
   they are written: `-lik` if the list has the word in `-liq` and not in `-lik`, `-li`
   after `ll`, and `-li` after the `-moq` of a verb, where `MOQ_NOUNS` are the nouns
@@ -518,12 +528,32 @@ stems:
   the rules read the `ts` of `postsovetskiy` as one. `--report` lists the lex.uz pairs that the
   step makes wrong; the README has their number. The library reads the table
   as before.
+- The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
+  `tools/build_lexicon.py` writes as `FAMILIES`, the fifth argument of `Lexicon`,
+  in its step 11. Each is `(before, root, after, cyrillic)`: a regular expression
+  in three parts, the lookaround before, the root and the lookaround after, with
+  no capturing groups. `_lexicon_parts` asks `Lexicon.find_families` for the
+  roots in what the stem or the compound leaves, and puts the Cyrillic of each
+  in place of the letters it covers, if it begins and ends where a letter does;
+  a root is one item of `letters`, so `cyrillic_notes` reads it like a letter.
+  `find_families` first searches for any root without its conditions, since few
+  words have one, and tries the families only there; Python's `re` compares
+  each branch of an alternation with every character, so the roots are grouped
+  by their first letter. Without the two steps a word took ten times as long.
+  The 14 terms of `stems.tsv` there are entries, last in step 10.
+  A root must not lie across the border of a word and its suffix (`sirka` + `dan`,
+  `nemis` + `ing`, `kanal` + `gina`), nor come or go with a suffix. A condition is
+  therefore about what tells the two apart, and not about the words that were
+  found: `-misin` is `-мицин` before anything but an `i`, and before an `i`
+  (`gentamisini`, but `jamisini`) only after the front of an antibiotic's name.
+  `borders.tsv` there has the words and terms that the tests ask.
 
 In 0.4.1, `_ts_splits` also reads `-simon` and `-siz` followed by the
 suffixes of a noun or of a verb made with `-lan` or `-lash`, each in its
 place (`_TS_ADJECTIVE`), as т + с (since 0.16.0 `-soz` and `-sifat` too, the
 verbs in `-sira-`, `_TS_VERB`, and the endings of `-sa`, `-sin` and `-san` that
-`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan);
+`_TS_SUFFIXES` lacks, `_TS_FORMS`: ketsaydi, ketsinki, yigitsan; since 0.17.0
+the compounds in `-saroy` and `-sanoat`, `_TS_COMPOUND`);
 `_ROMAN_COUNTED` has `tip`, `trimestr`, `davr`, `faza` and `juft`; `_TLDS` in
 `protect` has `int`. The table has a
 second source, `evaluation/medical-2026-12/`, and `tools/build_lexicon.py`
@@ -580,8 +610,8 @@ In 0.5.0:
   and `True` for `migration_report`.
 - `spelling.py` (see Layout), Python only.
 
-In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 41 pairs,
-`latin_1995` and Cyrillic, written by hand from
+In 0.16.0, the abbreviations of Uzbek. `tables.UZBEK_ABBREVIATIONS` has 46 pairs (41
+then), `latin_1995` and Cyrillic, written by hand from
 `evaluation/abbreviations-2026-12/abbreviations.tsv` (a test compares them); the
 `latin_2026` form is what `map_word` makes of the first. `rules._UZBEK` has them by
 orthography, as the list writes them and in capitals. `map_word` works on letter
@@ -1066,7 +1096,10 @@ run and no install is needed.
   the words that stay); `test_changes_0_15_0.py` (0.15.0: the names of places
   and people); `test_changes_0_16_0.py` (0.16.0: the abbreviations of
   Uzbek, the new stems, the misspellings that `derived=True` read, abbreviations
-  of two letters, and a Russian word in an Uzbek sentence).
+  of two letters, and a Russian word in an Uzbek sentence);
+  `test_changes_0_17_0.py` (0.17.0: the roots of scientific terms, on the 462 of
+  `evaluation/terms-2026-12/terms.tsv` and on words in no file; т + с;
+  `suggest_marks(u=True)`; the five new abbreviations; `linear` itself).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
@@ -1083,6 +1116,8 @@ run and no install is needed.
   are timed in turn, by the time the processor spent on this process (on
   Windows by the clock) and without the garbage collector, and the least of
   each counts, so that neither other programs nor other tests fail one.
+  Since 0.17.0 a ratio of short times fails nothing: the work is repeated until the
+  shorter of the two takes more than 20 ms, and that ratio decides.
   `js/test/support.js` has the same, but for the garbage collector.
 - Documents: `test_documents.py` makes a file with `zipfile` of each of the
   samples of `document_samples.py`, which are XML written by hand with

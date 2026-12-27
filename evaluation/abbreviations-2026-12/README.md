@@ -1,13 +1,14 @@
 # Abbreviations of Uzbek, December 2026
 
-`abbreviations.tsv` lists 41 abbreviations in the three orthographies. The
+`abbreviations.tsv` lists 46 abbreviations in the three orthographies (41 in
+0.16.0; `MET`, `MGES`, `REV`, `TAXE` and `VEJX` since 0.17.0). The
 letters of one alphabet do not give the other: `YTT` is ЯТТ, from *yakka*, `TDYU`
 ТДЮУ, `GES` ГЭС, `DTS` ДТС and not ДЦ, `DXX` ДХХ and not the numeral 520, and
 МЧЖ is `MChJ` in the 1995 Latin alphabet and `MÇJ` in that of 2026.
 
 ## Source
 
-18 are marked `lex.uz`: they are taken from pairs of one document in both
+23 are marked `lex.uz`: they are taken from pairs of one document in both
 alphabets on lex.uz (`evaluation/lexuz-2026-12/` has the counts). lex.uz does
 not always write them alike: МЭК and МЕК, ГЭС and ГЕС.
 The other 23, marked `team`, are AkademTranslit's choice, December 2026, from

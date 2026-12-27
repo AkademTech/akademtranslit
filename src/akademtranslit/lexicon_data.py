@@ -1,22 +1,24 @@
 """The Latin -> Cyrillic exceptions table, made from lex.uz word pairs, a
-list of medical stems, a review of the table and lists of loanwords and of
-misspelt ones.
+list of medical stems, a review of the table, lists of loanwords and of
+misspelt ones, and scientific terms.
 
 Made by ``tools/build_lexicon.py`` from
 ``evaluation/lexuz-2026-12/lexuz-core-2026-12-06.tsv.gz``,
 ``evaluation/medical-2026-12/stems.tsv``,
 ``evaluation/lexicon-review-2026-12/review.tsv``,
-``evaluation/loanwords-2026-12/stems.tsv`` and
-``evaluation/misspellings-2026-12/stems.tsv``, with the prefixes of
-``evaluation/lexicon-review-2026-12/prefixes.tsv`` and the names of
-``evaluation/places-2026-12/proper-names.tsv``: do not edit, run
+``evaluation/loanwords-2026-12/stems.tsv``,
+``evaluation/misspellings-2026-12/stems.tsv`` and
+``evaluation/terms-2026-12/stems.tsv``, with the prefixes of
+``evaluation/lexicon-review-2026-12/prefixes.tsv``, the names of
+``evaluation/places-2026-12/proper-names.tsv`` and the families of
+``evaluation/terms-2026-12/families.tsv``: do not edit, run
 ``python tools/build_lexicon.py --write``. ``js/src/lexicon.js`` has the same
 entries. :mod:`akademtranslit.lexicon` reads it: one stem a line, its Cyrillic
 alone and, if it differs, before a suffix; ``+`` after a stem that takes
 suffixes only.
 """
 
-SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12"
+SOURCE = "lexuz-core-2026-12-06+medical-2026-12+review-2026-12+loanwords-2026-12+misspellings-2026-12+terms-2026-12"
 
 #: The first parts of compound words, after which a stem of the table is found.
 PREFIXES = (
@@ -59,9 +61,214 @@ PROPER_NAMES = (
     ("Xerd va Makdonald", "Херд ва Макдональд"),
 )
 
+#: The roots of scientific terms and their Cyrillic, found inside a word too
+#: (0.17.0); ``~`` is Uzbek suffixes, or nothing, up to the end of the word.
+FAMILIES = (
+    ("(?:(?<=^)|(?<=^pan)|(?<=trombo)|(?<=[aioy])(?<![bv]o))", "sito", "(?!r(?!e)|va?(?:$|[^aeiou])|n(?!ekr)|l(?!i[tz]|og|em)|ster|gaz|gʻ|kreat|(?:lar|ga|da|dan|si|m)?$)", "цито"),
+    ("(?:(?<=[^bv]o)|(?<=trombo))", "sit", "(?=oz(?!or)|ar|ur|cha|simon|~)", "цит"),
+    ("(?:(?<=^o)|(?<=^ovo))", "sit", "(?=cha|~)", "цит"),
+    ("(?<=^peri)", "sit", "(?=~)", "цит"),
+    ("(?<=trans)", "sit", "(?=oz)", "цит"),
+    ("^", "sit", "(?=idin)", "цит"),
+    ("^", "sitrul", "(?!l)", "цитрулл"),
+    ("^", "sitr", "(?=[aiu])", "цитр"),
+    ("(?:(?<=^)|(?<=[aioey]))", "sikl", "(?=e[a-z]|o(?!v)[a-z]|in(?![gio])|idin|it|iz(?!or)|$)", "цикл"),
+    ("(?:(?<=^re)|(?<=tra|ksi|ino|ige|eta|ime|klo|ava|ada|are))", "sikl", "(?=in)", "цикл"),
+    ("(?:(?<=^)|(?<=[io]))", "siklik", "", "циклик"),
+    ("", "siklovir", "", "цикловир"),
+    ("^", "sisplat", "", "цисплат"),
+    ("^", "seliak", "", "целиак"),
+    ("^", "selenter", "", "целентер"),
+    ("", "sirk", "(?=ul|um|adi(?:an|y))", "цирк"),
+    ("", "sirr", "(?=oz|ot)", "цирр"),
+    ("", "serebr", "(?=al|um|it|o(?:[aei]|va|pat|pl|sp|st|sit|t[eo]|kor|li[tz]|gen|me|re|z(?!or)))", "церебр"),
+    ("", "serebell", "", "церебелл"),
+    ("", "servit?sit", "", "цервицит"),
+    ("", "servik", "", "цервик"),
+    ("", "ent?sefal", "", "энцефал"),
+    ("", "sefal", "", "цефал"),
+    ("^", "sef", "(?=azol|iks|tri|tra|taz|tar|otak|oper|uro|epim|akl|podo|aman|dini|oksit)", "цеф"),
+    ("", "sistiserk", "", "цистицерк"),
+    ("(?<=[ioy])", "sist", "(?=it|is(?!h)|ein|o[a-km-z]|ek)", "цист"),
+    ("(?<=[oy])", "sist", "(?=in)", "цист"),
+    ("(?<=ole)", "sist", "", "цист"),
+    ("(?<=til)", "sist", "(?=ein)", "цист"),
+    ("^", "sist", "(?=it|in|ein|o[a-km-z]|ek|aden)", "цист"),
+    ("", "kalt?semi", "(?=ya|k)", "кальциеми"),
+    ("", "kalt?s", "(?=i(?:[aefoty]|n(?:oz|at|asi|id(?!a)|er|e[uvy]|ir)|di?ol|m(?:imet|et)|ko|gen|p[eo]|ur)|et)", "кальц"),
+    ("(?<=[aeo])", "sian", "(?=oz|ot|at|o[bgk]|id(?!a|ek|ir)|in(?![gi]))", "циан"),
+    ("(?:(?<=anto|fiko|mero|talo|gemo|akto|arbo)|(?<=^pio|izo))", "sian", "(?=in)", "циан"),
+    ("^", "eksentr", "", "эксцентр"),
+    ("", "sentr", "(?!oq|ogʻ)", "центр"),
+    ("", "sellyu", "", "целлю"),
+    ("", "sello", "(?=bi|fan)", "целло"),
+    ("^", "selom", "(?=ik)", "целом"),
+    ("^", "set", "(?=il(?![ai])|iriz|uks|rim)", "цет"),
+    ("^", "seremon", "", "церемон"),
+    ("^", "serkari", "", "церкари"),
+    ("^", "ser", "(?=umen|ulo)", "цер"),
+    ("^", "sinnar", "", "циннар"),
+    ("^", "simetid", "", "циметид"),
+    ("(?:^|(?<=izo|nor)|(?<=poli|allo))", "leysin", "", "лейцин"),
+    ("", "floksasin", "", "флоксацин"),
+    ("(?<=[eoa])(?<!^ka)", "misin", "(?!i)(?=~|cha|simon|roq)", "мицин"),
+    ("(?:(?<=nta|tro|ira|osa|nda|nko|reo|leo|neo|bra|ndo|ino|kso|gro|sfo|ito|uro|sto|asa|ivo|lbo|ido|era|igo|ixo|nia|^bio|^geo|^vio)|(?<=kana|rapa|itra|etra|tina|lika|suga|epto|apto|sizo|mono|romo|^nata))", "misin", "", "мицин"),
+    ("(?<=[bmnpst]i)", "sillin", "", "циллин"),
+    ("", "aset", "(?=il|on|aldeg|amin|amid)", "ацет"),
+    ("(?<!q)", "asid", "(?=oz|ofil|emi|uri|ogen)", "ацид"),
+    ("(?<!n)", "glis", "(?=er|irr|ira|id[io]l|in(?![gi]))", "глиц"),
+    ("(?:^|(?<=[dr]i|il)|(?<=oli)|(?<=beta))", "glis", "(?=i[nd])", "глиц"),
+    ("(?:(?<=bakteri)|(?<=insekti)|(?<=fungi)|(?<=pesti)|(?<=gerbi)|(?<=akari)|(?<=spermi)|(?<=geno)|(?<=strepto))", "sid", "", "цид"),
+    ("^", "suisid", "", "суицид"),
+    ("^", "antasid", "", "антацид"),
+    ("", "seno", "(?=z(?!o)|tip)", "цено"),
+    ("", "salisil", "", "салицил"),
+    ("", "basill", "", "бацилл"),
+    ("", "resess", "", "рецесс"),
+    ("", "residiv", "", "рецидив"),
+    ("", "spesif", "", "специф"),
+    ("", "spesial", "", "специал"),
+    ("", "septisem", "", "септицем"),
+    ("", "nosi", "(?=sep)", "ноци"),
+    ("(?<=pa)", "rasetam", "", "рацетам"),
+    ("", "plasent", "", "плацент"),
+    ("", "lesitin", "", "лецитин"),
+    ("(?<!tu)(?<!gʻo)", "vaksin", "", "вакцин"),
+    ("", "suksin", "", "сукцин"),
+    ("", "presipit", "", "преципит"),
+    ("", "misell", "", "мицелл"),
+    ("", "insident", "", "инцидент"),
+    ("", "koinsid", "(?=e|ir)", "коинцид"),
+    ("^", "pasi", "(?=y?ent)", "паци"),
+    ("", "siz", "(?=iya|ion)", "циз"),
+    ("(?<!j)", "insiz", "(?=iv|or)", "инциз"),
+    ("", "eks?siz", "(?=iya|ion)", "эксциз"),
+    ("", "ekss?ess", "(?!u)", "эксцесс"),
+    ("", "viss", "(?=er)", "висц"),
+    ("", "fass", "(?=i[aiokty])", "фасц"),
+    ("", "ssin", "(?=ti[gl])", "сцин"),
+    ("", "ssiatik", "", "сциатик"),
+    ("", "dissiplin", "", "дисциплин"),
+    ("(?:^|(?<=[aio]))", "s?sint", "(?=igr|ill)", "сцинт"),
+    ("^", "abss?", "(?=ess|iss|(?<=ss)int|izin(?!g(?:$|i)))", "абсц"),
+    ("(?<=[flnrv]e)", "s?sens", "(?=iya)", "сценц"),
+    ("(?<=[flnrv]e)", "ss", "(?=en[st]|ein)", "сц"),
+    ("(?<=uore|mine)", "sent", "", "сцент"),
+    ("(?:^|(?<=ko))", "sili", "(?=ya|ar|at|of)", "цили"),
+    ("", "inflyuen(?:ts|s)a", "", "инфлюэнца"),
+    ("", "influen(?:ts|s)a", "", "инфлюэнца"),
+    ("(?:(?<=[dgjnv])|(?<=fer)|(?<=ist)|(?<=[ip][oei]t))", "ens", "(?=iya|iat)", "енц"),
+    ("(?<=iva)", "lens", "(?=iya)", "ленц"),
+    ("(?<=i)", "y?ens", "(?=iya)", "енц"),
+    ("", "ensial", "", "енциал"),
+    ("(?<=v)", "ension", "", "енцион"),
+    ("", "stans", "(?=iya|ion)", "станц"),
+    ("(?<=toler)", "ans", "(?=iya)", "анц"),
+    ("(?:(?<=^)|(?<=inter))", "aks", "(?=iya|ion)", "акц"),
+    ("(?<![ap])(?<!ft)", "raks", "(?=iya|ion)", "ракц"),
+    ("", "duks", "(?=iya|ion)", "дукц"),
+    ("", "feks", "(?=iya|ion)", "фекц"),
+    ("", "seks", "(?=iya|ion)", "секц"),
+    ("", "zeks", "(?=iya|ion)", "зекц"),
+    ("(?:(?<=^)|(?<=^e)|(?<=se)|(?<=ol)|(?<=tel))", "leks", "(?=iya|ion)", "лекц"),
+    ("", "kompleks", "(?=iya)", "комплекц"),
+    ("(?:(?<=[kr]or)|(?<=di)|(?<=sur))", "reks", "(?=iya|ion)", "рекц"),
+    ("^", "ereks", "(?=iya|ion)", "эрекц"),
+    ("", "teks", "(?=iya|ion)", "текц"),
+    ("(?<=kon)", "neks", "(?=iya)", "некц"),
+    ("", "inyeks", "(?=iya|ion)", "инъекц"),
+    ("(?<=[aeo])", "yeks", "(?=iya|ion)", "екц"),
+    ("", "speks", "(?=iya|ion)", "спекц"),
+    ("", "veks", "(?=iya|ion)", "векц"),
+    ("", "riks", "(?=iya|ion)", "рикц"),
+    ("(?<!e)", "diks", "(?=iya|ion)", "дикц"),
+    ("(?<=tr)", "uks", "(?=iya|ion)", "укц"),
+    ("^", "auks", "(?=ion)", "аукц"),
+    ("", "unks", "(?=iya|ion)", "ункц"),
+    ("(?<!f)", "inks", "(?=iya)", "инкц"),
+    ("", "sanks", "(?=iya|ion)", "санкц"),
+    ("(?<!anti)(?<!^a)(?<=[a-z])", "seps", "(?=iya|ion)", "цепц"),
+    ("(?<!anti)(?<!^a)(?<=[a-z])", "tseps", "(?=iya|ion)", "цепц"),
+    ("(?<=[a-z])", "sept", "(?=iv|or)", "цепт"),
+    ("(?<=re)", "sept", "", "цепт"),
+    ("", "konsept", "", "концепт"),
+    ("", "rbs", "(?=iya|ion)", "рбц"),
+    ("", "skrips", "(?=iya|ion)", "скрипц"),
+    ("", "rups", "(?=iya|ion)", "рупц"),
+    ("", "miel", "(?=i|o|~)", "миел"),
+    ("", "piel", "(?=it|o)", "пиел"),
+    ("", "ient", "(?!er|ro(?!q|gʻ)|om|od)", "иент"),
+    ("", "iemi", "(?=ya|k)", "иеми"),
+    ("", "gigien", "", "гигиен"),
+    ("^", "diet", "(?=olog|oter)", "диет"),
+    ("", "karies", "", "кариес"),
+    ("", "riet", "(?=al|et)", "риет"),
+    ("", "ektomi", "", "эктоми"),
+    ("(?<!at[ei]l)", "ektaz", "(?![ao])", "эктаз"),
+    ("", "esteraz", "", "эстераз"),
+    ("", "epiteli", "", "эпители"),
+    ("", "epiderm", "", "эпидерм"),
+    ("", "ezofag", "", "эзофаг"),
+    ("", "embol", "(?=i|o|e)", "эмбол"),
+    ("", "mult", "(?=i|o[a-z]|fil)", "мульт"),
+    ("^", "malnutr", "", "мальнутр"),
+    ("^", "silfon", "", "сильфон"),
+    ("^", "silvestr", "", "сильвестр"),
+    ("^", "altern", "(?=[aio])", "альтерн"),
+    ("", "simultan", "", "симультан"),
+    ("", "sulf", "(?!uru|iqh)", "сульф"),
+    ("", "valv", "(?=u|o|e|a(?!la(?!r(?!o[qg]))))", "вальв"),
+    ("^", "valg", "(?=us|iz|at?si[yo])", "вальг"),
+    ("^", "valpro", "", "вальпро"),
+    ("", "salmonell", "", "сальмонелл"),
+    ("", "salpin", "(?=g[eio]|ks)", "сальпин"),
+    ("", "albumin", "", "альбумин"),
+    ("^", "alb", "(?=in[io]|it|end)", "альб"),
+    ("^", "algolog", "", "альголог"),
+    ("^", "algin", "(?!a(?!t))", "альгин"),
+    ("", "analg", "(?=e[tz])", "анальг"),
+    ("^", "analgin", "(?!a)", "анальгин"),
+    ("", "aldeg", "", "альдег"),
+    ("", "aldoster", "", "альдостер"),
+    ("^", "aldo", "(?=z[ai]|la)", "альдо"),
+    ("^", "alfa", "(?=[a-z]{3})(?!vit|lar)", "альфа"),
+    ("", "alveol", "", "альвеол"),
+    ("", "oftalm", "", "офтальм"),
+    ("", "pulm", "(?=on)", "пульм"),
+    ("", "pulp", "(?=a(?![rxy])|it|ekt|o(?:s(?!h)|[tz]|vo))", "пульп"),
+    ("", "pulver", "(?=iz)", "пульвер"),
+    ("", "puls", "(?=at|ar~|asiy|i(?:on|ro)|o(?:ks|met|ter|gr))", "пульс"),
+    ("(?<=im)", "puls", "", "пульс"),
+    ("", "uls", "(?=iya|ion|iv)", "ульс"),
+    ("", "emul", "(?=g|s)", "эмуль"),
+    ("", "kult", "(?=ur|iv)", "культ"),
+    ("(?:(?<=^o)|(?<=^ok))", "kult", "", "культ"),
+    ("", "skulpt", "", "скульпт"),
+    ("", "kulmin", "", "кульмин"),
+    ("", "delt", "(?=a|oi)", "дельт"),
+    ("", "galvan", "", "гальван"),
+    ("", "filtr", "", "фильтр"),
+    ("^", "falsif", "", "фальсиф"),
+    ("", "malt", "(?=oz|az(?!o)|ode)", "мальт"),
+    ("^", "malform", "", "мальформ"),
+    ("", "gelmint", "", "гельминт"),
+    ("", "volt", "(?![ei]r)", "вольт"),
+    ("", "vulv", "(?=a|it|o[a-z]|ek)", "вульв"),
+    ("", "vulg", "(?=ar)", "вульг"),
+    ("", "bulb", "(?=ar(?!o[qg])|it|iya|o(?:sp|ka|ur|to|mem|ven))", "бульб"),
+    ("", "kolp", "(?=it(?!s)|o[a-z])", "кольп"),
+    ("", "kalkul", "", "калькул"),
+    ("", "kalmodul", "", "кальмодул"),
+    ("(?<!y)", "palm", "(?=it|ar(?!o[qg]))", "пальм"),
+    ("", "palpat", "", "пальпат"),
+    ("", "solv", "(?=at|ent|ol)", "сольв"),
+    ("", "pelv", "(?=i|ek)", "пельв"),
+    ("", "ultra", "(?=[a-z])", "ультра"),
+)
+
 ENTRIES = """\
 abduksiya абдукция
-absess абцесс
+absess абсцесс
 absorbsion абсорбцион
 absorbsiya абсорбция
 absses абсцес
@@ -162,7 +369,7 @@ apostil апостиль апостил
 appersepsiya апперцепция
 artel+ артель артел
 artikl артикль артикл
-artralgiya артральгия
+artralgiya артралгия
 aryergard арьергард
 aryerssena арьерсцена
 asfalt асфальт
@@ -202,6 +409,8 @@ avtopatrul автопатруль автопатрул
 avtossepka автосцепка
 avtostansiya автостанция
 badya+ бадья
+bakteremiya бактериемия
+bakteriotsin бактериоцин
 balneolog бальнеолог
 balneoterapiya бальнеотерапия
 balzam бальзам
@@ -212,6 +421,7 @@ barrel баррель баррел
 baryer барьер
 batalon батальон
 batalyon батальон
+batsitratsin бацитрацин
 bazalt базальт
 bekgraund бэкграунд
 bekkerel беккерель беккерел
@@ -323,6 +533,7 @@ diksiya дикция
 dipol+ диполь дипол
 direksiya дирекция
 dirijor дирижёр
+diseksiya диссекция
 disfunksional дисфункционал
 disfunksiya дисфункция
 disol дисоль дисол
@@ -444,6 +655,7 @@ feldmarshal фельдмаршал
 feldsher фельдшер
 feldyeger фельдъегер
 felyeton фельетон
+fensiklidin фенциклидин
 fentezi фэнтези
 fenxel фенхель фенхел
 ferromarganes ферромарганец
@@ -890,6 +1102,7 @@ lichnost личность личност
 limfadenektomiya лимфаденэктомия
 limfangioleyomiomatoz лимфангиолейомиоматоз
 limfodisseksiya лимфодиссекция
+lipofussin липофусцин
 liposaksiya липосакция
 lisenziya лицензия
 lisey лицей
@@ -1000,7 +1213,7 @@ multibiometrik мультибиометрик
 multidissiplinar мультидисциплинар
 multifokal мультифокал
 multiindikator мультииндикатор
-multik мультик
+multik+ мультик
 multilift мультилифт
 multilist мультилист
 multimedia мультимедиа
@@ -1042,6 +1255,7 @@ neft нефть нефт
 nekrektomiya некрэктомия
 nekropol некрополь некропол
 nelma+ нельма
+niatsin ниацин
 nikel никель никел
 nimstansiya нимстанция
 nippel ниппель ниппел
@@ -1442,7 +1656,7 @@ selibat целибат
 sellofan целлофан
 selluloid целлулоид
 sellyuloza целлюлоза
-selofan целофан
+selofan целлофан
 selsin сельсин
 selsiy цельсий
 selskogo сельского
@@ -1481,7 +1695,7 @@ serebrovaskulyar цереброваскуляр
 serezin церезин
 seriy+ церий
 serussit церуссит
-servikalgiya цервикальгия
+servikalgiya цервикалгия
 sesarka цесарка
 setirizin цетиризин
 setse+ цеце
@@ -1531,6 +1745,7 @@ siferblat циферблат
 siflutrin цифлутрин
 sifra+ цифра
 sifrovoy цифровой
+sigalotrin цигалотрин
 sigan+ циган
 sikada цикада
 sikl цикл
@@ -1614,6 +1829,7 @@ sitotoksik цитотоксик
 sitoximiya цитохимия
 sitoxrom цитохром
 sitozin цитозин
+sitozol цитозоль цитозол
 sitra+ цитра
 sitral цитрал
 sitrat цитрат
@@ -1768,7 +1984,7 @@ tokar токарь токар
 toksikoinfeksiya токсикоинфекция
 tolko только
 tonnel тоннель тоннел
-torakalgiya торакальгия
+torakalgiya торакалгия
 tradeskansiya традесканция
 traektoriya траектория
 traksion тракцион

@@ -127,6 +127,12 @@ export interface Lexicon {
    * lowercase is found in any case.
    */
   readonly names: readonly (readonly [latin: string, cyrillic: string, beforeSuffix?: string])[];
+  /**
+   * The roots of terms, found inside a word too, after the stems (0.17.0):
+   * three parts of a regular expression, what stands before the root, the root
+   * and what stands after it, and the root in Cyrillic.
+   */
+  readonly families: readonly (readonly [before: string, root: string, after: string, cyrillic: string])[];
   /** The Cyrillic of a latin_1995 stem, alone and before a suffix, or null. */
   get(stem: string): [alone: string, beforeSuffix: string] | null;
   /** Every entry, in the order of the stems; suffixesOnly: the stem is found only alone or before suffixes. */

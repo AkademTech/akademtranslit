@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.10"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.11"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -209,6 +209,8 @@ LATIN_VOWELS = frozenset("aeiouö")
 #: this short.
 TS_LOANWORD_STEMS = (
     "tablits", "teplits", "stolits", "ulits", "bolnits", "granits", "gostinits",
+    # 0.17.0
+    "kunits", "ostrits", "yedinits", "pivnits", "pshenits", "mokrits", "chechevits",
 )
 
 # --- the 2026 reform ---------------------------------------------------------
@@ -397,10 +399,11 @@ UZBEK_ABBREVIATIONS = (
     ("AES", "АЭС"), ("ATS", "АТС"), ("AYQSH", "АЁҚШ"), ("BSF", "БЦФ"), ("DTS", "ДТС"), ("DXX", "ДХХ"),
     ("FES", "ФЭС"), ("FHDY", "ФҲДЁ"), ("GES", "ГЭС"), ("GRES", "ГРЭС"), ("GTES", "ГТЭС"),
     ("IES", "ИЭС"), ("ITSI", "ИТСИ"), ("KBTEB", "КБТЭБ"), ("MAGATE", "МАГАТЭ"), ("MChJ", "МЧЖ"), ("MEI", "МЭИ"),
-    ("MEK", "МЭК"), ("MTS", "МТС"), ("MXX", "МХХ"), ("OKED", "ОКЭД"), ("PET", "ПЭТ"), ("PSR", "ПЦР"),
-    ("PTS", "ПТС"), ("QES", "ҚЭС"), ("QTEL", "ҚТЭЛ"), ("QYoSV", "ҚЙоСВ"), ("RSEM", "РСЭМ"), ("SES", "СЭС"),
-    ("SHES", "ШЭС"), ("SNiP", "СНиП"), ("TDYU", "ТДЮУ"), ("TEO", "ТЭО"), ("TEQQ", "ТЭҚҚ"), ("TES", "ТЭС"),
-    ("TETS", "ТЭЦ"), ("VED", "ВЭД"), ("XEB", "ХЭБ"), ("XEI", "ХЭИ"), ("YIDXP", "ЯИДХП"), ("YTT", "ЯТТ"),
+    ("MEK", "МЭК"), ("MET", "МЭТ"), ("MGES", "МГЭС"), ("MTS", "МТС"), ("MXX", "МХХ"), ("OKED", "ОКЭД"),
+    ("PET", "ПЭТ"), ("PSR", "ПЦР"), ("PTS", "ПТС"), ("QES", "ҚЭС"), ("QTEL", "ҚТЭЛ"), ("QYoSV", "ҚЙоСВ"),
+    ("REV", "РЭВ"), ("RSEM", "РСЭМ"), ("SES", "СЭС"), ("SHES", "ШЭС"), ("SNiP", "СНиП"), ("TAXE", "ТАХЭ"),
+    ("TDYU", "ТДЮУ"), ("TEO", "ТЭО"), ("TEQQ", "ТЭҚҚ"), ("TES", "ТЭС"), ("TETS", "ТЭЦ"), ("VED", "ВЭД"),
+    ("VEJX", "ВЭЖХ"), ("XEB", "ХЭБ"), ("XEI", "ХЭИ"), ("YIDXP", "ЯИДХП"), ("YTT", "ЯТТ"),
 )
 
 #: The short words whose ``ts`` is ``ц`` in capitals too (0.16.0), in lowercase

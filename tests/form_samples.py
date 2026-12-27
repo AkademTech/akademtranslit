@@ -106,6 +106,26 @@ FORMS = [
     ("PQda", "pq"), ("PQga", "pq"), ("PQqa", "pq"), ("XKning", "xk"), ("JKda", "jk"), ("PQlarda", "pq"), ("PQda-chi", "pq"),
     # with the hyphen that the rules ask for
     ("boʻlsa-da", "boʻlmoq"),
+    # 0.17.0: the wish, -gi with a possessive; -ki after k, -qi after q, -gi after g and gʻ too
+    ("borgim", "bormoq"), ("borging", "bormoq"), ("borgisi", "bormoq"), ("borgimiz", "bormoq"), ("koʻrgingiz", "koʻrmoq"),
+    ("borgilari", "bormoq"), ("uxlagisi", "uxlamoq"), ("yigʻlagim", "yigʻlamoq"), ("yegim", "yemoq"), ("ichgim", "ichmoq"),
+    ("koʻrishgim", "koʻrmoq"), ("yozdirgisi", "yozmoq"), ("ekkim", "ekmoq"), ("bukkisi", "bukmoq"),
+    ("chiqqim", "chiqmoq"), ("chiqqingiz", "chiqmoq"), ("yoqqisi", "yoqmoq"), ("teggim", "tegmoq"), ("teggisi", "tegmoq"),
+    ("teggingiz", "tegmoq"), ("eggisi", "egmoq"), ("yigʻgim", "yigʻmoq"), ("yigʻgisi", "yigʻmoq"), ("sogʻgim", "sogʻmoq"),
+    ("sogʻgimiz", "sogʻmoq"), ("ogʻgisi", "ogʻmoq"), ("teggan", "tegmoq"), ("yigʻgan", "yigʻmoq"), ("sogʻguncha", "sogʻmoq"),
+    ("ogʻgach", "ogʻmoq"),
+    # particles and markers that close a form
+    ("borsamikan", "bormoq"), ("borsammikan", "bormoq"), ("borsangmikin", "bormoq"), ("borsinmikan", "bormoq"),
+    ("borganmikin", "bormoq"), ("borganmikan", "bormoq"), ("borarmikin", "bormoq"), ("bordimikin", "bormoq"),
+    ("boradimikin", "bormoq"), ("boribdimikan", "bormoq"), ("kitobmikan", "kitob"), ("yaxshimikin", "yaxshi"),
+    ("borgandirsan", "bormoq"), ("borgandirmiz", "bormoq"), ("boradigandirsizlar", "bormoq"),
+    ("yozganmishsan", "yozmoq"), ("borganmishlar", "bormoq"), ("borarmish", "bormoq"), ("bormasmish", "bormoq"),
+    ("bormoqchimishman", "bormoq"), ("borgachgina", "bormoq"), ("chiqqachgina", "chiqmoq"), ("borgachoq", "bormoq"),
+    ("ketsaydikan", "ketmoq"), ("ketsaydimikan", "ketmoq"), ("ketsaydinglar", "ketmoq"),
+    # after a word of a closed list
+    ("ertagayoq", "erta"), ("ertagayoq", "ertaga"), ("bugundanoq", "bugun"), ("kimdirga", "kim"), ("kimdirning", "kim"),
+    ("nimadirni", "nima"), ("qaysidir", "qaysi"), ("kimdirlarga", "kim"), ("bizningcha", "biz"), ("sizningcha", "siz"),
+    ("meningcha", "men"), ("uningcha", "u"), ("menikidan", "men"), ("senikilarga", "sen"),
 ]
 
 # With derived=True only.
@@ -159,4 +179,12 @@ OTHERS = [
     ("koʻtarmoqlilar", "koʻtarmoq"), ("bermoqli", "bermoq"),
     # two letters, but not two capitals and a suffix in small letters
     ("pqda", "pq"), ("PQDA", "pq"), ("Pqda", "pq"), ("PQka", "pq"), ("Tayoq", "ta"),
+    # 0.17.0: the wish of a noun, with another letter, and without a possessive
+    ("kitobgim", "kitob"), ("kitobgisi", "kitob"), ("borgim", "bor"), ("borgim", "bola"), ("yaxshigim", "yaxshi"),
+    ("ekgim", "ekmoq"), ("chiqgim", "chiqmoq"), ("chiqkim", "chiqmoq"), ("tekim", "tegmoq"), ("tegim", "tegmoq"), ("tekkim", "tegmoq"),
+    ("tekkisi", "tegmoq"), ("ekkim", "egmoq"), ("soqqim", "sogʻmoq"), ("yiqqim", "yigʻmoq"), ("yiqqisi", "yigʻmoq"),
+    ("tekkan", "tegmoq"), ("yiqqan", "yigʻmoq"), ("tegkim", "tegmoq"), ("sogʻqim", "sogʻmoq"), ("chiqgisi", "chiqmoq"),
+    ("soqgim", "sogʻmoq"), ("borgi", "bormoq"), ("sevgi", "sevmoq"), ("ukki", "uk"), ("borgimda", "bormoq"),
+    # -dir and what follows it, -ningcha and -dikan, each after some words only
+    ("kitobdirga", "kitob"), ("kitobningcha", "kitob"), ("bordikan", "bormoq"), ("bordirsan", "bormoq"), ("ketsaydikansan", "ketmoq"),
 ]

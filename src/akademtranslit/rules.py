@@ -888,20 +888,29 @@ _TS_VERB = (
 # The conditional with its persons and its past (aytsaydim, ketsamdi,
 # aytsalaringiz), the person -san of a noun (yigitsan, doʻstsanlar), and the
 # imperative with its past (ketsindi), then particles, any number of them
-# (ketsinki, hayotsanki, ketsayam): 0.16.0. Not in _TS_SUFFIXES: a case or
-# -lik, which may follow those, does not follow these. A run of particles can
-# be read in one way only, so a match takes linear time.
+# (ketsinki, hayotsanki, ketsayam): 0.16.0; the persons -nglar and -ngizlar,
+# and ekan after the past (ketsaydinglar, ketsanglarki, ketsaydikan): 0.17.0.
+# Not in _TS_SUFFIXES: a case or -lik, which may follow those, does not follow
+# these. A run of particles can be read in one way only, so a match takes
+# linear time.
 _TS_PARTICLES = "da|ki|kim|mi|chi|ku|yu|u|mikan|mikin|gina|oq|yoq"
 _TS_FORMS = (
-    "(?:sa(?:ydi(?:m|k|ng|ngiz|lar)?|(?:m|k|ng|ngiz|lar|laringiz)(?:di)?)?|san(?:lar)?)"
+    "(?:sa(?:ydi(?:m|k|ng|ngiz|nglar|ngizlar|lar|kan)?|(?:m|k|ng|ngiz|nglar|ngizlar|lar|laringiz)(?:di)?)?|san(?:lar)?)"
     "(?:y?am|" + _TS_PARTICLES + ")*"
     "|sin(?:lar)?(?:di|ikin)?(?:am|" + _TS_PARTICLES + ")*"
 )
 
+# The second word of a compound: tijoratsaroy, oziqovqatsanoat (0.17.0).
+_TS_COMPOUND = "(?:saroy|(?:sut)?sanoat)" + _TS_NOUN + _TS_PERSON
+
 _TS_SUFFIX_RE = re.compile(
     "(?:" + "|".join(_TS_SUFFIXES) + ")(?:" + "|".join(_TS_FOLLOWERS) + ")*"
-    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB
+    "|" + _TS_FORMS + "|" + _TS_ADJECTIVE + "|" + _TS_VERB + "|" + _TS_COMPOUND
 )
+
+# Names of substances in -tsin that read as a verb and its -sin: indometatsin
+# (0.17.0).
+_TS_BEFORE_IN = ("indometa", "amina", "karbeto", "melano", "pentazo", "tetrade")
 
 _VOWELS_AND_Y = LATIN_VOWELS | {"y"}
 
@@ -933,11 +942,13 @@ def _ts_splits(word: str, i: int) -> bool:
           ``-ица`` nouns (tablitsa, teplitsalar).
        e. ``patsan``, which would be pat + -san, and ``-meditsina`` and
           ``vaktsina``, whose possessive would be -sin and the particle -am
-          (meditsinam, my medicine; 0.16.0). patsiz and ketsinam are т + с.
+          (meditsinam, my medicine; 0.16.0), and a few substances in -tsin
+          (``indometatsin``; 0.17.0). patsiz and ketsinam are т + с.
 
     4. The s opens an Uzbek suffix and everything after it is suffixes: т + с
        (ketsa, ketsinmi, hayotsizlik; since 0.16.0 ketsaydi, ketsinki and
-       yigitsan too). Starting with the right letters is not enough --
+       yigitsan too), or one of two words of a compound (tijoratsaroy,
+       oziqovqatsanoat; 0.17.0). Starting with the right letters is not enough --
        meditsina and natsizm stay ц. After ``siz`` and ``simon`` the suffixes
        of a noun and of a verb made with ``lan`` or ``lash`` follow, each in
        its place (otsimonlar, harakatsizliklari, rahatsizlantiradi; 0.4.1),
@@ -967,6 +978,8 @@ def _ts_splits(word: str, i: int) -> bool:
     if word[:i] == "pa" and word.startswith("an", i + 2):
         return False
     if word.startswith("ina", i + 2) and word.endswith(("medi", "vak"), 0, i):
+        return False
+    if word.startswith("in", i + 2) and word.endswith(_TS_BEFORE_IN, 0, i):
         return False
     return _TS_SUFFIX_RE.fullmatch(rest) is not None
 
@@ -1034,6 +1047,12 @@ def lexicon_word_to_cyrillic(word: str, lexicon) -> str:
     longest such prefix is taken. ``telefon``, ``geolog`` (a rest of three
     letters) and ``avtomobil`` (a longer stem of the table) are written as
     before.
+
+    A family of terms (0.17.0): in what the stem or the compound leaves, or in
+    the whole word if there is none, the roots that
+    :meth:`~akademtranslit.lexicon.Lexicon.find_families` finds are written as
+    the table has them, those that begin and end where a letter does:
+    gidrosefaliya -> гидроцефалия, reinfeksiya -> реинфекция.
     """
     head, letters, _, _ = _lexicon_parts(word, lexicon)
     return head + "".join(letters)
@@ -1046,13 +1065,37 @@ def _lexicon_parts(word: str, lexicon) -> tuple:
     used)``. ``head`` is what the table writes, the stem or a compound's
     prefix and stem, or ``""``; ``letters`` the Cyrillic of each letter the
     rules write after it, ``starts`` the index in ``word`` where each of
-    those letters begins, and ``used`` whether a stem of the table was used.
+    those letters begins, and ``used`` whether the table was used.
     ``head + "".join(letters)`` is the word in Cyrillic (0.8.0, for
-    :func:`~akademtranslit.convert_detailed`)."""
+    :func:`~akademtranslit.convert_detailed`). The root of a family (0.17.0)
+    is one item of ``letters``, with one start."""
     starts: list[int] = []
     out = _latin_1995_letters_to_cyrillic(word, starts)
     if lexicon is None:
         return "", out, starts, False
+    head, letters, starts, used = _stem_parts(word, out, starts, lexicon)
+    at = starts[0] if starts else len(word)
+    index = None
+    done = 0
+    items: list[str] = []
+    begins: list[int] = []
+    for begin, end, cyrillic in lexicon.find_families(word, at):
+        if index is None:
+            index = {start: k for k, start in enumerate(starts)}
+            index[len(word)] = len(starts)
+        if begin not in index or end not in index:
+            continue
+        items += letters[done:index[begin]] + [cyrillic]
+        begins += starts[done:index[begin]] + [begin]
+        done = index[end]
+    if not done:
+        return head, letters, starts, used
+    return head, items + letters[done:], begins + starts[done:], True
+
+
+def _stem_parts(word: str, out: list, starts: list, lexicon) -> tuple:
+    """:func:`_lexicon_parts` without the families: ``out`` and ``starts``
+    are what the rules write for ``word`` and where each letter begins."""
     found = lexicon.find(word, starts)
     if lexicon.prefixes:
         compound = _compound_parts(word, starts, found, lexicon)
