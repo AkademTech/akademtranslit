@@ -494,8 +494,13 @@
    "to_cyrillic_skip_english": "Модерн проблемс оф linguistics"
   },
   "e057": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Дигитал economy: чалленгес анд оппортунитиэс"
+   "english_spans": [
+    [
+     0,
+     45
+    ]
+   ],
+   "to_cyrillic_skip_english": "Digital economy: challenges and opportunities"
   },
   "e058": {
    "english_spans": [
@@ -507,8 +512,13 @@
    "to_cyrillic_skip_english": "List of abbreviations"
   },
   "e059": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Теачинг Энглиш тҳроугҳ гамес"
+   "english_spans": [
+    [
+     0,
+     30
+    ]
+   ],
+   "to_cyrillic_skip_english": "Teaching English through games"
   },
   "e060": {
    "english_spans": [
@@ -725,16 +735,26 @@
    "to_cyrillic_skip_english": "WHO тавсиялари асосида янги тартиб ишлаб чиқилди."
   },
   "e091": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Google Чроме браузери орқали киринг."
+   "english_spans": [
+    [
+     7,
+     13
+    ]
+   ],
+   "to_cyrillic_skip_english": "Google Chrome браузери орқали киринг."
   },
   "e092": {
    "english_spans": [],
    "to_cyrillic_skip_english": "New Ёрк шаҳрида ўтказилган анжуманда уч киши қатнашди."
   },
   "e093": {
-   "english_spans": [],
-   "to_cyrillic_skip_english": "Ҳарвард Бусинесс Счоол битирувчиси маъруза ўқиди."
+   "english_spans": [
+    [
+     17,
+     23
+    ]
+   ],
+   "to_cyrillic_skip_english": "Ҳарвард Бусинесс School битирувчиси маъруза ўқиди."
   },
   "e094": {
    "english_spans": [],
@@ -1044,5 +1064,13562 @@
    "english_spans": [],
    "to_cyrillic_skip_english": "У уйга кетди."
   }
- }
+ },
+ "words": [
+  {
+   "text": "search va SEARCH va Search",
+   "english_spans": [
+    [
+     0,
+     6
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     20,
+     26
+    ]
+   ],
+   "latin_2026": "search va SEARCH va Search",
+   "cyrillic": "search ва SEARCH ва Search",
+   "detailed": [
+    [
+     0,
+     6,
+     "search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     9,
+     "va",
+     []
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     16,
+     "SEARCH",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     19,
+     "va",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     26,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      10,
+      16,
+      "english-skipped",
+      null
+     ],
+     [
+      20,
+      26,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "search va SEARCH va Search"
+   }
+  },
+  {
+   "text": "searches va searched va searching va searchable",
+   "english_spans": [
+    [
+     0,
+     8
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     37,
+     47
+    ]
+   ],
+   "latin_2026": "searches va searched va searching va searchable",
+   "cyrillic": "searches ва searched ва searching ва searchable",
+   "detailed": [
+    [
+     0,
+     8,
+     "searches",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     11,
+     "va",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     20,
+     "searched",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     23,
+     "va",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     33,
+     "searching",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     36,
+     "va",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     47,
+     "searchable",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      8,
+      "english-skipped",
+      null
+     ],
+     [
+      12,
+      20,
+      "english-skipped",
+      null
+     ],
+     [
+      24,
+      33,
+      "english-skipped",
+      null
+     ],
+     [
+      37,
+      47,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "searches va searched va searching va searchable"
+   }
+  },
+  {
+   "text": "changes va changed va changer va unleashed",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     22,
+     29
+    ],
+    [
+     33,
+     42
+    ]
+   ],
+   "latin_2026": "changes va changed va changer va unleashed",
+   "cyrillic": "changes ва changed ва changer ва unleashed",
+   "detailed": [
+    [
+     0,
+     7,
+     "changes",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     10,
+     "va",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     18,
+     "changed",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     21,
+     "va",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     29,
+     "changer",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     32,
+     "va",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     42,
+     "unleashed",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      11,
+      18,
+      "english-skipped",
+      null
+     ],
+     [
+      22,
+      29,
+      "english-skipped",
+      null
+     ],
+     [
+      33,
+      42,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "changes va changed va changer va unleashed"
+   }
+  },
+  {
+   "text": "hierarchies va churches va shredding va publishers",
+   "english_spans": [
+    [
+     0,
+     11
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     27,
+     36
+    ],
+    [
+     40,
+     50
+    ]
+   ],
+   "latin_2026": "hierarchies va churches va shredding va publishers",
+   "cyrillic": "hierarchies ва churches ва shredding ва publishers",
+   "detailed": [
+    [
+     0,
+     11,
+     "hierarchies",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     14,
+     "va",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     23,
+     "churches",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     26,
+     "va",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     36,
+     "shredding",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     39,
+     "va",
+     []
+    ],
+    [
+     39,
+     40,
+     " ",
+     []
+    ],
+    [
+     40,
+     50,
+     "publishers",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      11,
+      "english-skipped",
+      null
+     ],
+     [
+      15,
+      23,
+      "english-skipped",
+      null
+     ],
+     [
+      27,
+      36,
+      "english-skipped",
+      null
+     ],
+     [
+      40,
+      50,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "hierarchies va churches va shredding va publishers"
+   }
+  },
+  {
+   "text": "cheaply va chainless va cheerful va sharpness",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     36,
+     45
+    ]
+   ],
+   "latin_2026": "cheaply va chainless va cheerful va sharpness",
+   "cyrillic": "cheaply ва chainless ва cheerful ва sharpness",
+   "detailed": [
+    [
+     0,
+     7,
+     "cheaply",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     10,
+     "va",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     20,
+     "chainless",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     23,
+     "va",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     32,
+     "cheerful",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     35,
+     "va",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     45,
+     "sharpness",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      11,
+      20,
+      "english-skipped",
+      null
+     ],
+     [
+      24,
+      32,
+      "english-skipped",
+      null
+     ],
+     [
+      36,
+      45,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "cheaply va chainless va cheerful va sharpness"
+   }
+  },
+  {
+   "text": "establishment va teachings va shipments",
+   "english_spans": [
+    [
+     0,
+     13
+    ],
+    [
+     17,
+     26
+    ],
+    [
+     30,
+     39
+    ]
+   ],
+   "latin_2026": "establishment va teachings va shipments",
+   "cyrillic": "establishment ва teachings ва shipments",
+   "detailed": [
+    [
+     0,
+     13,
+     "establishment",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     16,
+     "va",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     26,
+     "teachings",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     29,
+     "va",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     39,
+     "shipments",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      13,
+      "english-skipped",
+      null
+     ],
+     [
+      17,
+      26,
+      "english-skipped",
+      null
+     ],
+     [
+      30,
+      39,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "establishment va teachings va shipments"
+   }
+  },
+  {
+   "text": "shreding va chasd va churchies",
+   "english_spans": [],
+   "latin_2026": "şreding va çasd va çurçies",
+   "cyrillic": "шрединг ва часд ва чурчиэс",
+   "detailed": [
+    [
+     0,
+     8,
+     "şreding",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     11,
+     "va",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     17,
+     "çasd",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     20,
+     "va",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     30,
+     "çurçies",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "şreding va çasd va çurçies"
+   }
+  },
+  {
+   "text": "Chelsea CHELSEA chelsea CHElsea",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     15
+    ]
+   ],
+   "latin_2026": "Chelsea CHELSEA çelsea ÇElsea",
+   "cyrillic": "Chelsea CHELSEA челсеа ЧЕлсеа",
+   "detailed": [
+    [
+     0,
+     7,
+     "Chelsea",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     15,
+     "CHELSEA",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     23,
+     "çelsea",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     31,
+     "ÇElsea",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      8,
+      15,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chelsea CHELSEA çelsea ÇElsea"
+   }
+  },
+  {
+   "text": "SHA Sha sha CHF chf",
+   "english_spans": [
+    [
+     0,
+     3
+    ],
+    [
+     12,
+     15
+    ]
+   ],
+   "latin_2026": "SHA Şa şa CHF çf",
+   "cyrillic": "SHA Ша ша CHF чф",
+   "detailed": [
+    [
+     0,
+     3,
+     "SHA",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     7,
+     "Şa",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     11,
+     "şa",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     15,
+     "CHF",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     19,
+     "çf",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      3,
+      "english-skipped",
+      null
+     ],
+     [
+      12,
+      15,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "SHA Şa şa CHF çf"
+   }
+  },
+  {
+   "text": "SHA-256 yoki 100 CHF",
+   "english_spans": [
+    [
+     0,
+     3
+    ],
+    [
+     17,
+     20
+    ]
+   ],
+   "latin_2026": "SHA-256 yoki 100 CHF",
+   "cyrillic": "SHA-256 ёки 100 CHF",
+   "detailed": [
+    [
+     0,
+     3,
+     "SHA",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     8,
+     "-256 ",
+     []
+    ],
+    [
+     8,
+     12,
+     "yoki",
+     []
+    ],
+    [
+     12,
+     17,
+     " 100 ",
+     []
+    ],
+    [
+     17,
+     20,
+     "CHF",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      3,
+      "english-skipped",
+      null
+     ],
+     [
+      17,
+      20,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "SHA-256 yoki 100 CHF"
+   }
+  },
+  {
+   "text": "Chromega Chromening Chromelarda Chromesiz",
+   "english_spans": [
+    [
+     0,
+     6
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     32,
+     38
+    ]
+   ],
+   "latin_2026": "Chromega Chromening Chromelarda Chromesiz",
+   "cyrillic": "Chromeга Chromeнинг Chromeларда Chromeсиз",
+   "detailed": [
+    [
+     0,
+     6,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     8,
+     "ga",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     15,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     19,
+     "ning",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     26,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     31,
+     "larda",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     38,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     38,
+     41,
+     "siz",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      9,
+      15,
+      "english-skipped",
+      null
+     ],
+     [
+      20,
+      26,
+      "english-skipped",
+      null
+     ],
+     [
+      32,
+      38,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chromega Chromening Chromelarda Chromesiz"
+   }
+  },
+  {
+   "text": "Englishcha Englishchani Englishça Englishçada",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     34,
+     41
+    ]
+   ],
+   "latin_2026": "Englishcha Englishchani Englishça Englishçada",
+   "cyrillic": "Englishча Englishчани Englishча Englishчада",
+   "detailed": [
+    [
+     0,
+     7,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     10,
+     "cha",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     18,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     23,
+     "chani",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     31,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     31,
+     33,
+     "ça",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     41,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     41,
+     45,
+     "çada",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": false,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      11,
+      18,
+      "english-skipped",
+      null
+     ],
+     [
+      24,
+      31,
+      "english-skipped",
+      null
+     ],
+     [
+      24,
+      33,
+      "latin-2026-word",
+      "Englishcha"
+     ],
+     [
+      31,
+      33,
+      "round-trip",
+      "cha"
+     ],
+     [
+      34,
+      41,
+      "english-skipped",
+      null
+     ],
+     [
+      34,
+      45,
+      "latin-2026-word",
+      "Englishchada"
+     ],
+     [
+      41,
+      45,
+      "round-trip",
+      "chada"
+     ]
+    ],
+    "result": "Englishça Englishçani Englishça Englishçada"
+   }
+  },
+  {
+   "text": "Hashtaglashtirish branchlarimizdan",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     18,
+     24
+    ]
+   ],
+   "latin_2026": "Hashtaglaştiriş branchlarimizdan",
+   "cyrillic": "Hashtagлаштириш branchларимиздан",
+   "detailed": [
+    [
+     0,
+     7,
+     "Hashtag",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     17,
+     "laştiriş",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     24,
+     "branch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     34,
+     "larimizdan",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      18,
+      24,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Hashtaglaştiriş branchlarimizdan"
+   }
+  },
+  {
+   "text": "Photoshopʼni Shell'ning Bach’ga SHAʼni CHF'da",
+   "english_spans": [
+    [
+     0,
+     9
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     32,
+     35
+    ],
+    [
+     39,
+     42
+    ]
+   ],
+   "latin_2026": "Photoshopʼni Shell'ning Bach’ga SHAʼni CHF'da",
+   "cyrillic": "Photoshopʼни Shell'нинг Bach’га SHAʼни CHF'да",
+   "detailed": [
+    [
+     0,
+     9,
+     "Photoshop",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     "ʼ",
+     []
+    ],
+    [
+     10,
+     12,
+     "ni",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     18,
+     "Shell",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     "'",
+     []
+    ],
+    [
+     19,
+     23,
+     "ning",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     28,
+     "Bach",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     28,
+     29,
+     "’",
+     []
+    ],
+    [
+     29,
+     31,
+     "ga",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     35,
+     "SHA",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     35,
+     36,
+     "ʼ",
+     []
+    ],
+    [
+     36,
+     38,
+     "ni",
+     []
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     42,
+     "CHF",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     42,
+     43,
+     "'",
+     []
+    ],
+    [
+     43,
+     45,
+     "da",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ],
+     [
+      13,
+      18,
+      "english-skipped",
+      null
+     ],
+     [
+      13,
+      23,
+      "mark-form",
+      "Shellʼning"
+     ],
+     [
+      24,
+      28,
+      "english-skipped",
+      null
+     ],
+     [
+      24,
+      31,
+      "mark-form",
+      "Bachʼga"
+     ],
+     [
+      32,
+      35,
+      "english-skipped",
+      null
+     ],
+     [
+      39,
+      42,
+      "english-skipped",
+      null
+     ],
+     [
+      39,
+      45,
+      "mark-form",
+      "CHFʼda"
+     ]
+    ],
+    "result": "Photoshopʼni Shell'ning Bach’ga SHAʼni CHF'da"
+   }
+  },
+  {
+   "text": "Michael's va Richards’s",
+   "english_spans": [
+    [
+     0,
+     9
+    ],
+    [
+     13,
+     23
+    ]
+   ],
+   "latin_2026": "Michael's va Richards’s",
+   "cyrillic": "Michael's ва Richards’s",
+   "detailed": [
+    [
+     0,
+     9,
+     "Michael's",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     12,
+     "va",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     23,
+     "Richards’s",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ],
+     [
+      13,
+      23,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Michael's va Richards’s"
+   }
+  },
+  {
+   "text": "English-oʻzbekcha rus-English",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     22,
+     29
+    ]
+   ],
+   "latin_2026": "English-özbekça rus-English",
+   "cyrillic": "English-ўзбекча рус-English",
+   "detailed": [
+    [
+     0,
+     7,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     "-",
+     []
+    ],
+    [
+     8,
+     17,
+     "özbekça",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     21,
+     "rus",
+     []
+    ],
+    [
+     21,
+     22,
+     "-",
+     []
+    ],
+    [
+     22,
+     29,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      22,
+      29,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "English-özbekça rus-English"
+   }
+  },
+  {
+   "text": "Bachga chefni CHFga SEARCHGA",
+   "english_spans": [],
+   "latin_2026": "Baçga çefni ÇFga SEARÇGA",
+   "cyrillic": "Бачга чефни ЧФга СЕАРЧГА",
+   "detailed": [
+    [
+     0,
+     6,
+     "Baçga",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "çefni",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     19,
+     "ÇFga",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     28,
+     "SEARÇGA",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Baçga çefni ÇFga SEARÇGA"
+   }
+  },
+  {
+   "text": "torchi Torchilar torchini torchining torchimiz torchchi",
+   "english_spans": [],
+   "latin_2026": "torçi Torçilar torçini torçining torçimiz torççi",
+   "cyrillic": "торчи Торчилар торчини торчининг торчимиз торччи",
+   "detailed": [
+    [
+     0,
+     6,
+     "torçi",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     16,
+     "Torçilar",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     25,
+     "torçini",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     36,
+     "torçining",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     46,
+     "torçimiz",
+     []
+    ],
+    [
+     46,
+     47,
+     " ",
+     []
+    ],
+    [
+     47,
+     55,
+     "torççi",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 6,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "torçi Torçilar torçini torçining torçimiz torççi"
+   }
+  },
+  {
+   "text": "Chromei Englishchi",
+   "english_spans": [],
+   "latin_2026": "Çromei Englişçi",
+   "cyrillic": "Чромеи Энглишчи",
+   "detailed": [
+    [
+     0,
+     7,
+     "Çromei",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     18,
+     "Englişçi",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çromei Englişçi"
+   }
+  },
+  {
+   "text": "sharing changing shaking shaming choking shining shoring",
+   "english_spans": [],
+   "latin_2026": "şaring çanging şaking şaming çoking şining şoring",
+   "cyrillic": "шаринг чангинг шакинг шаминг чокинг шининг шоринг",
+   "detailed": [
+    [
+     0,
+     7,
+     "şaring",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     16,
+     "çanging",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "şaking",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     32,
+     "şaming",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     40,
+     "çoking",
+     []
+    ],
+    [
+     40,
+     41,
+     " ",
+     []
+    ],
+    [
+     41,
+     48,
+     "şining",
+     []
+    ],
+    [
+     48,
+     49,
+     " ",
+     []
+    ],
+    [
+     49,
+     56,
+     "şoring",
+     []
+    ]
+   ],
+   "report": {
+    "words": 7,
+    "changed": 7,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "şaring çanging şaking şaming çoking şining şoring"
+   }
+  },
+  {
+   "text": "drencher shortlari short-trek short",
+   "english_spans": [],
+   "latin_2026": "drençer şortlari şort-trek şort",
+   "cyrillic": "дренчер шортлари шорт-трек шорт",
+   "detailed": [
+    [
+     0,
+     8,
+     "drençer",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     18,
+     "şortlari",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     24,
+     "şort",
+     []
+    ],
+    [
+     24,
+     25,
+     "-",
+     []
+    ],
+    [
+     25,
+     29,
+     "trek",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     35,
+     "şort",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "drençer şortlari şort-trek şort"
+   }
+  },
+  {
+   "text": "SHAʼNI SHAʼN",
+   "english_spans": [],
+   "latin_2026": "ŞAʼNI ŞAʼN",
+   "cyrillic": "ШАЪНИ ШАЪН",
+   "detailed": [
+    [
+     0,
+     6,
+     "ŞAʼNI",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     12,
+     "ŞAʼN",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "ŞAʼNI ŞAʼN"
+   }
+  },
+  {
+   "text": "Marshall orollari MARSHALL OROLLARI Shetland orollarida",
+   "english_spans": [],
+   "latin_2026": "Marşall orollari MARŞALL OROLLARI Şetland orollarida",
+   "cyrillic": "Маршалл ороллари МАРШАЛЛ ОРОЛЛАРИ Шетланд оролларида",
+   "detailed": [
+    [
+     0,
+     8,
+     "Marşall",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     17,
+     "orollari",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "MARŞALL",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     35,
+     "OROLLARI",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     44,
+     "Şetland",
+     []
+    ],
+    [
+     44,
+     45,
+     " ",
+     []
+    ],
+    [
+     45,
+     55,
+     "orollarida",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Marşall orollari MARŞALL OROLLARI Şetland orollarida"
+   }
+  },
+  {
+   "text": "Marshall rejasi",
+   "english_spans": [
+    [
+     0,
+     8
+    ]
+   ],
+   "latin_2026": "Marshall rejasi",
+   "cyrillic": "Marshall режаси",
+   "detailed": [
+    [
+     0,
+     8,
+     "Marshall",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     15,
+     "rejasi",
+     []
+    ]
+   ],
+   "report": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      8,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Marshall rejasi"
+   }
+  },
+  {
+   "text": "'Chrome' va `Search` va “English” va (Share)",
+   "english_spans": [
+    [
+     1,
+     7
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     38,
+     43
+    ]
+   ],
+   "latin_2026": "'Chrome' va `Search` va “English” va (Share)",
+   "cyrillic": "'Chrome' ва `Search` ва “English” ва (Share)",
+   "detailed": [
+    [
+     0,
+     1,
+     "'",
+     []
+    ],
+    [
+     1,
+     7,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     9,
+     "' ",
+     []
+    ],
+    [
+     9,
+     11,
+     "va",
+     []
+    ],
+    [
+     11,
+     13,
+     " `",
+     []
+    ],
+    [
+     13,
+     19,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     21,
+     "` ",
+     []
+    ],
+    [
+     21,
+     23,
+     "va",
+     []
+    ],
+    [
+     23,
+     25,
+     " “",
+     []
+    ],
+    [
+     25,
+     32,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     32,
+     34,
+     "” ",
+     []
+    ],
+    [
+     34,
+     36,
+     "va",
+     []
+    ],
+    [
+     36,
+     38,
+     " (",
+     []
+    ],
+    [
+     38,
+     43,
+     "Share",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     43,
+     44,
+     ")",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      1,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      13,
+      19,
+      "english-skipped",
+      null
+     ],
+     [
+      25,
+      32,
+      "english-skipped",
+      null
+     ],
+     [
+      38,
+      43,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "'Chrome' va `Search` va “English” va (Share)"
+   }
+  },
+  {
+   "text": "Chrome, Search",
+   "english_spans": [
+    [
+     0,
+     14
+    ]
+   ],
+   "latin_2026": "Chrome, Search",
+   "cyrillic": "Chrome, Search",
+   "detailed": [
+    [
+     0,
+     6,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     8,
+     ", ",
+     []
+    ],
+    [
+     8,
+     14,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      14,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chrome, Search"
+   }
+  },
+  {
+   "text": "Chrome браузери Chromeга мactab",
+   "english_spans": [
+    [
+     0,
+     6
+    ]
+   ],
+   "latin_2026": "Chrome brauzeri Çromega mactab",
+   "cyrillic": "Chrome браузери Chromeга мactab",
+   "detailed": [
+    [
+     0,
+     6,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "brauzeri",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     24,
+     "Çromega",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     31,
+     "mactab",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      7,
+      15,
+      "cyrillic-word",
+      "brauzeri"
+     ],
+     [
+      16,
+      24,
+      "mixed-script",
+      null
+     ],
+     [
+      25,
+      31,
+      "mixed-script",
+      null
+     ]
+    ],
+    "result": "Chrome браузери Çromeга мactab"
+   }
+  },
+  {
+   "text": "The guide speaks English.",
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "latin_2026": "The guide speaks English.",
+   "cyrillic": "The guide speaks English.",
+   "detailed": [
+    [
+     0,
+     3,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     9,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     16,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      25,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "The guide speaks English."
+   }
+  },
+  {
+   "text": "Machine Learning for Speech",
+   "english_spans": [
+    [
+     0,
+     27
+    ]
+   ],
+   "latin_2026": "Machine Learning for Speech",
+   "cyrillic": "Machine Learning for Speech",
+   "detailed": [
+    [
+     0,
+     7,
+     "Machine",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     16,
+     "Learning",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     20,
+     "for",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     27,
+     "Speech",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      27,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Machine Learning for Speech"
+   }
+  },
+  {
+   "text": "Teaching English to children",
+   "english_spans": [
+    [
+     0,
+     28
+    ]
+   ],
+   "latin_2026": "Teaching English to children",
+   "cyrillic": "Teaching English to children",
+   "detailed": [
+    [
+     0,
+     8,
+     "Teaching",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     16,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     19,
+     "to",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     28,
+     "children",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      28,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Teaching English to children"
+   }
+  },
+  {
+   "text": "Search history",
+   "english_spans": [
+    [
+     0,
+     14
+    ]
+   ],
+   "latin_2026": "Search history",
+   "cyrillic": "Search history",
+   "detailed": [
+    [
+     0,
+     6,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     14,
+     "history",
+     [
+      "english-skipped"
+     ]
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      14,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Search history"
+   }
+  },
+  {
+   "text": "«Purchase history» sahifasi",
+   "english_spans": [
+    [
+     1,
+     17
+    ]
+   ],
+   "latin_2026": "«Purchase history» sahifasi",
+   "cyrillic": "«Purchase history» саҳифаси",
+   "detailed": [
+    [
+     0,
+     1,
+     "«",
+     []
+    ],
+    [
+     1,
+     9,
+     "Purchase",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     17,
+     "history",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     17,
+     19,
+     "» ",
+     []
+    ],
+    [
+     19,
+     27,
+     "sahifasi",
+     []
+    ]
+   ],
+   "report": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      1,
+      17,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "«Purchase history» sahifasi"
+   }
+  },
+  {
+   "text": "«Purchase it» sahifasi",
+   "english_spans": [
+    [
+     1,
+     9
+    ]
+   ],
+   "latin_2026": "«Purchase it» sahifasi",
+   "cyrillic": "«Purchase ит» саҳифаси",
+   "detailed": [
+    [
+     0,
+     1,
+     "«",
+     []
+    ],
+    [
+     1,
+     9,
+     "Purchase",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     12,
+     "it",
+     []
+    ],
+    [
+     12,
+     14,
+     "» ",
+     []
+    ],
+    [
+     14,
+     22,
+     "sahifasi",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      1,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "«Purchase it» sahifasi"
+   }
+  },
+  {
+   "text": "Machine Learning",
+   "english_spans": [
+    [
+     0,
+     7
+    ]
+   ],
+   "latin_2026": "Machine Learning",
+   "cyrillic": "Machine Леарнинг",
+   "detailed": [
+    [
+     0,
+     7,
+     "Machine",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     16,
+     "Learning",
+     []
+    ]
+   ],
+   "report": {
+    "words": 1,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Machine Learning"
+   }
+  },
+  {
+   "text": "The Shell kompaniyasi ochildi.",
+   "english_spans": [
+    [
+     4,
+     9
+    ]
+   ],
+   "latin_2026": "The Shell kompaniyasi oçildi.",
+   "cyrillic": "Тҳе Shell компанияси очилди.",
+   "detailed": [
+    [
+     0,
+     3,
+     "The",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     9,
+     "Shell",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     21,
+     "kompaniyasi",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     29,
+     "oçildi",
+     []
+    ],
+    [
+     29,
+     30,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      4,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "The Shell kompaniyasi oçildi."
+   }
+  },
+  {
+   "text": "U The guide speaks English deb yozibdi.",
+   "english_spans": [
+    [
+     2,
+     26
+    ]
+   ],
+   "latin_2026": "U The guide speaks English deb yozibdi.",
+   "cyrillic": "У The guide speaks English деб ёзибди.",
+   "detailed": [
+    [
+     0,
+     1,
+     "U",
+     []
+    ],
+    [
+     1,
+     2,
+     " ",
+     []
+    ],
+    [
+     2,
+     5,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     26,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     30,
+     "deb",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     38,
+     "yozibdi",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      2,
+      26,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "U The guide speaks English deb yozibdi."
+   }
+  },
+  {
+   "text": "Darsda Teaching English to children mavzusi oʻtildi.",
+   "english_spans": [
+    [
+     7,
+     35
+    ]
+   ],
+   "latin_2026": "Darsda Teaching English to children mavzusi ötildi.",
+   "cyrillic": "Дарсда Teaching English to children мавзуси ўтилди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Darsda",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "Teaching",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     23,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     26,
+     "to",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     35,
+     "children",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     43,
+     "mavzusi",
+     []
+    ],
+    [
+     43,
+     44,
+     " ",
+     []
+    ],
+    [
+     44,
+     51,
+     "ötildi",
+     []
+    ],
+    [
+     51,
+     52,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      35,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Darsda Teaching English to children mavzusi ötildi."
+   }
+  },
+  {
+   "text": "Kitobda how the machine works haqida yozilgan.",
+   "english_spans": [
+    [
+     8,
+     29
+    ]
+   ],
+   "latin_2026": "Kitobda how the machine works haqida yozilgan.",
+   "cyrillic": "Китобда how the machine works ҳақида ёзилган.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Kitobda",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     11,
+     "how",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     15,
+     "the",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     23,
+     "machine",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     29,
+     "works",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     36,
+     "haqida",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     45,
+     "yozilgan",
+     []
+    ],
+    [
+     45,
+     46,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      8,
+      29,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Kitobda how the machine works haqida yozilgan."
+   }
+  },
+  {
+   "text": "Уда The guide speaks English деб ёзилган.",
+   "english_spans": [
+    [
+     4,
+     28
+    ]
+   ],
+   "latin_2026": "Uda The guide speaks English deb yozilgan.",
+   "cyrillic": "Уда The guide speaks English деб ёзилган.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Uda",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     7,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     13,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     20,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     28,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     32,
+     "deb",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     40,
+     "yozilgan",
+     []
+    ],
+    [
+     40,
+     41,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      3,
+      "cyrillic-word",
+      "Uda"
+     ],
+     [
+      4,
+      28,
+      "english-skipped",
+      null
+     ],
+     [
+      29,
+      32,
+      "cyrillic-word",
+      "deb"
+     ],
+     [
+      33,
+      40,
+      "cyrillic-word",
+      "yozilgan"
+     ]
+    ],
+    "result": "Уда The guide speaks English деб ёзилган."
+   }
+  },
+  {
+   "text": "«U The guide speaks English deb yozibdi» dedi.",
+   "english_spans": [
+    [
+     3,
+     27
+    ]
+   ],
+   "latin_2026": "«U The guide speaks English deb yozibdi» dedi.",
+   "cyrillic": "«У The guide speaks English деб ёзибди» деди.",
+   "detailed": [
+    [
+     0,
+     1,
+     "«",
+     []
+    ],
+    [
+     1,
+     2,
+     "U",
+     []
+    ],
+    [
+     2,
+     3,
+     " ",
+     []
+    ],
+    [
+     3,
+     6,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     12,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     19,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     27,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     31,
+     "deb",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     39,
+     "yozibdi",
+     []
+    ],
+    [
+     39,
+     41,
+     "» ",
+     []
+    ],
+    [
+     41,
+     45,
+     "dedi",
+     []
+    ],
+    [
+     45,
+     46,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      3,
+      27,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "«U The guide speaks English deb yozibdi» dedi."
+   }
+  },
+  {
+   "text": "U The guide speaks English today deb yozibdi.",
+   "english_spans": [
+    [
+     19,
+     26
+    ]
+   ],
+   "latin_2026": "U The guide speaks English today deb yozibdi.",
+   "cyrillic": "У Тҳе гуиде спеакс English тодай деб ёзибди.",
+   "detailed": [
+    [
+     0,
+     1,
+     "U",
+     []
+    ],
+    [
+     1,
+     2,
+     " ",
+     []
+    ],
+    [
+     2,
+     5,
+     "The",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "guide",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "speaks",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     26,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     32,
+     "today",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     36,
+     "deb",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     44,
+     "yozibdi",
+     []
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 7,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      19,
+      26,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "U The guide speaks English today deb yozibdi."
+   }
+  },
+  {
+   "text": "Kecha Save the Children tashkiloti keldi.",
+   "english_spans": [
+    [
+     15,
+     23
+    ]
+   ],
+   "latin_2026": "Keça Save the Children taşkiloti keldi.",
+   "cyrillic": "Кеча Саве тҳе Children ташкилоти келди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Keça",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     10,
+     "Save",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     14,
+     "the",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     23,
+     "Children",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     34,
+     "taşkiloti",
+     []
+    ],
+    [
+     34,
+     35,
+     " ",
+     []
+    ],
+    [
+     35,
+     40,
+     "keldi",
+     []
+    ],
+    [
+     40,
+     41,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      15,
+      23,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Keça Save the Children taşkiloti keldi."
+   }
+  },
+  {
+   "text": "U The guide, English va boshqalar",
+   "english_spans": [
+    [
+     13,
+     20
+    ]
+   ],
+   "latin_2026": "U The guide, English va boşqalar",
+   "cyrillic": "У Тҳе гуиде, English ва бошқалар",
+   "detailed": [
+    [
+     0,
+     1,
+     "U",
+     []
+    ],
+    [
+     1,
+     2,
+     " ",
+     []
+    ],
+    [
+     2,
+     5,
+     "The",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "guide",
+     []
+    ],
+    [
+     11,
+     13,
+     ", ",
+     []
+    ],
+    [
+     13,
+     20,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     23,
+     "va",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     33,
+     "boşqalar",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      13,
+      20,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "U The guide, English va boşqalar"
+   }
+  },
+  {
+   "text": "U THE GUIDE SPEAKS ENGLISH DEB YOZIBDI.",
+   "english_spans": [
+    [
+     2,
+     26
+    ]
+   ],
+   "latin_2026": "U THE GUIDE SPEAKS ENGLISH DEB YOZIBDI.",
+   "cyrillic": "У THE GUIDE SPEAKS ENGLISH ДЕБ ЁЗИБДИ.",
+   "detailed": [
+    [
+     0,
+     1,
+     "U",
+     []
+    ],
+    [
+     1,
+     2,
+     " ",
+     []
+    ],
+    [
+     2,
+     5,
+     "THE",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "GUIDE",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "SPEAKS",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     26,
+     "ENGLISH",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     30,
+     "DEB",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     38,
+     "YOZIBDI",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      2,
+      26,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "U THE GUIDE SPEAKS ENGLISH DEB YOZIBDI."
+   }
+  },
+  {
+   "text": "Biz The Economist va Chelsea haqida yozdik.",
+   "english_spans": [
+    [
+     21,
+     28
+    ]
+   ],
+   "latin_2026": "Biz The Economist va Chelsea haqida yozdik.",
+   "cyrillic": "Биз Тҳе Economist ва Chelsea ҳақида ёздик.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Biz",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     7,
+     "The",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     17,
+     "Economist",
+     [
+      "foreign-letter-c-w"
+     ]
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     20,
+     "va",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     28,
+     "Chelsea",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     35,
+     "haqida",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     42,
+     "yozdik",
+     []
+    ],
+    [
+     42,
+     43,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      21,
+      28,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Biz The Economist va Chelsea haqida yozdik."
+   }
+  },
+  {
+   "text": "Ular Chrome bilan Search tugmasini koʻrdi.",
+   "english_spans": [
+    [
+     5,
+     11
+    ],
+    [
+     18,
+     24
+    ]
+   ],
+   "latin_2026": "Ular Chrome bilan Search tugmasini kördi.",
+   "cyrillic": "Улар Chrome билан Search тугмасини кўрди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Ular",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     11,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     17,
+     "bilan",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     24,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     34,
+     "tugmasini",
+     []
+    ],
+    [
+     34,
+     35,
+     " ",
+     []
+    ],
+    [
+     35,
+     41,
+     "kördi",
+     []
+    ],
+    [
+     41,
+     42,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      5,
+      11,
+      "english-skipped",
+      null
+     ],
+     [
+      18,
+      24,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Ular Chrome bilan Search tugmasini kördi."
+   }
+  },
+  {
+   "text": "Chrome brauzerida English tilini tanlang.",
+   "english_spans": [
+    [
+     0,
+     6
+    ],
+    [
+     18,
+     25
+    ]
+   ],
+   "latin_2026": "Chrome brauzerida English tilini tanlang.",
+   "cyrillic": "Chrome браузерида English тилини танланг.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     17,
+     "brauzerida",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     25,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     32,
+     "tilini",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     40,
+     "tanlang",
+     []
+    ],
+    [
+     40,
+     41,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      18,
+      25,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chrome brauzerida English tilini tanlang."
+   }
+  },
+  {
+   "text": "Google Chrome dasturini yangilang.",
+   "english_spans": [
+    [
+     7,
+     13
+    ]
+   ],
+   "latin_2026": "Google Chrome dasturini yangilang.",
+   "cyrillic": "Google Chrome дастурини янгиланг.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Google",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     23,
+     "dasturini",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     33,
+     "yangilang",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      13,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Google Chrome dasturini yangilang."
+   }
+  },
+  {
+   "text": "Chelsea futbol klubi Richard ismli murabbiyni ishga oldi.",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     21,
+     28
+    ]
+   ],
+   "latin_2026": "Chelsea futbol klubi Richard ismli murabbiyni işga oldi.",
+   "cyrillic": "Chelsea футбол клуби Richard исмли мураббийни ишга олди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Chelsea",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     14,
+     "futbol",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     20,
+     "klubi",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     28,
+     "Richard",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     34,
+     "ismli",
+     []
+    ],
+    [
+     34,
+     35,
+     " ",
+     []
+    ],
+    [
+     35,
+     45,
+     "murabbiyni",
+     []
+    ],
+    [
+     45,
+     46,
+     " ",
+     []
+    ],
+    [
+     46,
+     51,
+     "işga",
+     []
+    ],
+    [
+     51,
+     52,
+     " ",
+     []
+    ],
+    [
+     52,
+     56,
+     "oldi",
+     []
+    ],
+    [
+     56,
+     57,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      21,
+      28,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chelsea futbol klubi Richard ismli murabbiyni işga oldi."
+   }
+  },
+  {
+   "text": "Charles va Rachel oʻzbekcha oʻrganmoqda.",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     11,
+     17
+    ]
+   ],
+   "latin_2026": "Charles va Rachel özbekça örganmoqda.",
+   "cyrillic": "Charles ва Rachel ўзбекча ўрганмоқда.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Charles",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     10,
+     "va",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     17,
+     "Rachel",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     27,
+     "özbekça",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     39,
+     "örganmoqda",
+     []
+    ],
+    [
+     39,
+     40,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      11,
+      17,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Charles va Rachel özbekça örganmoqda."
+   }
+  },
+  {
+   "text": "Loyiha branch nomi oʻzgardi, keyin launch boʻladi.",
+   "english_spans": [
+    [
+     7,
+     13
+    ],
+    [
+     35,
+     41
+    ]
+   ],
+   "latin_2026": "Loyiha branch nomi özgardi, keyin launch böladi.",
+   "cyrillic": "Лойиҳа branch номи ўзгарди, кейин launch бўлади.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Loyiha",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "branch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     18,
+     "nomi",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     27,
+     "özgardi",
+     []
+    ],
+    [
+     27,
+     29,
+     ", ",
+     []
+    ],
+    [
+     29,
+     34,
+     "keyin",
+     []
+    ],
+    [
+     34,
+     35,
+     " ",
+     []
+    ],
+    [
+     35,
+     41,
+     "launch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     41,
+     42,
+     " ",
+     []
+    ],
+    [
+     42,
+     49,
+     "böladi",
+     []
+    ],
+    [
+     49,
+     50,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      13,
+      "english-skipped",
+      null
+     ],
+     [
+      35,
+      41,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Loyiha branch nomi özgardi, keyin launch böladi."
+   }
+  },
+  {
+   "text": "Saytda Search tugmasi yoʻqolib qolgan.",
+   "english_spans": [
+    [
+     7,
+     13
+    ]
+   ],
+   "latin_2026": "Saytda Search tugmasi yöqolib qolgan.",
+   "cyrillic": "Сайтда Search тугмаси йўқолиб қолган.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Saytda",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "Search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     21,
+     "tugmasi",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     30,
+     "yöqolib",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     37,
+     "qolgan",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      13,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Saytda Search tugmasi yöqolib qolgan."
+   }
+  },
+  {
+   "text": "Hujjatdagi Share tugmasini bosing.",
+   "english_spans": [
+    [
+     11,
+     16
+    ]
+   ],
+   "latin_2026": "Hujjatdagi Share tugmasini bosing.",
+   "cyrillic": "Ҳужжатдаги Share тугмасини босинг.",
+   "detailed": [
+    [
+     0,
+     10,
+     "Hujjatdagi",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     16,
+     "Share",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     26,
+     "tugmasini",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     33,
+     "bosing",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      11,
+      16,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Hujjatdagi Share tugmasini bosing."
+   }
+  },
+  {
+   "text": "Darsda speech va teacher soʻzlarini yozdik.",
+   "english_spans": [
+    [
+     7,
+     13
+    ],
+    [
+     17,
+     24
+    ]
+   ],
+   "latin_2026": "Darsda speech va teacher sözlarini yozdik.",
+   "cyrillic": "Дарсда speech ва teacher сўзларини ёздик.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Darsda",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "speech",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     16,
+     "va",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "teacher",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     35,
+     "sözlarini",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     42,
+     "yozdik",
+     []
+    ],
+    [
+     42,
+     43,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      13,
+      "english-skipped",
+      null
+     ],
+     [
+      17,
+      24,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Darsda speech va teacher sözlarini yozdik."
+   }
+  },
+  {
+   "text": "French hamda Spanish kurslari ochildi.",
+   "english_spans": [
+    [
+     0,
+     6
+    ],
+    [
+     13,
+     20
+    ]
+   ],
+   "latin_2026": "French hamda Spanish kurslari oçildi.",
+   "cyrillic": "French ҳамда Spanish курслари очилди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "French",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     12,
+     "hamda",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     20,
+     "Spanish",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     29,
+     "kurslari",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     37,
+     "oçildi",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      13,
+      20,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "French hamda Spanish kurslari oçildi."
+   }
+  },
+  {
+   "text": "Chromega yangi kengaytma qoʻshildi.",
+   "english_spans": [
+    [
+     0,
+     6
+    ]
+   ],
+   "latin_2026": "Chromega yangi kengaytma qöşildi.",
+   "cyrillic": "Chromeга янги кенгайтма қўшилди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     8,
+     "ga",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     14,
+     "yangi",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     24,
+     "kengaytma",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     34,
+     "qöşildi",
+     []
+    ],
+    [
+     34,
+     35,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chromega yangi kengaytma qöşildi."
+   }
+  },
+  {
+   "text": "Men Chromeʼda ishlayman, u Photoshopʼni yoqtiradi.",
+   "english_spans": [
+    [
+     4,
+     10
+    ],
+    [
+     27,
+     36
+    ]
+   ],
+   "latin_2026": "Men Chromeʼda işlayman, u Photoshopʼni yoqtiradi.",
+   "cyrillic": "Мен Chromeʼда ишлайман, у Photoshopʼни ёқтиради.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Men",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     10,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     10,
+     11,
+     "ʼ",
+     []
+    ],
+    [
+     11,
+     13,
+     "da",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     23,
+     "işlayman",
+     []
+    ],
+    [
+     23,
+     25,
+     ", ",
+     []
+    ],
+    [
+     25,
+     26,
+     "u",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     36,
+     "Photoshop",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     36,
+     37,
+     "ʼ",
+     []
+    ],
+    [
+     37,
+     39,
+     "ni",
+     []
+    ],
+    [
+     39,
+     40,
+     " ",
+     []
+    ],
+    [
+     40,
+     49,
+     "yoqtiradi",
+     []
+    ],
+    [
+     49,
+     50,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      4,
+      10,
+      "english-skipped",
+      null
+     ],
+     [
+      27,
+      36,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Men Chromeʼda işlayman, u Photoshopʼni yoqtiradi."
+   }
+  },
+  {
+   "text": "Shellʼning yoqilgʻi shoxobchasi shu koʻchada.",
+   "english_spans": [
+    [
+     0,
+     5
+    ]
+   ],
+   "latin_2026": "Shellʼning yoqilği şoxobçasi şu köçada.",
+   "cyrillic": "Shellʼнинг ёқилғи шохобчаси шу кўчада.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Shell",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     "ʼ",
+     []
+    ],
+    [
+     6,
+     10,
+     "ning",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     19,
+     "yoqilği",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     31,
+     "şoxobçasi",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     35,
+     "şu",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     44,
+     "köçada",
+     []
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      5,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Shellʼning yoqilği şoxobçasi şu köçada."
+   }
+  },
+  {
+   "text": "Photoshopda rasm chizdim.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Photoshopda rasm çizdim.",
+   "cyrillic": "Photoshopда расм чиздим.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Photoshop",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     11,
+     "da",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     16,
+     "rasm",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "çizdim",
+     []
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Photoshopda rasm çizdim."
+   }
+  },
+  {
+   "text": "Shakespeare asarlari tarjima qilindi.",
+   "english_spans": [
+    [
+     0,
+     11
+    ]
+   ],
+   "latin_2026": "Shakespeare asarlari tarjima qilindi.",
+   "cyrillic": "Shakespeare асарлари таржима қилинди.",
+   "detailed": [
+    [
+     0,
+     11,
+     "Shakespeare",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     20,
+     "asarlari",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     28,
+     "tarjima",
+     []
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     36,
+     "qilindi",
+     []
+    ],
+    [
+     36,
+     37,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      11,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Shakespeare asarlari tarjima qilindi."
+   }
+  },
+  {
+   "text": "Porsche va Chevrolet mashinalari koʻrgazmaga keldi.",
+   "english_spans": [
+    [
+     0,
+     7
+    ],
+    [
+     11,
+     20
+    ]
+   ],
+   "latin_2026": "Porsche va Chevrolet maşinalari körgazmaga keldi.",
+   "cyrillic": "Porsche ва Chevrolet машиналари кўргазмага келди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Porsche",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     10,
+     "va",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     20,
+     "Chevrolet",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     32,
+     "maşinalari",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     44,
+     "körgazmaga",
+     []
+    ],
+    [
+     44,
+     45,
+     " ",
+     []
+    ],
+    [
+     45,
+     50,
+     "keldi",
+     []
+    ],
+    [
+     50,
+     51,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ],
+     [
+      11,
+      20,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Porsche va Chevrolet maşinalari körgazmaga keldi."
+   }
+  },
+  {
+   "text": "Kursda research metodlari oʻrgatiladi.",
+   "english_spans": [
+    [
+     7,
+     15
+    ]
+   ],
+   "latin_2026": "Kursda research metodlari örgatiladi.",
+   "cyrillic": "Курсда research методлари ўргатилади.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Kursda",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "research",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     25,
+     "metodlari",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     37,
+     "örgatiladi",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      7,
+      15,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Kursda research metodlari örgatiladi."
+   }
+  },
+  {
+   "text": "English-oʻzbekcha lugʻat kerak.",
+   "english_spans": [
+    [
+     0,
+     7
+    ]
+   ],
+   "latin_2026": "English-özbekça luğat kerak.",
+   "cyrillic": "English-ўзбекча луғат керак.",
+   "detailed": [
+    [
+     0,
+     7,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     "-",
+     []
+    ],
+    [
+     8,
+     17,
+     "özbekça",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     24,
+     "luğat",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     30,
+     "kerak",
+     []
+    ],
+    [
+     30,
+     31,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "English-özbekça luğat kerak."
+   }
+  },
+  {
+   "text": "Darslik Englishcha yozilgan.",
+   "english_spans": [
+    [
+     8,
+     15
+    ]
+   ],
+   "latin_2026": "Darslik Englishça yozilgan.",
+   "cyrillic": "Дарслик Englishча ёзилган.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Darslik",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     15,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     18,
+     "ça",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     27,
+     "yozilgan",
+     []
+    ],
+    [
+     27,
+     28,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      8,
+      15,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Darslik Englishça yozilgan."
+   }
+  },
+  {
+   "text": "«Machine Learning for Speech» kitobini oʻqidim.",
+   "english_spans": [
+    [
+     1,
+     28
+    ]
+   ],
+   "latin_2026": "«Machine Learning for Speech» kitobini öqidim.",
+   "cyrillic": "«Machine Learning for Speech» китобини ўқидим.",
+   "detailed": [
+    [
+     0,
+     1,
+     "«",
+     []
+    ],
+    [
+     1,
+     8,
+     "Machine",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     17,
+     "Learning",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     21,
+     "for",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     28,
+     "Speech",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     28,
+     30,
+     "» ",
+     []
+    ],
+    [
+     30,
+     38,
+     "kitobini",
+     []
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     46,
+     "öqidim",
+     []
+    ],
+    [
+     46,
+     47,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      1,
+      28,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "«Machine Learning for Speech» kitobini öqidim."
+   }
+  },
+  {
+   "text": "U The guide speaks English deb yozibdi.",
+   "english_spans": [
+    [
+     2,
+     26
+    ]
+   ],
+   "latin_2026": "U The guide speaks English deb yozibdi.",
+   "cyrillic": "У The guide speaks English деб ёзибди.",
+   "detailed": [
+    [
+     0,
+     1,
+     "U",
+     []
+    ],
+    [
+     1,
+     2,
+     " ",
+     []
+    ],
+    [
+     2,
+     5,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     26,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     30,
+     "deb",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     38,
+     "yozibdi",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      2,
+      26,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "U The guide speaks English deb yozibdi."
+   }
+  },
+  {
+   "text": "The guide speaks English. Shundan keyin guruh yoʻlga chiqdi.",
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "latin_2026": "The guide speaks English. Şundan keyin guruh yölga çiqdi.",
+   "cyrillic": "The guide speaks English. Шундан кейин гуруҳ йўлга чиқди.",
+   "detailed": [
+    [
+     0,
+     3,
+     "The",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     9,
+     "guide",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     16,
+     "speaks",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     33,
+     "Şundan",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     39,
+     "keyin",
+     []
+    ],
+    [
+     39,
+     40,
+     " ",
+     []
+    ],
+    [
+     40,
+     45,
+     "guruh",
+     []
+    ],
+    [
+     45,
+     46,
+     " ",
+     []
+    ],
+    [
+     46,
+     52,
+     "yölga",
+     []
+    ],
+    [
+     52,
+     53,
+     " ",
+     []
+    ],
+    [
+     53,
+     59,
+     "çiqdi",
+     []
+    ],
+    [
+     59,
+     60,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      25,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "The guide speaks English. Şundan keyin guruh yölga çiqdi."
+   }
+  },
+  {
+   "text": "This research shows how short children learn. Bu gap annotatsiyadan olindi.",
+   "english_spans": [
+    [
+     0,
+     45
+    ]
+   ],
+   "latin_2026": "This research shows how short children learn. Bu gap annotatsiyadan olindi.",
+   "cyrillic": "This research shows how short children learn. Бу гап аннотациядан олинди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "This",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     13,
+     "research",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     19,
+     "shows",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     23,
+     "how",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     29,
+     "short",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     38,
+     "children",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     44,
+     "learn",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ],
+    [
+     45,
+     46,
+     " ",
+     []
+    ],
+    [
+     46,
+     48,
+     "Bu",
+     []
+    ],
+    [
+     48,
+     49,
+     " ",
+     []
+    ],
+    [
+     49,
+     52,
+     "gap",
+     []
+    ],
+    [
+     52,
+     53,
+     " ",
+     []
+    ],
+    [
+     53,
+     67,
+     "annotatsiyadan",
+     []
+    ],
+    [
+     67,
+     68,
+     " ",
+     []
+    ],
+    [
+     68,
+     74,
+     "olindi",
+     []
+    ],
+    [
+     74,
+     75,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      45,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "This research shows how short children learn. Bu gap annotatsiyadan olindi."
+   }
+  },
+  {
+   "text": "Teachers should reach each child. Bolalar bogʻchasi shu shiorni tanladi.",
+   "english_spans": [
+    [
+     0,
+     33
+    ]
+   ],
+   "latin_2026": "Teachers should reach each child. Bolalar boğçasi şu şiorni tanladi.",
+   "cyrillic": "Teachers should reach each child. Болалар боғчаси шу шиорни танлади.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Teachers",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     15,
+     "should",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     21,
+     "reach",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     26,
+     "each",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     32,
+     "child",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     32,
+     33,
+     ".",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     41,
+     "Bolalar",
+     []
+    ],
+    [
+     41,
+     42,
+     " ",
+     []
+    ],
+    [
+     42,
+     51,
+     "boğçasi",
+     []
+    ],
+    [
+     51,
+     52,
+     " ",
+     []
+    ],
+    [
+     52,
+     55,
+     "şu",
+     []
+    ],
+    [
+     55,
+     56,
+     " ",
+     []
+    ],
+    [
+     56,
+     63,
+     "şiorni",
+     []
+    ],
+    [
+     63,
+     64,
+     " ",
+     []
+    ],
+    [
+     64,
+     71,
+     "tanladi",
+     []
+    ],
+    [
+     71,
+     72,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      33,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Teachers should reach each child. Bolalar boğçasi şu şiorni tanladi."
+   }
+  },
+  {
+   "text": "Please refresh the page. Shundan soʻng qayta kiring.",
+   "english_spans": [
+    [
+     0,
+     24
+    ]
+   ],
+   "latin_2026": "Please refresh the page. Şundan söng qayta kiring.",
+   "cyrillic": "Please refresh the page. Шундан сўнг қайта киринг.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Please",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     14,
+     "refresh",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     18,
+     "the",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     23,
+     "page",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     24,
+     ".",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     32,
+     "Şundan",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     38,
+     "söng",
+     []
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     44,
+     "qayta",
+     []
+    ],
+    [
+     44,
+     45,
+     " ",
+     []
+    ],
+    [
+     45,
+     51,
+     "kiring",
+     []
+    ],
+    [
+     51,
+     52,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      24,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Please refresh the page. Şundan söng qayta kiring."
+   }
+  },
+  {
+   "text": "Check the search results. Natijalar pastda chiqadi.",
+   "english_spans": [
+    [
+     0,
+     25
+    ]
+   ],
+   "latin_2026": "Check the search results. Natijalar pastda çiqadi.",
+   "cyrillic": "Check the search results. Натижалар пастда чиқади.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Check",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     9,
+     "the",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     16,
+     "search",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "results",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     35,
+     "Natijalar",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     42,
+     "pastda",
+     []
+    ],
+    [
+     42,
+     43,
+     " ",
+     []
+    ],
+    [
+     43,
+     50,
+     "çiqadi",
+     []
+    ],
+    [
+     50,
+     51,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      25,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Check the search results. Natijalar pastda çiqadi."
+   }
+  },
+  {
+   "text": "She teaches French. Bu gapni tarjima qiling.",
+   "english_spans": [
+    [
+     0,
+     19
+    ]
+   ],
+   "latin_2026": "She teaches French. Bu gapni tarjima qiling.",
+   "cyrillic": "She teaches French. Бу гапни таржима қилинг.",
+   "detailed": [
+    [
+     0,
+     3,
+     "She",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     11,
+     "teaches",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "French",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     18,
+     19,
+     ".",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     22,
+     "Bu",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     28,
+     "gapni",
+     []
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     36,
+     "tarjima",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     43,
+     "qiling",
+     []
+    ],
+    [
+     43,
+     44,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      19,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "She teaches French. Bu gapni tarjima qiling."
+   }
+  },
+  {
+   "text": "«Change the machine» yozuvini koʻrsangiz, toʻxtang.",
+   "english_spans": [
+    [
+     1,
+     19
+    ]
+   ],
+   "latin_2026": "«Change the machine» yozuvini körsangiz, töxtang.",
+   "cyrillic": "«Change the machine» ёзувини кўрсангиз, тўхтанг.",
+   "detailed": [
+    [
+     0,
+     1,
+     "«",
+     []
+    ],
+    [
+     1,
+     7,
+     "Change",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     11,
+     "the",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     19,
+     "machine",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     21,
+     "» ",
+     []
+    ],
+    [
+     21,
+     29,
+     "yozuvini",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     40,
+     "körsangiz",
+     []
+    ],
+    [
+     40,
+     42,
+     ", ",
+     []
+    ],
+    [
+     42,
+     50,
+     "töxtang",
+     []
+    ],
+    [
+     50,
+     51,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      1,
+      19,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "«Change the machine» yozuvini körsangiz, töxtang."
+   }
+  },
+  {
+   "text": "Tugmada «Purchase history» deb yozilgan.",
+   "english_spans": [
+    [
+     9,
+     25
+    ]
+   ],
+   "latin_2026": "Tugmada «Purchase history» deb yozilgan.",
+   "cyrillic": "Тугмада «Purchase history» деб ёзилган.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Tugmada",
+     []
+    ],
+    [
+     7,
+     9,
+     " «",
+     []
+    ],
+    [
+     9,
+     17,
+     "Purchase",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     25,
+     "history",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     25,
+     27,
+     "» ",
+     []
+    ],
+    [
+     27,
+     30,
+     "deb",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     39,
+     "yozilgan",
+     []
+    ],
+    [
+     39,
+     40,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      9,
+      25,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Tugmada «Purchase history» deb yozilgan."
+   }
+  },
+  {
+   "text": "Ekranda «Launch the app» chiqadi.",
+   "english_spans": [
+    [
+     9,
+     23
+    ]
+   ],
+   "latin_2026": "Ekranda «Launch the app» çiqadi.",
+   "cyrillic": "Экранда «Launch the app» чиқади.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Ekranda",
+     []
+    ],
+    [
+     7,
+     9,
+     " «",
+     []
+    ],
+    [
+     9,
+     15,
+     "Launch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     19,
+     "the",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     23,
+     "app",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     23,
+     25,
+     "» ",
+     []
+    ],
+    [
+     25,
+     32,
+     "çiqadi",
+     []
+    ],
+    [
+     32,
+     33,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      9,
+      23,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Ekranda «Launch the app» çiqadi."
+   }
+  },
+  {
+   "text": "Maqolaning nomi: «Teaching English to children».",
+   "english_spans": [
+    [
+     18,
+     46
+    ]
+   ],
+   "latin_2026": "Maqolaning nomi: «Teaching English to children».",
+   "cyrillic": "Мақоланинг номи: «Teaching English to children».",
+   "detailed": [
+    [
+     0,
+     10,
+     "Maqolaning",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     15,
+     "nomi",
+     []
+    ],
+    [
+     15,
+     18,
+     ": «",
+     []
+    ],
+    [
+     18,
+     26,
+     "Teaching",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     34,
+     "English",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     34,
+     35,
+     " ",
+     []
+    ],
+    [
+     35,
+     37,
+     "to",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     37,
+     38,
+     " ",
+     []
+    ],
+    [
+     38,
+     46,
+     "children",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     46,
+     48,
+     "».",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      18,
+      46,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Maqolaning nomi: «Teaching English to children»."
+   }
+  },
+  {
+   "text": "SHA-256 yigʻindisi mos keldi.",
+   "english_spans": [
+    [
+     0,
+     3
+    ]
+   ],
+   "latin_2026": "SHA-256 yiğindisi mos keldi.",
+   "cyrillic": "SHA-256 йиғиндиси мос келди.",
+   "detailed": [
+    [
+     0,
+     3,
+     "SHA",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     3,
+     8,
+     "-256 ",
+     []
+    ],
+    [
+     8,
+     18,
+     "yiğindisi",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     22,
+     "mos",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     28,
+     "keldi",
+     []
+    ],
+    [
+     28,
+     29,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      3,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "SHA-256 yiğindisi mos keldi."
+   }
+  },
+  {
+   "text": "Kurs 100 CHF uchun 1 400 000 soʻm.",
+   "english_spans": [
+    [
+     9,
+     12
+    ]
+   ],
+   "latin_2026": "Kurs 100 CHF uçun 1 400 000 söm.",
+   "cyrillic": "Курс 100 CHF учун 1 400 000 сўм.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Kurs",
+     []
+    ],
+    [
+     4,
+     9,
+     " 100 ",
+     []
+    ],
+    [
+     9,
+     12,
+     "CHF",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     18,
+     "uçun",
+     []
+    ],
+    [
+     18,
+     29,
+     " 1 400 000 ",
+     []
+    ],
+    [
+     29,
+     33,
+     "söm",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      9,
+      12,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Kurs 100 CHF uçun 1 400 000 söm."
+   }
+  },
+  {
+   "text": "Tahlilda FSH va MCH koʻrsatkichlari yozilgan.",
+   "english_spans": [
+    [
+     9,
+     12
+    ],
+    [
+     16,
+     19
+    ]
+   ],
+   "latin_2026": "Tahlilda FSH va MCH körsatkiçlari yozilgan.",
+   "cyrillic": "Таҳлилда FSH ва MCH кўрсаткичлари ёзилган.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Tahlilda",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     12,
+     "FSH",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     15,
+     "va",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     19,
+     "MCH",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     35,
+     "körsatkiçlari",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     44,
+     "yozilgan",
+     []
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      9,
+      12,
+      "english-skipped",
+      null
+     ],
+     [
+      16,
+      19,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Tahlilda FSH va MCH körsatkiçlari yozilgan."
+   }
+  },
+  {
+   "text": "Schengen vizasi olindi.",
+   "english_spans": [
+    [
+     0,
+     8
+    ]
+   ],
+   "latin_2026": "Schengen vizasi olindi.",
+   "cyrillic": "Schengen визаси олинди.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Schengen",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     15,
+     "vizasi",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     22,
+     "olindi",
+     []
+    ],
+    [
+     22,
+     23,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 2,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      8,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Schengen vizasi olindi."
+   }
+  },
+  {
+   "text": "Yorkshire qoʻylari haqida oʻqidik.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Yorkshire qöylari haqida öqidik.",
+   "cyrillic": "Yorkshire қўйлари ҳақида ўқидик.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Yorkshire",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     18,
+     "qöylari",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     25,
+     "haqida",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     33,
+     "öqidik",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Yorkshire qöylari haqida öqidik."
+   }
+  },
+  {
+   "text": "Biz publisher va researcher bilan gaplashdik.",
+   "english_spans": [
+    [
+     4,
+     13
+    ],
+    [
+     17,
+     27
+    ]
+   ],
+   "latin_2026": "Biz publisher va researcher bilan gaplaşdik.",
+   "cyrillic": "Биз publisher ва researcher билан гаплашдик.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Biz",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     13,
+     "publisher",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     16,
+     "va",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     27,
+     "researcher",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     33,
+     "bilan",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     44,
+     "gaplaşdik",
+     []
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      4,
+      13,
+      "english-skipped",
+      null
+     ],
+     [
+      17,
+      27,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Biz publisher va researcher bilan gaplaşdik."
+   }
+  },
+  {
+   "text": "Touchpad ishlamayapti, sichqonchani ulang.",
+   "english_spans": [
+    [
+     0,
+     8
+    ]
+   ],
+   "latin_2026": "Touchpad işlamayapti, siçqonçani ulang.",
+   "cyrillic": "Touchpad ишламаяпти, сичқончани уланг.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Touchpad",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     21,
+     "işlamayapti",
+     []
+    ],
+    [
+     21,
+     23,
+     ", ",
+     []
+    ],
+    [
+     23,
+     35,
+     "siçqonçani",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     41,
+     "ulang",
+     []
+    ],
+    [
+     41,
+     42,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      8,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Touchpad işlamayapti, siçqonçani ulang."
+   }
+  },
+  {
+   "text": "Dashboard sahifasida choraklik hisobot turibdi.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Dashboard sahifasida çoraklik hisobot turibdi.",
+   "cyrillic": "Dashboard саҳифасида чораклик ҳисобот турибди.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Dashboard",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     20,
+     "sahifasida",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     30,
+     "çoraklik",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     38,
+     "hisobot",
+     []
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     46,
+     "turibdi",
+     []
+    ],
+    [
+     46,
+     47,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Dashboard sahifasida çoraklik hisobot turibdi."
+   }
+  },
+  {
+   "text": "Hashtaglar roʻyxati yangilandi.",
+   "english_spans": [
+    [
+     0,
+     7
+    ]
+   ],
+   "latin_2026": "Hashtaglar röyxati yangilandi.",
+   "cyrillic": "Hashtagлар рўйхати янгиланди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Hashtag",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     10,
+     "lar",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     19,
+     "röyxati",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     30,
+     "yangilandi",
+     []
+    ],
+    [
+     30,
+     31,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Hashtaglar röyxati yangilandi."
+   }
+  },
+  {
+   "text": "Toshiba noutbuki shoʻrva toʻkilgani uchun oʻchib qoldi.",
+   "english_spans": [
+    [
+     0,
+     7
+    ]
+   ],
+   "latin_2026": "Toshiba noutbuki şörva tökilgani uçun öçib qoldi.",
+   "cyrillic": "Toshiba ноутбуки шўрва тўкилгани учун ўчиб қолди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Toshiba",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     16,
+     "noutbuki",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "şörva",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     35,
+     "tökilgani",
+     []
+    ],
+    [
+     35,
+     36,
+     " ",
+     []
+    ],
+    [
+     36,
+     41,
+     "uçun",
+     []
+    ],
+    [
+     41,
+     42,
+     " ",
+     []
+    ],
+    [
+     42,
+     48,
+     "öçib",
+     []
+    ],
+    [
+     48,
+     49,
+     " ",
+     []
+    ],
+    [
+     49,
+     54,
+     "qoldi",
+     []
+    ],
+    [
+     54,
+     55,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      7,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Toshiba noutbuki şörva tökilgani uçun öçib qoldi."
+   }
+  },
+  {
+   "text": "SEARCH TUGMASINI BOSING, SHUNDA ROʻYXAT CHIQADI.",
+   "english_spans": [
+    [
+     0,
+     6
+    ]
+   ],
+   "latin_2026": "SEARCH TUGMASINI BOSING, ŞUNDA RÖYXAT ÇIQADI.",
+   "cyrillic": "SEARCH ТУГМАСИНИ БОСИНГ, ШУНДА РЎЙХАТ ЧИҚАДИ.",
+   "detailed": [
+    [
+     0,
+     6,
+     "SEARCH",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     16,
+     "TUGMASINI",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     23,
+     "BOSING",
+     []
+    ],
+    [
+     23,
+     25,
+     ", ",
+     []
+    ],
+    [
+     25,
+     31,
+     "ŞUNDA",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     39,
+     "RÖYXAT",
+     []
+    ],
+    [
+     39,
+     40,
+     " ",
+     []
+    ],
+    [
+     40,
+     47,
+     "ÇIQADI",
+     []
+    ],
+    [
+     47,
+     48,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "SEARCH TUGMASINI BOSING, ŞUNDA RÖYXAT ÇIQADI."
+   }
+  },
+  {
+   "text": "Lunch vaqti oʻn uchda boshlanadi.",
+   "english_spans": [
+    [
+     0,
+     5
+    ]
+   ],
+   "latin_2026": "Lunch vaqti ön uçda boşlanadi.",
+   "cyrillic": "Lunch вақти ўн учда бошланади.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Lunch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "vaqti",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     15,
+     "ön",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     21,
+     "uçda",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     32,
+     "boşlanadi",
+     []
+    ],
+    [
+     32,
+     33,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      5,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Lunch vaqti ön uçda boşlanadi."
+   }
+  },
+  {
+   "text": "Chery avtomobili choʻl yoʻlida sinaldi.",
+   "english_spans": [
+    [
+     0,
+     5
+    ]
+   ],
+   "latin_2026": "Chery avtomobili çöl yölida sinaldi.",
+   "cyrillic": "Chery автомобили чўл йўлида синалди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Chery",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     16,
+     "avtomobili",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     22,
+     "çöl",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     30,
+     "yölida",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     38,
+     "sinaldi",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      5,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Chery avtomobili çöl yölida sinaldi."
+   }
+  },
+  {
+   "text": "Charlotte shahrida choyxona ochildi.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Charlotte şahrida çoyxona oçildi.",
+   "cyrillic": "Charlotte шаҳрида чойхона очилди.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Charlotte",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     18,
+     "şahrida",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     27,
+     "çoyxona",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     35,
+     "oçildi",
+     []
+    ],
+    [
+     35,
+     36,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Charlotte şahrida çoyxona oçildi."
+   }
+  },
+  {
+   "text": "Oʻquvchilar «cheese», «cherry», «shoe» soʻzlarini yodladi.",
+   "english_spans": [
+    [
+     13,
+     19
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     33,
+     37
+    ]
+   ],
+   "latin_2026": "Öquvçilar «cheese», «cherry», «shoe» sözlarini yodladi.",
+   "cyrillic": "Ўқувчилар «cheese», «cherry», «shoe» сўзларини ёдлади.",
+   "detailed": [
+    [
+     0,
+     11,
+     "Öquvçilar",
+     []
+    ],
+    [
+     11,
+     13,
+     " «",
+     []
+    ],
+    [
+     13,
+     19,
+     "cheese",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     19,
+     23,
+     "», «",
+     []
+    ],
+    [
+     23,
+     29,
+     "cherry",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     29,
+     33,
+     "», «",
+     []
+    ],
+    [
+     33,
+     37,
+     "shoe",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     37,
+     39,
+     "» ",
+     []
+    ],
+    [
+     39,
+     49,
+     "sözlarini",
+     []
+    ],
+    [
+     49,
+     50,
+     " ",
+     []
+    ],
+    [
+     50,
+     57,
+     "yodladi",
+     []
+    ],
+    [
+     57,
+     58,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      13,
+      19,
+      "english-skipped",
+      null
+     ],
+     [
+      23,
+      29,
+      "english-skipped",
+      null
+     ],
+     [
+      33,
+      37,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Öquvçilar «cheese», «cherry», «shoe» sözlarini yodladi."
+   }
+  },
+  {
+   "text": "Christmas bayrami dekabrda nishonlanadi.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Christmas bayrami dekabrda nişonlanadi.",
+   "cyrillic": "Christmas байрами декабрда нишонланади.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Christmas",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     17,
+     "bayrami",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "dekabrda",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     39,
+     "nişonlanadi",
+     []
+    ],
+    [
+     39,
+     40,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Christmas bayrami dekabrda nişonlanadi."
+   }
+  },
+  {
+   "text": "Orchestra soʻzi inglizcha, oʻzbekchasi orkestr.",
+   "english_spans": [
+    [
+     0,
+     9
+    ]
+   ],
+   "latin_2026": "Orchestra sözi inglizça, özbekçasi orkestr.",
+   "cyrillic": "Orchestra сўзи инглизча, ўзбекчаси оркестр.",
+   "detailed": [
+    [
+     0,
+     9,
+     "Orchestra",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     15,
+     "sözi",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     25,
+     "inglizça",
+     []
+    ],
+    [
+     25,
+     27,
+     ", ",
+     []
+    ],
+    [
+     27,
+     38,
+     "özbekçasi",
+     []
+    ],
+    [
+     38,
+     39,
+     " ",
+     []
+    ],
+    [
+     39,
+     46,
+     "orkestr",
+     []
+    ],
+    [
+     46,
+     47,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      9,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Orchestra sözi inglizça, özbekçasi orkestr."
+   }
+  },
+  {
+   "text": "Speechni eshitib, branchlarni birlashtirdik.",
+   "english_spans": [
+    [
+     0,
+     6
+    ],
+    [
+     18,
+     24
+    ]
+   ],
+   "latin_2026": "Speechni eşitib, branchlarni birlaştirdik.",
+   "cyrillic": "Speechни эшитиб, branchларни бирлаштирдик.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Speech",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     6,
+     8,
+     "ni",
+     []
+    ],
+    [
+     8,
+     9,
+     " ",
+     []
+    ],
+    [
+     9,
+     16,
+     "eşitib",
+     []
+    ],
+    [
+     16,
+     18,
+     ", ",
+     []
+    ],
+    [
+     18,
+     24,
+     "branch",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     24,
+     29,
+     "larni",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     43,
+     "birlaştirdik",
+     []
+    ],
+    [
+     43,
+     44,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      0,
+      6,
+      "english-skipped",
+      null
+     ],
+     [
+      18,
+      24,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "Speechni eşitib, branchlarni birlaştirdik."
+   }
+  },
+  {
+   "text": "Chip yasaydigan korxona ochildi.",
+   "english_spans": [],
+   "latin_2026": "Çip yasaydigan korxona oçildi.",
+   "cyrillic": "Чип ясайдиган корхона очилди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Çip",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     15,
+     "yasaydigan",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     23,
+     "korxona",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     31,
+     "oçildi",
+     []
+    ],
+    [
+     31,
+     32,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çip yasaydigan korxona oçildi."
+   }
+  },
+  {
+   "text": "Chat orqali yozing, chatbot javob beradi.",
+   "english_spans": [],
+   "latin_2026": "Çat orqali yozing, çatbot javob beradi.",
+   "cyrillic": "Чат орқали ёзинг, чатбот жавоб беради.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Çat",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     11,
+     "orqali",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "yozing",
+     []
+    ],
+    [
+     18,
+     20,
+     ", ",
+     []
+    ],
+    [
+     20,
+     27,
+     "çatbot",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     33,
+     "javob",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     40,
+     "beradi",
+     []
+    ],
+    [
+     40,
+     41,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çat orqali yozing, çatbot javob beradi."
+   }
+  },
+  {
+   "text": "Push-xabarnoma kelmasa, sozlamani tekshiring.",
+   "english_spans": [],
+   "latin_2026": "Puş-xabarnoma kelmasa, sozlamani tekşiring.",
+   "cyrillic": "Пуш-хабарнома келмаса, созламани текширинг.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Puş",
+     []
+    ],
+    [
+     4,
+     5,
+     "-",
+     []
+    ],
+    [
+     5,
+     14,
+     "xabarnoma",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     22,
+     "kelmasa",
+     []
+    ],
+    [
+     22,
+     24,
+     ", ",
+     []
+    ],
+    [
+     24,
+     33,
+     "sozlamani",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     44,
+     "tekşiring",
+     []
+    ],
+    [
+     44,
+     45,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Puş-xabarnoma kelmasa, sozlamani tekşiring."
+   }
+  },
+  {
+   "text": "Marsh yangradi, askarlar saf tortdi.",
+   "english_spans": [],
+   "latin_2026": "Marş yangradi, askarlar saf tortdi.",
+   "cyrillic": "Марш янгради, аскарлар саф тортди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Marş",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     14,
+     "yangradi",
+     []
+    ],
+    [
+     14,
+     16,
+     ", ",
+     []
+    ],
+    [
+     16,
+     24,
+     "askarlar",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     28,
+     "saf",
+     []
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     35,
+     "tortdi",
+     []
+    ],
+    [
+     35,
+     36,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Marş yangradi, askarlar saf tortdi."
+   }
+  },
+  {
+   "text": "Marshal shu yerda yashagan.",
+   "english_spans": [],
+   "latin_2026": "Marşal şu yerda yaşagan.",
+   "cyrillic": "Маршал шу ерда яшаган.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Marşal",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     11,
+     "şu",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     17,
+     "yerda",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "yaşagan",
+     []
+    ],
+    [
+     26,
+     27,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Marşal şu yerda yaşagan."
+   }
+  },
+  {
+   "text": "Finish chizigʻiga birinchi boʻlib yetib keldi.",
+   "english_spans": [],
+   "latin_2026": "Finiş çiziğiga birinçi bölib yetib keldi.",
+   "cyrillic": "Финиш чизиғига биринчи бўлиб етиб келди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Finiş",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     17,
+     "çiziğiga",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "birinçi",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     33,
+     "bölib",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     39,
+     "yetib",
+     []
+    ],
+    [
+     39,
+     40,
+     " ",
+     []
+    ],
+    [
+     40,
+     45,
+     "keldi",
+     []
+    ],
+    [
+     45,
+     46,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Finiş çiziğiga birinçi bölib yetib keldi."
+   }
+  },
+  {
+   "text": "Match ikki-ikki hisobida tugadi.",
+   "english_spans": [],
+   "latin_2026": "Matç ikki-ikki hisobida tugadi.",
+   "cyrillic": "Матч икки-икки ҳисобида тугади.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Matç",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     10,
+     "ikki",
+     []
+    ],
+    [
+     10,
+     11,
+     "-",
+     []
+    ],
+    [
+     11,
+     15,
+     "ikki",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     24,
+     "hisobida",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     31,
+     "tugadi",
+     []
+    ],
+    [
+     31,
+     32,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Matç ikki-ikki hisobida tugadi."
+   }
+  },
+  {
+   "text": "Uning shopi qalin, shin poʻstini eski.",
+   "english_spans": [],
+   "latin_2026": "Uning şopi qalin, şin pöstini eski.",
+   "cyrillic": "Унинг шопи қалин, шин пўстини эски.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Uning",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "şopi",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     17,
+     "qalin",
+     []
+    ],
+    [
+     17,
+     19,
+     ", ",
+     []
+    ],
+    [
+     19,
+     23,
+     "şin",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     32,
+     "pöstini",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     37,
+     "eski",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Uning şopi qalin, şin pöstini eski."
+   }
+  },
+  {
+   "text": "Bosh shifokor shu shaharda ishlaydi.",
+   "english_spans": [],
+   "latin_2026": "Boş şifokor şu şaharda işlaydi.",
+   "cyrillic": "Бош шифокор шу шаҳарда ишлайди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Boş",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     13,
+     "şifokor",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     17,
+     "şu",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "şaharda",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     35,
+     "işlaydi",
+     []
+    ],
+    [
+     35,
+     36,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 5,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Boş şifokor şu şaharda işlaydi."
+   }
+  },
+  {
+   "text": "Ichish mumkin boʻlgan suv shu idishda.",
+   "english_spans": [],
+   "latin_2026": "Içiş mumkin bölgan suv şu idişda.",
+   "cyrillic": "Ичиш мумкин бўлган сув шу идишда.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Içiş",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     13,
+     "mumkin",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     21,
+     "bölgan",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     25,
+     "suv",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     29,
+     "şu",
+     []
+    ],
+    [
+     29,
+     30,
+     " ",
+     []
+    ],
+    [
+     30,
+     37,
+     "idişda",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Içiş mumkin bölgan suv şu idişda."
+   }
+  },
+  {
+   "text": "Shart shuki, ish ertaga bitsin.",
+   "english_spans": [],
+   "latin_2026": "Şart şuki, iş ertaga bitsin.",
+   "cyrillic": "Шарт шуки, иш эртага битсин.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şart",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "şuki",
+     []
+    ],
+    [
+     11,
+     13,
+     ", ",
+     []
+    ],
+    [
+     13,
+     16,
+     "iş",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     23,
+     "ertaga",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     30,
+     "bitsin",
+     []
+    ],
+    [
+     30,
+     31,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şart şuki, iş ertaga bitsin."
+   }
+  },
+  {
+   "text": "Tosh yoʻl chetida mosh ekilgan.",
+   "english_spans": [],
+   "latin_2026": "Toş yöl çetida moş ekilgan.",
+   "cyrillic": "Тош йўл четида мош экилган.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Toş",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     9,
+     "yöl",
+     []
+    ],
+    [
+     9,
+     10,
+     " ",
+     []
+    ],
+    [
+     10,
+     17,
+     "çetida",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     22,
+     "moş",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     30,
+     "ekilgan",
+     []
+    ],
+    [
+     30,
+     31,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Toş yöl çetida moş ekilgan."
+   }
+  },
+  {
+   "text": "Sutning irishi issiqdan boʻldi.",
+   "english_spans": [],
+   "latin_2026": "Sutning irişi issiqdan böldi.",
+   "cyrillic": "Сутнинг ириши иссиқдан бўлди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Sutning",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     14,
+     "irişi",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     23,
+     "issiqdan",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     30,
+     "böldi",
+     []
+    ],
+    [
+     30,
+     31,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Sutning irişi issiqdan böldi."
+   }
+  },
+  {
+   "text": "Charm etik va chang bosgan sham topildi.",
+   "english_spans": [],
+   "latin_2026": "Çarm etik va çang bosgan şam topildi.",
+   "cyrillic": "Чарм этик ва чанг босган шам топилди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Çarm",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     10,
+     "etik",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     13,
+     "va",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     19,
+     "çang",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     26,
+     "bosgan",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     31,
+     "şam",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     39,
+     "topildi",
+     []
+    ],
+    [
+     39,
+     40,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 7,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çarm etik va çang bosgan şam topildi."
+   }
+  },
+  {
+   "text": "Chop etish uchun qogʻoz kerak.",
+   "english_spans": [],
+   "latin_2026": "Çop etiş uçun qoğoz kerak.",
+   "cyrillic": "Чоп этиш учун қоғоз керак.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Çop",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     10,
+     "etiş",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     16,
+     "uçun",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     23,
+     "qoğoz",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     29,
+     "kerak",
+     []
+    ],
+    [
+     29,
+     30,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çop etiş uçun qoğoz kerak."
+   }
+  },
+  {
+   "text": "Sketch qahramoni sahnaga chiqdi.",
+   "english_spans": [],
+   "latin_2026": "Sketç qahramoni sahnaga çiqdi.",
+   "cyrillic": "Скетч қаҳрамони саҳнага чиқди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Sketç",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     16,
+     "qahramoni",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "sahnaga",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     31,
+     "çiqdi",
+     []
+    ],
+    [
+     31,
+     32,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Sketç qahramoni sahnaga çiqdi."
+   }
+  },
+  {
+   "text": "Kosher taom va sushi ham bor.",
+   "english_spans": [],
+   "latin_2026": "Koşer taom va suşi ham bor.",
+   "cyrillic": "Кошер таом ва суши ҳам бор.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Koşer",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     11,
+     "taom",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     14,
+     "va",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     20,
+     "suşi",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     24,
+     "ham",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     28,
+     "bor",
+     []
+    ],
+    [
+     28,
+     29,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Koşer taom va suşi ham bor."
+   }
+  },
+  {
+   "text": "Shelf zonasida gaz qidirilmoqda.",
+   "english_spans": [],
+   "latin_2026": "Şelf zonasida gaz qidirilmoqda.",
+   "cyrillic": "Шельф зонасида газ қидирилмоқда.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şelf",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     14,
+     "zonasida",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     18,
+     "gaz",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     31,
+     "qidirilmoqda",
+     []
+    ],
+    [
+     31,
+     32,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şelf zonasida gaz qidirilmoqda."
+   }
+  },
+  {
+   "text": "Fetish haqidagi maqola chop etildi.",
+   "english_spans": [],
+   "latin_2026": "Fetiş haqidagi maqola çop etildi.",
+   "cyrillic": "Фетиш ҳақидаги мақола чоп этилди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Fetiş",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "haqidagi",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     22,
+     "maqola",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     27,
+     "çop",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     34,
+     "etildi",
+     []
+    ],
+    [
+     34,
+     35,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Fetiş haqidagi maqola çop etildi."
+   }
+  },
+  {
+   "text": "Charter reysi bugun uchadi.",
+   "english_spans": [],
+   "latin_2026": "Çarter reysi bugun uçadi.",
+   "cyrillic": "Чартер рейси бугун учади.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Çarter",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     13,
+     "reysi",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     19,
+     "bugun",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     26,
+     "uçadi",
+     []
+    ],
+    [
+     26,
+     27,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çarter reysi bugun uçadi."
+   }
+  },
+  {
+   "text": "Ketchup va choy keltiring.",
+   "english_spans": [],
+   "latin_2026": "Ketçup va çoy keltiring.",
+   "cyrillic": "Кетчуп ва чой келтиринг.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Ketçup",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     10,
+     "va",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     15,
+     "çoy",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     25,
+     "keltiring",
+     []
+    ],
+    [
+     25,
+     26,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Ketçup va çoy keltiring."
+   }
+  },
+  {
+   "text": "Shift oqlandi, devor boʻyaldi.",
+   "english_spans": [],
+   "latin_2026": "Şift oqlandi, devor böyaldi.",
+   "cyrillic": "Шифт оқланди, девор бўялди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şift",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     13,
+     "oqlandi",
+     []
+    ],
+    [
+     13,
+     15,
+     ", ",
+     []
+    ],
+    [
+     15,
+     20,
+     "devor",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     29,
+     "böyaldi",
+     []
+    ],
+    [
+     29,
+     30,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şift oqlandi, devor böyaldi."
+   }
+  },
+  {
+   "text": "Hushyor boʻling, yoʻl sirpanchiq.",
+   "english_spans": [],
+   "latin_2026": "Huşyor böling, yöl sirpançiq.",
+   "cyrillic": "Ҳушёр бўлинг, йўл сирпанчиқ.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Huşyor",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     15,
+     "böling",
+     []
+    ],
+    [
+     15,
+     17,
+     ", ",
+     []
+    ],
+    [
+     17,
+     21,
+     "yöl",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     32,
+     "sirpançiq",
+     []
+    ],
+    [
+     32,
+     33,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Huşyor böling, yöl sirpançiq."
+   }
+  },
+  {
+   "text": "Och qoldim, tush paytida ovqatlanamiz.",
+   "english_spans": [],
+   "latin_2026": "Oç qoldim, tuş paytida ovqatlanamiz.",
+   "cyrillic": "Оч қолдим, туш пайтида овқатланамиз.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Oç",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     10,
+     "qoldim",
+     []
+    ],
+    [
+     10,
+     12,
+     ", ",
+     []
+    ],
+    [
+     12,
+     16,
+     "tuş",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     24,
+     "paytida",
+     []
+    ],
+    [
+     24,
+     25,
+     " ",
+     []
+    ],
+    [
+     25,
+     37,
+     "ovqatlanamiz",
+     []
+    ],
+    [
+     37,
+     38,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Oç qoldim, tuş paytida ovqatlanamiz."
+   }
+  },
+  {
+   "text": "Bosh, tosh, tish, qish, ish, osh, esh soʻzlari oʻxshash.",
+   "english_spans": [],
+   "latin_2026": "Boş, toş, tiş, qiş, iş, oş, eş sözlari öxşaş.",
+   "cyrillic": "Бош, тош, тиш, қиш, иш, ош, эш сўзлари ўхшаш.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Boş",
+     []
+    ],
+    [
+     4,
+     6,
+     ", ",
+     []
+    ],
+    [
+     6,
+     10,
+     "toş",
+     []
+    ],
+    [
+     10,
+     12,
+     ", ",
+     []
+    ],
+    [
+     12,
+     16,
+     "tiş",
+     []
+    ],
+    [
+     16,
+     18,
+     ", ",
+     []
+    ],
+    [
+     18,
+     22,
+     "qiş",
+     []
+    ],
+    [
+     22,
+     24,
+     ", ",
+     []
+    ],
+    [
+     24,
+     27,
+     "iş",
+     []
+    ],
+    [
+     27,
+     29,
+     ", ",
+     []
+    ],
+    [
+     29,
+     32,
+     "oş",
+     []
+    ],
+    [
+     32,
+     34,
+     ", ",
+     []
+    ],
+    [
+     34,
+     37,
+     "eş",
+     []
+    ],
+    [
+     37,
+     38,
+     " ",
+     []
+    ],
+    [
+     38,
+     46,
+     "sözlari",
+     []
+    ],
+    [
+     46,
+     47,
+     " ",
+     []
+    ],
+    [
+     47,
+     55,
+     "öxşaş",
+     []
+    ],
+    [
+     55,
+     56,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 9,
+    "changed": 9,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Boş, toş, tiş, qiş, iş, oş, eş sözlari öxşaş."
+   }
+  },
+  {
+   "text": "Mis choynak, sopol choʻntak, chit koʻylak.",
+   "english_spans": [],
+   "latin_2026": "Mis çoynak, sopol çöntak, çit köylak.",
+   "cyrillic": "Мис чойнак, сопол чўнтак, чит кўйлак.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Mis",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     11,
+     "çoynak",
+     []
+    ],
+    [
+     11,
+     13,
+     ", ",
+     []
+    ],
+    [
+     13,
+     18,
+     "sopol",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     27,
+     "çöntak",
+     []
+    ],
+    [
+     27,
+     29,
+     ", ",
+     []
+    ],
+    [
+     29,
+     33,
+     "çit",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     41,
+     "köylak",
+     []
+    ],
+    [
+     41,
+     42,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Mis çoynak, sopol çöntak, çit köylak."
+   }
+  },
+  {
+   "text": "Shox tashlab yurma, shoshma, shoshilma.",
+   "english_spans": [],
+   "latin_2026": "Şox taşlab yurma, şoşma, şoşilma.",
+   "cyrillic": "Шох ташлаб юрма, шошма, шошилма.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Şox",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     12,
+     "taşlab",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     18,
+     "yurma",
+     []
+    ],
+    [
+     18,
+     20,
+     ", ",
+     []
+    ],
+    [
+     20,
+     27,
+     "şoşma",
+     []
+    ],
+    [
+     27,
+     29,
+     ", ",
+     []
+    ],
+    [
+     29,
+     38,
+     "şoşilma",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şox taşlab yurma, şoşma, şoşilma."
+   }
+  },
+  {
+   "text": "Ular shohi, shoyi va chitni ajratadi.",
+   "english_spans": [],
+   "latin_2026": "Ular şohi, şoyi va çitni ajratadi.",
+   "cyrillic": "Улар шоҳи, шойи ва читни ажратади.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Ular",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     10,
+     "şohi",
+     []
+    ],
+    [
+     10,
+     12,
+     ", ",
+     []
+    ],
+    [
+     12,
+     17,
+     "şoyi",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     20,
+     "va",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     27,
+     "çitni",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     36,
+     "ajratadi",
+     []
+    ],
+    [
+     36,
+     37,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Ular şohi, şoyi va çitni ajratadi."
+   }
+  },
+  {
+   "text": "Shirin shaftoli sharbati.",
+   "english_spans": [],
+   "latin_2026": "Şirin şaftoli şarbati.",
+   "cyrillic": "Ширин шафтоли шарбати.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Şirin",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "şaftoli",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     24,
+     "şarbati",
+     []
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 3,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şirin şaftoli şarbati."
+   }
+  },
+  {
+   "text": "Chol va kampir chorbogʻda oʻtiribdi.",
+   "english_spans": [],
+   "latin_2026": "Çol va kampir çorboğda ötiribdi.",
+   "cyrillic": "Чол ва кампир чорбоғда ўтирибди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Çol",
+     []
+    ],
+    [
+     4,
+     5,
+     " ",
+     []
+    ],
+    [
+     5,
+     7,
+     "va",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     14,
+     "kampir",
+     []
+    ],
+    [
+     14,
+     15,
+     " ",
+     []
+    ],
+    [
+     15,
+     25,
+     "çorboğda",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     35,
+     "ötiribdi",
+     []
+    ],
+    [
+     35,
+     36,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Çol va kampir çorboğda ötiribdi."
+   }
+  },
+  {
+   "text": "Sherzod, Shahnoza, Charos va Chinora kelishdi.",
+   "english_spans": [],
+   "latin_2026": "Şerzod, Şahnoza, Çaros va Çinora kelişdi.",
+   "cyrillic": "Шерзод, Шаҳноза, Чарос ва Чинора келишди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Şerzod",
+     []
+    ],
+    [
+     7,
+     9,
+     ", ",
+     []
+    ],
+    [
+     9,
+     17,
+     "Şahnoza",
+     []
+    ],
+    [
+     17,
+     19,
+     ", ",
+     []
+    ],
+    [
+     19,
+     25,
+     "Çaros",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     28,
+     "va",
+     []
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     36,
+     "Çinora",
+     []
+    ],
+    [
+     36,
+     37,
+     " ",
+     []
+    ],
+    [
+     37,
+     45,
+     "kelişdi",
+     []
+    ],
+    [
+     45,
+     46,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 5,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şerzod, Şahnoza, Çaros va Çinora kelişdi."
+   }
+  },
+  {
+   "text": "Toshkent, Chirchiq, Shahrisabz va Angren shaharlari.",
+   "english_spans": [],
+   "latin_2026": "Toşkent, Çirçiq, Şahrisabz va Angren şaharlari.",
+   "cyrillic": "Тошкент, Чирчиқ, Шаҳрисабз ва Ангрен шаҳарлари.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Toşkent",
+     []
+    ],
+    [
+     8,
+     10,
+     ", ",
+     []
+    ],
+    [
+     10,
+     18,
+     "Çirçiq",
+     []
+    ],
+    [
+     18,
+     20,
+     ", ",
+     []
+    ],
+    [
+     20,
+     30,
+     "Şahrisabz",
+     []
+    ],
+    [
+     30,
+     31,
+     " ",
+     []
+    ],
+    [
+     31,
+     33,
+     "va",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     40,
+     "Angren",
+     []
+    ],
+    [
+     40,
+     41,
+     " ",
+     []
+    ],
+    [
+     41,
+     51,
+     "şaharlari",
+     []
+    ],
+    [
+     51,
+     52,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Toşkent, Çirçiq, Şahrisabz va Angren şaharlari."
+   }
+  },
+  {
+   "text": "Bangladesh va Chili delegatsiyasi keldi.",
+   "english_spans": [],
+   "latin_2026": "Bangladeş va Çili delegatsiyasi keldi.",
+   "cyrillic": "Бангладеш ва Чили делегацияси келди.",
+   "detailed": [
+    [
+     0,
+     10,
+     "Bangladeş",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     13,
+     "va",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     19,
+     "Çili",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     33,
+     "delegatsiyasi",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     39,
+     "keldi",
+     []
+    ],
+    [
+     39,
+     40,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Bangladeş va Çili delegatsiyasi keldi."
+   }
+  },
+  {
+   "text": "Rancho egasi poncho kiyib olgan.",
+   "english_spans": [],
+   "latin_2026": "Ranço egasi ponço kiyib olgan.",
+   "cyrillic": "Ранчо эгаси пончо кийиб олган.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Ranço",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     12,
+     "egasi",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     19,
+     "ponço",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     25,
+     "kiyib",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     31,
+     "olgan",
+     []
+    ],
+    [
+     31,
+     32,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Ranço egasi ponço kiyib olgan."
+   }
+  },
+  {
+   "text": "Machete bilan qamish oʻrdi.",
+   "english_spans": [],
+   "latin_2026": "Maçete bilan qamiş ördi.",
+   "cyrillic": "Мачете билан қамиш ўрди.",
+   "detailed": [
+    [
+     0,
+     7,
+     "Maçete",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     13,
+     "bilan",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     20,
+     "qamiş",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     26,
+     "ördi",
+     []
+    ],
+    [
+     26,
+     27,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Maçete bilan qamiş ördi."
+   }
+  },
+  {
+   "text": "Manchester shahri Angliyada joylashgan.",
+   "english_spans": [],
+   "latin_2026": "Mançester şahri Angliyada joylaşgan.",
+   "cyrillic": "Манчестер шаҳри Англияда жойлашган.",
+   "detailed": [
+    [
+     0,
+     10,
+     "Mançester",
+     []
+    ],
+    [
+     10,
+     11,
+     " ",
+     []
+    ],
+    [
+     11,
+     17,
+     "şahri",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     27,
+     "Angliyada",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     38,
+     "joylaşgan",
+     []
+    ],
+    [
+     38,
+     39,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Mançester şahri Angliyada joylaşgan."
+   }
+  },
+  {
+   "text": "Shaman raqsi haqida film.",
+   "english_spans": [],
+   "latin_2026": "Şaman raqsi haqida film.",
+   "cyrillic": "Шаман рақси ҳақида фильм.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Şaman",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     12,
+     "raqsi",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     19,
+     "haqida",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     24,
+     "film",
+     []
+    ],
+    [
+     24,
+     25,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şaman raqsi haqida film."
+   }
+  },
+  {
+   "text": "Mesh, moʻyna va teri sotiladi.",
+   "english_spans": [],
+   "latin_2026": "Meş, möyna va teri sotiladi.",
+   "cyrillic": "Меш, мўйна ва тери сотилади.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Meş",
+     []
+    ],
+    [
+     4,
+     6,
+     ", ",
+     []
+    ],
+    [
+     6,
+     12,
+     "möyna",
+     []
+    ],
+    [
+     12,
+     13,
+     " ",
+     []
+    ],
+    [
+     13,
+     15,
+     "va",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     20,
+     "teri",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     29,
+     "sotiladi",
+     []
+    ],
+    [
+     29,
+     30,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Meş, möyna va teri sotiladi."
+   }
+  },
+  {
+   "text": "Eshik ochiq, ichkariga kiring.",
+   "english_spans": [],
+   "latin_2026": "Eşik oçiq, içkariga kiring.",
+   "cyrillic": "Эшик очиқ, ичкарига киринг.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Eşik",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "oçiq",
+     []
+    ],
+    [
+     11,
+     13,
+     ", ",
+     []
+    ],
+    [
+     13,
+     22,
+     "içkariga",
+     []
+    ],
+    [
+     22,
+     23,
+     " ",
+     []
+    ],
+    [
+     23,
+     29,
+     "kiring",
+     []
+    ],
+    [
+     29,
+     30,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Eşik oçiq, içkariga kiring."
+   }
+  },
+  {
+   "text": "Shunt operatsiyasidan keyin bemor tuzaldi.",
+   "english_spans": [],
+   "latin_2026": "Şunt operatsiyasidan keyin bemor tuzaldi.",
+   "cyrillic": "Шунт операциясидан кейин бемор тузалди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şunt",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     21,
+     "operatsiyasidan",
+     []
+    ],
+    [
+     21,
+     22,
+     " ",
+     []
+    ],
+    [
+     22,
+     27,
+     "keyin",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     33,
+     "bemor",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     41,
+     "tuzaldi",
+     []
+    ],
+    [
+     41,
+     42,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şunt operatsiyasidan keyin bemor tuzaldi."
+   }
+  },
+  {
+   "text": "Shrift oʻlchami oʻn toʻrt.",
+   "english_spans": [],
+   "latin_2026": "Şrift ölçami ön tört.",
+   "cyrillic": "Шрифт ўлчами ўн тўрт.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Şrift",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     15,
+     "ölçami",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     19,
+     "ön",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     25,
+     "tört",
+     []
+    ],
+    [
+     25,
+     26,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şrift ölçami ön tört."
+   }
+  },
+  {
+   "text": "Bronchit, artrit va gastrit.",
+   "english_spans": [],
+   "latin_2026": "Bronçit, artrit va gastrit.",
+   "cyrillic": "Брончит, артрит ва гастрит.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Bronçit",
+     []
+    ],
+    [
+     8,
+     10,
+     ", ",
+     []
+    ],
+    [
+     10,
+     16,
+     "artrit",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     19,
+     "va",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     27,
+     "gastrit",
+     []
+    ],
+    [
+     27,
+     28,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 1,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Bronçit, artrit va gastrit."
+   }
+  },
+  {
+   "text": "Yozish, chizish, oʻqish, yashash, polirovka qilish.",
+   "english_spans": [],
+   "latin_2026": "Yoziş, çiziş, öqiş, yaşaş, polirovka qiliş.",
+   "cyrillic": "Ёзиш, чизиш, ўқиш, яшаш, полировка қилиш.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Yoziş",
+     []
+    ],
+    [
+     6,
+     8,
+     ", ",
+     []
+    ],
+    [
+     8,
+     15,
+     "çiziş",
+     []
+    ],
+    [
+     15,
+     17,
+     ", ",
+     []
+    ],
+    [
+     17,
+     23,
+     "öqiş",
+     []
+    ],
+    [
+     23,
+     25,
+     ", ",
+     []
+    ],
+    [
+     25,
+     32,
+     "yaşaş",
+     []
+    ],
+    [
+     32,
+     34,
+     ", ",
+     []
+    ],
+    [
+     34,
+     43,
+     "polirovka",
+     []
+    ],
+    [
+     43,
+     44,
+     " ",
+     []
+    ],
+    [
+     44,
+     50,
+     "qiliş",
+     []
+    ],
+    [
+     50,
+     51,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 5,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Yoziş, çiziş, öqiş, yaşaş, polirovka qiliş."
+   }
+  },
+  {
+   "text": "Koʻchish, uchish, ichish, kechish.",
+   "english_spans": [],
+   "latin_2026": "Köçiş, uçiş, içiş, keçiş.",
+   "cyrillic": "Кўчиш, учиш, ичиш, кечиш.",
+   "detailed": [
+    [
+     0,
+     8,
+     "Köçiş",
+     []
+    ],
+    [
+     8,
+     10,
+     ", ",
+     []
+    ],
+    [
+     10,
+     16,
+     "uçiş",
+     []
+    ],
+    [
+     16,
+     18,
+     ", ",
+     []
+    ],
+    [
+     18,
+     24,
+     "içiş",
+     []
+    ],
+    [
+     24,
+     26,
+     ", ",
+     []
+    ],
+    [
+     26,
+     33,
+     "keçiş",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Köçiş, uçiş, içiş, keçiş."
+   }
+  },
+  {
+   "text": "Shoir sheʼr oʻqidi, sheʼrni hamma tingladi.",
+   "english_spans": [],
+   "latin_2026": "Şoir şeʼr öqidi, şeʼrni hamma tingladi.",
+   "cyrillic": "Шоир шеър ўқиди, шеърни ҳамма тинглади.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şoir",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     11,
+     "şeʼr",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "öqidi",
+     []
+    ],
+    [
+     18,
+     20,
+     ", ",
+     []
+    ],
+    [
+     20,
+     27,
+     "şeʼrni",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     33,
+     "hamma",
+     []
+    ],
+    [
+     33,
+     34,
+     " ",
+     []
+    ],
+    [
+     34,
+     42,
+     "tingladi",
+     []
+    ],
+    [
+     42,
+     43,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şoir şeʼr öqidi, şeʼrni hamma tingladi."
+   }
+  },
+  {
+   "text": "Torchi, dutorchi va childirmachi kelishdi.",
+   "english_spans": [],
+   "latin_2026": "Torçi, dutorçi va çildirmaçi kelişdi.",
+   "cyrillic": "Торчи, дуторчи ва чилдирмачи келишди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Torçi",
+     []
+    ],
+    [
+     6,
+     8,
+     ", ",
+     []
+    ],
+    [
+     8,
+     16,
+     "dutorçi",
+     []
+    ],
+    [
+     16,
+     17,
+     " ",
+     []
+    ],
+    [
+     17,
+     19,
+     "va",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     32,
+     "çildirmaçi",
+     []
+    ],
+    [
+     32,
+     33,
+     " ",
+     []
+    ],
+    [
+     33,
+     41,
+     "kelişdi",
+     []
+    ],
+    [
+     41,
+     42,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Torçi, dutorçi va çildirmaçi kelişdi."
+   }
+  },
+  {
+   "text": "Men may oyida but yasashni koʻrdim.",
+   "english_spans": [],
+   "latin_2026": "Men may oyida but yasaşni kördim.",
+   "cyrillic": "Мен май ойида бут ясашни кўрдим.",
+   "detailed": [
+    [
+     0,
+     3,
+     "Men",
+     []
+    ],
+    [
+     3,
+     4,
+     " ",
+     []
+    ],
+    [
+     4,
+     7,
+     "may",
+     []
+    ],
+    [
+     7,
+     8,
+     " ",
+     []
+    ],
+    [
+     8,
+     13,
+     "oyida",
+     []
+    ],
+    [
+     13,
+     14,
+     " ",
+     []
+    ],
+    [
+     14,
+     17,
+     "but",
+     []
+    ],
+    [
+     17,
+     18,
+     " ",
+     []
+    ],
+    [
+     18,
+     26,
+     "yasaşni",
+     []
+    ],
+    [
+     26,
+     27,
+     " ",
+     []
+    ],
+    [
+     27,
+     34,
+     "kördim",
+     []
+    ],
+    [
+     34,
+     35,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 6,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Men may oyida but yasaşni kördim."
+   }
+  },
+  {
+   "text": "Shod-xurram bolalar shovqin soldi.",
+   "english_spans": [],
+   "latin_2026": "Şod-xurram bolalar şovqin soldi.",
+   "cyrillic": "Шод-хуррам болалар шовқин солди.",
+   "detailed": [
+    [
+     0,
+     4,
+     "Şod",
+     []
+    ],
+    [
+     4,
+     5,
+     "-",
+     []
+    ],
+    [
+     5,
+     11,
+     "xurram",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     19,
+     "bolalar",
+     []
+    ],
+    [
+     19,
+     20,
+     " ",
+     []
+    ],
+    [
+     20,
+     27,
+     "şovqin",
+     []
+    ],
+    [
+     27,
+     28,
+     " ",
+     []
+    ],
+    [
+     28,
+     33,
+     "soldi",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şod-xurram bolalar şovqin soldi."
+   }
+  },
+  {
+   "text": "Echki, chumchuq va chivin.",
+   "english_spans": [],
+   "latin_2026": "Eçki, çumçuq va çivin.",
+   "cyrillic": "Эчки, чумчуқ ва чивин.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Eçki",
+     []
+    ],
+    [
+     5,
+     7,
+     ", ",
+     []
+    ],
+    [
+     7,
+     15,
+     "çumçuq",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     18,
+     "va",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     25,
+     "çivin",
+     []
+    ],
+    [
+     25,
+     26,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 4,
+    "changed": 3,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Eçki, çumçuq va çivin."
+   }
+  },
+  {
+   "text": "Ishchi, oshchi, toshchi ustalar yigʻildi.",
+   "english_spans": [],
+   "latin_2026": "Işçi, oşçi, toşçi ustalar yiğildi.",
+   "cyrillic": "Ишчи, ошчи, тошчи усталар йиғилди.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Işçi",
+     []
+    ],
+    [
+     6,
+     8,
+     ", ",
+     []
+    ],
+    [
+     8,
+     14,
+     "oşçi",
+     []
+    ],
+    [
+     14,
+     16,
+     ", ",
+     []
+    ],
+    [
+     16,
+     23,
+     "toşçi",
+     []
+    ],
+    [
+     23,
+     24,
+     " ",
+     []
+    ],
+    [
+     24,
+     31,
+     "ustalar",
+     []
+    ],
+    [
+     31,
+     32,
+     " ",
+     []
+    ],
+    [
+     32,
+     40,
+     "yiğildi",
+     []
+    ],
+    [
+     40,
+     41,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 4,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Işçi, oşçi, toşçi ustalar yiğildi."
+   }
+  },
+  {
+   "text": "Shanba kuni choyga taklif qilamiz.",
+   "english_spans": [],
+   "latin_2026": "Şanba kuni çoyga taklif qilamiz.",
+   "cyrillic": "Шанба куни чойга таклиф қиламиз.",
+   "detailed": [
+    [
+     0,
+     6,
+     "Şanba",
+     []
+    ],
+    [
+     6,
+     7,
+     " ",
+     []
+    ],
+    [
+     7,
+     11,
+     "kuni",
+     []
+    ],
+    [
+     11,
+     12,
+     " ",
+     []
+    ],
+    [
+     12,
+     18,
+     "çoyga",
+     []
+    ],
+    [
+     18,
+     19,
+     " ",
+     []
+    ],
+    [
+     19,
+     25,
+     "taklif",
+     []
+    ],
+    [
+     25,
+     26,
+     " ",
+     []
+    ],
+    [
+     26,
+     33,
+     "qilamiz",
+     []
+    ],
+    [
+     33,
+     34,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şanba kuni çoyga taklif qilamiz."
+   }
+  },
+  {
+   "text": "Shimi yirtilgan bola yigʻlab keldi.",
+   "english_spans": [],
+   "latin_2026": "Şimi yirtilgan bola yiğlab keldi.",
+   "cyrillic": "Шими йиртилган бола йиғлаб келди.",
+   "detailed": [
+    [
+     0,
+     5,
+     "Şimi",
+     []
+    ],
+    [
+     5,
+     6,
+     " ",
+     []
+    ],
+    [
+     6,
+     15,
+     "yirtilgan",
+     []
+    ],
+    [
+     15,
+     16,
+     " ",
+     []
+    ],
+    [
+     16,
+     20,
+     "bola",
+     []
+    ],
+    [
+     20,
+     21,
+     " ",
+     []
+    ],
+    [
+     21,
+     28,
+     "yiğlab",
+     []
+    ],
+    [
+     28,
+     29,
+     " ",
+     []
+    ],
+    [
+     29,
+     34,
+     "keldi",
+     []
+    ],
+    [
+     34,
+     35,
+     ".",
+     []
+    ]
+   ],
+   "report": {
+    "words": 5,
+    "changed": 2,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": "Şimi yirtilgan bola yiğlab keldi."
+   }
+  },
+  {
+   "text": "",
+   "english_spans": [],
+   "latin_2026": "",
+   "cyrillic": "",
+   "detailed": [],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [],
+    "result": ""
+   }
+  },
+  {
+   "text": "😀 Chrome 😀",
+   "english_spans": [
+    [
+     2,
+     8
+    ]
+   ],
+   "latin_2026": "😀 Chrome 😀",
+   "cyrillic": "😀 Chrome 😀",
+   "detailed": [
+    [
+     0,
+     2,
+     "😀 ",
+     []
+    ],
+    [
+     2,
+     8,
+     "Chrome",
+     [
+      "english-skipped"
+     ]
+    ],
+    [
+     8,
+     10,
+     " 😀",
+     []
+    ]
+   ],
+   "report": {
+    "words": 0,
+    "changed": 0,
+    "protected": 0,
+    "round_trip": true,
+    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "check": [
+     [
+      2,
+      8,
+      "english-skipped",
+      null
+     ]
+    ],
+    "result": "😀 Chrome 😀"
+   }
+  }
+ ]
 }

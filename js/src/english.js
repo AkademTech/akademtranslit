@@ -1,13 +1,16 @@
-// English passages in Uzbek text (0.11.0). A port of
-// src/akademtranslit/english.py; the docstrings there are the documentation.
+// English passages and words in Uzbek text (0.11.0; single words, 0.18.0). A
+// port of src/akademtranslit/english.py; the docstrings there are the
+// documentation.
 //
 // As in russian.js, the passages are found in UTF-16 offsets, which convert()
 // cuts the text with (englishSpansUnits); englishSpans() gives them in code
 // points, as Python does. Where Python looks at a character that may be
 // outside the BMP, it is read here as a code point.
 
-import { CYRILLIC_WORD, wordClass, words } from "./rules.js";
+import { ABBREVIATIONS as LISTED_IN_CAPITALS, NAMES as NAME_LIST, WORDS } from "./english-words.js";
+import { CYRILLIC_WORD, stemSuffixes, wordClass, words } from "./rules.js";
 import { LINE_ENDS, SENTENCE_ENDS, quotes, stripped, withQuotes } from "./russian.js";
+import { APOSTROPHE_VARIANTS } from "./tables.js";
 import {
   LETTER,
   codePointIndexer,
@@ -130,6 +133,120 @@ const UZBEK = "uzbek";
 const SHORT = "short";
 const OTHER = "other";
 
+// --- the words of the list (0.18.0) ---------------------------------------------------------------
+
+/** The words, names and abbreviations of english-words.js (LISTED_WORDS, LISTED_NAMES, LISTED_ABBREVIATIONS). */
+export const LISTED_WORDS = sorted(WORDS);
+export const LISTED_NAMES = sorted(NAME_LIST);
+export const LISTED_ABBREVIATIONS = sorted(LISTED_IN_CAPITALS);
+
+/** The regular endings that a listed word may have (ENGLISH_ENDINGS). */
+export const ENGLISH_ENDINGS = Object.freeze(
+  "s es ed ing ings er ers able ly less ful ness ment ments".split(" "),
+);
+
+/** The regular forms that are Uzbek words too: sharing, your ball (NOT_ENGLISH_FORMS). */
+export const NOT_ENGLISH_FORMS = sorted(
+  "changing choking choring drencher shaking shaming sharing shining shoning shoring",
+);
+
+/** The listed word that Uzbek has taken: a sign in a passage, not kept on its own (ONLY_IN_PASSAGES). */
+export const ONLY_IN_PASSAGES = sorted("short");
+
+/** How long a listed word is that takes an Uzbek suffix with no mark between them. */
+export const MIN_LETTERS_BEFORE_SUFFIX = 5;
+
+const LISTED = new Set(LISTED_WORDS);
+const NAMED = new Set(LISTED_NAMES);
+const IN_CAPITALS = new Set(LISTED_ABBREVIATIONS);
+const NOT_FORMS = new Set(NOT_ENGLISH_FORMS);
+const longest = (list) => Math.max(...list.map((word) => word.length));
+const LONGEST_LISTED = longest([...LISTED_WORDS, ...LISTED_NAMES]) + longest(ENGLISH_ENDINGS);
+
+// Each of them has sh or ch: a text with neither has none of them.
+const SH_CH_RE = /[Ss][Hh]|[Cc][Hh]/u;
+// Marshall orollari, the islands and the country, has an Uzbek name.
+const ISLANDS_RE = /[ \t\r\n\u00A0]+[Oo][Rr][Oo][Ll]/uy;
+const ANY_MARK_RE = new RegExp(`[${APOSTROPHE_VARIANTS.join("")}]`, "u");
+const DOUBLES_RE = /^[^aeiou]+[aeiou][bdgklmnprt]$/u;
+const HISS_RE = /(?:s|x|z|sh|ch|o)$/u;
+
+/** A suffix of latin_2026 as latin_1995 has it: Englishça. */
+const in1995 = (suffix) => suffix.replaceAll("\u{15F}", "sh").replaceAll("\u{E7}", "ch");
+
+/** An Uzbek suffix after an English word, -cha before the others too: Englishcha (_AFTER_MARK_RE). */
+const afterMark = (suffix) => stemSuffixes(suffix, 0) || (suffix.startsWith("cha") && stemSuffixes(suffix, 3));
+
+/** True if ``word``, letters with no mark, is a word of the list or a regular form of one (_listed). */
+function isListed(word) {
+  if (word.length > LONGEST_LISTED) return false;
+  const lower = word.toLowerCase();
+  if (LISTED.has(lower) || isEnglishForm(lower)) return true;
+  if (NAMED.has(lower)) return isUpperText(word[0]) && (isLowerText(word.slice(1)) || isUpperText(word));
+  return IN_CAPITALS.has(word);
+}
+
+/** True if ``word``, in lowercase, is a word of the list with one of ENGLISH_ENDINGS (_is_english_form). */
+function isEnglishForm(word) {
+  if (NOT_FORMS.has(word)) return false;
+  for (const ending of ENGLISH_ENDINGS) {
+    if (!word.endsWith(ending)) continue;
+    const stem = word.slice(0, -ending.length);
+    const known = LISTED.has(stem);
+    if (stem.endsWith("i") && ending[0] !== "i" && ending !== "s" && LISTED.has(stem.slice(0, -1) + "y")) return true;
+    if (ending === "es") {
+      if (known && HISS_RE.test(stem)) return true;
+    } else if ("eia".includes(ending[0])) {
+      if (LISTED.has(stem + "e") || (known && !DOUBLES_RE.test(stem))) return true;
+      const single = stem.slice(0, -1);
+      if (stem.length > 1 && stem.at(-2) === stem.at(-1) && LISTED.has(single) && DOUBLES_RE.test(single)) return true;
+    } else if (known) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** How many units of ``word``, one word of a text, are an English word of the list; 0: none (_english_part). */
+function englishPart(word) {
+  const mark = word.search(ANY_MARK_RE);
+  if (mark >= 0) {
+    // Photoshopʼni; Michael's is English to its end.
+    const head = englishPart(word.slice(0, mark));
+    if (head < mark) return head;
+    const rest = in1995(word.slice(mark + 1));
+    if (rest.toLowerCase() === "s") return word.length;
+    // SHAʼN is an Uzbek word in capitals, not SHA and a suffix.
+    return head >= MIN_LETTERS_BEFORE_SUFFIX || afterMark(rest) ? head : 0;
+  }
+  if (!SH_CH_RE.test(word)) return 0;
+  if (isListed(word)) return word.length;
+  for (let n = Math.min(word.length - 1, LONGEST_LISTED); n >= MIN_LETTERS_BEFORE_SUFFIX; n--) {
+    if (!isLowerText(word.slice(n)) || !isListed(word.slice(0, n))) continue;
+    // Not -i and -chi: torchi is a player of the tor, not torch + i.
+    const suffix = in1995(word.slice(n));
+    if (suffix.length > 1 && !suffix.startsWith("i") && !suffix.startsWith("chi") && afterMark(suffix)) return n;
+  }
+  return 0;
+}
+
+/** Adds to ``spans`` each English word of the list in text[start:end], without its Uzbek suffix (_listed_words). */
+function listedWords(text, start, end, spans) {
+  const piece = text.slice(start, end);
+  if (!SH_CH_RE.test(piece)) return;
+  for (const match of words(piece)) {
+    const n = englishPart(match[0]);
+    const lower = match[0].slice(0, n).toLowerCase();
+    if (!n || ONLY_IN_PASSAGES.includes(lower)) continue;
+    const first = start + match.index;
+    ISLANDS_RE.lastIndex = first + match[0].length;
+    if (NAMED.has(lower) && ISLANDS_RE.test(text)) continue;
+    spans.push([first, first + n]);
+  }
+}
+
+// --- the passages ---------------------------------------------------------------------------------
+
 /** The code point of ``text`` at the UTF-16 offset ``i``, as a string. */
 const at = (text, i) => String.fromCodePoint(text.codePointAt(i));
 
@@ -138,7 +255,8 @@ const at = (text, i) => String.fromCodePoint(text.codePointAt(i));
  * points, in order (see english.py, english_spans): sentences, and quotes and
  * brackets in a sentence, of three words or more with enough English function
  * words and no sign of Uzbek; and names and addresses with words of NAME_WORDS
- * (0.12.0). A heuristic, not language identification.
+ * (0.12.0); and, outside them, each English word of a list, without its Uzbek
+ * suffix (0.18.0). A heuristic, not language identification.
  */
 export function englishSpans(text) {
   requireString(text, "text", "englishSpans");
@@ -150,6 +268,21 @@ export function englishSpans(text) {
 
 /** englishSpans() in UTF-16 offsets, for convert()'s skipEnglish. */
 export function englishSpansUnits(text) {
+  const found = passages(text);
+  if (!SH_CH_RE.test(text)) return found;
+  const spans = [];
+  let last = 0;
+  for (const [a, b] of found) {
+    listedWords(text, last, a, spans);
+    spans.push([a, b]);
+    last = b;
+  }
+  listedWords(text, last, text.length, spans);
+  return spans;
+}
+
+/** The passages of englishSpansUnits(), without the single words: what mend() leaves as it is (_passages). */
+export function passages(text) {
   const spans = [];
   if (!LATIN_RE.test(text)) return spans;
   let start = 0;
@@ -211,12 +344,71 @@ function stretch(text, start, end, spans, whole) {
       }
       add(last, b);
     } else {
+      let last = a;
       for (const [o, c] of inner) {
+        runs(text, last, o, spans);
         const kind = read(text, [[o + 1, c]], MIN_WORDS);
         if (kind === ENGLISH || kind === NAME) add(o + 1, c);
+        else runs(text, o + 1, c, spans);
+        last = c + 1;
       }
+      runs(text, last, b, spans);
     }
   });
+}
+
+/**
+ * Adds to ``spans`` the English passages of text[start:end], a part of a
+ * sentence that is not English, with no quotes around them, where both ends
+ * are clear (0.18.0; _runs).
+ */
+function runs(text, start, end, spans) {
+  const piece = text.slice(start, end);
+  const found = words(piece);
+  if (found.length < MIN_WORDS) return;
+  const capitals = found.every((match) => isUpperText(match[0]));
+  let run = []; // [word, start, sign], one word after another with only a space between
+  const close = () => {
+    const span = passageOf(run);
+    if (span !== null) spans.push([start + span[0], start + span[1]]);
+    run = [];
+  };
+  for (const match of found) {
+    const word = match[0];
+    const sign = signOf(word, capitals);
+    if (run.length) {
+      const [before, from] = run.at(-1);
+      const between = piece.slice(from + before.length, match.index);
+      if (!between || !Array.from(between).every(isSpace)) close();
+    }
+    if (sign === null) {
+      // An Uzbek word, or an English one with an Uzbek suffix, ends it.
+      const lower = word.toLowerCase();
+      if (englishPart(word) || UZBEK_FUNCTION.has(lower) || UZBEK_SIGNS.some((looks) => looks.test(lower))) {
+        close();
+        continue;
+      }
+    }
+    run.push([word, match.index, sign]);
+  }
+  close();
+}
+
+/** [start, end] of the English passage in ``run``, words with the sign of English of each, or null (_run). */
+function passageOf(run) {
+  const capital = (n) => isUpperText(at(run[n][0], 0));
+  const first = run.findIndex(([, , sign], n) => SURE_SIGNS.has(sign) || (sign !== null && capital(n)));
+  if (first < 0 || !SURE_SIGNS.has(run.at(-1)[2]) || run.length - first < MIN_WORDS) return null;
+  // A word before it: U The guide, not Save the Children.
+  if (first && cpLength(run[first - 1][0]) > 1 && (capital(first - 1) || !capital(first))) return null;
+  const inside = run.slice(first);
+  const signs = inside.filter(([, , sign]) => sign !== null);
+  const strong = new Set(signs.filter(([, , sign]) => sign === IS_STRONG).map(([word]) => word.toLowerCase())).size;
+  const listed = signs.filter(([, , sign]) => sign === IS_LISTED).length;
+  const enough = strong > 1 || (strong && listed) || (listed > 1 && signs.length === inside.length);
+  if (!enough || signs.length * 2 < inside.length) return null;
+  const [word, from] = run.at(-1);
+  return [run[first][1], from + word.length];
 }
 
 /**
@@ -279,6 +471,27 @@ function goesOn(text, first, mark, after, end) {
   return after < end && (GOES_ON.has(text[after]) || isLowerText(at(text, after)));
 }
 
+// The signs of English that a word is (_sign), and those that begin and end a
+// passage in an Uzbek sentence.
+const IS_STRONG = "strong";
+const IS_LINKING = "linking";
+const IS_HELPER = "helper";
+const IS_LISTED = "listed";
+const IS_SPELLED = "spelled";
+const SURE_SIGNS = new Set([IS_STRONG, IS_LISTED, IS_SPELLED]);
+
+/** The sign of English that ``word`` is, or null (_sign). */
+function signOf(word, capitals) {
+  const lower = word.toLowerCase();
+  if (capitals || cpLength(word) === 1 || !isUpperText(word)) {
+    if (STRONG.has(lower)) return IS_STRONG;
+    if (LINKING.has(lower)) return IS_LINKING;
+    if (HELPERS.has(lower)) return IS_HELPER;
+  }
+  if (englishPart(word) === word.length) return IS_LISTED;
+  return ENGLISH_SPELLING_RE.test(lower) ? IS_SPELLED : null;
+}
+
 /** True if ``word`` has a sign that it is Uzbek; ``capitals``: every word of the passage is in capitals (_uzbek). */
 function uzbek(word, capitals) {
   const lower = word.toLowerCase();
@@ -318,23 +531,21 @@ function read(text, parts, least = 0) {
 
 /** True if ``found``, words with no sign of Uzbek, are an English name or an address (_name). */
 function isName(found, capitals, ordinals, number, least) {
-  let [count, signs, names, loose] = [0, 0, 0, 0];
+  let [count, signs, names, listed, loose] = [0, 0, 0, 0, 0];
   let street = false;
   let lastIsLoose = false;
   let looksUzbek = false;
   for (const [n, word] of found.entries()) {
     const lower = word.toLowerCase();
-    const single = cpLength(word) === 1;
-    const plain = capitals || single || !isUpperText(word);
+    const sign = signOf(word, capitals);
+    if (sign === IS_LISTED) listed += 1;
     lastIsLoose = false;
     if (NAMES.has(lower)) {
       names += 1;
       street ||= STREETS.has(lower);
-    } else if (ordinals.has(n) || ENGLISH_SPELLING_RE.test(lower)) {
+    } else if (ordinals.has(n) || sign !== null) {
       // A sign of English.
-    } else if (plain && (STRONG.has(lower) || LINKING.has(lower) || HELPERS.has(lower))) {
-      // A function word.
-    } else if (single) {
+    } else if (cpLength(word) === 1) {
       continue; // an initial, or a letter of P.O.
     } else {
       count += 1;
@@ -348,6 +559,9 @@ function isName(found, capitals, ordinals, number, least) {
     count += 1;
     signs += 1;
   }
+  const onlyHelps = (word) => LINKING.has(word.toLowerCase()) || HELPERS.has(word.toLowerCase());
+  // Purchase history, in quotes too.
+  if (listed && signs === 2 && count === 2 && found.length === 2 && !found.some(onlyHelps)) return true;
   if (!names || lastIsLoose || loose * 4 > count) return false;
   if (street && number && count > 1) return true;
   return !looksUzbek && count >= least && (count > 2 ? signs * 2 > count : signs === 2 && count === 2);
@@ -358,24 +572,19 @@ function sentenceKind(found, capitals) {
   const count = found.length;
   if (count < MIN_WORDS) return SHORT;
   const strong = new Set();
-  let [signs, linking, spelled, doubts] = [0, 0, 0, 0];
+  let [signs, linking, spelled, listed, doubts] = [0, 0, 0, 0, 0];
   let first = null;
   let last = null;
   found.forEach((word, n) => {
-    const lower = word.toLowerCase();
-    const plain = capitals || cpLength(word) === 1 || !isUpperText(word);
-    if (plain && STRONG.has(lower)) {
-      strong.add(lower);
-    } else if (plain && LINKING.has(lower)) {
-      linking += 1;
-    } else if (plain && HELPERS.has(lower)) {
-      // Only counts beside the others.
-    } else if (ENGLISH_SPELLING_RE.test(lower)) {
-      spelled += 1;
-    } else {
-      if ((capitals || isLowerText(at(word, 0))) && DOUBT_RE.test(lower)) doubts += 1;
+    const sign = signOf(word, capitals);
+    if (sign === null) {
+      if ((capitals || isLowerText(at(word, 0))) && DOUBT_RE.test(word.toLowerCase())) doubts += 1;
       return;
     }
+    if (sign === IS_STRONG) strong.add(word.toLowerCase());
+    else if (sign === IS_LINKING) linking += 1;
+    else if (sign === IS_LISTED) listed += 1;
+    else if (sign === IS_SPELLED) spelled += 1;
     signs += 1;
     first ??= n;
     last = n;
@@ -386,10 +595,13 @@ function sentenceKind(found, capitals) {
   let enough;
   if (strong.size) {
     // One function word may be of a name: Word for Mac.
-    const functions = signs - spelled;
-    enough = strong.size > 1 || (signs >= MIN_SIGNS && (functions > 1 || signs * 3 > count * 2));
+    const functions = signs - listed - spelled;
+    enough =
+      strong.size > 1 ||
+      (signs >= MIN_SIGNS && (functions > 1 || signs * 3 > count * 2)) ||
+      (listed > 0 && signs * 2 >= count);
   } else {
-    enough = linking > 0 && spelled > 0 && signs * 2 > count;
+    enough = (linking > 0 && listed + spelled > 0 && signs * 2 > count) || (listed > 1 && signs === count);
   }
   return enough ? ENGLISH : OTHER;
 }

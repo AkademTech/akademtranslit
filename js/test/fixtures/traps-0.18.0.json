@@ -64986,9 +64986,11 @@
      [
       77,
       83,
-      "СЧООЛ",
+      "SCHOOL",
       "certain",
-      [],
+      [
+       "english-skipped"
+      ],
       []
      ],
      [
@@ -65063,7 +65065,7 @@
      ]
     ],
     "convert_skip_russian_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
-    "convert_skip_english_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_skip_english_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой SCHOOL Wo'rd ўзбек-web Çicago",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -65530,7 +65532,9 @@
       83,
       "SCHOOL",
       "certain",
-      [],
+      [
+       "english-skipped"
+      ],
       []
      ],
      [
@@ -66070,9 +66074,11 @@
      [
       77,
       83,
-      "SÇOOL",
+      "SCHOOL",
       "certain",
-      [],
+      [
+       "english-skipped"
+      ],
       []
      ],
      [
@@ -66147,9 +66153,14 @@
      ]
     ],
     "convert_skip_russian_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
-    "convert_skip_english_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
+    "convert_skip_english_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SCHOOL Wo'rd özbek-web Çicago",
     "to_latin_skip_russian_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
-    "english_spans": [],
+    "english_spans": [
+     [
+      77,
+      83
+     ]
+    ],
     "convert_name_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_name_latin_2026_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_name_cyrillic_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",

@@ -58,7 +58,7 @@ from __future__ import annotations
 
 import re
 
-from .english import english_spans
+from .english import _passages
 from .hyphenation import _VOWELS, cuts, may_open
 from .protect import _settings, _spans
 from .rules import (
@@ -601,7 +601,7 @@ def _closed(text: str, settings) -> bytearray:
         if kind is not None:
             closed[a:b] = bytes((n,)) * (b - a)
             n = 3 - n  # two spans side by side are two
-    for a, b in english_spans(text) + russian_spans(text):
+    for a, b in _passages(text) + russian_spans(text):
         closed[a:b] = b"\x03" * (b - a)
     return closed
 

@@ -28,6 +28,12 @@ other files of ``evaluation/`` are read as texts of their own.
 50 English texts and 30 Uzbek ones, each a line of its own. An English text
 counts when a passage is found in it, and *whole* when it is all found.
 
+``words.tsv`` and ``words-uzbek.txt`` (0.18.0) are for the single English
+words that ``english_spans`` finds too: Uzbek sentences with English words, as
+``skip_english=True`` must write them, and Uzbek sentences that it must not
+touch. In the sentences above such a word is no false signal when it is a word
+of an English name: the ``Chrome`` of ``Google Chrome``.
+
 Not part of the installed package; the library is imported from ``src/``.
 """
 
@@ -44,6 +50,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "evaluation" / "english-2026-12" / "sentences.tsv"
 HOLDOUT = DATA.with_name("holdout.tsv")
+SINGLE = DATA.with_name("words.tsv")
+UZBEK = DATA.with_name("words-uzbek.txt")
 WORDS = REPO / "evaluation" / "lexuz-2026-12" / "lexuz-core-2026-12-06.tsv.gz"
 #: The other files with Uzbek words, and their columns in Latin letters.
 OTHER = {
@@ -69,6 +77,9 @@ NAMES = (
     "Bank of America", "The World Bank", "Google Chrome", "Manchester United", "The Beatles", "Hotel For You",
     "Web of Science", "World Wide Web", "Doctors Without Borders", "Save the Children", "Tower of London",
 )
+
+#: Another, in an Uzbek text of :data:`HOLDOUT`.
+OTHER_NAMES = ("Silk Road Business School",)
 
 #: The library, once :func:`load_library` has imported it.
 lib = None
@@ -127,7 +138,7 @@ def measure(rows: list) -> dict:
             start = text.index(row["english"])
             expected = (start, start + len(row["english"]))
         found = expected in spans
-        false_signal = kind in false_by_kind and any(span != expected for span in spans)
+        false_signal = kind in false_by_kind and any(span != expected and not _in_a_name(text, *span) for span in spans)
         counts[kind] += 1
         if kind in found_by_kind:
             found_by_kind[kind] += found
@@ -144,10 +155,29 @@ def measure_holdout(path: Path = HOLDOUT) -> dict:
     lines = [line for line in path.read_text(encoding="utf-8").split("\n") if line and not line.startswith("#")]
     for line in lines[1:]:
         _, kind, text = line.split("\t")
-        spans = lib.english_spans(text)
         out[kind] += 1
-        out["found" if kind == "en" else "false"] += bool(spans)
-        out["whole"] += kind == "en" and spans == [(0, len(text))]
+        if kind == "uz":
+            out["false"] += bool(false_signals([text]))
+            continue
+        # The passages alone: a single word of the list is not the text found.
+        spans = lib.english._passages(text)
+        out["found"] += bool(spans)
+        out["whole"] += spans == [(0, len(text))]
+    return out
+
+
+def measure_words() -> dict:
+    """The counts of :data:`SINGLE` and :data:`UZBEK` (0.18.0): ``{"rows",
+    "latin_2026", "cyrillic", "uzbek", "untouched"}``."""
+    rows = [line.split("\t") for line in SINGLE.read_text(encoding="utf-8").split("\n")[1:] if line]
+    uzbek = [line for line in UZBEK.read_text(encoding="utf-8").split("\n") if line]
+    out = {"rows": len(rows), "latin_2026": 0, "cyrillic": 0, "uzbek": len(uzbek), "untouched": 0}
+    for text, latin, cyrillic in rows:
+        out["latin_2026"] += lib.convert(text, target="latin_2026", skip_english=True) == latin
+        out["cyrillic"] += lib.convert(text, target="cyrillic", skip_english=True) == cyrillic
+    for text in uzbek:
+        out["untouched"] += all(lib.convert(text, target=t, skip_english=True) == lib.convert(text, target=t)
+                                for t in ("latin_2026", "cyrillic"))
     return out
 
 
@@ -213,16 +243,30 @@ def made_sentences(sort: str, number: int = SENTENCES, seed: int = SEED) -> list
 
 def false_signals(texts: list) -> list:
     """The ones of ``texts``, Uzbek all, in which ``english_spans`` finds a
-    passage."""
-    return [text for text in texts if lib.english_spans(text)]
+    passage or a word, other than a word of one of :data:`NAMES`: the
+    ``Chrome`` of ``Google Chrome`` is English (0.18.0)."""
+    return [text for text in texts if any(not _in_a_name(text, a, b) for a, b in lib.english_spans(text))]
+
+
+def _in_a_name(text: str, start: int, end: int) -> bool:
+    """True if ``text[start:end]`` is one word of one of :data:`NAMES` or
+    :data:`OTHER_NAMES`, which stands there."""
+    if " " in text[start:end]:
+        return False
+    for name in NAMES + OTHER_NAMES:
+        at = text.find(name)
+        if 0 <= at <= start and end <= at + len(name):
+            return True
+    return False
 
 
 def _measure_sort(sort: str) -> tuple:
-    """``(number of sentences, false signals)`` of one sort, in a process of
-    its own."""
+    """``(number of sentences, false signals, sentences with a word of a name
+    found)`` of one sort, in a process of its own."""
     load_library()
     texts = made_sentences(sort)
-    return len(texts), false_signals(texts)
+    wrong = false_signals(texts)
+    return len(texts), wrong, sum(1 for text in texts if lib.english_spans(text)) - len(wrong)
 
 
 def main(argv=None) -> int:
@@ -246,12 +290,15 @@ def main(argv=None) -> int:
     closed = measure_holdout()
     print(f"{HOLDOUT.name}: found in {closed['found']} of {closed['en']} English texts, {closed['whole']} whole; "
           f"false signals in {closed['false']} of {closed['uz']} Uzbek texts")
+    words = measure_words()
+    print(f"{SINGLE.name}: {words['latin_2026']} of {words['rows']} right in latin_2026, {words['cyrillic']} in Cyrillic; "
+          f"{UZBEK.name}: {words['untouched']} of {words['uzbek']} as without skip_english")
     cells = other_cells()
-    made = {"cells of the other files": (len(cells), false_signals(cells))}
+    made = {"cells of the other files": (len(cells), false_signals(cells), 0)}
     with ProcessPoolExecutor(len(SORTS)) as pool:
         made.update(zip((f"{sort} sentences" for sort in SORTS), pool.map(_measure_sort, SORTS)))
-    for name, (number, wrong) in made.items():
-        print(f"{name}: {len(wrong)} false signals in {number}")
+    for name, (number, wrong, named) in made.items():
+        print(f"{name}: {len(wrong)} false signals in {number}" + (f"; a word of a name in {named}" if named else ""))
         for text in wrong[:20]:
             print(f"  FALSE  {text} -> {[text[a:b] for a, b in lib.english_spans(text)]}")
     return 0

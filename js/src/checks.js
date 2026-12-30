@@ -5,7 +5,9 @@
 // with UTF-16 offsets and converted once, at the end, with codePointIndexer().
 
 import { INVISIBLE_CLASS } from "./apostrophes.js";
-import { convert, convertText } from "./convert.js";
+import { ENGLISH, convert, convertText, withoutPassages } from "./convert.js";
+import { ENGLISH_SKIPPED } from "./detailed.js";
+import { englishSpansUnits } from "./english.js";
 import { Protect, settingsFor, spans } from "./protect.js";
 import {
   CYRILLIC_WORD,
@@ -237,21 +239,33 @@ function readCodes(codes) {
 /**
  * What converting a latin_1995 text to latin_2026 does to it: an object with
  * the keys of Python's dict, in its order -- words, changed, protected,
- * round_trip, rules_version, check, result.
+ * round_trip, rules_version, check, result. With options.skipEnglish (0.18.0),
+ * as for convert(), check lists what stays as it is as "english-skipped".
  */
 export function migrationReport(text, options = undefined) {
   requireString(text, "text", "migrationReport");
-  const { protect = true } = readOptions(options, ["protect"], "migrationReport");
+  const { protect = true, skipEnglish = false } = readOptions(options, ["protect", "skipEnglish"], "migrationReport");
   const settings = settingsFor(protect);
 
-  const result = convert(text, LATIN_1995, LATIN_2026, { protect: settings });
-  const back = convert(result, LATIN_2026, LATIN_1995, { protect: settings });
-  const check = findings(text, LATIN_1995, settings);
+  const result = convert(text, LATIN_1995, LATIN_2026, { protect: settings, skipEnglish });
+  const back = convert(result, LATIN_2026, LATIN_1995, { protect: settings, skipEnglish });
+  let check = findings(text, LATIN_1995, settings);
+  let spanList = text ? spans(text, settings) : [];
+  if (skipEnglish) {
+    spanList = withoutPassages(spanList, englishSpansUnits(text), ENGLISH);
+    const kept = new Uint8Array(text.length);
+    for (const [a, b, kind] of spanList) if (kind === ENGLISH) kept.fill(1, a, b);
+    check = check.filter(([start, end]) => kept.subarray(start, end).includes(0));
+  }
   const found = new Set(check.map(([start, end]) => `${start},${end}`));
   let words = 0;
   let changed = 0;
   let protectedSpans = 0;
-  for (const [a, b, kind] of text ? spans(text, settings) : []) {
+  for (const [a, b, kind] of spanList) {
+    if (kind === ENGLISH) {
+      check.push([a, b, ENGLISH_SKIPPED, null]);
+      continue;
+    }
     if (kind !== null) {
       protectedSpans += 1;
       continue;
@@ -280,7 +294,7 @@ export function migrationReport(text, options = undefined) {
     words,
     changed,
     protected: protectedSpans,
-    round_trip: back === convert(text, LATIN_1995, LATIN_1995, { protect: settings }),
+    round_trip: back === convert(text, LATIN_1995, LATIN_1995, { protect: settings, skipEnglish }),
     rules_version: RULES_VERSION,
     check: inCodePoints(text, check),
     result,

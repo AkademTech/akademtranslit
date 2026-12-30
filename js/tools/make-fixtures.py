@@ -31,7 +31,9 @@ The library is imported from ``src/`` of this repository, as
     them); and ``russian_spans(text)`` for ``one-word.tsv`` there (0.16.0).
 ``english-<version>.json``
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
-    every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
+    every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0); and
+    for the texts of ``tests/english_samples.py``, with single English words,
+    what each call with ``skip_english=True`` gives (0.18.0).
 ``documents-<version>.json``
     The documents of ``tests/document_samples.py`` (0.11.0), and the workbooks
     of ``tests/workbook_samples.py`` and ``tests/program_workbooks.py`` and the
@@ -102,6 +104,7 @@ sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
 import document_samples  # noqa: E402  tests/document_samples.py
+import english_samples  # noqa: E402  tests/english_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
@@ -735,6 +738,9 @@ def tables() -> dict:
             for name in (
                 "STRONG_WORDS", "LINKING_WORDS", "HELPER_WORDS", "UZBEK_WORDS", "MIN_WORDS", "MIN_SIGNS",
                 "WORDS_PER_SIGN", "SIGNS_PER_DOUBT", "NAME_WORDS", "STREET_WORDS",
+                # 0.18.0: the words of the list
+                "LISTED_WORDS", "LISTED_NAMES", "LISTED_ABBREVIATIONS", "ENGLISH_ENDINGS", "NOT_ENGLISH_FORMS",
+                "ONLY_IN_PASSAGES", "MIN_LETTERS_BEFORE_SUFFIX",
             )
         },
         "detailed": {
@@ -1042,6 +1048,18 @@ def documents() -> dict:
         }
         for row in sentence_rows(sentences)
     }
+    # 0.18.0: single English words, those of the two files and of tests/english_samples.py.
+    english["words"] = [
+        {
+            "text": text,
+            "english_spans": lib.english_spans(text),
+            "latin_2026": lib.convert(text, target=lib.LATIN_2026, skip_english=True),
+            "cyrillic": lib.convert(text, target=lib.CYRILLIC, skip_english=True),
+            "detailed": [[w.start, w.end, w.result, list(w.reasons)] for w in lib.convert_detailed(text, skip_english=True)],
+            "report": jsonable(lib.migration_report(text, skip_english=True)),
+        }
+        for text in english_samples.texts()
+    ]
 
     # 0.12.0: the forms of a word.
     found = form_cases()

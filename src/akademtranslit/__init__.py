@@ -701,12 +701,15 @@ def convert(
     English passages are converted as Uzbek too. With ``skip_english=True``
     (0.11.0) the passages that :func:`~akademtranslit.english_spans` finds
     come out as they are in the same way, whatever the source and the
-    target. A heuristic as well: a name in an Uzbek sentence, outside
-    quotes, is missed (see :func:`english_spans`):
+    target; and since 0.18.0 the single English words of a list, whose Uzbek
+    suffix is converted. A heuristic as well: another name in an Uzbek
+    sentence, outside quotes, is missed (see :func:`english_spans`):
 
     >>> text = "Annotatsiya. The article describes the role of the family."
     >>> convert(text, target="cyrillic", skip_english=True)
     'Аннотация. The article describes the role of the family.'
+    >>> convert("Chromega oʻtdim", skip_english=True), convert("Chromega oʻtdim")
+    ('Chromega ötdim', 'Çromega ötdim')
     """
     source, target, settings, table, fold, skip_russian, skip_english, write_dates = _arguments(
         source, target, protect, lexicon, fold, skip_russian, skip_english, dates

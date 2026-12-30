@@ -51,8 +51,8 @@ SOFT_SIGN_LOST = "soft-sign-lost"
 #: ``russian-skipped``
 #:     a word of a Russian passage that ``skip_russian=True`` keeps (certain);
 #: ``english-skipped``
-#:     a word of an English passage that ``skip_english=True`` keeps (0.11.0;
-#:     certain);
+#:     a word of an English passage, or an English word of the list (0.18.0),
+#:     that ``skip_english=True`` keeps (0.11.0; certain);
 #: ``homoglyph-folded``
 #:     ``fold=True`` wrote the word in one alphabet (certain);
 #: ``closing-quote``

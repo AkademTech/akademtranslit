@@ -452,9 +452,10 @@ def test_names_are_linear(name):
 
 def test_the_closed_set():
     """The numbers of evaluation/english-2026-12/README.md and of README."""
-    assert _evaluate_english().measure_holdout() == {"en": 50, "found": 41, "whole": 38, "uz": 30, "false": 0}
+    assert _evaluate_english().measure_holdout() == {"en": 50, "found": 42, "whole": 39, "uz": 30, "false": 0}  # 41, 38 before 0.18.0
     text = (REPO / "evaluation/english-2026-12/README.md").read_text(encoding="utf-8")
-    assert "| English texts found | 41 of 50 (82 %) |" in text and "| — whole | 38 of 50 (76 %) |" in text
+    assert "| English texts found | 42 of 50 (84 %) | 41 of 50 (82 %) |" in text
+    assert "| — whole | 39 of 50 (78 %) | 38 of 50 (76 %) |" in text
 
 
 def _evaluate_english():

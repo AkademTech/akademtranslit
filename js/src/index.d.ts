@@ -43,8 +43,8 @@ export type ValidateCode =
   | "wrong-mark"
   | "mark-form";
 
-/** The codes of migrationReport().check: validate's and two more. */
-export type MigrationCode = ValidateCode | "round-trip" | "separator";
+/** The codes of migrationReport().check: validate's and two more; with skipEnglish, that of what is kept (0.18.0). */
+export type MigrationCode = ValidateCode | "round-trip" | "separator" | "english-skipped";
 
 /** One finding: text.slice by code points [start, end) is what was found. */
 export type Finding<Code extends string = ValidateCode> = [
@@ -173,8 +173,9 @@ export interface SkipRussianOption {
 
 /**
  * The option of convert(), convertDetailed(), toLatin() and toCyrillic()
- * (0.11.0): skipEnglish, true to keep the English passages of englishSpans()
- * as they are, whatever the source and the target (default false).
+ * (0.11.0), and of migrationReport() (0.18.0): skipEnglish, true to keep what
+ * englishSpans() finds as it is, whatever the source and the target (default
+ * false): English passages, and since 0.18.0 single English words too.
  */
 export interface SkipEnglishOption {
   skipEnglish?: boolean;
@@ -308,9 +309,10 @@ export declare function convertDetailed(
 export declare function russianSpans(text: string): [start: number, end: number][];
 
 /**
- * The passages of text that look English (0.11.0; Python's english_spans), as
- * [start, end] pairs in code points, in order. A heuristic, not language
- * identification.
+ * The passages of text that look English (0.11.0; Python's english_spans), and
+ * outside them the English words of a list, each without its Uzbek suffix
+ * (0.18.0), as [start, end] pairs in code points, in order. A heuristic, not
+ * language identification.
  */
 export declare function englishSpans(text: string): [start: number, end: number][];
 
@@ -446,8 +448,8 @@ export declare function validateCounts(
   options?: ValidateOptions,
 ): ValidateCounts;
 
-/** What converting a latin_1995 text to latin_2026 does to it. */
-export declare function migrationReport(text: string, options?: ProtectOption): MigrationReport;
+/** What converting a latin_1995 text to latin_2026 does to it. skipEnglish (0.18.0) is as for convert(). */
+export declare function migrationReport(text: string, options?: ProtectOption & SkipEnglishOption): MigrationReport;
 
 /**
  * The orthography a language tag names. Python's FutureWarning for "uz" and

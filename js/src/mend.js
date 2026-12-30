@@ -4,7 +4,7 @@
 // reasons are in its docstrings and comments. A module of its own,
 // "akademtranslit/mend": a page that does not use it does not load it.
 
-import { englishSpansUnits } from "./english.js";
+import { passages } from "./english.js";
 import { cuts, mayOpen, VOWELS } from "./hyphenation.js";
 import { settingsFor, spans } from "./protect.js";
 import {
@@ -517,7 +517,7 @@ function closedOf(text, settings) {
     n = 3 - n;
     some = true;
   }
-  for (const [a, b] of [...englishSpansUnits(text), ...russianSpansUnits(text)]) {
+  for (const [a, b] of [...passages(text), ...russianSpansUnits(text)]) {
     closed.fill(3, a, b);
     some = true;
   }

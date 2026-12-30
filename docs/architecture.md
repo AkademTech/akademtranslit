@@ -97,8 +97,13 @@ module imports it. `tests/test_privacy.py` pins both.
   after an initial or an abbreviation. `_read` counts the signs of English
   in a sentence or a quote (function words, spellings) and stops at a sign
   of Uzbek (`_uzbek`); a passage that these leave out may be a name or an
-  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. The tables and
-  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the passages out
+  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. Outside the
+  passages, `_listed_words` finds the single words of `english_words.py`
+  (0.18.0; `js/src/english-words.js`), a list made by the project of English
+  words with `sh` or `ch` that no Uzbek word is; the span is the word without
+  its Uzbek suffix, which is a piece of its own and is converted. `mend` reads
+  the passages alone (`_passages`). The tables and
+  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the spans out
   after the Russian ones (kind `english`), from any source. It uses `re`,
   `rules` (`_words`, `word_class`) and the sentences and quotes of
   `russian.py`. `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
@@ -1282,7 +1287,8 @@ sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 335 of
 `englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:
 UTF-16 offsets inside, code points outside. The words and names it knows are
 in the tables fixture, and `english-<version>.json` has Python's passages for
-the sentences of `evaluation/english-2026-12/`.
+the sentences of `evaluation/english-2026-12/`, and since 0.18.0 what each
+call with `skip_english=True` gives for the texts of `tests/english_samples.py`.
 
 `stems` and `isForm` (0.12.0) are the entry `akademtranslit/forms`
 (`js/src/forms.js`), which `index.js` does not import: a site that only

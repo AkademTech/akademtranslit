@@ -90,7 +90,7 @@ ENGLISH = [
     ("THE HISTORY OF QASHQADARYO", []),
     ("WHO, IT, US vakili", []),
     # A sign of Uzbek: a function word, an ending, a mark, a letter.
-    ("The role of the family va of the school", []),
+    ("The role of the family va of the school", ["school"]),  # 0.18.0: a word of the list
     ("The role of the family of the bolalari", []),
     ("The role of the family of the oʻquv", []),
     ("The role of the family of the o'quv", []),
@@ -147,9 +147,9 @@ def test_the_evaluation_set():
     """The numbers of evaluation/english-2026-12/README.md, README and docs."""
     result = evaluate_english.measure(ROWS)
     assert sum(result["counts"].values()) == 170
-    assert (sum(result["found"].values()), sum(result["counts"].values()) - result["counts"]["uz"]) == (68, 80)  # 57 before 0.12.0
+    assert (sum(result["found"].values()), sum(result["counts"].values()) - result["counts"]["uz"]) == (70, 80)  # 57 before 0.12.0, 68 before 0.18.0
     assert result["found"] == {
-        "en-abstract": 19, "en-name": 14, "en-address": 6, "en-reference": 3, "en-title": 11, "en-sentence": 6,
+        "en-abstract": 19, "en-name": 14, "en-address": 6, "en-reference": 3, "en-title": 13, "en-sentence": 6,
         "en-quote": 9,
     }
     assert result["false"] == {"uz": 0, "en-quote": 0}
@@ -298,4 +298,4 @@ def test_golden_0_11_0_is_0_10_0():
 
 def test_the_readme_of_the_set_has_the_numbers():
     text = (REPO / "evaluation" / "english-2026-12" / "README.md").read_text(encoding="utf-8")
-    assert re.search(r"\| English passages found \| 68 of 80 \(85 %\) \|", text)
+    assert re.search(r"\| English passages found \| 70 of 80 \(88 %\) \| 68 of 80 \(85 %\) \|", text)

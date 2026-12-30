@@ -401,7 +401,7 @@ function readDates(writeDates) {
 // one of englishSpans that skipEnglish keeps (__init__.py, RUSSIAN, ENGLISH),
 // and the reason convertDetailed gives for their words.
 const RUSSIAN = "russian";
-const ENGLISH = "english";
+export const ENGLISH = "english";
 const SKIPPED = new Map([
   [RUSSIAN, RUSSIAN_SKIPPED],
   [ENGLISH, ENGLISH_SKIPPED],
@@ -413,7 +413,7 @@ const SKIPPED = new Map([
  * ones as a piece of the kind ``passageKind``, RUSSIAN or ENGLISH
  * (__init__.py, _without_passages). Linear in the number of both.
  */
-function withoutPassages(spanList, passages, passageKind) {
+export function withoutPassages(spanList, passages, passageKind) {
   if (!passages.length) return spanList;
   const out = [];
   let first = 0;

@@ -57,7 +57,7 @@ const ENGLISH = [
   ["THE HISTORY OF THE CITY", ["THE HISTORY OF THE CITY"]],
   ["THE HISTORY OF QASHQADARYO", []],
   ["WHO, IT, US vakili", []],
-  ["The role of the family va of the school", []],
+  ["The role of the family va of the school", ["school"]], // 0.18.0: a word of the list
   ["The role of the family of the bolalari", []],
   ["The role of the family of the oʻquv", []],
   ["The role of the family of the o'quv", []],
@@ -102,7 +102,7 @@ test("B: englishSpans", () => {
 
 test("B: the words and the limits are Python's", () => {
   const { english: python } = readFixture(/^tables-.*\.json$/u);
-  assert.equal(Object.keys(python).length, 10);
+  assert.equal(Object.keys(python).length, 17); // 10 before 0.18.0
   for (const [name, value] of Object.entries(python)) {
     assert.deepEqual(Array.isArray(value) ? [...english[name]] : english[name], value, name);
   }

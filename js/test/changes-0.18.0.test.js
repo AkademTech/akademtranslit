@@ -4,14 +4,28 @@
 // A. Terms in -oz and -oza written with s: glukosa глюкоза, stenos стеноз;
 //    asos, kosmos, fasad and trombosit are as they were.
 // B. stems, isForm: -ki after an imperative, aytingki.
+// C. skipEnglish keeps single English words too: the texts of
+//    tests/english_samples.py, from the fixture (tests/test_english_words.py).
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { isForm, stems } from "../src/forms.js";
-import { CYRILLIC, LATIN_1995, LATIN_2026, convert, toCyrillic } from "../src/index.js";
+import {
+  CYRILLIC,
+  LATIN_1995,
+  LATIN_2026,
+  Protect,
+  convert,
+  convertDetailed,
+  englishSpans,
+  migrationReport,
+  toCyrillic,
+  toLatin,
+} from "../src/index.js";
 import { lexicon } from "../src/lexicon.js";
+import { linear, readFixture } from "./support.js";
 
 const cyrillic = (text) => toCyrillic(text, { lexicon });
 const capital = (word) => word[0].toUpperCase() + word.slice(1);
@@ -81,4 +95,41 @@ test("B: -ki after an imperative", () => {
     assert.equal(isForm(form, stem), false, form);
   }
   assert.equal(isForm("kitobing", "kitob") && isForm("ayting", "aytmoq"), true);
+});
+
+test("C: single English words, as Python keeps them", () => {
+  const { words } = readFixture(/^english-.*\.json$/u);
+  assert.ok(words.length > 140);
+  const skipEnglish = true;
+  for (const want of words) {
+    const { text } = want;
+    assert.deepEqual(englishSpans(text), want.english_spans, text);
+    assert.equal(convert(text, "auto", LATIN_2026, { skipEnglish }), want.latin_2026, text);
+    assert.equal(convert(text, "auto", CYRILLIC, { skipEnglish, lexicon }), want.cyrillic, text);
+    const pieces = convertDetailed(text, "auto", LATIN_2026, { skipEnglish });
+    assert.deepEqual(pieces.map((w) => [w.start, w.end, w.result, [...w.reasons]]), want.detailed, text);
+    assert.deepEqual(migrationReport(text, { skipEnglish }), want.report, text);
+  }
+});
+
+test("C: off by default", () => {
+  assert.equal(toLatin("Chrome va Search"), "Çrome va Searç");
+  assert.equal(cyrillic("Search tugmasi"), "Сеарч тугмаси");
+  const text = "Chromega oʻtdim. Search tugmasi.";
+  assert.deepEqual(migrationReport(text), migrationReport(text, { skipEnglish: false }));
+  assert.throws(() => migrationReport("a", { skipEnglish: null }), TypeError);
+  for (const word of ["Chrome", "English", "branch"]) {
+    const protect = new Protect({ terms: [word] });
+    for (const suffix of ["", "ga", "larning", "ʼni", "'da", "-uz"]) {
+      for (const target of [CYRILLIC, LATIN_1995, LATIN_2026]) {
+        assert.equal(convert(word + suffix, "auto", target, { skipEnglish: true }), convert(word + suffix, "auto", target, { protect }));
+      }
+    }
+  }
+});
+
+test("C: the words are found in linear time", async () => {
+  for (const piece of ["search Chromega ", "search", "Chrome'ga'", "Englishlarlar", "The search of the machine ", "Marshall  ", "«the search va» "]) {
+    await linear((n) => piece.repeat(Math.ceil(n / piece.length)).slice(0, n), englishSpans, 40_000);
+  }
 });
