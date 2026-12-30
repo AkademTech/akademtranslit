@@ -124,13 +124,24 @@ const LATIN_VOWEL_RE = /[aeiou\u00f6]/u;
 const PRODUCT_RE = /^(?:[b-df-hj-np-tv-z]{2}[aeiou]|[aeiou][b-df-hj-np-tv-z]h)$/u;
 const CAPITALS = HOMOGLYPHS.map(([, letter]) => letter).filter((letter) => letter !== letter.toLowerCase()).join("");
 const POINTS_RE = new RegExp(`^(?:[A-FK-T]{3,4}|[${CAPITALS}]{3,4})$`, "u");
+// The small letters that a Latin one looks like: ас may be a·c, typed with a Cyrillic keyboard.
+const ALIKE = new Set(HOMOGLYPHS.map(([, letter]) => letter).filter((letter) => letter === letter.toLowerCase()));
+// Two letters with nothing between them, no index as in б₁в.
+const CYRILLIC_PAIR_RE = /[\u0400-\u0481\u048a-\u052f]{2}/u;
+const SPACE_RE = /^[ \t\r\n\u00a0\u2000-\u200a\u202f\u205f\u3000]$/u;
 
-/** Whether ``text``, letters that stand together in a formula, is a word to convert (Python's _is_formula_word). */
-export function isFormulaWord(text, place, target) {
+/**
+ * Whether ``text``, letters that stand together in a formula, is a word to
+ * convert; ``apart``: a space is on both sides of it (Python's _is_formula_word).
+ */
+export function isFormulaWord(text, place, target, apart = false) {
   const word = composed(text);
   const lower = word.toLowerCase();
-  const cyrillic = lower.match(CYRILLIC_LETTERS_RE)?.length ?? 0;
+  const letters = lower.match(CYRILLIC_LETTERS_RE) ?? [];
+  const cyrillic = letters.length;
   const latin = lower.match(LATIN_LETTERS_RE)?.length ?? 0;
+  if (!latin && word === lower && CYRILLIC_PAIR_RE.test(word) && !letters.every((letter) => ALIKE.has(letter))) return true;
+  if (word === "va") return apart && !place;
   if (cyrillic + latin < (place & INDEX ? 4 : 3) || POINTS_RE.test(word)) return false;
   if (cyrillic) return !latin || target !== CYRILLIC;
   const rest = (one) => one.replace(/^./su, "");
@@ -412,7 +423,10 @@ export class Conversion extends Rewriting {
           result = result.slice(0, -signs.length);
         }
       }
-      if (place !== null && !isFormulaWord(text, place, target)) continue;
+      if (place !== null) {
+        const apart = start > 0 && SPACE_RE.test(whole[start - 1]) && end < whole.length && SPACE_RE.test(whole[end]);
+        if (!isFormulaWord(text, place, target, apart)) continue;
+      }
       if (counted && LETTER_RE.test(text)) {
         words += 1;
         if (result !== text) this.changed += 1;

@@ -958,8 +958,8 @@ A formula (`m:oMath`, 0.18.0) is a block of its own, also inside a paragraph, an
 go to `equation` of the rewriting object, not to `changes`: `_Reading` and `_Replacement`
 return nothing there. Runs of a formula with the same properties are read together, as
 Word cuts them anywhere. `_is_formula_word` says which words are converted, by the letters
-alone; its docstring has the rule. No hyphen of a date is written in a formula, where it
-would be a minus.
+alone, and for `va` by the spaces around it; its docstring has the rule. No hyphen of a
+date is written in a formula, where it would be a minus.
 
 Before a part that changed is written, `documents._written` reads it once more
 (`_Part.strict`): it has to be well-formed, with no attribute twice in a tag, and
@@ -1044,6 +1044,12 @@ comments, `script` with a comment in it), and never puts the page together
 again. It keeps the paragraphs, the cuts and the counts of `_Part`. Reading a
 page is never an error: `test_pages.py` changes pages at random and expects a
 result for each.
+
+A `<` that begins no tag is a part of the text, and what is written after it may make it
+one: `а<б` is text, `a<b` is not. `_Page.change` keeps the place of each change right after
+a `<`, and `_Page.result` looks at what stands there in the end, past the characters that
+mending took away: before a Latin letter, `/`, `!` or `?` the `<` is written `&lt;`
+(0.18.0). Any other `<` stays, and so does one before a letter that did not change.
 
 It does not build the tree that a browser builds. Three things are known of the
 elements that are open: whether one of them hides the text (`code`, `pre`),

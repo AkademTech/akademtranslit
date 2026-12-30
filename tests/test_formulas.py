@@ -21,14 +21,21 @@ BY_ID = {sample.id: sample for sample in document_samples.SAMPLES + workbook_sam
 
 #: Text of letters -> whether it is a word to convert: alone, in an index, in the name of a function.
 WORDS = {
-    # Cyrillic: a word of three letters or more.
+    # Cyrillic: a word of two small letters or more, one of which looks like no Latin letter.
     "тезлик": (True, True, True), "агар": (True, True, True), "ўрта": (True, True, True), "макс": (True, True, True),
-    "йўл": (True, False, True), "ўрт": (True, False, True), "кВт": (True, False, True), "ЯИМ": (True, False, True),
-    "МАССА": (True, True, True), "ЭКУБ": (True, True, True), "ва": (False,) * 3, "кг": (False,) * 3, "Ў": (False,) * 3,
+    "йўл": (True, True, True), "ўрт": (True, True, True), "мин": (True, True, True), "ум": (True, True, True),
+    "ва": (True, True, True), "кг": (True, True, True), "см²": (True, True, True), "аб": (True, True, True),
+    # All look like Latin ones: a word of three letters, four in an index.
+    "ас": (False,) * 3, "ху": (False,) * 3, "сор": (True, False, True), "рост": (True, True, True),
+    # With a capital, three letters, four in an index.
+    "кВт": (True, False, True), "ЯИМ": (True, False, True), "МАССА": (True, True, True), "ЭКУБ": (True, True, True),
+    "Ва": (False,) * 3, "СМ": (False,) * 3, "Ў": (False,) * 3, "ж": (False,) * 3, "х": (False,) * 3,
+    # Variables with a sign between them.
+    "б₁в": (False,) * 3, "б'в": (False,) * 3,
     # The points of a figure, typed with a Cyrillic keyboard.
     "АВС": (False,) * 3, "АОВ": (False,) * 3, "АВСЕ": (False,) * 3,
     # й as two characters is one letter.
-    "и\u0306у": (False,) * 3, "и\u0306ўл": (True, False, True),
+    "и\u0306у": (True, True, True), "и\u0306ўл": (True, True, True), "и\u0306": (False,) * 3,
     # Latin.
     "tezlik": (True, True, False), "agar": (True, True, False), "bo‘lsa": (True, True, False), "Tezlik": (True, True, False),
     "KATTA": (True, True, False), "örtacha": (True, True, False), "şart": (True, True, False), "EKUB": (True, True, False),
@@ -54,6 +61,35 @@ def test_what_is_a_word(word):
     assert _is_formula_word(word, _INDEX | _NAME, "cyrillic") is (WORDS[word][1] and WORDS[word][2])
 
 
+def test_va_is_a_word_between_spaces():
+    """``va`` may be v·a: only with a space on both sides it is a word, and never in an index."""
+    assert _is_formula_word("va", 0, "cyrillic", True) and _is_formula_word("va", 0, "latin_2026", True)
+    assert not any(_is_formula_word(word, place, "cyrillic", True) for word, place in (("va", _INDEX), ("va", _NAME), ("VA", 0), ("Va", 0), ("av", 0), ("sm", 0)))
+
+
+#: The text of a formula, where it is, the target, what it becomes.
+TEXTS = [
+    ("агар x>0 ва y<0 бўлса", "", "latin_2026", "agar x>0 va y<0 bölsa"),
+    ("agar x>0 va y<0 boʻlsa", "", "cyrillic", "агар x>0 ва y<0 бўлса"),
+    ("F=va", "", "cyrillic", "F=va"), ("x va-y", "", "cyrillic", "x va-y"), ("va", "", "cyrillic", "va"), ("x\u2003va\u00a0y", "", "cyrillic", "x\u2003ва\u00a0y"),
+    ("va x", "", "cyrillic", "va x"), ("x va", "", "cyrillic", "x va"), ("x va y va z", "", "cyrillic", "x ва y ва z"),
+    ("5 см", "", "latin_2026", "5 sm"), ("5 см²", "", "latin_1995", "5 sm²"), ("ш кг/м", "", "latin_1995", "ш kg/м"),
+    ("х", "", "latin_2026", "х"), ("АВС", "", "latin_2026", "АВС"), ("а-б", "", "latin_2026", "а-б"), ("ва-ва", "", "latin_2026", "va-va"),
+    ("ўрт", "sub", "latin_2026", "ört"), ("ум", "sub", "latin_2026", "um"), ("ишқ", "sup", "latin_2026", "işq"), ("мин", "sub", "latin_2026", "min"),
+    ("ж", "sub", "latin_2026", "ж"), ("а", "sub", "latin_2026", "а"), ("ас", "sub", "latin_2026", "ас"), ("oʻrt", "sub", "cyrillic", "oʻrt"),
+    ("min", "sub", "cyrillic", "min"), ("max", "sub", "cyrillic", "max"), ("x va y", "sub", "cyrillic", "x va y"),
+]
+
+
+@pytest.mark.parametrize("text, where, target, expected", TEXTS)
+def test_a_text_of_a_formula(text, where, target, expected):
+    run = mr(text.replace("<", "&lt;").replace(">", "&gt;"))
+    formula = f"<m:sSub><m:e>{mr('v')}</m:e><m:{where}>{run}</m:{where}></m:sSub>" if where else run
+    xml = part(convert_document(packed(docx(formulas(formula), namespaces=M)), target=target))
+    found = re.findall("<m:t(?: [^>]*)?>([^<]*)<", xml)[-1]
+    assert found.replace("&lt;", "<").replace("&gt;", ">") == expected
+
+
 def test_a_word_of_both_alphabets():
     """To Cyrillic a Latin letter in it would change, and it may be a variable."""
     assert _is_formula_word("Vтез", 0, "latin_2026") and _is_formula_word("Vтез", 0, "latin_1995")
@@ -69,18 +105,18 @@ def made(name: str, where: str = "word/document.xml") -> list:
 def test_formulas_of_word():
     assert made("docx-formulas") == [
         ["Ў=tez", "lik", "=v,  м/с"],
-        ["v", "ўрт", "=", "bosib ötilgan yöl", "vaqt"],
-        ["v", "örtaça", "+", "tezlik", "ўрт", "йўл", "masofa"],
-        ["agar x &gt; 0 ва y &lt; 0 bölsa"],
+        ["v", "ört", "=", "bosib ötilgan yöl", "vaqt"],
+        ["v", "örtaça", "+", "tezlik", "ört", "yöl", "masofa"],
+        ["agar x &gt; 0 va y &lt; 0 bölsa"],
         ["v", "tezlik", "t", "vaqt"],
         ["lim", "vaqt→∞", "massa"],
         ["i=1", "soni", "sinx+cos2α+max(а,б)"],
         # No hyphen is written before the word of a year: it would be a minus.
         ["22 sentabr 1991 yil, örta-arifmetik kVt·soat"],
         ["∠АВС=∠АОВ, АВСЕ, EKUB(а,b)"],
-        ["kuçi", "kuç", "+иш", "bosim"],
+        ["kuçi", "kuç", "+iş", "bosim"],
         ["Vtez", "Σmassa", "daraja", "ildiz"],
-        ["Matn"], ["bir"], ["ikki &amp; уч"],
+        ["Matn"], ["bir"], ["ikki &amp; uç"],
         # In a field whose result stays.
         ["декабрь"],
     ]
@@ -90,7 +126,7 @@ def test_formulas_of_word():
 
 def test_formulas_to_cyrillic():
     assert made("docx-formulas-latin") == [
-        ["тезлик=йўл/вақт, F=mgh+abh, Q=UIt"], ["агар sinx&gt;0 va tgx&lt;0 бўлса"], ["∠AOB=90°, ЭКУБ(a,b), ish, куч"],
+        ["тезлик=йўл/вақт, F=mgh+abh, Q=UIt"], ["агар sinx&gt;0 ва tgx&lt;0 бўлса"], ["∠AOB=90°, ЭКУБ(a,b), ish, куч"],
         ["v", "o‘rt", "v", "ўртача"], ["ord", "сон"], ["Vтез"], ["ш", "аҳар"],
     ]
 

@@ -137,8 +137,14 @@ TEXTS = (
     (
         "mend-html-tag", "html", "cyrillic",
         "<p>2 <\u200b\u200bb va <\u00adscript>o ‘quv<\u200b/script></p>",
-        "<p>2 <\u200bб ва <\u00adscript>ўқув<\u200b/script></p>",
+        "<p>2 <б ва <\u00adscript>ўқув<\u200b/script></p>",
         3, {},
+    ),
+    (
+        "mend-html-less-than", "html", "latin_2026",
+        "<p>2 <\u200b\u200bb, 3 <\u200b/b, 4 <\u200b!b, 5 <\u200b?b, 6 <\u200b7, а <\u200bб</p>",
+        "<p>2 &lt;b, 3 &lt;/b, 4 &lt;!b, 5 &lt;?b, 6 <7, a &lt;b</p>",
+        7, {},
     ),
     (
         "mend-srt", "srt", "cyrillic",

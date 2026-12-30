@@ -1173,8 +1173,10 @@ stays:
 
 | Converted | Stays |
 | --- | --- |
-| a word of three letters or more: `агар`, `бўлса`, `масса`; `sh` and `ch` count as one letter | one letter or two, a word such as `ва` too |
-| in an index, one of four or more | an index of three letters or fewer |
+| Cyrillic in small letters, two or more, one of which looks like no Latin letter, in an index too: `ва`, `см`, `ўрт`, `мин` | one letter, `ж`; two that all look like Latin ones, `ас`, which may be `a·c` |
+| any other word of three letters or more: `масса`, `bo‘lsa`, `KATTA`; `sh` and `ch` count as one letter | a word of one letter or two: `Ва`, `sm`, `ish` |
+| in an index, one of four or more | an index of three letters or fewer: `min`, `o‘rt` |
+| `va` with a space on both sides: `x>0 va y<0` | any other `va`, `F=va`, which may be `v·a` |
 | an abbreviation in capitals such as `ЯИМ` and `ҚҚС` | capitals that may be points, `АВС`, and other capitals of three or four letters from A–F and K–T, `SON` |
 | | functions, with their arguments: `sin`, `tgx`; products and units: `mgh`, `abh` |
 
@@ -1237,7 +1239,9 @@ line, when the name of the file ends with `.html`, `.htm` or `.xhtml`:
 
 The page is read as a browser reads it: an element that does not end, a value
 with no quotes, an old element are no errors, and stay byte for byte. So do
-all tags and the references (`&mdash;`) of words that do not change.
+all tags and the references (`&mdash;`) of words that do not change. A `<` of the
+text is written `&lt;` where a Latin letter comes after it now: `а<б` is text to a
+browser, and `a<b` would begin a tag (0.18.0).
 
 | | Converted | Not converted |
 | --- | --- | --- |

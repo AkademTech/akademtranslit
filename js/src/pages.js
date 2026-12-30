@@ -202,6 +202,10 @@ const CLOSINGS = new Map([...RAW, "title", "textarea"].map((name) => [name, new 
 const CODE_RE = new RegExp(`(?:^|[${S}_\\-])${anyCase("(?:code|codemirror|language|lang)")}(?=[${S}_\\-]|$)`, "u");
 const CHARSET_RE = new RegExp(`${anyCase("charset")}[${S}]*=[${S}]*["']?([^${S};"']+)`, "u");
 
+// What makes a "<" before it more than a sign: to a browser a letter of ASCII, "/",
+// "!" and "?"; any other Latin letter to a reader that is less strict.
+const BEGINS_TAG_RE = /^[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f/!?]/u;
+
 // How the value of an attribute with no quotes is written.
 const AS_BARE_VALUE = 3;
 const BARE_ESCAPES = new Map([
@@ -258,6 +262,7 @@ export class Page extends Part {
     this.counts = new Map(); // how many of each are in it
     this.foreign = 0; // in svg or math
     this.charset = null; // as the page names it
+    this.afterLess = []; // where the changes right after a "<" of the text begin
   }
 
   read() {
@@ -333,16 +338,33 @@ export class Page extends Part {
     return out.join("");
   }
 
-  /**
-   * As in any part; but what is mended is not to make a tag of a text: a
-   * character that does not show stays after a "<".
-   */
+  /** As in any part; and a change right after a "<" of the text is kept in ``afterLess``, for result(). */
   change(node, start, end, written, old) {
-    if (!written && node.form === AS_TEXT) {
+    if (node.form === AS_TEXT) {
       const at = node.at + (node.places === null ? start : node.places[start]);
-      if (at > 0 && this.text[at - 1] === "<") return;
+      if (at > 0 && this.text[at - 1] === "<") this.afterLess.push(at);
     }
     super.change(node, start, end, written, old);
+  }
+
+  /**
+   * The page with its changes. A "<" of the text (а<б, with no Latin letter
+   * after it) would begin a tag before what is written now: it is "&lt;" then
+   * (0.18.0).
+   */
+  result() {
+    if (this.afterLess.length) {
+      const changes = new Map();
+      for (const [start, end, written] of this.changes) if (end > start) changes.set(start, [end, written]);
+      for (const start of this.afterLess) {
+        let at = start;
+        let written = "";
+        while (!written && changes.has(at)) [at, written] = changes.get(at); // what is taken away has nothing in its place
+        if (BEGINS_TAG_RE.test(written || this.text.slice(at, at + 1))) this.changes.push([start - 1, start, "&lt;"]);
+      }
+      this.afterLess = [];
+    }
+    return super.result();
   }
 
   /** Where a comment, a declaration or an instruction ends, or -1. */

@@ -425,7 +425,9 @@ test("what is a word in a formula: Python's answers", () => {
   for (const [word, bits] of formulaWords) {
     let found = 0;
     for (const [n, target] of ["cyrillic", "latin_2026"].entries()) {
-      for (let place = 0; place < 4; place++) if (isFormulaWord(word, place, target)) found |= 1 << (place + 4 * n);
+      for (let place = 0; place < 4; place++) {
+        for (const apart of [0, 1]) if (isFormulaWord(word, place, target, apart === 1)) found |= 1 << (place + 4 * n + 8 * apart);
+      }
     }
     assert.equal(found, bits, word);
   }

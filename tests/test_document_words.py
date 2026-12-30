@@ -81,7 +81,7 @@ def test_every_format_has_samples():
 # What is marked as deleted, which convert_document converts on its own.
 DELETED = {"docx-changes": ["ча\tшаҳар", "чироқ"], "html-deleted": ["ҳар"]}
 # How many words of formulas convert_document converts (0.18.0): they are in no text of the list.
-IN_FORMULAS = {"docx-pictures": 1, "docx-formulas": 32, "docx-formulas-latin": 10, "pptx-formulas": 2, "xlsx-equations": 1}
+IN_FORMULAS = {"docx-pictures": 1, "docx-formulas": 38, "docx-formulas-latin": 11, "pptx-formulas": 2, "xlsx-equations": 1}
 
 
 def given_texts(data: bytes, options: dict) -> list:
@@ -650,7 +650,7 @@ def test_a_file_changed_at_random(seed):
     out = ("docx-encodings", "epub-utf-16", "xlsx-long", "docx-abbreviations", "docx-abbreviations-1995",
            "docx-formulas", "docx-formulas-latin", "pptx-formulas", "xlsx-equations",
            "xlsx-results", "xlsx-results-1995", "ods-results", "xlsx-results-latin", "docx-chart-format")
-    good = [file for file in GOOD if file[0] not in out]
+    good = [file for file in GOOD if file[0] not in out and not file[0].startswith("html-less-than-")]
     done = {True: 0, False: 0}
     for _ in range(400):
         name, form, data, _ = rng.choice(good)

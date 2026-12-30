@@ -948,16 +948,20 @@ def text_cases() -> list:
 
 def formula_words() -> list:
     """What a formula may have -> in which of its places it is a word to
-    convert (0.18.0): a bit for each place, to Cyrillic and then to Latin."""
+    convert (0.18.0): a bit for each place, to Cyrillic and then to Latin, and
+    once more for a word with a space on both sides."""
     rows = [line.split("\t") for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n")]
     words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::120]
     words += [name for functions in lib_parts._FUNCTIONS.split() for name in (functions, functions + "x", functions + "dt", functions + "lar")]
     words += ["".join(some) for some in itertools.product("aghmoU", "abstU", "aehmI")]
     words += [lib.convert(word, "latin_1995", "cyrillic") for word in words] + ["Vтез", "тeзлик", "АВС", "АВСЕ", "МАССА", "и\u0306ўл", "αβγ", "Σмасса", "=", "12"]
+    # Two letters, those that look like Latin ones among them; and three of these alone.
+    words += ["".join(some) for some in itertools.product("авгмсшўх", "авгмсшўх")] + ["".join(some) for some in itertools.product("асух", repeat=3)]
+    words += ["va", "av", "б₁в", "б'в", "см²", "и\u0306у", "и\u0306", "аb", "ш", "сорт"]
     given = dict.fromkeys(form for word in words for form in (word, word.capitalize(), word.upper()))
     return [
-        [word, sum(lib_parts._is_formula_word(word, place, target) << (place + 4 * (target != "cyrillic"))
-                   for place in range(4) for target in ("cyrillic", "latin_2026"))]
+        [word, sum(lib_parts._is_formula_word(word, place, target, apart) << (place + 4 * (target != "cyrillic") + 8 * apart)
+                   for place in range(4) for target in ("cyrillic", "latin_2026") for apart in (False, True))]
         for word in given
     ]
 

@@ -135,15 +135,28 @@ _LATIN_VOWEL_RE = re.compile("[aeiouö]")
 _PRODUCT_RE = re.compile("[b-df-hj-np-tv-z]{2}[aeiou]|[aeiou][b-df-hj-np-tv-z]h")
 # The points of a figure: ∠AOB, and АВС, which a Cyrillic keyboard has too.
 _POINTS_RE = re.compile("[A-FK-T]{3,4}|[%s]{3,4}" % "".join(letter for _, letter in HOMOGLYPHS if letter.isupper()))
+# The small letters that a Latin one looks like: ас may be a·c, typed with a Cyrillic keyboard.
+_ALIKE = frozenset(letter for _, letter in HOMOGLYPHS if letter.islower())
+# Two letters with nothing between them, no index as in б₁в.
+_CYRILLIC_PAIR_RE = re.compile("[\u0400-\u0481\u048a-\u052f]{2}")
+_SPACE_RE = re.compile("[ \t\r\n\u00a0\u2000-\u200a\u202f\u205f\u3000]")
 
 
-def _is_formula_word(text: str, place: int, target: str) -> bool:
+def _is_formula_word(text: str, place: int, target: str, apart: bool = False) -> bool:
     """Whether ``text``, letters that stand together in a formula, is a word to
     convert: it has three letters or more, or four in an index, and is no name
-    of a function, of variables or of points."""
+    of a function, of variables or of points. Two Cyrillic letters are enough
+    when they are small and one of them has no look-alike in Latin (``ва``,
+    ``см``, ``мин``), in an index too. ``va`` is a word, and no product, only
+    when it is ``apart``: a space is on both sides of it."""
     word = _composed(text)
     lower = word.lower()
-    cyrillic, latin = len(_CYRILLIC_LETTER_RE.findall(lower)), len(_LATIN_LETTER_RE.findall(lower))
+    letters, latin = _CYRILLIC_LETTER_RE.findall(lower), len(_LATIN_LETTER_RE.findall(lower))
+    cyrillic = len(letters)
+    if not latin and word == lower and _CYRILLIC_PAIR_RE.search(word) and not _ALIKE.issuperset(letters):
+        return True
+    if word == "va":
+        return apart and not place
     if cyrillic + latin < (4 if place & _INDEX else 3) or _POINTS_RE.fullmatch(word):
         return False
     if cyrillic:  # with Latin letters too, some may be variables: Vтез
@@ -437,7 +450,7 @@ class _Conversion(_Rewriting):
         )
         out = []
         words = piece = 0
-        for start, _, text, result, confidence, reasons, _ in records:
+        for start, end, text, result, confidence, reasons, _ in records:
             shown = text
             if confidence == AMBIGUOUS and not _WITH_SIGNS.isdisjoint(reasons):
                 # SH-200 is one record, but a word and its signs in the document:
@@ -445,8 +458,10 @@ class _Conversion(_Rewriting):
                 signs = _SIGNS_AFTER_RE.search(text).group()
                 if signs and len(signs) < len(text) and result.endswith(signs):
                     text, result = text[:-len(signs)], result[:-len(signs)]
-            if place is not None and not _is_formula_word(text, place, target):
-                continue
+            if place is not None:
+                apart = start > 0 and None not in (_SPACE_RE.match(whole, start - 1), _SPACE_RE.match(whole, end))
+                if not _is_formula_word(text, place, target, apart):
+                    continue
             if counted and _LETTER_RE.search(text) is not None:
                 words += 1
                 self.changed += result != text

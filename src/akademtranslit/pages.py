@@ -215,6 +215,10 @@ _CLOSINGS = {
 _CODE_RE = re.compile("(?:^|[\t\n\f\r _-])(?:code|codemirror|language|lang)(?=[\t\n\f\r _-]|$)", re.IGNORECASE | re.ASCII)
 _CHARSET_RE = re.compile("charset[\t\n\f\r ]*=[\t\n\f\r ]*[\"']?([^\t\n\f\r ;\"']+)", re.IGNORECASE | re.ASCII)
 
+# What makes a "<" before it more than a sign: to a browser a letter of ASCII, "/",
+# "!" and "?"; any other Latin letter to a reader that is less strict.
+_BEGINS_TAG_RE = re.compile("[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f/!?]")
+
 # How the value of an attribute with no quotes is written.
 _IN_BARE_VALUE = 3
 _BARE_ESCAPES = {" ": "&#32;", "`": "&#96;", "=": "&#61;"}
@@ -251,6 +255,7 @@ class _Page(_Part):
         self.counts: dict = {}  # how many of each are in it
         self.foreign = 0  # in svg or math
         self.charset = None  # as the page names it
+        self.after_less: list = []  # where the changes right after a "<" of the text begin
 
     def read(self) -> None:
         text = self.text
@@ -312,14 +317,29 @@ class _Page(_Part):
         return "".join(out)
 
     def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
-        """As in any part; but what is mended is not to make a tag of a text:
-        a character that does not show stays after a ``<``."""
+        """As in any part; and a change that is right after a ``<`` of the text
+        is kept in ``after_less``, for :meth:`result`."""
         at, places, form, *_ = node
-        if not new and form == _IN_TEXT:
+        if form == _IN_TEXT:
             at += start if places is None else places[start]
             if at and self.text[at - 1] == "<":
-                return
+                self.after_less.append(at)
         super().change(node, start, end, new, old)
+
+    def result(self) -> str:
+        """The page with its changes. A ``<`` of the text (``а<б``, with no
+        Latin letter after it) would begin a tag before what is written now:
+        it is ``&lt;`` then (0.18.0)."""
+        if self.after_less:
+            changes = {start: (end, new) for start, end, new in self.changes if end > start}
+            for start in self.after_less:
+                at, new = start, ""
+                while not new and at in changes:  # what is taken away has nothing in its place
+                    at, new = changes[at]
+                if _BEGINS_TAG_RE.match(new or self.text[at:at + 1]):
+                    self.changes.append((start - 1, start, "&lt;"))
+            self.after_less = []
+        return super().result()
 
     def passed(self, start: int) -> int:
         """Where a comment, a declaration or an instruction ends, or -1."""

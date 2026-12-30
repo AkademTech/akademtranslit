@@ -69,6 +69,16 @@ PAGES = [
     ("references-dates", "cyrillic", "<p>sh&hearts; 1991-yil&nbsp;&mdash;&nbsp;1992-<b>yil</b> (&foo; 5-may)</p>",
      "<p>ш&hearts; 1991 йил&nbsp;&mdash;&nbsp;1992 <b>йил</b> (&foo; 5 май)</p>"),
     ("less-than", "latin_2026", "<p>1 < 2, ш <3 ш << ш</p>", "<p>1 < 2, ş <3 ş << ş</p>"),
+    # A "<" is a sign before а and would begin a tag before a: it is written &lt; there, and nowhere else.
+    ("less-than-word", "latin_2026", "<p>агар а<б бўлса</p>", "<p>agar a&lt;b bölsa</p>"),
+    ("less-than-letter", "latin_2026", "<p>1<ш ва б</p>", "<p>1&lt;ş va b</p>"),
+    ("less-than-space", "latin_2026", "<p>а < б ва 5<х</p>", "<p>a < b va 5&lt;x</p>"),
+    ("less-than-reference", "latin_2026", "<p>5<6 ва а&lt;б</p>", "<p>5<6 va a&lt;b</p>"),
+    ("less-than-value", "latin_2026", "<div title='а<б'>қ</div>", "<div title='a<b'>q</div>"),
+    ("less-than-1995", "latin_1995", "<p>х<ў, х<<ў, х<&#1096;а, х<Ш<b>а</b></p>", "<p>x&lt;oʻ, x<&lt;oʻ, x&lt;sha, x&lt;Sh<b>a</b></p>"),
+    ("less-than-tags", "latin_2026", "<title>а<б</title><p><<b>б</b><имг src=x onerror=а()><!-- а<б --><code>а<б</code><p>ш<", "<title>a&lt;b</title><p><<b>b</b>&lt;img src=x onerror=a()><!-- а<б --><code>а<б</code><p>ş<"),
+    ("less-than-cyrillic", "cyrillic", "<p>5<ş, 5<6, a <‘q’</p>", "<p>5<ш, 5<6, а <‘қ’</p>"),
+    ("less-than-cdata", "latin_2026", "<?xml version=\"1.0\"?><html><p>а<![CDATA[<б]]> &lt;б</p></html>", "<?xml version=\"1.0\"?><html><p>a<![CDATA[<b]]> &lt;b</p></html>"),
     # Tags that a browser reads in its own way.
     ("old", "latin_2026", "<CENTER><FONT COLOR=RED>Ша<B>ҳар</FONT></B><P>Қиш<U>лоқ<TABLE><TR><TD>ш<TD>ч</TABLE><marquee>ш</marquee>",
      "<CENTER><FONT COLOR=RED>Şa<B>har</FONT></B><P>Qiş<U>loq<TABLE><TR><TD>ş<TD>ç</TABLE><marquee>ş</marquee>"),

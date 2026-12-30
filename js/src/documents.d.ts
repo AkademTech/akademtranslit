@@ -146,8 +146,9 @@ export declare const MAX_ENTRIES: number;
  * names of columns, formulas, filters and lists, and what a formula gives,
  * IF(A1>5,"Кўп","Кам"), and the text in quotes of the format of a number are
  * converted too (0.18.0). In a formula of Word or
- * PowerPoint the words of three letters or more are converted, and variables,
- * indexes and the names of functions stay (0.18.0). To Cyrillic, pass the table of stems as options.lexicon, as to
+ * PowerPoint the words are converted, and variables, products and the names of
+ * functions stay (0.18.0). In a page a "<" of the text is written "&lt;" where
+ * a Latin letter comes after it now (0.18.0). To Cyrillic, pass the table of stems as options.lexicon, as to
  * convert(). The promise is rejected with:
  * a DocumentError when the document cannot be converted; a RangeError for an
  * unknown orthography or format, or a maxUnpacked under 1; a TypeError when data is not a

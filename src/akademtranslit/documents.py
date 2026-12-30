@@ -622,13 +622,16 @@ def convert_document(
     for the others: both are converted, and counted once (0.12.0).
 
     **In a formula of Word or PowerPoint** (``m:oMath``; 0.18.0) a word of three
-    letters or more is converted: ``v = йўл / вақт`` is ``v = yöl / vaqt``. What
-    else a formula has stays: one or two letters, which are a variable or a unit
-    (and also ``ва``); up to three letters in an index or an exponent
-    (``vўрт``); the names of functions (``sin``, ``lim``, ``max``, ``tg``),
-    with an argument (``sinx``) or without; Latin letters that make no word
-    (``mgh``, ``UIt``, ``abh``) and the points of a figure (``∠AOB``, ``АВС``).
-    Only letters change, never the structure; a formula is not mended.
+    letters or more is converted, or four in an index or an exponent:
+    ``v = йўл / вақт`` is ``v = yöl / vaqt``. Two small Cyrillic letters are
+    enough, in an index too, when one of them looks like no Latin letter:
+    ``ва``, ``см``, ``vўрт``. ``va`` is a word only with a space on both sides,
+    since ``F=va`` is a product. What else a formula has stays: a shorter text,
+    which is a variable or a unit (``х``, ``ас``, ``sm``); the names of functions
+    (``sin``, ``lim``, ``max``, ``tg``), with an argument (``sinx``) or without;
+    Latin letters that make no word (``mgh``, ``UIt``, ``abh``) and the points of
+    a figure (``∠AOB``, ``АВС``). Only letters change, never the structure; a
+    formula is not mended.
 
     **In an XLSX or ODS** (0.12.0) each text of a cell is converted on its own,
     and one text gives one result in the whole workbook. With the cells change
@@ -648,8 +651,10 @@ def convert_document(
     **In an HTML page** (0.12.0), which has to be UTF-8, the text and the values
     of ``title``, ``alt``, ``aria-label``, ``placeholder`` and of the ``meta``
     description are converted, and not ``script``, ``style``, ``code``, ``pre``,
-    ``kbd`` or any other value. **In an EPUB** (0.12.0) the pages, the contents,
-    the title and the description of the book, and its language, a tag of Uzbek.
+    ``kbd`` or any other value. A ``<`` of the text that a Latin letter comes
+    after now is written ``&lt;``, so that ``а<б`` begins no tag (0.18.0). **In an
+    EPUB** (0.12.0) the pages, the contents, the title and the description of the
+    book, and its language, a tag of Uzbek.
 
     **In subtitles** (``srt``, ``vtt``; 0.12.0) the text of each cue is converted
     whole, its lines as one sentence. **In a PO file** (0.12.0) every ``msgstr``,
