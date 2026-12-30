@@ -61,7 +61,10 @@ export interface DocumentOptions
     SkipRussianOption,
     SkipEnglishOption,
     DatesOption {
-  /** Keep the English passages as they are: true unless given, not false as in convert(). */
+  /**
+   * Keep the English passages, and since 0.18.0 single English words, as they
+   * are: true unless given, not false as in convert().
+   */
   skipEnglish?: boolean;
   /**
    * Mend the texts first, copied from a PDF, as mend() of akademtranslit/mend does

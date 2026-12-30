@@ -190,7 +190,7 @@ places on standard error, as `mended: N`.
 ## In JavaScript
 
 `mend` is a module of its own, `akademtranslit/mend`, which the main module does not
-load: a page that does not mend does not carry its 13 KB (gzipped).
+load: a page that does not mend does not carry its 17 KB (gzipped).
 
 ```js
 import { mend, mendDetailed } from "./akademtranslit/js/src/mend.js";

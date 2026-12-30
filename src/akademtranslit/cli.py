@@ -170,7 +170,7 @@ def _parser() -> argparse.ArgumentParser:
     conversion(sub)
     sub.add_argument(
         "--skip-english", action="store_true",
-        help="keep the passages that look English, and the English words of a list, as they are (0.11.0)",
+        help="keep the passages that look English, and the English words of a list, as they are (0.11.0; default: convert them)",
     )
 
     sub = command("validate", _validate, "check a text against one orthography")
@@ -217,7 +217,7 @@ def _parser() -> argparse.ArgumentParser:
     conversion(sub)
     sub.add_argument(
         "--skip-english", action=argparse.BooleanOptionalAction, default=True,
-        help="keep the passages that look English, and the English words of a list, as they are",
+        help="keep the passages that look English, and the English words of a list, as they are, unless --no-skip-english is given",
     )
     sub.add_argument(
         "--mend", action="store_true", help="mend the texts first, as the command mend does: they were copied from a PDF (0.18.0)"

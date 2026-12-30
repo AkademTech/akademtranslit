@@ -45,13 +45,13 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.16.0 for text (the abbreviations of Uzbek in every direction, `DXX` and `MXX`, `TS` in a short word in capitals, the mark before a suffix; the new stems of the table; `-soz`, `ketsaydi`, `yigitsan` and other suffixes after a `t`; what `stems` reads and does not read; a Russian word in an Uzbek sentence, with the 335 sentences of `evaluation/russian-2026-12/one-word.tsv`), with the tables of `tests/test_changes_0_16_0.py` (`test/changes-0.16.0.test.js`) | all equal |
 | the changes of 0.17.0 for text (the roots of scientific terms, with the 462 terms of `evaluation/terms-2026-12/terms.tsv`; the wish of a verb and more of what closes a form in `stems`; `ketsaydinglar`, `tijoratsaroy` and other words in which a `t` and an `s` meet; five more abbreviations), with the tables of `tests/test_changes_0_17_0.py` (`test/changes-0.17.0.test.js`) | all equal |
 | the changes of 0.17.1 in the table (the names of cells in `-sit`; the loanwords with `s` for `z`, with the 155 words of `evaluation/misspellings-2026-12/sz.tsv`; a root, a stem and a name before a particle or a verb made with `-la-`), with the tables of `tests/test_changes_0_17_1.py` (`test/changes-0.17.1.test.js`) | all equal |
-| the changes of 0.18.0 in the table and in `stems` (the terms in `-oz` and `-oza` with `s`, with the 97 words of `evaluation/misspellings-2026-12/oz.tsv`; `aytingki`), with the tables of `tests/test_changes_0_18_0.py` (`test/changes-0.18.0.test.js`) | all equal |
-| `mend` and `mendDetailed` (0.18.0) on 1,539 texts, damaged, whole and made at random (`tests/mend_samples.py`, `evaluation/mend-2026-12/`), each with and without `lines` and `words`; and the closed lists of the rules (`test/mend.test.js`) | all equal |
+| the changes of 0.18.0 for text (the terms in `-oz` and `-oza` with `s`, with the 97 words of `evaluation/misspellings-2026-12/oz.tsv`; `aytingki` in `stems`; the single English words that `skipEnglish` keeps, with the 100 sentences of `evaluation/english-2026-12/`; codes, units and names with `Ц`), with the tables of `tests/test_changes_0_18_0.py` (`test/changes-0.18.0.test.js`) | all equal |
+| `mend` and `mendDetailed` (0.18.0) on 2,318 texts, damaged, whole and made at random (`tests/mend_samples.py`, `evaluation/mend-2026-12/`), each with and without `lines` and `words`; and the closed lists of the rules (`test/mend.test.js`) | all equal |
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |
-| `convertDocument` on 114 documents, workbooks and books (`tests/document_samples.py`, `mend_documents.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 94 converted and 20 refused, and on 93 text files (`page_samples.py`, `text_samples.py`, `mend_documents.py`), 68 and 25, 19 of them all with `mend: true`: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
+| `convertDocument` on 119 documents, workbooks and books (`tests/document_samples.py`, `mend_documents.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 99 converted and 20 refused, and on 103 text files (`page_samples.py`, `text_samples.py`, `mend_documents.py`), 78 and 25, 20 of them all with `mend: true`: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | `documentTexts` and `replaceInDocument` (0.14.0) on the same documents and files, with two of every three words of each replaced (`test/documents.test.js`) | all equal |
-| what is a word in a formula (0.18.0): 7,297 words, in a formula and in an index, to each orthography (`test/documents.test.js`) | all equal |
+| what is a word in a formula (0.18.0): 7,686 words, in a formula and in an index, with and without spaces around them, to Cyrillic and to Latin (`test/documents.test.js`) | all equal |
 | the JavaScript examples in the library's README and in `docs/mend.md` (`test/readme.test.js`) | all give what the page says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
@@ -143,7 +143,7 @@ DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
 and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
-those only it needs are 55 KB gzipped.
+those only it needs are 58 KB gzipped.
 
 ```js
 import { convertDocument, documentFormat } from "./akademtranslit/js/src/documents.js";
@@ -236,7 +236,7 @@ form belongs to" in the
 ### Text copied from a PDF
 
 `mend` and `mendDetailed` (0.18.0) are a module of their own, `src/mend.js`
-(`akademtranslit/mend` in `package.json`), which `index.js` does not import: 40 KB, 13 KB
+(`akademtranslit/mend` in `package.json`), which `index.js` does not import: 50 KB, 17 KB
 gzipped beside the main module. Mend first, then convert:
 
 ```js
@@ -302,7 +302,7 @@ hyphenate(text, mark = "\u00ad", { protect })
 normalizeApostrophes(text, style = "unicode", { stripInvisible = false, stripStress = false })
 validate(text, orthography, { protect, lexicon, codes })
 validateCounts(text, orthography, { protect, lexicon, codes })
-migrationReport(text, { protect })
+migrationReport(text, { protect, skipEnglish })
 segments(text, protect = true)          // positional, as in Python
 sortKey(text, orthography)              // orthography is required
 new Protect({ urls, emails, dois, placeholders, markup, paths, tokens, terms, caseInsensitive })

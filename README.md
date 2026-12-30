@@ -301,6 +301,20 @@ letters, are not in the list:
 
 ```
 
+**Codes** (0.18.0). A code of three parts or more, joined by hyphens, stays in both
+directions when it has `SH` or `CH`, which are one letter in the other alphabets. Each
+part is one to four Latin capitals or a number; two parts at least have letters, and one
+has digits. Any other code is converted as before, and so are `SH-200` and `CHM-7`, which
+may be abbreviations: `convert_detailed` marks these two.
+
+```python
+>>> convert("ID-CH-0045, UZ-SH-2026-17-son, SH-200")
+'ID-CH-0045, UZ-SH-2026-17-son, Ş-200'
+>>> to_cyrillic("ID-CH-0045, UZ-SH-2026-17-son, ID-AB-0045")
+'ID-CH-0045, UZ-SH-2026-17-сон, ИД-АБ-0045'
+
+```
+
 A word such as `PDFга`, with one of these or a Roman numeral (`IIIда`) and a
 Cyrillic suffix, is in two alphabets on purpose. `validate` and
 `migration_report` check the suffix only, so what the library writes passes its
@@ -1019,18 +1033,48 @@ Tashkent State University
 The rule is in the docstring of `english_spans`. It is a heuristic with no
 dictionary, and it would rather miss an English passage than keep an Uzbek
 one. On `evaluation/english-2026-12/`, 170 short texts written for it, it
-finds 68 of 80 English passages (19 of 20 sentences of abstracts, 14 of 14
-names, 9 of 10 quotes, 3 of 8 references; 57 of 80 in 0.11.0) and marks none
+finds 70 of 80 English passages (19 of 20 sentences of abstracts, 14 of 14
+names, 9 of 10 quotes, 3 of 8 references; 68 of 80 in 0.12.0) and marks none
 of the 90 Uzbek texts, nor any of 120,000 sentences made of the words of
-lex.uz; its limits were chosen on these texts. On a closed set, measured once
-when the rule was finished, it finds a passage in 41 of 50 English texts, 38
-of them whole (26 and 25 in 0.11.0), and in none of 30 Uzbek ones. It is off
-by default in text, and on in documents (see the next section).
+lex.uz; its limits were chosen on these texts. On a set of 50 English texts and
+30 Uzbek ones, closed until the rule of 0.12.0 was finished, it finds a passage
+in 42 of the English texts, 39 of them whole (41 and 38 in 0.12.0), and in none
+of the Uzbek ones.
+
+**Single English words** (0.18.0). `skip_english=True` also keeps an English word
+in an Uzbek sentence: `search` would be `searç` in the 2026 alphabet. The words
+are those of a list, `english_words.py`: 581 English words with `sh` or `ch`, also
+with a regular ending (`searches`, `searching`), 104 names with a capital
+(`Chrome`), and 6 abbreviations in capitals. An Uzbek suffix after one is
+converted. `english_spans` finds these words, and `convert_detailed` gives them
+the reason `english-skipped`:
+
+```python
+>>> from akademtranslit import convert
+>>> text = "Chromega searchda yozing, Englishcha matn."
+>>> convert(text)
+'Çromega searçda yozing, Englişça matn.'
+>>> convert(text, skip_english=True)
+'Chromega searchda yozing, Englishça matn.'
+>>> to_cyrillic(text, skip_english=True)
+'Chromeга searchда ёзинг, Englishча матн.'
+
+```
+
+A word that Uzbek has too is not in the list (`match`, `finish`, `torch`, whose
+`torchi` is a musician), nor is one with neither `sh` nor `ch`: `file` gives `филе`
+in Cyrillic. Of the 105,832 words of lex.uz it keeps five, all English: `fashion`,
+`rich`, `shopping`, `sponsorship`, `road-shou`.
+
+**None of this is the default in text.** `convert`, `to_latin`, `to_cyrillic`,
+`convert_detailed` and `migration_report` keep neither passages nor single words
+unless you pass `skip_english=True` (`--skip-english`, `skipEnglish: true`). Only
+documents have it on; `skip_english=False` turns it off there (see the next section).
 
 **A short English name may be missed.** In an Uzbek sentence, a name is
-looked for in quotes and brackets only; elsewhere it is converted, as is one
-with none of the words that the rule knows. Name it in `Protect(terms=...)`
-to keep it:
+looked for in quotes and brackets only; elsewhere it is converted, but for the
+words of the list, as is one with none of the words that the rule knows. Name it
+in `Protect(terms=...)` to keep it:
 
 ```python
 >>> from akademtranslit import Protect
@@ -1074,8 +1118,8 @@ print(result.report)
 `import akademtranslit` does not load the module. The arguments are those of
 `convert`, and hold for each paragraph; one default differs: `skip_english`
 is `True`, since the abstract and the references of a paper are often in
-English. On the command line it is `akademtranslit document IN OUT` (see
-"Command line").
+English; since 0.18.0 it keeps single English words too. On the command line it
+is `akademtranslit document IN OUT` (see "Command line").
 
 `mend=True` (0.18.0) mends each paragraph before it is converted, for a document made
 from a PDF (see "Mend a text copied from a PDF"): the marks, and the words that a line
@@ -1500,7 +1544,7 @@ without the result. The reasons, `REASONS`, in their order:
 | `proper-name` | certain | an official name of the table (to Cyrillic) | |
 | `protected` | certain | a protected span, as it is | |
 | `russian-skipped` | certain | a word of a passage that `skip_russian=True` keeps | |
-| `english-skipped` | certain | a word of a passage that `skip_english=True` keeps (0.11.0) | |
+| `english-skipped` | certain | a word of a passage that `skip_english=True` keeps (0.11.0), or a single English word (0.18.0) | |
 | `homoglyph-folded` | certain | `fold=True` wrote the word in one alphabet | |
 | `closing-quote` | ambiguous | the mark after `o` or `g` at its end closes a quote | the mark read as `oʻ` or `gʻ` |
 | `ts-split` | ambiguous | to Cyrillic: the rules wrote `ц` for `ts`, which the table does not have there | with `тс` |
@@ -1950,7 +1994,7 @@ akademtranslit convert   [FILE] [--from SCRIPT] [--to SCRIPT] [--no-protect] [--
                          [--no-lexicon] [--fold] [--no-dates] [--skip-english]
 akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore CODES] [--counts]
                          [--no-protect] [--no-lexicon] [--json]
-akademtranslit report    [FILE] [--no-protect] [--json]
+akademtranslit report    [FILE] [--no-protect] [--skip-english] [--json]
 akademtranslit normalize [FILE]
 akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
 akademtranslit mend      [FILE] [--lines] [--words LIST]
@@ -1967,7 +2011,7 @@ come out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `convert` writes `convert` of the text and nothing else. `--from` defaults
   to `auto` and `--to` to `latin_2026`; `--fold` (0.8.0) is `fold=True`,
   `--no-dates` (0.9.0) is `dates=False`, `--skip-english` (0.11.0) is
-  `skip_english=True`. `--keep WORD` (0.12.0) keeps a word as it is, such as
+  `skip_english=True`, off unless it is given. `--keep WORD` (0.12.0) keeps a word as it is, such as
   the name of a company, and converts the suffix after it; give it once for
   each word (`--keep AKADEMTECH --keep AslMatn`). It is
   `Protect(terms=[...])`, and with `--no-protect` its words are all that is
@@ -1983,7 +2027,8 @@ come out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
   `CODE: NUMBER` for each code with a finding instead, in the order of the
   table in "Check a text" (`validate_counts`).
 - `report` writes `migration_report` of a `latin_1995` text: the counts, then
-  what to check, in the form `validate` uses.
+  what to check, in the form `validate` uses. `--skip-english` (0.18.0) keeps English
+  as `convert --skip-english` does, and lists it with the code `english-skipped`.
 - `normalize` writes the search key (`normalize`) of each line.
 - `hyphenate` (0.13.0) writes the text with soft hyphens where its words may be
   divided, or with `--mark TEXT` there: `--mark -` shows the places.
@@ -2011,7 +2056,7 @@ error as `akademtranslit: warning: ...`.
 | Exit code | Meaning |
 | --- | --- |
 | 0 | done; nothing found |
-| 1 | `validate` found something; or `report` found that the text does not come back, or something to check besides `separator` |
+| 1 | `validate` found something; or `report` found that the text does not come back, or something to check besides `separator` and `english-skipped` |
 | 2 | an error: a file that cannot be read or written, input that is not UTF-8, an unknown orthography, tag or code, `--codes` with no code, a document that cannot be read as one (the message has the code), an `OUT` that exists |
 
 ```console
@@ -2059,9 +2104,9 @@ library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 55 KB (gzipped) beside the main module, and so are the forms of a
+(0.11.0), 58 KB (gzipped) beside the main module, and so are the forms of a
 word, `akademtranslit/forms` (0.12.0), 7 KB, and the mending of a text,
-`akademtranslit/mend` (0.18.0), 13 KB. The main module loads none of them.
+`akademtranslit/mend` (0.18.0), 17 KB. The main module loads none of them.
 
 ## Supported orthographies
 
@@ -3091,10 +3136,20 @@ Each is a choice, not an accident; the tests hold the library to it.
 - **English passages.** English in a text is converted as Uzbek. Into the
   1995 alphabet that changes little, but `The` gives `Тҳе` in Cyrillic, and
   `She` gives `Şe` in the 2026 alphabet. `skip_english=True` (since 0.11.0)
-  keeps the passages `english_spans` finds: 68 of 80 of its test set, and
-  none of 90 Uzbek texts (see "English passages"). A name in an Uzbek
+  keeps the passages `english_spans` finds, 70 of 80 of its test set and
+  none in 90 Uzbek texts, and since 0.18.0 single words of a list (see "English
+  passages"). It is off by default, but for documents. A name in an Uzbek
   sentence, outside quotes, and a title with no small word of English are
   missed; keep them with `Protect(terms=...)`.
+- **Codes and numbers of models.** `SH-200` and `CHM-7` are read as abbreviations:
+  `Ş-200` in the 2026 alphabet, `Ш-200` in Cyrillic. If it is the code of a
+  model, it should stay: `convert_detailed` marks it (`code-or-abbreviation`,
+  0.18.0), and `Protect(terms=...)` keeps it. A code of three parts or more with
+  a number, `ID-CH-0045`, stays by itself when it has `SH` or `CH`; `ID-AB-0045` is
+  `ИД-АБ-0045` in Cyrillic.
+- **`Ц` at the start of a name.** `Цой` is `Soy` in Latin and `Эргашев Ц.` has `S.`,
+  by the rule for `ц`. A passport may have `Tsoy`: `convert_detailed` marks such a name
+  and such an initial (`name-with-ts`, 0.18.0), but no common word, `Цирк` or `Цемент`.
 - **Documents.** What `convert_document` does not convert, and the two places
   where a paragraph differs from `convert`, are listed under "Documents".
 
@@ -3133,7 +3188,8 @@ and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
 0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`, and that
 of 0.17.0, with the roots of scientific terms, is `2026.12.11`; that of 0.17.1, with the
 names of cells and the loanwords with `s` for `z`, is `2026.12.12`, and that of 0.18.0,
-with the terms in `-oz` and `-oza` written with `s`, is `2026.12.13`. A release
+with the terms in `-oz` and `-oza` written with `s`, the codes with `SH` or `CH` that stay
+and the unit `°F`, is `2026.12.13`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

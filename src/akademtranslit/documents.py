@@ -596,8 +596,9 @@ def convert_document(
     and hold for each paragraph on its own: ``source="auto"`` reads each word
     as its paragraph shows. One default differs: ``skip_english`` is ``True``,
     since the abstract, the references and the names of a document are often
-    in English. ``max_unpacked`` is the most bytes the document may have
-    unpacked. ``format`` (0.12.0), one of :data:`FORMATS`, is needed for a text
+    in English; since 0.18.0 it keeps single English words too.
+    ``max_unpacked`` is the most bytes the document may have unpacked.
+    ``format`` (0.12.0), one of :data:`FORMATS`, is needed for a text
     file only (:data:`TEXT_FORMATS`), which is never guessed: without it an HTML
     page is ``not-a-document``. A document that is not of the ``format`` given is
     an ``unsupported-format``.
