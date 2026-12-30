@@ -16,5 +16,6 @@ graft evaluation/misspellings-2026-12
 graft evaluation/russian-2026-12
 graft evaluation/english-2026-12
 graft evaluation/terms-2026-12
+graft evaluation/mend-2026-12
 prune js
 global-exclude __pycache__ *.py[cod]

@@ -85,8 +85,9 @@ const PYTHON_ONLY = new Set([
   "suggest_spelling",
   "suggest_x_h",
 ]);
-// Those that are a module of their own, akademtranslit/forms (0.12.0).
-const OWN_MODULE = new Set(["is_form", "stems"]);
+// Those that are a module of their own: akademtranslit/forms (0.12.0) and
+// akademtranslit/mend (0.18.0).
+const OWN_MODULE = new Set(["is_form", "stems", "Mended", "mend", "mend_detailed"]);
 
 test("the exports are Python's __all__, mapped, and nothing else", () => {
   assert.deepEqual(Object.keys(NAMES).sort(), tableFixture.all.filter((name) => !PYTHON_ONLY.has(name) && !OWN_MODULE.has(name)).sort());

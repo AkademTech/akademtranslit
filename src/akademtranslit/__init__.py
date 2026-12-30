@@ -35,6 +35,7 @@ from .forms import is_form, stems
 from .hyphenation import hyphenate, syllables
 from .lexicon import known_names as _known_names
 from .lexicon import resolve as _lexicon
+from .mend import Mended, mend, mend_detailed
 from .normalize import ascii_letters, fold_cyrillic, is_cyrillic, normalize
 from .protect import Protect, _settings, _spans, segments
 from . import detailed as _detailed
@@ -130,6 +131,7 @@ __all__ = [
     "LATIN_1995_ALPHABET",
     "LATIN_2026",
     "LATIN_2026_ALPHABET",
+    "Mended",
     "Mistakes",
     "Protect",
     "REASONS",
@@ -156,6 +158,8 @@ __all__ = [
     "hyphenate",
     "is_cyrillic",
     "is_form",
+    "mend",
+    "mend_detailed",
     "migration_report",
     "normalize",
     "normalize_apostrophes",

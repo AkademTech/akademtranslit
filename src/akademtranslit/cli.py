@@ -10,7 +10,8 @@
     akademtranslit report    [FILE] [--no-protect] [--json]
     akademtranslit normalize [FILE]
     akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
-    akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
+    akademtranslit mend      [FILE] [--lines] [--words LIST]
+    akademtranslit document IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
                              [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
     akademtranslit texts     IN [--json]
 
@@ -42,6 +43,10 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
 * ``hyphenate`` (0.13.0) writes :func:`~akademtranslit.hyphenate` of the text:
   soft hyphens where its words may be divided at the end of a line, or
   ``--mark TEXT`` in their place (``--mark -`` shows them).
+* ``mend`` (0.18.0) writes :func:`~akademtranslit.mend` of the text, which was
+  copied from a PDF; ``--lines`` is its ``lines=True``, and ``--words LIST``
+  its ``words``: a file of words in ``latin_1995``, one in a line, in UTF-8,
+  read as :meth:`~akademtranslit.WordList.from_file` reads it.
 * ``document`` (0.11.0) reads the document ``IN`` (DOCX, PPTX, ODT or ODP,
   and XLSX, ODS or EPUB since 0.12.0, or a text file, which is told by the end
   of its name: ``.html``, ``.srt``, ``.vtt``, ``.po``, ``.json``) and writes :func:`~akademtranslit.documents.convert_document` of it to
@@ -73,7 +78,7 @@ import sys
 import warnings
 from os.path import samefile
 
-from . import SCRIPTS, Protect, __version__, convert, hyphenate, migration_report, normalize, validate, validate_counts
+from . import SCRIPTS, Protect, WordList, __version__, convert, hyphenate, mend, migration_report, normalize, validate, validate_counts
 from .checks import CODES, SEPARATOR
 from .documents import DocumentError, convert_document, document_texts
 from .hyphenation import SOFT_HYPHEN
@@ -191,6 +196,12 @@ def _parser() -> argparse.ArgumentParser:
     sub = command("hyphenate", _hyphenate, "mark where the words of a text may be divided at the end of a line (0.13.0)")
     sub.add_argument("--mark", default=SOFT_HYPHEN, metavar="TEXT", help="what to write there (default: a soft hyphen, U+00AD)")
     sub.add_argument("--no-protect", action="store_true", help="divide the words of URLs, e-mail addresses and the like too")
+
+    sub = command("mend", _mend, "mend a text copied from a PDF: marks apart from their letters, divided words (0.18.0)")
+    sub.add_argument("--lines", action="store_true", help="join the lines of a paragraph too")
+    sub.add_argument(
+        "--words", metavar="LIST", help="a file of words, one in a line: with it words divided within a line are joined too"
+    )
 
     sub = command("document", _document, "convert a DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, HTML, SRT, VTT, PO or JSON file (0.11.0)", document=True)
     sub.add_argument("out", metavar="OUT", help="the file to write")
@@ -310,6 +321,16 @@ def _hyphenate(parser, args, caught) -> int:
     name, text = _read(parser, args.file)
     with _Calls(parser, caught):
         _write(hyphenate(text, args.mark, protect=not args.no_protect))
+    return 0
+
+
+def _mend(parser, args, caught) -> int:
+    words = None
+    if args.words is not None:
+        words = WordList.from_file(_read(parser, args.words)[1].splitlines())
+    name, text = _read(parser, args.file)
+    with _Calls(parser, caught):
+        _write(mend(text, lines=args.lines, words=words))
     return 0
 
 

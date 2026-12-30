@@ -54,6 +54,11 @@ The library is imported from ``src/`` of this repository, as
     ``syllables(text)`` and ``hyphenate(text, "|")`` (0.13.0) for the words and
     texts of ``tests/hyphenation_samples.py`` and every 60th word of
     ``evaluation/lexuz-2026-12``, in the three orthographies.
+``mend-<version>.json``
+    What ``mend_detailed`` changes in the texts of ``tests/mend_samples.py``
+    and of ``evaluation/mend-2026-12``, and in random ones, without options,
+    with ``lines``, with ``words`` and with both; and the closed classes of
+    ``akademtranslit.mend`` (0.18.0).
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -97,6 +102,7 @@ import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
+import mend_samples  # noqa: E402  tests/mend_samples.py
 import name_samples  # noqa: E402  tests/name_samples.py
 import page_samples  # noqa: E402  tests/page_samples.py
 import program_workbooks  # noqa: E402  tests/program_workbooks.py
@@ -1026,6 +1032,11 @@ def documents() -> dict:
     divided = header("hyphenation", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     divided["results"] = [[text, lib.syllables(text), lib.hyphenate(text, "|")] for text in given]
 
+    # 0.18.0: text copied from a PDF.
+    given = mend_texts()
+    mended = header("mend", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    mended.update(mend_cases(given))
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
@@ -1038,6 +1049,7 @@ def documents() -> dict:
     return {
         f"documents-{version}.json": dump(converted),
         f"hyphenation-{version}.json": dump(divided, compact=True),
+        f"mend-{version}.json": dump(mended, compact=True),
         f"migration-{version}.json": dump(migration),
         f"names-{version}.json": dump(names, compact=True),
         f"options-{version}.json": dump(options, compact=True),
@@ -1076,6 +1088,41 @@ def hyphenation_cases() -> list:
     words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::60]
     out += [lib.convert(word, "latin_1995", target) for target in ORTHOGRAPHIES for word in words]
     return list(dict.fromkeys(out))
+
+
+def mend_texts() -> list:
+    """The texts of tests/mend_samples.py and of evaluation/mend-2026-12, each
+    also in Cyrillic, and random ones (0.18.0)."""
+    samples = mend_samples
+    given = [text for text, _, _ in samples.damaged()] + samples.untouched() + samples.KEPT
+    given += [text for text, _ in samples.MARKS + samples.CHARACTERS + samples.at_lines() + samples.LINES + samples.WITH_WORDS]
+    given += [lib.convert(text, "latin_1995", "cyrillic") for text in given]
+    return list(dict.fromkeys(given + samples.random_texts(900, seed=1800)))
+
+
+#: The closed classes of akademtranslit.mend that the port has too, and those
+#: of its patterns that are made of words.
+MEND_LISTS = ("AFTER_HANGING", "AFTER_LETTERS", "ALSO_WORDS", "BEFORE_TUTUQ", "BEFORE_VA", "CLOSINGS", "ENDS_IN_TUTUQ", "GREETINGS",
+              "IMPERATIVES", "NAMES_LETTERS", "NOT_TWICE", "NOT_VERBS", "PAIRS", "PREFIXES", "VERBS_BEFORE")
+MEND_PATTERNS = ("AFTER_WORDS", "ALIKE", "BEFORE_O", "ENDS_IN_G", "INTENSIVE", "SURNAME")
+
+
+def mend_cases(given: list) -> dict:
+    """What mend_detailed changes in each of ``given``: ``[text, without
+    options, with lines, with words, with both]`` (0.18.0)."""
+    module = importlib.import_module("akademtranslit.mend")  # the package's mend() hides it
+    lists = {name.lower(): getattr(module, name, None) or getattr(module, f"_{name}") for name in MEND_LISTS}
+    words = sorted({*mend_samples.WORDS, *mend_samples.right_words()})
+    known = frozenset(words)
+    options = ({}, {"lines": True}, {"words": known}, {"lines": True, "words": known})
+    changes = lambda text, some: [[c.start, c.end, c.old, c.new, c.kind] for c in lib.mend_detailed(text, **some)]  # noqa: E731
+    return {
+        "kinds": list(module.KINDS),
+        "lists": jsonable(lists),
+        "patterns": {name.lower(): getattr(module, f"_{name}_RE").pattern for name in MEND_PATTERNS},
+        "words": words,
+        "results": [[text, *(changes(text, some) for some in options)] for text in given],
+    }
 
 
 def sentence_rows(data: bytes) -> list:

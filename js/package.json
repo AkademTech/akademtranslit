@@ -37,6 +37,10 @@
       "types": "./src/forms.d.ts",
       "default": "./src/forms.js"
     },
+    "./mend": {
+      "types": "./src/mend.d.ts",
+      "default": "./src/mend.js"
+    },
     "./package.json": "./package.json"
   },
   "types": "./src/index.d.ts",
