@@ -126,6 +126,10 @@ FORMS = [
     ("ertagayoq", "erta"), ("ertagayoq", "ertaga"), ("bugundanoq", "bugun"), ("kimdirga", "kim"), ("kimdirning", "kim"),
     ("nimadirni", "nima"), ("qaysidir", "qaysi"), ("kimdirlarga", "kim"), ("bizningcha", "biz"), ("sizningcha", "siz"),
     ("meningcha", "men"), ("uningcha", "u"), ("menikidan", "men"), ("senikilarga", "sen"),
+    # 0.18.0: -ki after an imperative
+    ("aytingki", "aytmoq"), ("bilingki", "bilmoq"), ("koʻringki", "koʻrmoq"), ("koʻriningki", "koʻrinmoq"), ("aytingizki", "aytmoq"),
+    ("bilingizki", "bilmoq"), ("oʻylangki", "oʻylamoq"), ("oʻylangizki", "oʻylamoq"), ("eslangki", "eslamoq"), ("bilinglarki", "bilmoq"),
+    ("aytmangki", "aytmoq"), ("tasavvur qilingki", "tasavvur qilmoq"), ("dengki", "demoq"), ("aytaveringki", "aytmoq"),
 ]
 
 # With derived=True only.
@@ -187,4 +191,7 @@ OTHERS = [
     ("soqgim", "sogʻmoq"), ("borgi", "bormoq"), ("sevgi", "sevmoq"), ("ukki", "uk"), ("borgimda", "bormoq"),
     # -dir and what follows it, -ningcha and -dikan, each after some words only
     ("kitobdirga", "kitob"), ("kitobningcha", "kitob"), ("bordikan", "bormoq"), ("bordirsan", "bormoq"), ("ketsaydikansan", "ketmoq"),
+    # 0.18.0: -ki after a possessive, and what does not follow an imperative
+    ("kitobingki", "kitob"), ("kitobingizki", "kitob"), ("aytingkim", "aytmoq"), ("aytingkilar", "aytmoq"), ("aytinki", "aytmoq"),
+    ("aytingda", "aytmoq"), ("ayting", "aytingmoq"),
 ]

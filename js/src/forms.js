@@ -58,6 +58,7 @@ I ki>GI
 J qi>GI
 O oq/yoq>E
 H ki>E
+IP ki>E
 Y yim>Q ying>Q yimiz>Q yingiz>Q
 X yi>Q
 Z i>Q
@@ -82,7 +83,7 @@ VS ma>G2 @form mas>MS
 VM ish>G2 @form
 G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
-Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
+Gan>PT sa>SA sin>SI ing/ng>IP ingiz/ngiz>IP inglar/nglar>IP Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
 ar/r>AR Gach>GC Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
 AO di>AD digan>PT @person
@@ -140,7 +141,7 @@ OV vchan>N2
 
 // The closed classes: what each is, and why, is in forms.py.
 const ENDS = new Set([
-  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EA", "EI", "EK", "EN", "ES", "F", "GC", "GI", "IB", "K", "M", "MS",
+  "2", "4", "A", "AD", "AR", "AY", "B", "C", "D", "DI", "E", "EA", "EI", "EK", "EN", "ES", "F", "GC", "GI", "IB", "IP", "K", "M", "MS",
   "N2", "O2", "P", "PR", "PT", "Q", "R", "S", "SA", "SD", "SI", "VM", "VN", "VR", "YT",
 ]);
 const PRONOUNS = new Set([

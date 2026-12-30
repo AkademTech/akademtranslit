@@ -527,7 +527,8 @@ stems:
   `postsovetsk` has a row beside `postsovet`: a stem ends where a letter does, and
   the rules read the `ts` of `postsovetskiy` as one. 75 rows of 0.17.1 have `s` for `z`
   (`deposit`); there is no rule, because `resurs` and `hosil` have the same letters, and
-  `sz.tsv` there has the words that the tests ask, both kinds. `--report` lists the
+  `sz.tsv` there has the words that the tests ask, both kinds. The 51 rows of 0.18.0 are
+  terms in `-oz` and `-oza` (`stenos`, `glukosa`), and `oz.tsv` has their words. `--report` lists the
   lex.uz pairs that the step makes wrong; the README has their number. The library
   reads the table as before.
 - The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which

@@ -1519,7 +1519,7 @@ If your list has verbs in another shape, add `moq` to their stems first.
 - More of what closes a form is read since 0.17.0: `borsamikan`, `borganmikin`,
   `borgandirsan`, `yozganmishsan`, `borarmish`, `borgachgina`, `ketsaydikan`,
   `ertagayoq`, and after a few pronouns `kimdirga`, `nimadirni`, `bizningcha`,
-  `menikidan`.
+  `menikidan`. Since 0.18.0 `-ki` after an imperative too: `aytingki`, `bilingizki`.
 - An abbreviation that ends in `K` or `Q` takes `-ga` as well as `-ka` and `-qa`
   (0.15.0), since its letters are read by their names: `DNKga` and `DNKka` are
   forms of `dnk`, and `MJtKga` of `mjtk`. The `K` or `Q` has to be a capital and
@@ -2160,7 +2160,7 @@ The 1995 Latin alphabet has no letter for `ц` after a consonant, for `ъ` and
 `ь`, or for `э` inside a word, so the rules above cannot tell
 `rekonstruksiya` (реконструкция) from a word with `с`, or `obyekt` (объект)
 from one without `ъ`. Those are facts about words, not rules, and the
-library keeps them as data: a table of 1,960 stems, made from the words that
+library keeps them as data: a table of 2,011 stems, made from the words that
 lex.uz writes in both scripts, since 0.4.1 from a list of medical stems,
 since 0.5.0 with a review of the table and the first parts of compound
 words, since 0.14.0 from a list of loanwords, since 0.15.0 from a short list
@@ -2262,14 +2262,17 @@ typed. The list is not a rule: an `e` after a vowel is `э` in most words. Since
 0.16.0 it also has 19 stems in which a `t` and an `s` of two parts meet, which is
 not `ц`: `sportsmen`, `detsad`, `sovetskiy`, `otsoqol`. Only these words are
 changed: `Donetsk` and `Trotskiy` are written with `ц`, as before. Since 0.17.1 it has
-75 stems more with `s` for `z` (`deposit`, `president`, `magasin`), and `motosikl`. There
-is no rule for them either: `resurs`, `hosil` and `vosita` have an `s` of their own.
+75 stems more with `s` for `z` (`deposit`, `president`, `magasin`), and `motosikl`, and
+since 0.18.0 51 terms in `-oz` and `-oza` (`stenos`, `glukosa`, `sellulosa`). There
+is no rule for them either: `resurs`, `hosil`, `asos` and `kosmos` have an `s` of their own.
 
 ```python
 >>> to_cyrillic("klient, obektlar, dieta, proekt, resept, prosessor")
 'клиент, объектлар, диета, проект, рецепт, процессор'
 >>> to_cyrillic("reestr, proeksiya, kariera")
 'реестр, проекция, карьера'
+>>> to_cyrillic("glukosa, stenosi, trombosit, asos, kosmos")
+'глюкоза, стенози, тромбоцит, асос, космос'
 >>> to_cyrillic("sportsmenlar, detsad, sovetskiy, otsoqol, Donetsk, Trotskiy")
 'спортсменлар, детсад, советский, отсоқол, Донецк, Троцкий'
 >>> to_cyrillic("dielektrik, poliefir, duet, sezdi")

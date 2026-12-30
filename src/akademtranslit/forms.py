@@ -28,7 +28,8 @@ since 0.13.0 the verbs that are written in one word with it (``topolmadi``,
 of ``emoq``; since 0.17.0 the wish (``borgim``, ``chiqqisi``, ``teggim``),
 which only a verb has, and more of what closes a form
 (``borsamikan``, ``borgandirsan``, ``yozganmishsan``, ``borgachgina``,
-``ketsaydikan``, ``kimdirga``). The imperative without a suffix is not read:
+``ketsaydikan``, ``kimdirga``); since 0.18.0 ``-ki`` after an imperative
+(``aytingki``, ``bilingizki``). The imperative without a suffix is not read:
 ``yoz`` is also the summer, and ``yozma`` mostly an adjective. Nor is a misspelt
 form, so that a word can be checked: not ``yozayapman`` for ``yozyapman``, nor
 ``boʻlsada`` for ``boʻlsa-da``, nor ``chiqgim`` for ``chiqqim``, nor ``tekkim``
@@ -112,6 +113,7 @@ I ki>GI
 J qi>GI
 O oq/yoq>E
 H ki>E
+IP ki>E
 Y yim>Q ying>Q yimiz>Q yingiz>Q
 X yi>Q
 Z i>Q
@@ -136,7 +138,7 @@ VS ma>G2 @form mas>MS
 VM ish>G2 @form
 G2 @form
 @form ib/b>IB a/y>AY ayotgan/yotgan>PT ayotib/yotib>PR ayotir/yotir>PR yap>YP aylik/ylik>E ay/->E ayin/yin>E di>DI \
-Gan>PT sa>SA sin>SI ing/ng>E ingiz/ngiz>E inglar/nglar>E Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
+Gan>PT sa>SA sin>SI ing/ng>IP ingiz/ngiz>IP inglar/nglar>IP Gin>E uvchi/->VN uv/->VN ish/sh>VN moq>B mogʻ>L moqda>PR \
 ar/r>AR Gach>GC Gun>GU Gudek>E ajak/yajak>PR Gay>PR gusi>PR gʻusi>PR
 AY di>AD digan>PT @person
 AO di>AD digan>PT @person
@@ -194,7 +196,7 @@ OV vchan>N2
 """
 
 # The states where a word may end.
-ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SD SI AR MS EK VR VM PR PT YT O2 GC S EN EI ES EA N2".split())
+ENDS = frozenset("R P GI VN Q K C D B F M E A 2 4 IB AY AD DI SA SD SI AR MS EK VR VM PR PT YT O2 GC S EN EI ES EA IP N2".split())
 
 # --- closed classes: each a list, not a rule -----------------------------------
 #
