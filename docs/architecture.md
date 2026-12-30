@@ -256,8 +256,12 @@ module imports it. `tests/test_privacy.py` pins both.
   spans, and the English and Russian passages. There is no dictionary: what tells a mark
   from a quote and a divided word from two words are closed classes at the top of the
   module (`BEFORE_TUTUQ`, `PAIRS`, `VERBS_BEFORE`), the syllables of `hyphenation.cuts`,
-  and the caller's `words`. A word longer than `MAX_WORD` stays, so the time is linear. The
-  port has the same classes, and `js/test/mend.test.js` compares each.
+  and the caller's `words`. `_stays` reads one hyphen: `_pair_by_rule` finds a pair by
+  `CLASSES`, by the suffix of its first word or by `FIRST_WORDS`, after `_is_a_part` has
+  said that the second half is no suffix (`_SUFFIXES_RE`) and no second part of a compound;
+  the same `_is_a_part` keeps `words` from reading a suffix as a word (`_known_pair`). A
+  word longer than `MAX_WORD` stays, so the time is linear. The port has the same classes,
+  and `js/test/mend.test.js` compares each.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,

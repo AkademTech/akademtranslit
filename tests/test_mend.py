@@ -86,11 +86,45 @@ def test_words(text, right):
 
 def test_the_pairs_with_a_hyphen():
     pairs = module.PAIRS.split()
-    assert len(pairs) == len(set(pairs)) == 56
+    assert len(pairs) == len(set(pairs)) == 406
     for pair in pairs:
         broken = pair.replace("-", "-\n")
         assert mend(broken) == pair
         assert mend(convert(broken, "latin_1995", "cyrillic")) == convert(pair, "latin_1995", "cyrillic")
+        assert not module._pair_by_rule(*pair.split("-")), pair  # what a rule finds is not listed
+
+
+def _another(word, right, script):
+    """``right`` in another script and divided where ``word`` is."""
+    left, _ = word.split("\n")
+    whole = convert(right, "latin_1995", script)
+    if "-" in right:
+        return whole.replace("-", "-\n", 1), whole
+    head = convert(left[:-1], "latin_1995", script)
+    while not whole.startswith(head):  # январь, but январнинг
+        head = head[:-1]
+    return f"{head}-\n{whole[len(head):]}", whole
+
+
+@pytest.mark.parametrize("script", ("latin_1995", "cyrillic", "latin_2026"))
+def test_pairs_and_divided_words_of_the_evaluation(script):
+    assert len(samples.pairs()) == 348
+    for text, right, _ in samples.pairs():
+        broken, whole = _another(text, right, script)
+        assert mend(broken) == whole
+        assert mend(f"Bu {broken} edi.") == f"Bu {whole} edi."
+
+
+def test_a_pair_takes_any_suffix():
+    for text, right, group in samples.pairs():
+        for suffix in ("ning", "dagi", "da") if group == "juft" else ():
+            assert mend(text + suffix) == right + suffix
+
+
+@pytest.mark.parametrize("text, known, right", samples.with_known())
+def test_words_that_are_suffixes_too(text, known, right):
+    for words in (known, known.__contains__, WordList(known)):
+        assert mend(text, words=words) == right
 
 
 def test_every_frequent_word_divided_at_its_syllables_is_put_together():
@@ -104,6 +138,21 @@ def test_every_frequent_word_divided_at_its_syllables_is_put_together():
                 wrong.append(f"{left}-{right}")
     # sen-chi, boʻldi-da and the like are read as a verb and a particle, or as twice the same.
     assert len(wrong) < 12, wrong
+
+
+def test_words_make_no_divided_word_worse():
+    # A list that has every word, the suffixes that texts write alone, and not
+    # the word itself.
+    words = frequent(2000)
+    known = {*frequent(300), *"si dan siz gan kin lar ning ni ga da i lik man di cha chi mi".split()}
+    worse = []
+    for word in words:
+        pieces = syllables(word) or [word]
+        for n in range(1, len(pieces)):
+            text = f"{''.join(pieces[:n])}-\n{''.join(pieces[n:])}"
+            if mend(text) == word and not mend(text, words=known) == mend(text, words=known - {word}) == word:
+                worse.append(text)
+    assert worse == []
 
 
 def test_every_frequent_word_with_a_mark_apart():

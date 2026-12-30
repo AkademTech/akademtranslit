@@ -103,12 +103,60 @@ const BREAK_RE = new RegExp(BREAK, "gu");
 const BREAK_AT_RE = new RegExp(BREAK, "uy");
 
 const PAIRS =
-  "ota-ona kecha-kunduz asta-sekin aka-uka opa-singil qarindosh-urugʻ bola-chaqa choy-non idish-tovoq yosh-qari "
-  + "katta-kichik oz-koʻp erta-kech issiq-sovuq kirdi-chiqdi bordi-keldi oldi-sotdi savol-javob mol-mulk toʻy-hasham "
-  + "togʻ-tosh qovun-tarvuz meva-cheva oʻyin-kulgi tinch-omon eson-omon sogʻ-salomat don-dun mayda-chuyda uzuq-yuluq "
-  + "ola-bula apil-tapil shovqin-suron el-yurt oʻy-xayol er-xotin ota-bobo doʻst-dushman yer-suv uy-joy ish-kuch "
-  + "kiyim-kechak oziq-ovqat ilm-fan baxt-saodat orzu-umid kuch-quvvat urf-odat xulq-atvor shart-sharoit "
-  + "moddiy-maʼnaviy ijtimoiy-iqtisodiy ilmiy-amaliy ilmiy-tadqiqot oʻquv-uslubiy davlat-xususiy";
+  // people
+  "ota-ona ota-bobo ota-oʻgʻil ona-bola ona-qiz bobo-buvi aka-uka aka-singil opa-singil opa-uka togʻa-jiyan amaki-jiyan "
+  + "er-xotin xotin-qiz oʻgʻil-qiz qiz-yigit yigit-qiz kelin-kuyov quda-anda bola-chaqa nabira-chevara avlod-ajdod "
+  + "ajdod-avlod qarindosh-urugʻ qavm-qarindosh xesh-aqrabo urugʻ-aymoq qoʻni-qoʻshni yor-doʻst yor-birodar doʻst-yor "
+  + "doʻst-birodar doʻst-dushman el-yurt el-xalq mehmon-izlom ustoz-shogird ustoz-murabbiy usta-shogird yosh-qari "
+  + "yosh-yalang erkak-ayol ayol-erkak bolalar-oʻsmirlar talaba-yoshlar professor-oʻqituvchi trener-oʻqituvchi "
+  + "general-mayor general-leytenant general-polkovnik al-xorazmiy al-buxoriy al-farobiy al-fargʻoniy "
+  // the house, food and things
+  + "uy-joy hovli-joy turar-joy idish-tovoq qozon-tovoq kosa-tovoq qoshiq-sanchqi koʻrpa-toʻshak kiyim-kechak kiyim-bosh "
+  + "ust-bosh usti-bosh asbob-uskuna asbob-anjom jihoz-anjom daftar-kitob daftar-qalam kitob-daftar qogʻoz-qalam "
+  + "oltin-kumush oziq-ovqat nooziq-ovqat non-tuz non-choy osh-non osh-suv choy-non choy-qand qand-qurs goʻsht-yogʻ "
+  + "goʻsht-sut sut-qatiq un-yogʻ yogʻ-moy sabzi-piyoz meva-cheva meva-sabzavot qovun-tarvuz don-dun don-dukkak "
+  + "yem-xashak dori-darmon oʻq-dori qurol-yarogʻ qurol-aslaha bino-inshoot xom-ashyo uy-muzey uy-roʻzgʻor "
+  + "muzey-qoʻriqxona kreslo-aravacha ip-kalava lak-boʻyoq xat-xabar shtrix-kod "
+  // nature and the body
+  + "yer-suv yer-osmon osmon-yer yer-mulk suv-havo ob-havo atrof-muhit togʻ-tosh togʻ-kon bogʻ-rogʻ bogʻ-dala dala-dasht "
+  + "choʻl-biyobon oʻt-oʻlan dov-daraxt gul-chechak qurt-qumursqa qoʻy-echki ot-ulov chang-toʻzon chang-gʻubor loy-balchiq "
+  + "qum-shagʻal qum-tosh tosh-shagʻal qor-yomgʻir yomgʻir-qor sel-toshqin oy-yulduz "
+  + "qoʻl-oyoq oyoq-qoʻl bosh-koʻz bosh-oyoq bosh-miya yurak-qon yurak-tomir qon-tomir qon-qarindosh koʻz-quloq "
+  + "quloq-burun oʻpka-yurak asab-ruhiy nerv-mushak asab-mushak suyak-mushak suyak-boʻgʻim jigar-buyrak teri-tanosil "
+  + "oshqozon-ichak daraxt-buta tuproq-iqlim "
+  // work and money
+  + "ish-harakat ish-kuch hisob-kitob hisobvaraq-faktura mol-mulk mol-hol mol-qoʻy pul-mablagʻ narx-navo kirim-chiqim "
+  + "daromad-xarajat daromad-buromad sarf-xarajat foyda-zarar zarar-foyda foyda-ziyon import-eksport eksport-import "
+  + "oldi-sotdi oldi-berdi oldi-qochdi bordi-keldi bordi-boʻldi kirdi-chiqdi kasb-hunar kasb-kor chora-tadbir "
+  + "tartib-intizom tartib-taomil tartib-qoida qonun-qoida huquq-majburiyat huquq-tartibot maqsad-vazifa "
+  + "taklif-mulohaza arz-shikoyat savol-javob ogʻzaki-yozma yozuv-chizuv taʼlim-tarbiya maktab-internat maktab-gimnaziya "
+  + "tajriba-sinov reja-jadval reja-grafik biznes-reja media-reja toʻlov-kontrakt toʻlov-shartnoma targʻibot-tashviqot "
+  + "yoʻl-transport yoʻl-yoʻriq yoʻl-qurilish yigʻim-terim qoʻllab-quvvat asrab-avayla oʻrta-maxsus kredit-modul "
+  + "seminar-trening master-klass press-klub press-reliz press-konferensiya fors-major talon-toroj jinoyat-protsessual "
+  + "nazorat-kassa kripto-aktiv kripto-birja tovar-moddiy tovar-xom apparat-dasturiy fan-texnika "
+  + "togʻ-metallurgiya kon-metallurgiya neft-gaz neft-kimyo gaz-kimyo gaz-kondensat kimyo-texnologiya temir-beton "
+  + "paxta-toʻqimachilik gʻalla-paxta charm-poyabzal tikuv-trikotaj yuk-yoʻlovchi avtomobil-transport bank-moliya "
+  + "kredit-moliya soliq-bojxona audit-konsalting sud-tergov sud-huquq sud-ekspert sud-tibbiy "
+  + "davlat-xususiy "
+  // the mind and the heart
+  + "ilm-fan ilm-maʼrifat ilm-hikmat bilim-koʻnikma aql-idrok aql-hush aql-farosat aql-zakovat ong-tafakkur fikr-mulohaza "
+  + "fikr-xayol oʻy-xayol oʻy-fikr orzu-umid orzu-havas orzu-istak baxt-saodat baxt-iqbol shod-xurram "
+  + "oʻyin-kulgi gʻam-tashvish gʻam-gʻussa gʻam-alam dard-alam dard-hasrat azob-uqubat jabr-zulm jabr-sitam mehr-oqibat "
+  + "mehr-muhabbat mehr-shafqat mehr-muruvvat mehr-saxovat hurmat-ehtirom izzat-hurmat izzat-ikrom obroʻ-eʼtibor "
+  + "qadr-qimmat shon-sharaf shon-shuhrat or-nomus odob-axloq xulq-atvor xulq-odob urf-odat rasm-rusum toʻy-hasham "
+  + "toʻy-maʼraka toʻy-tomosha kuch-quvvat kuch-qudrat kuch-gʻayrat gʻayrat-shijoat xatti-harakat saʼy-harakat shart-sharoit "
+  + "mazmun-mohiyat maʼno-mazmun maʼno-mohiyat sir-asror xavf-xatar shubha-gumon xato-kamchilik yutuq-kamchilik "
+  + "gap-soʻz soʻz-gap bahs-munozara imo-ishora hiyla-nayrang shovqin-suron urush-janjal janjal-toʻpolon ahvol-ruhiya "
+  + "hol-ahvol sihat-salomat ism-sharif ismi-sharif nom-nishon "
+  // what sort, how and when
+  + "katta-kichik baland-past past-baland uzoq-yaqin issiq-sovuq achchiq-chuchuk yaxshi-yomon oson-qiyin ogʻir-yengil "
+  + "boy-kambagʻal toʻgʻri-notoʻgʻri rost-yolgʻon yolgʻon-yashiq bor-yoʻq oz-koʻp ozmi-koʻp kam-koʻst past-past "
+  + "tinch-omon tinch-totuv ahil-inoq ahil-totuv inoq-ahil eson-omon omon-eson sogʻ-salomat sogʻ-omon toza-ozoda "
+  + "aniq-ravshan ochiq-oydin ochiq-oshkor yakka-yolgʻiz uzil-kesil uzuq-yuluq ola-bula egri-bugri qingʻir-qiyshiq rang-barang "
+  + "turli-tuman qarama-qarshi mayda-chuyda chala-chulpa chala-yarim yarim-yorti pala-partish apil-tapil "
+  + "shosha-pisha asta-sekin sekin-asta birin-ketin oldin-ketin oldinma-ketin kecha-kunduz kunduz-kecha kecha-bugun "
+  + "bugun-erta erta-indin erta-kech kun-tun tun-kun qishin-yozin ora-sira onda-sonda unda-bunda ana-mana yon-atrof "
+  + "qishloq-shahar shahar-qishloq koʻcha-koʻy xilma-xil biror-bir folklor-etnografik";
 // By their first words: what the second begins with, also before a suffix.
 const PAIRS_BY_FIRST = new Map();
 for (const pair of PAIRS.split(" ")) {
@@ -119,6 +167,57 @@ for (const pair of PAIRS.split(" ")) {
   if (second.endsWith("q")) some.push(`${second.slice(0, -1)}g\u02bb`);
   PAIRS_BY_FIRST.set(first, some);
 }
+
+// Two words of one class are a pair.
+const CLASSES = [
+  "yanvar fevral mart aprel may iyun iyul avgust sentabr sentyabr oktabr oktyabr noyabr dekabr",
+  "dushanba seshanba chorshanba payshanba juma shanba yakshanba",
+  "bahor yoz kuz qish",
+  "shimol shimoli shimoliy janub janubi janubiy sharq sharqiy gʻarb gʻarbiy",
+  "bir ikki uch toʻrt besh olti yetti sakkiz toʻqqiz oʻn yigirma oʻttiz qirq ellik oltmish yetmish sakson toʻqson yuz ming",
+  "oq qora qizil yashil sariq koʻk",
+  "oʻzbek rus ingliz nemis fransuz ispan italyan arab fors turk moʻgʻul qozoq qirgʻiz tojik turkman qoraqalpoq tatar uygʻur "
+  + "xitoy koreys yapon hind lotin yunon",
+].map((names) => names.split(" "));
+
+// The suffixes that a line may begin with after a hyphen that divides a word,
+// in latin_1995: those of a noun, one after another, and those of a verb.
+const NOUN_ENDS =
+  "(?:lar(?:aro|cha)?)?(?:si|im|ing|imiz|ingiz|i|m|ng|miz|ngiz)?(?:ning|niki|ni|[gkq]a(?:cha)?|da(?:n|gi)?|dek|day)?"
+  + "(?:man|san|miz|siz|dir)?(?:lar)?(?:mi|ki|chi|gina|mikan|mikin|yoq|oq)?";
+const VERB_ENDS =
+  "(?:ma)?(?:(?:di|sa)(?:m|ng|k|ngiz|lar)?"
+  + "|(?:[gkq]an|[ay]?(?:digan|yotgan)|mas|moq|mog\u02bb|[iu]?sh|uv|[ou]?vchi)(?:li[kg])?" + NOUN_ENDS
+  + "|moq(?:da|chi)(?:man|san|miz|siz|lar)?|yap(?:ti|man|san|miz|siz)?(?:lar)?|yoti[br]"
+  + "|sin(?:lar)?|i?b|ng(?:iz|lar)?|[gkq]a(?:ch|ni|li)|[gkq]un(?:cha|ga(?:cha)?|icha|iga)|gudek|gin"
+  + "|(?:a|y)(?:di(?:lar)?|man|san|miz|siz|lik)?|(?:a|i)?r(?:lar)?|may(?:di|man|san|miz|siz)?(?:lar)?)(?:mi|ki|chi)?";
+const SUFFIXES_RE = new RegExp(
+  "^(?:(?:roq|(?:li|siz|dor|dosh|simon|chi|cha|viy|[gkq]i)?(?:li[kgq]\u02bb?)?" + NOUN_ENDS + ")"
+  + "|(?:l(?:a(?:n|sh|t)?|o)|tir|dir|[gkq]az|[gkq]iz|sat)(?:tir|il|in|ish|t)*" + VERB_ENDS
+  + "|(?:man|san|miz|siz|di|digan)(?:lar)?|kin|kan|lab|(?:ma|lama|siya|ta|don|tali[kg]|tirma|tirgich|movchili[kg])" + NOUN_ENDS
+  + "|(?:li)?ligicha|" + VERB_ENDS + ")$",
+  "u",
+);
+const SUFFIXES_AFTER_VOWEL_RE = new RegExp(
+  "^(?:(?:t|r|l|n|sh)(?:tir|il|in|ish|t)*" + VERB_ENDS + "|ya(?:t|viy)?" + NOUN_ENDS
+  + "|(?:sh|ch|g\u02bb|[^aeiou])i(?:m|ng|miz|ngiz)?(?:ning|ni|ga|da(?:n|gi)?|siz|dir)?)$",
+  "u",
+);
+// The second parts of compounds that are written together.
+const SECOND_PARTS_RE = new RegExp(
+  "^(?:(?:xona|noma|shunos|go\u02bby|boz|do\u02bbz|kash|paz|soz|parvar|parast|furush|kor|gar|gir|bon|dor|zor|baxsh|bop|poya|navis"
+  + "|xo\u02bbr|iston|obod|tepa|goh|saroy|qoq|bardosh|buzar|vara(?:q|g\u02bb)|meyster|oldi|langar|tejam|sevar|rang|mijoz|sifat"
+  + "|talab|tushdi).*)$",
+  "u",
+);
+const SHORT_ADJECTIVES = split("ilmiy diniy ruhiy asliy aqliy");
+const NOT_FIRST = split("xomash osoyish strik konflik videofik polik");
+const FIRST_WORDS = split(
+  "agrar axborot o\u02bbquv savdo moliya sanoat qurilish loyiha arxitektura konsert transport normativ kommunal tijorat "
+  + "veb energetika yoqilg\u02bbi",
+);
+const VERBAL_NOUN_RE = new RegExp(`^.{2,}[ia]sh(?:${NOUN_ENDS})$`, "u");
+const IK_IY_RE = new RegExp(`^.{3,}(?:i[ky]|ig)(?:li[kg])?(?:${NOUN_ENDS})$`, "u");
 
 const VERB = "di(?:m|ng|k|ngiz|lar)|(?:[^aeious\u02bb]|.ma)sa(?:m|ng|k|ngiz|lar)?|yapti(?:lar)?";
 const PAST = `(?:[^aeioud]|.a)di|(?:o\u02bbq|to\u02bbq|tan)idi|${VERB}`;
@@ -140,9 +239,14 @@ const NOT_VERBS =
   + "|.*(?:xo|qa|o)dim|siydik";
 const NOT_VERB_RE = new RegExp(`^(?:${NOT_VERBS})$`, "u");
 const NOT_TWICE = split("mar bar kus pur qich shar tan vas zil");
+const TWICE = split("o\u02bbz oz uy ich");
+const FIRST_PARTS = split(
+  "umum butun tele teleradio inter multi milli poli para anti texno tetra xush aero avia amino angio dermato fito immuno "
+  + "info kardio kiber post serebro surdo ultra g\u02bbayri yig\u02bbma qora yakka plast kimyo agrokimyo",
+);
 const INTENSIVE_RE =
   /^(?!qop-qo(?:q|g\u02bb))(?:((?:sh|ch|g\u02bb|[^aeiou\u02bb])?(?:o\u02bb|[aeiou]))p{1,2}a?-\1|yam-ya|kum-ku).*$/u;
-const ALIKE_RE = /^.{3,}(iy|cha)-.{3,}\1(?:lar|lik|ga|da|dan|ni|ning)*$/u;
+const ALIKE_RE = /^(?:.{3,}(iy|cha)-.{3,}\1(?:lar|lik|ga|da|dan|ni|ning)*|.{2,}(gan|mi|ib)-.{2,}\2(?:lar|ga|da|dagi|dan|ni|ning)*)$/u;
 const AFTER_HANGING = split("va yoki hamda");
 const BEFORE_VA = split("chor kala konser muqo rezer sho\u02bbr suvoqo");
 const SURNAME_RE = /^.*(?:o|[iy]e)$/u;
@@ -174,11 +278,15 @@ export const CLOSED = Object.freeze({
   also_words: ALSO_WORDS,
   before_tutuq: BEFORE_TUTUQ,
   before_va: BEFORE_VA,
+  classes: CLASSES,
   closings: CLOSINGS,
   ends_in_tutuq: ENDS_IN_TUTUQ,
+  first_parts: FIRST_PARTS,
+  first_words: FIRST_WORDS,
   greetings: GREETINGS,
   imperatives: IMPERATIVES,
   names_letters: NAMES_LETTERS,
+  not_first: NOT_FIRST,
   not_twice: NOT_TWICE,
   not_verbs: NOT_VERBS,
   pairs: PAIRS,
@@ -187,10 +295,17 @@ export const CLOSED = Object.freeze({
     alike: ALIKE_RE,
     before_o: BEFORE_O_RE,
     ends_in_g: ENDS_IN_G_RE,
+    ik_iy: IK_IY_RE,
     intensive: INTENSIVE_RE,
+    second_parts: SECOND_PARTS_RE,
+    suffixes: SUFFIXES_RE,
+    suffixes_after_vowel: SUFFIXES_AFTER_VOWEL_RE,
     surname: SURNAME_RE,
+    verbal_noun: VERBAL_NOUN_RE,
   },
   prefixes: PREFIXES,
+  short_adjectives: SHORT_ADJECTIVES,
+  twice: TWICE,
   verbs_before: VERBS_BEFORE,
 });
 
@@ -824,17 +939,26 @@ function dividedAtLines(text, pieces, breaks, group, known, change) {
 function stays(left, right, piece, known) {
   const a = latinOf(left);
   const b = latinOf(right);
-  const oneWord = known !== null && known(left + right);
-  const letters = a.replace(DIGRAPH_RE, "-").length;
+  let oneWord = false;
+  if (known !== null) {
+    oneWord = known(left + right);
+    const twoWords = known(`${left}-${right}`);
+    if (oneWord && twoWords) { // The list has both and says nothing.
+      oneWord = false;
+      known = null;
+    } else if (twoWords) {
+      return STAYS;
+    }
+  }
+  const letters = lettersOf(a);
   if (hangs(left, a, b) && !oneWord) return LEAVE;
   if ((PAIRS_BY_FIRST.get(a) ?? []).some((second) => b.startsWith(second))) return STAYS;
-  if (
-    b.startsWith(a)
-    && ((letters > 2 && !NOT_TWICE.has(a)) || a === "o\u02bbz" || (a === b && (a === "oz" || a === "uy")))
-  ) {
+  if (b.startsWith(a) && ((letters > 2 && !NOT_TWICE.has(a)) || TWICE.has(a))) return STAYS;
+  if (!oneWord && pairByRule(a, b)) return STAYS;
+  if (a.endsWith("ma") && a.length > 3 && b.startsWith(a.slice(0, -2))) return STAYS;
+  if ((a.endsWith("dan") && a.length > 4 && b.startsWith(a.slice(0, -3))) || (a === "o\u02bbzini" && b === "o\u02bbzi")) {
     return STAYS;
   }
-  if (a.endsWith("ma") && a.length > 4 && b.startsWith(a.slice(0, -2))) return STAYS;
   if (!small(piece[0])) {
     if (left.length > 1 && capitals(left) && capitals(right)) return oneWord ? DIVISION : LEAVE;
     return STAYS;
@@ -848,8 +972,35 @@ function stays(left, right, piece, known) {
   }
   if (oneWord) return DIVISION;
   if (ALIKE_RE.test(`${a}-${b}`) || INTENSIVE_RE.test(`${a}-${b}`)) return STAYS;
-  if (known !== null && known(left) && known(right)) return STAYS;
+  if (known !== null && knownPair(a, b) && known(left) && known(right)) return STAYS;
   return DIVISION;
+}
+
+/** How many letters ``word``, in ``latin_1995``, has: ``sh`` is one. */
+const lettersOf = (word) => word.replace(DIGRAPH_RE, "-").length;
+
+/** ``b`` is the end of the word that ``a`` begins (Python's _is_a_part). */
+const isAPart = (a, b) =>
+  SUFFIXES_RE.test(b) || SECOND_PARTS_RE.test(b) || (VOWEL_LETTERS.has(a.at(-1)) && SUFFIXES_AFTER_VOWEL_RE.test(b));
+
+/** Two words that ``words`` knows are a pair (Python's _known_pair). */
+function knownPair(a, b) {
+  if (Math.min(lettersOf(a), lettersOf(b)) < 4 || lettersOf(a) + lettersOf(b) < 9) return false;
+  if (VOWEL_LETTERS.has(a.at(-1)) && VOWEL_LETTERS.has(b[0])) return false;
+  return !(isAPart(a, b) || PREFIXES.has(a) || FIRST_PARTS.has(a));
+}
+
+/** ``a`` and ``b`` are a pair by what they are (Python's _pair_by_rule). */
+function pairByRule(a, b) {
+  if (CLASSES.some((names) => names.includes(a) && names.some((name) => b.startsWith(name)))) return true;
+  if (NOT_FIRST.has(a) || isAPart(a, b)) return false;
+  const letters = lettersOf(a);
+  const after = lettersOf(b);
+  if (SHORT_ADJECTIVES.has(a) || FIRST_WORDS.has(a) || (letters > 5 && /(?:iy|lik)$/u.test(a))) return after > 2;
+  if ((letters > 5 && a.endsWith("chi")) || (letters > 6 && a.endsWith("iya"))) return after > 3;
+  if (a.endsWith("ik")) return letters > 4 && (after > 4 || IK_IY_RE.test(b));
+  if (/[ia]sh$/u.test(a)) return (letters > 4 && after > 4) || (letters > 3 && VERBAL_NOUN_RE.test(b));
+  return false;
 }
 
 /** The hyphen after ``left`` stands for the end of the next word (Python's _hangs). */

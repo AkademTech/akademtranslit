@@ -53,6 +53,28 @@ they are; `normalize_apostrophes` puts them in one form.
 
 ```
 
+### Pairs of words
+
+`kecha-⏎kunduz` is a pair and keeps its hyphen; `ish-⏎lar` is one word. What is after the
+hyphen tells most of them. A suffix (`-lar`, `-ning`, `-lashtirish`) or the second part of a
+compound (`-xona`, `-shunos`) ends the word. Otherwise these are pairs, with any suffix:
+
+- two words of one class: months, days, seasons, sides, numbers, colours, languages
+  (`yanvar-⏎fevralda`, `shimoli-⏎sharqiy`, `oʻzbek-⏎ingliz`);
+- a word that is whole by its own suffix and another: `moddiy-⏎texnika`,
+  `fizik-⏎kimyoviy`, `muhandislik-⏎qurilish`, `oʻquvchi-⏎yoshlar`;
+- two nouns of actions, `olish-⏎sotish`, but not `kelish-⏎tirish`;
+- the same word twice, or two with one ending: `kundan-⏎kunga`, `kelgan-⏎ketgan`;
+- 406 frequent pairs that no rule finds, `ota-⏎ona`, `mol-⏎mulk`.
+
+```python
+>>> mend("Moddiy-\ntexnika bazasi rasmiy-\nlashtirildi, yanvar-\nfevralda olish-\nsotish boʻldi.")
+'Moddiy-texnika bazasi rasmiylashtirildi, yanvar-fevralda olish-sotish boʻldi.'
+
+```
+
+A pair that is in none of these is joined, `gaz-⏎suv`: for it give `words`.
+
 ## `lines`
 
 A copied paragraph has a line end after each of its lines. `lines=True` joins them. An
@@ -83,6 +105,20 @@ true for one that it knows. The library ships none.
 It is asked about a word in lowercase with the marks `ʻ` and `ʼ`, as the text writes it and then
 in the 1995 alphabet. It is also asked where a mark may be a quote.
 
+At the end of a line `words` finds pairs too: two words that it knows, when it does not
+know them as one, or the pair itself with its hyphen. A list also has `si`, `dan` or `gan`;
+after a hyphen these are suffixes, whatever the list says. Two halves of fewer than four
+letters, or of eight together, do not make a pair by the list, since `ol-⏎din` may be a
+word that the list lacks: put such a pair in the list itself, `gaz-suv`.
+
+```python
+>>> mend("qarz-\nhavola, maqola-\nsi", words={"qarz", "havola", "maqola", "si"})
+'qarz-havola, maqolasi'
+>>> mend("gaz-\nsuv"), mend("gaz-\nsuv", words={"gaz-suv"})
+('gazsuv', 'gaz-suv')
+
+```
+
 ## What it leaves
 
 **When in doubt, the text stays as it is.** A quote is not a mark, `gʻ` ends many words, and
@@ -111,7 +147,8 @@ mark: `Avto ‘yangi narxda` gives `Avtoʻyangi narxda`, but not with `words`. A
 `senchi`, though the particle is written with a hyphen, since `ish-⏎chi` looks the same.
 
 `evaluation/mend-2026-12/` has the texts that it is measured with: 66 of 66 damaged ones are
-mended, and 37 of 37 that only look damaged stay.
+mended, and 37 of 37 that only look damaged stay. Of 348 words at the end of a line, 221
+pairs and 127 divided words, all are read right, and so are 17 of 17 with `words`.
 
 ## Documents
 

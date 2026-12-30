@@ -27,7 +27,8 @@ kinds of :data:`KINDS`:
     A word divided at the end of a line, by ``-``, U+2010 or a soft hyphen:
     joined (``masa-`` / ``lani``). Where the hyphen belongs to the word it
     stays, and only the line is joined (``kecha-`` / ``kunduz``, ``2020-`` /
-    ``yilda``, ``keldi-`` / ``ku``).
+    ``yilda``, ``keldi-`` / ``ku``). A pair is known by its class, by the
+    suffix of its first word or from a list (:func:`_stays`).
 ``inner-hyphen``
     The same within a line, with a space for the end of the line (``tad-
     qiqot``): only when ``words`` knows the whole word, since ``Avgust-
@@ -171,15 +172,63 @@ _HYPHENS = frozenset("-\u2010\u00ad")
 _BREAK_RE = re.compile(f"[-\u2010\u00ad](?:{_BLANKS}({_NEWLINE}){_BLANKS}|[ \u00a0])")
 
 #: The pairs of words whose hyphen stays, with any suffix after the second:
-#: ``ota-`` / ``onalar``. A closed list of the most frequent; for others give
-#: ``words``.
+#: ``ota-`` / ``onalar``. A closed list of frequent ones that no rule of
+#: :func:`_pair_by_rule` finds; for others give ``words``.
 PAIRS = (
-    "ota-ona kecha-kunduz asta-sekin aka-uka opa-singil qarindosh-urugʻ bola-chaqa choy-non idish-tovoq yosh-qari "
-    "katta-kichik oz-koʻp erta-kech issiq-sovuq kirdi-chiqdi bordi-keldi oldi-sotdi savol-javob mol-mulk toʻy-hasham "
-    "togʻ-tosh qovun-tarvuz meva-cheva oʻyin-kulgi tinch-omon eson-omon sogʻ-salomat don-dun mayda-chuyda uzuq-yuluq "
-    "ola-bula apil-tapil shovqin-suron el-yurt oʻy-xayol er-xotin ota-bobo doʻst-dushman yer-suv uy-joy ish-kuch "
-    "kiyim-kechak oziq-ovqat ilm-fan baxt-saodat orzu-umid kuch-quvvat urf-odat xulq-atvor shart-sharoit "
-    "moddiy-maʼnaviy ijtimoiy-iqtisodiy ilmiy-amaliy ilmiy-tadqiqot oʻquv-uslubiy davlat-xususiy"
+    # people
+    "ota-ona ota-bobo ota-oʻgʻil ona-bola ona-qiz bobo-buvi aka-uka aka-singil opa-singil opa-uka togʻa-jiyan amaki-jiyan "
+    "er-xotin xotin-qiz oʻgʻil-qiz qiz-yigit yigit-qiz kelin-kuyov quda-anda bola-chaqa nabira-chevara avlod-ajdod "
+    "ajdod-avlod qarindosh-urugʻ qavm-qarindosh xesh-aqrabo urugʻ-aymoq qoʻni-qoʻshni yor-doʻst yor-birodar doʻst-yor "
+    "doʻst-birodar doʻst-dushman el-yurt el-xalq mehmon-izlom ustoz-shogird ustoz-murabbiy usta-shogird yosh-qari "
+    "yosh-yalang erkak-ayol ayol-erkak bolalar-oʻsmirlar talaba-yoshlar professor-oʻqituvchi trener-oʻqituvchi "
+    "general-mayor general-leytenant general-polkovnik al-xorazmiy al-buxoriy al-farobiy al-fargʻoniy "
+    # the house, food and things
+    "uy-joy hovli-joy turar-joy idish-tovoq qozon-tovoq kosa-tovoq qoshiq-sanchqi koʻrpa-toʻshak kiyim-kechak kiyim-bosh "
+    "ust-bosh usti-bosh asbob-uskuna asbob-anjom jihoz-anjom daftar-kitob daftar-qalam kitob-daftar qogʻoz-qalam "
+    "oltin-kumush oziq-ovqat nooziq-ovqat non-tuz non-choy osh-non osh-suv choy-non choy-qand qand-qurs goʻsht-yogʻ "
+    "goʻsht-sut sut-qatiq un-yogʻ yogʻ-moy sabzi-piyoz meva-cheva meva-sabzavot qovun-tarvuz don-dun don-dukkak "
+    "yem-xashak dori-darmon oʻq-dori qurol-yarogʻ qurol-aslaha bino-inshoot xom-ashyo uy-muzey uy-roʻzgʻor "
+    "muzey-qoʻriqxona kreslo-aravacha ip-kalava lak-boʻyoq xat-xabar shtrix-kod "
+    # nature and the body
+    "yer-suv yer-osmon osmon-yer yer-mulk suv-havo ob-havo atrof-muhit togʻ-tosh togʻ-kon bogʻ-rogʻ bogʻ-dala dala-dasht "
+    "choʻl-biyobon oʻt-oʻlan dov-daraxt gul-chechak qurt-qumursqa qoʻy-echki ot-ulov chang-toʻzon chang-gʻubor loy-balchiq "
+    "qum-shagʻal qum-tosh tosh-shagʻal qor-yomgʻir yomgʻir-qor sel-toshqin oy-yulduz "
+    "qoʻl-oyoq oyoq-qoʻl bosh-koʻz bosh-oyoq bosh-miya yurak-qon yurak-tomir qon-tomir qon-qarindosh koʻz-quloq "
+    "quloq-burun oʻpka-yurak asab-ruhiy nerv-mushak asab-mushak suyak-mushak suyak-boʻgʻim jigar-buyrak teri-tanosil "
+    "oshqozon-ichak daraxt-buta tuproq-iqlim "
+    # work and money
+    "ish-harakat ish-kuch hisob-kitob hisobvaraq-faktura mol-mulk mol-hol mol-qoʻy pul-mablagʻ narx-navo kirim-chiqim "
+    "daromad-xarajat daromad-buromad sarf-xarajat foyda-zarar zarar-foyda foyda-ziyon import-eksport eksport-import "
+    "oldi-sotdi oldi-berdi oldi-qochdi bordi-keldi bordi-boʻldi kirdi-chiqdi kasb-hunar kasb-kor chora-tadbir "
+    "tartib-intizom tartib-taomil tartib-qoida qonun-qoida huquq-majburiyat huquq-tartibot maqsad-vazifa "
+    "taklif-mulohaza arz-shikoyat savol-javob ogʻzaki-yozma yozuv-chizuv taʼlim-tarbiya maktab-internat maktab-gimnaziya "
+    "tajriba-sinov reja-jadval reja-grafik biznes-reja media-reja toʻlov-kontrakt toʻlov-shartnoma targʻibot-tashviqot "
+    "yoʻl-transport yoʻl-yoʻriq yoʻl-qurilish yigʻim-terim qoʻllab-quvvat asrab-avayla oʻrta-maxsus kredit-modul "
+    "seminar-trening master-klass press-klub press-reliz press-konferensiya fors-major talon-toroj jinoyat-protsessual "
+    "nazorat-kassa kripto-aktiv kripto-birja tovar-moddiy tovar-xom apparat-dasturiy fan-texnika "
+    "togʻ-metallurgiya kon-metallurgiya neft-gaz neft-kimyo gaz-kimyo gaz-kondensat kimyo-texnologiya temir-beton "
+    "paxta-toʻqimachilik gʻalla-paxta charm-poyabzal tikuv-trikotaj yuk-yoʻlovchi avtomobil-transport bank-moliya "
+    "kredit-moliya soliq-bojxona audit-konsalting sud-tergov sud-huquq sud-ekspert sud-tibbiy "
+    "davlat-xususiy "
+    # the mind and the heart
+    "ilm-fan ilm-maʼrifat ilm-hikmat bilim-koʻnikma aql-idrok aql-hush aql-farosat aql-zakovat ong-tafakkur fikr-mulohaza "
+    "fikr-xayol oʻy-xayol oʻy-fikr orzu-umid orzu-havas orzu-istak baxt-saodat baxt-iqbol shod-xurram "
+    "oʻyin-kulgi gʻam-tashvish gʻam-gʻussa gʻam-alam dard-alam dard-hasrat azob-uqubat jabr-zulm jabr-sitam mehr-oqibat "
+    "mehr-muhabbat mehr-shafqat mehr-muruvvat mehr-saxovat hurmat-ehtirom izzat-hurmat izzat-ikrom obroʻ-eʼtibor "
+    "qadr-qimmat shon-sharaf shon-shuhrat or-nomus odob-axloq xulq-atvor xulq-odob urf-odat rasm-rusum toʻy-hasham "
+    "toʻy-maʼraka toʻy-tomosha kuch-quvvat kuch-qudrat kuch-gʻayrat gʻayrat-shijoat xatti-harakat saʼy-harakat shart-sharoit "
+    "mazmun-mohiyat maʼno-mazmun maʼno-mohiyat sir-asror xavf-xatar shubha-gumon xato-kamchilik yutuq-kamchilik "
+    "gap-soʻz soʻz-gap bahs-munozara imo-ishora hiyla-nayrang shovqin-suron urush-janjal janjal-toʻpolon ahvol-ruhiya "
+    "hol-ahvol sihat-salomat ism-sharif ismi-sharif nom-nishon "
+    # what sort, how and when
+    "katta-kichik baland-past past-baland uzoq-yaqin issiq-sovuq achchiq-chuchuk yaxshi-yomon oson-qiyin ogʻir-yengil "
+    "boy-kambagʻal toʻgʻri-notoʻgʻri rost-yolgʻon yolgʻon-yashiq bor-yoʻq oz-koʻp ozmi-koʻp kam-koʻst past-past "
+    "tinch-omon tinch-totuv ahil-inoq ahil-totuv inoq-ahil eson-omon omon-eson sogʻ-salomat sogʻ-omon toza-ozoda "
+    "aniq-ravshan ochiq-oydin ochiq-oshkor yakka-yolgʻiz uzil-kesil uzuq-yuluq ola-bula egri-bugri qingʻir-qiyshiq rang-barang "
+    "turli-tuman qarama-qarshi mayda-chuyda chala-chulpa chala-yarim yarim-yorti pala-partish apil-tapil "
+    "shosha-pisha asta-sekin sekin-asta birin-ketin oldin-ketin oldinma-ketin kecha-kunduz kunduz-kecha kecha-bugun "
+    "bugun-erta erta-indin erta-kech kun-tun tun-kun qishin-yozin ora-sira onda-sonda unda-bunda ana-mana yon-atrof "
+    "qishloq-shahar shahar-qishloq koʻcha-koʻy xilma-xil biror-bir folklor-etnografik"
 )
 
 
@@ -196,6 +245,65 @@ def _pairs() -> dict:
 
 
 _PAIRS = _pairs()
+
+#: Classes of words: two of one class are a pair (``yanvar-`` / ``fevralda``,
+#: ``shimoli-`` / ``sharqiy``, ``oʻzbek-`` / ``rus``, ``uch-`` / ``toʻrtta``).
+CLASSES = tuple(tuple(names.split()) for names in (
+    "yanvar fevral mart aprel may iyun iyul avgust sentabr sentyabr oktabr oktyabr noyabr dekabr",
+    "dushanba seshanba chorshanba payshanba juma shanba yakshanba",
+    "bahor yoz kuz qish",
+    "shimol shimoli shimoliy janub janubi janubiy sharq sharqiy gʻarb gʻarbiy",
+    "bir ikki uch toʻrt besh olti yetti sakkiz toʻqqiz oʻn yigirma oʻttiz qirq ellik oltmish yetmish sakson toʻqson yuz ming",
+    "oq qora qizil yashil sariq koʻk",
+    "oʻzbek rus ingliz nemis fransuz ispan italyan arab fors turk moʻgʻul qozoq qirgʻiz tojik turkman qoraqalpoq tatar uygʻur "
+    "xitoy koreys yapon hind lotin yunon",
+))
+
+# The suffixes that a line may begin with after a hyphen that divides a word,
+# in latin_1995: those of a noun, one after another, and those of a verb. None
+# begins with a vowel, since a word is not divided before one.
+_NOUN_ENDS = (
+    "(?:lar(?:aro|cha)?)?(?:si|im|ing|imiz|ingiz|i|m|ng|miz|ngiz)?(?:ning|niki|ni|[gkq]a(?:cha)?|da(?:n|gi)?|dek|day)?"
+    "(?:man|san|miz|siz|dir)?(?:lar)?(?:mi|ki|chi|gina|mikan|mikin|yoq|oq)?"
+)
+_VERB_ENDS = (
+    "(?:ma)?(?:(?:di|sa)(?:m|ng|k|ngiz|lar)?"
+    "|(?:[gkq]an|[ay]?(?:digan|yotgan)|mas|moq|mog\u02bb|[iu]?sh|uv|[ou]?vchi)(?:li[kg])?" + _NOUN_ENDS
+    + "|moq(?:da|chi)(?:man|san|miz|siz|lar)?|yap(?:ti|man|san|miz|siz)?(?:lar)?|yoti[br]"
+    "|sin(?:lar)?|i?b|ng(?:iz|lar)?|[gkq]a(?:ch|ni|li)|[gkq]un(?:cha|ga(?:cha)?|icha|iga)|gudek|gin"
+    "|(?:a|y)(?:di(?:lar)?|man|san|miz|siz|lik)?|(?:a|i)?r(?:lar)?|may(?:di|man|san|miz|siz)?(?:lar)?)(?:mi|ki|chi)?"
+)
+#: One or more suffixes, whole: ``ilmiy-`` / ``lik``, ``kelish-`` / ``tirish``.
+_SUFFIXES_RE = re.compile(
+    "(?:roq|(?:li|siz|dor|dosh|simon|chi|cha|viy|[gkq]i)?(?:li[kgq]\u02bb?)?" + _NOUN_ENDS + ")"
+    "|(?:l(?:a(?:n|sh|t)?|o)|tir|dir|[gkq]az|[gkq]iz|sat)(?:tir|il|in|ish|t)*" + _VERB_ENDS
+    + "|(?:man|san|miz|siz|di|digan)(?:lar)?|kin|kan|lab|(?:ma|lama|siya|ta|don|tali[kg]|tirma|tirgich|movchili[kg])" + _NOUN_ENDS
+    + "|(?:li)?ligicha|" + _VERB_ENDS
+)
+# Those that only follow a vowel (oʻqi-tilgan, chiqa-rish, texnologi-yalar), and
+# the last letter of a word before its suffixes (hujjatla-rini).
+_SUFFIXES_AFTER_VOWEL_RE = re.compile(
+    "(?:t|r|l|n|sh)(?:tir|il|in|ish|t)*" + _VERB_ENDS + "|ya(?:t|viy)?" + _NOUN_ENDS
+    + "|(?:sh|ch|g\u02bb|[^aeiou])i(?:m|ng|miz|ngiz)?(?:ning|ni|ga|da(?:n|gi)?|siz|dir)?"
+)
+# The second parts of compounds that are written together: mehmonxona,
+# huquqshunos, savdogar.
+_SECOND_PARTS_RE = re.compile(
+    "(?:xona|noma|shunos|go\u02bby|boz|do\u02bbz|kash|paz|soz|parvar|parast|furush|kor|gar|gir|bon|dor|zor|baxsh|bop|poya|navis"
+    "|xo\u02bbr|iston|obod|tepa|goh|saroy|qoq|bardosh|buzar|vara(?:q|g\u02bb)|meyster|oldi|langar|tejam|sevar|rang|mijoz|sifat|talab|tushdi).*"
+)
+# Adjectives in -iy of five letters or fewer that begin no longer word.
+_SHORT_ADJECTIVES = frozenset("ilmiy diniy ruhiy asliy aqliy".split())
+# Halves of a word that end as a first word does: xomashyo, osoyishtalik.
+_NOT_FIRST = frozenset("xomash osoyish strik konflik videofik polik".split())
+# Words that stand first in many pairs, and in a word of its own only before a
+# suffix or a second part: oʻquv-metodik, but oʻquvchi; savdo-sotiq, but savdogar.
+FIRST_WORDS = frozenset(
+    "agrar axborot o\u02bbquv savdo moliya sanoat qurilish loyiha arxitektura konsert transport normativ kommunal tijorat "
+    "veb energetika yoqilg\u02bbi".split()
+)
+_VERBAL_NOUN_RE = re.compile(".{2,}[ia]sh(?:" + _NOUN_ENDS + ")")
+_IK_IY_RE = re.compile(".{3,}(?:i[ky]|ig)(?:li[kg])?(?:" + _NOUN_ENDS + ")")
 
 _VERB = "di(?:m|ng|k|ngiz|lar)|(?:[^aeious\u02bb]|.ma)sa(?:m|ng|k|ngiz|lar)?|yapti(?:lar)?"
 _PAST = f"(?:[^aeioud]|.a)di|(?:o\u02bbq|to\u02bbq|tan)idi|{_VERB}"
@@ -225,11 +333,20 @@ NOT_VERBS = (
 _NOT_VERB_RE = re.compile(NOT_VERBS)
 # Halves of a word, not words that are written twice: marmar, zilzila, tantana.
 _NOT_TWICE = frozenset("mar bar kus pur qich shar tan vas zil".split())
+# Words of one or two letters that are written twice: ich-ichidan, uy-uyiga.
+_TWICE = frozenset("o\u02bbz oz uy ich".split())
+# Words and parts of words that the next is written together with, besides
+# _PREFIXES: umummilliy, televideniye.
+_FIRST_PARTS = frozenset(
+    "umum butun tele teleradio inter multi milli poli para anti texno tetra xush aero avia amino angio dermato fito immuno "
+    "info kardio kiber post serebro surdo ultra g\u02bbayri yig\u02bbma qora yakka plast kimyo agrokimyo".split()
+)
 # The intensive of an adjective, with a hyphen for the end of its line: qop-qora,
 # yam-yashil; not qopqoq.
 _INTENSIVE_RE = re.compile("(?!qop-qo(?:q|g\u02bb))(?:((?:sh|ch|g\u02bb|[^aeiou\u02bb])?(?:o\u02bb|[aeiou]))p{1,2}a?-\\1|yam-ya|kum-ku).*")
-# Two adjectives with one ending: siyosiy-huquqiy, inglizcha-oʻzbekcha.
-_ALIKE_RE = re.compile(".{3,}(iy|cha)-.{3,}\\1(?:lar|lik|ga|da|dan|ni|ning)*")
+# Two words with one ending: siyosiy-huquqiy, inglizcha-oʻzbekcha, kelgan-ketgan,
+# ertami-kechmi, yigʻib-terib.
+_ALIKE_RE = re.compile(".{3,}(iy|cha)-.{3,}\\1(?:lar|lik|ga|da|dan|ni|ning)*|.{2,}(gan|mi|ib)-.{2,}\\2(?:lar|ga|da|dagi|dan|ni|ning)*")
 # What follows a hyphen that stands for the end of the next word: ilmiy- va
 # oʻquv jarayoni.
 _AFTER_HANGING = frozenset(("va", "yoki", "hamda"))
@@ -300,10 +417,13 @@ def mend(text: str, *, lines: bool = False, words=None) -> str:
     :class:`~akademtranslit.WordList`, a function that takes a word and is true
     for one that it knows, or anything with ``in``. It is asked about a word in
     lowercase with the marks of the library, as the text writes it and then in
-    ``latin_1995``. With it, words divided within a line are joined too.
+    ``latin_1995``. With it, words divided within a line are joined too, and at
+    the end of a line two words that it knows are a pair.
 
     >>> mend("Bu tad- qiqot yangi.", words=WordList(["tadqiqot"]))
     'Bu tadqiqot yangi.'
+    >>> mend("qarz-\\nhavola", words={"qarz", "havola"})
+    'qarz-havola'
 
     :raises TypeError: ``text`` is not a ``str``, or ``words`` cannot be asked.
     """
@@ -943,15 +1063,25 @@ def _stays(left: str, right: str, piece: str, known) -> int:
     """What the hyphen between ``left`` and ``right`` is. ``piece`` is what of
     ``right`` is on the next line."""
     a, b = _latin(left), _latin(right)
-    one_word = known is not None and known(left + right)
-    letters = len(_DIGRAPH_RE.sub("-", a))
+    one_word = False
+    if known is not None:
+        one_word, two_words = known(left + right), known(f"{left}-{right}")
+        if one_word and two_words:  # The list has both and says nothing.
+            one_word, known = False, None
+        elif two_words:
+            return STAYS
+    letters = _letters(a)
     if _hangs(left, a, b) and not one_word:
         return LEAVE
     if a in _PAIRS and b.startswith(_PAIRS[a]):
         return STAYS
-    if b.startswith(a) and (letters > 2 and a not in _NOT_TWICE or a == "o\u02bbz" or a == b and a in ("oz", "uy")):
+    if b.startswith(a) and (letters > 2 and a not in _NOT_TWICE or a in _TWICE):
         return STAYS
-    if a.endswith("ma") and len(a) > 4 and b.startswith(a[:-2]):  # yuzma-yuz
+    if not one_word and _pair_by_rule(a, b):
+        return STAYS
+    if a.endswith("ma") and len(a) > 3 and b.startswith(a[:-2]):  # yuzma-yuz
+        return STAYS
+    if a.endswith("dan") and len(a) > 4 and b.startswith(a[:-3]) or a == "o\u02bbzini" and b == "o\u02bbzi":  # kundan-kunga
         return STAYS
     if piece[0] != piece[0].lower():
         if len(left) > 1 and _capitals(left) and _capitals(right):
@@ -972,9 +1102,58 @@ def _stays(left: str, right: str, piece: str, known) -> int:
         return DIVISION
     if _ALIKE_RE.fullmatch(f"{a}-{b}") or _INTENSIVE_RE.fullmatch(f"{a}-{b}"):
         return STAYS
-    if known is not None and known(left) and known(right):
+    if known is not None and _known_pair(a, b) and known(left) and known(right):
         return STAYS
     return DIVISION
+
+
+def _letters(word: str) -> int:
+    """How many letters ``word``, in ``latin_1995``, has: ``sh`` is one."""
+    return len(_DIGRAPH_RE.sub("-", word))
+
+
+def _is_a_part(a: str, b: str) -> bool:
+    """``b``, what is after a hyphen, is the end of the word that ``a`` begins
+    and no word of a pair: suffixes, or the second part of a compound."""
+    return (
+        _SUFFIXES_RE.fullmatch(b) is not None or _SECOND_PARTS_RE.fullmatch(b) is not None
+        or a[-1] in _VOWEL_LETTERS and _SUFFIXES_AFTER_VOWEL_RE.fullmatch(b) is not None
+    )
+
+
+def _known_pair(a: str, b: str) -> bool:
+    """Two words that ``words`` knows, and it does not know them as one, are a
+    pair. A list has ``si``, ``dan`` and ``gan`` too, which are suffixes here
+    (``maqola-`` / ``si``), and may lack a word: short halves (``ol-`` /
+    ``din``) say nothing, nor does a part that is written together with any word
+    (``umum-`` / ``milliy``)."""
+    if min(_letters(a), _letters(b)) < 4 or _letters(a) + _letters(b) < 9:
+        return False
+    if a[-1] in _VOWEL_LETTERS and b[0] in _VOWEL_LETTERS:  # insho-ot
+        return False
+    return not (_is_a_part(a, b) or a in _PREFIXES or a in _FIRST_PARTS)
+
+
+def _pair_by_rule(a: str, b: str) -> bool:
+    """``a`` and ``b`` are a pair by what they are: two words of one class
+    (:data:`CLASSES`); a whole word by its suffix (``-iy``, ``-ik``, ``-lik``,
+    ``-chi``, ``-iya``, ``-ish``) or by :data:`FIRST_WORDS`, and what is no
+    suffix; two nouns of actions (``olish-`` / ``sotish``)."""
+    for names in CLASSES:
+        if a in names and b.startswith(names):
+            return True
+    if a in _NOT_FIRST or _is_a_part(a, b):
+        return False
+    letters, after = _letters(a), _letters(b)
+    if a in _SHORT_ADJECTIVES or a in FIRST_WORDS or letters > 5 and a.endswith(("iy", "lik")):
+        return after > 2
+    if letters > 5 and a.endswith("chi") or letters > 6 and a.endswith("iya"):
+        return after > 3
+    if a.endswith("ik"):
+        return letters > 4 and (after > 4 or _IK_IY_RE.fullmatch(b) is not None)
+    if a.endswith(("ish", "ash")):
+        return letters > 4 and after > 4 or letters > 3 and _VERBAL_NOUN_RE.fullmatch(b) is not None
+    return False
 
 
 def _hangs(left: str, a: str, b: str) -> bool:

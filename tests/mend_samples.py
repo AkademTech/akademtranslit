@@ -18,6 +18,19 @@ def damaged() -> list:
     return [tuple(cell.replace("\\n", "\n") for cell in row.split("\t")) for row in rows if row]
 
 
+def pairs() -> list:
+    """The rows of juftlar.tsv: (a word at the end of a line, what it is, the group)."""
+    rows = (FOLDER / "juftlar.tsv").read_text(encoding="utf-8").split("\n")[1:]
+    return [tuple(cell.replace("\\n", "\n") for cell in row.split("\t")) for row in rows if row]
+
+
+def with_known() -> list:
+    """The rows of sozlar.tsv: (a word at the end of a line, what ``words`` knows, what it is)."""
+    rows = (FOLDER / "sozlar.tsv").read_text(encoding="utf-8").split("\n")[1:]
+    cells = [row.replace("\\n", "\n").split("\t") for row in rows if row]
+    return [(text, frozenset(words.split()), right) for text, words, right in cells]
+
+
 def untouched() -> list:
     """The lines of tegilmasin.txt."""
     return [line for line in (FOLDER / "tegilmasin.txt").read_text(encoding="utf-8").split("\n") if line]
@@ -94,6 +107,23 @@ BREAKS = [
     ("aytdi-|ku", "aytdi-ku"), ("kitob-|ku", "kitob-ku"), ("keldi-|da", "keldi-da"), ("boʻlsa-|da", "boʻlsa-da"),
     ("keldi-|chi", "keldi-chi"), ("kel-|chi", "kel-chi"), ("boring-|chi", "boring-chi"), ("keldi-|yu", "keldi-yu"),
     ("keldi-|u", "keldi-u"), ("kelgan-|a", "kelgan-a"), ("keldi-|ya", "keldi-ya"), ("келди-|да", "келди-да"),
+    # two words of one class, and one of them with a suffix (0.18.0)
+    ("yanvar-|fevralda", "yanvar-fevralda"), ("iyul-|dagi", "iyuldagi"), ("shimoli-|sharqiy", "shimoli-sharqiy"),
+    ("oʻzbek-|ingliz", "oʻzbek-ingliz"), ("oʻzbek-|chaga", "oʻzbekchaga"), ("ikki-|uchta", "ikki-uchta"), ("oq-|qora", "oq-qora"),
+    ("oltin-|chi", "oltinchi"), ("сентябрь-|октябрда", "сентябрь-октябрда"),
+    # a word that is whole by its suffix, and a suffix after it
+    ("tibbiy-|biologik", "tibbiy-biologik"), ("moddiy-|texnika", "moddiy-texnika"), ("rasmiy-|lashtirilayotgan", "rasmiylashtirilayotgan"),
+    ("milliy-|ligi", "milliyligi"), ("fizik-|kimyoviy", "fizik-kimyoviy"), ("texnik-|larga", "texniklarga"), ("polik-|linika", "poliklinika"),
+    ("oʻquvchi-|yoshlar", "oʻquvchi-yoshlar"), ("ishchi-|larning", "ishchilarning"), ("sanitariya-|gigiyena", "sanitariya-gigiyena"),
+    ("muhandislik-|qurilish", "muhandislik-qurilish"), ("oʻquv-|metodik", "oʻquv-metodik"), ("oʻquv-|chilar", "oʻquvchilar"),
+    ("savdo-|sotiqda", "savdo-sotiqda"), ("savdo-|garlar", "savdogarlar"), ("xomash-|yosi", "xomashyosi"), ("тиббий-|биологик", "тиббий-биологик"),
+    # two nouns of actions, and one word
+    ("olish-|sotishni", "olish-sotishni"), ("borish-|kelish", "borish-kelish"), ("kelish-|tirish", "kelishtirish"),
+    ("almash-|tirilgan", "almashtirilgan"), ("olish-|ning", "olishning"), ("yopish-|qoq", "yopishqoq"),
+    # one ending, one beginning
+    ("kelgan-|ketganlar", "kelgan-ketganlar"), ("ertami-|kechmi", "ertami-kechmi"), ("yigʻib-|terib", "yigʻib-terib"),
+    ("kundan-|kunga", "kundan-kunga"), ("toʻgʻridan-|toʻgʻri", "toʻgʻridan-toʻgʻri"), ("ich-|ichidan", "ich-ichidan"), ("oʻzini-|oʻzi", "oʻzini-oʻzi"),
+    ("qon-|tomirlarning", "qon-tomirlarning"), ("ustun-|dan", "ustundan"),
     # nouns that end as a verb does
     ("bandi-|da", "bandida"), ("oldi-|da", "oldida"), ("hududi-|da", "hududida"), ("farzandi-|da", "farzandida"), ("stipendi-|ya", "stipendiya"),
     # numbers and capitals
@@ -104,7 +134,7 @@ BREAKS = [
     # left alone: no place to divide a word, or no telling
     ("kit-|ob", "kit-|ob"), ("il-|mdan", "il-|mdan"), ("san-|ʼat", "san-|ʼat"), ("mas-|ʼul", "mas-|ʼul"), ("дар-|ё", "дар-|ё"),
     ("kitob-|yu", "kitob-|yu"), ("yaxshi-|yu", "yaxshi-|yu"), ("kitob-|u", "kitob-|u"), ("mudofa-|a", "mudofa-|a"), ("a-|ka", "a-|ka"),
-    ("oʻzbek-|ingliz", "oʻzbek-|ingliz"), ("RESPUBLI-|KASI", "RESPUBLI-|KASI"), ("AQSH-|da", "AQSH-|da"), ("A-|vitamin", "A-|vitamin"),
+    ("RESPUBLI-|KASI", "RESPUBLI-|KASI"), ("AQSH-|da", "AQSH-|da"), ("A-|vitamin", "A-|vitamin"),
     ("ilmiy-|va oʻquv", "ilmiy-|va oʻquv"), ("Mikro-|va makro", "Mikro-|va makro"), ("ish-|yoki", "ish-|yoki"),
     ("kitob -|yaxshi", "kitob -|yaxshi"), ("5-|a) band", "5-|a) band"), ("web-|sayt", "web-|sayt"), ("ХХ-|аср", "ХХ-|аср"),
     ("https://aka-|uz", "https://aka-|uz"), ("info-|yaxshi@mail.uz", "info-|yaxshi@mail.uz"), ("won-|derful", "won-|derful"),
@@ -142,7 +172,8 @@ LINES = [
 ]
 
 #: What ``words`` knows in WITH_WORDS.
-WORDS = ("tadqiqot", "kitob", "daftar", "oʻzbek", "ingliz", "boshqa", "bosh", "qa", "maktabda", "ota", "ona", "avto", "yangi", "sanʼat", "kitobi", "dagi")
+WORDS = ("tadqiqot", "kitob", "daftar", "oʻzbek", "ingliz", "boshqa", "bosh", "qa", "maktabda", "ota", "ona", "avto", "yangi", "sanʼat", "kitobi", "dagi",
+         "da", "xona", "yer", "dunyo-qarash", "ishchan", "ish-chan", "ilgʻor", "yosh")
 # With words: (the text, what it becomes).
 WITH_WORDS = [
     ("tad- qiqot", "tadqiqot"), ("Tad- qiqot", "Tadqiqot"), ("mak- tabda", "maktabda"), ("mak-\ntab- da", "maktabda"),
@@ -150,6 +181,11 @@ WITH_WORDS = [
     ("Avgust- sentabr", "Avgust- sentabr"), ("kitob- daftar", "kitob- daftar"), ("ota- ona", "ota- ona"), ("Ilmiy- va oʻquv", "Ilmiy- va oʻquv"),
     ("kitob-\ndaftar", "kitob-daftar"), ("oʻzbek-\ningliz", "oʻzbek-ingliz"), ("Avto ‘yangi narxda", "Avto ‘yangi narxda"),
     ("kitobi ’dagi", "kitobi ’dagi"), ("sanʼ- at", "sanʼat"), ("2020- yil", "2020- yil"),
+    # what they know is no pair when the second is a suffix, a second part, or
+    # the halves are short (0.18.0)
+    ("kitob-\nda", "kitobda"), ("daftar-\nxona", "daftarxona"), ("ona-\nyer", "onayer"),
+    # they know the pair itself, or both spellings
+    ("dunyo-\nqarash", "dunyo-qarash"), ("ish-\nchan", "ishchan"), ("ilgʻor-\nyosh", "ilgʻoryosh"),
 ]
 
 

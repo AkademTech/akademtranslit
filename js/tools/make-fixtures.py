@@ -1124,7 +1124,7 @@ def mend_texts() -> list:
     """The texts of tests/mend_samples.py and of evaluation/mend-2026-12, each
     also in Cyrillic, and random ones (0.18.0)."""
     samples = mend_samples
-    given = [text for text, _, _ in samples.damaged()] + samples.untouched() + samples.KEPT
+    given = [text for text, _, _ in samples.damaged() + samples.pairs() + samples.with_known()] + samples.untouched() + samples.KEPT
     given += [text for text, _ in samples.MARKS + samples.CHARACTERS + samples.at_lines() + samples.LINES + samples.WITH_WORDS]
     given += [lib.convert(text, "latin_1995", "cyrillic") for text in given]
     return list(dict.fromkeys(given + samples.random_texts(900, seed=1800)))
@@ -1132,9 +1132,11 @@ def mend_texts() -> list:
 
 #: The closed classes of akademtranslit.mend that the port has too, and those
 #: of its patterns that are made of words.
-MEND_LISTS = ("AFTER_HANGING", "AFTER_LETTERS", "ALSO_WORDS", "BEFORE_TUTUQ", "BEFORE_VA", "CLOSINGS", "ENDS_IN_TUTUQ", "GREETINGS",
-              "IMPERATIVES", "NAMES_LETTERS", "NOT_TWICE", "NOT_VERBS", "PAIRS", "PREFIXES", "VERBS_BEFORE")
-MEND_PATTERNS = ("AFTER_WORDS", "ALIKE", "BEFORE_O", "ENDS_IN_G", "INTENSIVE", "SURNAME")
+MEND_LISTS = ("AFTER_HANGING", "AFTER_LETTERS", "ALSO_WORDS", "BEFORE_TUTUQ", "BEFORE_VA", "CLASSES", "CLOSINGS", "ENDS_IN_TUTUQ",
+              "FIRST_PARTS", "FIRST_WORDS", "GREETINGS", "IMPERATIVES", "NAMES_LETTERS", "NOT_FIRST", "NOT_TWICE", "NOT_VERBS",
+              "PAIRS", "PREFIXES", "SHORT_ADJECTIVES", "TWICE", "VERBS_BEFORE")
+MEND_PATTERNS = ("AFTER_WORDS", "ALIKE", "BEFORE_O", "ENDS_IN_G", "IK_IY", "INTENSIVE", "SECOND_PARTS", "SUFFIXES",
+                 "SUFFIXES_AFTER_VOWEL", "SURNAME", "VERBAL_NOUN")
 
 
 def mend_cases(given: list) -> dict:
