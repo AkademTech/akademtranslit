@@ -30,8 +30,9 @@ inputs. A library with ``convert_detailed`` (0.8.0 on) also gets
 (``convert_detailed(text, target=...)`` in short, :func:`detailed`), still
 schema 2. A library whose ``convert`` takes ``dates`` (0.9.0 on) also gets
 ``convert_nodates_to_*`` (``convert(text, target=..., dates=False)``), one
-with ``convert_name`` (0.12.0 on) ``convert_name_to_*``, and one with
-``hyphenate`` (0.13.0 on) ``hyphenate`` (``hyphenate(text, "|")``).
+with ``convert_name`` (0.12.0 on) ``convert_name_to_*``, one with
+``hyphenate`` (0.13.0 on) ``hyphenate`` (``hyphenate(text, "|")``), and one
+with ``mend`` (0.18.0 on) ``mend`` (``mend(text)``).
 Any other library gets schema 1 with
 the fields it always had, so ``--src`` with an older release's ``src/``
 rewrites that release's file byte for byte when an input is added.
@@ -182,6 +183,9 @@ def fields() -> dict:
         if hasattr(lib, "hyphenate"):
             # 0.13.0: with a mark that shows.
             out["hyphenate"] = lambda text: lib.hyphenate(text, "|")
+        if hasattr(lib, "mend_detailed"):
+            # 0.18.0: the text put together again, as one copied from a PDF.
+            out["mend"] = lib.mend
     return out
 
 

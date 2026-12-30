@@ -1,5 +1,6 @@
-// The JavaScript examples in README.md run, and give what the README says they
-// give, as tests/test_readme.py runs the Python ones with doctest.
+// The JavaScript examples in README.md and docs/mend.md (0.18.0) run, and give
+// what the page says they give, as tests/test_readme.py runs the Python ones
+// with doctest.
 //
 // An example is one line of a ```js block: `name(arguments); // result`, where
 // the arguments and the result are JSON. Any other line of such a block, other
@@ -10,15 +11,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import * as lib from "../src/index.js";
+import * as main from "../src/index.js";
+import { mend } from "../src/mend.js";
 
-const README = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
-const BLOCKS = [...README.matchAll(/^```js\n([\s\S]*?)^```$/gmu)].map((match) => match[1]);
+const lib = { ...main, mend };
 const EXAMPLE = /^(\w+)\((.*)\); \/\/ (.+)$/u;
 
-test("README.md: the JavaScript examples", () => {
+const examples = (path, least) => {
+  const page = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  const blocks = [...page.matchAll(/^```js\n([\s\S]*?)^```$/gmu)].map((match) => match[1]);
   let checked = 0;
-  for (const block of BLOCKS) {
+  for (const block of blocks) {
     for (const line of block.split("\n")) {
       if (line === "" || line.startsWith("import ") || line.startsWith("//")) continue;
       const match = EXAMPLE.exec(line);
@@ -29,5 +32,9 @@ test("README.md: the JavaScript examples", () => {
       checked += 1;
     }
   }
-  assert.ok(BLOCKS.length >= 1 && checked >= 6, `${BLOCKS.length} blocks, ${checked} examples`);
-});
+  assert.ok(blocks.length >= 1 && checked >= least, `${blocks.length} blocks, ${checked} examples`);
+};
+
+test("README.md: the JavaScript examples", () => examples("README.md", 7));
+
+test("docs/mend.md: the JavaScript examples", () => examples("docs/mend.md", 2));

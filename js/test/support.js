@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import * as lib from "../src/index.js";
 import { CODES } from "../src/checks.js";
 import { lexicon } from "../src/lexicon.js";
+import { mend } from "../src/mend.js";
 
 export const GOLDEN_DIR = new URL("../../golden/", import.meta.url);
 export const FIXTURES_DIR = new URL("./fixtures/", import.meta.url);
@@ -72,6 +73,7 @@ export const FIELDS = {
   ...Object.fromEntries(ORTHOGRAPHIES.map((t) => [`convert_name_to_${t}`, (text) => lib.convertName(text, "auto", t)])),
   // 0.13.0: with a mark that shows.
   hyphenate: (text) => lib.hyphenate(text, "|"),
+  mend: (text) => mend(text), // 0.18.0, a module of its own
 };
 
 /**

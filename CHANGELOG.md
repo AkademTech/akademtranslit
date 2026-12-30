@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.18.0 — 2026-12-30
+
+`mend` puts a text copied from a PDF together again, before it is converted: `bo ‘yicha` →
+`boʻyicha`, and a word cut at the end of a line. `convert_document(..., mend=True)` does so in
+a document. The words in the formulas of Word and PowerPoint are converted. Terms typed with
+`s` for the `z` of `-oz` and `-oza` are written right in Cyrillic: `glukosa` → `глюкоза`.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.13`. Only the conversion from Latin to Cyrillic
+changes, in the terms below. Cyrillic to Latin and the key of `normalize` do not change.
+
+### Added
+
+- **`mend(text, *, lines=False, words=None)` and `mend_detailed`**, which gives a `Mended` record
+  (`start`, `end`, `old`, `new`, `kind`) for each change. They mend a mark apart from its letter
+  (`O ‘zbekiston`, `o‘ rganish`, `ma ’lumot`, `ма ълумот`), a word divided at the end of a line
+  (`masa-` / `lani`; the hyphen of `kecha-kunduz`, `2020-yil` and `keldi-ku` stays), the glyphs
+  for two letters (`ﬁ`) and characters that do not show. `lines=True` joins the lines of a
+  paragraph; with `words`, your list of words, a word divided within a line is joined too.
+  When in doubt the text stays, a whole text comes back byte for byte, and no letter is lost.
+  See [docs/mend.md](docs/mend.md), also for what is left as it is.
+- **`convert_document(..., mend=True)`** mends each paragraph and then converts it, over runs of
+  any format and over the line breaks inside a paragraph. The report has `mended`, the number of
+  places. It is off unless you ask for it.
+- On the command line, `akademtranslit mend [--lines] [--words LIST]` and `document --mend`.
+- In JavaScript, `mend` and `mendDetailed` in a module of their own, `akademtranslit/mend`
+  (40 KB, 13 KB compressed), and `options.mend` of `convertDocument`, which loads that module
+  with `import()`. The main module does not load it, and is as large as in 0.17.1.
+- **51 stems of terms with `s` for `z`** (`evaluation/misspellings-2026-12/`): `stenos` →
+  `стеноз` (was `стенос`), `trombos` → `тромбоз`, `laktosa` → `лактоза`, `basa` → `база`.
+  There is no rule: `asos`, `ixlos`, `kosmos` and `trombosit` have an `s` of their own and stay.
+  `oz.tsv` there has 97 words to check it with. The table has 2,011 stems (1,960 before).
+- `stems` and `is_form` read `-ki` after an imperative: `aytingki`, `bilingizki`.
+- `evaluation/mend-2026-12/`: 66 damaged sentences and 37 that only look damaged.
+
+### Changed
+
+- **The words in the formulas of a DOCX and a PPTX are converted,** and those in the shapes of
+  an XLSX: `масса`, `агар x>0 бўлса`. A formula stayed whole before. A variable, a function, a
+  product (`mgh`) and an index of up to three letters stay, and so does any word of one or
+  two letters, `ва` too. The words count in `words` and `changed` of the report. The formulas
+  of cells, of ODF and of HTML (MathML) are as before.
+
+### Golden
+
+- **Golden diff 0.17.1 → 0.18.0, of 1441 inputs: 0.** None of the inputs has one of the
+  changed terms. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added. The file has one field
+  more, `mend`: it changes 2 of the inputs, which have a character that does not show.
+
 ## 0.17.1 — 2026-12-27
 
 Loanwords typed with `s` for `z` are written right in Cyrillic: `deposit` → `депозит`,

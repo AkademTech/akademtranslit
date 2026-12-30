@@ -51,6 +51,8 @@ This library does separate jobs, and keeping them separate is the point:
   with the rest of the file as it is.
 - **Words** — the word of a list that a form belongs to (`stems`), and where a
   word may be divided at the end of a line (`syllables`, `hyphenate`).
+- **Mending** (`mend`) — a text copied from a PDF put together again, before it
+  is converted: `bo ‘yicha`, and a word cut at the end of a line.
 
 ## Install
 
@@ -820,6 +822,41 @@ the stress mark of dictionaries. Both are off by default:
 Run it before `normalize` on such text: `normalize` reads a soft hyphen as a
 space, so `text` above gives the key `tosh kent`.
 
+### Mend a text copied from a PDF
+
+What is copied from a PDF has marks apart from their letters and words cut at the
+end of a line, and `convert` converts it as it is. `mend` (0.18.0) puts it together
+first:
+
+```python
+>>> from akademtranslit import mend, mend_detailed, to_cyrillic
+>>> text = "O ‘zbekiston bo ‘yicha ma ’lumot"
+>>> mend(text)
+'Oʻzbekiston boʻyicha maʼlumot'
+>>> to_cyrillic(text), to_cyrillic(mend(text))
+('О ‘збекистон бо ‘йича ма ’лумот', 'Ўзбекистон бўйича маълумот')
+>>> mend("Suv kecha-\nkunduz oqdi, ish-\nlar bitdi.")
+'Suv kecha-kunduz oqdi, ishlar bitdi.'
+>>> mend_detailed("bo ‘yicha")
+[Mended(start=1, end=4, old='o ‘', new='oʻ', kind='mark')]
+
+```
+
+When in doubt it leaves the text as it is, and a text that is whole comes back
+unchanged. `lines=True` joins the lines of a paragraph, too. `words` takes your list of
+words, for the places where the letters do not tell: with one, `tad- qiqot` within a line
+is `tadqiqot`. For a document it is `convert_document(data, mend=True)`.
+[docs/mend.md](docs/mend.md) has all of it: the kinds of damage, what it leaves, and two
+readings that may be wrong.
+
+In JavaScript it is a module of its own:
+
+```js
+import { mend } from "./akademtranslit/js/src/mend.js";
+
+mend("O ‘zbekiston bo ‘yicha ma ’lumot"); // "Oʻzbekiston boʻyicha maʼlumot"
+```
+
 ### Detect what you were handed
 
 ```python
@@ -1040,6 +1077,11 @@ is `True`, since the abstract and the references of a paper are often in
 English. On the command line it is `akademtranslit document IN OUT` (see
 "Command line").
 
+`mend=True` (0.18.0) mends each paragraph before it is converted, for a document made
+from a PDF (see "Mend a text copied from a PDF"): the marks, and the words that a line
+break inside a paragraph divides. `result.report` then has `mended`, the number of
+places. A word divided between two paragraphs is not put together.
+
 A word processor cuts a word into pieces wherever its format changes
 (`Тош` in bold, `кент` not), so a paragraph is converted whole and each word
 is given back to the pieces it came from. What changes in the XML is the
@@ -1056,6 +1098,7 @@ keeps its compressed bytes. The tests check it on every sample.
 | EPUB, HTML | the text of the pages, and the values that are read out or shown; the contents, the title and the description of the book (see "Books and web pages" below) |
 | SRT, WebVTT, PO, JSON | the text of the subtitles, the translations, the values (see "Subtitles and translations" below) |
 | ODT, ODP | every paragraph and heading, with those of headers, footers, notes, comments and tables, but not the prompts of the placeholders in the masters of an ODP (since 0.12.0): the frames and shapes there with a class such as `title` or `outline`, while the text of a header, a footer, a date and a page number is converted |
+| DOCX, PPTX, and the shapes of an XLSX | the words in formulas (0.18.0): `масса`, `агар x>0 бўлса`; see "Formulas" below |
 | all but EPUB and the text files | the title, the subject, the description and the keywords of the document; the alternative text of pictures; the title and the description of tables; the script of the language tags of Uzbek (`uz-Cyrl-UZ` ↔ `uz-Latn-UZ`) |
 
 **Not converted:**
@@ -1064,7 +1107,8 @@ keeps its compressed bytes. The tests check it on every sample.
   the fields of a date, a page number, a person, a file name or a merged
   value (those of a link, a table of contents or a reference to a place in
   the document are converted);
-- formulas; the names of authors, styles, bookmarks and files; `customXml`;
+- the variables and functions of formulas, and all of a formula in ODF and HTML
+  (MathML); the names of authors, styles, bookmarks and files; `customXml`;
 - the files in a document, the charts of ODT and ODP among them; but the
   workbook of a chart in a DOCX or PPTX is converted with the chart (since
   0.12.0), so that it does not go back to the old text when its data is
@@ -1120,6 +1164,23 @@ takes 1.2 to 2.7 s (Python 3.12, Apple Silicon).
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).
+
+#### Formulas
+
+A formula of Word or PowerPoint has words beside its variables, and since 0.18.0 the
+words are converted. The letters tell which is which, and when they do not, the text
+stays:
+
+| Converted | Stays |
+| --- | --- |
+| a word of three letters or more: `агар`, `бўлса`, `масса`; `sh` and `ch` count as one letter | one letter or two, a word such as `ва` too |
+| in an index, one of four or more | an index of three letters or fewer |
+| an abbreviation in capitals such as `ЯИМ` and `ҚҚС` | capitals that may be points, `АВС`, and other capitals of three or four letters from A–F and K–T, `SON` |
+| | functions, with their arguments: `sin`, `tgx`; products and units: `mgh`, `abh` |
+
+A formula is read on its own, and not with the paragraph around it. Its words count in
+`words` and `changed`, not in `paragraphs`. `mend=True` does not mend it, and
+`document_texts` and `replace_in_document` leave it out.
 
 #### Workbooks
 
@@ -1876,8 +1937,9 @@ akademtranslit validate  [FILE] --orthography SCRIPT [--codes CODES] [--ignore C
 akademtranslit report    [FILE] [--no-protect] [--json]
 akademtranslit normalize [FILE]
 akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
+akademtranslit mend      [FILE] [--lines] [--words LIST]
 akademtranslit document  IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
-                         [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
+                         [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--mend] [--force]
 akademtranslit texts     IN [--json]
 ```
 
@@ -1909,12 +1971,14 @@ come out as they went in, and no file is written. `SCRIPT` is `cyrillic`,
 - `normalize` writes the search key (`normalize`) of each line.
 - `hyphenate` (0.13.0) writes the text with soft hyphens where its words may be
   divided, or with `--mark TEXT` there: `--mark -` shows the places.
+- `mend` (0.18.0) writes `mend` of the text: `--lines` is `lines=True`, and `--words LIST`
+  a file with your list of words, one in a line.
 - `document` (0.11.0) converts the document `IN`, a DOCX, PPTX, XLSX, ODT,
   ODP, ODS or EPUB, into the file `OUT` (see "Documents"). An `IN` whose name ends
   with `.html`, `.htm`, `.xhtml`, `.srt`, `.vtt`, `.po` or `.json` is read as that
   text file (0.12.0). It writes over an `OUT` that exists only with `--force`, and never over `IN`. The options are those of
   `convert`, but English passages are kept unless `--no-skip-english` is
-  given. The report goes to standard error: the counts, each ambiguous word
+  given; `--mend` (0.18.0) is `mend=True`. The report goes to standard error: the counts, each ambiguous word
   with how often it comes, and each warning, with the sheet and the texts it
   is about.
 - `texts` (0.14.0) writes the paragraphs of the document `IN`, which is read as
@@ -1949,7 +2013,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.12
+rules: uz-2026-alphabet+project-2026.12.13
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -1973,14 +2037,15 @@ spelling suggestions, which are Python only.
 
 The table of stems (see "Words the letters cannot tell") is a module of its
 own in the port, `akademtranslit/lexicon`, which the main module does not
-load: pages that never write Cyrillic do not carry its 24 KB (gzipped).
+load: pages that never write Cyrillic do not carry its 25 KB (gzipped).
 Passed as an option, `toCyrillic(text, { lexicon })`, it gives the Python
 library's default output byte for byte; without it, the port gives what
 Python gives with `lexicon=False`.
 
 Documents are a module of their own too, `akademtranslit/documents`
-(0.11.0), 50 KB (gzipped) beside the main module, and so are the forms of a
-word, `akademtranslit/forms` (0.12.0), 6 KB. The main module loads neither.
+(0.11.0), 55 KB (gzipped) beside the main module, and so are the forms of a
+word, `akademtranslit/forms` (0.12.0), 7 KB, and the mending of a text,
+`akademtranslit/mend` (0.18.0), 13 KB. The main module loads none of them.
 
 ## Supported orthographies
 
@@ -2422,6 +2487,8 @@ the whole data, from which the table was made:
 | 0.17.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,692 / 105,832 (98.92 %) | 99.920 % |
 | 0.17.1, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
 | 0.17.1 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,696 / 105,832 (98.93 %) | 99.921 % |
+| 0.18.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
+| 0.18.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,696 / 105,832 (98.93 %) | 99.921 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -2495,6 +2562,8 @@ the table does to words it has not seen:
 | 0.17.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 | 0.17.1, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
 | 0.17.1, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
+| 0.18.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
+| 0.18.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the rows from 0.14.0 on say less about words that
@@ -3026,7 +3095,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.12'
+'uz-2026-alphabet+project-2026.12.13'
 
 ```
 
@@ -3047,7 +3116,8 @@ the table of stems, is `2026.12.8`, and that of 0.15.0, with the names of places
 and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
 0.16.0, with the abbreviations of Uzbek and 14 more stems, is `2026.12.10`, and that
 of 0.17.0, with the roots of scientific terms, is `2026.12.11`; that of 0.17.1, with the
-names of cells and the loanwords with `s` for `z`, is `2026.12.12`. A release
+names of cells and the loanwords with `s` for `z`, is `2026.12.12`, and that of 0.18.0,
+with the terms in `-oz` and `-oza` written with `s`, is `2026.12.13`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,
@@ -3071,7 +3141,8 @@ text to know which rules produced it.
   `russian_spans`, and `convert_detailed` in short (the result of each
   record, and the confidence and reasons of those with a reason); from
   0.9.0 also `convert` with `dates=False`; from 0.12.0 also `convert_name`
-  to each of the three orthographies; from 0.13.0 also `hyphenate`.
+  to each of the three orthographies; from 0.13.0 also `hyphenate`; from 0.18.0 also
+  `mend`.
 - `SHA256SUMS` — the hashes of those files.
 
 Check them with:

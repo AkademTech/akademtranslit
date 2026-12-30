@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.17.1, the same as the Python library, without its spelling
+Version 0.18.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0.
 
@@ -16,7 +16,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.17.1.json`, every input and every field, `russian_spans` and `convert_detailed_to_*` too, with the table of stems (`test/golden.test.js`) | 63,404 / 63,404 values (44 fields x 1,441 inputs) |
+| `golden/golden-0.18.0.json`, every input and every field, `russian_spans`, `convert_detailed_to_*` and `mend` too, with the table of stems (`test/golden.test.js`) | 64,845 / 64,845 values (45 fields x 1,441 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,882 / 2,882 |
 | calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 53,317 / 53,317 |
@@ -45,11 +45,14 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.16.0 for text (the abbreviations of Uzbek in every direction, `DXX` and `MXX`, `TS` in a short word in capitals, the mark before a suffix; the new stems of the table; `-soz`, `ketsaydi`, `yigitsan` and other suffixes after a `t`; what `stems` reads and does not read; a Russian word in an Uzbek sentence, with the 335 sentences of `evaluation/russian-2026-12/one-word.tsv`), with the tables of `tests/test_changes_0_16_0.py` (`test/changes-0.16.0.test.js`) | all equal |
 | the changes of 0.17.0 for text (the roots of scientific terms, with the 462 terms of `evaluation/terms-2026-12/terms.tsv`; the wish of a verb and more of what closes a form in `stems`; `ketsaydinglar`, `tijoratsaroy` and other words in which a `t` and an `s` meet; five more abbreviations), with the tables of `tests/test_changes_0_17_0.py` (`test/changes-0.17.0.test.js`) | all equal |
 | the changes of 0.17.1 in the table (the names of cells in `-sit`; the loanwords with `s` for `z`, with the 155 words of `evaluation/misspellings-2026-12/sz.tsv`; a root, a stem and a name before a particle or a verb made with `-la-`), with the tables of `tests/test_changes_0_17_1.py` (`test/changes-0.17.1.test.js`) | all equal |
+| the changes of 0.18.0 in the table and in `stems` (the terms in `-oz` and `-oza` with `s`, with the 97 words of `evaluation/misspellings-2026-12/oz.tsv`; `aytingki`), with the tables of `tests/test_changes_0_18_0.py` (`test/changes-0.18.0.test.js`) | all equal |
+| `mend` and `mendDetailed` (0.18.0) on 1,539 texts, damaged, whole and made at random (`tests/mend_samples.py`, `evaluation/mend-2026-12/`), each with and without `lines` and `words`; and the closed lists of the rules (`test/mend.test.js`) | all equal |
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |
-| `convertDocument` on 99 documents, workbooks and books (`tests/document_samples.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 79 converted and 20 refused, and on 85 text files (`page_samples.py`, `text_samples.py`), 60 and 25: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
+| `convertDocument` on 114 documents, workbooks and books (`tests/document_samples.py`, `mend_documents.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 94 converted and 20 refused, and on 93 text files (`page_samples.py`, `text_samples.py`, `mend_documents.py`), 68 and 25, 19 of them all with `mend: true`: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | `documentTexts` and `replaceInDocument` (0.14.0) on the same documents and files, with two of every three words of each replaced (`test/documents.test.js`) | all equal |
-| the JavaScript examples in the library's README (`test/readme.test.js`) | all give what the README says |
+| what is a word in a formula (0.18.0): 7,297 words, in a formula and in an index, to each orthography (`test/documents.test.js`) | all equal |
+| the JavaScript examples in the library's README and in `docs/mend.md` (`test/readme.test.js`) | all give what the page says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
 is `null`, and order counts. The golden files are checked against
@@ -117,7 +120,7 @@ table, and since 0.17.0 with the roots of scientific terms (`intraserebral` →
 tell" in its [README](../README.md).
 Here the table is a module of its own, `src/lexicon.js`
 (`akademtranslit/lexicon` in `package.json`), which `index.js` does not
-import: 78 KB, 25 KB gzipped, loaded only by the pages that write Cyrillic.
+import: 79 KB, 25 KB gzipped, loaded only by the pages that write Cyrillic.
 Pass it to `convert`, `toCyrillic`, `validate` and `validateCounts`:
 
 ```js
@@ -140,7 +143,7 @@ DOCX, PPTX, ODT and ODP (0.11.0), XLSX, ODS, EPUB, HTML, SRT, WebVTT, PO
 and JSON (0.12.0) are converted by a module of their own,
 `src/documents.js` (`akademtranslit/documents` in `package.json`), which
 `index.js` does not import. It shares most of its files with the main module;
-those only it needs are 50 KB gzipped.
+those only it needs are 55 KB gzipped.
 
 ```js
 import { convertDocument, documentFormat } from "./akademtranslit/js/src/documents.js";
@@ -188,6 +191,12 @@ in `o'quvchi` and `o‘quvchi`, and `replaced` counts the two apart (0.15.0).
 - The options are those of `convert`, with `skipEnglish` `true` unless given,
   and `maxUnpacked`, the most bytes the document may have unpacked (512 MiB
   unless given). Give a smaller one in a browser if memory is short.
+- `mend: true` (0.18.0) mends each paragraph first, for a document made from a PDF, and
+  `report.mended` counts the places. The module `mend.js` is loaded with `import()` then,
+  and only then. A service worker has no `import()`: bundle the modules into one file
+  there.
+- The words in the formulas of Word and PowerPoint are converted too (0.18.0), and
+  variables and functions stay.
 - A text file is read when `format` says what it is (0.12.0): `convertDocument(
   bytes, "auto", "latin_2026", { format: "html" })`, or `"srt"`, `"vtt"`, `"po"`,
   `"json"`. It takes the bytes of a file, not a page that is open in the
@@ -223,6 +232,29 @@ The results are those of Python's `stems` and `is_form`: see "Find the word a
 form belongs to" in the
 [library's README](../README.md#find-the-word-a-form-belongs-to).
 
+### Text copied from a PDF
+
+`mend` and `mendDetailed` (0.18.0) are a module of their own, `src/mend.js`
+(`akademtranslit/mend` in `package.json`), which `index.js` does not import: 40 KB, 13 KB
+gzipped beside the main module. Mend first, then convert:
+
+```js
+import { convert } from "./akademtranslit/js/src/index.js";
+import { mend, mendDetailed } from "./akademtranslit/js/src/mend.js";
+
+const text = "O ‘zbekiston bo ‘yicha ma ’lumot";
+mend(text); // "Oʻzbekiston boʻyicha maʼlumot"
+convert(mend(text), "auto", "cyrillic"); // "Ўзбекистон бўйича маълумот"
+mend("Suv kecha-\nkunduz oqdi, ish-\nlar bitdi."); // "Suv kecha-kunduz oqdi, ishlar bitdi."
+mend("Bu tad- qiqot yangi.", { words: new Set(["tadqiqot"]) }); // "Bu tadqiqot yangi."
+mend(pasted, { lines: true }); // the lines of each paragraph joined, too
+mendDetailed("bo ‘yicha"); // [Mended { start: 1, end: 4, old: "o ‘", new: "oʻ", kind: "mark" }]
+```
+
+`words` is a function, or anything with `has()`. `start` and `end` count code points, as
+Python's do. The results are those of Python's `mend` and `mend_detailed`: see
+[docs/mend.md](../docs/mend.md) for what is mended and what is left.
+
 What each function does is documented once, in the Python library's
 docstrings and its [README](../README.md); the port does the same.
 
@@ -231,7 +263,8 @@ docstrings and its [README](../README.md); the port does the same.
 The exports are Python's `__all__`, but the spelling suggestions
 (`WordList`, `Suggestion`, `Change`, `suggest_spelling`, `apply_spelling` of
 0.5.0; `Budget`, `suggest_near`, `cyrillic_spelling` of 0.14.0), which are
-Python only, and nothing else (`test/api.test.js`):
+Python only, and what is in a module of its own (`stems`, `is_form`; `Mended`, `mend`,
+`mend_detailed`), and nothing else (`test/api.test.js`):
 
 - functions in camelCase: `convert`, `convertDetailed`, `convertName`, `toCyrillic`,
   `toLatin`, `toAscii`, `normalize`, `normalizeApostrophes`,
