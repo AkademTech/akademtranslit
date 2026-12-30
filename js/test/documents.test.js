@@ -1065,6 +1065,20 @@ const LONG_BOOKS = {
   "brackets in a formula": (n) => formulaOf("T[[а],".repeat(n / 6)),
   "calls in a formula": (n) => formulaOf("IF(".repeat(n / 3)),
   "texts in a formula": (n) => formulaOf('"<>шаҳар"&'.repeat(n / 10)),
+  "groups in a formula": (n) => formulaOf('("а"&'.repeat(n / 5)),
+  "arguments of a formula": (n) => formulaOf(`IFS(${'1,"а",'.repeat(n / 6)}`),
+  "spaces in a formula": (n) => formulaOf(`"а"${" (".repeat(n / 2)}`),
+  "arrays in a formula": (n) => formulaOf('{"а",'.repeat(n / 5)),
+  ...Object.fromEntries(
+    ['"', "[", "\\", '"а"', '["'].map((one) => [
+      `${one} in a format`,
+      (n) => {
+        const types = BOOK[0][1].replace("</Types>", '<Override PartName="/xl/s.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+        const format = escaped(one.repeat(n / one.length)).replaceAll('"', "&quot;");
+        return xlsx("<sheetData/>", [], [[BOOK[0][0], types], ["xl/s.xml", `<styleSheet xmlns="${X}"><numFmt formatCode="${format}"/></styleSheet>`]]);
+      },
+    ]),
+  ),
   header: (n) => xlsx(`<headerFooter><oddHeader>${"&amp;Lш".repeat(n / 7)}</oddHeader></headerFooter>`),
   "quotes in a header": (n) => xlsx(`<headerFooter><oddHeader>${'&amp;"'.repeat(n / 6)}</oddHeader></headerFooter>`),
   "escapes of Excel": (n) => xlsx("<sheetData/>", [t("_x0448_".repeat(n / 7))]),

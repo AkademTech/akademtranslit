@@ -96,7 +96,8 @@ MAX_UNPACKED = 512 * 1024 * 1024
 #: ``formula-text``
 #:     a formula, a filter or a rule of a format looks for a text that is not,
 #:     whole, the text of a cell (``"Тош*"``), or ``INDIRECT`` for a name: it
-#:     stays, and may no longer find what it did;
+#:     stays, and may no longer find what it did; or a word is in the format of
+#:     ``TEXT`` (0.18.0), which stays too;
 #: ``sheet-name``
 #:     the name of a sheet, which conversion would change: it stays;
 #: ``kept-text``
@@ -157,7 +158,7 @@ _TEXT_TYPES = frozenset(
 _SHEET_TYPES = frozenset(
     [_SHEETS + kind for kind in (
         "worksheet+xml", "chartsheet+xml", "dialogsheet+xml", "sharedstrings+xml", "comments+xml", "table+xml",
-        "pivottable+xml", "pivotcachedefinition+xml", "pivotcacherecords+xml",
+        "styles+xml", "pivottable+xml", "pivotcachedefinition+xml", "pivotcacherecords+xml",
     )]
     + ["application/vnd.ms-excel." + kind for kind in (
         "threadedcomments+xml", "slicercache+xml", "slicer+xml", "timelinecache+xml", "timeline+xml",
@@ -635,8 +636,12 @@ def convert_document(
     the names of the columns of tables and the fields and items of pivot tables;
     and what looks for a text of a cell, if it is one, whole: a text in a
     formula, ``Table[Column]``, the values of filters, lists and rules of
-    formats. The names of sheets, ranges and functions, links to other files,
-    numbers, dates and their formats stay. When the workbook has formulas,
+    formats. A text that a formula gives is converted too (0.18.0), and is
+    looked for as that of a cell: ``IF(A1>5,"Кўп","Кам")``, also in ``IFS``,
+    ``SWITCH``, ``CHOOSE``, ``IFERROR``, ``IFNA``, ``HYPERLINK``, or put together:
+    ``"Жами: "&A1``. In the format of a number the text in quotes is:
+    ``0" сўм"``. The names of sheets, ranges and functions, links to other files,
+    numbers and dates stay. When the workbook has formulas,
     Excel is asked to calculate them again (``fullCalcOnLoad``). The workbook
     of a chart in a DOCX or PPTX is converted with it.
 
@@ -677,8 +682,9 @@ def convert_document(
         each text once, however many cells have it;
     ``words``, ``changed``
         the words in them (a protected span is one), and those that changed;
-        the words of formulas are among both (0.18.0), though a formula is no
-        paragraph;
+        the words of formulas, those that the formulas of a workbook give, and
+        those in formats of numbers are among both (0.18.0), though none of
+        them is a paragraph;
     ``mended``
         with ``mend=True`` only: how many places were mended, as many as
         :func:`~akademtranslit.mend_detailed` has records. Then ``words`` are

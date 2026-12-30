@@ -86,6 +86,7 @@ const KNOWN = new Map([
   [`${OASIS}style:1.0`, "style"],
   [`${OASIS}form:1.0`, "form"],
   [`${OASIS}meta:1.0`, "meta"],
+  [`${OASIS}datastyle:1.0`, "number"],
   [`${OASIS}manifest:1.0`, "manifest"],
   ["urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0", "calcext"],
   ["http://openoffice.org/2009/table", "tableooo"],
@@ -190,6 +191,8 @@ export class Rewriting {
     this.deleted = true; // whether a text that is marked as deleted is read
     this.collects = false; // whether the texts are kept, in Part.texts
     this.mends = false; // whether a text is mended first (0.18.0): then changes() is given what Part.mending() says too
+    // Whether the texts that the formulas of a workbook give, and those in the formats of numbers, are read too (0.18.0).
+    this.results = false;
     this.paragraphs = 0;
     this.words = 0;
     this.changed = 0;
@@ -206,6 +209,14 @@ export class Rewriting {
 
   /** changes() of a text of a formula (m:oMath; 0.18.0), at ``place`` in it: 0, or INDEX and NAME. */
   equation() {
+    return [];
+  }
+
+  /**
+   * changes() of ``whole``, a text in the format of a number (0" сўм"; 0.18.0).
+   * It is no paragraph, and is counted once.
+   */
+  formatText() {
     return [];
   }
 
@@ -291,6 +302,8 @@ export class Conversion extends Rewriting {
     const { source, target, table, fold } = read;
     this.mending = mending;
     this.mends = mending !== null;
+    this.results = true;
+    this.formats = new Set(); // the texts of formats that are counted
     this.mended = 0;
     this.tallies = new Map(); // a text that was mended -> [words that changed, places mended], as counted
     this.read = read;
@@ -357,6 +370,14 @@ export class Conversion extends Rewriting {
    */
   equation(whole, ends, counted, place) {
     return this.converted(whole, ends, counted, place);
+  }
+
+  formatText(whole, counted = true) {
+    const { paragraphs } = this;
+    const found = this.changes(whole, [whole.length], counted && !this.formats.has(whole));
+    if (counted) this.formats.add(whole);
+    this.paragraphs = paragraphs;
+    return found;
   }
 
   /** changes() of a text as it is, with nothing to mend. ``place``: where in a formula it is, or null. */
@@ -975,6 +996,77 @@ function endNumbers(part) {
 
 const chartText = (part) => (part.numbers ? null : textBlock(part));
 
+/** ``whole`` with the changes ``found`` made. */
+export function applied(whole, found) {
+  let out = "";
+  let at = 0;
+  for (const [start, end, written] of found) {
+    out += whole.slice(at, start) + written;
+    at = end;
+  }
+  return out + whole.slice(at);
+}
+
+/**
+ * ``written`` for the units ``start`` to ``end`` of the joined texts of
+ * ``items``: in the first text that has any of them.
+ */
+export function write(part, items, start, end, written) {
+  let at = 0;
+  for (const [text, node] of items) {
+    const a = Math.max(start - at, 0);
+    const b = Math.min(end - at, text.length);
+    if (a < b && node !== null) {
+      part.change(node, a, b, written, text.slice(a, b));
+      written = "";
+    }
+    at += text.length;
+  }
+}
+
+/** The texts of the block that ends, which is not converted yet. */
+export function taken(part) {
+  const block = part.blocks.pop();
+  part.mode = block.mode;
+  return block.main;
+}
+
+export const joined = (items) => items.map(([text]) => text).join("");
+
+// In the format of a number: a character after one of these three is not a code
+// (after _ it is only a width, after * it fills the cell); then the codes in
+// brackets, and a text in quotes.
+const FORMAT_RE = /[\\_*].|\[[^[\]]*\]|"([^"]*)"/gsu;
+// The most characters Excel takes in one.
+const LONGEST_FORMAT = 255;
+
+/**
+ * Convert the texts in quotes of the format of a number (0.18.0): #,##0" сўм".
+ * No other letter is one of a text for sure: д may be the code of a day.
+ */
+function formatCode(part, items) {
+  const code = joined(items);
+  const texts = [...code.matchAll(FORMAT_RE)].filter((match) => match[1]);
+  const change = (counted) =>
+    texts.flatMap(({ index, 1: text }) =>
+      part.conversion.formatText(text, counted).map(([a, b, written]) => [index + 1 + a, index + 1 + b, written]),
+    );
+  if (cpLength(applied(code, change(false))) > Math.max(LONGEST_FORMAT, cpLength(code))) return;
+  for (const [start, end, written] of change(true)) write(part, items, start, end, written);
+}
+
+export function numberFormat(part, name, start, end) {
+  for (const [attribute, a, b] of attributes(part.text, start, end)) {
+    if (attribute === "formatCode" && a < b) formatCode(part, [part.item(a, b)]);
+  }
+}
+
+/** The format of the numbers of a chart, as an element. */
+function formatElement(part) {
+  textBlock(part);
+  return (ending) => formatCode(ending, taken(ending));
+}
+
 /** The alternative text of a picture or a shape. */
 export function described(part, name, start, end) {
   for (const [attribute, a, b] of attributes(part.text, start, end)) {
@@ -1058,6 +1150,10 @@ export const OOXML = new Map(
     "c:numCache": numbers,
     "c:numLit": numbers,
     "cx:numDim": numbers,
+    "c:formatCode": formatElement,
+    "c:numFmt": numberFormat,
+    "cx:numFmt": numberFormat,
+    "cx:lvl": numberFormat,
     "wp:docPr": described,
     "pic:cNvPr": described,
     "p:cNvPr": described,

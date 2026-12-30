@@ -126,7 +126,7 @@ def both(name: str) -> tuple:
 # The attributes that may change, and calcPr, which asks to calculate again.
 _TEXTS = set(
     "name val text display tooltip promptTitle prompt errorTitle error totalsRowLabel v formula stringValue1 caption n sourceName "
-    "dataCaption rowHeaderCaption grandTotalCaption fullCalcOnLoad descr title".split()
+    "dataCaption rowHeaderCaption grandTotalCaption fullCalcOnLoad descr title formatCode".split()  # formatCode: 0.18.0
 ) | {TABLE_NS + name for name in "condition title value formula expression source-field-name name".split()} | {
     OFFICE + "string-value", "{urn:oasis:names:tc:opendocument:xmlns:style:1.0}condition",
     "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value",
@@ -159,9 +159,13 @@ def test_only_the_texts_change(sample):
             assert {key: value for key, value in a.attrib.items() if value != b.attrib[key]}.keys() <= _TEXTS, a.attrib
         # Names of sheets, ranges, tables and styles.
         for tag, keys in (("sheet", ("name",)), ("definedName", ("name",)), ("table", ("name", "displayName")), ("cellStyle", ("name",)),
-                          ("pivotTableDefinition", ("name",)), ("numFmt", ("formatCode",))):
+                          ("pivotTableDefinition", ("name",))):
             for a, b in zip(one.iter(MAIN + tag), other.iter(MAIN + tag)):
                 assert [a.get(key) for key in keys] == [b.get(key) for key in keys]
+        # Of the format of a number, all but the texts in quotes (0.18.0).
+        for a, b in zip(one.iter(MAIN + "numFmt"), other.iter(MAIN + "numFmt")):
+            outside = [re.sub(r'\\"|_"|"[^"]*("|$)', "", numbers.get("formatCode")) for numbers in (a, b)]
+            assert outside[0] == outside[1]
         for tag in ("table", "named-range", "named-expression", "content-validation"):
             for a, b in zip(one.iter(TABLE_NS + tag), other.iter(TABLE_NS + tag)):
                 assert a.get(TABLE_NS + "name") == b.get(TABLE_NS + "name")
@@ -204,8 +208,10 @@ def test_formulas_find_what_they_found(name):
                 assert a.text == b.text  # the format of a number, the name of a range
                 continue
             for one, other in zip(literals(a.text), literals(b.text)):
-                if one in ("Тош*", "Тош", "Чир", "Жами: ", "йил"):
+                if one in ("Тош*", "Тош", "Чир", "йил"):
                     assert one == other  # it stays, and is in the warning
+                elif one == "Жами: ":
+                    assert other == "Jami: "  # a part of what the formula gives (0.18.0)
                 else:
                     assert hits(one, old_texts) == hits(other, new_texts), (one, other)
                     checked += bool(hits(one, old_texts))
@@ -236,9 +242,10 @@ def test_what_a_formula_does_not_find_is_named():
     assert warned("xlsx-formulas") == [
         {"code": "sheet-name", "part": "xl/workbook.xml", "sheet": "Лист"},
         {"code": "formula-text", "part": "xl/worksheets/sheet1.xml", "sheet": "Лист",
-         "texts": ["Тош*", "Тош", "Жами: ", "INDIRECT", "'Лист'!A1", "Қарши", "*Чир*", "Чир"]},
+         # The first two are formats of TEXT, which are named since 0.18.0.
+         "texts": ["Тошкент", "йил", "Тош*", "Тош", "INDIRECT", "'Лист'!A1", "Қарши", "*Чир*", "Чир"]},
     ]
-    many = xlsx(workbook("Varaq"), [sheet("".join(formula(f"A{n}", f'"шаҳар {n}*"') for n in range(1, 31)))])
+    many = xlsx(workbook("Varaq"), [sheet("".join(formula(f"A{n}", f'COUNTIF(B:B,"шаҳар {n}*")') for n in range(1, 31)))])
     warning = convert_document(zipped(many)).report["warnings"]
     assert [len(one["texts"]) for one in warning] == [10] and warning[0]["texts"][0] == "шаҳар 1*"
 
@@ -396,7 +403,7 @@ def test_an_ods():
     assert "<text:p>Şaharlar</text:p>" in parts["Object 1/content.xml"] and "<text:p>Toşkent</text:p>" in parts["Object 1/content.xml"]
     assert warned("ods-cells") == [
         {"code": "embedded-file", "part": "Object 2/content.xml"}, {"code": "sheet-name", "part": "content.xml", "sheet": "Ҳисобот"},
-        {"code": "formula-text", "part": "content.xml", "texts": ["Тош.*", "INDIRECT", "Ҳисобот", "Тош"]},
+        {"code": "formula-text", "part": "content.xml", "texts": ["Тош.*", "йил", "INDIRECT", "Ҳисобот", "Тош"]},
     ]
 
 

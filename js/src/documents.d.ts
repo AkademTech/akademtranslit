@@ -31,7 +31,8 @@ export type DocumentErrorCode =
  * converted. Of a workbook (0.12.0): texts in formulas, filters and rules that
  * no cell has whole, left as they are; the name of a sheet that the target
  * would write another way, left as it is; texts that stay in all of the
- * workbook, since two names would become one or the text too long.
+ * workbook, since two names would become one or the text too long. A
+ * "formula-text" is about the format of TEXT too, when it has a word (0.18.0).
  */
 export type DocumentWarningCode =
   | "macro"
@@ -85,7 +86,10 @@ export interface DocumentReport {
   parts: string[];
   /** How many texts with a word in them were converted, each on its own. */
   paragraphs: number;
-  /** The words in them (a protected span is one), and those of formulas, which are no paragraphs (0.18.0). */
+  /**
+   * The words in them (a protected span is one); and those of formulas, those that the formulas
+   * of a workbook give and those in formats of numbers, which are no paragraphs (0.18.0).
+   */
   words: number;
   /** The words that changed. */
   changed: number;
@@ -139,7 +143,9 @@ export declare const MAX_ENTRIES: number;
  * whose format options.format names (Python's convert_document): its text and its Uzbek
  * language tags change, and the rest of it stays. A paragraph is converted whole, and each word given back to
  * the runs it came from; in a workbook, a text gives the same result in cells,
- * names of columns, formulas, filters and lists. In a formula of Word or
+ * names of columns, formulas, filters and lists, and what a formula gives,
+ * IF(A1>5,"Кўп","Кам"), and the text in quotes of the format of a number are
+ * converted too (0.18.0). In a formula of Word or
  * PowerPoint the words of three letters or more are converted, and variables,
  * indexes and the names of functions stay (0.18.0). To Cyrillic, pass the table of stems as options.lexicon, as to
  * convert(). The promise is rejected with:

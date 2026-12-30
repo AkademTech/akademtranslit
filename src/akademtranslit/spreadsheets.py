@@ -18,6 +18,15 @@ them; ``<>`` and the other signs of a criterion before it are read apart). A
 part of one (``"Тош*"``, ``LEFT(A1;3)="Тош"``) stays, and is named in the
 ``formula-text`` warning.
 
+**What a formula gives is a text of the map too** (0.18.0): ``IF(A1>5;"Кўп";"Кам")``
+gives a cell one of two texts, and it may be that no cell has the other now.
+:func:`_given` finds these texts by their places in the formula. Those that are
+put together, ``"Жами: "&A1``, are converted as well, but are not of the map: no
+cell has one of them whole. The texts in quotes of the formats of numbers,
+``0" сўм"``, are converted by :func:`~akademtranslit.parts._format_code`. All of
+these are counted as the words of formulas are, and are not paragraphs;
+``document_texts`` and ``replace_in_document`` leave them out.
+
 **Names that must differ.** The columns of a table and the fields and items of
 a pivot table may not have one name twice, and ``Тошкент`` and ``Toshkent``
 give one. Such a text stays as it is in all of the workbook, with the warning
@@ -41,12 +50,15 @@ from .parts import (
     _end_text,
     _hide,
     _in_paragraph,
+    _number_format,
     _odf_gap,
     _odf_object,
     _odf_paragraph,
     _show,
     _text_block,
+    _write,
 )
+from .parts import _rewritten as _applied
 
 #: The most characters Excel takes in a cell; in a text of a formula, a header
 #: or footer, a list of values, the name of a column; in the title of a message.
@@ -65,10 +77,33 @@ _ESCAPE_RE = re.compile("_x([0-9A-Fa-f]{4})_")
 # The signs before the text of a criterion: "<>Тошкент".
 _CRITERION_RE = re.compile("<>|<=|>=|=|<|>")
 
-# Where a formula has a text, a name in quotes, a reference in brackets, or a
-# function that begins or ends.
-_FORMULA_RE = re.compile("[\"'\\[(),;]")
+# Where a formula has a text, a name in quotes, a reference in brackets, a
+# function that begins or ends, or an array of constants.
+_FORMULA_RE = re.compile("[\"'\\[(),;{}]")
 _FUNCTION = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._")
+
+# The same, and the signs that compare two values or join two texts.
+_PLACES_RE = re.compile("[\"'\\[(),;{}=<>&]")
+
+# What a formula begins with: "of:=" in ODS; in XLSX nothing, or "=" of some programs.
+_BEGINNING_RE = re.compile("(?:[A-Za-z]+:)?=")
+
+# What the files write before the name of a function that is newer than they are.
+_NEWER_RE = re.compile("(?:_XLFN\\.|_XLWS\\.|COM\\.MICROSOFT\\.)+")
+
+# The functions that put a text together of their arguments; those that give
+# any of their arguments, "" for a group in parentheses.
+_JOINS = frozenset(("CONCATENATE", "CONCAT", "TEXTJOIN"))
+_PASSES = _JOINS | {"", "IFERROR", "IFNA"}
+
+# In the format of TEXT: what is in brackets, a word, and the words that are
+# codes of a date or a number. Excel in Russian has the Cyrillic ones.
+_BRACKETS_RE = re.compile("\\[[^\\[\\]]*\\]")
+_WORD_RE = re.compile("[^\\W\\d_]+")
+_CODES = "dmyhs", "dmyhsдмгчс"
+_CODES_RE, _MORE_CODES_RE = (
+    re.compile(f"([{codes}])\\1*|(?:([{codes}])\\2+)+|general|основной|am|pm|e") for codes in _CODES
+)
 
 # The codes of a header or footer: a part of it, a font, a size, a color; a
 # field, whose text is not here; two & for one.
@@ -143,6 +178,7 @@ class _Workbook:
         self.fields: list = []  # the names of the fields of all pivot tables
         self.groups.append((None, self.fields))
         self.tables: dict = {}  # name of a table -> its columns
+        self.given: dict = {}  # the texts that formulas give, and those of formats -> whether it is one of the map
         self.later: list = []  # what looks for a text of the map
         self.names: list = []  # the names of sheets, and of ranges
         self.sheets: list = []  # (name, r:id) or, of ODS, (name, None)
@@ -196,9 +232,26 @@ class _Workbook:
             self.equated.add((whole, place))
         return self.conversion.equation(whole, ends, counted, place)
 
+    def format_text(self, whole: str, counted: bool = True) -> list:
+        """As ``_Conversion.format_text``. It is counted in :meth:`settle`,
+        since a cell may have the same text."""
+        if not self.conversion.results:
+            return []
+        if counted:
+            self.give(whole, False)
+        return self.one(whole)
+
+    def give(self, text: str, whole: bool) -> None:
+        """``text`` is what a formula gives, or a part of it if not ``whole``."""
+        self.given[text] = whole or self.given.get(text, False)
+
     def result(self, whole: str) -> str:
         found = self.one(whole)
         return _applied(whole, found) if found else whole
+
+    def fits(self, text: str) -> bool:
+        """Whether Excel takes in a formula what ``text`` becomes."""
+        return len(self.result(text)) <= max(NAME, len(text))
 
     def text(self, whole: str) -> None:
         """``whole`` is a text of the map."""
@@ -231,7 +284,14 @@ class _Workbook:
         return len(self.kept) > before
 
     def settle(self) -> None:
-        """Convert what looks for a text of the map."""
+        """Convert what looks for a text of the map, and what formulas give."""
+        paragraphs = self.conversion.paragraphs
+        for text, whole in self.given.items():
+            if self.fits(text):
+                self.one(text, self.counted)
+                if whole:
+                    self.text(text)
+        self.conversion.paragraphs = paragraphs
         self.lookup: dict = {}
         for text in self.cells:
             low, result = text.lower(), self.result(text).lower()
@@ -291,31 +351,9 @@ def _name(texts: list, text: str) -> None:
         texts.append(text)
 
 
-def _applied(whole: str, found: list) -> str:
-    out = []
-    at = 0
-    for start, end, new in found:
-        out += (whole[at:start], new)
-        at = end
-    out.append(whole[at:])
-    return "".join(out)
-
-
 def _criterion(text: str) -> int:
     match = _CRITERION_RE.match(text)
     return match.end() if match is not None else len(text)
-
-
-def _write(part, items: list, start: int, end: int, new: str) -> None:
-    """``new`` for the characters ``start`` to ``end`` of the joined texts of
-    ``items``: in the first text that has any of them."""
-    at = 0
-    for text, node in items:
-        a, b = max(start - at, 0), min(end - at, len(text))
-        if a < b and node is not None:
-            part.change(node, a, b, new, text[a:b])
-            new = ""
-        at += len(text)
 
 
 # --- formulas -----------------------------------------------------------------------------
@@ -359,10 +397,116 @@ def _word_before(text: str, at: int) -> str:
     return text[start:at]
 
 
-def _formula(book, part, text: str, open_document: bool = False) -> list:
-    """The texts in a formula, and in XLSX the columns in ``Table[Column]``."""
+def _function(text: str, at: int) -> str:
+    """The name of the function whose arguments begin at ``at``, in capitals:
+    ``""`` for a group in parentheses, and ``"?"`` for a name in other letters."""
+    while at > 0 and text[at - 1] in " \t\r\n":
+        at -= 1
+    name = _word_before(text, at)
+    if at > len(name) and text[at - len(name) - 1].isalnum():
+        return "?"
+    name = name.upper()
+    newer = _NEWER_RE.match(name)
+    return name[newer.end():] if newer is not None else name
+
+
+class _Place:
+    """A place in a formula: an argument of a function, a group in
+    parentheses, or the formula itself."""
+
+    __slots__ = ("name", "number", "outer", "last", "compared", "joined", "gives")
+
+    def __init__(self, name: str, number: int, outer, last: list):
+        self.name = name  # of the function
+        self.number = number  # of the argument, from 0
+        self.outer = outer  # the place that the function is in
+        self.last = last  # [the number of the last argument], one list for all of them
+        self.compared = False  # its value is that of a comparison
+        self.joined = False  # it is put together of texts
+        self.gives = False  # its value is what the formula gives, or a part of it
+
+    def settle(self) -> None:
+        """Once all of the formula is read, and the place that this one is in is settled."""
+        outer = self.outer
+        self.gives = not self.compared and (
+            outer is None or outer.gives and _gives(self.name, self.number, self.last[0])
+        )
+        self.joined = self.joined or self.name in _JOINS or (outer is not None and outer.joined)
+
+
+def _gives(name: str, number: int, last: int) -> bool:
+    """Whether what the function ``name`` gives may be its argument of that
+    number, or has it as a part; ``last`` is the number of the last one."""
+    if name in _PASSES:
+        return True
+    if name in ("IF", "CHOOSE", "HYPERLINK"):
+        return number > 0
+    if name == "IFS":
+        return number % 2 == 1
+    return name == "SWITCH" and number > 1 and (number % 2 == 0 or number == last)
+
+
+def _given(text: str, open_document: bool) -> list:
+    """The texts that the formula of a cell gives (0.18.0), as ``(start, end,
+    whole)``, where they are between their quotes; not ``whole``: a part of a
+    text that is put together.
+
+    The formula itself may be a text; the arguments of the functions of
+    :func:`_gives` are what it gives when the function is. A text that is
+    compared is not (``A1="Кам"``), nor one in an array of constants, nor one in
+    any other function."""
+    place = _Place("", 0, None, [0])
+    places, found = [place], []
+    array = False
+    match = _BEGINNING_RE.match(text)
+    at = match.end() if match is not None else 0
+    while True:
+        match = _PLACES_RE.search(text, at)
+        if match is None:
+            break
+        at, mark = match.end(), match.group()
+        if mark == "(":
+            place = _Place(_function(text, at - 1), 0, place, [0])
+            places.append(place)
+        elif mark == ")":
+            place = place.outer or place
+        elif mark in ",;":
+            if place.outer is not None and not array:
+                place.last[0] += 1
+                place = _Place(place.name, place.last[0], place.outer, place.last)
+                places.append(place)
+        elif mark in "{}":
+            array = mark == "{"
+        elif mark == "&":
+            place.joined = True
+        elif mark in "=<>":
+            place.compared = True
+        elif mark == "[":
+            at = _reference(text, at) if open_document else _names(text, at)[1]
+        else:
+            end = _closed(text, at, mark)
+            if end < 0:
+                break
+            if mark == '"' and at < end and not array:
+                found.append((at, end, place))
+            at = end + 1
+    for place in places:  # each is after the one that it is in
+        place.settle()
+    return [(at, end, not place.joined) for at, end, place in found if place.gives]
+
+
+def _only_codes(text: str) -> bool:
+    """Whether the format of ``TEXT`` has no word for a reader: ``dd.mm.yyyy``."""
+    codes = _CODES_RE if "0" in text or "#" in text else _MORE_CODES_RE
+    return all(codes.fullmatch(word.lower()) for word in _WORD_RE.findall(_BRACKETS_RE.sub("", text)))
+
+
+def _formula(book, part, text: str, open_document: bool = False, given=frozenset()) -> list:
+    """The texts in a formula, and in XLSX the columns in ``Table[Column]``.
+    ``given``: where those begin that the formula gives."""
     out = []
     calls: list = []  # the functions that are open: [name, place of the argument]
+    array = False
     at = 0
     while True:
         match = _FORMULA_RE.search(text, at)
@@ -370,15 +514,17 @@ def _formula(book, part, text: str, open_document: bool = False) -> list:
             return out
         at, mark = match.end(), match.group()
         if mark == "(":
-            calls.append([_word_before(text, at - 1).upper(), 0])
+            calls.append([_function(text, at - 1), 0])
             if calls[-1][0] == "INDIRECT" and book.moved:
                 # It reads the name of a sheet or a range, and these stay.
                 book.note("formula-text", part.sheet, "INDIRECT")
         elif mark == ")":
             if calls:
                 calls.pop()
+        elif mark in "{}":
+            array = mark == "{"
         elif mark in ",;":
-            if calls:
+            if calls and not array:
                 calls[-1][1] += 1
         elif mark == "[":
             if open_document:
@@ -389,11 +535,19 @@ def _formula(book, part, text: str, open_document: bool = False) -> list:
             end = _closed(text, at, mark)
             if end < 0:
                 return out
-            if mark == '"' and (not calls or calls[-1] != ["TEXT", 1]):  # not the format of a number
+            if mark == '"':
                 inside, places = _inside(text, at, end, mark)
-                if any(name == "INDIRECT" for name, _ in calls[-3:]) and inside.lower() in book.taken:
+                if calls and calls[-1] == ["TEXT", 1]:  # the format of a number
+                    if not _only_codes(inside) and book.one(inside):
+                        book.note("formula-text", part.sheet, inside)
+                elif any(name == "INDIRECT" for name, _ in calls[-3:]) and inside.lower() in book.taken:
                     if book.one(inside):
                         book.note("formula-text", part.sheet, inside)
+                elif at in given:
+                    if book.fits(inside):
+                        out += _placed(book.one(inside), places, mark)
+                    else:
+                        book.note("kept-text", part.sheet, inside)
                 else:
                     out += _placed(book.looked_for(part, inside, NAME), places, mark)
             at = end + 1
@@ -420,13 +574,9 @@ def _bracket(text: str, at: int) -> int:
     return min(at, size)
 
 
-def _columns(book, part, text: str, at: int, out: list) -> int:
-    """The columns in the brackets of a table, which begin at ``at``:
-    ``Table1[Column]``, ``Table1[[#Headers],[One]:[Two]]``. Where they end."""
-    start = at - 1
-    while start > 0 and (text[start - 1].isalnum() or text[start - 1] in "_.\\"):
-        start -= 1
-    columns = book.tables.get(text[start:at - 1].lower())
+def _names(text: str, at: int) -> tuple:
+    """``(found, end)``: where the names are in the brackets that begin at
+    ``at``, and where the brackets end."""
     found = []
     if text[at:at + 1] in ("[", " "):
         while at < len(text) and text[at] != "]":
@@ -438,6 +588,17 @@ def _columns(book, part, text: str, at: int, out: list) -> int:
     else:
         found.append((at, _bracket(text, at)))
         at = found[0][1]
+    return found, at + 1
+
+
+def _columns(book, part, text: str, at: int, out: list) -> int:
+    """The columns in the brackets of a table, which begin at ``at``:
+    ``Table1[Column]``, ``Table1[[#Headers],[One]:[Two]]``. Where they end."""
+    start = at - 1
+    while start > 0 and (text[start - 1].isalnum() or text[start - 1] in "_.\\"):
+        start -= 1
+    columns = book.tables.get(text[start:at - 1].lower())
+    found, ending = _names(text, at)
     for a, b in found if columns else ():
         a += text[a:a + 1] == "@"
         name, places = [], []
@@ -450,7 +611,7 @@ def _columns(book, part, text: str, at: int, out: list) -> int:
         column = "".join(name)
         if column.lower() in columns:
             out += _placed(book.one(column), places + [b])
-    return at + 1
+    return ending
 
 
 def _open_formula(book, part, text: str) -> list:
@@ -583,6 +744,29 @@ def _end_formula(part):
     text, items = _taken(part)
     if '"' in text or "[" in text or "INDIRECT" in text.upper():
         _later(part, _formula, items)
+
+
+def _cell_formula(part, name, start, end):
+    """The formula of a cell, or of the cells of a column."""
+    _formula_text(part, name, start, end)
+    return _end_cell_formula
+
+
+def _end_cell_formula(part):
+    text, items = _taken(part)
+    if '"' in text or "[" in text or "INDIRECT" in text.upper():
+        _giving(part, text, items)
+
+
+def _giving(part, text: str, items: list, open_document: bool = False) -> None:
+    """Put by ``text``, the formula of a cell, and note what it gives."""
+    book = part.sheet.book
+    given = set()
+    if '"' in text and book.conversion.results:
+        for at, end, whole in _given(text, open_document):
+            book.give(_inside(text, at, end, '"')[0], whole)
+            given.add(at)
+    _later(part, lambda book, part, text: _formula(book, part, text, open_document, given), items)
 
 
 def _validation(part, name, start, end):
@@ -863,10 +1047,11 @@ _XLSX = {
     "x:rPh": _phonetic,
     "x:c": _cell,
     "x:v": _cell_value,
-    "x:f": _formula_text,
+    "x:f": _cell_formula,
     "x:formula": _formula_text,
-    "x:calculatedColumnFormula": _formula_text,
-    "x:totalsRowFormula": _formula_text,
+    "x:calculatedColumnFormula": _cell_formula,
+    "x:totalsRowFormula": _cell_formula,
+    "x:numFmt": _number_format,
     "x:dataValidation": _validation,
     "x14:dataValidation": _validation,
     "x:formula1": _validation_text,
@@ -926,7 +1111,7 @@ def _ods_cell(part, name, start, end):
             kind = part.text[a:b]
         elif attribute == "table:formula" and a < b:
             sheet.book.formulas += 1
-            _open_later(part, a, b)
+            _open_later(part, a, b, True)
         elif attribute == "office:string-value" and a < b:
             item = part.item(a, b)
             sheet.book.text(item[0])
@@ -943,10 +1128,25 @@ def _ods_cell(part, name, start, end):
     return ending
 
 
-def _open_later(part, a: int, b: int) -> None:
+def _open_later(part, a: int, b: int, of_cell: bool = False) -> None:
     item = part.item(a, b)
     if '"' in item[0] or "INDIRECT" in item[0].upper():
-        _later(part, _open_formula, [item])
+        if of_cell:
+            _giving(part, item[0], [item], True)
+        else:
+            _later(part, _open_formula, [item])
+
+
+def _ods_format(part, name, start, end):
+    """number:text: a text in the format of a number or a date (0.18.0)."""
+    _text_block(part, name, start, end)
+    return _end_ods_format
+
+
+def _end_ods_format(part):
+    text, items = _taken(part)
+    for start, end, new in part.conversion.format_text(text):
+        _write(part, items, start, end, new)
 
 
 def _ods_paragraph(part, name, start, end):
@@ -1064,6 +1264,7 @@ _ODS = {
     "table:error-message": _ods_values("table:title"),
     "table:filter-condition": _ods_filter,
     "table:filter-set-item": _ods_filter,
+    "number:text": _ods_format,
     "style:map": _ods_condition("style:condition"),
     "calcext:condition": _ods_condition("calcext:value"),
     "table:data-pilot-field": _ods_values("table:source-field-name", "table:selected-page", "tableooo:display-name"),

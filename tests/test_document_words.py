@@ -29,6 +29,7 @@ from akademtranslit.documents import (
     document_texts,
     replace_in_document,
 )
+from akademtranslit.spreadsheets import _given
 from akademtranslit.tables import SCRIPTS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -83,6 +84,27 @@ DELETED = {"docx-changes": ["ча\tшаҳар", "чироқ"], "html-deleted": [
 IN_FORMULAS = {"docx-pictures": 1, "docx-formulas": 32, "docx-formulas-latin": 10, "pptx-formulas": 2, "xlsx-equations": 1}
 
 
+def given_texts(data: bytes, options: dict) -> list:
+    """The texts that only the formulas of a workbook give, or the formats of
+    numbers have (0.18.0), each once: they are in no text of the list either."""
+    out = {}
+    for name, content in unpacked(data).items() if data[:2] == b"PK" else ():
+        text = content.decode("utf-8", "replace") if name.endswith(".xml") else ""
+        for found in re.findall(r"<(?:s:)?(?:f|calculatedColumnFormula|totalsRowFormula)(?: [^>]*)?>([^<]*)<", text) if "/worksheets/" in name or "/tables/" in name else ():
+            found = html.unescape(found)
+            out.update((found[at:end].replace('""', '"'), None) for at, end, _ in _given(found, False))
+        for found in re.findall('table:formula=(?:"([^"]*)"|\'([^\']*)\')', text):
+            found = html.unescape("".join(found))
+            out.update((found[at:end].replace('""', '"'), None) for at, end, _ in _given(found, True))
+        for found in re.findall('formatCode="([^"]*)"|<c:formatCode>([^<]*)<', text):
+            code = html.unescape("".join(found))
+            texts = re.findall('[\\\\_*].|\\[[^\\]]*\\]|"([^"]+)"', code)
+            if len(convert(code, target=options.get("target", "latin_2026"))) < 256:  # else it stays
+                out.update((one, None) for one in texts if one)
+        out.update((html.unescape(re.sub("<!--.*?-->", "", one)), None) for one in re.findall("<number:text>(.*?)</number:text>", text))
+    return list(out)
+
+
 def word_count(text: str, options: dict) -> int:
     given = {"skip_english": True, **options}
     source, target = given.pop("source", "auto"), given.pop("target", "latin_2026")
@@ -98,7 +120,8 @@ def test_the_texts_are_those_that_convert_document_counts(name):
     report = convert_document(data, format=form, **options).report
     deleted = DELETED.get(name, [])
     assert len(texts) + len(deleted) == report["paragraphs"]
-    assert sum(word_count(text, options) for text in texts + deleted) + IN_FORMULAS.get(name, 0) == report["words"]
+    given = [text for text in given_texts(data, options) if text not in texts]
+    assert sum(word_count(text, options) for text in texts + deleted + given) + IN_FORMULAS.get(name, 0) == report["words"]
     assert all(LETTER.search(text) for text in texts)
 
 
@@ -625,7 +648,8 @@ def test_a_file_changed_at_random(seed):
     # reads the language tags, and substituted() takes the quotes of 'шаҳар' for
     # apostrophes.
     out = ("docx-encodings", "epub-utf-16", "xlsx-long", "docx-abbreviations", "docx-abbreviations-1995",
-           "docx-formulas", "docx-formulas-latin", "pptx-formulas", "xlsx-equations")
+           "docx-formulas", "docx-formulas-latin", "pptx-formulas", "xlsx-equations",
+           "xlsx-results", "xlsx-results-1995", "ods-results", "xlsx-results-latin", "docx-chart-format")
     good = [file for file in GOOD if file[0] not in out]
     done = {True: 0, False: 0}
     for _ in range(400):

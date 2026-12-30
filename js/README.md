@@ -196,7 +196,8 @@ in `o'quvchi` and `o‘quvchi`, and `replaced` counts the two apart (0.15.0).
   and only then. A service worker has no `import()`: bundle the modules into one file
   there.
 - The words in the formulas of Word and PowerPoint are converted too (0.18.0), and
-  variables and functions stay.
+  variables and functions stay. In a workbook so is what a formula gives,
+  `IF(A1>5,"Кўп","Кам")`, and the text in quotes of the format of a number.
 - A text file is read when `format` says what it is (0.12.0): `convertDocument(
   bytes, "auto", "latin_2026", { format: "html" })`, or `"srt"`, `"vtt"`, `"po"`,
   `"json"`. It takes the bytes of a file, not a page that is open in the

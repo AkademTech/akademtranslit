@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 
 from document_samples import CDR, DECLARATION, MC, MICROSOFT, OASIS, ODF, OOXML, STRICT, A, C, M, R, Sample, body, content_types, p
@@ -176,14 +177,148 @@ FORMULAS = [
     ("COUNTIF('Ҳисо\"бот'!A:A,\"Қарши\")", "COUNTIF('Ҳисо\"бот'!A:A,\"Qarşi\")"),
     ('TEXT(B1,"Тошкент")', 'TEXT(B1,"Тошкент")'),
     ('TEXT(IF(A1="Қарши",1,2),"йил")', 'TEXT(IF(A1="Qarşi",1,2),"йил")'),
+    # A part of what the formula gives (0.18.0).
+    ('"Жами: "&amp;B2', '"Jami: "&amp;B2'),
     # What stays, with the warning.
     ('COUNTIF(A:A,"Тош*")', 'COUNTIF(A:A,"Тош*")'),
     ('LEFT(A1,3)="Тош"', 'LEFT(A1,3)="Тош"'),
-    ('"Жами: "&amp;B2', '"Жами: "&amp;B2'),
     ("INDIRECT(\"'Лист'!A1\")", "INDIRECT(\"'Лист'!A1\")"),
     ('INDIRECT("Қарши")', 'INDIRECT("Қарши")'),
     ('"тугамаган', '"тугамаган'),
 ]
+
+# (formula, the formula converted, the texts that the warning names): what a
+# formula gives (0.18.0). Each is alone in a workbook whose cell B1 is "Кам".
+RESULTS = [
+    # The formula is a text, or gives one of its arguments.
+    ('"Ўртача"', '"Örtaça"', ()),
+    ('IF(F6>5000000,"Кўп","Кам")', 'IF(F6>5000000,"Köp","Kam")', ()),
+    ('IF(F6>5,"Кўп")', 'IF(F6>5,"Köp")', ()),
+    ('_xlfn.IFS(F6>1,"Оз",F6>0,"Ўртача")', '_xlfn.IFS(F6>1,"Oz",F6>0,"Örtaça")', ()),
+    ('_xlfn.SWITCH(F6,1,"Бир",2,"Икки","Бошқа")', '_xlfn.SWITCH(F6,1,"Bir",2,"Ikki","Boşqa")', ()),
+    ('_xlfn.SWITCH(B2,"Ҳа",1,"Йўқ","Нол")', '_xlfn.SWITCH(B2,"Ҳа",1,"Йўқ","Nol")', ("Ҳа", "Йўқ")),
+    ('CHOOSE(F6,"Душанба","Сешанба")', 'CHOOSE(F6,"Duşanba","Seşanba")', ()),
+    ('IFERROR(VLOOKUP("Кам",A1:B9,2,0),"Топилмади")', 'IFERROR(VLOOKUP("Kam",A1:B9,2,0),"Topilmadi")', ()),
+    ('_xlfn.IFNA(B1,"Йўқ")', '_xlfn.IFNA(B1,"Yöq")', ()),
+    ('HYPERLINK("https://example.org/шу","Ҳавола")', 'HYPERLINK("https://example.org/шу","Havola")', ()),
+    ('HYPERLINK("#Варақ!A1","Варақ")', 'HYPERLINK("#Варақ!A1","Varaq")', ("#Варақ!A1",)),
+    # One in another, and in parentheses.
+    ('IF(F6>90,"Аъло",IF(F6>70,"Яхши","Ёмон"))', 'IF(F6>90,"Aʼlo",IF(F6>70,"Yaxşi","Yomon"))', ()),
+    ('IFERROR(IF(F6>5,"Кўп","Оз"),"")', 'IFERROR(IF(F6>5,"Köp","Oz"),"")', ()),
+    ('IF (F6>5, ("Кўп") , ( ("Оз") ) )', 'IF (F6>5, ("Köp") , ( ("Oz") ) )', ()),
+    ('=+IF(F6>5,"Кўп","Оз")', '=+IF(F6>5,"Köp","Oz")', ()),
+    ('if(F6>5,"Кўп","Оз")', 'if(F6>5,"Köp","Oz")', ()),
+    # Parts of a text that is put together.
+    ('"Жами: "&F6&" сўм"', '"Jami: "&F6&" söm"', ()),
+    ('("Жами: "&F6)&" сўм"', '("Jami: "&F6)&" söm"', ()),
+    ('CONCATENATE("Жами: ",F6," сўм")', 'CONCATENATE("Jami: ",F6," söm")', ()),
+    ('_xlfn.TEXTJOIN(" ва ",TRUE,B1:B9)&_xlfn.CONCAT("шаҳар",F6)', '_xlfn.TEXTJOIN(" va ",TRUE,B1:B9)&_xlfn.CONCAT("şahar",F6)', ()),
+    ('F6&IF(F6>1," дона","")', 'F6&IF(F6>1," dona","")', ()),
+    ('"МЧЖ ""Наврўз"""', '"MÇJ ""Navröz"""', ()),
+    ("'Ҳисо\"бот'!A1&\" сўм\"", "'Ҳисо\"бот'!A1&\" söm\"", ()),
+    ('Савдо[[#This Row],[Сони]]&" дона"', 'Савдо[[#This Row],[Сони]]&" dona"', ()),
+    # What it compares is not what it gives, but may be the text of a cell.
+    ('IF(B2="Ҳа","Бор","Йўқ")', 'IF(B2="Ҳа","Bor","Yöq")', ("Ҳа",)),
+    ('IF(B1="Кам","Озгина",B1)', 'IF(B1="Kam","Ozgina",B1)', ()),
+    ('IF(LEFT(B1,3)="Тош","Ҳаққоний","Шубҳали")', 'IF(LEFT(B1,3)="Тош","Haqqoniy","Şubhali")', ("Тош",)),
+    ('IF(F6>1,B2<>"Тош","Йўқ")', 'IF(F6>1,B2<>"Тош","Yöq")', ("Тош",)),
+    ('("Тош"&F6)=B2', '("Тош"&F6)=B2', ("Тош",)),
+    ('IF(F6>1,"Кўп","Оз")="Оз"', 'IF(F6>1,"Кўп","Оз")="Оз"', ("Кўп", "Оз")),
+    # What another function has.
+    ('COUNTIF(B1:B9,"Кам")', 'COUNTIF(B1:B9,"Kam")', ()),
+    ('COUNTIF(B1:B9,"Тош*")', 'COUNTIF(B1:B9,"Тош*")', ("Тош*",)),
+    ('COUNTIF(B1:B9,"*"&"Тош"&"*")', 'COUNTIF(B1:B9,"*"&"Тош"&"*")', ("Тош",)),
+    ('COUNTIF(B1:B9,IF(F6>1,"Тош*","Кам"))', 'COUNTIF(B1:B9,IF(F6>1,"Тош*","Kam"))', ("Тош*",)),
+    ('IF(F6>1,UPPER("тош"),"Оз")', 'IF(F6>1,UPPER("тош"),"Oz")', ("тош",)),
+    ('F6+N("изоҳ")', 'F6+N("изоҳ")', ("изоҳ",)),
+    ('МойIF(1,"Тош")&Йиғ("Тош")', 'МойIF(1,"Тош")&Йиғ("Тош")', ("Тош",)),
+    # An array of constants: its commas are not between the arguments.
+    ('CHOOSE(MATCH(F6,{"бир","уч"},0),"Бир","Икки")', 'CHOOSE(MATCH(F6,{"bir","уч"},0),"Bir","Ikki")', ("уч",)),
+    ('IF({1,0},"Кўп","Оз")', 'IF({1,0},"Köp","Oz")', ()),
+    ('INDEX({"Душанба";"Сешанба"},F6)', 'INDEX({"Душанба";"Сешанба"},F6)', ("Душанба", "Сешанба")),
+    # The format of a number.
+    ('TEXT(F6,"0 сўм")', 'TEXT(F6,"0 сўм")', ("0 сўм",)),
+    ('TEXT(F6,"[Red]#,##0"" сўм""")&" жами"', 'TEXT(F6,"[Red]#,##0"" сўм""")&" jami"', ('[Red]#,##0" сўм"',)),
+    ('TEXT(F6,"0 см")&TEXT(F6,"дд ммм, йил")', 'TEXT(F6,"0 см")&TEXT(F6,"дд ммм, йил")', ("0 см", "дд ммм, йил")),
+    ('TEXT(F6,"ДД.ММ.ГГГГ чч:мм")&TEXT(F6,"[$-419]ГГГГММДД")&TEXT(F6,"Основной")', 'TEXT(F6,"ДД.ММ.ГГГГ чч:мм")&TEXT(F6,"[$-419]ГГГГММДД")&TEXT(F6,"Основной")', ()),
+    # A text with no end.
+    ('IF(F6>5,"Кўп","Оз', 'IF(F6>5,"Köp","Оз', ()),
+]
+
+# (format of a number, the format converted): only a text in quotes changes.
+FORMATS = [
+    ('#,##0" сўм"', '#,##0" söm"'),
+    ('0" дона";[Red]-0" дона";"йўқ";@" (матн)"', '0" dona";[Red]-0" dona";"yöq";@" (matn)"'),
+    ('_-* #,##0.00\\ [$сўм-843]_-;\\"0" сўм"', '_-* #,##0.00\\ [$сўм-843]_-;\\"0" söm"'),
+    ('ДД.ММ.ГГГГ" йил"', 'ДД.ММ.ГГГГ" yil"'),
+    ('0\\ \\с\\ў\\м', '0\\ \\с\\ў\\м'),
+    ('0 сўм', '0 сўм'),
+    ('_"0" сўм"*"', '_"0" söm"*"'),
+    ('["а"]0"шт"', '["а"]0"şt"'),
+    ('0"тугамаган', '0"тугамаган'),
+    ('0"""шаҳар"', '0"""şahar"'),
+    ('0' + '"' + "ш" * 130 + '"', '0' + '"' + "ş" * 130 + '"'),
+]
+
+
+def quoted(text: str) -> str:
+    """``text`` as the value of an attribute or the text of an element."""
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def result_book(*formulas, first: str = "Кам", more: str = "") -> list:
+    """A workbook with ``first`` in B1 and the formulas from D2 down."""
+    return xlsx(workbook("Варақ1"), [sheet(cells(0, column="B") + "".join(formula(f"D{n}", quoted(text), "0") for n, text in enumerate(formulas, 2)), more)], shared(first))
+
+
+def open_formula(text: str) -> str:
+    """A formula of :data:`RESULTS` as ODS writes it: ``;`` between the
+    arguments, references in brackets, other names of newer functions."""
+    out = []
+    for n, piece in enumerate(re.split('("(?:[^"]|"")*"|\'[^\']*\'!A1)', text.lstrip("="))):
+        if n % 2 == 0:
+            piece = piece.replace(";", "|").replace(",", ";").replace("_xlfn.", "COM.MICROSOFT.")
+            piece = re.sub("([A-Z][0-9]):([A-Z][0-9])", r"[.\1:.\2]", piece)
+            piece = re.sub(r"(?<![.\w])([A-Z][0-9])\b", r"[.\1]", piece)
+        elif piece.startswith("'"):
+            piece = f"[{piece[:-3]}.A1]"
+        out.append(piece)
+    return "of:=" + "".join(out)
+
+
+def result_ods(*formulas, first: str = "Кам", before: str = "") -> list:
+    return ods('<table:table table:name="A"><table:table-row>' + ods_cell(first) + "".join(
+        ods_cell("0", f'table:formula="{quoted(text)}" office:value-type="float" office:value="0"') for text in formulas
+    ) + "</table:table-row></table:table>", before=before)
+
+
+#: The formulas of :data:`RESULTS` together, with what looks for a text that only
+#: they give: a filter, a rule of a format, another formula; and the formats.
+RESULT_BOOK = xlsx(
+    workbook("Варақ1", names='<definedName name="энг">"Сешанба"</definedName><definedName name="номи">"Тошкент"</definedName>'),
+    [sheet(
+        cells(0, column="B") + formula("B2", 'IF(F6&gt;1,"Кўп","Кам")', "Кўп", "str")
+        + "".join(formula(f"D{n}", quoted(text), "0") for n, (text, _, _) in enumerate(RESULTS, 3))
+        + formula("E99", 'COUNTIF(D:D,"&lt;&gt;яхши")+COUNTIF(D:D,"Жами: ")', "0"),
+        '<autoFilter ref="D1:D9"><filterColumn colId="0"><filters><filter val="Ёмон"/><filter val="Жами: 5 сўм"/></filters></filterColumn></autoFilter>'
+        '<conditionalFormatting sqref="D1:D9"><cfRule type="cellIs" operator="equal"><formula>"Аъло"</formula></cfRule>'
+        '<cfRule type="cellIs" operator="equal"><formula>"Аълочи"</formula></cfRule></conditionalFormatting>',
+    )],
+    shared("Кам"),
+    ("xl/styles.xml", f'<styleSheet {X}><numFmts count="{len(FORMATS)}">' + "".join(
+        f'<numFmt numFmtId="{n}" formatCode="{quoted(code)}"/>' for n, (code, _) in enumerate(FORMATS, 164))
+     + '</numFmts><dxfs count="1"><dxf><numFmt numFmtId="199" formatCode="0&quot; киши&quot;"/></dxf></dxfs></styleSheet>'),
+    ("xl/charts/chart1.xml", f'<c:chartSpace {C} {A}><c:ser><c:dLbls><c:numFmt formatCode="0&quot; сўм&quot;" sourceLinked="0"/></c:dLbls><c:val><c:numRef><c:f>A1</c:f>'
+     '<c:numCache><c:formatCode>#,##0" сўм"</c:formatCode><c:pt idx="0"><c:v>12</c:v></c:pt></c:numCache></c:numRef></c:val></c:ser></c:chartSpace>'),
+)
+
+#: The formats of ODS, and the formulas of :data:`RESULTS` in its form.
+RESULT_ODS = result_ods(
+    *(open_formula(text) for text, _, _ in RESULTS),
+    before='<office:automatic-styles><number:number-style xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" style:name="N1"><number:number number:min-integer-digits="1"/>'
+           "<number:text> сўм</number:text></number:number-style><number:currency-style xmlns:number=\"urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0\"><number:number/>"
+           '<number:text>&#160;ша<!-- a -->ҳар </number:text><number:currency-symbol number:language="uz">сўм</number:currency-symbol></number:currency-style></office:automatic-styles>',
+)
 
 FORMULA_BOOK = xlsx(
     workbook("Лист", "2-varaq", names='<definedName name="Қарши">Лист!$A$1</definedName><definedName name="Рўйхат">"Тошкент"</definedName>'
@@ -379,4 +514,14 @@ SAMPLES = [
         ("[Content_Types].xml", content_types(["word/document.xml"])), ("word/document.xml", body(p("Матн")))]))),
     Sample("ods-cells", "an ODF spreadsheet", ODS_BOOK),
     Sample("ods-cells-1995", "the same to latin_1995", ODS_BOOK, target="latin_1995"),
+    Sample("xlsx-results", "the texts that formulas give, and those of formats (0.18.0)", RESULT_BOOK),
+    Sample("xlsx-results-1995", "the same to latin_1995", RESULT_BOOK, target="latin_1995"),
+    Sample("ods-results", "the same in ODS", RESULT_ODS),
+    Sample("xlsx-results-latin", "the same from Latin to Cyrillic", result_book(
+        'IF(F6>5,"Koʻp","Kam")', '"Jami: "&F6&" soʻm"', 'IF(B1="Kam","Ha","Yoʻq")', 'TEXT(F6,"dd.mm.yyyy hh:mm")', 'TEXT(F6,"yyyymmdd")',
+        'TEXT(F6,"[Red]0.00E+00")', 'TEXT(F6,"General")', 'TEXT(F6,"0 soʻm")', 'TEXT(F6,"dd mmmm yyyy yil")', first="Kam"), target="cyrillic"),
+    Sample("docx-chart-format", "the format of the numbers of a chart (0.18.0)", [
+        ("[Content_Types].xml", content_types(["word/document.xml", "word/charts/chart1.xml"])), ("word/document.xml", body(p("Нархлар"))),
+        ("word/charts/chart1.xml", f'<c:chartSpace {C} {A}><c:ser><c:val><c:numRef><c:numCache><c:formatCode>0" сўм"</c:formatCode><c:pt idx="0"><c:v>5</c:v></c:pt></c:numCache></c:numRef></c:val></c:ser>'
+         '<c:valAx><c:numFmt formatCode="0&quot; сўм&quot;" sourceLinked="1"/></c:valAx></c:chartSpace>')]),
 ]

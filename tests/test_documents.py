@@ -228,7 +228,7 @@ def test_the_parts_of_a_docx():
     }.items():
         assert texts(after[name]) == expected
     assert texts(after["word/charts/chart1.xml"], "a:t") == ["Hosil", "dorlik"]
-    # The numbers of a chart, its formulas and the format of its numbers stay.
+    # The numbers of a chart, its formulas and the codes in the format of its numbers stay.
     assert texts(after["word/charts/chart1.xml"], "c:v") == ["Ğalla", "1-çorak", "12,5 минг"]
     assert texts(after["word/charts/chart1.xml"], "c:f") == texts(before["word/charts/chart1.xml"], "c:f")
     assert texts(after["word/charts/chartex1.xml"], "cx:pt") == ["Çöl", "5 минг"]

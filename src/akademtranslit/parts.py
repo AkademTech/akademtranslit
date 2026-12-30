@@ -93,6 +93,7 @@ _KNOWN = {
     _OASIS + "style:1.0": "style",
     _OASIS + "form:1.0": "form",
     _OASIS + "meta:1.0": "meta",
+    _OASIS + "datastyle:1.0": "number",
     _OASIS + "manifest:1.0": "manifest",
     "urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0": "calcext",
     "http://openoffice.org/2009/table": "tableooo",
@@ -227,6 +228,9 @@ class _Rewriting:
     #: Whether a text is mended first (0.18.0): then :meth:`changes` is given
     #: what ``_Part.mending`` says too.
     mends = False
+    #: Whether the texts that the formulas of a workbook give, and those in the
+    #: formats of numbers, are read too (0.18.0).
+    results = False
 
     def __init__(self):
         self.paragraphs = self.words = self.changed = 0
@@ -240,6 +244,11 @@ class _Rewriting:
     def equation(self, whole: str, ends: list, counted: bool, place: int) -> list:
         """:meth:`changes` of a text of a formula (``m:oMath``; 0.18.0), at
         ``place`` in it: 0, or :data:`_INDEX` and :data:`_NAME`."""
+        return []
+
+    def format_text(self, whole: str, counted: bool = True) -> list:
+        """:meth:`changes` of ``whole``, a text in the format of a number
+        (``0" сўм"``; 0.18.0). It is no paragraph, and is counted once."""
         return []
 
     def uncount(self, whole: str, found: list) -> None:
@@ -335,9 +344,12 @@ def _by_character(whole: str, edits: list) -> list:
 class _Conversion(_Rewriting):
     """The arguments of one :func:`convert_document`, read, and its counts."""
 
+    results = True
+
     def __init__(self, arguments: tuple, mends: bool = False):
         super().__init__()
         self.mends = mends
+        self.formats: set = set()  # the texts of formats that are counted
         self.mended = 0
         self.tallies: dict = {}  # a text that was mended -> (words that changed, places mended), as counted
         self.arguments = arguments
@@ -400,6 +412,14 @@ class _Conversion(_Rewriting):
         :func:`_is_formula_word`. It is not mended, no hyphen is written in a
         date, which would be a minus, and it is not counted as a paragraph."""
         return self.converted(whole, ends, counted, place)
+
+    def format_text(self, whole: str, counted: bool = True) -> list:
+        paragraphs = self.paragraphs
+        found = self.changes(whole, [len(whole)], counted and whole not in self.formats)
+        if counted:
+            self.formats.add(whole)
+        self.paragraphs = paragraphs
+        return found
 
     def converted(self, whole: str, ends: list, counted: bool, place: int = None) -> list:
         """:meth:`changes` of a text as it is, with nothing to mend.
@@ -1003,6 +1023,73 @@ def _chart_text(part, name, start, end):
     return None if part.numbers else _text_block(part, name, start, end)
 
 
+def _rewritten(whole: str, found: list) -> str:
+    """``whole`` with the changes ``found`` made."""
+    out = []
+    at = 0
+    for start, end, new in found:
+        out += (whole[at:start], new)
+        at = end
+    out.append(whole[at:])
+    return "".join(out)
+
+
+def _write(part, items: list, start: int, end: int, new: str) -> None:
+    """``new`` for the characters ``start`` to ``end`` of the joined texts of
+    ``items``: in the first text that has any of them."""
+    at = 0
+    for text, node in items:
+        a, b = max(start - at, 0), min(end - at, len(text))
+        if a < b and node is not None:
+            part.change(node, a, b, new, text[a:b])
+            new = ""
+        at += len(text)
+
+
+# In the format of a number: a character after one of these three is not a code
+# (after _ it is only a width, after * it fills the cell); then the codes in
+# brackets, and a text in quotes.
+_FORMAT_RE = re.compile('[\\\\_*].|\\[[^\\[\\]]*\\]|"([^"]*)"', re.DOTALL)
+# The most characters Excel takes in one.
+_LONGEST_FORMAT = 255
+
+
+def _format_code(part, items: list) -> None:
+    """Convert the texts in quotes of the format of a number (0.18.0):
+    ``#,##0" сўм"``. No other letter is one of a text for sure: ``д`` may be
+    the code of a day."""
+    code = "".join(text for text, _ in items)
+    places = [match.span(1) for match in _FORMAT_RE.finditer(code)]
+    for counted in (False, True):
+        found = [
+            (start + a, start + b, new)
+            for start, end in places if start < end
+            for a, b, new in part.conversion.format_text(code[start:end], counted)
+        ]
+        if found and len(_rewritten(code, found)) > max(_LONGEST_FORMAT, len(code)):
+            return
+    for start, end, new in found:
+        _write(part, items, start, end, new)
+
+
+def _number_format(part, name, start, end):
+    for attribute, a, b in attributes(part.text, start, end):
+        if attribute == "formatCode" and a < b:
+            _format_code(part, [part.item(a, b)])
+
+
+def _format_element(part, name, start, end):
+    """The format of the numbers of a chart, as an element."""
+    _text_block(part, name, start, end)
+    return _end_format_element
+
+
+def _end_format_element(part):
+    block = part.blocks.pop()
+    part.mode = block.mode
+    _format_code(part, block.main)
+
+
 def _described(part, name, start, end):
     """The alternative text of a picture or a shape."""
     for attribute, a, b in attributes(part.text, start, end):
@@ -1076,6 +1163,8 @@ _OOXML = {
     "c:numCache": _numbers,
     "c:numLit": _numbers,
     "cx:numDim": _numbers,
+    "c:formatCode": _format_element,
+    **dict.fromkeys(("c:numFmt", "cx:numFmt", "cx:lvl"), _number_format),
     "wp:docPr": _described,
     "pic:cNvPr": _described,
     "p:cNvPr": _described,

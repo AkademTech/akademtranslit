@@ -88,6 +88,7 @@ const SHEET_TYPES = new Set([
     "sharedstrings",
     "comments",
     "table",
+    "styles",
     "pivottable",
     "pivotcachedefinition",
     "pivotcacherecords",

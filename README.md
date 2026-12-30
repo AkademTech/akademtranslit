@@ -1133,7 +1133,7 @@ Each warning has a `code` and the `part` it is about:
 | `embedded-file` | a file in the document, not converted |
 | `not-utf-8` | a part in another encoding, left as it is |
 | `data-binding` | a control whose text comes from `customXml`: Word may write the old text again |
-| `formula-text` | a formula, a filter or a rule looks for `texts` that no cell has whole (`"Тош*"`): they stay, and may not find what they did |
+| `formula-text` | a formula, a filter or a rule looks for `texts` that no cell has whole (`"Тош*"`): they stay, and may not find what they did; or a word is in the format of `TEXT` (0.18.0), which stays too |
 | `sheet-name` | the name of a `sheet` that the target would write in another way: it stays |
 | `kept-text` | `texts` of a workbook that stay as they are, everywhere in it: two names would become one, or the text too long for Excel |
 
@@ -1199,13 +1199,23 @@ these change together:
 | pivot tables, slicers | the fields and the items, as they are saved |
 | charts | the names and the categories, as they are saved |
 | the saved result of a formula | its text; and Excel is asked to calculate all formulas when it opens the workbook |
+| what a formula gives (0.18.0) | the formula itself when it is a text; the results in `IF`, `IFS`, `SWITCH`, `CHOOSE`, `IFERROR`, `IFNA`, `HYPERLINK`; the parts of a text put together with `&`, `CONCATENATE`, `CONCAT`, `TEXTJOIN`; one in another too |
+| the format of a number (0.18.0) | the text in quotes, `#,##0" сўм"`, also in a chart |
+
+A text that a formula gives whole is looked for as that of a cell. With
+`IF(A1>5;"Кўп";"Кам")` in a cell, `COUNTIF(B:B;"Кам")` and a filter by `Кам` change
+too, though no cell may have that text now. A part, `"Жами: "&A1`, is not.
 
 These stay: the names of sheets, ranges, tables and functions; links to
-other files; numbers and dates, and their formats; the names of a data cube.
+other files; numbers and dates, and the codes of their formats; the format in
+`TEXT(A1;"0 сўм")`; the names of a data cube. A text in any other place of a formula
+stays, unless it is the text of a cell: what is compared (`A1="Кам"`), an array
+(`{"Кам";"Кўп"}`), an argument of a function that the table does not name
+(`UPPER("кам")`, `LET`), and the value of a name.
 
 Three warnings say where to look, with the sheet and the first ten texts:
-`formula-text`, `sheet-name` and `kept-text`. A part of a text (`"Тош*"`,
-`LEFT(A1;3)="Тош"`) is not changed, since `Тош` may be another word: write it
+`formula-text`, `sheet-name` and `kept-text`. A part of a text that is looked for
+(`"Тош*"`, `LEFT(A1;3)="Тош"`) is not changed, since `Тош` may be another word: write it
 again by hand. `INDIRECT` is in `formula-text` too, when the workbook has a name
 that it may look for. A formula may also depend on the letters in a way that no
 warning finds: `LEN` and `MID` count `ш` and `sh` differently, and a lookup in a

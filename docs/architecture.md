@@ -1007,6 +1007,23 @@ whole text through `_cuts`, as in a paragraph. The work has three steps.
    with the sign of a criterion before it or without. Another text that conversion
    would change is named in `formula-text`.
 
+**What a formula gives** (0.18.0). `_given` reads the formula of a cell once more,
+with a tree of its places: an argument of a function, a group in parentheses, the
+formula itself. A place gives the result if the one around it does, `_gives` says
+that the function gives that argument, and no `=`, `<` or `>` stands in it. Whether an
+argument of `SWITCH` is the last one, and whether a place is compared, is known only at
+the end, so the places are settled then, in the order they were opened, in linear time.
+The texts found go to `given`, and at the start of the third step, whole ones into the
+map; the parts that `&` or `CONCATENATE` joins do not, since no cell has them. The
+formulas of names, of rules of formats and of validations give no cell a text, and are
+read as before.
+
+The formats of numbers are read by `_format_code` of `parts.py`, for `styles.xml` and
+for a chart, also that of a DOCX or PPTX, and by `_ods_format` for `number:text`. The
+texts of formulas and formats are counted in `words` and `changed` once each, and are no
+paragraphs; `_Rewriting.results` is false for `document_texts` and `replace_in_document`,
+which leave them out.
+
 `_xHHHH_`, the escape of SpreadsheetML, is read as the character it stands
 for, and never made: a text whose conversion would look like one is kept.
 A space that comes to the edge of a `t` gets `xml:space="preserve"`, and not the
