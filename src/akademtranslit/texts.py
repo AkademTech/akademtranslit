@@ -31,7 +31,7 @@ import re
 from .archive import DocumentError
 from .markup import escape
 from .pages import unescape_html
-from .parts import _AS_IS, _IN_TEXT, _KEEPS, _Part
+from .parts import _AS_IS, _BREAK, _IN_TEXT, _KEEPS, _Part
 
 # What an escape that is no character, or the name of a message, is read as.
 _OBJECT_MARK = "\N{OBJECT REPLACEMENT CHARACTER}"
@@ -158,15 +158,25 @@ class _Subtitles(_File):
             self.words(items, begin + at, begin + mark.start())
             at = mark.end()
             if mark.group(1):
-                # A space that becomes the hyphen of a date (22 | сентябрь ->
-                # 22- | sentabr) is written before the break, which stays.
-                items.append((" ", (begin + mark.start(), [0, 0], _AS_IS, _KEEPS, 1)))
+                items.append((" ", (begin + mark.start(), [0, mark.end() - mark.start()], _BREAK, _KEEPS, 1)))
             elif self.vtt:
                 language = _VTT_LANGUAGE_RE.match(mark.group())
                 if language is not None:
                     self.locale(begin + mark.start() + language.start(1), begin + mark.start() + language.end(1))
         self.words(items, begin + at, stop)
         self.convert(items)
+
+    def line_break(self, start: int, end: int, new: str) -> None:
+        """A space that becomes the hyphen of a date (22 | сентябрь -> 22- |
+        sentabr) is written before the break, which stays."""
+        if new:
+            self.changes.append((start, start, new))
+        else:
+            super().line_break(start, end, new)
+
+    def shown(self, items: list, whole: str) -> str:
+        """A line that ends is read as a space, and mended as what it is."""
+        return "".join("\n" if node[2] == _BREAK else text for text, node in items)
 
     def words(self, items: list, start: int, end: int) -> None:
         if start < end:

@@ -30,6 +30,7 @@ import re
 
 from .markup import _NAME_RE, attributes, unescape
 from .parts import (
+    _BREAK,
     _KEEPS,
     _ODF,
     _OOXML,
@@ -125,6 +126,7 @@ class _Workbook:
         self.main = main  # the name of the main part
         self.script = conversion.script
         self.deleted = conversion.deleted
+        self.mends = conversion.mends
         self.collects = conversion.collects and counted
         self.counted = counted
         self.known: dict = {}  # text -> what changes in it
@@ -180,10 +182,10 @@ class _Workbook:
                 self.kept.add(text)
                 _name(self.stays.setdefault(part, []), text)
 
-    def changes(self, whole: str, ends: list, counted: bool = True) -> list:
+    def changes(self, whole: str, ends: list, counted: bool = True, *more) -> list:
         """As ``_Conversion.changes``."""
         found = self.one(whole, self.counted)
-        return self.conversion.changes(whole, ends, False) if found and len(ends) > 1 else found
+        return self.conversion.changes(whole, ends, False, *more) if found and len(ends) > 1 else found
 
     def result(self, whole: str) -> str:
         found = self.one(whole)
@@ -945,9 +947,25 @@ def _ods_paragraph(part, name, start, end):
         return None
     block = part.blocks[-1]
     if block.main:
-        block.main.append(("\n", None))
+        block.main.append(("\n", _two_paragraphs(part, start, end) if part.conversion.mends else None))
     part.mode, part.strips = _TEXT, _KEEPS
     return _end_text
+
+
+_END_RE = re.compile("</([^ \t\r\n>]+)[ \t\r\n]*>[ \t\r\n]*")
+
+
+def _two_paragraphs(part, start: int, end: int):
+    """The line break between two paragraphs of a cell, of which the second
+    begins with the tag ``text[start:end]``: the end tag of the first and that
+    tag (0.18.0). Without them the two are one, in the style of the first.
+    ``None`` if there is something else between them."""
+    text = part.text
+    at = text.rfind("<", 0, part.at)
+    match = _END_RE.fullmatch(text, at, start) if at >= 0 else None
+    if match is None or _NAME_RE.match(text, start + 1).group() != match.group(1) or text[end - 2] == "/":
+        return None
+    return at, [0, end - at], _BREAK, _KEEPS, 1
 
 
 def _ods_space(part, name, start, end):

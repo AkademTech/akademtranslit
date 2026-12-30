@@ -102,6 +102,7 @@ import document_samples  # noqa: E402  tests/document_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
+import mend_documents  # noqa: E402  tests/mend_documents.py
 import mend_samples  # noqa: E402  tests/mend_samples.py
 import name_samples  # noqa: E402  tests/name_samples.py
 import page_samples  # noqa: E402  tests/page_samples.py
@@ -869,11 +870,12 @@ def changed_parts(result) -> dict:
 
 def document_cases() -> list:
     """Each sample of tests/document_samples.py, workbook_samples.py,
-    program_workbooks.py and page_samples.py, with what the library makes of
-    it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
-    each byte."""
+    program_workbooks.py, page_samples.py and mend_documents.py (0.18.0), with
+    what the library makes of it. A part that is not UTF-8 is ``{"latin1":
+    text}``, a character for each byte."""
     out = []
-    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES:
+    samples = document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES
+    for sample in [*samples, *mend_documents.SAMPLES]:
         case = {
             "id": sample.id,
             "about": sample.about,
@@ -902,15 +904,22 @@ def document_cases() -> list:
 
 
 def text_cases() -> list:
-    """The files that are texts, converted with ``format`` given."""
+    """The files that are texts, converted with ``format`` given; those of
+    tests/mend_documents.py (0.18.0) with ``mend=True``, and maybe the terms
+    of a ``Protect``."""
     out = []
     given = [(name, "html", target, text) for name, target, text, _ in page_samples.PAGES]
     given += [sample[:4] for sample in text_samples.TEXTS]
     given += [(name, format, "latin_2026", text) for name, format, text, _, _ in text_samples.REFUSED]
-    for name, format, target, text in given:
+    mended = [((name, format, target, text), {"mend": True, **options}) for name, format, target, text, _, _, options in mend_documents.TEXTS]
+    for (name, format, target, text), options in [(one, {}) for one in given] + mended:
         case = {"id": name, "format": format, "target": target, "text": text}
+        if options:
+            case["options"] = options
+            if "protect" in options:
+                options = dict(options, protect=lib.Protect(terms=options["protect"]))
         try:
-            result = convert_document(text.encode("utf-8"), target=target, format=format)
+            result = convert_document(text.encode("utf-8"), target=target, format=format, **options)
         except DocumentError as error:
             case["error"] = {"code": error.code, "message": str(error)}
         else:

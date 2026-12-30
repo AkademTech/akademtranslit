@@ -30,7 +30,19 @@ import re
 
 from .archive import DocumentError
 from .markup import CDATA, TEXT, attributes, escape
-from .parts import _AS_IS, _DELETED, _IN_VALUE, _KEEPS, _TEXT, _Block, _end_text, _Part, _text_block
+from .parts import (
+    _AS_IS,
+    _BREAK,
+    _DELETED,
+    _IN_TEXT,
+    _IN_VALUE,
+    _KEEPS,
+    _TEXT,
+    _Block,
+    _end_text,
+    _Part,
+    _text_block,
+)
 
 # --- references --------------------------------------------------------------------------
 
@@ -269,6 +281,8 @@ class _Page(_Part):
 
     def words(self, start: int, end: int, kind: int = TEXT) -> None:
         """The text ``text[start:end]`` of the paragraph."""
+        if start == 0 and self.conversion.mends and self.text.startswith("\N{ZERO WIDTH NO-BREAK SPACE}"):
+            start = 1  # the byte order mark of the file is not a character of its text
         if start < end and not self.hidden:
             self.mode = _DELETED if self.blocks[-1].removed else _TEXT
             self.strips = _KEEPS
@@ -279,9 +293,33 @@ class _Page(_Part):
         self.convert(self.blocks[-1].deleted, True)
         self.convert(self.blocks[-1].main)
 
-    def between(self, text: str) -> None:
+    def between(self, text: str, node: tuple = None) -> None:
         if not self.hidden:
-            self.gap(text)
+            self.gap(text, node)
+
+    def shown(self, items: list, whole: str) -> str:
+        """The line ends of the file around a ``<br>`` are spaces that nobody
+        sees; the line ends there, once."""
+        out = [text for text, _ in items]
+        for n, (text, node) in enumerate(items):
+            if text == "\n" and (node is None or node[2] == _BREAK):
+                if n and items[n - 1][1] is not None and items[n - 1][1][2] != _BREAK:
+                    kept = out[n - 1].rstrip(_SPACES)
+                    out[n - 1] = kept + " " * (len(out[n - 1]) - len(kept))
+                if n + 1 < len(items) and items[n + 1][1] is not None and items[n + 1][1][2] != _BREAK:
+                    kept = out[n + 1].lstrip(_SPACES)
+                    out[n + 1] = " " * (len(out[n + 1]) - len(kept)) + kept
+        return "".join(out)
+
+    def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
+        """As in any part; but what is mended is not to make a tag of a text:
+        a character that does not show stays after a ``<``."""
+        at, places, form, *_ = node
+        if not new and form == _IN_TEXT:
+            at += start if places is None else places[start]
+            if at and self.text[at - 1] == "<":
+                return
+        super().change(node, start, end, new, old)
 
     def passed(self, start: int) -> int:
         """Where a comment, a declaration or an instruction ends, or -1."""
@@ -344,7 +382,7 @@ class _Page(_Part):
         if name in _BLOCKS or (self.foreign and name in _SVG_BLOCKS):
             self.flush()
         elif name == "br":
-            self.between("\n")
+            self.between("\n", (start, [0, end - start], _BREAK, _KEEPS, 1) if empty and self.conversion.mends else None)
         elif name in _OBJECTS or name in _KEPT:
             self.between(" ")
         elif name != "del":

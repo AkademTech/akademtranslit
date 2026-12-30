@@ -18,6 +18,8 @@ from . import _convert_text, _steps
 from .archive import DocumentError
 from .detailed import AMBIGUOUS, to_cyrillic_notes
 from .markup import CDATA, EMPTY, END, MarkupError, Namespaces, attributes, escape, tokens, unescape
+from .mend import _MARKS, _applied, _composed as _put_together
+from .mend import _changes as _mendings
 from .rules import (
     CYRILLIC_WORD,
     LATIN_1995_WORD,
@@ -172,6 +174,9 @@ class _Rewriting:
     deleted = True
     #: Whether the texts are kept, in ``_Part.texts``.
     collects = False
+    #: Whether a text is mended first (0.18.0): then :meth:`changes` is given
+    #: what ``_Part.mending`` says too.
+    mends = False
 
     def __init__(self):
         self.paragraphs = self.words = self.changed = 0
@@ -248,11 +253,38 @@ class _Rewriting:
         return text, result, str
 
 
+def _by_character(whole: str, edits: list) -> list:
+    """``edits``, changes that :mod:`akademtranslit.mend` makes in ``whole``,
+    as changes of one character each: a letter or a mark that stays is where it
+    was, in the format that it had. A letter that comes of more (``ﬁ``, ``o ‘``
+    -> ``ö``) is where the first of them was."""
+    out = []
+    for start, end, new, kind in edits:
+        found = []
+        done = 0
+        for at in range(start, end):
+            ch = whole[at]
+            letter = new[done:done + 1]
+            if letter and (ch == letter or (ch in _MARKS and letter in _MARKS)):
+                done += 1
+            else:
+                letter = ""
+            if ch != letter:
+                found.append((at, at + 1, letter, kind))
+        if done < len(new):
+            found = [(at, at + 1, new if at == start else "", kind) for at in range(start, end)]
+        out += found
+    return out
+
+
 class _Conversion(_Rewriting):
     """The arguments of one :func:`convert_document`, read, and its counts."""
 
-    def __init__(self, arguments: tuple):
+    def __init__(self, arguments: tuple, mends: bool = False):
         super().__init__()
+        self.mends = mends
+        self.mended = 0
+        self.tallies: dict = {}  # a text that was mended -> (words that changed, places mended), as counted
         self.arguments = arguments
         self.source, self.target, _, table, self.fold, *_ = arguments
         self.transforms = {script: _remembered(_steps(script, self.target, table)) for script in SCRIPTS}
@@ -260,8 +292,56 @@ class _Conversion(_Rewriting):
         self.script = "Cyrl" if self.target == CYRILLIC else "Latn"
         self.ambiguous: dict = {}
 
-    def changes(self, whole: str, ends: list, counted: bool = True) -> list:
-        """What converting ``whole`` changes in it: see :class:`_Rewriting`."""
+    def changes(self, whole: str, ends: list, counted: bool = True, shown: str = None, fixed: list = ()) -> list:
+        """What converting ``whole`` changes in it: see :class:`_Rewriting`.
+        With ``mends`` it is mended first; ``shown`` and ``fixed`` are what
+        ``_Part.mending`` says."""
+        edits = self.edits(whole if shown is None else shown, ends, fixed) if self.mends else []
+        if not edits:
+            return self.converted(whole, ends, counted)
+        steps = _by_character(whole, edits)
+        mended = _applied(whole, steps)
+        if _too_many_marks(mended):
+            return []
+        places = []  # the ends of the pieces in the text that is mended
+        shift = n = 0
+        for end in ends:
+            while n < len(steps) and steps[n][0] < end:
+                shift += 1 - len(steps[n][2])
+                n += 1
+            places.append(end - shift)
+        changed = self.changed
+        found = self.converted(mended, places, counted)
+        if counted:
+            self.mended += len(edits)
+            self.tallies[whole] = self.changed - changed, len(edits)
+        return [change[:3] for change in _put_together(steps, [(*change, None) for change in found])]
+
+    def edits(self, shown: str, ends: list, fixed: list) -> list:
+        """What mending changes in a text, but nothing of the pieces ``fixed``:
+        the text stays as it is around a picture that is in a word."""
+        out = _mendings(shown, settings=self.arguments[2])
+        if out and fixed:
+            kept = []
+            n = 0
+            for edit in out:
+                while n < len(fixed) and ends[fixed[n]] <= edit[0]:
+                    n += 1
+                if n == len(fixed) or (ends[fixed[n] - 1] if fixed[n] else 0) >= edit[1]:
+                    kept.append(edit)
+            return kept
+        return out
+
+    def uncount(self, whole: str, found: list) -> None:
+        if whole in self.tallies:
+            changed, mended = self.tallies[whole]
+            self.changed -= changed
+            self.mended -= mended
+        else:
+            super().uncount(whole, found)
+
+    def converted(self, whole: str, ends: list, counted: bool) -> list:
+        """:meth:`changes` of a text as it is, with nothing to mend."""
         if whole.isascii():
             if _LETTER_RE.search(whole) is None:
                 return []
@@ -324,8 +404,11 @@ class _Conversion(_Rewriting):
 _TEXT, _DELETED, _INSTRUCTION = "text", "deleted", "instruction"
 
 # How a text is written back: as it is in a CDATA section, with the escapes of
-# a text, or with those of the value of an attribute.
+# a text, or with those of the value of an attribute. (pages.py and texts.py have more.)
 _AS_IS, _IN_TEXT, _IN_VALUE = range(3)
+# A line break that may be taken away with the hyphen before it (0.18.0): it is one
+# character of the text, and the whole element in the file.
+_BREAK = 7
 
 # What a program does with a space at the edge of a text: keeps it; or drops it, and
 # a new one is written as a no-break space (Word). A greater number: drops it, and
@@ -380,6 +463,7 @@ class _Part:
         self.declared = False  # whether a <!DOCTYPE is passed over
         self.strict = False  # whether the attributes of every tag are read
         self.changes: list = []
+        self.breaks: set = set()  # where the line breaks that are taken away begin
         self.tags: list = []
         self.texts: list = []
         self.found: dict = {}
@@ -448,15 +532,16 @@ class _Part:
             self.convert(block.deleted, True)
             block.main.append(item)
 
-    def gap(self, text: str) -> None:
-        """An element that stands for ``text`` between two texts."""
+    def gap(self, text: str, node: tuple = None) -> None:
+        """An element that stands for ``text`` between two texts. ``node``: of
+        a line break that may be taken away."""
         if self.blocks:
             block = self.blocks[-1]
             if block.removed:
-                block.deleted.append((text, None))
+                block.deleted.append((text, node))
             else:
                 self.convert(block.deleted, True)
-                block.main.append((text, None))
+                block.main.append((text, node))
 
     def value(self, start: int, end: int) -> None:
         """The value of an attribute, a text on its own."""
@@ -486,7 +571,8 @@ class _Part:
         counted = not self.versions or self.is_first(whole)
         if counted and self.conversion.collects:
             self.collect(next((node[0] for _, node in items if node is not None), 0), whole)
-        for start, end, new in self.conversion.changes(whole, ends, counted):
+        more = self.mending(items, whole) if self.conversion.mends else ()
+        for start, end, new in self.conversion.changes(whole, ends, counted, *more):
             while ends[piece] <= start:
                 piece += 1
             text, node = items[piece]
@@ -494,6 +580,16 @@ class _Part:
                 base = ends[piece] - len(text)
                 self.change(node, start - base, end - base, new, whole[start:end])
         items.clear()
+
+    def mending(self, items: list, whole: str) -> tuple:
+        """What is to be known to mend ``whole``, the joined texts of
+        ``items`` (0.18.0): the text as its reader sees it, with a line end
+        where a line ends and as long as ``whole``; and the numbers of the
+        items that have to stay, since what they stand for is not a text."""
+        return self.shown(items, whole), [n for n, (_, node) in enumerate(items) if node is None]
+
+    def shown(self, items: list, whole: str) -> str:
+        return whole
 
     def collect(self, at: int, whole: str) -> None:
         """Keep ``whole``, a text that begins at ``at``, if it has a word."""
@@ -514,6 +610,9 @@ class _Part:
     def change(self, node: tuple, start: int, end: int, new: str, old: str) -> None:
         """``new`` for ``old``, the characters ``start`` to ``end`` of a text."""
         at, places, form, strips, size = node
+        if form == _BREAK:
+            self.line_break(at, at + places[1], new)
+            return
         if strips > _STRIPS:
             lost = (start == 0 and new[:1] == " " != old[:1]) or (end == size and new[-1:] == " " != old[-1:])
             if lost and self.preserved != strips:
@@ -528,6 +627,14 @@ class _Part:
         if places is not None:
             start, end = places[start], places[end]
         self.changes.append((at + start, at + end, self.written(new, form)))
+
+    def line_break(self, start: int, end: int, new: str) -> None:
+        """``new`` for the line break that is ``text[start:end]``. With no
+        ``new`` it is taken away; else it stays, since no character can stand
+        in its place."""
+        if not new:
+            self.changes.append((start, end, ""))
+            self.breaks.add(start)
 
     def preserving(self, end: int) -> tuple:
         """The change that gives the start tag before ``end`` an
@@ -560,8 +667,12 @@ class _Part:
         """The part with its changes. Two over one another would write a broken
         file: they are refused."""
         out = []
-        at = 0
+        at = gone = 0
         for start, end, new in sorted(self.changes + self.tags):
+            if start < gone:
+                continue  # the language of a line break that is taken away
+            if start in self.breaks:
+                gone = end
             if not at <= start <= end:
                 raise DocumentError("damaged", f"two changes over one another at {start}")
             out += (self.text[at:start], new)
@@ -620,6 +731,21 @@ def _gap(text: str):
         part.gap(text)
 
     return opener
+
+
+def _break(part, name, start, end):
+    """A line break: it goes, all of its element, when a word that it divides
+    is mended (0.18.0). The end of a page or of a column stays."""
+    if not part.conversion.mends or part.attribute("w:type", start, end) in ("page", "column"):
+        part.gap("\n")
+        return None
+    places = [0, end - start]
+    part.gap("\n", (start, places, _BREAK, _KEEPS, 1))
+
+    def ending(part):
+        places[1] = part.at - start
+
+    return ending
 
 
 def _run_tab(part, name, start, end):
@@ -780,9 +906,9 @@ _OOXML = {
     "w:delText": _run_text,
     "w:tab": _run_tab,
     "w:ptab": _gap("\t"),
-    "w:br": _gap("\n"),
-    "w:cr": _gap("\n"),
-    "a:br": _gap("\n"),
+    "w:br": _break,
+    "w:cr": _break,
+    "a:br": _break,
     "w:noBreakHyphen": _gap("-"),
     "w:sym": _OBJECT,
     "w:drawing": _OBJECT,
@@ -845,6 +971,10 @@ def _odf_gap(text: str):
             part.gap(text)
 
     return opener
+
+
+def _odf_break(part, name, start, end):
+    return None if part.mode is None else _break(part, name, start, end)
 
 
 def _odf_object(part, name, start, end):
@@ -933,7 +1063,7 @@ _ODF = {
     "table:title": _text_block,
     "table:desc": _text_block,
     "text:tab": _odf_gap("\t"),
-    "text:line-break": _odf_gap("\n"),
+    "text:line-break": _odf_break,
     "text:s": _odf_gap(" "),
     "style:text-properties": _odf_language,
     "dc:title": _text_block,

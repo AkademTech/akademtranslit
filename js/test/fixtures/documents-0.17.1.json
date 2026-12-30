@@ -2,7 +2,7 @@
  "schema": "akademtranslit-js-fixture-documents/1",
  "library_version": "0.17.1",
  "rules_version": "uz-2026-alphabet+project-2026.12.12",
- "inputs_sha256": "b950835544578160c8ef29c923ad81e026ee595100850405cda2377cd2bda67c",
+ "inputs_sha256": "eb0343ce5981cfd1469c1e0933c1e455fba5521bc19d620b792bfc9c2a7fdf77",
  "made_by": "js/tools/make-fixtures.py",
  "cases": [
   {
@@ -10152,6 +10152,933 @@
     "code": "damaged",
     "message": "OEBPS/toc.ncx: an end tag that does not match"
    }
+  },
+  {
+   "id": "mend-docx-runs",
+   "about": "marks apart from their letters, in one run and over runs of other formats",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">O ‘zbekiston bo ‘yicha ma ’lumot</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">O</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> ‘zbekiston </w:t></w:r><w:r><w:t xml:space=\"preserve\">bo </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">‘yicha</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ma</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> </w:t></w:r><w:r><w:t xml:space=\"preserve\">’lumot, o‘</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> rganish so</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ‘ </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">zning</w:t></w:r></w:p><w:p><w:r><w:t>O </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>‘</w:t></w:r><w:r><w:t>ZBEKISTON, </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>ma’</w:t></w:r><w:r><w:t> lumot</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Uzoq o‘tmishdan beri ma’lum: ‘yangi’ so‘z, Tog‘ yo‘li, o‘</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">zbek</w:t></w:r></w:p></w:body></w:document>"
+    ],
+    [
+     "docProps/core.xml",
+     "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Bo ‘lim</dc:title></cp:coreProperties>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml",
+     "docProps/core.xml"
+    ],
+    "paragraphs": 5,
+    "words": 20,
+    "changed": 20,
+    "mended": 11,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Ўзбекистон бўйича маълумот</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">збекистон </w:t></w:r><w:r><w:t xml:space=\"preserve\">бў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">йича</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ма</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"></w:t></w:r><w:r><w:t xml:space=\"preserve\">ълумот, ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">рганиш сў</w:t></w:r><w:r><w:t xml:space=\"preserve\"></w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">знинг</w:t></w:r></w:p><w:p><w:r><w:t>Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t></w:t></w:r><w:r><w:t>ЗБЕКИСТОН, </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>маъ</w:t></w:r><w:r><w:t>лумот</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Узоқ ўтмишдан бери маълум: ‘янги’ сўз, Тоғ йўли, ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">збек</w:t></w:r></w:p></w:body></w:document>",
+    "docProps/core.xml": "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>Бўлим</dc:title></cp:coreProperties>"
+   },
+   "replaced": {
+    "words": {
+     "Bo": "xqo",
+     "O": "Oqx",
+     "Uzoq": "xqzoq",
+     "ZBEKISTON": "ZBEKISTONqx",
+     "bo": "xqo",
+     "lim": "limqx",
+     "ma": "xqa",
+     "ma’lum": "ma’lumqx",
+     "o‘tmishdan": "xq‘tmishdan",
+     "oʻzbek": "oʻzbekqx",
+     "so": "xqo",
+     "so‘z": "so‘zqx",
+     "yicha": "xqicha",
+     "yoʻli": "yoʻliqx",
+     "zning": "xqning"
+    },
+    "texts": [
+     "O ‘zbekiston bo ‘yicha ma ’lumot",
+     "O ‘zbekiston bo ‘yicha ma ’lumot, o‘ rganish so ‘ zning",
+     "O ‘ZBEKISTON, ma’ lumot",
+     "Uzoq o‘tmishdan beri ma’lum: ‘yangi’ so‘z, Tog‘ yo‘li, o‘zbek",
+     "Bo ‘lim"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">Oqx ‘zbekiston xqo ‘xqicha xqa ’lumot</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Oqx</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> ‘zbekiston </w:t></w:r><w:r><w:t xml:space=\"preserve\">xqo </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">‘xqicha</w:t></w:r><w:r><w:t xml:space=\"preserve\"> xqa</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> </w:t></w:r><w:r><w:t xml:space=\"preserve\">’lumot, o‘</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> rganish xqo</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ‘ </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">xqning</w:t></w:r></w:p><w:p><w:r><w:t>Oqx </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>‘</w:t></w:r><w:r><w:t>ZBEKISTONqx, </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>xqa’</w:t></w:r><w:r><w:t> lumot</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">xqzoq xq‘tmishdan beri ma’lumqx: ‘yangi’ so‘zqx, Tog‘ yoʻliqx, oʻ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">zbekqx</w:t></w:r></w:p></w:body></w:document>",
+     "docProps/core.xml": "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>xqo ‘limqx</dc:title></cp:coreProperties>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml",
+      "docProps/core.xml"
+     ],
+     "paragraphs": 5,
+     "words": 31,
+     "changed": 21,
+     "replaced": {
+      "O": 3,
+      "bo": 2,
+      "yicha": 2,
+      "ma": 3,
+      "so": 1,
+      "zning": 1,
+      "ZBEKISTON": 1,
+      "Uzoq": 1,
+      "o‘tmishdan": 1,
+      "ma’lum": 1,
+      "so‘z": 1,
+      "yo‘li": 1,
+      "o‘zbek": 1,
+      "Bo": 1,
+      "lim": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-docx-same",
+   "about": "nothing is converted, only mended",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">O</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> ‘zbekiston bo </w:t></w:r><w:r><w:t xml:space=\"preserve\">‘yicha</w:t></w:r></w:p><w:p><w:r><w:t>Olimlar bu masa-</w:t><w:br/><w:t>lani uzoq o‘ rgandi va yangi</w:t><w:br/><w:t>kitob-</w:t></w:r><w:r><w:br w:clear=\"all\"></w:br></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>lar yozdi.</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "latin_1995",
+   "target": "latin_1995",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 2,
+    "words": 11,
+    "changed": 0,
+    "mended": 5,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">O</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ʻzbekiston bo</w:t></w:r><w:r><w:t xml:space=\"preserve\">ʻyicha</w:t></w:r></w:p><w:p><w:r><w:t>Olimlar bu masa</w:t><w:t>lani uzoq oʻrgandi va yangi</w:t><w:br/><w:t>kitob</w:t></w:r><w:r></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>lar yozdi.</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "O": "xq",
+     "Olimlar": "Olimlarqx",
+     "bu": "xqu",
+     "kitob": "kitobqx",
+     "lar": "xqar",
+     "masa": "masaqx",
+     "rgandi": "xqgandi",
+     "uzoq": "uzoqqx",
+     "yangi": "xqangi",
+     "yicha": "yichaqx",
+     "zbekiston": "xqbekiston"
+    },
+    "texts": [
+     "O ‘zbekiston bo ‘yicha",
+     "Olimlar bu masa-\nlani uzoq o‘ rgandi va yangi\nkitob-\nlar yozdi."
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">xq</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\"> ‘xqbekiston bo </w:t></w:r><w:r><w:t xml:space=\"preserve\">‘yichaqx</w:t></w:r></w:p><w:p><w:r><w:t>Olimlarqx xqu masaqx-</w:t><w:br/><w:t>lani uzoqqx o‘ xqgandi va xqangi</w:t><w:br/><w:t>kitobqx-</w:t></w:r><w:r><w:br w:clear=\"all\"></w:br></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>xqar yozdi.</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 2,
+     "words": 16,
+     "changed": 11,
+     "replaced": {
+      "O": 1,
+      "zbekiston": 1,
+      "yicha": 1,
+      "Olimlar": 1,
+      "bu": 1,
+      "masa": 1,
+      "uzoq": 1,
+      "rgandi": 1,
+      "yangi": 1,
+      "kitob": 1,
+      "lar": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-docx-2026",
+   "about": "marks in the letters of 2026",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ishlab chiqarish şahri bo </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">‘yicha tog</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ‘lar, O ‘</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ZBEK</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "latin_2026",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 1,
+    "words": 6,
+    "changed": 6,
+    "mended": 3,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">исҳлаб чиқарисҳ шаҳри бў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">йича тоғ</w:t></w:r><w:r><w:t xml:space=\"preserve\">лар, Ў</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ЗБЕК</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "O": "xq",
+     "ZBEK": "ZBEKqx",
+     "chiqarish": "xqhiqarish",
+     "ishlab": "ishlabqx",
+     "tog": "xqog",
+     "yicha": "yichaqx"
+    },
+    "texts": [
+     "ishlab chiqarish şahri bo ‘yicha tog ‘lar, O ‘ZBEK"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">ishlabqx xqhiqarish şahri bo </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">‘yichaqx xqog</w:t></w:r><w:r><w:t xml:space=\"preserve\"> ‘lar, xq ‘</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">ZBEKqx</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 1,
+     "words": 9,
+     "changed": 6,
+     "replaced": {
+      "ishlab": 1,
+      "chiqarish": 1,
+      "yicha": 1,
+      "tog": 1,
+      "O": 1,
+      "ZBEK": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-docx-lines",
+   "about": "a word divided at a line break; the other line breaks stay",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>Olimlar bu masa-</w:t><w:br/><w:t>lani uzoq o‘ rgandi va yangi</w:t><w:br/><w:t>kitob-</w:t></w:r><w:r><w:br w:clear=\"all\"></w:br></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>lar yozdi.</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Suv kecha-</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">kunduz oqdi, 2020-</w:t></w:r><w:r><w:br/><w:t>yilda ish-</w:t><w:cr/><w:t>lar bitdi.</w:t></w:r></w:p><w:p><w:r><w:t>Bu masa-</w:t><w:br w:type=\"page\"/><w:t>lani va kitob-</w:t><w:br w:type=\"column\"/><w:t>lar</w:t></w:r></w:p><w:p><w:r><w:t>Ilmiy-</w:t><w:br/><w:t>va o‘quv ishlari</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 4,
+    "words": 26,
+    "changed": 26,
+    "mended": 6,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>Олимлар бу маса</w:t><w:t>лани узоқ ўрганди ва янги</w:t><w:br/><w:t>китоб</w:t></w:r><w:r></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>лар ёзди.</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Сув кеча-</w:t></w:r><w:r></w:r><w:r><w:t xml:space=\"preserve\">кундуз оқди, 2020 </w:t></w:r><w:r><w:t>йилда иш</w:t><w:t>лар битди.</w:t></w:r></w:p><w:p><w:r><w:t>Бу маса-</w:t><w:br w:type=\"page\"/><w:t>лани ва китоб-</w:t><w:br w:type=\"column\"/><w:t>лар</w:t></w:r></w:p><w:p><w:r><w:t>Илмий-</w:t><w:br/><w:t>ва ўқув ишлари</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "Ilmiy": "Ilmiyqx",
+     "Suv": "xquv",
+     "bitdi": "bitdiqx",
+     "ish": "xqsh",
+     "ishlari": "ishlariqx",
+     "kitob": "xqitob",
+     "kunduz": "kunduzqx",
+     "lar": "xqar",
+     "masa": "masaqx",
+     "oʻ": "xqʻ",
+     "o‘quv": "o‘quvqx",
+     "uzoq": "xqzoq",
+     "va": "vaqx",
+     "yilda": "xqilda",
+     "yozdi": "yozdiqx"
+    },
+    "texts": [
+     "Olimlar bu masa-\nlani uzoq o‘ rgandi va yangi\nkitob-\nlar yozdi.",
+     "Suv kecha-\nkunduz oqdi, 2020-\nyilda ish-\nlar bitdi.",
+     "Bu masa-\nlani va kitob-\nlar",
+     "Ilmiy-\nva o‘quv ishlari"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>Olimlar bu masaqx-</w:t><w:br/><w:t>lani xqzoq xqʻ rgandi vaqx yangi</w:t><w:br/><w:t>xqitob-</w:t></w:r><w:r><w:br w:clear=\"all\"></w:br></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>xqar yozdiqx.</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">xquv kecha-</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space=\"preserve\">kunduzqx oqdi, 2020-</w:t></w:r><w:r><w:br/><w:t>xqilda xqsh-</w:t><w:cr/><w:t>xqar bitdiqx.</w:t></w:r></w:p><w:p><w:r><w:t>xqu masaqx-</w:t><w:br w:type=\"page\"/><w:t>lani vaqx xqitob-</w:t><w:br w:type=\"column\"/><w:t>xqar</w:t></w:r></w:p><w:p><w:r><w:t>Ilmiyqx-</w:t><w:br/><w:t>vaqx o‘quvqx ishlariqx</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 4,
+     "words": 30,
+     "changed": 22,
+     "replaced": {
+      "masa": 2,
+      "uzoq": 1,
+      "o‘": 1,
+      "va": 3,
+      "kitob": 2,
+      "lar": 3,
+      "yozdi": 1,
+      "Suv": 1,
+      "kunduz": 1,
+      "yilda": 1,
+      "ish": 1,
+      "bitdi": 1,
+      "Bu": 1,
+      "Ilmiy": 1,
+      "o‘quv": 1,
+      "ishlari": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-docx-objects",
+   "about": "what is not a text does not go: a picture, the mark of a note, a hyphen that does not break",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>bo</w:t><w:footnoteReference w:id=\"1\"/><w:t>‘yicha o</w:t><w:drawing/><w:t>‘quv</w:t></w:r></w:p><w:p><w:r><w:t>masa</w:t><w:noBreakHyphen/><w:br/><w:t>lani</w:t></w:r></w:p><w:p><w:r><w:t>Bo ‘lim</w:t></w:r><m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"><m:r><m:t>x</m:t></m:r></m:oMath><w:r><w:t>o ‘quv</w:t></w:r></w:p><w:p><w:del w:id=\"1\"><w:r><w:delText>bo ‘yicha masa-</w:delText><w:br/><w:delText>lani</w:delText></w:r></w:del><w:r><w:t>o ‘rgandi</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 5,
+    "words": 11,
+    "changed": 11,
+    "mended": 5,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>бо</w:t><w:footnoteReference w:id=\"1\"/><w:t>‘йича о</w:t><w:drawing/><w:t>‘қув</w:t></w:r></w:p><w:p><w:r><w:t>маса</w:t><w:noBreakHyphen/><w:br/><w:t>лани</w:t></w:r></w:p><w:p><w:r><w:t>Бўлим</w:t></w:r><m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"><m:r><m:t>x</m:t></m:r></m:oMath><w:r><w:t>ўқув</w:t></w:r></w:p><w:p><w:del w:id=\"1\"><w:r><w:delText>бўйича маса</w:delText><w:delText>лани</w:delText></w:r></w:del><w:r><w:t>ўрганди</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "Bo": "xqo",
+     "bo": "boqx",
+     "lim": "xqim",
+     "masa": "masaqx",
+     "quv": "xquv",
+     "rgandi": "rgandiqx"
+    },
+    "texts": [
+     "bo ‘yicha o ‘quv",
+     "masa-\nlani",
+     "Bo ‘lim o ‘quv",
+     "o ‘rgandi"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>boqx</w:t><w:footnoteReference w:id=\"1\"/><w:t>‘yicha o</w:t><w:drawing/><w:t>‘xquv</w:t></w:r></w:p><w:p><w:r><w:t>masaqx</w:t><w:noBreakHyphen/><w:br/><w:t>lani</w:t></w:r></w:p><w:p><w:r><w:t>xqo ‘xqim</w:t></w:r><m:oMath xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\"><m:r><m:t>x</m:t></m:r></m:oMath><w:r><w:t>o ‘xquv</w:t></w:r></w:p><w:p><w:del w:id=\"1\"><w:r><w:delText>bo ‘yicha masa-</w:delText><w:br/><w:delText>lani</w:delText></w:r></w:del><w:r><w:t>o ‘rgandiqx</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 4,
+     "words": 12,
+     "changed": 7,
+     "replaced": {
+      "bo": 1,
+      "quv": 2,
+      "masa": 1,
+      "Bo": 1,
+      "lim": 1,
+      "rgandi": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-docx-kept",
+   "about": "links, English and the terms of protect",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+    ],
+    [
+     "word/document.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">https://example.com/o ‘quv matni</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">The study was done at the end of the well-</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">known period and the rock 'n roll of the time</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Marfa o ‘quv uyi, bu o ‘quv ishi</w:t></w:r></w:p></w:body></w:document>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "docx",
+    "parts": [
+     "word/document.xml"
+    ],
+    "paragraphs": 3,
+    "words": 29,
+    "changed": 8,
+    "mended": 2,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">https://example.com/o ‘қув матни</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">The study was done at the end of the well-</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">known period and the rock 'n roll of the time</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Марфа ўқув уйи, бу ўқув иши</w:t></w:r></w:p></w:body></w:document>"
+   },
+   "replaced": {
+    "words": {
+     "Marfa": "xqarfa",
+     "The": "Theqx",
+     "at": "xqt",
+     "bu": "buqx",
+     "done": "xqone",
+     "end": "endqx",
+     "https": "xqttps",
+     "ishi": "ishiqx",
+     "matni": "xqatni",
+     "n": "nqx",
+     "of": "xqf",
+     "period": "periodqx",
+     "rock": "xqock",
+     "roll": "rollqx",
+     "the": "xqhe",
+     "time": "timeqx",
+     "was": "xqas",
+     "well": "wellqx"
+    },
+    "texts": [
+     "https://example.com/o ‘quv matni",
+     "The study was done at the end of the well-known period and the rock 'n roll of the time",
+     "Marfa o ‘quv uyi, bu o ‘quv ishi"
+    ],
+    "changed": {
+     "word/document.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t xml:space=\"preserve\">https://example.com/o ‘quv xqatni</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Theqx study xqas xqone xqt xqhe endqx xqf xqhe wellqx-</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">known periodqx and xqhe xqock 'nqx rollqx xqf xqhe timeqx</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">xqarfa o ‘quv uyi, buqx o ‘quv ishiqx</w:t></w:r></w:p></w:body></w:document>"
+    },
+    "report": {
+     "format": "docx",
+     "parts": [
+      "word/document.xml"
+     ],
+     "paragraphs": 3,
+     "words": 31,
+     "changed": 21,
+     "replaced": {
+      "matni": 1,
+      "The": 1,
+      "was": 1,
+      "done": 1,
+      "at": 1,
+      "the": 4,
+      "end": 1,
+      "of": 2,
+      "well": 1,
+      "period": 1,
+      "rock": 1,
+      "n": 1,
+      "roll": 1,
+      "time": 1,
+      "Marfa": 1,
+      "bu": 1,
+      "ishi": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-pptx",
+   "about": "a slide: a:br has its own format, with a language tag",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/ppt/presentation.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml\"/><Override PartName=\"/ppt/slides/slide1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.presentationml.slide+xml\"/></Types>"
+    ],
+    [
+     "ppt/presentation.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<p:presentation xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><p:cSld><p:spTree></p:spTree></p:cSld></p:presentation>"
+    ],
+    [
+     "ppt/slides/slide1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<p:sld xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><p:cSld><p:spTree><p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Сарлавҳа 1\" descr=\"Bo ‘lim rasmi\"/><p:cNvSpPr/><p:nvPr></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle><a:lvl1pPr><a:defRPr lang=\"uz-Cyrl-UZ\"/></a:lvl1pPr></a:lstStyle><a:p><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>O</a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"1\"/><a:t> ‘zbekiston bo </a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>‘yicha</a:t></a:r></a:p><a:p><a:r><a:rPr lang=\"uz-Latn-UZ\"/><a:t>Bu masa-</a:t></a:r><a:br><a:rPr lang=\"uz-Latn-UZ\" b=\"1\"/></a:br><a:r><a:rPr lang=\"uz-Latn-UZ\"/><a:t>lani</a:t></a:r><a:br><a:rPr lang=\"uz-Latn-UZ\"/></a:br><a:r><a:t>yechdik</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "pptx",
+    "parts": [
+     "ppt/slides/slide1.xml"
+    ],
+    "paragraphs": 3,
+    "words": 7,
+    "changed": 7,
+    "mended": 4,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "ppt/slides/slide1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<p:sld xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><p:cSld><p:spTree><p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Сарлавҳа 1\" descr=\"Бўлим расми\"/><p:cNvSpPr/><p:nvPr></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle><a:lvl1pPr><a:defRPr lang=\"uz-Cyrl-UZ\"/></a:lvl1pPr></a:lstStyle><a:p><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>Ў</a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"1\"/><a:t>збекистон бў</a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>йича</a:t></a:r></a:p><a:p><a:r><a:rPr lang=\"uz-Cyrl-UZ\"/><a:t>Бу маса</a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\"/><a:t>лани</a:t></a:r><a:br><a:rPr lang=\"uz-Cyrl-UZ\"/></a:br><a:r><a:t>ечдик</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+   },
+   "replaced": {
+    "words": {
+     "Bo": "xqo",
+     "Bu": "Buqx",
+     "bo": "xqo",
+     "lani": "laniqx",
+     "masa": "xqasa",
+     "rasmi": "rasmiqx",
+     "yicha": "xqicha",
+     "zbekiston": "zbekistonqx"
+    },
+    "texts": [
+     "Bo ‘lim rasmi",
+     "O ‘zbekiston bo ‘yicha",
+     "Bu masa-\nlani\nyechdik"
+    ],
+    "changed": {
+     "ppt/slides/slide1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<p:sld xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><p:cSld><p:spTree><p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Сарлавҳа 1\" descr=\"xqo ‘lim rasmiqx\"/><p:cNvSpPr/><p:nvPr></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle><a:lvl1pPr><a:defRPr lang=\"uz-Cyrl-UZ\"/></a:lvl1pPr></a:lstStyle><a:p><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>O</a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"1\"/><a:t> ‘zbekistonqx xqo </a:t></a:r><a:r><a:rPr lang=\"uz-Cyrl-UZ\" b=\"0\"/><a:t>‘xqicha</a:t></a:r></a:p><a:p><a:r><a:rPr lang=\"uz-Latn-UZ\"/><a:t>Buqx xqasa-</a:t></a:r><a:br><a:rPr lang=\"uz-Latn-UZ\" b=\"1\"/></a:br><a:r><a:rPr lang=\"uz-Latn-UZ\"/><a:t>laniqx</a:t></a:r><a:br><a:rPr lang=\"uz-Latn-UZ\"/></a:br><a:r><a:t>yechdik</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>"
+    },
+    "report": {
+     "format": "pptx",
+     "parts": [
+      "ppt/slides/slide1.xml"
+     ],
+     "paragraphs": 3,
+     "words": 11,
+     "changed": 8,
+     "replaced": {
+      "Bo": 1,
+      "rasmi": 1,
+      "zbekiston": 1,
+      "bo": 1,
+      "yicha": 1,
+      "Bu": 1,
+      "masa": 1,
+      "lani": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-odt",
+   "about": "an ODT: spans, a line break, a note",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.text"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:text><text:p>O<text:span text:style-name=\"T1\"> ‘zbekiston</text:span> bo ‘yicha</text:p><text:p>Bu masa-<text:line-break/>lani<text:line-break/>yechdik, kitob-<text:span><text:line-break></text:line-break>lar</text:span></text:p><text:p>bo<text:note text:note-class=\"footnote\"><text:note-body><text:p>O ‘zbek</text:p></text:note-body></text:note>‘yicha</text:p></office:text></office:body></office:document-content>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "odt",
+    "parts": [
+     "content.xml"
+    ],
+    "paragraphs": 4,
+    "words": 9,
+    "changed": 9,
+    "mended": 5,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:text><text:p>Ў<text:span text:style-name=\"T1\">збекистон</text:span> бўйича</text:p><text:p>Бу масалани<text:line-break/>ечдик, китоб<text:span>лар</text:span></text:p><text:p>бо<text:note text:note-class=\"footnote\"><text:note-body><text:p>Ўзбек</text:p></text:note-body></text:note>‘йича</text:p></office:text></office:body></office:document-content>"
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "O": "Oqx",
+     "kitob": "xqitob",
+     "lani": "laniqx",
+     "masa": "xqasa",
+     "yechdik": "yechdikqx",
+     "zbek": "xqbek",
+     "zbekiston": "zbekistonqx"
+    },
+    "texts": [
+     "O ‘zbekiston bo ‘yicha",
+     "Bu masa-\nlani\nyechdik, kitob-\nlar",
+     "bo ‘yicha",
+     "O ‘zbek"
+    ],
+    "changed": {
+     "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\"><office:body><office:text><text:p>Oqx<text:span text:style-name=\"T1\"> ‘zbekistonqx</text:span> bo ‘yicha</text:p><text:p>xqu xqasa-<text:line-break/>laniqx<text:line-break/>yechdikqx, xqitob-<text:span><text:line-break></text:line-break>lar</text:span></text:p><text:p>bo<text:note text:note-class=\"footnote\"><text:note-body><text:p>Oqx ‘xqbek</text:p></text:note-body></text:note>‘yicha</text:p></office:text></office:body></office:document-content>"
+    },
+    "report": {
+     "format": "odt",
+     "parts": [
+      "content.xml"
+     ],
+     "paragraphs": 4,
+     "words": 14,
+     "changed": 9,
+     "replaced": {
+      "O": 2,
+      "zbekiston": 1,
+      "Bu": 1,
+      "masa": 1,
+      "lani": 1,
+      "yechdik": 1,
+      "kitob": 1,
+      "zbek": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-xlsx",
+   "about": "a workbook: one text gives one result, and a formula finds it",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"O ‘lchov\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\"><f>COUNTIF(A1:A3,\"O ‘zbekiston\")</f><v>2</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>O ‘zbekiston</t></si><si><r><t>O</t></r><r><rPr><b/></rPr><t xml:space=\"preserve\"> ‘zbekiston</t></r></si><si><t>Bu masa-\nlani\nyechdik</t></si></sst>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/workbook.xml",
+     "xl/worksheets/sheet1.xml",
+     "xl/sharedStrings.xml"
+    ],
+    "paragraphs": 2,
+    "words": 4,
+    "changed": 4,
+    "mended": 2,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "O ‘lchov"
+     }
+    ]
+   },
+   "changed": {
+    "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"O ‘lchov\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+    "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\"><f>COUNTIF(A1:A3,\"Ўзбекистон\")</f><v>2</v></c></row></sheetData></worksheet>",
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>Ўзбекистон</t></si><si><r><t>Ў</t></r><r><rPr><b/></rPr><t xml:space=\"preserve\">збекистон</t></r></si><si><t>Бу масалани\nечдик</t></si></sst>"
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "O": "Oqx",
+     "masa": "xqasa",
+     "yechdik": "yechdikqx"
+    },
+    "texts": [
+     "O ‘zbekiston",
+     "Bu masa-\nlani\nyechdik"
+    ],
+    "changed": {
+     "xl/workbook.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"O ‘lchov\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr fullCalcOnLoad=\"1\" calcId=\"191029\"/></workbook>",
+     "xl/worksheets/sheet1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row><row r=\"4\"><c r=\"A4\"><f>COUNTIF(A1:A3,\"Oqx ‘zbekiston\")</f><v>2</v></c></row></sheetData></worksheet>",
+     "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>Oqx ‘zbekiston</t></si><si><r><t>Oqx</t></r><r><rPr><b/></rPr><t xml:space=\"preserve\"> ‘zbekiston</t></r></si><si><t>xqu xqasa-\nlani\nyechdikqx</t></si></sst>"
+    },
+    "report": {
+     "format": "xlsx",
+     "parts": [
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml",
+      "xl/sharedStrings.xml"
+     ],
+     "paragraphs": 2,
+     "words": 6,
+     "changed": 4,
+     "replaced": {
+      "O": 1,
+      "Bu": 1,
+      "masa": 1,
+      "yechdik": 1
+     },
+     "warnings": [
+      {
+       "code": "sheet-name",
+       "part": "xl/workbook.xml",
+       "sheet": "O ‘lchov"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mend-ods",
+   "about": "the same in ODS, where the lines of a cell are paragraphs",
+   "parts": [
+    [
+     "mimetype",
+     "application/vnd.oasis.opendocument.spreadsheet"
+    ],
+    [
+     "content.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:body><office:spreadsheet><table:table table:name=\"T\"><table:table-row><table:table-cell office:value-type=\"string\" office:string-value=\"Bu masa-&#10;lani&#10;yechdik\"><text:p>Bu masa-</text:p>\n<text:p text:style-name=\"P1\"><text:span>lani</text:span></text:p><text:p>yechdik</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>O<text:span> ‘zbekiston</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>masa-</text:p><text:h>lani</text:h></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>kitob-<text:line-break/>lar</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.B9];&quot;O ‘zbekiston&quot;)\" office:value-type=\"float\" office:value=\"1\"><text:p>1</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "ods",
+    "parts": [
+     "content.xml"
+    ],
+    "paragraphs": 4,
+    "words": 6,
+    "changed": 6,
+    "mended": 4,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "content.xml",
+      "sheet": "T"
+     }
+    ]
+   },
+   "changed": {
+    "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:body><office:spreadsheet><table:table table:name=\"T\"><table:table-row><table:table-cell office:value-type=\"string\" office:string-value=\"Бу масалани&#10;ечдик\"><text:p>Бу маса<text:span>лани</text:span></text:p><text:p>ечдик</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Ў<text:span>збекистон</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>маса-</text:p><text:h>лани</text:h></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>китоблар</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.B9];&quot;Ўзбекистон&quot;)\" office:value-type=\"float\" office:value=\"1\"><text:p>1</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "O": "Oqx",
+     "lani": "xqani",
+     "lar": "larqx",
+     "yechdik": "xqechdik",
+     "zbekiston": "zbekistonqx"
+    },
+    "texts": [
+     "Bu masa-\nlani\nyechdik",
+     "O ‘zbekiston",
+     "masa-\nlani",
+     "kitob-\nlar"
+    ],
+    "changed": {
+     "content.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:text=\"urn:oasis:names:tc:opendocument:xmlns:text:1.0\" xmlns:draw=\"urn:oasis:names:tc:opendocument:xmlns:drawing:1.0\" xmlns:table=\"urn:oasis:names:tc:opendocument:xmlns:table:1.0\" xmlns:style=\"urn:oasis:names:tc:opendocument:xmlns:style:1.0\" xmlns:svg=\"urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0\" xmlns:fo=\"urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0\" xmlns:meta=\"urn:oasis:names:tc:opendocument:xmlns:meta:1.0\" xmlns:presentation=\"urn:oasis:names:tc:opendocument:xmlns:presentation:1.0\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:math=\"http://www.w3.org/1998/Math/MathML\" xmlns:calcext=\"urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0\" xmlns:tableooo=\"http://openoffice.org/2009/table\" xmlns:of=\"urn:oasis:names:tc:opendocument:xmlns:of:1.2\"><office:body><office:spreadsheet><table:table table:name=\"T\"><table:table-row><table:table-cell office:value-type=\"string\" office:string-value=\"xqu masa-&#10;xqani&#10;xqechdik\"><text:p>xqu masa-</text:p>\n<text:p text:style-name=\"P1\"><text:span>xqani</text:span></text:p><text:p>xqechdik</text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>Oqx<text:span> ‘zbekistonqx</text:span></text:p></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>masa-</text:p><text:h>xqani</text:h></table:table-cell><table:table-cell office:value-type=\"string\"><text:p>kitob-<text:line-break/>larqx</text:p></table:table-cell><table:table-cell table:formula=\"of:=COUNTIF([.A1:.B9];&quot;Oqx ‘zbekistonqx&quot;)\" office:value-type=\"float\" office:value=\"1\"><text:p>1</text:p></table:table-cell></table:table-row></table:table></office:spreadsheet></office:body></office:document-content>"
+    },
+    "report": {
+     "format": "ods",
+     "parts": [
+      "content.xml"
+     ],
+     "paragraphs": 4,
+     "words": 10,
+     "changed": 7,
+     "replaced": {
+      "Bu": 1,
+      "lani": 2,
+      "yechdik": 1,
+      "O": 1,
+      "zbekiston": 1,
+      "lar": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-xlsx-names",
+   "about": "two columns of a table that would have one name stay",
+   "parts": [
+    [
+     "[Content_Types].xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\"/><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\"/></Types>"
+    ],
+    [
+     "xl/workbook.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Varaq\" sheetId=\"1\" r:id=\"rId1\"/></sheets><calcPr calcId=\"191029\"/></workbook>"
+    ],
+    [
+     "xl/_rels/workbook.xml.rels",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>"
+    ],
+    [
+     "xl/worksheets/sheet1.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row></sheetData></worksheet>"
+    ],
+    [
+     "xl/sharedStrings.xml",
+     "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>O ‘lcham</t></si><si><t>O‘lcham</t></si><si><t>Yo ‘l uzunligi</t></si></sst>"
+    ],
+    [
+     "xl/tables/table1.xml",
+     "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"T\" displayName=\"T\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"O ‘lcham\"/><tableColumn id=\"2\" name=\"O‘lcham\"/><tableColumn id=\"3\" name=\"Yo ‘l uzunligi\"/></tableColumns></table>"
+    ]
+   ],
+   "source": "auto",
+   "target": "cyrillic",
+   "options": {
+    "mend": true
+   },
+   "report": {
+    "format": "xlsx",
+    "parts": [
+     "xl/sharedStrings.xml",
+     "xl/tables/table1.xml"
+    ],
+    "paragraphs": 3,
+    "words": 4,
+    "changed": 2,
+    "mended": 1,
+    "ambiguous": {},
+    "warnings": [
+     {
+      "code": "sheet-name",
+      "part": "xl/workbook.xml",
+      "sheet": "Varaq"
+     },
+     {
+      "code": "kept-text",
+      "part": "xl/tables/table1.xml",
+      "texts": [
+       "O ‘lcham",
+       "O‘lcham"
+      ]
+     }
+    ]
+   },
+   "changed": {
+    "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>O ‘lcham</t></si><si><t>O‘lcham</t></si><si><t>Йўл узунлиги</t></si></sst>",
+    "xl/tables/table1.xml": "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"T\" displayName=\"T\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"O ‘lcham\"/><tableColumn id=\"2\" name=\"O‘lcham\"/><tableColumn id=\"3\" name=\"Йўл узунлиги\"/></tableColumns></table>"
+   },
+   "replaced": {
+    "words": {
+     "O": "xq",
+     "Oʼlcham": "Oʼlchamqx",
+     "l": "xq",
+     "lcham": "lchamqx"
+    },
+    "texts": [
+     "O ‘lcham",
+     "O‘lcham",
+     "Yo ‘l uzunligi"
+    ],
+    "changed": {
+     "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\"><si><t>xq ‘lchamqx</t></si><si><t>Oʼlchamqx</t></si><si><t>Yo ‘xq uzunligi</t></si></sst>",
+     "xl/tables/table1.xml": "<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"T\" displayName=\"T\" ref=\"A1:D3\" totalsRowCount=\"1\"><autoFilter ref=\"A1:D2\"><filterColumn colId=\"0\"><filters><filter val=\"Тошкент\"/></filters></filterColumn></autoFilter><tableColumns><tableColumn id=\"1\" name=\"xq ‘lchamqx\"/><tableColumn id=\"2\" name=\"Oʼlchamqx\"/><tableColumn id=\"3\" name=\"Yo ‘xq uzunligi\"/></tableColumns></table>"
+    },
+    "report": {
+     "format": "xlsx",
+     "parts": [
+      "xl/sharedStrings.xml",
+      "xl/tables/table1.xml"
+     ],
+     "paragraphs": 3,
+     "words": 6,
+     "changed": 4,
+     "replaced": {
+      "O": 1,
+      "lcham": 1,
+      "O‘lcham": 1,
+      "l": 1
+     },
+     "warnings": []
+    }
+   }
   }
  ],
  "texts": [
@@ -12753,6 +13680,407 @@
    "error": {
     "code": "damaged",
     "message": "line 1: not JSON"
+   }
+  },
+  {
+   "id": "mend-html",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p title=\"bo ‘yicha\">O<b> ‘zbek</b>iston bo&nbsp;‘yicha</p><p>Bu masa-<br>\n lani<br>\nyechdik, ki&shy;tob-<br/>lar</p><p>Bu masa-\n   lani uzoq\n   o‘ rgandi</p><p>masa-<br><br>lani</p><pre>o ‘zbek</pre><p>bo<img>‘yicha ish-</br>lar</p>",
+   "options": {
+    "mend": true
+   },
+   "converted": "<p title=\"бўйича\">Ў<b>збек</b>истон бўйича</p><p>Бу масалани<br>\nечдик, китоблар</p><p>Бу масалани узоқ\n   ўрганди</p><p>маса-<br><br>лани</p><pre>o ‘zbek</pre><p>бо<img>‘йича иш-</br>лар</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 6,
+    "words": 17,
+    "changed": 17,
+    "mended": 8,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "O": "Oqx",
+     "ish": "xqsh",
+     "ki": "kiqx",
+     "lar": "xqar",
+     "masa": "masaqx",
+     "rgandi": "xqgandi",
+     "tob": "tobqx",
+     "yechdik": "xqechdik",
+     "yicha": "yichaqx"
+    },
+    "texts": [
+     "bo ‘yicha",
+     "O ‘zbekiston bo ‘yicha",
+     "Bu masa-\n\n lani\n\nyechdik, ki­tob-\nlar",
+     "Bu masa-\n   lani uzoq\n   o‘ rgandi",
+     "masa-\n\nlani",
+     "bo ‘yicha ish-\nlar"
+    ],
+    "changed": "<p title=\"bo ‘yichaqx\">Oqx<b> ‘zbek</b>iston bo&nbsp;‘yichaqx</p><p>xqu masaqx-<br>\n lani<br>\nxqechdik, ki&shy;tob-<br/>xqar</p><p>xqu masaqx-\n   lani uzoq\n   o‘ xqgandi</p><p>masaqx-<br><br>lani</p><pre>o ‘zbek</pre><p>bo<img>‘yichaqx xqsh-</br>xqar</p>",
+    "report": {
+     "format": "html",
+     "parts": [],
+     "paragraphs": 6,
+     "words": 25,
+     "changed": 14,
+     "replaced": {
+      "yicha": 3,
+      "O": 1,
+      "Bu": 2,
+      "masa": 3,
+      "yechdik": 1,
+      "lar": 2,
+      "rgandi": 1,
+      "ish": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-html-tag",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>2 <​​b va <­script>o ‘quv<​/script></p>",
+   "options": {
+    "mend": true
+   },
+   "converted": "<p>2 <​б ва <­script>ўқув<​/script></p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 5,
+    "changed": 3,
+    "mended": 3,
+    "ambiguous": {
+     "script": 2
+    },
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "b": "xq",
+     "o": "oqx",
+     "script": "xqcript",
+     "va": "vaqx"
+    },
+    "texts": [
+     "2 <​​b va <­script>o ‘quv<​/script>"
+    ],
+    "changed": "<p>2 <​​xq vaqx <­xqcript>oqx ‘quv<​/xqcript></p>",
+    "report": {
+     "format": "html",
+     "parts": [],
+     "paragraphs": 1,
+     "words": 6,
+     "changed": 5,
+     "replaced": {
+      "b": 1,
+      "va": 1,
+      "script": 2,
+      "o": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-srt",
+   "format": "srt",
+   "target": "cyrillic",
+   "text": "1\r\n00:00:01,000 --> 00:00:03,000\r\n<i>Bu masa-\r\nlani</i> o ‘zi\r\nyechdi, 22-\r\nsentabr\r\n\r\n2\r\n00:00:04,000 --> 00:00:05,000\r\n- Bo ‘ldi.\r\n- Ha, kecha-\\Nkunduz\r\n",
+   "options": {
+    "mend": true
+   },
+   "converted": "1\r\n00:00:01,000 --> 00:00:03,000\r\n<i>Бу масалани</i> ўзи\r\nечди, 22 сентябрь\r\n\r\n2\r\n00:00:04,000 --> 00:00:05,000\r\n- Бўлди.\r\n- Ҳа, кеча-кундуз\r\n",
+   "report": {
+    "format": "srt",
+    "parts": [],
+    "paragraphs": 2,
+    "words": 9,
+    "changed": 9,
+    "mended": 5,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Bo": "xqo",
+     "Bu": "Buqx",
+     "kecha": "xqecha",
+     "kunduz": "kunduzqx",
+     "ldi": "xqdi",
+     "masa": "masaqx",
+     "sentabr": "xqentabr",
+     "yechdi": "yechdiqx"
+    },
+    "texts": [
+     "Bu masa- lani o ‘zi yechdi, 22- sentabr",
+     "- Bo ‘ldi. - Ha, kecha- kunduz"
+    ],
+    "changed": "1\r\n00:00:01,000 --> 00:00:03,000\r\n<i>Buqx masaqx-\r\nlani</i> o ‘zi\r\nyechdiqx, 22-\r\nxqentabr\r\n\r\n2\r\n00:00:04,000 --> 00:00:05,000\r\n- xqo ‘xqdi.\r\n- Ha, xqecha-\\Nkunduzqx\r\n",
+    "report": {
+     "format": "srt",
+     "parts": [],
+     "paragraphs": 2,
+     "words": 12,
+     "changed": 8,
+     "replaced": {
+      "Bu": 1,
+      "masa": 1,
+      "yechdi": 1,
+      "sentabr": 1,
+      "Bo": 1,
+      "ldi": 1,
+      "kecha": 1,
+      "kunduz": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-vtt",
+   "format": "vtt",
+   "target": "cyrillic",
+   "text": "WEBVTT\n\n00:01.000 --> 00:03.000\n<v Ali>Bu masa-\nlani o&nbsp;‘zi\nyechdi\n",
+   "options": {
+    "mend": true
+   },
+   "converted": "WEBVTT\n\n00:01.000 --> 00:03.000\n<v Ali>Бу масалани ўзи\nечди\n",
+   "report": {
+    "format": "vtt",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 4,
+    "changed": 4,
+    "mended": 2,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "lani": "laniqx",
+     "o": "xq",
+     "yechdi": "yechdiqx"
+    },
+    "texts": [
+     "Bu masa- lani o ‘zi yechdi"
+    ],
+    "changed": "WEBVTT\n\n00:01.000 --> 00:03.000\n<v Ali>xqu masa-\nlaniqx xq&nbsp;‘zi\nyechdiqx\n",
+    "report": {
+     "format": "vtt",
+     "parts": [],
+     "paragraphs": 1,
+     "words": 6,
+     "changed": 4,
+     "replaced": {
+      "Bu": 1,
+      "lani": 1,
+      "o": 1,
+      "yechdi": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-po",
+   "format": "po",
+   "target": "cyrillic",
+   "text": "msgid \"\"\nmsgstr \"Language: uz\\n\"\n\nmsgid \"a\"\nmsgstr \"\"\n\"Bu masa-\\n\"\n\"lani o \"\n\"‘zi yechdi\\n\"\n",
+   "options": {
+    "mend": true
+   },
+   "converted": "msgid \"\"\nmsgstr \"Language: uz@cyrillic\\n\"\n\nmsgid \"a\"\nmsgstr \"\"\n\"Бу маса\"\n\"лани ў\"\n\"зи ечди\\n\"\n",
+   "report": {
+    "format": "po",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 4,
+    "changed": 4,
+    "mended": 2,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "lani": "laniqx",
+     "o": "xq",
+     "yechdi": "yechdiqx"
+    },
+    "texts": [
+     "Bu masa-\nlani o ‘zi yechdi\n"
+    ],
+    "changed": "msgid \"\"\nmsgstr \"Language: uz\\n\"\n\nmsgid \"a\"\nmsgstr \"\"\n\"xqu masa-\\n\"\n\"laniqx xq \"\n\"‘zi yechdiqx\\n\"\n",
+    "report": {
+     "format": "po",
+     "parts": [],
+     "paragraphs": 1,
+     "words": 6,
+     "changed": 4,
+     "replaced": {
+      "Bu": 1,
+      "lani": 1,
+      "o": 1,
+      "yechdi": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-json",
+   "format": "json",
+   "target": "cyrillic",
+   "text": "{\"o ‘zbek\": \"Bu masa-\\nlani o ‘zi yechdi\\nva\", \"b\": \"bo \\u2018yicha\", \"c\": \"{0} o ‘quv\", \"d\": \"$t(o ‘quv)\"}",
+   "options": {
+    "mend": true
+   },
+   "converted": "{\"o ‘zbek\": \"Бу масалани ўзи ечди\\nва\", \"b\": \"\\u0431\\u045e\\u0439\\u0438\\u0447\\u0430\", \"c\": \"{0} ўқув\", \"d\": \"$t(o ‘quv)\"}",
+   "report": {
+    "format": "json",
+    "parts": [],
+    "paragraphs": 3,
+    "words": 7,
+    "changed": 7,
+    "mended": 4,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Bu": "xqu",
+     "bo": "boqx",
+     "masa": "xqasa",
+     "o": "oqx",
+     "va": "xqa",
+     "yechdi": "yechdiqx",
+     "zi": "xqi"
+    },
+    "texts": [
+     "Bu masa-\nlani o ‘zi yechdi\nva",
+     "bo ‘yicha",
+     "{0} o ‘quv"
+    ],
+    "changed": "{\"o ‘zbek\": \"xqu xqasa-\\nlani oqx ‘xqi yechdiqx\\nxqa\", \"b\": \"boqx \\u2018yicha\", \"c\": \"{0} oqx ‘quv\", \"d\": \"$t(o ‘quv)\"}",
+    "report": {
+     "format": "json",
+     "parts": [],
+     "paragraphs": 3,
+     "words": 11,
+     "changed": 8,
+     "replaced": {
+      "Bu": 1,
+      "masa": 1,
+      "o": 2,
+      "zi": 1,
+      "yechdi": 1,
+      "va": 1,
+      "bo": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-terms",
+   "format": "html",
+   "target": "cyrillic",
+   "text": "<p>bo ‘yicha o ‘quv</p>",
+   "options": {
+    "mend": true,
+    "protect": [
+     "bo ‘yicha"
+    ]
+   },
+   "converted": "<p>bo ‘yicha ўқув</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 2,
+    "changed": 1,
+    "mended": 1,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "bo": "xqo",
+     "o": "oqx",
+     "yicha": "xqicha"
+    },
+    "texts": [
+     "bo ‘yicha o ‘quv"
+    ],
+    "changed": "<p>xqo ‘xqicha oqx ‘quv</p>",
+    "report": {
+     "format": "html",
+     "parts": [],
+     "paragraphs": 1,
+     "words": 4,
+     "changed": 3,
+     "replaced": {
+      "bo": 1,
+      "yicha": 1,
+      "o": 1
+     },
+     "warnings": []
+    }
+   }
+  },
+  {
+   "id": "mend-nothing",
+   "format": "html",
+   "target": "latin_1995",
+   "text": "<p>Oʻzbekiston boʻyicha kecha-kunduz</p>",
+   "options": {
+    "mend": true
+   },
+   "converted": "<p>Oʻzbekiston boʻyicha kecha-kunduz</p>",
+   "report": {
+    "format": "html",
+    "parts": [],
+    "paragraphs": 1,
+    "words": 4,
+    "changed": 0,
+    "mended": 0,
+    "ambiguous": {},
+    "warnings": []
+   },
+   "replaced": {
+    "words": {
+     "Oʻzbekiston": "xqʻzbekiston",
+     "boʻyicha": "boʻyichaqx",
+     "kunduz": "xqunduz"
+    },
+    "texts": [
+     "Oʻzbekiston boʻyicha kecha-kunduz"
+    ],
+    "changed": "<p>xqʻzbekiston boʻyichaqx kecha-xqunduz</p>",
+    "report": {
+     "format": "html",
+     "parts": [],
+     "paragraphs": 1,
+     "words": 4,
+     "changed": 3,
+     "replaced": {
+      "Oʻzbekiston": 1,
+      "boʻyicha": 1,
+      "kunduz": 1
+     },
+     "warnings": []
+    }
    }
   }
  ]

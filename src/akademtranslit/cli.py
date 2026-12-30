@@ -12,8 +12,8 @@
     akademtranslit hyphenate [FILE] [--mark TEXT] [--no-protect]
     akademtranslit mend      [FILE] [--lines] [--words LIST]
     akademtranslit document IN OUT [--from SCRIPT] [--to SCRIPT] [--no-protect] [--keep WORD ...]
-                             [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--force]
-    akademtranslit texts     IN [--json]
+                             [--no-lexicon] [--fold] [--no-dates] [--no-skip-english] [--mend] [--force]
+    akademtranslit texts    IN [--json]
 
 Each command but ``document`` and ``texts`` reads ``FILE``, or standard input
 when it is ``-`` or not given, as UTF-8, and writes UTF-8 to standard output;
@@ -52,8 +52,10 @@ of :data:`~akademtranslit.tables.SCRIPTS` or a language tag for one of them.
   of its name: ``.html``, ``.srt``, ``.vtt``, ``.po``, ``.json``) and writes :func:`~akademtranslit.documents.convert_document` of it to
   ``OUT``. An ``OUT`` that exists is an error, unless ``--force`` is given;
   one that is ``IN`` is always an error. English passages are kept unless
-  ``--no-skip-english`` is given. The format, the numbers of words, the
-  ambiguous words and the warnings go to standard error.
+  ``--no-skip-english`` is given; ``--mend`` (0.18.0) is its ``mend=True``,
+  for a document whose text was copied from a PDF. The format, the numbers of
+  words, with ``--mend`` the number of places mended, the ambiguous words and
+  the warnings go to standard error.
 * ``texts`` (0.14.0) writes :func:`~akademtranslit.documents.document_texts` of
   a document, which is read as by ``document``, to standard output: a line for
   each paragraph, with one space for each run of spaces, line ends and control
@@ -210,6 +212,9 @@ def _parser() -> argparse.ArgumentParser:
         "--skip-english", action=argparse.BooleanOptionalAction, default=True,
         help="keep the passages that look English as they are",
     )
+    sub.add_argument(
+        "--mend", action="store_true", help="mend the texts first, as the command mend does: they were copied from a PDF (0.18.0)"
+    )
     sub.add_argument("--force", action="store_true", help="write over OUT if it exists")
 
     sub = command("texts", _texts, "write the paragraphs of a document, one in a line (0.14.0)", document=True)
@@ -350,7 +355,7 @@ def _document(parser, args, caught) -> int:
         try:
             result = convert_document(
                 data, source, target, protect=protect, lexicon=not args.no_lexicon, fold=args.fold,
-                dates=not args.no_dates, skip_english=args.skip_english, format=_format(args.file),
+                dates=not args.no_dates, skip_english=args.skip_english, mend=args.mend, format=_format(args.file),
             )
         except DocumentError as exc:
             parser.error(f"cannot convert {args.file}: {exc.code}: {_printable(str(exc))}")
@@ -362,7 +367,7 @@ def _document(parser, args, caught) -> int:
     except OSError as exc:
         parser.error(f"cannot write {args.out}: {exc.strerror or exc}")
     report = result.report
-    lines = [f"{key}: {report[key]}" for key in ("format", "words", "changed")]
+    lines = [f"{key}: {report[key]}" for key in ("format", "words", "changed", "mended") if key in report]
     lines.append(f"ambiguous: {sum(report['ambiguous'].values())}")
     lines += [f"  {word}: {number}" for word, number in report["ambiguous"].items()]
     lines.append(f"warnings: {len(report['warnings'])}")

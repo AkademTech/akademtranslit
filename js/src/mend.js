@@ -228,14 +228,17 @@ export function mendDetailed(text, options = undefined) {
   return changes.map(([start, end, letters, kind]) => new Mended(cp(start), cp(end), text.slice(start, end), letters, kind));
 }
 
-/** The changes of mend(): [start, end, new, kind], in order, in UTF-16 offsets. */
-export function changesOf(text, options, where) {
+/**
+ * The changes of mend(): [start, end, new, kind], in order, in UTF-16 offsets.
+ * The terms of ``settings``, a Protect, stay too. (Python's _changes.)
+ */
+export function changesOf(text, options, where, settings = null) {
   requireString(requireArgument(text, "text", where), "text", where);
   const { lines = false, words } = readOptions(options, ["lines", "words"], where);
   const known = asker(words, where);
   let out = [];
   for (let n = 0; n < ROUNDS; n++) {
-    const changes = round(text, Boolean(lines), known);
+    const changes = round(text, Boolean(lines), known, settings);
     if (!changes.length) break;
     out = composed(out, changes);
     text = applied(text, changes);
@@ -244,18 +247,18 @@ export function changesOf(text, options, where) {
 }
 
 /** The changes of one round (Python's _round). */
-function round(text, lines, known) {
+function round(text, lines, known, settings) {
   let first = characters(text);
   let clean = applied(text, first);
   const then = steps(clean, new Uint8Array(clean.length), lines, known);
   if (!first.length && !then.length) return [];
-  let closed = closedOf(clean);
+  let closed = closedOf(clean, settings);
   if (closed === null) return composed(first, then);
   const kept = outside(first, closed);
   if (kept.length !== first.length) {
     first = kept;
     clean = applied(text, first);
-    closed = closedOf(clean) ?? new Uint8Array(clean.length);
+    closed = closedOf(clean, settings) ?? new Uint8Array(clean.length);
   }
   return composed(first, steps(clean, closed, lines, known));
 }
@@ -290,7 +293,7 @@ function asker(words, where) {
 const inOrder = (changes) => changes.sort((a, b) => a[0] - b[0]);
 
 /** ``text`` with ``changes`` made. */
-function applied(text, changes) {
+export function applied(text, changes) {
   if (!changes.length) return text;
   const out = [];
   let done = 0;
@@ -303,7 +306,7 @@ function applied(text, changes) {
 }
 
 /** ``first`` and ``then``, changes of what ``first`` makes, as changes of the text (Python's _composed). */
-function composed(first, then) {
+export function composed(first, then) {
   if (!first.length || !then.length) return first.length ? first : then;
   const out = [];
   let shift = 0;
@@ -336,6 +339,29 @@ function composed(first, then) {
   return out;
 }
 
+/**
+ * ``edits``, changes of mend() in ``whole``, as changes of one character each:
+ * a letter or a mark that stays is where it was, in the format that it had
+ * (Python's _by_character, in parts.py).
+ */
+export function byCharacter(whole, edits) {
+  const out = [];
+  for (const [start, end, letters, kind] of edits) {
+    const found = [];
+    let done = 0;
+    for (let at = start; at < end; at++) {
+      const ch = whole[at];
+      let letter = letters.slice(done, done + 1);
+      if (letter && (ch === letter || (MARKS.has(ch) && MARKS.has(letter)))) done += 1;
+      else letter = "";
+      if (ch !== letter) found.push([at, at + 1, letter, kind]);
+    }
+    if (done === letters.length) out.push(...found);
+    else for (let at = start; at < end; at++) out.push([at, at + 1, at === start ? letters : "", kind]);
+  }
+  return out;
+}
+
 /** ``closed`` for the text that ``changes`` make: what is new is open (Python's _moved). */
 function moved(closed, changes) {
   if (!changes.length) return closed;
@@ -365,11 +391,12 @@ function outside(changes, closed) {
 }
 
 /** What of ``text`` stays as it is, not 0 where it does; null if nothing (Python's _closed). */
-function closedOf(text) {
+function closedOf(text, settings) {
   const closed = new Uint8Array(text.length);
   let some = false;
   let n = 1;
-  for (const [a, b, kind] of spans(text, settingsFor(true))) {
+  const named = settings?.terms.length ? spans(text, settings) : [];
+  for (const [a, b, kind] of [...spans(text, settingsFor(true)), ...named]) {
     if (kind === null) continue;
     closed.fill(n, a, b);
     n = 3 - n;

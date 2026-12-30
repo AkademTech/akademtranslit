@@ -5,7 +5,7 @@
 
 import { DocumentError } from "./archive.js";
 import { CDATA, TEXT, attributes, escape } from "./markup.js";
-import { AS_IS, AS_VALUE, DELETED, IN_TEXT, KEEPS, Part, makeBlock, textBlock } from "./parts.js";
+import { AS_IS, AS_TEXT, AS_VALUE, DELETED, IN_TEXT, KEEPS, Part, breakNode, isBreak, makeBlock, textBlock } from "./parts.js";
 
 // --- references --------------------------------------------------------------------------
 
@@ -292,6 +292,8 @@ export class Page extends Part {
 
   /** The text text[start:end] of the paragraph. */
   words(start, end, kind = TEXT) {
+    // The byte order mark of the file is not a character of its text.
+    if (start === 0 && this.conversion.mends && this.text.startsWith("\u{FEFF}")) start = 1;
     if (start >= end || this.hidden) return;
     this.mode = this.blocks.at(-1).removed ? DELETED : IN_TEXT;
     this.strips = KEEPS;
@@ -305,8 +307,42 @@ export class Page extends Part {
     this.convert(block.main);
   }
 
-  between(text) {
-    if (!this.hidden) this.gap(text);
+  between(text, node = null) {
+    if (!this.hidden) this.gap(text, node);
+  }
+
+  /** The line ends of the file around a <br> are spaces that nobody sees; the line ends there, once. */
+  shown(items) {
+    const out = items.map(([text]) => text);
+    const isText = (n) => n >= 0 && n < items.length && items[n][1] !== null && !isBreak(items[n][1]);
+    items.forEach(([text, node], n) => {
+      if (text !== "\n" || !(node === null || isBreak(node))) return;
+      if (isText(n - 1)) {
+        const before = out[n - 1];
+        let end = before.length;
+        while (end > 0 && SPACES.has(before[end - 1])) end--;
+        out[n - 1] = before.slice(0, end) + " ".repeat(before.length - end);
+      }
+      if (isText(n + 1)) {
+        const after = out[n + 1];
+        let start = 0;
+        while (start < after.length && SPACES.has(after[start])) start++;
+        out[n + 1] = " ".repeat(start) + after.slice(start);
+      }
+    });
+    return out.join("");
+  }
+
+  /**
+   * As in any part; but what is mended is not to make a tag of a text: a
+   * character that does not show stays after a "<".
+   */
+  change(node, start, end, written, old) {
+    if (!written && node.form === AS_TEXT) {
+      const at = node.at + (node.places === null ? start : node.places[start]);
+      if (at > 0 && this.text[at - 1] === "<") return;
+    }
+    super.change(node, start, end, written, old);
   }
 
   /** Where a comment, a declaration or an instruction ends, or -1. */
@@ -360,7 +396,7 @@ export class Page extends Part {
       return close;
     }
     if (BLOCKS.has(name) || (this.foreign && SVG_BLOCKS.has(name))) this.flush();
-    else if (name === "br") this.between("\n");
+    else if (name === "br") this.between("\n", empty && this.conversion.mends ? breakNode(start, end) : null);
     else if (OBJECTS.has(name) || KEPT.has(name)) this.between(" ");
     else if (name !== "del") return end;
     if (!empty) {

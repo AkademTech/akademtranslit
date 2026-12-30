@@ -62,6 +62,12 @@ export interface DocumentOptions
     DatesOption {
   /** Keep the English passages as they are: true unless given, not false as in convert(). */
   skipEnglish?: boolean;
+  /**
+   * Mend the texts first, copied from a PDF, as mend() of akademtranslit/mend does
+   * (0.18.0): false unless given. A word divided by a line break is put together, and
+   * the break goes; other line breaks stay. The module is loaded with import() then.
+   */
+  mend?: boolean;
   /** The most bytes the document may have unpacked (default MAX_UNPACKED). */
   maxUnpacked?: number;
   /**
@@ -83,6 +89,8 @@ export interface DocumentReport {
   words: number;
   /** The words that changed. */
   changed: number;
+  /** How many places were mended; only with options.mend true (0.18.0). */
+  mended?: number;
   /** Each word that convertDetailed() calls ambiguous -> how many times. */
   ambiguous: { [word: string]: number };
   warnings: DocumentWarning[];
@@ -98,7 +106,7 @@ export interface DocumentResult {
 export type ReadingOptions = Pick<DocumentOptions, "format" | "maxUnpacked">;
 
 /** What replaceInDocument() did (Python's report, with its keys in its order; 0.14.0). */
-export interface ReplacementReport extends Omit<DocumentReport, "ambiguous"> {
+export interface ReplacementReport extends Omit<DocumentReport, "ambiguous" | "mended"> {
   /** How many words were replaced. */
   changed: number;
   /** Each of them, as the document has it -> how many times. A word that is here in no spelling was not found, or had to stay. */

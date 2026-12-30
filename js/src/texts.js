@@ -4,7 +4,7 @@
 
 import { DocumentError } from "./archive.js";
 import { unescapeHtml } from "./pages.js";
-import { AS_IS, AS_TEXT, KEEPS, Part } from "./parts.js";
+import { AS_IS, AS_TEXT, KEEPS, Part, breakNode, isBreak } from "./parts.js";
 
 // What an escape that is no character, or the name of a message, is read as.
 const OBJECT_MARK = "\u{FFFC}";
@@ -144,9 +144,7 @@ class Subtitles extends File {
       this.words(items, begin + at, begin + mark.index);
       at = mark.index + mark[0].length;
       if (mark[1]) {
-        // A space that becomes the hyphen of a date (22 | сентябрь ->
-        // 22- | sentabr) is written before the break, which stays.
-        items.push([" ", { at: begin + mark.index, places: [0, 0], form: AS_IS, strips: KEEPS, size: 1 }]);
+        items.push([" ", breakNode(begin + mark.index, begin + at)]);
       } else if (this.vtt) {
         const language = VTT_LANGUAGE_RE.exec(mark[0]);
         if (language !== null) {
@@ -157,6 +155,20 @@ class Subtitles extends File {
     }
     this.words(items, begin + at, stop);
     this.convert(items);
+  }
+
+  /**
+   * A space that becomes the hyphen of a date (22 | сентябрь -> 22- | sentabr)
+   * is written before the break, which stays.
+   */
+  lineBreak(start, end, written) {
+    if (written) this.changes.push([start, start, written]);
+    else super.lineBreak(start, end, written);
+  }
+
+  /** A line that ends is read as a space, and mended as what it is. */
+  shown(items) {
+    return items.map(([text, node]) => (isBreak(node) ? "\n" : text)).join("");
   }
 
   words(items, start, end) {

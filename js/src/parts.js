@@ -151,6 +151,7 @@ export class Rewriting {
     this.script = null; // the script that a language tag of Uzbek gets; null: the tags stay
     this.deleted = true; // whether a text that is marked as deleted is read
     this.collects = false; // whether the texts are kept, in Part.texts
+    this.mends = false; // whether a text is mended first (0.18.0): then changes() is given what Part.mending() says too
     this.paragraphs = 0;
     this.words = 0;
     this.changed = 0;
@@ -237,11 +238,18 @@ export class Rewriting {
   }
 }
 
-/** The arguments of one convertDocument(), read (readArguments), and its counts. */
+/**
+ * The arguments of one convertDocument(), read (readArguments), and its counts.
+ * ``mending``: the module mend.js, loaded only for a document that is mended, or null.
+ */
 export class Conversion extends Rewriting {
-  constructor(read) {
+  constructor(read, mending = null) {
     super();
     const { source, target, table, fold } = read;
+    this.mending = mending;
+    this.mends = mending !== null;
+    this.mended = 0;
+    this.tallies = new Map(); // a text that was mended -> [words that changed, places mended], as counted
     this.read = read;
     this.source = source;
     this.fold = fold;
@@ -254,8 +262,53 @@ export class Conversion extends Rewriting {
     this.ambiguous = new Map();
   }
 
-  /** What converting ``whole`` changes in it: see Rewriting. */
-  changes(whole, ends, counted = true) {
+  /**
+   * What converting ``whole`` changes in it: see Rewriting. With ``mends`` it is
+   * mended first; ``shown`` and ``fixed`` are what Part.mending() says.
+   */
+  changes(whole, ends, counted = true, shown = whole, fixed = []) {
+    const edits = this.mends ? this.edits(shown, ends, fixed) : [];
+    if (!edits.length) return this.converted(whole, ends, counted);
+    const steps = this.mending.byCharacter(whole, edits);
+    const mended = this.mending.applied(whole, steps);
+    if (MARKS_RE.test(mended)) return [];
+    let shift = 0;
+    let n = 0;
+    const places = ends.map((end) => {
+      for (; n < steps.length && steps[n][0] < end; n++) shift += 1 - steps[n][2].length;
+      return end - shift;
+    }); // the ends of the pieces in the text that is mended
+    const { changed } = this;
+    const found = this.converted(mended, places, counted);
+    if (counted) {
+      this.mended += edits.length;
+      this.tallies.set(whole, [this.changed - changed, edits.length]);
+    }
+    return this.mending.composed(steps, found);
+  }
+
+  /** What mending changes in a text, but nothing of the pieces ``fixed`` (Python's edits). */
+  edits(shown, ends, fixed) {
+    const out = this.mending.changesOf(shown, undefined, "convertDocument", this.read.settings);
+    let n = 0;
+    return out.filter(([start, end]) => {
+      while (n < fixed.length && ends[fixed[n]] <= start) n += 1;
+      return n === fixed.length || (fixed[n] ? ends[fixed[n] - 1] : 0) >= end;
+    });
+  }
+
+  uncount(whole, found) {
+    const tally = this.tallies.get(whole);
+    if (tally === undefined) {
+      super.uncount(whole, found);
+      return;
+    }
+    this.changed -= tally[0];
+    this.mended -= tally[1];
+  }
+
+  /** changes() of a text as it is, with nothing to mend. */
+  converted(whole, ends, counted) {
     if (ASCII_RE.test(whole)) {
       if (!LETTER_RE.test(whole)) return [];
     } else if (MARKS_RE.test(whole) || (!LETTER_RE.test(whole) && composed(whole) === whole)) {
@@ -322,6 +375,13 @@ const INSTRUCTION = "instruction";
 export const AS_IS = 0;
 export const AS_TEXT = 1;
 export const AS_VALUE = 2;
+// A line break that may be taken away with the hyphen before it (0.18.0): it is one
+// character of the text, and the whole element in the file.
+const BREAK = 7;
+
+/** The node of the line break text[start:end]; and whether a node, or null, is one. */
+export const breakNode = (start, end) => ({ at: start, places: [0, end - start], form: BREAK, strips: KEEPS, size: 1 });
+export const isBreak = (node) => node !== null && node.form === BREAK;
 
 // What a program does with a space at the edge of a text: keeps it; or drops it, and
 // a new one is written as a no-break space (Word). A greater number: drops it, and
@@ -369,6 +429,7 @@ export class Part {
     this.declared = false; // whether a <!DOCTYPE is passed over
     this.strict = false; // whether the attributes of every tag are read
     this.changes = [];
+    this.breaks = new Set(); // where the line breaks that are taken away begin
     this.tags = [];
     this.texts = [];
     this.found = new Map();
@@ -449,15 +510,15 @@ export class Part {
     }
   }
 
-  /** An element that stands for ``text`` between two texts. */
-  gap(text) {
+  /** An element that stands for ``text`` between two texts. ``node``: of a line break that may be taken away. */
+  gap(text, node = null) {
     const block = this.blocks.at(-1);
     if (block === undefined) return;
     if (block.removed) {
-      block.deleted.push([text, null]);
+      block.deleted.push([text, node]);
     } else {
       this.convert(block.deleted, true);
-      block.main.push([text, null]);
+      block.main.push([text, node]);
     }
   }
 
@@ -490,7 +551,8 @@ export class Part {
     let piece = 0;
     const counted = !this.versions.length || this.isFirst(whole);
     if (counted && this.conversion.collects) this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
-    for (const [start, end, written] of this.conversion.changes(whole, ends, counted)) {
+    const more = this.conversion.mends ? this.mending(items, whole) : [];
+    for (const [start, end, written] of this.conversion.changes(whole, ends, counted, ...more)) {
       while (ends[piece] <= start) piece += 1;
       const [text, node] = items[piece];
       if (node !== null) {
@@ -499,6 +561,23 @@ export class Part {
       }
     }
     items.length = 0;
+  }
+
+  /**
+   * [shown, fixed]: what is to be known to mend ``whole``, the joined texts of
+   * ``items`` (0.18.0): the text as its reader sees it, as long as ``whole``, and
+   * the numbers of the items that have to stay.
+   */
+  mending(items, whole) {
+    const fixed = [];
+    items.forEach(([, node], n) => {
+      if (node === null) fixed.push(n);
+    });
+    return [this.shown(items, whole), fixed];
+  }
+
+  shown(items, whole) {
+    return whole;
   }
 
   /** Keep ``whole``, a text that begins at ``at``, if it has a word. */
@@ -523,6 +602,10 @@ export class Part {
 
   /** ``written`` for ``old``, the units ``start`` to ``end`` of a text. */
   change({ at, places, form, strips, size }, start, end, written, old) {
+    if (form === BREAK) {
+      this.lineBreak(at, at + places[1], written);
+      return;
+    }
     if (strips > STRIPS) {
       const first = start === 0 && written.startsWith(" ") && !old.startsWith(" ");
       const lost = first || (end === size && written.endsWith(" ") && !old.endsWith(" "));
@@ -537,6 +620,13 @@ export class Part {
     }
     if (places !== null) [start, end] = [places[start], places[end]];
     this.changes.push([at + start, at + end, this.written(written, form)]);
+  }
+
+  /** ``written`` for the line break text[start:end]: with none it is taken away; else it stays. */
+  lineBreak(start, end, written) {
+    if (written) return;
+    this.changes.push([start, end, ""]);
+    this.breaks.add(start);
   }
 
   /**
@@ -572,7 +662,10 @@ export class Part {
   result() {
     const out = [];
     let at = 0;
+    let gone = 0;
     for (const [start, end, written] of [...this.changes, ...this.tags].sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+      if (start < gone) continue; // the language of a line break that is taken away
+      if (this.breaks.has(start)) gone = end;
       if (!(Number.isInteger(start) && Number.isInteger(end) && at <= start && start <= end)) {
         throw new DocumentError("damaged", `two changes over one another at ${start}`);
       }
@@ -632,6 +725,23 @@ export function endText(part) {
 const gap = (text) => (part) => {
   part.gap(text);
 };
+
+/**
+ * A line break: it goes, all of its element, when a word that it divides is
+ * mended (0.18.0). The end of a page or of a column stays.
+ */
+function lineBreak(part, name, start, end) {
+  const kind = part.conversion.mends ? part.attribute("w:type", start, end) : "page";
+  if (kind === "page" || kind === "column") {
+    part.gap("\n");
+    return null;
+  }
+  const node = breakNode(start, end);
+  part.gap("\n", node);
+  return () => {
+    node.places[1] = part.at - start;
+  };
+}
 
 /** w:tab is a tab in a run, and the place of a tab stop in w:tabs. */
 function runTab(part) {
@@ -782,9 +892,9 @@ export const OOXML = new Map(
     "w:delText": runText,
     "w:tab": runTab,
     "w:ptab": gap("\t"),
-    "w:br": gap("\n"),
-    "w:cr": gap("\n"),
-    "a:br": gap("\n"),
+    "w:br": lineBreak,
+    "w:cr": lineBreak,
+    "a:br": lineBreak,
     "w:noBreakHyphen": gap("-"),
     "w:sym": object,
     "w:drawing": object,
@@ -941,7 +1051,7 @@ export const ODF = new Map([
     "meta:keyword",
   ].map((name) => [name, textBlock]),
   ["text:tab", odfGap("\t")],
-  ["text:line-break", odfGap("\n")],
+  ["text:line-break", (part, ...tag) => (part.mode === null ? null : lineBreak(part, ...tag))],
   ["text:s", odfGap(" ")],
   ["style:text-properties", odfLanguage],
   ...ODF_FIELDS.map((name) => [`text:${name}`, odfObject]),

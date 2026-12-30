@@ -373,6 +373,7 @@ def test_document_writes_what_convert_document_gives(run, document, tmp_path):
         ([], {}), (["--no-protect"], {"protect": False}), (["--no-lexicon"], {"lexicon": False}),
         (["--no-dates"], {"dates": False}), (["--fold"], {"fold": True}), (["--skip-english"], {}),
         (["--no-skip-english"], {"skip_english": False}), (["--from", "latin_1995"], {"source": "latin_1995"}),
+        (["--mend"], {"mend": True}),
     ):
         assert run(["document", source, str(out), "--to", "cyrillic", "--force", *flags])[0] == 0
         assert out.read_bytes() == convert_document(data, target="cyrillic", **options).data, flags
@@ -405,6 +406,15 @@ def test_document_no_skip_english(run, document, tmp_path):
     source, out = document(ENGLISH), tmp_path / "out.docx"
     assert run(["document", source, str(out), "--to", "cyrillic", "--no-skip-english"])[0] == 0
     assert _texts(out)[0].startswith("Тҳе article")
+
+
+def test_document_mend(run, document, tmp_path):
+    """``--mend`` (0.18.0): the texts were copied from a PDF."""
+    source, out = document("Bu masa- bo ‘yicha", "o ‘quv"), tmp_path / "out.docx"
+    argv = ["document", source, str(out), "--to", "cyrillic", "--force"]
+    assert run([*argv, "--mend"]) == (0, "", "format: docx\nwords: 4\nchanged: 4\nmended: 2\nambiguous: 0\nwarnings: 0\n")
+    assert _texts(out) == ["Бу маса- бўйича", "ўқув"]
+    assert "mended" not in run(argv)[2] and _texts(out) == ["Бу маса- бо ‘йича", "о ‘қув"]
 
 
 def test_document_writes_the_report_to_standard_error(run, document, tmp_path):

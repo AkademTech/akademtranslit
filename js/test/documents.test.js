@@ -15,6 +15,7 @@ import { deflateRawSync, inflateRawSync } from "node:zlib";
 import * as lib from "../src/index.js";
 import * as documents from "../src/documents.js";
 import { lexicon } from "../src/lexicon.js";
+import { mend, mendDetailed } from "../src/mend.js";
 import { Part } from "../src/parts.js";
 import { cpuTime, linear, readFixture } from "./support.js";
 
@@ -176,10 +177,11 @@ test("the samples that are refused: Python's code and message", async () => {
   }
 });
 
-for (const { id, format, target, text, converted, report, error } of texts) {
+for (const { id, format, target, text, options = {}, converted, report, error } of texts) {
   test(`${format} ${id}: Python's text and report`, async () => {
     const data = encoder.encode(text);
-    const promise = convertDocument(data, "auto", target, { format, lexicon });
+    const more = options.protect === undefined ? options : { ...options, protect: new lib.Protect({ terms: options.protect }) };
+    const promise = convertDocument(data, "auto", target, { format, lexicon, ...more });
     if (error !== undefined) {
       await assert.rejects(promise, (found) => {
         assert.deepEqual({ code: found.code, message: found.message }, error);
@@ -416,6 +418,66 @@ test("the golden inputs, cut at random: the runs join to convert() of the paragr
   }
 });
 
+// --- texts copied from a PDF (0.18.0) ----------------------------------------------------------------------
+
+test("options.mend: the runs join to convert(mend()) of the paragraph, and report.mended counts its records", async () => {
+  const given = readFixture(new RegExp(`^mend-${version}\\.json$`, "u")).results.map(([text]) => text)
+    .filter((text) => text && !/[\x00-\x09\x0B-\x1F\x7F-\x9F\u2028\uFFFE\uFFFF]/u.test(text));
+  assert.ok(given.length > 900, given.length);
+  const next = random(1800);
+  // A line end is a line break of its own, <w:br/>.
+  const body = given.map((text) => {
+    const often = [0, 0.1, 0.4, 1][Math.floor(next() * 4)];
+    let xml = "";
+    for (const [n, line] of text.split("\n").entries()) {
+      if (n) xml += "<w:r><w:br/></w:r>";
+      const pieces = [""];
+      for (const ch of line) {
+        if (pieces.at(-1) && next() < often) pieces.push("");
+        pieces[pieces.length - 1] += ch;
+      }
+      xml += pieces.map((piece) => `<w:r><w:t xml:space="preserve">${escaped(piece)}</w:t></w:r>`).join("");
+    }
+    return `<w:p>${xml}</w:p>`;
+  }).join("");
+  const archive = zip(docx(body));
+  for (const [source, target] of [["auto", "latin_2026"], ["auto", "cyrillic"], ["latin_1995", "latin_1995"]]) {
+    const { data, report } = await convertDocument(archive, source, target, { lexicon, skipEnglish: false, mend: true });
+    const after = decoder.decode(contents(data).get("word/document.xml")).split("</w:p>").slice(0, -1)
+      .map((xml) => [...xml.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:br\/>/gu)].map((match) => (match[1] === undefined ? "\n" : read(match[1]))).join(""));
+    let places = 0;
+    given.forEach((text, n) => {
+      places += mendDetailed(text).length;
+      assert.equal(after[n], lib.convert(mend(text), source, target, { lexicon }), JSON.stringify(text));
+    });
+    assert.equal(report.mended, places);
+  }
+});
+
+test("options.mend is true or false, and the report has mended only with it", async () => {
+  const archive = zip(docx(p("Bo", " ‘lim o ‘zi")));
+  for (const mend of [1, 0, null, "yes", {}]) {
+    await assert.rejects(convertDocument(archive, "auto", "cyrillic", { mend }), (error) => {
+      assert.ok(error instanceof TypeError);
+      return /^mend must be true or false, not /u.test(error.message);
+    });
+  }
+  const keys = ["format", "parts", "paragraphs", "words", "changed", "ambiguous", "warnings"];
+  for (const options of [undefined, { mend: false }, { mend: undefined }]) {
+    assert.deepEqual(Object.keys((await convertDocument(archive, "auto", "cyrillic", options)).report), keys);
+  }
+  const { data, report } = await convertDocument(archive, "auto", "cyrillic", { mend: true, lexicon });
+  assert.deepEqual(Object.keys(report), [...keys.slice(0, 5), "mended", ...keys.slice(5)]);
+  assert.deepEqual([report.mended, paragraphs(data)], [2, [["Бў", "лим ўзи"]]]);
+});
+
+test("a document that changes while mend.js is loaded is converted as it was given", async () => {
+  const archive = zip(docx(p("Bo ‘lim")));
+  const promise = convertDocument(archive, "auto", "cyrillic", { mend: true });
+  archive.fill(0);
+  assert.deepEqual(paragraphs((await promise).data), [["Бўлим"]]);
+});
+
 // --- workbooks (0.12.0) --------------------------------------------------------------------------------
 
 const BOOK = byId.get("xlsx-same").parts;
@@ -550,15 +612,28 @@ test("the exports of akademtranslit/documents, and their declarations", () => {
   assert.equal(engines.node, ">=20.12");
 });
 
-test("index.js does not load the documents", () => {
+/** The modules that ``name`` loads, and those that they load. */
+function loadedBy(name) {
   const seen = new Set();
-  const visit = (name) => {
-    if (seen.has(name)) return;
-    seen.add(name);
-    const text = readFileSync(new URL(`../src/${name}`, import.meta.url), "utf8");
+  const visit = (one) => {
+    if (seen.has(one)) return;
+    seen.add(one);
+    const text = readFileSync(new URL(`../src/${one}`, import.meta.url), "utf8");
     for (const match of text.matchAll(/from "\.\/([a-z0-9-]+\.js)"/gu)) visit(match[1]);
   };
-  visit("index.js");
+  visit(name);
+  return seen;
+}
+
+test("documents.js loads mend.js only for options.mend", () => {
+  const seen = loadedBy("documents.js");
+  assert.ok(seen.has("parts.js") && seen.has("texts.js") && !seen.has("mend.js"));
+  const text = readFileSync(new URL("../src/documents.js", import.meta.url), "utf8");
+  assert.deepEqual(text.match(/.{0,13}\bimport\([^)]*\)/gu), ['mend ? await import("./mend.js")']);
+});
+
+test("index.js does not load the documents", () => {
+  const seen = loadedBy("index.js");
   assert.ok(seen.has("convert.js"));
   for (const name of ["documents.js", "parts.js", "spreadsheets.js", "pages.js", "texts.js", "words.js", "archive.js", "markup.js", "lexicon.js"]) assert.ok(!seen.has(name), name);
 });
@@ -979,6 +1054,42 @@ const LONG_BOOKS = {
     return xlsx("<sheetData/>", [], [[BOOK[0][0], types], ["xl/t.xml", `<table xmlns="${X}" name="T">${columns}</table>`]]);
   },
 };
+
+// As LONG of tests/test_document_mend.py.
+const CELL_OF = (inside) => [
+  ["mimetype", "application/vnd.oasis.opendocument.spreadsheet"],
+  ...byId.get("mend-ods").parts.filter(([name]) => name !== "mimetype" && name !== "content.xml"),
+  [
+    "content.xml",
+    byId.get("mend-ods").parts.find(([name]) => name === "content.xml")[1].replace(
+      /<office:spreadsheet>.*<\/office:spreadsheet>/su,
+      () => `<office:spreadsheet><table:table><table:table-row><table:table-cell office:value-type="string">${inside}</table:table-cell></table:table-row></table:table></office:spreadsheet>`,
+    ),
+  ],
+];
+const LONG_MENDED = {
+  "marks over runs": (n) => docx(`<w:p>${"<w:r><w:t>bo </w:t></w:r><w:r><w:t>‘yicha </w:t></w:r>".repeat(n / 50)}</w:p>`),
+  "words over line breaks": (n) => docx(`<w:p><w:r>${"<w:t>lar masa-</w:t><w:br/>".repeat(n / 25)}</w:r></w:p>`),
+  "line breaks and nothing else": (n) => docx(`<w:p><w:r><w:t>a-</w:t>${"<w:br/>".repeat(n / 7)}</w:r></w:p>`),
+  "pictures in words": (n) => docx(`<w:p><w:r>${"<w:t>bo</w:t><w:drawing/><w:t>‘yicha o ‘zi</w:t>".repeat(n / 50)}</w:r></w:p>`),
+  "characters that do not show": (n) => docx(p(`a${"\u200b".repeat(n)}b`)),
+  "paragraphs of a cell": (n) => CELL_OF("<text:p>masa-</text:p><text:p>lani</text:p>".repeat(n / 50)),
+  "empty paragraphs of a cell": (n) => CELL_OF(`<text:p>a</text:p>${"<text:p/>".repeat(n / 9)}`),
+};
+
+test("a document that is mended takes linear time", async () => {
+  const run = (data) => convertDocument(data, "auto", "cyrillic", { mend: true });
+  for (const [name, make] of Object.entries(LONG_MENDED)) {
+    await linear((n) => zip(make(n), { level: 1 }), run, 48_000, name);
+  }
+});
+
+test("a page that is mended takes linear time", async () => {
+  const run = (data) => convertDocument(data, "auto", "cyrillic", { mend: true, format: "html" });
+  for (const one of ["masa-<br>\n lani ", "<br>\n", "\n ", "<\u200b"]) {
+    await linear((n) => encoder.encode(`<p>a${one.repeat(n / one.length)}b</p>`), run, 48_000, JSON.stringify(one));
+  }
+});
 
 test("a workbook takes linear time", async () => {
   const run = async (data) => assert.equal((await convertDocument(data)).report.format, "xlsx");

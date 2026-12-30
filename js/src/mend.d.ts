@@ -1,6 +1,8 @@
 // Type declarations for akademtranslit/mend (0.18.0). Written by hand;
 // test/mend.test.js checks that every export is here.
 
+import type { Protect } from "./index.js";
+
 /** What a Mended may have as its kind. */
 export type MendedKind = "character" | "mark" | "hyphen" | "inner-hyphen" | "line";
 
@@ -41,5 +43,9 @@ export declare function mendDetailed(text: string, options?: MendOptions): Mende
 export declare const KINDS: readonly MendedKind[];
 /** The closed classes of the rules: for the test that compares them with Python's. */
 export declare const CLOSED: { readonly [name: string]: unknown };
-/** The changes as [start, end, new, kind], in UTF-16 offsets: for the module akademtranslit/documents. */
-export declare function changesOf(text: string, options: MendOptions | undefined, where: string): [number, number, string, MendedKind][];
+/** A change as [start, end, new, kind], in UTF-16 offsets. What follows is for the module akademtranslit/documents. */
+type Change = [start: number, end: number, text: string, kind?: MendedKind];
+export declare function changesOf(text: string, options: MendOptions | undefined, where: string, settings?: Protect | null): Change[];
+export declare function applied(text: string, changes: Change[]): string;
+export declare function composed(first: Change[], then: Change[]): Change[];
+export declare function byCharacter(whole: string, edits: Change[]): Change[];

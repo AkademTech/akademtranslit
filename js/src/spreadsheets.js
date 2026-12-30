@@ -10,6 +10,7 @@ import {
   KEEPS,
   ODF,
   OOXML,
+  breakNode,
   described,
   endBlock,
   endText,
@@ -113,6 +114,7 @@ export class Workbook {
     this.main = main; // the name of the main part
     this.script = conversion.script;
     this.deleted = conversion.deleted;
+    this.mends = conversion.mends;
     this.collects = conversion.collects && counted;
     this.counted = counted;
     this.known = new Map(); // text -> what changes in it
@@ -173,9 +175,9 @@ export class Workbook {
   }
 
   /** As changes() of a Conversion. */
-  changes(whole, ends) {
+  changes(whole, ends, counted = true, ...more) {
     const found = this.one(whole, this.counted);
-    return found.length && ends.length > 1 ? this.conversion.changes(whole, ends, false) : found;
+    return found.length && ends.length > 1 ? this.conversion.changes(whole, ends, false, ...more) : found;
   }
 
   result(whole) {
@@ -991,11 +993,25 @@ function openLater(part, a, b) {
   if (looks(value[0])) later(part, openFormula, [value]);
 }
 
-function odsParagraph(part) {
+const END_RE = /^<\/([^ \t\r\n>]+)[ \t\r\n]*>[ \t\r\n]*$/u;
+
+/**
+ * The line break between two paragraphs of a cell, of which the second begins
+ * with the tag text[start:end]: the end tag of the first and that tag; or null
+ * (Python's _two_paragraphs).
+ */
+function twoParagraphs(part, start, end) {
+  const { text } = part;
+  const at = part.at ? text.lastIndexOf("<", part.at - 1) : -1;
+  const name = at < 0 ? undefined : END_RE.exec(text.slice(at, start))?.[1];
+  return name === undefined || nameAt(text, start + 1) !== name || text[end - 2] === "/" ? null : breakNode(at, end);
+}
+
+function odsParagraph(part, name, start, end) {
   if (!CELLS.has(part.parents.at(-1))) return odfParagraph(part);
   if (part.hidden || (part.sheet.cell !== null && part.sheet.cell !== "string")) return null;
   const block = part.blocks.at(-1);
-  if (block.main.length) block.main.push(["\n", null]);
+  if (block.main.length) block.main.push(["\n", part.conversion.mends ? twoParagraphs(part, start, end) : null]);
   part.mode = IN_TEXT;
   part.strips = KEEPS;
   return endText;

@@ -321,14 +321,15 @@ def mend_detailed(text: str, *, lines: bool = False, words=None) -> list:
     return [Mended(start, end, text[start:end], new, kind) for start, end, new, kind in _changes(text, lines, words)]
 
 
-def _changes(text: str, lines: bool = False, words=None) -> list:
-    """The changes of :func:`mend`: ``(start, end, new, kind)``, in order."""
+def _changes(text: str, lines: bool = False, words=None, settings=None) -> list:
+    """The changes of :func:`mend`: ``(start, end, new, kind)``, in order. The
+    terms of ``settings``, a :class:`~akademtranslit.Protect`, stay too."""
     if not isinstance(text, str):
         raise TypeError(f"text must be a str, not {type(text).__name__}")
     known = _asker(words)
     out = []
     for _ in range(ROUNDS):
-        changes = _round(text, lines, known)
+        changes = _round(text, lines, known, settings)
         if not changes:
             break
         out = _composed(out, changes)
@@ -336,7 +337,7 @@ def _changes(text: str, lines: bool = False, words=None) -> list:
     return out
 
 
-def _round(text: str, lines: bool, known) -> list:
+def _round(text: str, lines: bool, known, settings) -> list:
     """The changes of one round. What is closed is looked for only in a text
     that would change without it."""
     first = _characters(text)
@@ -344,14 +345,14 @@ def _round(text: str, lines: bool, known) -> list:
     then = _steps(clean, bytearray(len(clean)), lines, known)
     if not (first or then):
         return []
-    closed = _closed(clean)
+    closed = _closed(clean, settings)
     if not any(closed):
         return _composed(first, then)
     kept = _outside(first, closed)
     if len(kept) != len(first):  # https://example.com/oﬁs
         first = kept
         clean = _applied(text, first)
-        closed = _closed(clean)
+        closed = _closed(clean, settings)
     return _composed(first, _steps(clean, closed, lines, known))
 
 
@@ -468,12 +469,15 @@ def _outside(changes: list, closed: bytearray) -> list:
     return out
 
 
-def _closed(text: str) -> bytearray:
+def _closed(text: str, settings) -> bytearray:
     """What of ``text`` stays as it is: for each character, not 0 if it is in a
     protected span or an English or Russian passage."""
     closed = bytearray(len(text))
     n = 1
-    for a, b, kind in _spans(text, _settings(True)):
+    spans = _spans(text, _settings(True))
+    if settings is not None and settings.terms:
+        spans += _spans(text, settings)
+    for a, b, kind in spans:
         if kind is not None:
             closed[a:b] = bytes((n,)) * (b - a)
             n = 3 - n  # two spans side by side are two

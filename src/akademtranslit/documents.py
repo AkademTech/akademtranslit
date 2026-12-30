@@ -584,13 +584,14 @@ def convert_document(
     skip_russian=False,
     skip_english=True,
     dates=True,
+    mend=False,
     max_unpacked: int = MAX_UNPACKED,
     format=None,
 ) -> DocumentResult:
     """Convert ``data``, the bytes of a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB
     document, or of a text file: HTML, SRT, WebVTT, PO or JSON.
 
-    The arguments but the last two are those of :func:`~akademtranslit.convert`,
+    The arguments but the last three are those of :func:`~akademtranslit.convert`,
     and hold for each paragraph on its own: ``source="auto"`` reads each word
     as its paragraph shows. One default differs: ``skip_english`` is ``True``,
     since the abstract, the references and the names of a document are often
@@ -640,6 +641,18 @@ def convert_document(
     and ``Language`` in the header. **In JSON** (0.12.0) every string that is a
     value, and no key. The rest of the file stays byte for byte.
 
+    **With** ``mend=True`` (0.18.0), for a document whose text was copied from a
+    PDF, each of these texts is mended first, as :func:`~akademtranslit.mend`
+    mends it with no other argument, and then converted: a mark apart from its
+    letter (``O ‘zbekiston``), a glyph for two letters, a character that does
+    not show, and a word divided at the end of a line. The hyphen of such a
+    word goes together with the line break after it (``w:br``, ``<br>``, two
+    paragraphs in a cell of ODS); every other line of the paragraph stays, and
+    so does the end of a page or a column. Each letter and mark keeps the format
+    that it had, over how many runs the word may be. What ``protect`` names as
+    a term is not mended. A word divided between two paragraphs is not put
+    together.
+
     Returns a :class:`DocumentResult`. ``data`` is the document converted,
     or the bytes that were given when no text changed. ``report`` has:
 
@@ -654,6 +667,11 @@ def convert_document(
         each text once, however many cells have it;
     ``words``, ``changed``
         the words in them (a protected span is one), and those that changed;
+    ``mended``
+        with ``mend=True`` only: how many places were mended, as many as
+        :func:`~akademtranslit.mend_detailed` has records. Then ``words`` are
+        those of the text that is mended, and ``changed`` those of them that
+        conversion changed;
     ``ambiguous``
         each word that :func:`~akademtranslit.convert_detailed` calls
         ambiguous -> how many times;
@@ -665,9 +683,10 @@ def convert_document(
     :raises ValueError: an argument is wrong, as for ``convert``.
     :raises TypeError: ``data`` is not bytes, or an argument has a wrong type.
     """
-    conversion = _Conversion(
-        _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
-    )
+    arguments = _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
+    if mend is not True and mend is not False:
+        raise TypeError(f"mend must be True or False, not {mend!r}")
+    conversion = _Conversion(arguments, mend)
     result, format, parts, warnings = _run(data, conversion, max_unpacked, format)
     report = {
         "format": format,
@@ -675,6 +694,7 @@ def convert_document(
         "paragraphs": conversion.paragraphs,
         "words": conversion.words,
         "changed": conversion.changed,
+        **({"mended": conversion.mended} if mend else {}),
         "ambiguous": conversion.ambiguous,
         "warnings": warnings,
     }
