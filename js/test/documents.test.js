@@ -16,13 +16,13 @@ import * as lib from "../src/index.js";
 import * as documents from "../src/documents.js";
 import { lexicon } from "../src/lexicon.js";
 import { mend, mendDetailed } from "../src/mend.js";
-import { Part } from "../src/parts.js";
+import { Part, isFormulaWord } from "../src/parts.js";
 import { cpuTime, linear, readFixture } from "./support.js";
 
 const { DocumentError, convertDocument, documentFormat, documentTexts, replaceInDocument } = documents;
 
 const version = lib.VERSION.replaceAll(".", "\\.");
-const { cases, texts } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
+const { cases, texts, formula_words: formulaWords } = readFixture(new RegExp(`^documents-${version}\\.json$`, "u"));
 const good = cases.filter((item) => item.error === undefined);
 const byId = new Map(cases.map((item) => [item.id, item]));
 
@@ -415,6 +415,19 @@ test("the golden inputs, cut at random: the runs join to convert() of the paragr
       assert.equal(texts.length, cut[n].length);
       assert.equal(texts.join(""), lib.convert(cut[n].join(""), source, target, { lexicon }), `${source} ${target}`);
     });
+  }
+});
+
+// --- formulas (0.18.0) -------------------------------------------------------------------------------------
+
+test("what is a word in a formula: Python's answers", () => {
+  assert.ok(formulaWords.length > 1500, formulaWords.length);
+  for (const [word, bits] of formulaWords) {
+    let found = 0;
+    for (const [n, target] of ["cyrillic", "latin_2026"].entries()) {
+      for (let place = 0; place < 4; place++) if (isFormulaWord(word, place, target)) found |= 1 << (place + 4 * n);
+    }
+    assert.equal(found, bits, word);
   }
 });
 
@@ -1010,7 +1023,16 @@ test("a part is read before it is written, and changes over one another are refu
 
 // --- linear time ------------------------------------------------------------------------------------------
 
+const equation = (xml) => `<w:p><m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">${xml}</m:oMath></w:p>`;
+const mr = (text, style = "") => `<m:r>${style && `<m:rPr>${style}</m:rPr>`}<m:t>${text}</m:t></m:r>`;
 const LONG = {
+  // As LONG of tests/test_formulas.py (0.18.0).
+  "a formula of runs": (n) => equation(mr("тез").repeat(n / 30)),
+  "a formula of styles": (n) => equation((mr("тез", "<m:nor/>") + mr("v")).repeat(n / 90)),
+  "a formula of one word": (n) => equation(mr("т".repeat(n))),
+  "a function and arguments": (n) => equation(mr(`sin${"dx".repeat(n / 2)}`)),
+  "indexes in one another": (n) => equation("<m:sub>".repeat(n / 16) + mr("тезлик") + "</m:sub>".repeat(n / 16)),
+  "bases in one another": (n) => equation(`<m:e>${mr("тезлик")}`.repeat(n / 50) + "</m:e>".repeat(n / 50)),
   "one paragraph": (n) => p("шаҳар ҳақида ".repeat(n / 13)),
   "a paragraph of runs": (n) => `<w:p>${"<w:r><w:t>шаҳ</w:t></w:r>".repeat(n / 4)}</w:p>`,
   "long words of runs": (n) =>

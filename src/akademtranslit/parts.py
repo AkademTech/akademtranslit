@@ -29,7 +29,7 @@ from .rules import (
     word_class,
 )
 from .scripts import fold_homoglyphs
-from .tables import CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS
+from .tables import CYRILLIC, HOMOGLYPHS, LATIN_1995, LATIN_2026, SCRIPTS
 
 _LETTER_RE = re.compile(r"[^\W\d_]")
 
@@ -105,6 +105,53 @@ _KEPT_FIELDS = frozenset(
     "DATE TIME CREATEDATE SAVEDATE PRINTDATE EDITTIME PAGE NUMPAGES SECTIONPAGES PAGEREF AUTHOR LASTSAVEDBY "
     "USERNAME USERINITIALS USERADDRESS FILENAME TEMPLATE MERGEFIELD".split()
 )
+
+# --- the words of a formula -------------------------------------------------------------
+#
+# The text of a formula of Word or PowerPoint (m:oMath) is mostly the names of
+# variables, units and functions; a word in it (тезлик, агар) is converted (0.18.0).
+
+# Where in a formula a text is: in an index or an exponent, in the name of a function.
+_INDEX, _NAME = 1, 2
+
+# The names of functions, in lower case. What is written with no space after one is
+# its argument: sinx, tgxdx.
+_FUNCTIONS = (
+    "sin cos tan tg ctg cot ctn sec csc cosec sinh cosh tanh coth sech csch cth "
+    "arcsin arccos arctan arctg arcctg arccot arcsec arccsc arcctn asin acos atan actg arsh arch arth arcth arsinh arcosh "
+    "artanh lim limsup liminf sup inf max min argmax argmin log exp mod div gcd lcm det dim ker deg rank diag grad rot curl "
+    "sgn sign abs arg erf erfc cov var corr proj span const"
+)
+_FUNCTION_RE = re.compile("(?:%s)(?:d?[xyzt])*" % _FUNCTIONS.replace(" ", "|"))
+_CYRILLIC_LETTER_RE = re.compile("[\u0400-\u0481\u048a-\u052f]")
+# A letter of the Latin alphabets, in lower case; sh and ch are one, as ш and ч are.
+_LATIN_LETTER_RE = re.compile("[sc]h|[a-zß-öø-ɏ]")
+_LATIN_VOWEL_RE = re.compile("[aeiouö]")
+# Variables that are multiplied, with a letter among them that is also a vowel: V = abh, F = mga.
+_PRODUCT_RE = re.compile("[b-df-hj-np-tv-z]{2}[aeiou]|[aeiou][b-df-hj-np-tv-z]h")
+# The points of a figure: ∠AOB, and АВС, which a Cyrillic keyboard has too.
+_POINTS_RE = re.compile("[A-FK-T]{3,4}|[%s]{3,4}" % "".join(letter for _, letter in HOMOGLYPHS if letter.isupper()))
+
+
+def _is_formula_word(text: str, place: int, target: str) -> bool:
+    """Whether ``text``, letters that stand together in a formula, is a word to
+    convert: it has three letters or more, or four in an index, and is no name
+    of a function, of variables or of points."""
+    word = _composed(text)
+    lower = word.lower()
+    cyrillic, latin = len(_CYRILLIC_LETTER_RE.findall(lower)), len(_LATIN_LETTER_RE.findall(lower))
+    if cyrillic + latin < (4 if place & _INDEX else 3) or _POINTS_RE.fullmatch(word):
+        return False
+    if cyrillic:  # with Latin letters too, some may be variables: Vтез
+        return not latin or target != CYRILLIC
+    return not (
+        place & _NAME
+        or _FUNCTION_RE.fullmatch(lower)
+        or _LATIN_VOWEL_RE.search(lower) is None  # mgh
+        or word[1:] != lower[1:] and word != word.upper()  # UIt
+        or _PRODUCT_RE.fullmatch(lower)
+    )
+
 
 # --- one paragraph ----------------------------------------------------------------------
 
@@ -185,6 +232,11 @@ class _Rewriting:
         """What changes in ``whole``, as ``(start, end, new)`` in order, none
         over two of the pieces that end at ``ends``. ``counted``: whether its
         words go into the counts of the report."""
+        return []
+
+    def equation(self, whole: str, ends: list, counted: bool, place: int) -> list:
+        """:meth:`changes` of a text of a formula (``m:oMath``; 0.18.0), at
+        ``place`` in it: 0, or :data:`_INDEX` and :data:`_NAME`."""
         return []
 
     def uncount(self, whole: str, found: list) -> None:
@@ -340,8 +392,15 @@ class _Conversion(_Rewriting):
         else:
             super().uncount(whole, found)
 
-    def converted(self, whole: str, ends: list, counted: bool) -> list:
-        """:meth:`changes` of a text as it is, with nothing to mend."""
+    def equation(self, whole: str, ends: list, counted: bool, place: int) -> list:
+        """What changes in ``whole``, a text of a formula: only its words, see
+        :func:`_is_formula_word`. It is not mended, no hyphen is written in a
+        date, which would be a minus, and it is not counted as a paragraph."""
+        return self.converted(whole, ends, counted, place)
+
+    def converted(self, whole: str, ends: list, counted: bool, place: int = None) -> list:
+        """:meth:`changes` of a text as it is, with nothing to mend.
+        ``place``: where in a formula it is, or ``None``."""
         if whole.isascii():
             if _LETTER_RE.search(whole) is None:
                 return []
@@ -350,12 +409,14 @@ class _Conversion(_Rewriting):
         source, target, settings, table, fold, skip_russian, skip_english, dates = self.arguments
         records: list = []
         _convert_text(
-            whole, source, target, settings, table, True, fold, skip_russian, records, dates, skip_english,
+            whole, source, target, settings, table, True, fold, skip_russian, records, dates and place is None, skip_english,
             self.transforms, self.notes,
         )
         out = []
         words = piece = 0
         for start, _, text, result, confidence, _, _ in records:
+            if place is not None and not _is_formula_word(text, place, target):
+                continue
             if counted and _LETTER_RE.search(text) is not None:
                 words += 1
                 self.changed += result != text
@@ -370,7 +431,7 @@ class _Conversion(_Rewriting):
                 continue
             piece = self.put(out, ends, piece, start, text, result)
         self.words += words
-        self.paragraphs += words > 0
+        self.paragraphs += words > 0 and place is None
         return out
 
     def reading(self, text: str, result: str) -> tuple:
@@ -422,13 +483,15 @@ class _Block:
     ``(text, node)``: ``node`` says where the text is (see ``_Part.change``),
     or is ``None`` for what stands for a tab, a break or an object."""
 
-    __slots__ = ("main", "deleted", "removed", "mode")
+    __slots__ = ("main", "deleted", "removed", "mode", "place", "run", "last")
 
-    def __init__(self, mode):
+    def __init__(self, mode, place: int = None):
         self.main: list = []
         self.deleted: list = []
         self.removed = 0  # how many w:del and w:moveFrom are open
         self.mode = mode  # what was read before it
+        self.place = place  # of a text of a formula: where in it; None: no formula
+        self.run = self.last = ""  # there, the m:rPr of the run now read, and of the last one with a text
 
 
 class _Part:
@@ -529,7 +592,7 @@ class _Part:
         if self.mode == _DELETED:
             block.deleted.append(item)
         else:
-            self.convert(block.deleted, True)
+            self.convert(block.deleted, True, block.place)
             block.main.append(item)
 
     def gap(self, text: str, node: tuple = None) -> None:
@@ -540,7 +603,7 @@ class _Part:
             if block.removed:
                 block.deleted.append((text, node))
             else:
-                self.convert(block.deleted, True)
+                self.convert(block.deleted, True, block.place)
                 block.main.append((text, node))
 
     def value(self, start: int, end: int) -> None:
@@ -553,9 +616,9 @@ class _Part:
         text, places = self.unescape(self.text[start:end])
         return text, (start, places, _IN_VALUE, _KEEPS, len(text))
 
-    def convert(self, items: list, deleted: bool = False) -> None:
+    def convert(self, items: list, deleted: bool = False, place: int = None) -> None:
         """Convert the texts of ``items`` together, and empty it. ``deleted``:
-        they are marked as deleted."""
+        they are marked as deleted. ``place``: where in a formula they are."""
         if not items:
             return
         if deleted and not self.conversion.deleted:
@@ -569,10 +632,14 @@ class _Part:
         whole = "".join(text for text, _ in items)
         piece = 0
         counted = not self.versions or self.is_first(whole)
-        if counted and self.conversion.collects:
+        if counted and self.conversion.collects and place is None:
             self.collect(next((node[0] for _, node in items if node is not None), 0), whole)
-        more = self.mending(items, whole) if self.conversion.mends else ()
-        for start, end, new in self.conversion.changes(whole, ends, counted, *more):
+        if place is not None:
+            found = self.conversion.equation(whole, ends, counted, place)
+        else:
+            more = self.mending(items, whole) if self.conversion.mends else ()
+            found = self.conversion.changes(whole, ends, counted, *more)
+        for start, end, new in found:
             while ends[piece] <= start:
                 piece += 1
             text, node = items[piece]
@@ -707,8 +774,8 @@ def _text_block(part, name, start, end):
 def _end_block(part):
     block = part.blocks.pop()
     part.mode = block.mode
-    part.convert(block.deleted, True)
-    part.convert(block.main)
+    part.convert(block.deleted, True, block.place)
+    part.convert(block.main, False, block.place)
 
 
 def _run_text(part, name, start, end):
@@ -746,6 +813,62 @@ def _break(part, name, start, end):
         places[1] = part.at - start
 
     return ending
+
+
+def _formula(part, name, start, end):
+    """A formula: an object in its paragraph, and a text of its own."""
+    part.gap(" ")
+    part.blocks.append(_Block(part.mode, 0))
+    part.mode = None
+    return _end_block
+
+
+def _argument(part, name, start, end):
+    """A part of a formula with a text of its own: a base, an index, a
+    numerator. What is in an index is in it however deep; the limit of a
+    function (``lim`` over ``x → 0``) is not its name."""
+    if not part.blocks or part.blocks[-1].place is None:
+        return None
+    place = part.blocks[-1].place
+    if name in ("m:sub", "m:sup"):
+        place = _INDEX
+    elif name == "m:fName":
+        place |= _NAME
+    elif name != "m:e":
+        place &= _INDEX
+    part.gap("\N{OBJECT REPLACEMENT CHARACTER}")
+    part.blocks.append(_Block(None, place))
+    return _end_block
+
+
+def _formula_run(part, name, start, end):
+    if part.blocks:
+        part.blocks[-1].run = ""
+
+
+def _formula_style(part, name, start, end):
+    """The properties of a run of a formula: whether it is a variable or a text."""
+
+    def ending(part):
+        if part.blocks:
+            part.blocks[-1].run = part.text[start:part.at]
+
+    return ending
+
+
+def _formula_text(part, name, start, end):
+    if not part.blocks or part.blocks[-1].place is None:
+        return None
+    block = part.blocks[-1]
+    if part.hidden:
+        part.gap(" ")
+        return None
+    if block.run != block.last and (block.main or block.deleted):
+        part.gap("\N{OBJECT REPLACEMENT CHARACTER}")  # a variable beside a word is not a letter of it
+    block.last = block.run
+    part.mode = _DELETED if block.removed else _TEXT
+    part.strips = _KEEPS
+    return _end_text
 
 
 def _run_tab(part, name, start, end):
@@ -914,7 +1037,11 @@ _OOXML = {
     "w:drawing": _OBJECT,
     "w:pict": _OBJECT,
     "w:object": _OBJECT,
-    "m:oMath": _OBJECT,
+    "m:oMath": _formula,
+    **dict.fromkeys(("m:e", "m:num", "m:den", "m:sub", "m:sup", "m:deg", "m:lim", "m:fName"), _argument),
+    "m:r": _formula_run,
+    "m:rPr": _formula_style,
+    "m:t": _formula_text,
     "w:footnoteReference": _OBJECT,
     "w:endnoteReference": _OBJECT,
     "w:commentReference": _OBJECT,

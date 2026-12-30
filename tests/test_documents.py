@@ -275,7 +275,7 @@ def test_pictures_text_boxes_formulas_and_captions():
     assert 'name="Расм 1" descr="Toğ &amp; daryo manzarasi" title="Manzara"' in xml
     assert "name=\"rasm.png\" descr='Qişloq «yöli»'" in xml and 'descr="Matn qutisi"' in xml
     assert texts(xml)[:8] == ["Rasm", "ostida", "Mat", "Quti", "dagi matn", "Quti", "dagi matn", "ndan söng"]
-    assert "<m:t>Ў=тезлик</m:t>" in xml
+    assert "<m:t>Ў=tezlik</m:t>" in xml
     assert '<w:tblCaption w:val="Aholi"/><w:tblDescription w:val="Şaharlar böyiça"/>' in xml
 
 

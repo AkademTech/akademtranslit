@@ -79,6 +79,8 @@ def test_every_format_has_samples():
 
 # What is marked as deleted, which convert_document converts on its own.
 DELETED = {"docx-changes": ["ча\tшаҳар", "чироқ"], "html-deleted": ["ҳар"]}
+# How many words of formulas convert_document converts (0.18.0): they are in no text of the list.
+IN_FORMULAS = {"docx-pictures": 1, "docx-formulas": 32, "docx-formulas-latin": 10, "pptx-formulas": 2, "xlsx-equations": 1}
 
 
 def word_count(text: str, options: dict) -> int:
@@ -96,7 +98,7 @@ def test_the_texts_are_those_that_convert_document_counts(name):
     report = convert_document(data, format=form, **options).report
     deleted = DELETED.get(name, [])
     assert len(texts) + len(deleted) == report["paragraphs"]
-    assert sum(word_count(text, options) for text in texts + deleted) == report["words"]
+    assert sum(word_count(text, options) for text in texts + deleted) + IN_FORMULAS.get(name, 0) == report["words"]
     assert all(LETTER.search(text) for text in texts)
 
 
@@ -618,11 +620,12 @@ def test_a_file_changed_at_random(seed):
     all three functions, or of none; and what is written is read again."""
     rng = random.Random(seed)
     marks = ["<", ">", "&", ";", '"', "'", "/", "=", "&#1096;", "\\", "\\u04", "\n", "\u0301", "\u00ad", " ", "]]>", "<b>", "{", ","]
-    # The samples of 0.16.0 are left out, so that the choices are those of 0.15.0:
+    # The samples of 0.16.0 and of 0.18.0 are left out, so that the choices are those of 0.15.0:
     # a few files in a thousand are judged otherwise by convert_document, which
     # reads the language tags, and substituted() takes the quotes of 'шаҳар' for
     # apostrophes.
-    out = ("docx-encodings", "epub-utf-16", "xlsx-long", "docx-abbreviations", "docx-abbreviations-1995")
+    out = ("docx-encodings", "epub-utf-16", "xlsx-long", "docx-abbreviations", "docx-abbreviations-1995",
+           "docx-formulas", "docx-formulas-latin", "pptx-formulas", "xlsx-equations")
     good = [file for file in GOOD if file[0] not in out]
     done = {True: 0, False: 0}
     for _ in range(400):

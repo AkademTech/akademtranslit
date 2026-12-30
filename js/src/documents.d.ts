@@ -85,7 +85,7 @@ export interface DocumentReport {
   parts: string[];
   /** How many texts with a word in them were converted, each on its own. */
   paragraphs: number;
-  /** The words in them (a protected span is one). */
+  /** The words in them (a protected span is one), and those of formulas, which are no paragraphs (0.18.0). */
   words: number;
   /** The words that changed. */
   changed: number;
@@ -139,7 +139,9 @@ export declare const MAX_ENTRIES: number;
  * whose format options.format names (Python's convert_document): its text and its Uzbek
  * language tags change, and the rest of it stays. A paragraph is converted whole, and each word given back to
  * the runs it came from; in a workbook, a text gives the same result in cells,
- * names of columns, formulas, filters and lists. To Cyrillic, pass the table of stems as options.lexicon, as to
+ * names of columns, formulas, filters and lists. In a formula of Word or
+ * PowerPoint the words of three letters or more are converted, and variables,
+ * indexes and the names of functions stay (0.18.0). To Cyrillic, pass the table of stems as options.lexicon, as to
  * convert(). The promise is rejected with:
  * a DocumentError when the document cannot be converted; a RangeError for an
  * unknown orthography or format, or a maxUnpacked under 1; a TypeError when data is not a

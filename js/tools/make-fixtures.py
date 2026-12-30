@@ -42,7 +42,9 @@ The library is imported from ``src/`` of this repository, as
     differently. ``texts`` has the files that are texts: HTML pages, and those
     of ``tests/text_samples.py`` (0.12.0). ``replaced`` of each has what
     ``document_texts`` reads, and what ``replace_in_document`` makes with some
-    of its words (0.14.0).
+    of its words (0.14.0). ``formula_words`` has what is a word in a formula
+    of Word, and the documents and texts of ``tests/mend_documents.py`` are
+    converted with ``mend=True`` (0.18.0).
 ``forms-<version>.json``
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
@@ -76,6 +78,7 @@ import gzip
 import hashlib
 import importlib
 import io
+import itertools
 import json
 import re
 import sys
@@ -110,6 +113,7 @@ import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
+from akademtranslit import parts as lib_parts  # noqa: E402
 from akademtranslit import rules as lib_rules  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document, document_texts, replace_in_document  # noqa: E402
 
@@ -929,6 +933,22 @@ def text_cases() -> list:
     return out
 
 
+def formula_words() -> list:
+    """What a formula may have -> in which of its places it is a word to
+    convert (0.18.0): a bit for each place, to Cyrillic and then to Latin."""
+    rows = [line.split("\t") for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n")]
+    words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::120]
+    words += [name for functions in lib_parts._FUNCTIONS.split() for name in (functions, functions + "x", functions + "dt", functions + "lar")]
+    words += ["".join(some) for some in itertools.product("aghmoU", "abstU", "aehmI")]
+    words += [lib.convert(word, "latin_1995", "cyrillic") for word in words] + ["Vтез", "тeзлик", "АВС", "АВСЕ", "МАССА", "и\u0306ўл", "αβγ", "Σмасса", "=", "12"]
+    given = dict.fromkeys(form for word in words for form in (word, word.capitalize(), word.upper()))
+    return [
+        [word, sum(lib_parts._is_formula_word(word, place, target) << (place + 4 * (target != "cyrillic"))
+                   for place in range(4) for target in ("cyrillic", "latin_2026"))]
+        for word in given
+    ]
+
+
 # --- files --------------------------------------------------------------------------------
 
 
@@ -1054,6 +1074,7 @@ def documents() -> dict:
     converted = header("documents", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     converted["cases"] = cases
     converted["texts"] = texts
+    converted["formula_words"] = formula_words()
 
     return {
         f"documents-{version}.json": dump(converted),

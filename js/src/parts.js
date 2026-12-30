@@ -21,11 +21,12 @@ import {
 } from "./markup.js";
 import { CYRILLIC_WORD, LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD, mapWord, wordClass } from "./rules.js";
 import { foldHomoglyphs } from "./scripts.js";
-import { CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS } from "./tables.js";
+import { CYRILLIC, HOMOGLYPHS, LATIN_1995, LATIN_2026, SCRIPTS } from "./tables.js";
 import { LETTER, cpLength } from "./unicode.js";
 
 export const LETTER_RE = new RegExp(LETTER, "u");
 const ASCII_RE = /^[\x00-\x7F]*$/u;
+const composed = (text) => text.normalize("NFC");
 
 // --- names ------------------------------------------------------------------------------
 
@@ -102,6 +103,44 @@ const KEPT_FIELDS = new Set(
   ).split(" "),
 );
 
+// --- the words of a formula (0.18.0) --------------------------------------------------------
+
+// Where in a formula a text is: in an index or an exponent, in the name of a function.
+export const INDEX = 1;
+export const NAME = 2;
+
+const FUNCTIONS =
+  "sin cos tan tg ctg cot ctn sec csc cosec sinh cosh tanh coth sech csch cth " +
+  "arcsin arccos arctan arctg arcctg arccot arcsec arccsc arcctn asin acos atan actg arsh arch arth arcth arsinh arcosh " +
+  "artanh lim limsup liminf sup inf max min argmax argmin log exp mod div gcd lcm det dim ker deg rank diag grad rot curl " +
+  "sgn sign abs arg erf erfc cov var corr proj span const";
+const FUNCTION_RE = new RegExp(`^(?:${FUNCTIONS.replaceAll(" ", "|")})(?:d?[xyzt])*$`, "u");
+const CYRILLIC_LETTERS_RE = /[\u0400-\u0481\u048a-\u052f]/gu;
+// A letter of the Latin alphabets, in lower case; sh and ch are one, as ш and ч are.
+const LATIN_LETTERS_RE = /[sc]h|[a-z\u00df-\u00f6\u00f8-\u024f]/gu;
+const LATIN_VOWEL_RE = /[aeiou\u00f6]/u;
+const PRODUCT_RE = /^(?:[b-df-hj-np-tv-z]{2}[aeiou]|[aeiou][b-df-hj-np-tv-z]h)$/u;
+const CAPITALS = HOMOGLYPHS.map(([, letter]) => letter).filter((letter) => letter !== letter.toLowerCase()).join("");
+const POINTS_RE = new RegExp(`^(?:[A-FK-T]{3,4}|[${CAPITALS}]{3,4})$`, "u");
+
+/** Whether ``text``, letters that stand together in a formula, is a word to convert (Python's _is_formula_word). */
+export function isFormulaWord(text, place, target) {
+  const word = composed(text);
+  const lower = word.toLowerCase();
+  const cyrillic = lower.match(CYRILLIC_LETTERS_RE)?.length ?? 0;
+  const latin = lower.match(LATIN_LETTERS_RE)?.length ?? 0;
+  if (cyrillic + latin < (place & INDEX ? 4 : 3) || POINTS_RE.test(word)) return false;
+  if (cyrillic) return !latin || target !== CYRILLIC;
+  const rest = (one) => one.replace(/^./su, "");
+  return !(
+    place & NAME ||
+    FUNCTION_RE.test(lower) ||
+    !LATIN_VOWEL_RE.test(lower) ||
+    (rest(word) !== rest(lower) && word !== word.toUpperCase()) ||
+    PRODUCT_RE.test(lower)
+  );
+}
+
 // --- one paragraph ----------------------------------------------------------------------
 
 // A word longer than this, in code points, is not cut between its runs: all
@@ -122,8 +161,6 @@ const EITHER = [LATIN_1995, LATIN_2026];
 // as it is: NFC takes quadratic time to put them in order.
 const MOST_MARKS = 100;
 const MARKS_RE = new RegExp(`\\p{M}{${MOST_MARKS + 1}}`, "u");
-
-const composed = (text) => text.normalize("NFC");
 
 /** ``func`` of a text with what it gave for each text kept: the words of a document come again. */
 function remembered(func) {
@@ -163,6 +200,11 @@ export class Rewriting {
    * counts of the report.
    */
   changes() {
+    return [];
+  }
+
+  /** changes() of a text of a formula (m:oMath; 0.18.0), at ``place`` in it: 0, or INDEX and NAME. */
+  equation() {
     return [];
   }
 
@@ -307,8 +349,17 @@ export class Conversion extends Rewriting {
     this.mended -= tally[1];
   }
 
-  /** changes() of a text as it is, with nothing to mend. */
-  converted(whole, ends, counted) {
+  /**
+   * What changes in ``whole``, a text of a formula: only its words, see
+   * isFormulaWord(). It is not mended, no hyphen is written in a date, which
+   * would be a minus, and it is not counted as a paragraph.
+   */
+  equation(whole, ends, counted, place) {
+    return this.converted(whole, ends, counted, place);
+  }
+
+  /** changes() of a text as it is, with nothing to mend. ``place``: where in a formula it is, or null. */
+  converted(whole, ends, counted, place = null) {
     if (ASCII_RE.test(whole)) {
       if (!LETTER_RE.test(whole)) return [];
     } else if (MARKS_RE.test(whole) || (!LETTER_RE.test(whole) && composed(whole) === whole)) {
@@ -318,6 +369,7 @@ export class Conversion extends Rewriting {
     const records = [];
     convertText(whole, source, target, settings, table, true, {
       ...this.read,
+      ...(place === null ? {} : { dates: false }),
       records,
       transforms: this.transforms,
       cyrillicNotes: this.notes,
@@ -327,6 +379,7 @@ export class Conversion extends Rewriting {
     let piece = 0;
     for (const [start, end, result, reasons] of records) {
       const text = whole.slice(start, end);
+      if (place !== null && !isFormulaWord(text, place, target)) continue;
       if (counted && LETTER_RE.test(text)) {
         words += 1;
         if (result !== text) this.changed += 1;
@@ -342,7 +395,7 @@ export class Conversion extends Rewriting {
       piece = this.put(out, ends, piece, start, text, result);
     }
     this.words += words;
-    if (words > 0) this.paragraphs += 1;
+    if (words > 0 && place === null) this.paragraphs += 1;
     return out;
   }
 
@@ -394,8 +447,10 @@ const STRIPS = 1;
  * The texts of a paragraph, or of anything else converted on its own, as
  * [text, node]: node says where the text is (see Part.change), or is null for
  * what stands for a tab, a break or an object. ``mode``: what was read before it.
+ * ``place``: of a text of a formula, where in it; there, ``run`` and ``last`` are
+ * the m:rPr of the run now read, and of the last one with a text.
  */
-export const makeBlock = (mode) => ({ main: [], deleted: [], removed: 0, mode });
+export const makeBlock = (mode, place = null) => ({ main: [], deleted: [], removed: 0, mode, place, run: "", last: "" });
 
 /**
  * One XML part: read() goes over it once, and leaves in ``changes`` and
@@ -505,7 +560,7 @@ export class Part {
     if (this.mode === DELETED) {
       block.deleted.push(item);
     } else {
-      this.convert(block.deleted, true);
+      this.convert(block.deleted, true, block.place);
       block.main.push(item);
     }
   }
@@ -517,7 +572,7 @@ export class Part {
     if (block.removed) {
       block.deleted.push([text, node]);
     } else {
-      this.convert(block.deleted, true);
+      this.convert(block.deleted, true, block.place);
       block.main.push([text, node]);
     }
   }
@@ -534,7 +589,7 @@ export class Part {
   }
 
   /** Convert the texts of ``items`` together, and empty it. ``deleted``: they are marked as deleted. */
-  convert(items, deleted = false) {
+  convert(items, deleted = false, place = null) {
     if (!items.length) return;
     if (deleted && !this.conversion.deleted) {
       items.length = 0;
@@ -550,9 +605,17 @@ export class Part {
     }
     let piece = 0;
     const counted = !this.versions.length || this.isFirst(whole);
-    if (counted && this.conversion.collects) this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
-    const more = this.conversion.mends ? this.mending(items, whole) : [];
-    for (const [start, end, written] of this.conversion.changes(whole, ends, counted, ...more)) {
+    if (counted && this.conversion.collects && place === null) {
+      this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
+    }
+    let found;
+    if (place === null) {
+      const more = this.conversion.mends ? this.mending(items, whole) : [];
+      found = this.conversion.changes(whole, ends, counted, ...more);
+    } else {
+      found = this.conversion.equation(whole, ends, counted, place);
+    }
+    for (const [start, end, written] of found) {
       while (ends[piece] <= start) piece += 1;
       const [text, node] = items[piece];
       if (node !== null) {
@@ -703,8 +766,8 @@ export function textBlock(part) {
 export function endBlock(part) {
   const block = part.blocks.pop();
   part.mode = block.mode;
-  part.convert(block.deleted, true);
-  part.convert(block.main);
+  part.convert(block.deleted, true, block.place);
+  part.convert(block.main, false, block.place);
 }
 
 function runText(part, name, start, end) {
@@ -741,6 +804,53 @@ function lineBreak(part, name, start, end) {
   return () => {
     node.places[1] = part.at - start;
   };
+}
+
+/** A formula: an object in its paragraph, and a text of its own (0.18.0). */
+function equation(part) {
+  part.gap(" ");
+  part.blocks.push(makeBlock(part.mode, 0));
+  part.mode = null;
+  return endBlock;
+}
+
+const OBJECT_MARK = "\u{FFFC}";
+
+/** A part of a formula with a text of its own: a base, an index, a numerator (Python's _argument). */
+function argument(part, name) {
+  const outer = part.blocks.at(-1)?.place ?? null;
+  if (outer === null) return null;
+  let place = outer;
+  if (name === "m:sub" || name === "m:sup") place = INDEX;
+  else if (name === "m:fName") place |= NAME;
+  else if (name !== "m:e") place &= INDEX;
+  part.gap(OBJECT_MARK);
+  part.blocks.push(makeBlock(null, place));
+  return endBlock;
+}
+
+function equationRun(part) {
+  if (part.blocks.length) part.blocks.at(-1).run = "";
+}
+
+/** The properties of a run of a formula: whether it is a variable or a text. */
+const equationStyle = (part, name, start) => () => {
+  if (part.blocks.length) part.blocks.at(-1).run = part.text.slice(start, part.at);
+};
+
+function equationText(part) {
+  const block = part.blocks.at(-1);
+  if (block === undefined || block.place === null) return null;
+  if (part.hidden) {
+    part.gap(" ");
+    return null;
+  }
+  // A variable beside a word is not a letter of it.
+  if (block.run !== block.last && (block.main.length || block.deleted.length)) part.gap(OBJECT_MARK);
+  block.last = block.run;
+  part.mode = block.removed ? DELETED : IN_TEXT;
+  part.strips = KEEPS;
+  return endText;
 }
 
 /** w:tab is a tab in a run, and the place of a tab stop in w:tabs. */
@@ -900,7 +1010,18 @@ export const OOXML = new Map(
     "w:drawing": object,
     "w:pict": object,
     "w:object": object,
-    "m:oMath": object,
+    "m:oMath": equation,
+    "m:e": argument,
+    "m:num": argument,
+    "m:den": argument,
+    "m:sub": argument,
+    "m:sup": argument,
+    "m:deg": argument,
+    "m:lim": argument,
+    "m:fName": argument,
+    "m:r": equationRun,
+    "m:rPr": equationStyle,
+    "m:t": equationText,
     "w:footnoteReference": object,
     "w:endnoteReference": object,
     "w:commentReference": object,

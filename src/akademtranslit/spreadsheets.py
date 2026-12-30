@@ -127,6 +127,7 @@ class _Workbook:
         self.script = conversion.script
         self.deleted = conversion.deleted
         self.mends = conversion.mends
+        self.equated: set = set()  # the texts of formulas of Office Math that are counted
         self.collects = conversion.collects and counted
         self.counted = counted
         self.known: dict = {}  # text -> what changes in it
@@ -186,6 +187,14 @@ class _Workbook:
         """As ``_Conversion.changes``."""
         found = self.one(whole, self.counted)
         return self.conversion.changes(whole, ends, False, *more) if found and len(ends) > 1 else found
+
+    def equation(self, whole: str, ends: list, counted: bool, place: int) -> list:
+        """As ``_Conversion.equation``: of a formula in a shape. Those of the
+        cells are read by :func:`_formula`."""
+        counted = self.counted and (whole, place) not in self.equated
+        if counted:
+            self.equated.add((whole, place))
+        return self.conversion.equation(whole, ends, counted, place)
 
     def result(self, whole: str) -> str:
         found = self.one(whole)

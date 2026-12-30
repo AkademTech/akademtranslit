@@ -605,19 +605,29 @@ def convert_document(
     footers, footnotes, endnotes and comments, in slides and their notes, in
     diagrams and charts; what is marked as deleted, on its own; the title,
     the subject, the description and the keywords of the document; the
-    alternative text of pictures, the title and the description of tables.
+    alternative text of pictures, the title and the description of tables;
+    the words of the formulas of Word and PowerPoint (0.18.0, see below).
     The script of a language tag of Uzbek (``uz-Cyrl-UZ``, ``uz-Latn-UZ``)
     becomes the target's, when any text changed.
 
     **Not converted:** the instructions of fields, with the addresses of
     links; the results of the fields of a date, a page number, an author or a
-    file name; formulas; the names of authors, styles, bookmarks and files;
+    file name; the formulas of ODF and HTML; the names of authors, styles, bookmarks and files;
     ``customXml``; the files in the document; the prompts of placeholders in
     the layouts and masters of a presentation; the text of list numbers and
     of WordArt.
 
     A text box of Word is in the file twice, for the programs that know it and
     for the others: both are converted, and counted once (0.12.0).
+
+    **In a formula of Word or PowerPoint** (``m:oMath``; 0.18.0) a word of three
+    letters or more is converted: ``v = йўл / вақт`` is ``v = yöl / vaqt``. What
+    else a formula has stays: one or two letters, which are a variable or a unit
+    (and also ``ва``); up to three letters in an index or an exponent
+    (``vўрт``); the names of functions (``sin``, ``lim``, ``max``, ``tg``),
+    with an argument (``sinx``) or without; Latin letters that make no word
+    (``mgh``, ``UIt``, ``abh``) and the points of a figure (``∠AOB``, ``АВС``).
+    Only letters change, never the structure; a formula is not mended.
 
     **In an XLSX or ODS** (0.12.0) each text of a cell is converted on its own,
     and one text gives one result in the whole workbook. With the cells change
@@ -667,6 +677,8 @@ def convert_document(
         each text once, however many cells have it;
     ``words``, ``changed``
         the words in them (a protected span is one), and those that changed;
+        the words of formulas are among both (0.18.0), though a formula is no
+        paragraph;
     ``mended``
         with ``mend=True`` only: how many places were mended, as many as
         :func:`~akademtranslit.mend_detailed` has records. Then ``words`` are

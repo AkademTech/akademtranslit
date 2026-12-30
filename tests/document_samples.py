@@ -199,6 +199,30 @@ def slide(kind: str, shapes: str) -> str:
     return f"{DECLARATION}<p:{kind} {A} {P}><p:cSld><p:spTree>{shapes}</p:spTree></p:cSld></p:{kind}>"
 
 
+def mr(text: str, style: str = "") -> str:
+    """A run of a formula, as Word writes it. ``style``: what its ``m:rPr`` has."""
+    properties = f"<m:rPr>{style}</m:rPr>" if style else ""
+    return f'<m:r>{properties}<w:rPr><w:rFonts w:ascii="Cambria Math"/><w:i/></w:rPr><m:t>{text}</m:t></m:r>'
+
+
+def sub(base: str, index: str) -> str:
+    return f"<m:sSub><m:sSubPr><m:ctrlPr/></m:sSubPr><m:e>{base}</m:e><m:sub>{index}</m:sub></m:sSub>"
+
+
+def fraction(above: str, below: str) -> str:
+    return f"<m:f><m:fPr><m:ctrlPr/></m:fPr><m:num>{above}</m:num><m:den>{below}</m:den></m:f>"
+
+
+#: A text in a formula, not a variable.
+NOR = "<m:nor/>"
+A14 = f'xmlns:a14="{MICROSOFT}drawing/2010/main"'
+
+
+def formulas(*given) -> str:
+    """A paragraph for each formula, with a word before and after it."""
+    return "".join(f"<w:p>{runs('Бунда ')}<m:oMath>{formula}</m:oMath>{runs(' бўлади')}</w:p>" for formula in given)
+
+
 PH = '<p:ph type="title"/>'
 
 NS0 = (
@@ -342,7 +366,41 @@ SAMPLES = [
            source="latin_2026"),
     Sample("docx-empty", "no text: nothing changes, the language tag included",
            docx('<w:p><w:r><w:rPr><w:lang w:val="uz-Cyrl-UZ"/></w:rPr><w:t></w:t><w:t/></w:r></w:p>' + p("12 345,6 — 7 %"))),
+    Sample("docx-formulas", "the words of formulas; variables, indexes, functions and points stay (0.18.0)", docx(
+        formulas(
+            mr("Ў=тез") + mr("лик") + mr("=v,  м/с"),
+            sub(mr("v"), mr("ўрт")) + mr("=") + fraction(mr("босиб ўтилган йўл"), mr("вақт")),
+            sub(mr("v"), mr("ўртача")) + mr("+") + sub(mr("тезлик"), mr("ўрт") + fraction(mr("йўл"), mr("масофа"))),
+            mr("агар x &gt; 0 ва y &lt; 0 бўлса", NOR),
+            mr("v") + mr("тезлик", NOR) + mr("t") + mr("вақт", "<m:sty m:val=\"p\"/>"),
+            "<m:func><m:funcPr/><m:fName><m:limLow><m:e>" + mr("lim") + "</m:e><m:lim>" + mr("вақт→∞") + "</m:lim></m:limLow></m:fName><m:e>" + mr("масса") + "</m:e></m:func>",
+            "<m:nary><m:sub>" + mr("i=1") + "</m:sub><m:sup>" + mr("сони") + "</m:sup><m:e>" + mr("sinx+cos2α+max(а,б)") + "</m:e></m:nary>",
+            mr("22 сентябрь 1991 йил, ўрта-арифметик кВт·соат"),
+            mr("∠АВС=∠АОВ, АВСЕ, ЭКУБ(а,b)"),
+            '<w:del w:id="1"><m:r><m:t>кучи</m:t></m:r></w:del><w:ins w:id="2">' + mr("куч") + "</w:ins><m:r><w:t>+иш</w:t><w:br/><m:t>босим</m:t></m:r>",
+            "<m:d><m:e>" + mr("Vтез") + "</m:e><m:e>" + mr("Σмасса") + "</m:e></m:d><m:rad><m:deg>" + mr("даража") + "</m:deg><m:e>" + mr("илдиз") + "</m:e></m:rad>",
+        )
+        + "<m:oMathPara><m:oMath>" + mr("Матн") + "</m:oMath></m:oMathPara>"
+        + "<w:p><m:oMathPara><m:oMathParaPr/><m:oMath>" + mr("бир") + "</m:oMath><m:oMath>" + mr("икки &amp; уч") + "</m:oMath></m:oMathPara></w:p>"
+        + '<w:p><w:fldSimple w:instr="DATE"><m:oMath>' + mr("декабрь") + "</m:oMath></w:fldSimple></w:p><m:t>Бегона</m:t>",
+        namespaces=M)),
+    Sample("docx-formulas-latin", "to Cyrillic: products of variables stay too", docx(
+        formulas(
+            mr("tezlik=yo‘l/vaqt, F=mgh+abh, Q=UIt"), mr("agar sinx&gt;0 va tgx&lt;0 bo'lsa"), mr("∠AOB=90°, EKUB(a,b), ish, kuch"),
+            sub(mr("v"), mr("o‘rt")) + sub(mr("v"), mr("o‘rtacha")),
+            "<m:func><m:fName>" + mr("ord") + "</m:fName><m:e>" + mr("son") + "</m:e></m:func>", mr("Vтез"), mr("s") + mr("hahar"),
+        ),
+        namespaces=M), target="cyrillic"),
     # --- PPTX ----------------------------------------------------------------------------------------------------
+    Sample("pptx-formulas", "a formula of a slide, and the picture that other programs show (0.18.0)", ooxml(
+        ("ppt/presentation.xml", f"<p:presentation {P}/>"),
+        ("ppt/slides/slide1.xml", slide("sld", (
+            f'<mc:AlternateContent {MC}><mc:Choice {A14} Requires="a14">'
+            + shape("<a:p><a:r><a:t>Бунда </a:t></a:r><a14:m><m:oMathPara " + M + "><m:oMath>"
+                    + "".join(f'<m:r><a:rPr lang="uz-Cyrl-UZ" i="1"/><m:t>{text}</m:t></m:r>' for text in ("тезлик=", "йў", "л/t"))
+                    + "</m:oMath></m:oMathPara></a14:m></a:p>")
+            + "</mc:Choice><mc:Fallback>" + shape("<a:p><a:r><a:t> </a:t></a:r></a:p>") + "</mc:Fallback></mc:AlternateContent>"))),
+    )),
     Sample("pptx-parts", "slides, notes, comments, layouts and masters with prompts, a chart", ooxml(
         ("ppt/presentation.xml", f'<p:presentation {P} {A}><p:defaultTextStyle><a:defPPr><a:defRPr lang="uz-Cyrl-UZ"/></a:defPPr></p:defaultTextStyle></p:presentation>'),
         ("ppt/slides/slide1.xml", slide("sld", shape(

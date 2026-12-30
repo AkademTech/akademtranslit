@@ -9,7 +9,7 @@ from __future__ import annotations
 import io
 import zipfile
 
-from document_samples import CDR, DECLARATION, MC, MICROSOFT, OASIS, ODF, OOXML, STRICT, A, C, R, Sample, body, content_types, p
+from document_samples import CDR, DECLARATION, MC, MICROSOFT, OASIS, ODF, OOXML, STRICT, A, C, M, R, Sample, body, content_types, p
 
 X = f'xmlns="{OOXML}spreadsheetml/2006/main"'
 XDR = f'xmlns:xdr="{OOXML}drawingml/2006/spreadsheetDrawing"'
@@ -366,6 +366,11 @@ SAMPLES = [
             "<r><t>1991</t></r><r><t  xml:space = '' >-yil</t></r>",
             "<r><t>1991</t></r><r><t><!-- a -->-yil<![CDATA[ 1992-]]></t></r><r><t>yil</t></r>",
             "<r><t>1991</t></r><r><t>&#45;yil shahar<!-- a --> 1992&#x2D;</t></r><r><t>yil</t></r>")), target="cyrillic"),
+    Sample("xlsx-equations", "formulas in the shapes of two sheets, counted once; a cell with the text of one (0.18.0)", xlsx(
+        workbook("Varaq", "Boshqa"), [sheet(cells(0)), sheet(cells(1))], shared("тезлик", "Сув"),
+        *((f"xl/drawings/drawing{n}.xml", f'<xdr:wsDr {XDR} {A} {M}><xdr:sp><xdr:txBody><a:p><a:r><a:t>Бунда </a:t></a:r>'
+           f'<a14:m xmlns:a14="{MICROSOFT}drawing/2010/main"><m:oMath><m:r><m:t>v=тезлик</m:t></m:r></m:oMath></a14:m></a:p></xdr:txBody></xdr:sp></xdr:wsDr>')
+          for n in (1, 2)))),
     Sample("xlsx-macro", "sheets of Excel 4 macros, and no text", xlsx(
         workbook("Varaq"), [sheet(cells(0))], shared("Шаҳар"), ("xl/macrosheets/sheet1.xml", f"<macrosheet {X}/>"))),
     Sample("docx-chart-workbook", "a chart with its workbook, and another workbook", with_chart(INNER)),

@@ -115,6 +115,7 @@ export class Workbook {
     this.script = conversion.script;
     this.deleted = conversion.deleted;
     this.mends = conversion.mends;
+    this.equated = new Set(); // the texts of formulas of Office Math that are counted, each after its place
     this.collects = conversion.collects && counted;
     this.counted = counted;
     this.known = new Map(); // text -> what changes in it
@@ -178,6 +179,14 @@ export class Workbook {
   changes(whole, ends, counted = true, ...more) {
     const found = this.one(whole, this.counted);
     return found.length && ends.length > 1 ? this.conversion.changes(whole, ends, false, ...more) : found;
+  }
+
+  /** As equation() of a Conversion: of a formula in a shape. Those of the cells are read by formula(). */
+  equation(whole, ends, counted, place) {
+    const key = `${place} ${whole}`;
+    counted = this.counted && !this.equated.has(key);
+    if (counted) this.equated.add(key);
+    return this.conversion.equation(whole, ends, counted, place);
   }
 
   result(whole) {
