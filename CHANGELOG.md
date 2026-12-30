@@ -69,7 +69,8 @@ in Cyrillic. Cyrillic to Latin and the key of `normalize` do not change.
   `TEXTJOIN` and others. A formula or a filter that looks for such a text whole changes with it.
   What is compared, looked for in part or in `TEXT` stays, and `formula-text` names it.
 - **The text in quotes in the format of a number is converted,** `#,##0" сўм"`, in a workbook and
-  in a chart.
+  in a chart. So `xl/styles.xml` is read now: when it is not well-formed, `DocumentError` says
+  `damaged`, as for any other part; before, such a workbook was converted.
 - **In a page, a `<` of the text no longer becomes a tag:** `а<б` was `a<b`, and is `a&lt;b`. Every
   other `<` stays. In an EPUB too, and in `replace_in_document`.
 

@@ -857,9 +857,12 @@ first:
 ```
 
 When in doubt it leaves the text as it is, and a text that is whole comes back
-unchanged. `lines=True` joins the lines of a paragraph, too. `words` takes your list of
+unchanged. A pair of words keeps its hyphen when its form tells (`moddiy-texnika`,
+`olish-sotish`) or it is one of 406 in a list; another one is joined, `gaz-` / `suv` →
+`gazsuv`. `lines=True` joins the lines of a paragraph, too. `words` takes your list of
 words, for the places where the letters do not tell: with one, `tad- qiqot` within a line
-is `tadqiqot`. For a document it is `convert_document(data, mend=True)`.
+is `tadqiqot`, and with `gaz-suv` in it that pair stays. For a document it is
+`convert_document(data, mend=True)`.
 [docs/mend.md](docs/mend.md) has all of it: the kinds of damage, what it leaves, and two
 readings that may be wrong.
 
@@ -1061,10 +1064,11 @@ the reason `english-skipped`:
 
 ```
 
-A word that Uzbek has too is not in the list (`match`, `finish`, `torch`, whose
-`torchi` is a musician), nor is one with neither `sh` nor `ch`: `file` gives `филе`
-in Cyrillic. Of the 105,832 words of lex.uz it keeps five, all English: `fashion`,
-`rich`, `shopping`, `sponsorship`, `road-shou`.
+A word that Uzbek has too is not in the list (`match`, `finish`, `chat`), nor is one
+with neither `sh` nor `ch`: `file` gives `филе` in Cyrillic. `torch` is in it, but
+`torchi`, a musician, is not read as `torch` and a suffix. Of the 105,832 words
+of lex.uz it keeps five, all English: `fashion`, `rich`, `shopping`,
+`sponsorship`, `road-shou`.
 
 **None of this is the default in text.** `convert`, `to_latin`, `to_cyrillic`,
 `convert_detailed` and `migration_report` keep neither passages nor single words
@@ -1204,7 +1208,9 @@ Where a date gets a space at the edge of a piece that Word would trim
 the words have other lengths: look at the result before you print it. The
 authors, the dates and the other properties of the document stay in it. The
 document is unpacked in memory, and no file is written; one of 100,000 words
-takes 1.2 to 2.7 s (Python 3.12, Apple Silicon).
+takes 1.4 to 3.7 s (Python 3.12, Apple Silicon), the most from Latin to
+Cyrillic. In a Latin document about a third of that is the search for English,
+which `skip_english=False` leaves out.
 
 The JavaScript port has it as `akademtranslit/documents`, with the same
 result: see its [README](js/README.md#documents).

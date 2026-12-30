@@ -171,6 +171,18 @@ const ANY_MARK_RE = new RegExp(`[${APOSTROPHE_VARIANTS.join("")}]`, "u");
 const DOUBLES_RE = /^[^aeiou]+[aeiou][bdgklmnprt]$/u;
 const HISS_RE = /(?:s|x|z|sh|ch|o)$/u;
 
+// The first four letters of each listed word and of its regular forms: a word that begins with none is not listed.
+// Only the last letter of a word changes before an ending, so those of a longer word are its own (_BEGINNINGS).
+const BEGINNINGS = new Set();
+for (const listed of [...LISTED_WORDS, ...LISTED_NAMES, ...LISTED_ABBREVIATIONS]) {
+  const word = listed.toLowerCase();
+  BEGINNINGS.add(word.slice(0, 4));
+  if (word.length > 4) continue;
+  for (const stem of [word, word.slice(0, -1), word.slice(0, -1) + "i", word + word.at(-1)]) {
+    for (const ending of ENGLISH_ENDINGS) BEGINNINGS.add((stem + ending).slice(0, 4));
+  }
+}
+
 /** A suffix of latin_2026 as latin_1995 has it: Englishça. */
 const in1995 = (suffix) => suffix.replaceAll("\u{15F}", "sh").replaceAll("\u{E7}", "ch");
 
@@ -219,7 +231,7 @@ function englishPart(word) {
     // SHAʼN is an Uzbek word in capitals, not SHA and a suffix.
     return head >= MIN_LETTERS_BEFORE_SUFFIX || afterMark(rest) ? head : 0;
   }
-  if (!SH_CH_RE.test(word)) return 0;
+  if (!BEGINNINGS.has(word.slice(0, 4).toLowerCase()) || !SH_CH_RE.test(word)) return 0;
   if (isListed(word)) return word.length;
   for (let n = Math.min(word.length - 1, LONGEST_LISTED); n >= MIN_LETTERS_BEFORE_SUFFIX; n--) {
     if (!isLowerText(word.slice(n)) || !isListed(word.slice(0, n))) continue;
@@ -367,15 +379,18 @@ function runs(text, start, end, spans) {
   const found = words(piece);
   if (found.length < MIN_WORDS) return;
   const capitals = found.every((match) => isUpperText(match[0]));
+  const signs = found.map((match) => signOf(match[0], capitals));
+  // A passage has two of them at least (passageOf).
+  if (signs.filter((sign) => sign === IS_STRONG || sign === IS_LISTED).length < 2) return;
   let run = []; // [word, start, sign], one word after another with only a space between
   const close = () => {
     const span = passageOf(run);
     if (span !== null) spans.push([start + span[0], start + span[1]]);
     run = [];
   };
-  for (const match of found) {
+  for (const [n, match] of found.entries()) {
     const word = match[0];
-    const sign = signOf(word, capitals);
+    const sign = signs[n];
     if (run.length) {
       const [before, from] = run.at(-1);
       const between = piece.slice(from + before.length, match.index);

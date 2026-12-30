@@ -206,6 +206,23 @@ _LONGEST_LISTED = max(map(len, LISTED_WORDS | LISTED_NAMES)) + max(map(len, ENGL
 _DOUBLES_RE = re.compile("[^aeiou]+[aeiou][bdgklmnprt]")
 
 
+def _beginnings():
+    """The first four letters of each listed word and of its regular forms, in
+    lowercase. Only the last letter of a word changes before an ending, so
+    those of a longer word are its own."""
+    for word in LISTED_WORDS | LISTED_NAMES | {word.lower() for word in LISTED_ABBREVIATIONS}:
+        yield word[:4]
+        if len(word) < 5:
+            for stem in (word, word[:-1], word[:-1] + "i", word + word[-1]):
+                for ending in ENGLISH_ENDINGS:
+                    yield (stem + ending)[:4]
+
+
+# A word that begins with none of them is not of the list: most words of an
+# Uzbek text are told by this alone.
+_BEGINNINGS = frozenset(_beginnings())
+
+
 def _listed(word: str) -> bool:
     """True if ``word``, letters with no mark, is a word of the list or a
     regular form of one, in any case; a name with a capital letter, or all in
@@ -261,7 +278,7 @@ def _english_part(word: str) -> int:
             return len(word)
         # SHAʼN is an Uzbek word in capitals, not SHA and a suffix.
         return head if head >= MIN_LETTERS_BEFORE_SUFFIX or _AFTER_MARK_RE.fullmatch(rest) is not None else 0
-    if _SH_CH_RE.search(word) is None:
+    if word[:4].lower() not in _BEGINNINGS or _SH_CH_RE.search(word) is None:
         return 0
     if _listed(word):
         return len(word)
@@ -471,11 +488,13 @@ def _runs(text: str, start: int, end: int) -> list:
     if len(found) < MIN_WORDS:
         return []
     capitals = all(match.group().isupper() for match in found)
+    signs = [_sign(match.group(), capitals) for match in found]
+    if signs.count(_STRONG) + signs.count(_LISTED) < 2:
+        return []  # a passage has two of them at least (_run)
     spans = []
     run: list = []  # (match, sign), one word after another with only a space between
-    for match in found:
+    for match, sign in zip(found, signs):
         word = match.group()
-        sign = _sign(word, capitals)
         if run and not text[run[-1][0].end():match.start()].isspace():
             spans += _run(run)
             run = []

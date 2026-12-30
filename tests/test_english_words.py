@@ -63,6 +63,21 @@ def test_the_forms_that_are_uzbek_words():
     assert english.ONLY_IN_PASSAGES <= english.LISTED_WORDS
 
 
+def test_the_beginnings_of_the_words():
+    """The quick test that tells most words of an Uzbek text leaves out no form of a listed word."""
+    forms = 0
+    for word in sorted(english.LISTED_WORDS):
+        for stem in (word, word[:-1], word[:-1] + "i", word[:-1] + "e", word + word[-1], word + "e"):
+            for ending in ("", *english.ENGLISH_ENDINGS):
+                if english._listed(stem + ending):
+                    forms += 1
+                    assert english._english_part(stem + ending) == len(stem + ending), stem + ending
+    assert forms > 5000
+    for word in sorted(english.LISTED_NAMES) + sorted(english.LISTED_ABBREVIATIONS):
+        shown = word.capitalize() if word.islower() else word
+        assert english._english_part(shown) == len(word), shown
+
+
 # --- what is found -------------------------------------------------------------------------------
 
 
