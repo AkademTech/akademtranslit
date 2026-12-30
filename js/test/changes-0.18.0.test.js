@@ -6,6 +6,8 @@
 // B. stems, isForm: -ki after an imperative, aytingki.
 // C. skipEnglish keeps single English words too: the texts of
 //    tests/english_samples.py, from the fixture (tests/test_english_words.py).
+// D. Codes (ID-CH-0045) are tokens; convertDetailed marks SH-200 and names
+//    with Ц: the texts of tests/code_samples.py (tests/test_codes.py).
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -21,9 +23,12 @@ import {
   convertDetailed,
   englishSpans,
   migrationReport,
+  segments,
   toCyrillic,
   toLatin,
 } from "../src/index.js";
+import { convertDocument } from "../src/documents.js";
+import { SH_CH_ABBREVIATIONS, TS_NAMES, TS_WORDS } from "../src/tables.js";
 import { lexicon } from "../src/lexicon.js";
 import { linear, readFixture } from "./support.js";
 
@@ -125,6 +130,42 @@ test("C: off by default", () => {
         assert.equal(convert(word + suffix, "auto", target, { skipEnglish: true }), convert(word + suffix, "auto", target, { protect }));
       }
     }
+  }
+});
+
+test("D: codes, units and names with Ц, as Python marks them", () => {
+  const python = readFixture(/^tables-.*\.json$/u);
+  for (const [name, value] of Object.entries({ SH_CH_ABBREVIATIONS, TS_WORDS, TS_NAMES })) {
+    assert.deepEqual([...value], python.tables[name], name);
+  }
+  assert.ok(python.detailed.texts.length > 120);
+  for (const [text, target, pieces, words] of python.detailed.texts) {
+    assert.deepEqual(segments(text), pieces, text);
+    const got = convertDetailed(text, "auto", target, { lexicon });
+    assert.deepEqual(got.map((w) => [w.start, w.end, w.source, w.result, w.confidence, [...w.reasons], [...w.alternatives]]), words, text);
+  }
+});
+
+test("D: codes stay, SH-200 and Цой are marked", () => {
+  assert.equal(convert("Kod: ID-CH-0045, UZ-SH-2026-17-son", "auto", LATIN_2026), "Kod: ID-CH-0045, UZ-SH-2026-17-son");
+  assert.equal(cyrillic("Kod: ID-CH-0045, SCH-15-Xga, ID-AB-0045"), "Код: ID-CH-0045, SCH-15-Xга, ИД-АБ-0045");
+  assert.equal(convert("ID-CH-0045", "auto", LATIN_2026, { protect: false }), "ID-Ç-0045");
+  assert.equal(cyrillic("20 °C, 68 °F, 68 F"), "20 °C, 68 °F, 68 Ф");
+  const marked = (text) => convertDetailed(text).filter((w) => w.confidence === "ambiguous").map((w) => [w.source, w.result, ...w.alternatives]);
+  assert.deepEqual(marked("Model SH-200, 5-SH, MCHJ-2; 20 °C, Wi-Fi"), [["SH-200", "Ş-200", "SH-200"]]);
+  assert.deepEqual(marked("Цой, Эргашев Ц. Цемент"), [["Цой", "Soy", "Tsoy"], ["Ц.", "S.", "Ts."]]);
+});
+
+test("D: the letters alone are written in a document", async () => {
+  const page = "<p>Model <b>SH</b>&#45;200, UZ-SH-2026-17. Цой, Эргашев Ц&#46;</p>";
+  const { data, report } = await convertDocument(new TextEncoder().encode(page), "auto", LATIN_2026, { format: "html" });
+  assert.equal(new TextDecoder().decode(data), "<p>Model <b>Ş</b>&#45;200, UZ-SH-2026-17. Soy, Ergaşev S&#46;</p>");
+  assert.deepEqual(report.ambiguous, { "SH-200": 1, "Цой": 1, "Ц.": 1 });
+});
+
+test("D: codes are found in linear time", async () => {
+  for (const piece of ["SH", "CH-", "SH-2", "ID-CH-0045 ", "SH-A-", "CH-1a"]) {
+    await linear((n) => piece.repeat(Math.ceil(n / piece.length)).slice(0, n), segments, 40_000);
   }
 });
 

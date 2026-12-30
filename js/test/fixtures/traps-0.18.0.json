@@ -56488,10 +56488,8 @@
       22,
       26,
       "WiFi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -56522,10 +56520,8 @@
       32,
       38,
       "WiFiда",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -57364,10 +57360,8 @@
       22,
       26,
       "WiFi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -57398,10 +57392,8 @@
       32,
       38,
       "WiFida",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -58240,10 +58232,8 @@
       22,
       26,
       "WiFi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -58274,10 +58264,8 @@
       32,
       38,
       "WiFida",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -114205,13 +114193,6 @@
        ]
       ],
       [
-       35,
-       "ambiguous",
-       [
-        "foreign-letter-c-w"
-       ]
-      ],
-      [
        39,
        "ambiguous",
        [
@@ -114323,13 +114304,6 @@
        ]
       ],
       [
-       35,
-       "ambiguous",
-       [
-        "foreign-letter-c-w"
-       ]
-      ],
-      [
        39,
        "ambiguous",
        [
@@ -114438,13 +114412,6 @@
        "certain",
        [
         "protected"
-       ]
-      ],
-      [
-       35,
-       "ambiguous",
-       [
-        "foreign-letter-c-w"
        ]
       ],
       [
@@ -115213,10 +115180,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -115555,10 +115520,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -115915,10 +115878,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -116257,10 +116218,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -116617,10 +116576,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [
@@ -116959,10 +116916,8 @@
       70,
       72,
       "Wi",
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ],
+      "certain",
+      [],
       []
      ],
      [

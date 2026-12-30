@@ -173019,20 +173019,6 @@
    "convert_detailed_to_cyrillic": {
     "reasons": [
      [
-      0,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
-     [
-      4,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
-     [
       8,
       "certain",
       [
@@ -173067,20 +173053,6 @@
    "convert_detailed_to_latin_1995": {
     "reasons": [
      [
-      0,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
-     [
-      4,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
-     [
       8,
       "certain",
       [
@@ -173114,20 +173086,6 @@
    },
    "convert_detailed_to_latin_2026": {
     "reasons": [
-     [
-      0,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
-     [
-      4,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ],
      [
       8,
       "certain",
@@ -174105,15 +174063,7 @@
     ]
    },
    "convert_detailed_to_latin_1995": {
-    "reasons": [
-     [
-      2,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ]
-    ],
+    "reasons": [],
     "results": [
      "Googleda",
      ", ",
@@ -174127,15 +174077,7 @@
     ]
    },
    "convert_detailed_to_latin_2026": {
-    "reasons": [
-     [
-      2,
-      "ambiguous",
-      [
-       "foreign-letter-c-w"
-      ]
-     ]
-    ],
+    "reasons": [],
     "results": [
      "Googleda",
      ", ",

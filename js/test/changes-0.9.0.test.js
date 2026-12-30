@@ -486,6 +486,8 @@ test("D: REASONS", () => {
       "siya-tsiya",
       "ye-after-consonant",
       "foreign-letter-c-w",
+      "code-or-abbreviation", // 0.18.0
+      "name-with-ts", // 0.18.0
       "soft-sign-lost",
     ],
   );

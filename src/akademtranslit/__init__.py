@@ -765,7 +765,8 @@ def convert_detailed(
     ``reasons`` are of :data:`~akademtranslit.detailed.REASONS`, in that
     order; ``confidence`` is ``"ambiguous"`` when one of them is
     (``closing-quote``, ``ts-split``, ``siya-tsiya``,
-    ``ye-after-consonant``, ``foreign-letter-c-w``) and ``"certain"``
+    ``ye-after-consonant``, ``foreign-letter-c-w``, and since 0.18.0
+    ``code-or-abbreviation`` and ``name-with-ts``) and ``"certain"``
     otherwise; ``alternatives`` are the other forms ``result`` may have.
     The text between words is ``certain``, with no reasons. A word that the
     letters cannot tell is ambiguous even when it is right: the record says
@@ -785,6 +786,8 @@ def convert_detailed(
     >>> word = convert_detailed("'bog'", "latin_1995", "cyrillic")[1]
     >>> word.source, word.result, word.reasons, word.alternatives
     ("bog'", "бог'", ('closing-quote',), ('боғ',))
+    >>> [(w.source, w.result, w.reasons, w.alternatives) for w in convert_detailed("Цой, SH-200") if w.reasons]
+    [('Цой', 'Soy', ('name-with-ts',), ('Tsoy',)), ('SH-200', 'Ş-200', ('code-or-abbreviation',), ('SH-200',))]
     """
     source, target, settings, table, fold, skip_russian, skip_english, write_dates = _arguments(
         source, target, protect, lexicon, fold, skip_russian, skip_english, dates
@@ -1030,7 +1033,7 @@ def _convert_text(
         if named_:
             reasons.add(_detailed.PROPER_NAME)
         elif script != CYRILLIC:
-            if _detailed.foreign_letter(word):
+            if _detailed.foreign_letter(word, match.string, match.start()):
                 reasons.add(_detailed.FOREIGN_LETTER_C_W)
             if to_cyrillic and ruled:
                 word = without_suffix_mark(word, script)
@@ -1075,6 +1078,31 @@ def _convert_text(
                 record[3].add(_detailed.CLOSING_QUOTE)
                 size += 1
                 last = end + 1
+            elif source_of(match.group()) != CYRILLIC:
+                reach = None
+                if word != match.group() and not named_:
+                    reach = _detailed.code_or_abbreviation(piece, start, text[a - 1:a] if a else "", text[b:b + 1])
+                if reach is not None:
+                    # SH-200, one record: the letters may be the code of a model,
+                    # which stays, or an abbreviation (0.18.0).
+                    record = local[-1]
+                    record[1] = reach
+                    record[2] += converted[size:size + reach - end]
+                    record[3].add(_detailed.CODE_OR_ABBREVIATION)
+                    record[4].append(composed[start:reach])
+                    size += reach - end
+                    last = reach
+            elif not to_cyrillic and _detailed.name_with_ts(match.group(), piece[end:end + 1]) and word[:1] == "S":
+                # Цой, Tsoy in the documents of some; with the dot of an initial (0.18.0).
+                record = local[-1]
+                record[3].add(_detailed.NAME_WITH_TS)
+                record[4].append(("TS" if len(word) > 1 and word.isupper() else "Ts") + word[1:])
+                if end - start == 1:
+                    record[1] += 1
+                    record[2] += "."
+                    record[4][-1] += "."
+                    size += 1
+                    last = end + 1
         if last < len(piece):
             local.append([last, len(piece), converted[size:], set(), []])
         return _detailed.joined(local, _detailed.nfc_bounds(text[a:b], piece), text, a)

@@ -103,6 +103,7 @@ sys.path.insert(0, str(REPO / "tools"))
 sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
+import code_samples  # noqa: E402  tests/code_samples.py
 import document_samples  # noqa: E402  tests/document_samples.py
 import english_samples  # noqa: E402  tests/english_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
@@ -747,6 +748,12 @@ def tables() -> dict:
             "REASONS": jsonable(detailed.REASONS),
             "AMBIGUOUS_REASONS": jsonable(detailed.AMBIGUOUS_REASONS),
             "_OTHER_LETTERS": jsonable(detailed._OTHER_LETTERS),
+            # 0.18.0: the texts of tests/code_samples.py
+            "texts": [
+                [text, target, jsonable(lib.segments(text)), [list(word) for word in jsonable(lib.convert_detailed(text, target=target))]]
+                for text in code_samples.texts()
+                for target in (lib.CYRILLIC, lib.LATIN_1995, lib.LATIN_2026)
+            ],
         },
         "normalize": {
             "_CYRILLIC_FOLD": jsonable(normalize._CYRILLIC_FOLD),

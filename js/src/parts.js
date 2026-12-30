@@ -7,7 +7,7 @@
 
 import { convertText, steps } from "./convert.js";
 import { DocumentError } from "./archive.js";
-import { confidence, toCyrillicNotes } from "./detailed.js";
+import { CODE_OR_ABBREVIATION, NAME_WITH_TS, confidence, toCyrillicNotes } from "./detailed.js";
 import {
   CDATA,
   EMPTY,
@@ -25,6 +25,7 @@ import { CYRILLIC, HOMOGLYPHS, LATIN_1995, LATIN_2026, SCRIPTS } from "./tables.
 import { LETTER, cpLength } from "./unicode.js";
 
 export const LETTER_RE = new RegExp(LETTER, "u");
+const SIGNS_AFTER_RE = new RegExp(`(?:(?!${LETTER})[^])*$`, "u"); // what a record has after its word
 const ASCII_RE = /^[\x00-\x7F]*$/u;
 const composed = (text) => text.normalize("NFC");
 
@@ -377,13 +378,24 @@ export class Conversion extends Rewriting {
     const out = [];
     let words = 0;
     let piece = 0;
-    for (const [start, end, result, reasons] of records) {
-      const text = whole.slice(start, end);
+    for (const [start, end, output, reasons] of records) {
+      let text = whole.slice(start, end);
+      let result = output;
+      const shown = text;
+      if (reasons.has(CODE_OR_ABBREVIATION) || reasons.has(NAME_WITH_TS)) {
+        // SH-200 is one record, but a word and its signs in the document: these
+        // are left as they are, each in its own run (0.18.0).
+        const signs = SIGNS_AFTER_RE.exec(text)[0];
+        if (signs && signs.length < text.length && result.endsWith(signs)) {
+          text = text.slice(0, -signs.length);
+          result = result.slice(0, -signs.length);
+        }
+      }
       if (place !== null && !isFormulaWord(text, place, target)) continue;
       if (counted && LETTER_RE.test(text)) {
         words += 1;
         if (result !== text) this.changed += 1;
-        if (confidence(reasons) === "ambiguous") this.ambiguous.set(text, (this.ambiguous.get(text) ?? 0) + 1);
+        if (confidence(reasons) === "ambiguous") this.ambiguous.set(shown, (this.ambiguous.get(shown) ?? 0) + 1);
       }
       if (result === text) continue;
       if (result.length === text.length && !LETTER_RE.test(text)) {

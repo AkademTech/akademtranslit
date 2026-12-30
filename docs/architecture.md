@@ -117,7 +117,9 @@ module imports it. `tests/test_privacy.py` pins both.
   whether `map_word` wrote it (`_word` returns that too), to
   `_piece_records`, which cuts the converted piece (after `dates`, which
   changes one character for one) into a record per word and per text
-  between words, keeps a closing quote with its word, and asks `detailed`
+  between words, keeps a closing quote with its word, and since 0.18.0 the
+  number of `SH-200` and the dot of `Ц.` (`parts.py` cuts them off again: a
+  document writes the letters alone), and asks `detailed`
   for the reasons: `to_cyrillic_notes` reads each letter unit through
   `rules._lexicon_parts` (what the table wrote, then each letter the rules
   wrote and where it begins; `lexicon_word_to_cyrillic` is the join of it)
@@ -134,7 +136,9 @@ module imports it. `tests/test_privacy.py` pins both.
   package imports `checks.py`.
 - `protect.py` finds protected spans: `Protect` (which kinds; immutable),
   `segments`, and `_spans` and `_settings`, which `convert` calls. Its module
-  docstring gives the rule for each kind. It uses `tables` and `re`.
+  docstring gives the rule for each kind. Two finders give tokens: words
+  (`_find_token`), and codes such as `ID-CH-0045` (`_find_code`, 0.18.0),
+  which are looked for from each `SH` and `CH` in capitals. It uses `tables` and `re`.
 - `tags.py` reads BCP 47 language tags: `script_for_tag`, `tag_for_script`,
   and `_orthography`, which `convert`, `to_latin` and `sort_key` call for an
   argument that is not a name from `SCRIPTS`. It raises the `FutureWarning`

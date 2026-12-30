@@ -522,7 +522,9 @@ def test_the_evaluation_set():
 def test_the_reasons():
     assert REASONS == (
         "lexicon", "proper-name", "protected", "russian-skipped", "english-skipped", "homoglyph-folded",
-        "closing-quote", "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w", "soft-sign-lost",
+        "closing-quote", "ts-split", "siya-tsiya", "ye-after-consonant", "foreign-letter-c-w",
+        "code-or-abbreviation", "name-with-ts",  # 0.18.0
+        "soft-sign-lost",
     )  # english-skipped: 0.11.0
 
 

@@ -1492,7 +1492,9 @@ without the result. The reasons, `REASONS`, in their order:
 | `ts-split` | ambiguous | to Cyrillic: the rules wrote `ц` for `ts`, which the table does not have there | with `тс` |
 | `siya-tsiya` | ambiguous | to Cyrillic: the rules wrote `-сия` for `siya` after a consonant | with `-ция` |
 | `ye-after-consonant` | ambiguous | to Cyrillic: the rules wrote `е` for `ye` after a consonant | with `ъе`, with `ье` |
-| `foreign-letter-c-w` | ambiguous | a word read as Latin has `c` (not of `ch`) or `w`, and is kept as it is | |
+| `foreign-letter-c-w` | ambiguous | a word read as Latin has `c` (not of `ch`) or `w`, and is kept as it is; not `°C`, `CO`, `Wh`, `kW` and their like, nor `Wi-Fi` (0.18.0) | |
+| `code-or-abbreviation` | ambiguous | capitals with `SH` or `CH`, a hyphen and a number, `SH-200`: an abbreviation, whose letters are converted, or the code of a model (0.18.0) | the text as it is |
+| `name-with-ts` | ambiguous | to Latin: a name with `Ц` first, `Цой`, or an initial, `Ц.`, written with `S` (0.18.0) | with `Ts` |
 | `soft-sign-lost` | certain | to Latin: a `ь` that Latin does not write (not the one before `о`) | |
 
 A word may have several reasons. An ambiguous word is not a wrong one:

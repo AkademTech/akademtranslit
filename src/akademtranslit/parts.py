@@ -16,7 +16,7 @@ import unicodedata
 
 from . import _convert_text, _steps
 from .archive import DocumentError
-from .detailed import AMBIGUOUS, to_cyrillic_notes
+from .detailed import AMBIGUOUS, CODE_OR_ABBREVIATION, NAME_WITH_TS, to_cyrillic_notes
 from .markup import CDATA, EMPTY, END, MarkupError, Namespaces, attributes, escape, tokens, unescape
 from .mend import _MARKS, _applied, _composed as _put_together
 from .mend import _changes as _mendings
@@ -32,6 +32,9 @@ from .scripts import fold_homoglyphs
 from .tables import CYRILLIC, HOMOGLYPHS, LATIN_1995, LATIN_2026, SCRIPTS
 
 _LETTER_RE = re.compile(r"[^\W\d_]")
+# The reasons of a record that has more than the word, and what it has after it.
+_WITH_SIGNS = frozenset((CODE_OR_ABBREVIATION, NAME_WITH_TS))
+_SIGNS_AFTER_RE = re.compile(r"[\W\d_]*\Z")
 
 # --- names ------------------------------------------------------------------------------
 
@@ -414,14 +417,21 @@ class _Conversion(_Rewriting):
         )
         out = []
         words = piece = 0
-        for start, _, text, result, confidence, _, _ in records:
+        for start, _, text, result, confidence, reasons, _ in records:
+            shown = text
+            if confidence == AMBIGUOUS and not _WITH_SIGNS.isdisjoint(reasons):
+                # SH-200 is one record, but a word and its signs in the document:
+                # these are left as they are, each in its own run (0.18.0).
+                signs = _SIGNS_AFTER_RE.search(text).group()
+                if signs and len(signs) < len(text) and result.endswith(signs):
+                    text, result = text[:-len(signs)], result[:-len(signs)]
             if place is not None and not _is_formula_word(text, place, target):
                 continue
             if counted and _LETTER_RE.search(text) is not None:
                 words += 1
                 self.changed += result != text
                 if confidence == AMBIGUOUS:
-                    self.ambiguous[text] = self.ambiguous.get(text, 0) + 1
+                    self.ambiguous[shown] = self.ambiguous.get(shown, 0) + 1
             if result == text:
                 continue
             if len(result) == len(text) and _LETTER_RE.search(text) is None:

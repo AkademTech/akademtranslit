@@ -1656,6 +1656,8 @@ _PART_WITH_SUFFIX_RE = re.compile("([A-Z]{2,4})(" + _APOS_CLASS + "*)(.+)", re.D
 # the joint, so that what comes before it is seen too.
 _HYPHENS = "-\N{HYPHEN}\N{NON-BREAKING HYPHEN}"
 _JOINTS = frozenset("/" + _HYPHENS)
+# The sign of a degree before C or F, and a space after it: 20 °C, 20° C.
+_AFTER_DEGREE_RE = re.compile("\N{DEGREE SIGN}[ \N{NO-BREAK SPACE}]?\\Z")
 _NOT_IN_A_WORD = "(?:^|[^\\w" + re.escape("".join(APOSTROPHE_VARIANTS)) + "])"
 _AFTER_TECHNICAL_RE = re.compile(_NOT_IN_A_WORD + _any_of(_TECHNICAL) + "[/" + _HYPHENS[1:] + "-]\\Z")
 _AFTER_NAME_RE = {
@@ -1714,6 +1716,8 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
     Uzbek word of four letters or fewer, in capitals, is not told from such a
     part: ``PDF-FAYL`` stays, a known limit.
 
+    The ``F`` of ``°F`` stays (0.18.0).
+
     A mark before the suffix stays, as :func:`canonicalize_marks` writes it:
     ``PDF'ga`` -> ``PDFʼга`` (``ʻ`` after a ``G``), as in Latin.
     Anything else after the abbreviation makes it another word, which the
@@ -1743,6 +1747,8 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
     # What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
     start = max(end - len(word), 0)
     if (text[start - 1] if start else before[-1:]) not in _JOINTS:
+        if word == "F" and _AFTER_DEGREE_RE.search((before + text[max(start - 2, 0):start])[-2:]) is not None:
+            return word, ""  # 68 °F: a unit, as °C, whose C no rule converts (0.18.0)
         return None
     left = (before + text[max(start - _REACH, 0):start])[-_REACH:]
     m = _NAME_END_RE.fullmatch(word)

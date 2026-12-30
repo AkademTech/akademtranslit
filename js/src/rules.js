@@ -1520,7 +1520,9 @@ const PART_RE = /^[A-Z]{1,4}$/u;
 const PART_WITH_SUFFIX_RE = new RegExp(`^([A-Z]{2,4})(${APOS_CLASS}*)(.+)$`, "su");
 
 // What joins the two, and the text before the part: a whole word that is one of the list.
-const HYPHENS = "\\-\\u2010\\u2011";
+export const HYPHENS = "\\-\\u2010\\u2011";
+/** The sign of a degree before C or F, and a space after it: 20 °C, 20° C (0.18.0). */
+export const AFTER_DEGREE_RE = /\u00b0[ \u00a0]?$/u;
 const JOINT_AT_END_RE = new RegExp(`[/${HYPHENS}]$`, "u");
 const NOT_IN_A_WORD = `(?:^|[^${W_BODY}${escapeRegExp(APOSTROPHE_VARIANTS.join(""))}])`;
 const AFTER_TECHNICAL_RE = new RegExp(`${NOT_IN_A_WORD}${anyOf(TECHNICAL)}[/${HYPHENS}]$`, "u");
@@ -1582,6 +1584,7 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   // What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
   const start = Math.max(end - word.length, 0);
   const left = start >= REACH ? text.slice(start - REACH, start) : (before + text.slice(0, start)).slice(-REACH);
+  if (word === "F" && AFTER_DEGREE_RE.test(left)) return [word, ""]; // 68 °F: a unit, as °C (0.18.0)
   if (!JOINT_AT_END_RE.test(left)) return null;
   const named = NAME_END_RE.exec(word);
   if (named !== null && AFTER_NAME_RE.get(named[1]).test(left)) return nameAndSuffix(named, script);

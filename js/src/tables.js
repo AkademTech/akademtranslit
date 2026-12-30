@@ -309,6 +309,24 @@ export const TS_SHORT_WORDS = freeze([
   "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 ]);
 
+/** The abbreviations of Uzbek with SH or CH of four capitals or fewer (0.18.0): see tables.py. */
+export const SH_CH_ABBREVIATIONS = freeze(["AQSH", "ICHB", "ICHK", "MCHJ", "SHES", "SHHT", "SHNQ", "TSH"]);
+
+/**
+ * How the common words begin that Uzbek writes with ц first (0.18.0), in
+ * lowercase Cyrillic, and the names that begin as one: see tables.py.
+ */
+export const TS_WORDS = freeze([
+  "цапф", "цейтнот", "целев", "целей", "целестин", "целик", "целлоф", "целлул", "целлюл", "целом", "целоф", "цель",
+  "целю", "целях", "цемент", "цена", "цене", "ценз", "ценн", "ценов", "цент", "цену", "цены", "цеолит", "цербер",
+  "цервик", "цереб", "церемон", "церий", "церкв", "церков", "цесарк", "цесси", "цетан", "цетир", "цеф", "цех", "циан",
+  "цивилиз", "циветт", "цигар", "цигей", "цигун", "цезий", "цикад", "цикл", "цикор", "цикут", "цилиар",
+  "циласт", "цилинд", "цимбал", "цинг", "циник", "циничн", "цинизм", "цинк", "циннамон", "циновк", "ципро", "циркад",
+  "цирк", "цирро", "цирюл", "цист", "цитад", "цитат", "цитва", "цитиз", "цито", "цитр", "цифер", "цифл", "цифр",
+  "цихлид", "цоиз", "цокол", "цоколь", "цугцванг", "цукат", "цунами",
+]);
+export const TS_NAMES = freeze(["целиков", "центер", "цехан", "цинкев", "циркун", "цитов", "цитрин"]);
+
 /**
  * How the Russian names begin that convertName() writes with Е in Cyrillic
  * (0.12.0), in lowercase latin_1995: see tables.py.

@@ -194,6 +194,10 @@ export type Reason =
   | "siya-tsiya"
   | "ye-after-consonant"
   | "foreign-letter-c-w"
+  /** SH-200: an abbreviation, whose letters are converted, or a code, which stays (0.18.0). */
+  | "code-or-abbreviation"
+  /** Цой: Soy by the rules, Tsoy in some documents (0.18.0). */
+  | "name-with-ts"
   | "soft-sign-lost";
 
 /** The reasons a Word may give, in the order it gives them (0.9.0). */
@@ -219,7 +223,7 @@ export declare class Word {
   readonly end: number;
   readonly source: string;
   readonly result: string;
-  /** "ambiguous" when one of the reasons is (closing-quote, ts-split, siya-tsiya, ye-after-consonant, foreign-letter-c-w). */
+  /** "ambiguous" when one of the reasons is (closing-quote, ts-split, siya-tsiya, ye-after-consonant, foreign-letter-c-w, code-or-abbreviation, name-with-ts). */
   readonly confidence: "certain" | "ambiguous";
   readonly reasons: readonly Reason[];
   /** The other forms result may have, without result. */
