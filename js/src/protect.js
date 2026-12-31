@@ -15,7 +15,7 @@
 // - fullmatch: ^...$.
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
-import { stemSuffixes } from "./rules.js";
+import { HYPHENS, stemSuffixes } from "./rules.js";
 import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UZBEK_ABBREVIATIONS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
@@ -27,6 +27,7 @@ import {
   compareCodePoints,
   cpLength,
   escapeRegExp,
+  isLowerText,
   pyCount,
   pyFind,
   readOptions,
@@ -690,6 +691,59 @@ export function findToken(scanner, pos, end) {
   }
 }
 
+// A code (0.18.0): parts of capitals or of digits, joined by hyphens. See
+// protect.py, _find_code and _is_code.
+const SH_CH_RE = /[SC]H/gu;
+const CODE_CHAR = new RegExp(`[A-Z0-9${HYPHENS}]`, "u");
+const CODE_RE = new RegExp(
+  `(?<![${W_BODY}])(?<![${W_BODY}${escapeRegExp(APOSTROPHE_VARIANTS.join(""))}][${HYPHENS}])` +
+    `(?:[A-Z]+|[0-9]+)(?:[${HYPHENS}](?:[A-Z]+|[0-9]+))+`,
+  "uy",
+);
+const HYPHEN_AT = new RegExp(`[${HYPHENS}]`, "u");
+const CODE_LETTERS = 4; // the most letters a part has: more are a word, TOSHKENT-2026
+const CYRILLIC_RUN_RE = /[\u0400-\u04ff]+/uy;
+const LOWER_AT = /\p{Lowercase}/uy;
+const WORD_AT = new RegExp(`[${W_BODY}]`, "uy");
+
+/** The first code in text[pos:end]: ID-CH-0045. Looked for from each SH and CH, which most texts have not. */
+export function findCode(scanner, pos, end) {
+  const text = scanner.text;
+  let at = pos;
+  for (;;) {
+    const sign = search(SH_CH_RE, scanner, at, end);
+    if (sign === null) return null;
+    let first = sign.index;
+    while (first > at && CODE_CHAR.test(text[first - 1])) first -= 1;
+    at = sign.index + 2;
+    while (at < end && CODE_CHAR.test(text[at])) at += 1;
+    while (first < at && HYPHEN_AT.test(text[first])) first += 1; // a dash of a list: -ID-CH-0045
+    const m = matchAt(CODE_RE, text, first, at);
+    if (m !== null && isCode(text, first, m.end, end)) return [first, m.end, TOKEN, null];
+  }
+}
+
+function isCode(text, start, stop, end) {
+  const parts = text.slice(start, stop).split(HYPHEN_AT);
+  const letters = parts.filter((part) => !ASCII_DIGIT.test(part[0]));
+  if (parts.length < 3 || letters.length < 2 || letters.length === parts.length) return false;
+  if (letters.some((part) => part.length > CODE_LETTERS)) return false;
+  if (stop >= end) return true;
+  const after = text[stop];
+  if (HYPHEN_AT.test(after)) {
+    WORD_AT.lastIndex = LOWER_AT.lastIndex = stop + 1;
+    return stop + 1 >= end || !WORD_AT.test(text) || LOWER_AT.test(text);
+  }
+  if (APOSTROPHE_VARIANTS.includes(after)) return !"OG".includes(text[stop - 1]); // Oʻ and Gʻ are letters of Uzbek
+  if (after === "_") return false;
+  if (!letterAt(text, stop)) return true;
+  const run = matchAt(CYRILLIC_RUN_RE, text, stop, end);
+  if (run !== null) return isLowerText(run.groups[0]) && (run.end >= end || !letterAt(text, run.end)); // SCH-15-Xга
+  let j = stop;
+  while (j < end && ASCII_LOWER.test(text[j])) j += 1;
+  return (j >= end || !letterAt(text, j)) && suffixAfter(text, stop, j);
+}
+
 const isHighSurrogate = (c) => c >= 0xd800 && c <= 0xdbff;
 const isLowSurrogate = (c) => c >= 0xdc00 && c <= 0xdfff;
 
@@ -784,7 +838,7 @@ const DOI_FINDERS = [needs("10.", trimmed(DOI_RE, DOI))];
 const MARKUP_FINDERS = [plain(TAG_RE, MARKUP), findComment];
 const PLACEHOLDER_FINDERS = [findIcu, findDoubleBraces, needs("%", plain(PRINTF_RE, PLACEHOLDER))];
 const PATH_FINDERS = [trimmed(PATH_RE, PATH), plain(FILE_NAME_RE, PATH)];
-const TOKEN_FINDERS = [findToken];
+const TOKEN_FINDERS = [findToken, findCode];
 
 function findersFor(settings) {
   const finders = [];

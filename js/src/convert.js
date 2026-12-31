@@ -10,17 +10,21 @@ import { russianSpansUnits } from "./russian.js";
 import { englishSpansUnits } from "./english.js";
 import {
   CLOSING_QUOTE,
+  CODE_OR_ABBREVIATION,
   ENGLISH_SKIPPED,
   FOREIGN_LETTER_C_W,
   HOMOGLYPH_FOLDED,
+  NAME_WITH_TS,
   PROPER_NAME,
   RUSSIAN_SKIPPED,
   SOFT_SIGN_LOST,
   TS_SPLIT,
+  codeOrAbbreviation,
   foreignLetter,
   joined,
   kept,
   makeWord,
+  nameWithTs,
   nfcBounds,
   softSignLost,
   toCyrillicNotes,
@@ -401,7 +405,7 @@ function readDates(writeDates) {
 // one of englishSpans that skipEnglish keeps (__init__.py, RUSSIAN, ENGLISH),
 // and the reason convertDetailed gives for their words.
 const RUSSIAN = "russian";
-const ENGLISH = "english";
+export const ENGLISH = "english";
 const SKIPPED = new Map([
   [RUSSIAN, RUSSIAN_SKIPPED],
   [ENGLISH, ENGLISH_SKIPPED],
@@ -413,7 +417,7 @@ const SKIPPED = new Map([
  * ones as a piece of the kind ``passageKind``, RUSSIAN or ENGLISH
  * (__init__.py, _without_passages). Linear in the number of both.
  */
-function withoutPassages(spanList, passages, passageKind) {
+export function withoutPassages(spanList, passages, passageKind) {
   if (!passages.length) return spanList;
   const out = [];
   let first = 0;
@@ -647,7 +651,7 @@ export function convertText(
     if (isName) {
       reasons.add(PROPER_NAME);
     } else if (script !== CYRILLIC) {
-      if (foreignLetter(word)) reasons.add(FOREIGN_LETTER_C_W);
+      if (foreignLetter(word, match.input, match.index)) reasons.add(FOREIGN_LETTER_C_W);
       if (toCyrillic && ruled) {
         let more;
         const plain = withoutSuffixMark(word, script);
@@ -692,6 +696,29 @@ export function convertText(
         item[3].add(CLOSING_QUOTE);
         size += 1;
         last = end + 1;
+      } else if (sourceOf(match[0]) !== CYRILLIC) {
+        if (word === match[0] || isName) continue;
+        const reach = codeOrAbbreviation(piece, start, text.slice(Math.max(a - 2, 0), a), text.slice(b, b + 1));
+        if (reach === null) continue;
+        // SH-200, one record: the letters may be the code of a model, which
+        // stays, or an abbreviation (0.18.0).
+        const item = local.at(-1);
+        item[1] = reach;
+        item[2] += converted.slice(size, size + reach - end);
+        item[3].add(CODE_OR_ABBREVIATION);
+        item[4].push(composed.slice(start, reach));
+        size += reach - end;
+        last = reach;
+      } else if (!toCyrillic && nameWithTs(match[0], piece.slice(end, end + 1)) && word[0] === "S") {
+        // Цой, Tsoy in the documents of some; with the dot of an initial (0.18.0).
+        const dot = end - start === 1 ? "." : "";
+        const item = local.at(-1);
+        item[1] += dot.length;
+        item[2] += dot;
+        item[3].add(NAME_WITH_TS);
+        item[4].push((word.length > 1 && isUpperText(word) ? "TS" : "Ts") + word.slice(1) + dot);
+        size += dot.length;
+        last = end + dot.length;
       }
     }
     if (last < piece.length) local.push([last, piece.length, converted.slice(size), new Set(), []]);

@@ -10,17 +10,23 @@ import {
   KEEPS,
   ODF,
   OOXML,
+  applied,
+  breakNode,
   described,
   endBlock,
   endText,
   hide,
   inParagraph,
+  joined,
   makeBlock,
+  numberFormat,
   odfGap,
   odfObject,
   odfParagraph,
   show,
+  taken,
   textBlock,
+  write,
 } from "./parts.js";
 import { W_BODY, cpLength, isAlnum } from "./unicode.js";
 
@@ -46,10 +52,32 @@ const ESCAPES_RE = new RegExp(ESCAPE, "gu");
 // The signs before the text of a criterion: "<>Тошкент".
 const CRITERION_RE = /^(?:<>|<=|>=|=|<|>)/u;
 
-// Where a formula has a text, a name in quotes, a reference in brackets, or a
-// function that begins or ends.
-const FORMULA = "[\"'\\[(),;]";
+// Where a formula has a text, a name in quotes, a reference in brackets, a
+// function that begins or ends, or an array of constants.
+const FORMULA = "[\"'\\[(),;{}]";
 const FUNCTION_RE = /^[a-zA-Z0-9._]$/u;
+
+// The same, and the signs that compare two values or join two texts.
+const PLACES = "[\"'\\[(),;{}=<>&]";
+
+// What a formula begins with: "of:=" in ODS; in XLSX nothing, or "=" of some programs.
+const BEGINNING_RE = /^(?:[A-Za-z]+:)?=/u;
+
+// What the files write before the name of a function that is newer than they are.
+const NEWER_RE = /^(?:_XLFN\.|_XLWS\.|COM\.MICROSOFT\.)+/u;
+
+// The functions that put a text together of their arguments; those that give
+// any of their arguments, "" for a group in parentheses.
+const JOINS = new Set(["CONCATENATE", "CONCAT", "TEXTJOIN"]);
+const PASSES = new Set([...JOINS, "", "IFERROR", "IFNA"]);
+
+// In the format of TEXT: what is in brackets, a word, and the words that are
+// codes of a date or a number. Excel in Russian has the Cyrillic ones.
+const BRACKETS_RE = /\[[^[\]]*\]/gu;
+const WORDS_RE = /[\p{L}\p{Nl}\p{No}]+/gu;
+const [CODES_RE, MORE_CODES_RE] = ["dmyhs", "dmyhsдмгчс"].map(
+  (codes) => new RegExp(`^(?:([${codes}])\\1*|(?:([${codes}])\\2+)+|general|основной|am|pm|e)$`, "u"),
+);
 
 // The codes of a header or footer: a part of it, a font, a size, a color; a
 // field, whose text is not here; two & for one.
@@ -113,6 +141,8 @@ export class Workbook {
     this.main = main; // the name of the main part
     this.script = conversion.script;
     this.deleted = conversion.deleted;
+    this.mends = conversion.mends;
+    this.equated = new Set(); // the texts of formulas of Office Math that are counted, each after its place
     this.collects = conversion.collects && counted;
     this.counted = counted;
     this.known = new Map(); // text -> what changes in it
@@ -128,6 +158,7 @@ export class Workbook {
     this.fields = []; // the names of the fields of all pivot tables
     this.groups = [[null, this.fields]]; // [part, texts that must differ]
     this.tables = new Map(); // name of a table -> its columns
+    this.given = new Map(); // the texts that formulas give, and those of formats -> whether it is one of the map
     this.later = []; // what looks for a text of the map
     this.names = []; // the names of sheets, and of ranges
     this.sheets = []; // [name, r:id] or, of ODS, [name, null]
@@ -173,14 +204,39 @@ export class Workbook {
   }
 
   /** As changes() of a Conversion. */
-  changes(whole, ends) {
+  changes(whole, ends, counted = true, ...more) {
     const found = this.one(whole, this.counted);
-    return found.length && ends.length > 1 ? this.conversion.changes(whole, ends, false) : found;
+    return found.length && ends.length > 1 ? this.conversion.changes(whole, ends, false, ...more) : found;
+  }
+
+  /** As equation() of a Conversion: of a formula in a shape. Those of the cells are read by formula(). */
+  equation(whole, ends, counted, place) {
+    const key = `${place} ${whole}`;
+    counted = this.counted && !this.equated.has(key);
+    if (counted) this.equated.add(key);
+    return this.conversion.equation(whole, ends, counted, place);
+  }
+
+  /** As formatText() of a Conversion. It is counted in settle(), since a cell may have the same text. */
+  formatText(whole, counted = true) {
+    if (!this.conversion.results) return [];
+    if (counted) this.give(whole, false);
+    return this.one(whole);
+  }
+
+  /** ``text`` is what a formula gives, or a part of it if not ``whole``. */
+  give(text, whole) {
+    this.given.set(text, whole || (this.given.get(text) ?? false));
   }
 
   result(whole) {
     const found = this.one(whole);
     return found.length ? applied(whole, found) : whole;
+  }
+
+  /** Whether Excel takes in a formula what ``text`` becomes. */
+  fits(text) {
+    return cpLength(this.result(text)) <= room(NAME, text);
   }
 
   /** ``whole`` is a text of the map. */
@@ -233,8 +289,15 @@ export class Workbook {
     return this.kept.size > before;
   }
 
-  /** Convert what looks for a text of the map. */
+  /** Convert what looks for a text of the map, and what formulas give. */
   settle() {
+    const { paragraphs } = this.conversion;
+    for (const [text, whole] of this.given) {
+      if (!this.fits(text)) continue;
+      this.one(text, this.counted);
+      if (whole) this.text(text);
+    }
+    this.conversion.paragraphs = paragraphs;
     this.lookup = new Map();
     for (const text of this.cells) {
       const low = lower(text);
@@ -296,33 +359,6 @@ function nameIn(texts, text) {
   if (text && texts.length < NAMED && !texts.includes(text)) texts.push(text);
 }
 
-function applied(whole, found) {
-  let out = "";
-  let at = 0;
-  for (const [start, end, written] of found) {
-    out += whole.slice(at, start) + written;
-    at = end;
-  }
-  return out + whole.slice(at);
-}
-
-/**
- * ``written`` for the units ``start`` to ``end`` of the joined texts of
- * ``items``: in the first text that has any of them.
- */
-function write(part, items, start, end, written) {
-  let at = 0;
-  for (const [text, node] of items) {
-    const a = Math.max(start - at, 0);
-    const b = Math.min(end - at, text.length);
-    if (a < b && node !== null) {
-      part.change(node, a, b, written, text.slice(a, b));
-      written = "";
-    }
-    at += text.length;
-  }
-}
-
 // --- formulas -----------------------------------------------------------------------------
 //
 // reader(book, part, text) gives what changes in the text of a formula, or of
@@ -361,10 +397,101 @@ function wordBefore(text, at) {
   return text.slice(start, at);
 }
 
-/** The texts in a formula, and in XLSX the columns in ``Table[Column]``. */
-function formula(book, part, text, openDocument = false) {
+/**
+ * The name of the function whose arguments begin at ``at``, in capitals: "" for
+ * a group in parentheses, and "?" for a name in other letters.
+ */
+function functionAt(text, at) {
+  while (at > 0 && " \t\r\n".includes(text[at - 1])) at -= 1;
+  const name = wordBefore(text, at);
+  const start = at - name.length;
+  if (start > 0) {
+    const unit = text.charCodeAt(start - 1);
+    if (isAlnum(text.slice(start - (unit >= 0xdc00 && unit < 0xe000 && start > 1 ? 2 : 1), start))) return "?";
+  }
+  return name.toUpperCase().replace(NEWER_RE, "");
+}
+
+/**
+ * Whether what the function ``name`` gives may be its argument of that number,
+ * or has it as a part; ``last`` is the number of the last one.
+ */
+function gives(name, number, last) {
+  if (PASSES.has(name)) return true;
+  if (name === "IF" || name === "CHOOSE" || name === "HYPERLINK") return number > 0;
+  if (name === "IFS") return number % 2 === 1;
+  return name === "SWITCH" && number > 1 && (number % 2 === 0 || number === last);
+}
+
+/**
+ * The texts that the formula of a cell gives (0.18.0), as [start, end, whole],
+ * where they are between their quotes; not ``whole``: a part of a text that is
+ * put together. See spreadsheets.py, _given. A place is the formula itself, an
+ * argument of a function, or a group in parentheses.
+ */
+function givenBy(text, openDocument) {
+  // last: [the number of the last argument], one list for all of them.
+  const placeOf = (name, number, outer, last) => ({ name, number, outer, last, compared: false, joined: false });
+  let place = placeOf("", 0, null, [0]);
+  const places = [place];
+  const found = [];
+  let array = false;
+  const marks = new RegExp(PLACES, "gu");
+  marks.lastIndex = BEGINNING_RE.exec(text)?.[0].length ?? 0;
+  for (let match = marks.exec(text); match !== null; match = marks.exec(text)) {
+    let at = marks.lastIndex;
+    const [mark] = match;
+    if (mark === "(") {
+      place = placeOf(functionAt(text, at - 1), 0, place, [0]);
+      places.push(place);
+    } else if (mark === ")") {
+      place = place.outer ?? place;
+    } else if (mark === "," || mark === ";") {
+      if (place.outer !== null && !array) {
+        const { name, outer, last } = place;
+        last[0] += 1;
+        place = placeOf(name, last[0], outer, last);
+        places.push(place);
+      }
+    } else if (mark === "{" || mark === "}") {
+      array = mark === "{";
+    } else if (mark === "&") {
+      place.joined = true;
+    } else if (mark === "[") {
+      at = openDocument ? reference(text, at) : namesIn(text, at)[1];
+    } else if (mark === '"' || mark === "'") {
+      const end = closed(text, at, mark);
+      if (end < 0) break;
+      if (mark === '"' && at < end && !array) found.push([at, end, place]);
+      at = end + 1;
+    } else {
+      place.compared = true;
+    }
+    marks.lastIndex = at;
+  }
+  for (const one of places) {
+    // Each is after the one that it is in.
+    const { name, number, outer, last } = one;
+    one.gives = !one.compared && (outer === null || (outer.gives && gives(name, number, last[0])));
+    one.joined ||= JOINS.has(name) || (outer?.joined ?? false);
+  }
+  return found.filter(([, , one]) => one.gives).map(([start, end, one]) => [start, end, !one.joined]);
+}
+
+/** Whether the format of TEXT has no word for a reader: dd.mm.yyyy. */
+function onlyCodes(text) {
+  const codes = /[0#]/u.test(text) ? CODES_RE : MORE_CODES_RE;
+  return (text.replace(BRACKETS_RE, "").match(WORDS_RE) ?? []).every((word) => codes.test(word.toLowerCase()));
+}
+
+/**
+ * The texts in a formula, and in XLSX the columns in ``Table[Column]``.
+ * ``given``: where those begin that the formula gives.
+ */
+function formula(book, part, text, openDocument = false, given = null) {
   const out = [];
   const calls = []; // the functions that are open: [name, place of the argument]
+  let array = false;
   const marks = new RegExp(FORMULA, "gu");
   for (;;) {
     const match = marks.exec(text);
@@ -372,24 +499,31 @@ function formula(book, part, text, openDocument = false) {
     let at = marks.lastIndex;
     const mark = match[0];
     if (mark === "(") {
-      calls.push([wordBefore(text, at - 1).toUpperCase(), 0]);
+      calls.push([functionAt(text, at - 1), 0]);
       // INDIRECT reads the name of a sheet or a range, and these stay.
       if (calls.at(-1)[0] === "INDIRECT" && book.moved) book.note("formula-text", part.sheet, "INDIRECT");
     } else if (mark === ")") {
       calls.pop();
+    } else if (mark === "{" || mark === "}") {
+      array = mark === "{";
     } else if (mark === "," || mark === ";") {
-      if (calls.length) calls.at(-1)[1] += 1;
+      if (calls.length && !array) calls.at(-1)[1] += 1;
     } else if (mark === "[") {
       at = openDocument ? reference(text, at) : columnsIn(book, part, text, at, out);
     } else {
       const end = closed(text, at, mark);
       if (end < 0) return out;
       const [call, place] = calls.at(-1) ?? ["", 0];
-      if (mark === '"' && !(call === "TEXT" && place === 1)) {
-        // Not the format of a number.
+      if (mark === '"') {
         const [inside, places] = insideOf(text, at, end, mark);
-        if (calls.slice(-3).some(([name]) => name === "INDIRECT") && book.taken.has(lower(inside))) {
+        if (call === "TEXT" && place === 1) {
+          // The format of a number.
+          if (!onlyCodes(inside) && book.one(inside).length) book.note("formula-text", part.sheet, inside);
+        } else if (calls.slice(-3).some(([name]) => name === "INDIRECT") && book.taken.has(lower(inside))) {
           if (book.one(inside).length) book.note("formula-text", part.sheet, inside);
+        } else if (given?.has(at)) {
+          if (!book.fits(inside)) book.note("kept-text", part.sheet, inside);
+          else for (const one of placed(book.one(inside), places, mark)) out.push(one);
         } else {
           for (const one of placed(book.lookedFor(part, inside, NAME), places, mark)) out.push(one);
         }
@@ -430,12 +564,8 @@ function tableBefore(text, at) {
   return at;
 }
 
-/**
- * The columns in the brackets of a table, which begin at ``at``:
- * ``Table1[Column]``, ``Table1[[#Headers],[One]:[Two]]``. Where they end.
- */
-function columnsIn(book, part, text, at, out) {
-  const columns = book.tables.get(lower(text.slice(tableBefore(text, at - 1), at - 1)));
+/** [found, end]: where the names are in the brackets that begin at ``at``, and where the brackets end. */
+function namesIn(text, at) {
   const found = [];
   if (text[at] === "[" || text[at] === " ") {
     while (at < text.length && text[at] !== "]") {
@@ -450,6 +580,16 @@ function columnsIn(book, part, text, at, out) {
     found.push([at, bracket(text, at)]);
     at = found[0][1];
   }
+  return [found, at + 1];
+}
+
+/**
+ * The columns in the brackets of a table, which begin at ``at``:
+ * ``Table1[Column]``, ``Table1[[#Headers],[One]:[Two]]``. Where they end.
+ */
+function columnsIn(book, part, text, at, out) {
+  const columns = book.tables.get(lower(text.slice(tableBefore(text, at - 1), at - 1)));
+  const [found, ending] = namesIn(text, at);
   for (const [start, end] of columns?.size ? found : []) {
     const places = [];
     let column = "";
@@ -460,7 +600,7 @@ function columnsIn(book, part, text, at, out) {
     }
     if (columns.has(lower(column))) for (const one of placed(book.one(column), [...places, end])) out.push(one);
   }
-  return at + 1;
+  return ending;
 }
 
 const openFormula = (book, part, text) => formula(book, part, text, true);
@@ -543,8 +683,6 @@ function string(part) {
   return endString;
 }
 
-const joined = (items) => items.map(([text]) => text).join("");
-
 function endString(part) {
   part.sheet.book.text(joined(part.blocks.at(-1).main));
   endBlock(part);
@@ -588,19 +726,37 @@ function formulaText(part, name) {
   return endFormula;
 }
 
-/** The texts of the block that ends, which is not converted yet. */
-function taken(part) {
-  const block = part.blocks.pop();
-  part.mode = block.mode;
-  return block.main;
-}
-
 const looks = (text) => text.includes('"') || text.toUpperCase().includes("INDIRECT");
 
 function endFormula(part) {
   const items = taken(part);
   const text = joined(items);
   if (looks(text) || text.includes("[")) later(part, formula, items);
+}
+
+/** The formula of a cell, or of the cells of a column. */
+function cellFormula(part, name) {
+  formulaText(part, name);
+  return endCellFormula;
+}
+
+function endCellFormula(part) {
+  const items = taken(part);
+  const text = joined(items);
+  if (looks(text) || text.includes("[")) giving(part, text, items);
+}
+
+/** Put by ``text``, the formula of a cell, and note what it gives. */
+function giving(part, text, items, openDocument = false) {
+  const { book } = part.sheet;
+  const given = new Set();
+  if (book.conversion.results && text.includes('"')) {
+    for (const [at, end, whole] of givenBy(text, openDocument)) {
+      book.give(insideOf(text, at, end, '"')[0], whole);
+      given.add(at);
+    }
+  }
+  later(part, (...all) => formula(...all, openDocument, given), items);
 }
 
 const VALIDATION = { promptTitle: TITLE, errorTitle: TITLE, prompt: NAME, error: NAME };
@@ -901,10 +1057,11 @@ const XLSX = new Map([
   ["x:rPh", phonetic],
   ["x:c", cell],
   ["x:v", cellValue],
-  ["x:f", formulaText],
+  ["x:f", cellFormula],
   ["x:formula", formulaText],
-  ["x:calculatedColumnFormula", formulaText],
-  ["x:totalsRowFormula", formulaText],
+  ["x:calculatedColumnFormula", cellFormula],
+  ["x:totalsRowFormula", cellFormula],
+  ["x:numFmt", numberFormat],
   ["x:dataValidation", validation],
   ["x14:dataValidation", validation],
   ["x:formula1", validationText],
@@ -965,7 +1122,7 @@ function odsCell(part, name, start, end) {
       kind = part.text.slice(a, b);
     } else if (attribute === "table:formula" && a < b) {
       sheet.book.formulas += 1;
-      openLater(part, a, b);
+      openLater(part, a, b, true);
     } else if (attribute === "office:string-value" && a < b) {
       mapValue(part, a, b);
     }
@@ -986,16 +1143,43 @@ function mapValue(part, a, b) {
   part.convert([value]);
 }
 
-function openLater(part, a, b) {
+function openLater(part, a, b, ofCell = false) {
   const value = part.item(a, b);
-  if (looks(value[0])) later(part, openFormula, [value]);
+  if (!looks(value[0])) return;
+  if (ofCell) giving(part, value[0], [value], true);
+  else later(part, openFormula, [value]);
 }
 
-function odsParagraph(part) {
+/** number:text: a text in the format of a number or a date (0.18.0). */
+function odsFormat(part) {
+  textBlock(part);
+  return endOdsFormat;
+}
+
+function endOdsFormat(part) {
+  const items = taken(part);
+  for (const [start, end, written] of part.conversion.formatText(joined(items))) write(part, items, start, end, written);
+}
+
+const END_RE = /^<\/([^ \t\r\n>]+)[ \t\r\n]*>[ \t\r\n]*$/u;
+
+/**
+ * The line break between two paragraphs of a cell, of which the second begins
+ * with the tag text[start:end]: the end tag of the first and that tag; or null
+ * (Python's _two_paragraphs).
+ */
+function twoParagraphs(part, start, end) {
+  const { text } = part;
+  const at = part.at ? text.lastIndexOf("<", part.at - 1) : -1;
+  const name = at < 0 ? undefined : END_RE.exec(text.slice(at, start))?.[1];
+  return name === undefined || nameAt(text, start + 1) !== name || text[end - 2] === "/" ? null : breakNode(at, end);
+}
+
+function odsParagraph(part, name, start, end) {
   if (!CELLS.has(part.parents.at(-1))) return odfParagraph(part);
   if (part.hidden || (part.sheet.cell !== null && part.sheet.cell !== "string")) return null;
   const block = part.blocks.at(-1);
-  if (block.main.length) block.main.push(["\n", null]);
+  if (block.main.length) block.main.push(["\n", part.conversion.mends ? twoParagraphs(part, start, end) : null]);
   part.mode = IN_TEXT;
   part.strips = KEEPS;
   return endText;
@@ -1078,6 +1262,7 @@ const ODS = new Map([
   ["table:error-message", odsValues("table:title")],
   ["table:filter-condition", odsFilter],
   ["table:filter-set-item", odsFilter],
+  ["number:text", odsFormat],
   ["style:map", odsCondition("style:condition")],
   ["calcext:condition", odsCondition("calcext:value")],
   ["table:data-pilot-field", odsValues("table:source-field-name", "table:selected-page", "tableooo:display-name")],

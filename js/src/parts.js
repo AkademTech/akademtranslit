@@ -7,7 +7,7 @@
 
 import { convertText, steps } from "./convert.js";
 import { DocumentError } from "./archive.js";
-import { confidence, toCyrillicNotes } from "./detailed.js";
+import { CODE_OR_ABBREVIATION, NAME_WITH_TS, confidence, toCyrillicNotes } from "./detailed.js";
 import {
   CDATA,
   EMPTY,
@@ -21,11 +21,13 @@ import {
 } from "./markup.js";
 import { CYRILLIC_WORD, LATIN_1995_WORD, LATIN_2026_WORD, O_FORM_WORD, mapWord, wordClass } from "./rules.js";
 import { foldHomoglyphs } from "./scripts.js";
-import { CYRILLIC, LATIN_1995, LATIN_2026, SCRIPTS } from "./tables.js";
+import { CYRILLIC, HOMOGLYPHS, LATIN_1995, LATIN_2026, SCRIPTS } from "./tables.js";
 import { LETTER, cpLength } from "./unicode.js";
 
 export const LETTER_RE = new RegExp(LETTER, "u");
+const SIGNS_AFTER_RE = new RegExp(`(?:(?!${LETTER})[^])*$`, "u"); // what a record has after its word
 const ASCII_RE = /^[\x00-\x7F]*$/u;
+const composed = (text) => text.normalize("NFC");
 
 // --- names ------------------------------------------------------------------------------
 
@@ -84,6 +86,7 @@ const KNOWN = new Map([
   [`${OASIS}style:1.0`, "style"],
   [`${OASIS}form:1.0`, "form"],
   [`${OASIS}meta:1.0`, "meta"],
+  [`${OASIS}datastyle:1.0`, "number"],
   [`${OASIS}manifest:1.0`, "manifest"],
   ["urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0", "calcext"],
   ["http://openoffice.org/2009/table", "tableooo"],
@@ -101,6 +104,55 @@ const KEPT_FIELDS = new Set(
     "USERNAME USERINITIALS USERADDRESS FILENAME TEMPLATE MERGEFIELD"
   ).split(" "),
 );
+
+// --- the words of a formula (0.18.0) --------------------------------------------------------
+
+// Where in a formula a text is: in an index or an exponent, in the name of a function.
+export const INDEX = 1;
+export const NAME = 2;
+
+const FUNCTIONS =
+  "sin cos tan tg ctg cot ctn sec csc cosec sinh cosh tanh coth sech csch cth " +
+  "arcsin arccos arctan arctg arcctg arccot arcsec arccsc arcctn asin acos atan actg arsh arch arth arcth arsinh arcosh " +
+  "artanh lim limsup liminf sup inf max min argmax argmin log exp mod div gcd lcm det dim ker deg rank diag grad rot curl " +
+  "sgn sign abs arg erf erfc cov var corr proj span const";
+const FUNCTION_RE = new RegExp(`^(?:${FUNCTIONS.replaceAll(" ", "|")})(?:d?[xyzt])*$`, "u");
+const CYRILLIC_LETTERS_RE = /[\u0400-\u0481\u048a-\u052f]/gu;
+// A letter of the Latin alphabets, in lower case; sh and ch are one, as ш and ч are.
+const LATIN_LETTERS_RE = /[sc]h|[a-z\u00df-\u00f6\u00f8-\u024f]/gu;
+const LATIN_VOWEL_RE = /[aeiou\u00f6]/u;
+const PRODUCT_RE = /^(?:[b-df-hj-np-tv-z]{2}[aeiou]|[aeiou][b-df-hj-np-tv-z]h)$/u;
+const CAPITALS = HOMOGLYPHS.map(([, letter]) => letter).filter((letter) => letter !== letter.toLowerCase()).join("");
+const POINTS_RE = new RegExp(`^(?:[A-FK-T]{3,4}|[${CAPITALS}]{3,4})$`, "u");
+// The small letters that a Latin one looks like: ас may be a·c, typed with a Cyrillic keyboard.
+const ALIKE = new Set(HOMOGLYPHS.map(([, letter]) => letter).filter((letter) => letter === letter.toLowerCase()));
+// Two letters with nothing between them, no index as in б₁в.
+const CYRILLIC_PAIR_RE = /[\u0400-\u0481\u048a-\u052f]{2}/u;
+const SPACE_RE = /^[ \t\r\n\u00a0\u2000-\u200a\u202f\u205f\u3000]$/u;
+
+/**
+ * Whether ``text``, letters that stand together in a formula, is a word to
+ * convert; ``apart``: a space is on both sides of it (Python's _is_formula_word).
+ */
+export function isFormulaWord(text, place, target, apart = false) {
+  const word = composed(text);
+  const lower = word.toLowerCase();
+  const letters = lower.match(CYRILLIC_LETTERS_RE) ?? [];
+  const cyrillic = letters.length;
+  const latin = lower.match(LATIN_LETTERS_RE)?.length ?? 0;
+  if (!latin && word === lower && CYRILLIC_PAIR_RE.test(word) && !letters.every((letter) => ALIKE.has(letter))) return true;
+  if (word === "va") return apart && !place;
+  if (cyrillic + latin < (place & INDEX ? 4 : 3) || POINTS_RE.test(word)) return false;
+  if (cyrillic) return !latin || target !== CYRILLIC;
+  const rest = (one) => one.replace(/^./su, "");
+  return !(
+    place & NAME ||
+    FUNCTION_RE.test(lower) ||
+    !LATIN_VOWEL_RE.test(lower) ||
+    (rest(word) !== rest(lower) && word !== word.toUpperCase()) ||
+    PRODUCT_RE.test(lower)
+  );
+}
 
 // --- one paragraph ----------------------------------------------------------------------
 
@@ -122,8 +174,6 @@ const EITHER = [LATIN_1995, LATIN_2026];
 // as it is: NFC takes quadratic time to put them in order.
 const MOST_MARKS = 100;
 const MARKS_RE = new RegExp(`\\p{M}{${MOST_MARKS + 1}}`, "u");
-
-const composed = (text) => text.normalize("NFC");
 
 /** ``func`` of a text with what it gave for each text kept: the words of a document come again. */
 function remembered(func) {
@@ -151,6 +201,9 @@ export class Rewriting {
     this.script = null; // the script that a language tag of Uzbek gets; null: the tags stay
     this.deleted = true; // whether a text that is marked as deleted is read
     this.collects = false; // whether the texts are kept, in Part.texts
+    this.mends = false; // whether a text is mended first (0.18.0): then changes() is given what Part.mending() says too
+    // Whether the texts that the formulas of a workbook give, and those in the formats of numbers, are read too (0.18.0).
+    this.results = false;
     this.paragraphs = 0;
     this.words = 0;
     this.changed = 0;
@@ -162,6 +215,19 @@ export class Rewriting {
    * counts of the report.
    */
   changes() {
+    return [];
+  }
+
+  /** changes() of a text of a formula (m:oMath; 0.18.0), at ``place`` in it: 0, or INDEX and NAME. */
+  equation() {
+    return [];
+  }
+
+  /**
+   * changes() of ``whole``, a text in the format of a number (0" сўм"; 0.18.0).
+   * It is no paragraph, and is counted once.
+   */
+  formatText() {
     return [];
   }
 
@@ -237,11 +303,20 @@ export class Rewriting {
   }
 }
 
-/** The arguments of one convertDocument(), read (readArguments), and its counts. */
+/**
+ * The arguments of one convertDocument(), read (readArguments), and its counts.
+ * ``mending``: the module mend.js, loaded only for a document that is mended, or null.
+ */
 export class Conversion extends Rewriting {
-  constructor(read) {
+  constructor(read, mending = null) {
     super();
     const { source, target, table, fold } = read;
+    this.mending = mending;
+    this.mends = mending !== null;
+    this.results = true;
+    this.formats = new Set(); // the texts of formats that are counted
+    this.mended = 0;
+    this.tallies = new Map(); // a text that was mended -> [words that changed, places mended], as counted
     this.read = read;
     this.source = source;
     this.fold = fold;
@@ -254,8 +329,70 @@ export class Conversion extends Rewriting {
     this.ambiguous = new Map();
   }
 
-  /** What converting ``whole`` changes in it: see Rewriting. */
-  changes(whole, ends, counted = true) {
+  /**
+   * What converting ``whole`` changes in it: see Rewriting. With ``mends`` it is
+   * mended first; ``shown`` and ``fixed`` are what Part.mending() says.
+   */
+  changes(whole, ends, counted = true, shown = whole, fixed = []) {
+    const edits = this.mends ? this.edits(shown, ends, fixed) : [];
+    if (!edits.length) return this.converted(whole, ends, counted);
+    const steps = this.mending.byCharacter(whole, edits);
+    const mended = this.mending.applied(whole, steps);
+    if (MARKS_RE.test(mended)) return [];
+    let shift = 0;
+    let n = 0;
+    const places = ends.map((end) => {
+      for (; n < steps.length && steps[n][0] < end; n++) shift += 1 - steps[n][2].length;
+      return end - shift;
+    }); // the ends of the pieces in the text that is mended
+    const { changed } = this;
+    const found = this.converted(mended, places, counted);
+    if (counted) {
+      this.mended += edits.length;
+      this.tallies.set(whole, [this.changed - changed, edits.length]);
+    }
+    return this.mending.composed(steps, found);
+  }
+
+  /** What mending changes in a text, but nothing of the pieces ``fixed`` (Python's edits). */
+  edits(shown, ends, fixed) {
+    const out = this.mending.changesOf(shown, undefined, "convertDocument", this.read.settings);
+    let n = 0;
+    return out.filter(([start, end]) => {
+      while (n < fixed.length && ends[fixed[n]] <= start) n += 1;
+      return n === fixed.length || (fixed[n] ? ends[fixed[n] - 1] : 0) >= end;
+    });
+  }
+
+  uncount(whole, found) {
+    const tally = this.tallies.get(whole);
+    if (tally === undefined) {
+      super.uncount(whole, found);
+      return;
+    }
+    this.changed -= tally[0];
+    this.mended -= tally[1];
+  }
+
+  /**
+   * What changes in ``whole``, a text of a formula: only its words, see
+   * isFormulaWord(). It is not mended, no hyphen is written in a date, which
+   * would be a minus, and it is not counted as a paragraph.
+   */
+  equation(whole, ends, counted, place) {
+    return this.converted(whole, ends, counted, place);
+  }
+
+  formatText(whole, counted = true) {
+    const { paragraphs } = this;
+    const found = this.changes(whole, [whole.length], counted && !this.formats.has(whole));
+    if (counted) this.formats.add(whole);
+    this.paragraphs = paragraphs;
+    return found;
+  }
+
+  /** changes() of a text as it is, with nothing to mend. ``place``: where in a formula it is, or null. */
+  converted(whole, ends, counted, place = null) {
     if (ASCII_RE.test(whole)) {
       if (!LETTER_RE.test(whole)) return [];
     } else if (MARKS_RE.test(whole) || (!LETTER_RE.test(whole) && composed(whole) === whole)) {
@@ -265,6 +402,7 @@ export class Conversion extends Rewriting {
     const records = [];
     convertText(whole, source, target, settings, table, true, {
       ...this.read,
+      ...(place === null ? {} : { dates: false }),
       records,
       transforms: this.transforms,
       cyrillicNotes: this.notes,
@@ -272,12 +410,27 @@ export class Conversion extends Rewriting {
     const out = [];
     let words = 0;
     let piece = 0;
-    for (const [start, end, result, reasons] of records) {
-      const text = whole.slice(start, end);
+    for (const [start, end, output, reasons] of records) {
+      let text = whole.slice(start, end);
+      let result = output;
+      const shown = text;
+      if (reasons.has(CODE_OR_ABBREVIATION) || reasons.has(NAME_WITH_TS)) {
+        // SH-200 is one record, but a word and its signs in the document: these
+        // are left as they are, each in its own run (0.18.0).
+        const signs = SIGNS_AFTER_RE.exec(text)[0];
+        if (signs && signs.length < text.length && result.endsWith(signs)) {
+          text = text.slice(0, -signs.length);
+          result = result.slice(0, -signs.length);
+        }
+      }
+      if (place !== null) {
+        const apart = start > 0 && SPACE_RE.test(whole[start - 1]) && end < whole.length && SPACE_RE.test(whole[end]);
+        if (!isFormulaWord(text, place, target, apart)) continue;
+      }
       if (counted && LETTER_RE.test(text)) {
         words += 1;
         if (result !== text) this.changed += 1;
-        if (confidence(reasons) === "ambiguous") this.ambiguous.set(text, (this.ambiguous.get(text) ?? 0) + 1);
+        if (confidence(reasons) === "ambiguous") this.ambiguous.set(shown, (this.ambiguous.get(shown) ?? 0) + 1);
       }
       if (result === text) continue;
       if (result.length === text.length && !LETTER_RE.test(text)) {
@@ -289,7 +442,7 @@ export class Conversion extends Rewriting {
       piece = this.put(out, ends, piece, start, text, result);
     }
     this.words += words;
-    if (words > 0) this.paragraphs += 1;
+    if (words > 0 && place === null) this.paragraphs += 1;
     return out;
   }
 
@@ -322,6 +475,13 @@ const INSTRUCTION = "instruction";
 export const AS_IS = 0;
 export const AS_TEXT = 1;
 export const AS_VALUE = 2;
+// A line break that may be taken away with the hyphen before it (0.18.0): it is one
+// character of the text, and the whole element in the file.
+const BREAK = 7;
+
+/** The node of the line break text[start:end]; and whether a node, or null, is one. */
+export const breakNode = (start, end) => ({ at: start, places: [0, end - start], form: BREAK, strips: KEEPS, size: 1 });
+export const isBreak = (node) => node !== null && node.form === BREAK;
 
 // What a program does with a space at the edge of a text: keeps it; or drops it, and
 // a new one is written as a no-break space (Word). A greater number: drops it, and
@@ -334,8 +494,10 @@ const STRIPS = 1;
  * The texts of a paragraph, or of anything else converted on its own, as
  * [text, node]: node says where the text is (see Part.change), or is null for
  * what stands for a tab, a break or an object. ``mode``: what was read before it.
+ * ``place``: of a text of a formula, where in it; there, ``run`` and ``last`` are
+ * the m:rPr of the run now read, and of the last one with a text.
  */
-export const makeBlock = (mode) => ({ main: [], deleted: [], removed: 0, mode });
+export const makeBlock = (mode, place = null) => ({ main: [], deleted: [], removed: 0, mode, place, run: "", last: "" });
 
 /**
  * One XML part: read() goes over it once, and leaves in ``changes`` and
@@ -369,6 +531,7 @@ export class Part {
     this.declared = false; // whether a <!DOCTYPE is passed over
     this.strict = false; // whether the attributes of every tag are read
     this.changes = [];
+    this.breaks = new Set(); // where the line breaks that are taken away begin
     this.tags = [];
     this.texts = [];
     this.found = new Map();
@@ -444,20 +607,20 @@ export class Part {
     if (this.mode === DELETED) {
       block.deleted.push(item);
     } else {
-      this.convert(block.deleted, true);
+      this.convert(block.deleted, true, block.place);
       block.main.push(item);
     }
   }
 
-  /** An element that stands for ``text`` between two texts. */
-  gap(text) {
+  /** An element that stands for ``text`` between two texts. ``node``: of a line break that may be taken away. */
+  gap(text, node = null) {
     const block = this.blocks.at(-1);
     if (block === undefined) return;
     if (block.removed) {
-      block.deleted.push([text, null]);
+      block.deleted.push([text, node]);
     } else {
-      this.convert(block.deleted, true);
-      block.main.push([text, null]);
+      this.convert(block.deleted, true, block.place);
+      block.main.push([text, node]);
     }
   }
 
@@ -473,7 +636,7 @@ export class Part {
   }
 
   /** Convert the texts of ``items`` together, and empty it. ``deleted``: they are marked as deleted. */
-  convert(items, deleted = false) {
+  convert(items, deleted = false, place = null) {
     if (!items.length) return;
     if (deleted && !this.conversion.deleted) {
       items.length = 0;
@@ -489,8 +652,17 @@ export class Part {
     }
     let piece = 0;
     const counted = !this.versions.length || this.isFirst(whole);
-    if (counted && this.conversion.collects) this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
-    for (const [start, end, written] of this.conversion.changes(whole, ends, counted)) {
+    if (counted && this.conversion.collects && place === null) {
+      this.collect(items.find(([, node]) => node !== null)?.[1].at ?? 0, whole);
+    }
+    let found;
+    if (place === null) {
+      const more = this.conversion.mends ? this.mending(items, whole) : [];
+      found = this.conversion.changes(whole, ends, counted, ...more);
+    } else {
+      found = this.conversion.equation(whole, ends, counted, place);
+    }
+    for (const [start, end, written] of found) {
       while (ends[piece] <= start) piece += 1;
       const [text, node] = items[piece];
       if (node !== null) {
@@ -499,6 +671,23 @@ export class Part {
       }
     }
     items.length = 0;
+  }
+
+  /**
+   * [shown, fixed]: what is to be known to mend ``whole``, the joined texts of
+   * ``items`` (0.18.0): the text as its reader sees it, as long as ``whole``, and
+   * the numbers of the items that have to stay.
+   */
+  mending(items, whole) {
+    const fixed = [];
+    items.forEach(([, node], n) => {
+      if (node === null) fixed.push(n);
+    });
+    return [this.shown(items, whole), fixed];
+  }
+
+  shown(items, whole) {
+    return whole;
   }
 
   /** Keep ``whole``, a text that begins at ``at``, if it has a word. */
@@ -523,6 +712,10 @@ export class Part {
 
   /** ``written`` for ``old``, the units ``start`` to ``end`` of a text. */
   change({ at, places, form, strips, size }, start, end, written, old) {
+    if (form === BREAK) {
+      this.lineBreak(at, at + places[1], written);
+      return;
+    }
     if (strips > STRIPS) {
       const first = start === 0 && written.startsWith(" ") && !old.startsWith(" ");
       const lost = first || (end === size && written.endsWith(" ") && !old.endsWith(" "));
@@ -537,6 +730,13 @@ export class Part {
     }
     if (places !== null) [start, end] = [places[start], places[end]];
     this.changes.push([at + start, at + end, this.written(written, form)]);
+  }
+
+  /** ``written`` for the line break text[start:end]: with none it is taken away; else it stays. */
+  lineBreak(start, end, written) {
+    if (written) return;
+    this.changes.push([start, end, ""]);
+    this.breaks.add(start);
   }
 
   /**
@@ -572,7 +772,10 @@ export class Part {
   result() {
     const out = [];
     let at = 0;
+    let gone = 0;
     for (const [start, end, written] of [...this.changes, ...this.tags].sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+      if (start < gone) continue; // the language of a line break that is taken away
+      if (this.breaks.has(start)) gone = end;
       if (!(Number.isInteger(start) && Number.isInteger(end) && at <= start && start <= end)) {
         throw new DocumentError("damaged", `two changes over one another at ${start}`);
       }
@@ -610,8 +813,8 @@ export function textBlock(part) {
 export function endBlock(part) {
   const block = part.blocks.pop();
   part.mode = block.mode;
-  part.convert(block.deleted, true);
-  part.convert(block.main);
+  part.convert(block.deleted, true, block.place);
+  part.convert(block.main, false, block.place);
 }
 
 function runText(part, name, start, end) {
@@ -632,6 +835,70 @@ export function endText(part) {
 const gap = (text) => (part) => {
   part.gap(text);
 };
+
+/**
+ * A line break: it goes, all of its element, when a word that it divides is
+ * mended (0.18.0). The end of a page or of a column stays.
+ */
+function lineBreak(part, name, start, end) {
+  const kind = part.conversion.mends ? part.attribute("w:type", start, end) : "page";
+  if (kind === "page" || kind === "column") {
+    part.gap("\n");
+    return null;
+  }
+  const node = breakNode(start, end);
+  part.gap("\n", node);
+  return () => {
+    node.places[1] = part.at - start;
+  };
+}
+
+/** A formula: an object in its paragraph, and a text of its own (0.18.0). */
+function equation(part) {
+  part.gap(" ");
+  part.blocks.push(makeBlock(part.mode, 0));
+  part.mode = null;
+  return endBlock;
+}
+
+const OBJECT_MARK = "\u{FFFC}";
+
+/** A part of a formula with a text of its own: a base, an index, a numerator (Python's _argument). */
+function argument(part, name) {
+  const outer = part.blocks.at(-1)?.place ?? null;
+  if (outer === null) return null;
+  let place = outer;
+  if (name === "m:sub" || name === "m:sup") place = INDEX;
+  else if (name === "m:fName") place |= NAME;
+  else if (name !== "m:e") place &= INDEX;
+  part.gap(OBJECT_MARK);
+  part.blocks.push(makeBlock(null, place));
+  return endBlock;
+}
+
+function equationRun(part) {
+  if (part.blocks.length) part.blocks.at(-1).run = "";
+}
+
+/** The properties of a run of a formula: whether it is a variable or a text. */
+const equationStyle = (part, name, start) => () => {
+  if (part.blocks.length) part.blocks.at(-1).run = part.text.slice(start, part.at);
+};
+
+function equationText(part) {
+  const block = part.blocks.at(-1);
+  if (block === undefined || block.place === null) return null;
+  if (part.hidden) {
+    part.gap(" ");
+    return null;
+  }
+  // A variable beside a word is not a letter of it.
+  if (block.run !== block.last && (block.main.length || block.deleted.length)) part.gap(OBJECT_MARK);
+  block.last = block.run;
+  part.mode = block.removed ? DELETED : IN_TEXT;
+  part.strips = KEEPS;
+  return endText;
+}
 
 /** w:tab is a tab in a run, and the place of a tab stop in w:tabs. */
 function runTab(part) {
@@ -743,6 +1010,77 @@ function endNumbers(part) {
 
 const chartText = (part) => (part.numbers ? null : textBlock(part));
 
+/** ``whole`` with the changes ``found`` made. */
+export function applied(whole, found) {
+  let out = "";
+  let at = 0;
+  for (const [start, end, written] of found) {
+    out += whole.slice(at, start) + written;
+    at = end;
+  }
+  return out + whole.slice(at);
+}
+
+/**
+ * ``written`` for the units ``start`` to ``end`` of the joined texts of
+ * ``items``: in the first text that has any of them.
+ */
+export function write(part, items, start, end, written) {
+  let at = 0;
+  for (const [text, node] of items) {
+    const a = Math.max(start - at, 0);
+    const b = Math.min(end - at, text.length);
+    if (a < b && node !== null) {
+      part.change(node, a, b, written, text.slice(a, b));
+      written = "";
+    }
+    at += text.length;
+  }
+}
+
+/** The texts of the block that ends, which is not converted yet. */
+export function taken(part) {
+  const block = part.blocks.pop();
+  part.mode = block.mode;
+  return block.main;
+}
+
+export const joined = (items) => items.map(([text]) => text).join("");
+
+// In the format of a number: a character after one of these three is not a code
+// (after _ it is only a width, after * it fills the cell); then the codes in
+// brackets, and a text in quotes.
+const FORMAT_RE = /[\\_*].|\[[^[\]]*\]|"([^"]*)"/gsu;
+// The most characters Excel takes in one.
+const LONGEST_FORMAT = 255;
+
+/**
+ * Convert the texts in quotes of the format of a number (0.18.0): #,##0" сўм".
+ * No other letter is one of a text for sure: д may be the code of a day.
+ */
+function formatCode(part, items) {
+  const code = joined(items);
+  const texts = [...code.matchAll(FORMAT_RE)].filter((match) => match[1]);
+  const change = (counted) =>
+    texts.flatMap(({ index, 1: text }) =>
+      part.conversion.formatText(text, counted).map(([a, b, written]) => [index + 1 + a, index + 1 + b, written]),
+    );
+  if (cpLength(applied(code, change(false))) > Math.max(LONGEST_FORMAT, cpLength(code))) return;
+  for (const [start, end, written] of change(true)) write(part, items, start, end, written);
+}
+
+export function numberFormat(part, name, start, end) {
+  for (const [attribute, a, b] of attributes(part.text, start, end)) {
+    if (attribute === "formatCode" && a < b) formatCode(part, [part.item(a, b)]);
+  }
+}
+
+/** The format of the numbers of a chart, as an element. */
+function formatElement(part) {
+  textBlock(part);
+  return (ending) => formatCode(ending, taken(ending));
+}
+
 /** The alternative text of a picture or a shape. */
 export function described(part, name, start, end) {
   for (const [attribute, a, b] of attributes(part.text, start, end)) {
@@ -782,15 +1120,26 @@ export const OOXML = new Map(
     "w:delText": runText,
     "w:tab": runTab,
     "w:ptab": gap("\t"),
-    "w:br": gap("\n"),
-    "w:cr": gap("\n"),
-    "a:br": gap("\n"),
+    "w:br": lineBreak,
+    "w:cr": lineBreak,
+    "a:br": lineBreak,
     "w:noBreakHyphen": gap("-"),
     "w:sym": object,
     "w:drawing": object,
     "w:pict": object,
     "w:object": object,
-    "m:oMath": object,
+    "m:oMath": equation,
+    "m:e": argument,
+    "m:num": argument,
+    "m:den": argument,
+    "m:sub": argument,
+    "m:sup": argument,
+    "m:deg": argument,
+    "m:lim": argument,
+    "m:fName": argument,
+    "m:r": equationRun,
+    "m:rPr": equationStyle,
+    "m:t": equationText,
     "w:footnoteReference": object,
     "w:endnoteReference": object,
     "w:commentReference": object,
@@ -815,6 +1164,10 @@ export const OOXML = new Map(
     "c:numCache": numbers,
     "c:numLit": numbers,
     "cx:numDim": numbers,
+    "c:formatCode": formatElement,
+    "c:numFmt": numberFormat,
+    "cx:numFmt": numberFormat,
+    "cx:lvl": numberFormat,
     "wp:docPr": described,
     "pic:cNvPr": described,
     "p:cNvPr": described,
@@ -941,7 +1294,7 @@ export const ODF = new Map([
     "meta:keyword",
   ].map((name) => [name, textBlock]),
   ["text:tab", odfGap("\t")],
-  ["text:line-break", odfGap("\n")],
+  ["text:line-break", (part, ...tag) => (part.mode === null ? null : lineBreak(part, ...tag))],
   ["text:s", odfGap(" ")],
   ["style:text-properties", odfLanguage],
   ...ODF_FIELDS.map((name) => [`text:${name}`, odfObject]),

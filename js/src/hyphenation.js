@@ -19,7 +19,7 @@ import { isCombining, readOptions, requireArgument, requireString, W_BODY } from
 
 const SOFT_HYPHEN = "\u00ad";
 
-const VOWELS = new Set(["a", "e", "i", "o", "u", "o\u02bb"]);
+export const VOWELS = new Set(["a", "e", "i", "o", "u", "o\u02bb"]);
 const LETTERS_1995 = new Set([...LATIN_1995_ALPHABET, TUTUQ]);
 const LETTERS_2026 = new Set([...LATIN_2026_ALPHABET, TUTUQ]);
 const LETTERS_CYRILLIC = new Set(CYRILLIC_ALPHABET);
@@ -98,7 +98,7 @@ function soundsOf(word, kind) {
 }
 
 /** A syllable may begin with these two consonants (Python's may_open). */
-function mayOpen(first, second) {
+export function mayOpen(first, second) {
   if (second === "r" || second === "l") return STOPS.has(first);
   if (second === "y" || second === "v" || (first === "n" && second === "g")) return true;
   if (HISSING.has(first)) return !NOT_AFTER_S.has(second);
@@ -130,7 +130,7 @@ function cutOf(middle, vowel, certain, suffix) {
 }
 
 /** The places in ``word`` between its syllables, null where there is no answer, and its sounds. */
-function cuts(word, kind, certain) {
+export function cuts(word, kind, certain) {
   const sounds = soundsOf(word, kind);
   if (sounds === null) return [null, null];
   const out = [];

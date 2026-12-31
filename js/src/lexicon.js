@@ -27,7 +27,7 @@
 import { Lexicon } from "./rules.js";
 import { KNOWN_NAMES } from "./tables.js";
 
-/** The table made from lex.uz, the medical stems, the review, the loanwords and the terms (1960 stems). */
+/** The table made from lex.uz, the medical stems, the review, the loanwords and the terms (2011 stems). */
 export const lexicon = new Lexicon(
   `\
 abduksiya абдукция
@@ -93,6 +93,7 @@ aldosteron альдостерон
 alfa+ альфа
 alginat альгинат
 algologiya альгология
+alkalos+ алкалоз
 alkogol алкоголь алкогол
 alkogolnogo алкогольного
 almanax альманах
@@ -134,6 +135,7 @@ appersepsiya апперцепция
 artel+ артель артел
 artikl артикль артикл
 artralgiya артралгия
+artros+ артроз
 aryergard арьергард
 aryerssena арьерсцена
 asfalt асфальт
@@ -141,12 +143,15 @@ asfaltbeton асфальтбетон
 asfaltit асфальтит
 asfaltlangan асфальтланган
 asfaltobeton асфальтобетон
+askaridos+ аскаридоз
 assit асцит
 asyenda асьенда
 asyento асьенто
 atelye ателье
+ateroskleros+ атеросклероз
 atsetilsellyuloza ацетилцеллюлоза
 atsga атсга
+atsidos+ ацидоз
 atslar атслар
 atsning атснинг
 attraksion аттракцион
@@ -166,6 +171,7 @@ aviaeskadrilya авиаэскадрилья
 aviamodel авиамодель авиамодел
 avianoses авианосец
 aviasyomka авиасъёмка
+avitaminos+ авитаминоз
 avtombil автомбиль автомбил
 avtomobil автомобиль автомобил
 avtomobilnogo автомобильного
@@ -183,6 +189,7 @@ barelyef барельеф
 barofunksiya барофункция
 barrel баррель баррел
 baryer барьер
+basa+ база
 batalon батальон
 batalyon батальон
 batsitratsin бацитрацин
@@ -221,6 +228,7 @@ brilyant брильянт
 brometil бромэтил
 broneavtomobil бронеавтомобиль бронеавтомобил
 bronenoses броненосец
+brutsellos+ бруцеллоз
 bryussel брюссель брюссел
 bset бсэт
 btst бтст
@@ -264,6 +272,7 @@ deltaplan дельтаплан
 demensiya деменция
 deposit депозит
 dermatomiosit дерматомиозит
+dermatos+ дерматоз
 desinfeksi дезинфекци
 desinfektsi дезинфекци
 deskripsiya дескрипция
@@ -283,6 +292,7 @@ dezinfeksiyalanad дезинфекцияланад
 dezinfeksiyalangan дезинфекцияланган
 dezinfeksiyalov дезинфекциялов
 dezinseksiya дезинсекция
+dezoksiribosa дезоксирибоза
 diafilm диафильм
 diagnos+ диагноз
 dibrometil дибромэтил
@@ -335,6 +345,7 @@ doljnost должность должност
 dopolnitelno дополнительно
 dopolnitelnogo дополнительного
 dopuskayetsya допускается
+dosa+ доза
 doshkolnogo дошкольного
 dosimetr дозиметр
 dosye досье
@@ -389,6 +400,7 @@ emulsion эмульсион
 emulsiya эмульсия
 endarterektomiya эндартерэктомия
 endoftalm эндофтальм
+endometrios+ эндометриоз
 endshpil эндшпиль эндшпил
 ensefalit энцефалит
 ensefalografiya энцефалография
@@ -425,6 +437,7 @@ falsifikatsiya фальсификация
 falsovka фальцовка
 falstart фальстарт
 fantasiya фантазия
+fasa+ фаза
 fassial фасциал
 fassikulyatsiya фасцикуляция
 fassiya фасция
@@ -440,6 +453,7 @@ fenxel фенхель фенхел
 ferromarganes ферромарганец
 ferz+ ферзь ферз
 festival фестиваль фестивал
+fibros+ фиброз
 fiksiya фикция
 film фильм
 filtr фильтр
@@ -482,6 +496,7 @@ friksion фрикцион
 fris+ фриц
 frityurnitsa фритюрница
 fruits фруитс
+fruktosa фруктоза
 fruts фрутс
 fulminant фульминант
 funksi функци
@@ -489,9 +504,11 @@ funksional функционал
 funksiy функций
 funksiya функция
 funksiyaviy функциявий
+furunkulyos+ фурункулёз
 furyer фурьер
 fyuchers фьючерс
 gafel+ гафель гафел
+galaktosa галактоза
 galtel галтель галтел
 galvanik гальваник
 galvanizatsiya гальванизация
@@ -552,9 +569,11 @@ gipotesa гипотеза
 gisterektomiya гистерэктомия
 glagolitsa глаголица
 glemping глэмпинг
+glukosa глюкоза
 glukoza глюкоза
 glukozamin глюкозамин
 glushitel глушитель глушител
+glyukosa глюкоза
 golf+ гольф
 golfstrim гольфстрим
 golshteyn гольштейн
@@ -679,6 +698,7 @@ kalvinizm кальвинизм
 kalyan кальян
 kamarilya камарилья
 kamed+ камедь камед
+kandidos+ кандидоз
 kanifol канифоль канифол
 kanselyariya канцелярия
 kanser канцер
@@ -695,6 +715,7 @@ kaputsin капуцин
 karakatitsa каракатица
 karate каратэ
 karboksimetilsellyuloza карбоксиметилцеллюлоза
+kardioskleros+ кардиосклероз
 kariera карьера
 karser карцер
 karsinologiya карцинология
@@ -718,6 +739,7 @@ keratokonyuktivit кератоконъюктивит
 keratokonyunktivit кератоконъюнктивит
 kervel кервель кервел
 keshyu кешью
+ketoatsidos+ кетоацидоз
 kge кгэ
 kges кгэс
 kibersportsmen киберспортсмен
@@ -856,6 +878,7 @@ krol+ кроль крол
 kronsirku кронцирку
 kronsirkul кронциркуль кронциркул
 krupye крупье
+ksilosa ксилоза
 kulbit кульбит
 kulminatsiya кульминация
 kult+ культ
@@ -876,6 +899,7 @@ kvintil квинтиль квинтил
 kvitansiya квитанция
 lager лагерь лагер
 lagoftalm лагофтальм
+laktosa лактоза
 laminektomiya ламинэктомия
 lanset ланцет
 latun+ латунь латун
@@ -884,6 +908,7 @@ leksiya лекция
 leykoensefal лейкоэнцефал
 leykoplastir лейкопластирь лейкопластир
 leykoplastr лейкопластрь лейкопластр
+leykos+ лейкоз
 leyomioma лейомиома
 leysin лейцин
 leysit лейцит
@@ -920,6 +945,7 @@ malabsorbsiya мальабсорбция
 malformatsiya мальформация
 malnutritiv мальнутритив
 maltodekstrin мальтодекстрин
+maltosa мальтоза
 malva+ мальва
 mangold мангольд
 manifold манифольд
@@ -963,6 +989,7 @@ mezomeriya мезомерия
 mgs мгц
 mhtekm мҳтэкм
 migren+ мигрень мигрен
+mikos+ микоз
 mikroalbuminuriya микроальбуминурия
 mikroftalm микрофтальм
 mikroges микрогэс
@@ -1046,11 +1073,13 @@ natsionalnogo национального
 natsionalnoy национальной
 naxoditsya находиться
 nefrektomiya нефрэктомия
+nefros+ нефроз
 nefrossintigrafiya нефросцинтиграфия
 nefrureterektomiya нефруретерэктомия
 neft нефть нефт
 nekrektomiya некрэктомия
 nekropol некрополь некропол
+nekros+ некроз
 nelma+ нельма
 nevros+ невроз
 niatsin ниацин
@@ -1128,6 +1157,8 @@ ossillogramma осциллограмма
 ossillyator осциллятор
 ossillyatsiya осцилляция
 ossilogramma осцилограмма
+osteoporos+ остеопороз
+osteoxondros+ остеохондроз
 osvobodit освободить освободит
 otel отель отел
 otelyer отельер
@@ -1184,6 +1215,7 @@ penitensiar пенитенциар
 pentabrometilbenzol пентабромэтилбензол
 pentaftoretan пентафторэтан
 pentaftoroktansulfon пентафтороктансульфон
+pentosa пентоза
 penyuar пеньюар
 peredayetsya передается
 pereklyuchatel переключатель переключател
@@ -1315,6 +1347,7 @@ prudensial пруденциал
 psevdobulbar псевдобульбар
 psixokorreksion психокоррекцион
 psixokorreksiya психокоррекция
+psixos+ психоз
 pudel+ пудель пудел
 pulmonektomiya пульмонэктомия
 pulmonolog пульмонолог
@@ -1433,6 +1466,7 @@ rezultat результат
 rezultatam результатам
 rezultate результате
 rezultatov результатов
+ribosa рибоза
 rigel+ ригель ригел
 rikketsioz риккетсиоз
 ritsar рицарь рицар
@@ -1450,6 +1484,7 @@ rumpel румпель румпел
 sake сакэ
 saldo сальдо
 salmonella сальмонелла
+salmonellos+ сальмонеллоз
 salnik+ сальник
 salpingit сальпингит
 salsa+ сальса
@@ -1462,6 +1497,7 @@ sanksiyalanmagan санкцияланмаган
 sanksiyaviy санкциявий
 sapfa+ цапфа
 sapropel сапропель сапропел
+saxarosa сахароза
 sedra+ цедра
 sefalosporin цефалоспорин
 sefazolin цефазолин
@@ -1483,6 +1519,9 @@ seley целей
 selibat целибат
 sellofan целлофан
 selluloid целлулоид
+sellulosa целлюлоза
+selluloza целлюлоза
+sellyulosa целлюлоза
 sellyuloza целлюлоза
 selofan целлофан
 selsin сельсин
@@ -1566,6 +1605,7 @@ sian циан
 sianid цианид
 siano циано
 sianokobalamin цианокобаламин
+sianos+ цианоз
 sianoz цианоз
 sidenya сиденья
 siesta сиеста
@@ -1597,6 +1637,7 @@ silindrik цилиндрик
 silindrov цилиндров
 silindrsimon цилиндрсимон
 silvin сильвин
+simbios+ симбиоз
 simpatektomiya симпатэктомия
 simposium симпозиум
 sinerariya цинерария
@@ -1622,6 +1663,7 @@ sirkul циркул
 sirkulyar циркуляр
 sirkulyatsion циркуляцион
 sirkulyatsiya циркуляция
+sirros+ цирроз
 sirrotik цирротик
 sirroz цирроз
 sista циста
@@ -1675,6 +1717,8 @@ skald+ скальд
 skalp+ скальп
 skalpel скальпель скальпел
 skerso скерцо
+skleros+ склероз
+skolios+ сколиоз
 skorost скорость скорост
 skulptor скульптор
 skulptura скульптура
@@ -1727,6 +1771,7 @@ stansiy станций
 stansiya станция
 stapel стапель стапел
 statya статья
+stenos+ стеноз
 stepen степень степен
 sterlyad стерлядь стерляд
 stoimost стоимость стоимост
@@ -1816,6 +1861,8 @@ tkan ткань ткан
 tmek тмэк
 tokar токарь токар
 toksikoinfeksiya токсикоинфекция
+toksikos+ токсикоз
+toksoplazmos+ токсоплазмоз
 tolko только
 tonnel тоннель тоннел
 torakalgiya торакалгия
@@ -1842,9 +1889,13 @@ trixlortriftoretan трихлортрифторэтан
 troll+ тролль тролл
 trombektomiya тромбэктомия
 trombokonsentrat тромбоконцентрат
+trombos+ тромбоз
 tryufel трюфель трюфел
 tsoyaeat тсояэат
 tstb тстб
+tuberkulos+ туберкулёз
+tuberkuloz+ туберкулёз
+tuberkulyos+ туберкулёз
 tunes+ тунец
 turel+ турель турел
 turistskoy туристской

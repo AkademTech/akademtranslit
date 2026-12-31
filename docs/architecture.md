@@ -97,8 +97,13 @@ module imports it. `tests/test_privacy.py` pins both.
   after an initial or an abbreviation. `_read` counts the signs of English
   in a sentence or a quote (function words, spellings) and stops at a sign
   of Uzbek (`_uzbek`); a passage that these leave out may be a name or an
-  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. The tables and
-  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the passages out
+  address (`_name`, 0.12.0), by the closed list `NAME_WORDS`. Outside the
+  passages, `_listed_words` finds the single words of `english_words.py`
+  (0.18.0; `js/src/english-words.js`), a list made by the project of English
+  words with `sh` or `ch` that no Uzbek word is; the span is the word without
+  its Uzbek suffix, which is a piece of its own and is converted. `mend` reads
+  the passages alone (`_passages`). The tables and
+  the limits are at the top of the module, with why. `convert(..., skip_english=True)` cuts the spans out
   after the Russian ones (kind `english`), from any source. It uses `re`,
   `rules` (`_words`, `word_class`) and the sentences and quotes of
   `russian.py`. `tools/evaluate_english.py` measures it on `evaluation/english-2026-12/`
@@ -112,7 +117,9 @@ module imports it. `tests/test_privacy.py` pins both.
   whether `map_word` wrote it (`_word` returns that too), to
   `_piece_records`, which cuts the converted piece (after `dates`, which
   changes one character for one) into a record per word and per text
-  between words, keeps a closing quote with its word, and asks `detailed`
+  between words, keeps a closing quote with its word, and since 0.18.0 the
+  number of `SH-200` and the dot of `Ц.` (`parts.py` cuts them off again: a
+  document writes the letters alone), and asks `detailed`
   for the reasons: `to_cyrillic_notes` reads each letter unit through
   `rules._lexicon_parts` (what the table wrote, then each letter the rules
   wrote and where it begins; `lexicon_word_to_cyrillic` is the join of it)
@@ -129,7 +136,9 @@ module imports it. `tests/test_privacy.py` pins both.
   package imports `checks.py`.
 - `protect.py` finds protected spans: `Protect` (which kinds; immutable),
   `segments`, and `_spans` and `_settings`, which `convert` calls. Its module
-  docstring gives the rule for each kind. It uses `tables` and `re`.
+  docstring gives the rule for each kind. Two finders give tokens: words
+  (`_find_token`), and codes such as `ID-CH-0045` (`_find_code`, 0.18.0),
+  which are looked for from each `SH` and `CH` in capitals. It uses `tables` and `re`.
 - `tags.py` reads BCP 47 language tags: `script_for_tag`, `tag_for_script`,
   and `_orthography`, which `convert`, `to_latin` and `sort_key` call for an
   argument that is not a name from `SCRIPTS`. It raises the `FutureWarning`
@@ -246,6 +255,22 @@ module imports it. `tests/test_privacy.py` pins both.
   since libhyphen takes one pattern at each letter. It has a reader of patterns,
   with which the tests compare the files and `hyphenate` (`marked`), and
   `--measure` does so on `evaluation/lexuz-2026-12/`.
+- `mend.py` (0.18.0; in JavaScript `js/src/mend.js`, a module of its own) has `mend`,
+  `mend_detailed` and `Mended`: a text copied from a PDF is put together again before
+  it is converted. [mend.md](mend.md) says what it does. Four steps, each on the text that
+  the one before it made: `_characters`, `_marks`, `_hyphens` and, with `lines`, `_lines`.
+  A round of them is repeated until nothing changes, at most `ROUNDS` times, and
+  `_composed` puts the changes of all rounds together as changes of the text that was
+  given. `closed` has a byte for each character, 1 where nothing may change: the protected
+  spans, and the English and Russian passages. There is no dictionary: what tells a mark
+  from a quote and a divided word from two words are closed classes at the top of the
+  module (`BEFORE_TUTUQ`, `PAIRS`, `VERBS_BEFORE`), the syllables of `hyphenation.cuts`,
+  and the caller's `words`. `_stays` reads one hyphen: `_pair_by_rule` finds a pair by
+  `CLASSES`, by the suffix of its first word or by `FIRST_WORDS`, after `_is_a_part` has
+  said that the second half is no suffix (`_SUFFIXES_RE`) and no second part of a compound;
+  the same `_is_a_part` keeps `words` from reading a suffix as a word (`_known_pair`). A
+  word longer than `MAX_WORD` stays, so the time is linear. The port has the same classes,
+  and `js/test/mend.test.js` compares each.
 - `cli.py` is the command-line tool, `main(argv)`, and `__main__.py` runs it
   for `python -m akademtranslit`. `cli.py` uses the package's public
   functions, `documents`, `checks.CODES`, `tags._orthography`, `argparse`,
@@ -527,7 +552,8 @@ stems:
   `postsovetsk` has a row beside `postsovet`: a stem ends where a letter does, and
   the rules read the `ts` of `postsovetskiy` as one. 75 rows of 0.17.1 have `s` for `z`
   (`deposit`); there is no rule, because `resurs` and `hosil` have the same letters, and
-  `sz.tsv` there has the words that the tests ask, both kinds. `--report` lists the
+  `sz.tsv` there has the words that the tests ask, both kinds. The 51 rows of 0.18.0 are
+  terms in `-oz` and `-oza` (`stenos`, `glukosa`), and `oz.tsv` has their words. `--report` lists the
   lex.uz pairs that the step makes wrong; the README has their number. The library
   reads the table as before.
 - The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
@@ -920,6 +946,21 @@ pieces join to `convert` of the paragraph, but for one character: a space at
 the edge of a `w:t` without `xml:space="preserve"`, which Word trims, is
 written as U+00A0.
 
+With `mend=True` (0.18.0) the text of a block is mended before it is converted: a line
+break of the paragraph is a newline in it, `mend.py` gives the changes, `_Conversion.changes`
+converts what they make, and the two lists of changes are put together into one, so
+the runs join to `convert(mend(...))` of the paragraph. A letter and a mark stay in the
+runs that they were in. When a divided word is put together, the element of the break
+goes with the hyphen. What stands for a page or column break, a
+picture, a note or a field stops the mending there.
+
+A formula (`m:oMath`, 0.18.0) is a block of its own, also inside a paragraph, and its texts
+go to `equation` of the rewriting object, not to `changes`: `_Reading` and `_Replacement`
+return nothing there. Runs of a formula with the same properties are read together, as
+Word cuts them anywhere. `_is_formula_word` says which words are converted, by the letters
+alone, and for `va` by the spaces around it; its docstring has the rule. No hyphen of a
+date is written in a formula, where it would be a minus.
+
 Before a part that changed is written, `documents._written` reads it once more
 (`_Part.strict`): it has to be well-formed, with no attribute twice in a tag, and
 `_Part.result` refuses changes that lie over one another. A fault of the library
@@ -966,6 +1007,23 @@ whole text through `_cuts`, as in a paragraph. The work has three steps.
    with the sign of a criterion before it or without. Another text that conversion
    would change is named in `formula-text`.
 
+**What a formula gives** (0.18.0). `_given` reads the formula of a cell once more,
+with a tree of its places: an argument of a function, a group in parentheses, the
+formula itself. A place gives the result if the one around it does, `_gives` says
+that the function gives that argument, and no `=`, `<` or `>` stands in it. Whether an
+argument of `SWITCH` is the last one, and whether a place is compared, is known only at
+the end, so the places are settled then, in the order they were opened, in linear time.
+The texts found go to `given`, and at the start of the third step, whole ones into the
+map; the parts that `&` or `CONCATENATE` joins do not, since no cell has them. The
+formulas of names, of rules of formats and of validations give no cell a text, and are
+read as before.
+
+The formats of numbers are read by `_format_code` of `parts.py`, for `styles.xml` and
+for a chart, also that of a DOCX or PPTX, and by `_ods_format` for `number:text`. The
+texts of formulas and formats are counted in `words` and `changed` once each, and are no
+paragraphs; `_Rewriting.results` is false for `document_texts` and `replace_in_document`,
+which leave them out.
+
 `_xHHHH_`, the escape of SpreadsheetML, is read as the character it stands
 for, and never made: a text whose conversion would look like one is kept.
 A space that comes to the edge of a `t` gets `xml:space="preserve"`, and not the
@@ -986,6 +1044,12 @@ comments, `script` with a comment in it), and never puts the page together
 again. It keeps the paragraphs, the cuts and the counts of `_Part`. Reading a
 page is never an error: `test_pages.py` changes pages at random and expects a
 result for each.
+
+A `<` that begins no tag is a part of the text, and what is written after it may make it
+one: `а<б` is text, `a<b` is not. `_Page.change` keeps the place of each change right after
+a `<`, and `_Page.result` looks at what stands there in the end, past the characters that
+mending took away: before a Latin letter, `/`, `!` or `?` the `<` is written `&lt;`
+(0.18.0). Any other `<` stays, and so does one before a letter that did not change.
 
 It does not build the tree that a browser builds. Three things are known of the
 elements that are open: whether one of them hides the text (`code`, `pre`),
@@ -1031,7 +1095,7 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 
 ## Stability and compatibility
 
-- The public API is the 52 names in `__all__` in `__init__.py`, the 11 in
+- The public API is the 58 names in `__all__` in `__init__.py`, the 11 in
   `__all__` in `documents.py`, and the command line as the README describes
   it.
 - `golden/` holds the output of the public functions on 1441 fixed inputs,
@@ -1049,7 +1113,8 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
   40 (`convert_nodates_to_*`, `dates=False`), from 0.12.0 43
   (`convert_name_to_*`, which are not counted either, since 0.13.0:
   `RULES_VERSION` is of `convert`, `to_latin` and `to_cyrillic`), from 0.13.0
-  44 (`hyphenate`, with `|` for a mark), the tag results and `RULES_VERSION`.
+  44 (`hyphenate`, with `|` for a mark), from 0.18.0 45 (`mend`), the tag results and
+  `RULES_VERSION`.
   `tools/golden.py` writes them (`--write`, from another `src/` with `--src`),
   checks them against `src/` and checks that a change to conversion output
   comes with a new rules version (`--check`), and lists what changed between
@@ -1113,7 +1178,12 @@ run and no install is needed.
   `suggest_marks(u=True)`; the five new abbreviations; `linear` itself);
   `test_changes_0_17_1.py` (0.17.1: `-sit` and `s` for `z`, on the 155 words of
   `evaluation/misspellings-2026-12/sz.tsv`; `linear` with a clock of its own; a long
-  word of `ц`; `STEM_ENDINGS`, and the borders of words that were left in 0.17.0).
+  word of `ц`; `STEM_ENDINGS`, and the borders of words that were left in 0.17.0);
+  `test_changes_0_18_0.py` (0.18.0: the terms in `-oz` and `-oza` with `s`, on the 97 words
+  of `evaluation/misspellings-2026-12/oz.tsv`).
+- Mending: `test_mend.py` (`mend` and `mend_detailed` on `mend_samples.py` and on
+  `evaluation/mend-2026-12/`: what is mended, what stays, that a mended text does not
+  change again, and that no letter is lost in texts made at random).
 - The table of stems and the forms of words: `test_lexicon.py` (`Lexicon`,
   and that `lexicon_data.py` is what `tools/build_lexicon.py` makes),
   `test_medical_stems.py`, `test_official_spellings.py`; `test_spelling.py`
@@ -1153,7 +1223,8 @@ run and no install is needed.
   makes workbooks at random in the forms that openpyxl, LibreOffice and Excel
   write (every state of `calcPr`, texts with spaces at their edges), the samples
   of every kind are changed at random, and the tags of each part are those it had.
-  The port does the same (`js/test/documents.test.js`).
+  `test_document_mend.py` (0.18.0) has the documents of `mend_documents.py`, with
+  `mend=True`, and `test_formulas.py` the formulas. The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (README examples, via doctest), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
@@ -1216,8 +1287,8 @@ tests check it byte for byte against the same golden vectors, and against
 fixtures that `js/tools/make-fixtures.py` makes from the library; see
 [js/README.md](../js/README.md). `js/test/changes-0.3.2.test.js` has the
 tables of `tests/test_changes_0_3_2.py`, and `js/test/readme.test.js` runs
-the JavaScript examples of the README, as `test_readme.py` runs the Python
-ones. The table of stems is `js/src/lexicon.js`, written by
+the JavaScript examples of the README and of `docs/mend.md`, as `test_readme.py` runs the
+Python ones. The table of stems is `js/src/lexicon.js`, written by
 `tools/build_lexicon.py` with `lexicon_data.py`; `index.js` does not import
 it, and `convert`, `toCyrillic`, `validate` and `validateCounts` take it as
 `options.lexicon`.
@@ -1243,7 +1314,8 @@ sentences of `evaluation/russian-2026-12/`, since 0.16.0 with the 335 of
 `englishSpans` and `skipEnglish` (0.11.0, `js/src/english.js`) are the same:
 UTF-16 offsets inside, code points outside. The words and names it knows are
 in the tables fixture, and `english-<version>.json` has Python's passages for
-the sentences of `evaluation/english-2026-12/`.
+the sentences of `evaluation/english-2026-12/`, and since 0.18.0 what each
+call with `skip_english=True` gives for the texts of `tests/english_samples.py`.
 
 `stems` and `isForm` (0.12.0) are the entry `akademtranslit/forms`
 (`js/src/forms.js`), which `index.js` does not import: a site that only
@@ -1252,6 +1324,12 @@ ports; what stands beside it (`ENDS` and the closed classes) is written out in
 JavaScript too, and `js/test/forms.test.js` compares each with
 `forms-<version>.json`, which has the grammar, the classes and Python's
 answers for the words of `tests/form_samples.py`.
+
+`mend` and `mendDetailed` (0.18.0) are the entry `akademtranslit/mend`
+(`js/src/mend.js`), which `index.js` does not import either. `documents.js` loads it with
+`import()`, the only one in the port, when `options.mend` is true.
+`mend-<version>.json` has the closed classes and Python's records for the texts of
+`tests/mend_samples.py`.
 
 `syllables` and `hyphenate` (0.13.0) are in `index.js`, since a site that shows
 text needs them beside `convert`. `hyphenation-<version>.json` has Python's

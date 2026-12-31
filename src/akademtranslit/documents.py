@@ -96,7 +96,8 @@ MAX_UNPACKED = 512 * 1024 * 1024
 #: ``formula-text``
 #:     a formula, a filter or a rule of a format looks for a text that is not,
 #:     whole, the text of a cell (``"Тош*"``), or ``INDIRECT`` for a name: it
-#:     stays, and may no longer find what it did;
+#:     stays, and may no longer find what it did; or a word is in the format of
+#:     ``TEXT`` (0.18.0), which stays too;
 #: ``sheet-name``
 #:     the name of a sheet, which conversion would change: it stays;
 #: ``kept-text``
@@ -157,7 +158,7 @@ _TEXT_TYPES = frozenset(
 _SHEET_TYPES = frozenset(
     [_SHEETS + kind for kind in (
         "worksheet+xml", "chartsheet+xml", "dialogsheet+xml", "sharedstrings+xml", "comments+xml", "table+xml",
-        "pivottable+xml", "pivotcachedefinition+xml", "pivotcacherecords+xml",
+        "styles+xml", "pivottable+xml", "pivotcachedefinition+xml", "pivotcacherecords+xml",
     )]
     + ["application/vnd.ms-excel." + kind for kind in (
         "threadedcomments+xml", "slicercache+xml", "slicer+xml", "timelinecache+xml", "timeline+xml",
@@ -584,18 +585,20 @@ def convert_document(
     skip_russian=False,
     skip_english=True,
     dates=True,
+    mend=False,
     max_unpacked: int = MAX_UNPACKED,
     format=None,
 ) -> DocumentResult:
     """Convert ``data``, the bytes of a DOCX, PPTX, XLSX, ODT, ODP, ODS or EPUB
     document, or of a text file: HTML, SRT, WebVTT, PO or JSON.
 
-    The arguments but the last two are those of :func:`~akademtranslit.convert`,
+    The arguments but the last three are those of :func:`~akademtranslit.convert`,
     and hold for each paragraph on its own: ``source="auto"`` reads each word
     as its paragraph shows. One default differs: ``skip_english`` is ``True``,
     since the abstract, the references and the names of a document are often
-    in English. ``max_unpacked`` is the most bytes the document may have
-    unpacked. ``format`` (0.12.0), one of :data:`FORMATS`, is needed for a text
+    in English; since 0.18.0 it keeps single English words too.
+    ``max_unpacked`` is the most bytes the document may have unpacked.
+    ``format`` (0.12.0), one of :data:`FORMATS`, is needed for a text
     file only (:data:`TEXT_FORMATS`), which is never guessed: without it an HTML
     page is ``not-a-document``. A document that is not of the ``format`` given is
     an ``unsupported-format``.
@@ -604,13 +607,14 @@ def convert_document(
     footers, footnotes, endnotes and comments, in slides and their notes, in
     diagrams and charts; what is marked as deleted, on its own; the title,
     the subject, the description and the keywords of the document; the
-    alternative text of pictures, the title and the description of tables.
+    alternative text of pictures, the title and the description of tables;
+    the words of the formulas of Word and PowerPoint (0.18.0, see below).
     The script of a language tag of Uzbek (``uz-Cyrl-UZ``, ``uz-Latn-UZ``)
     becomes the target's, when any text changed.
 
     **Not converted:** the instructions of fields, with the addresses of
     links; the results of the fields of a date, a page number, an author or a
-    file name; formulas; the names of authors, styles, bookmarks and files;
+    file name; the formulas of ODF and HTML; the names of authors, styles, bookmarks and files;
     ``customXml``; the files in the document; the prompts of placeholders in
     the layouts and masters of a presentation; the text of list numbers and
     of WordArt.
@@ -618,27 +622,57 @@ def convert_document(
     A text box of Word is in the file twice, for the programs that know it and
     for the others: both are converted, and counted once (0.12.0).
 
+    **In a formula of Word or PowerPoint** (``m:oMath``; 0.18.0) a word of three
+    letters or more is converted, or four in an index or an exponent:
+    ``v = йўл / вақт`` is ``v = yöl / vaqt``. Two small Cyrillic letters are
+    enough, in an index too, when one of them looks like no Latin letter:
+    ``ва``, ``см``, ``vўрт``. ``va`` is a word only with a space on both sides,
+    since ``F=va`` is a product. What else a formula has stays: a shorter text,
+    which is a variable or a unit (``х``, ``ас``, ``sm``); the names of functions
+    (``sin``, ``lim``, ``max``, ``tg``), with an argument (``sinx``) or without;
+    Latin letters that make no word (``mgh``, ``UIt``, ``abh``) and the points of
+    a figure (``∠AOB``, ``АВС``). Only letters change, never the structure; a
+    formula is not mended.
+
     **In an XLSX or ODS** (0.12.0) each text of a cell is converted on its own,
     and one text gives one result in the whole workbook. With the cells change
     comments, the texts of shapes and charts, headers and footers, messages,
     the names of the columns of tables and the fields and items of pivot tables;
     and what looks for a text of a cell, if it is one, whole: a text in a
     formula, ``Table[Column]``, the values of filters, lists and rules of
-    formats. The names of sheets, ranges and functions, links to other files,
-    numbers, dates and their formats stay. When the workbook has formulas,
+    formats. A text that a formula gives is converted too (0.18.0), and is
+    looked for as that of a cell: ``IF(A1>5,"Кўп","Кам")``, also in ``IFS``,
+    ``SWITCH``, ``CHOOSE``, ``IFERROR``, ``IFNA``, ``HYPERLINK``, or put together:
+    ``"Жами: "&A1``. In the format of a number the text in quotes is:
+    ``0" сўм"``. The names of sheets, ranges and functions, links to other files,
+    numbers and dates stay. When the workbook has formulas,
     Excel is asked to calculate them again (``fullCalcOnLoad``). The workbook
     of a chart in a DOCX or PPTX is converted with it.
 
     **In an HTML page** (0.12.0), which has to be UTF-8, the text and the values
     of ``title``, ``alt``, ``aria-label``, ``placeholder`` and of the ``meta``
     description are converted, and not ``script``, ``style``, ``code``, ``pre``,
-    ``kbd`` or any other value. **In an EPUB** (0.12.0) the pages, the contents,
-    the title and the description of the book, and its language, a tag of Uzbek.
+    ``kbd`` or any other value. A ``<`` of the text that a Latin letter comes
+    after now is written ``&lt;``, so that ``а<б`` begins no tag (0.18.0). **In an
+    EPUB** (0.12.0) the pages, the contents, the title and the description of the
+    book, and its language, a tag of Uzbek.
 
     **In subtitles** (``srt``, ``vtt``; 0.12.0) the text of each cue is converted
     whole, its lines as one sentence. **In a PO file** (0.12.0) every ``msgstr``,
     and ``Language`` in the header. **In JSON** (0.12.0) every string that is a
     value, and no key. The rest of the file stays byte for byte.
+
+    **With** ``mend=True`` (0.18.0), for a document whose text was copied from a
+    PDF, each of these texts is mended first, as :func:`~akademtranslit.mend`
+    mends it with no other argument, and then converted: a mark apart from its
+    letter (``O ‘zbekiston``), a glyph for two letters, a character that does
+    not show, and a word divided at the end of a line. The hyphen of such a
+    word goes together with the line break after it (``w:br``, ``<br>``, two
+    paragraphs in a cell of ODS); every other line of the paragraph stays, and
+    so does the end of a page or a column. Each letter and mark keeps the format
+    that it had, over how many runs the word may be. What ``protect`` names as
+    a term is not mended. A word divided between two paragraphs is not put
+    together.
 
     Returns a :class:`DocumentResult`. ``data`` is the document converted,
     or the bytes that were given when no text changed. ``report`` has:
@@ -654,6 +688,14 @@ def convert_document(
         each text once, however many cells have it;
     ``words``, ``changed``
         the words in them (a protected span is one), and those that changed;
+        the words of formulas, those that the formulas of a workbook give, and
+        those in formats of numbers are among both (0.18.0), though none of
+        them is a paragraph;
+    ``mended``
+        with ``mend=True`` only: how many places were mended, as many as
+        :func:`~akademtranslit.mend_detailed` has records. Then ``words`` are
+        those of the text that is mended, and ``changed`` those of them that
+        conversion changed;
     ``ambiguous``
         each word that :func:`~akademtranslit.convert_detailed` calls
         ambiguous -> how many times;
@@ -665,9 +707,10 @@ def convert_document(
     :raises ValueError: an argument is wrong, as for ``convert``.
     :raises TypeError: ``data`` is not bytes, or an argument has a wrong type.
     """
-    conversion = _Conversion(
-        _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
-    )
+    arguments = _arguments(source, target, protect, lexicon, fold, skip_russian, skip_english, dates)
+    if mend is not True and mend is not False:
+        raise TypeError(f"mend must be True or False, not {mend!r}")
+    conversion = _Conversion(arguments, mend)
     result, format, parts, warnings = _run(data, conversion, max_unpacked, format)
     report = {
         "format": format,
@@ -675,6 +718,7 @@ def convert_document(
         "paragraphs": conversion.paragraphs,
         "words": conversion.words,
         "changed": conversion.changed,
+        **({"mended": conversion.mended} if mend else {}),
         "ambiguous": conversion.ambiguous,
         "warnings": warnings,
     }

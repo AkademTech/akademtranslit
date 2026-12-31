@@ -6,7 +6,9 @@
 // and given in code points (Word), as Python gives them.
 
 import {
+  AFTER_DEGREE_RE,
   FOREIGN_LETTER_RE,
+  HYPHENS,
   canonicalizeMarks,
   caseMask,
   latin2026WordTo1995,
@@ -16,8 +18,8 @@ import {
   unitStarts,
   words,
 } from "./rules.js";
-import { LATIN_2026, TURNED_COMMA } from "./tables.js";
-import { isCombining } from "./unicode.js";
+import { APOSTROPHE_VARIANTS, LATIN_2026, SH_CH_ABBREVIATIONS, TS_NAMES, TS_WORDS, TURNED_COMMA } from "./tables.js";
+import { W_BODY, escapeRegExp, isCombining } from "./unicode.js";
 
 // --- the reasons -------------------------------------------------------------------------
 
@@ -32,6 +34,8 @@ export const TS_SPLIT = "ts-split";
 export const SIYA_TSIYA = "siya-tsiya";
 export const YE_AFTER_CONSONANT = "ye-after-consonant";
 export const FOREIGN_LETTER_C_W = "foreign-letter-c-w";
+export const CODE_OR_ABBREVIATION = "code-or-abbreviation";
+export const NAME_WITH_TS = "name-with-ts";
 export const SOFT_SIGN_LOST = "soft-sign-lost";
 
 /** The reasons a Word may give, in the order it gives them (see detailed.py, REASONS). */
@@ -47,11 +51,15 @@ export const REASONS = Object.freeze([
   SIYA_TSIYA,
   YE_AFTER_CONSONANT,
   FOREIGN_LETTER_C_W,
+  CODE_OR_ABBREVIATION,
+  NAME_WITH_TS,
   SOFT_SIGN_LOST,
 ]);
 
 /** The reasons that make a word "ambiguous". */
-export const AMBIGUOUS_REASONS = Object.freeze([CLOSING_QUOTE, TS_SPLIT, SIYA_TSIYA, YE_AFTER_CONSONANT, FOREIGN_LETTER_C_W]);
+export const AMBIGUOUS_REASONS = Object.freeze([
+  CLOSING_QUOTE, TS_SPLIT, SIYA_TSIYA, YE_AFTER_CONSONANT, FOREIGN_LETTER_C_W, CODE_OR_ABBREVIATION, NAME_WITH_TS,
+]);
 const AMBIGUOUS = new Set(AMBIGUOUS_REASONS);
 
 /** "ambiguous" if one of ``reasons`` is, "certain" otherwise. */
@@ -197,8 +205,51 @@ export function softSignLost(word) {
 }
 
 /** True if ``word`` has c (not of ch) or w, in either case. */
-export function foreignLetter(word) {
-  return FOREIGN_LETTER_RE.test(word);
+export function foreignLetter(word, text = "", start = 0) {
+  if (!FOREIGN_LETTER_RE.test(word) || UNITS.has(word)) return false;
+  if (word === "C") return !AFTER_DEGREE_RE.test(text.slice(Math.max(start - 2, 0), start));
+  WI_FI_RE.lastIndex = start;
+  return !WI_FI_RE.test(text);
+}
+
+// The units with a c or a w, and Wi-Fi (0.18.0; see detailed.py).
+const UNITS = new Set(["ºC", "CO", "Wh", "kW", "kWh", "MW", "MWh", "GW", "GWh", "TWh"]);
+const WI_FI_RE = new RegExp(`Wi[${HYPHENS}]?Fi`, "uy");
+
+const HYPHEN_RE = new RegExp(`^[${HYPHENS}]$`, "u");
+const ALNUM_AT_END_RE = /[\p{L}\p{N}]$/u;
+const LETTERS_AND_NUMBER_RE = new RegExp(
+  `(?<![${W_BODY}])(?<![${W_BODY}${escapeRegExp(APOSTROPHE_VARIANTS.join(""))}][${HYPHENS}])` +
+    `([A-Z]{1,4})[${HYPHENS}](?:([0-9]+)(?![0-9]|[${HYPHENS}][A-Z0-9])|$)`,
+  "uy",
+);
+
+/**
+ * Where the number of SH-200 ends, when the word at piece[start] is letters
+ * that may be an abbreviation or the code of a model; the end of the word when
+ * the number is in a span of its own; or null. ``before`` and ``after`` are
+ * the text on either side of the piece.
+ */
+export function codeOrAbbreviation(piece, start, before, after) {
+  LETTERS_AND_NUMBER_RE.lastIndex = start;
+  const m = LETTERS_AND_NUMBER_RE.exec(piece);
+  if (m !== null && start === 1 && HYPHEN_RE.test(piece[0]) && ALNUM_AT_END_RE.test(before)) return null; // B12-SH-2
+  if (m === null || !/[SC]H/u.test(m[1]) || SH_CH_ABBREVIATIONS.includes(m[1])) return null;
+  if (m[2] !== undefined) return start + m[0].length;
+  return /^[0-9]/u.test(after) ? start + m[1].length : null;
+}
+
+/**
+ * True if ``word``, read as Cyrillic, is a name with Ц first, or the initial
+ * of one before a dot: not a common word (TS_WORDS), nor one with no vowel.
+ */
+export function nameWithTs(word, after) {
+  if (word[0] !== "Ц") return false;
+  if (word.length === 1) return after === ".";
+  const lower = word.toLowerCase();
+  if (!/[аеёиоуўыэюя]/u.test(lower)) return false;
+  const begins = (head) => lower.startsWith(head);
+  return !TS_WORDS.some(begins) || TS_NAMES.some(begins);
 }
 
 // --- the records ---------------------------------------------------------------------------

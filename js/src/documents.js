@@ -88,6 +88,7 @@ const SHEET_TYPES = new Set([
     "sharedstrings",
     "comments",
     "table",
+    "styles",
     "pivottable",
     "pivotcachedefinition",
     "pivotcacherecords",
@@ -495,7 +496,7 @@ async function run(data, conversion, maxUnpacked, format) {
   return { data: made, format: kind.format, parts: [...changed.keys()], warnings };
 }
 
-const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates", "maxUnpacked", "format"];
+const OPTIONS = ["protect", "lexicon", "fold", "skipRussian", "skipEnglish", "dates", "mend", "maxUnpacked", "format"];
 const READING_OPTIONS = ["maxUnpacked", "format"];
 
 /**
@@ -505,15 +506,23 @@ const READING_OPTIONS = ["maxUnpacked", "format"];
  * convert(), and hold for each paragraph on its own; skipEnglish is true
  * unless given, and options.maxUnpacked is the most bytes the document may
  * have unpacked. To Cyrillic, give options.lexicon the table of stems.
+ *
+ * With options.mend true (0.18.0) the texts, copied from a PDF, are mended first,
+ * as mend() of "akademtranslit/mend" mends them, and the report has ``mended``,
+ * how many places were. That module is loaded then, and only then.
  */
 export async function convertDocument(data, source = "auto", target = LATIN_2026, options = undefined) {
   const {
     skipEnglish = true,
+    mend = false,
     maxUnpacked = MAX_UNPACKED,
     format = null,
     ...others
   } = readOptions(options, OPTIONS, "convertDocument");
-  const conversion = new Conversion(readArguments(source, target, { ...others, skipEnglish }, "convertDocument"));
+  const read = readArguments(source, target, { ...others, skipEnglish }, "convertDocument");
+  if (mend !== true && mend !== false) throw new TypeError(`mend must be true or false, not ${repr(mend)}`);
+  if (mend) data = bytesOf(data); // a copy, before the module is waited for
+  const conversion = new Conversion(read, mend ? await import("./mend.js") : null);
   const made = await run(data, conversion, maxUnpacked, format);
   const report = {
     format: made.format,
@@ -521,6 +530,7 @@ export async function convertDocument(data, source = "auto", target = LATIN_2026
     paragraphs: conversion.paragraphs,
     words: conversion.words,
     changed: conversion.changed,
+    ...(mend ? { mended: conversion.mended } : {}),
     ambiguous: Object.fromEntries(conversion.ambiguous),
     warnings: made.warnings,
   };

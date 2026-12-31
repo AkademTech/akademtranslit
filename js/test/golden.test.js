@@ -50,9 +50,10 @@ test("golden header: schema, versions and input hashes", () => {
 
 test("every golden field is ported, and only those", () => {
   // 0.9.0: russian_spans and convert_detailed_*, Python only at 0.8.0, too,
-  // and the new convert_nodates_*; 0.12.0: convert_name_to_*; 0.13.0: hyphenate.
+  // and the new convert_nodates_*; 0.12.0: convert_name_to_*; 0.13.0: hyphenate;
+  // 0.18.0: mend.
   const goldenFields = new Set(Object.values(golden.results).flatMap((row) => Object.keys(row)));
-  assert.equal(goldenFields.size, 44);
+  assert.equal(goldenFields.size, 45);
   assert.deepEqual([...goldenFields].sort(), Object.keys(FIELDS).sort());
 });
 

@@ -306,6 +306,31 @@ def test_hyphenate(run, sample):
     assert run(["hyphenate", sample]) == (0, akademtranslit.hyphenate(SAMPLE), "")
 
 
+# --- mend (0.18.0) ------------------------------------------------------------------
+
+
+def test_mend(run, tmp_path):
+    text = "Bu to ‘g ‘ri masa-\r\nla. Shahar chetidagi yangi tad- qiqot\r\nboshlandi.\n".encode("utf-8")
+    joined = "Bu toʻgʻri masala. Shahar chetidagi yangi "
+    assert run(["mend"], text) == (0, joined + "tad- qiqot\r\nboshlandi.\n", "")
+    assert run(["mend", "--lines", "-"], text) == (0, joined + "tad- qiqot boshlandi.\n", "")
+    words = tmp_path / "words.txt"
+    words.write_bytes("# words\ntadqiqot\nkitob\n".encode("utf-8"))
+    assert run(["mend", "--words", str(words)], text) == (0, joined + "tadqiqot\r\nboshlandi.\n", "")
+    path = tmp_path / "page.txt"
+    path.write_bytes(text)
+    assert run(["mend", "--lines", "--words", str(words), str(path)]) == (0, joined + "tadqiqot boshlandi.\n", "")
+
+
+def test_mend_errors(run, tmp_path):
+    code, out, err = run(["mend", "--words", str(tmp_path / "none.txt")], b"kitob")
+    assert (code, out) == (2, "") and "cannot read" in err
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"\xff\n")
+    code, out, err = run(["mend", "--words", str(bad)], b"kitob")
+    assert (code, out) == (2, "") and "is not UTF-8" in err
+
+
 # --- document (0.11.0) --------------------------------------------------------------
 
 
@@ -348,6 +373,7 @@ def test_document_writes_what_convert_document_gives(run, document, tmp_path):
         ([], {}), (["--no-protect"], {"protect": False}), (["--no-lexicon"], {"lexicon": False}),
         (["--no-dates"], {"dates": False}), (["--fold"], {"fold": True}), (["--skip-english"], {}),
         (["--no-skip-english"], {"skip_english": False}), (["--from", "latin_1995"], {"source": "latin_1995"}),
+        (["--mend"], {"mend": True}),
     ):
         assert run(["document", source, str(out), "--to", "cyrillic", "--force", *flags])[0] == 0
         assert out.read_bytes() == convert_document(data, target="cyrillic", **options).data, flags
@@ -380,6 +406,15 @@ def test_document_no_skip_english(run, document, tmp_path):
     source, out = document(ENGLISH), tmp_path / "out.docx"
     assert run(["document", source, str(out), "--to", "cyrillic", "--no-skip-english"])[0] == 0
     assert _texts(out)[0].startswith("Тҳе article")
+
+
+def test_document_mend(run, document, tmp_path):
+    """``--mend`` (0.18.0): the texts were copied from a PDF."""
+    source, out = document("Bu masa- bo ‘yicha", "o ‘quv"), tmp_path / "out.docx"
+    argv = ["document", source, str(out), "--to", "cyrillic", "--force"]
+    assert run([*argv, "--mend"]) == (0, "", "format: docx\nwords: 4\nchanged: 4\nmended: 2\nambiguous: 0\nwarnings: 0\n")
+    assert _texts(out) == ["Бу маса- бўйича", "ўқув"]
+    assert "mended" not in run(argv)[2] and _texts(out) == ["Бу маса- бо ‘йича", "о ‘қув"]
 
 
 def test_document_writes_the_report_to_standard_error(run, document, tmp_path):

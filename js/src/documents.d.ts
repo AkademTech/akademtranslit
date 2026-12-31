@@ -31,7 +31,8 @@ export type DocumentErrorCode =
  * converted. Of a workbook (0.12.0): texts in formulas, filters and rules that
  * no cell has whole, left as they are; the name of a sheet that the target
  * would write another way, left as it is; texts that stay in all of the
- * workbook, since two names would become one or the text too long.
+ * workbook, since two names would become one or the text too long. A
+ * "formula-text" is about the format of TEXT too, when it has a word (0.18.0).
  */
 export type DocumentWarningCode =
   | "macro"
@@ -60,8 +61,17 @@ export interface DocumentOptions
     SkipRussianOption,
     SkipEnglishOption,
     DatesOption {
-  /** Keep the English passages as they are: true unless given, not false as in convert(). */
+  /**
+   * Keep the English passages, and since 0.18.0 single English words, as they
+   * are: true unless given, not false as in convert().
+   */
   skipEnglish?: boolean;
+  /**
+   * Mend the texts first, copied from a PDF, as mend() of akademtranslit/mend does
+   * (0.18.0): false unless given. A word divided by a line break is put together, and
+   * the break goes; other line breaks stay. The module is loaded with import() then.
+   */
+  mend?: boolean;
   /** The most bytes the document may have unpacked (default MAX_UNPACKED). */
   maxUnpacked?: number;
   /**
@@ -79,10 +89,15 @@ export interface DocumentReport {
   parts: string[];
   /** How many texts with a word in them were converted, each on its own. */
   paragraphs: number;
-  /** The words in them (a protected span is one). */
+  /**
+   * The words in them (a protected span is one); and those of formulas, those that the formulas
+   * of a workbook give and those in formats of numbers, which are no paragraphs (0.18.0).
+   */
   words: number;
   /** The words that changed. */
   changed: number;
+  /** How many places were mended; only with options.mend true (0.18.0). */
+  mended?: number;
   /** Each word that convertDetailed() calls ambiguous -> how many times. */
   ambiguous: { [word: string]: number };
   warnings: DocumentWarning[];
@@ -98,7 +113,7 @@ export interface DocumentResult {
 export type ReadingOptions = Pick<DocumentOptions, "format" | "maxUnpacked">;
 
 /** What replaceInDocument() did (Python's report, with its keys in its order; 0.14.0). */
-export interface ReplacementReport extends Omit<DocumentReport, "ambiguous"> {
+export interface ReplacementReport extends Omit<DocumentReport, "ambiguous" | "mended"> {
   /** How many words were replaced. */
   changed: number;
   /** Each of them, as the document has it -> how many times. A word that is here in no spelling was not found, or had to stay. */
@@ -131,7 +146,12 @@ export declare const MAX_ENTRIES: number;
  * whose format options.format names (Python's convert_document): its text and its Uzbek
  * language tags change, and the rest of it stays. A paragraph is converted whole, and each word given back to
  * the runs it came from; in a workbook, a text gives the same result in cells,
- * names of columns, formulas, filters and lists. To Cyrillic, pass the table of stems as options.lexicon, as to
+ * names of columns, formulas, filters and lists, and what a formula gives,
+ * IF(A1>5,"Кўп","Кам"), and the text in quotes of the format of a number are
+ * converted too (0.18.0). In a formula of Word or
+ * PowerPoint the words are converted, and variables, products and the names of
+ * functions stay (0.18.0). In a page a "<" of the text is written "&lt;" where
+ * a Latin letter comes after it now (0.18.0). To Cyrillic, pass the table of stems as options.lexicon, as to
  * convert(). The promise is rejected with:
  * a DocumentError when the document cannot be converted; a RangeError for an
  * unknown orthography or format, or a maxUnpacked under 1; a TypeError when data is not a

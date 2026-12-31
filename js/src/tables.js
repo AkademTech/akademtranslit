@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.12";
+export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.13";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -308,6 +308,24 @@ export const TS_SHORT_WORDS = freeze([
   "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "marts", "mets", "metso",
   "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 ]);
+
+/** The abbreviations of Uzbek with SH or CH of four capitals or fewer (0.18.0): see tables.py. */
+export const SH_CH_ABBREVIATIONS = freeze(["AQSH", "ICHB", "ICHK", "MCHJ", "SHES", "SHHT", "SHNQ", "TSH"]);
+
+/**
+ * How the common words begin that Uzbek writes with ц first (0.18.0), in
+ * lowercase Cyrillic, and the names that begin as one: see tables.py.
+ */
+export const TS_WORDS = freeze([
+  "цапф", "цейтнот", "целев", "целей", "целестин", "целик", "целлоф", "целлул", "целлюл", "целом", "целоф", "цель",
+  "целю", "целях", "цемент", "цена", "цене", "ценз", "ценн", "ценов", "цент", "цену", "цены", "цеолит", "цербер",
+  "цервик", "цереб", "церемон", "церий", "церкв", "церков", "цесарк", "цесси", "цетан", "цетир", "цеф", "цех", "циан",
+  "цивилиз", "циветт", "цигар", "цигей", "цигун", "цезий", "цикад", "цикл", "цикор", "цикут", "цилиар",
+  "циласт", "цилинд", "цимбал", "цинг", "циник", "циничн", "цинизм", "цинк", "циннамон", "циновк", "ципро", "циркад",
+  "цирк", "цирро", "цирюл", "цист", "цитад", "цитат", "цитва", "цитиз", "цито", "цитр", "цифер", "цифл", "цифр",
+  "цихлид", "цоиз", "цокол", "цоколь", "цугцванг", "цукат", "цунами",
+]);
+export const TS_NAMES = freeze(["целиков", "центер", "цехан", "цинкев", "циркун", "цитов", "цитрин"]);
 
 /**
  * How the Russian names begin that convertName() writes with Е in Cyrillic

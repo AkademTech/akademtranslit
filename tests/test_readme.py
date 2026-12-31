@@ -1,4 +1,5 @@
-"""The examples in README.md run, and give what the README says they give."""
+"""The examples in README.md run, and give what the README says they give; and
+those of docs/mend.md (0.18.0)."""
 
 from __future__ import annotations
 
@@ -18,6 +19,12 @@ README = Path(__file__).resolve().parent.parent / "README.md"
 def test_readme_examples():
     result = doctest.testfile(str(README), module_relative=False, encoding="utf-8")
     assert result.attempted > 0
+    assert result.failed == 0
+
+
+def test_the_examples_of_the_page_of_mend():
+    result = doctest.testfile(str(README.parent / "docs" / "mend.md"), module_relative=False, encoding="utf-8")
+    assert result.attempted > 15
     assert result.failed == 0
 
 

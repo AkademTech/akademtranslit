@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 
 from akademtranslit import convert
-from akademtranslit.documents import DocumentError, convert_document, document_format
+from akademtranslit.documents import DocumentError, convert_document, document_format, replace_in_document
 from akademtranslit.pages import _REFERENCES, _WITH_NO_END, unescape_html
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -229,9 +229,36 @@ def test_a_page_is_never_an_error():
         after = of_page(text, target)
         changed += after != text
         # What is not a letter, an apostrophe or a mark of the text stays.
+        # A "<" may be written &lt;, see below.
         keep = re.compile("[<>/=!?\\[\\]{}\\n]")
-        assert keep.findall(text) == keep.findall(after), text
+        assert keep.findall(text.replace("&lt;", "<")) == keep.findall(after.replace("&lt;", "<")), text
+        assert after.count("&lt;") >= text.count("&lt;")
     assert changed > 1500
+
+
+def test_a_less_than_sign_makes_no_tag():
+    """Read again, a page has the tags that it had, and each text is convert()
+    of the one that it was, however many ``<`` stand in it; the ``<`` that
+    would begin no tag stay as they are."""
+    rng = random.Random("0180")
+    pieces = ["<"] * 8 + ["а<б", "х < у", "5<6", "&lt;", "&#1096;", "&amp;", "шаҳар", "имг src=x", "б>", "Ш", "ў", "ş", "7", " ", " ", ",", "\n", "<b>", "</b>", "<i title='а<б'>",
+                                "<p>", "</p>", "<!-- а<б -->", "<title>а<б</title>"]
+    written = kept = 0
+    for turn in range(3000):
+        text = "<p>" + "".join(rng.choices(pieces, k=rng.randint(2, 12)))
+        target = ("latin_2026", "latin_1995", "cyrillic")[turn % 3]
+        after = of_page(text, target, skip_english=False)
+        before, again = Reader(text), Reader(after)
+        assert [tag for tag, _ in before.tags] == [tag for tag, _ in again.tags], text
+        assert [convert(one, target=target) for one in before.texts] == again.texts, text
+        written += after.count("&lt;") - text.count("&lt;")
+        kept += len(re.findall("<(?![a-z/!])", after))
+    assert written > 900 and kept > 2500
+
+
+def test_a_word_that_is_replaced_makes_no_tag():
+    result = replace_in_document("<p>а<шаҳар, 5<6</p>".encode("utf-8"), {"шаҳар": "script"}, format="html")
+    assert result.data.decode("utf-8") == "<p>а&lt;script, 5<6</p>"
 
 
 @pytest.mark.parametrize("name", (

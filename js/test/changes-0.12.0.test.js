@@ -363,10 +363,11 @@ test("B: the closed set of evaluation/english-2026-12", () => {
   const counts = { en: 0, found: 0, whole: 0, uz: 0, false: 0 };
   for (const row of rows) {
     const [, kind, text] = row.split("\t");
-    const spans = englishSpans(text);
+    // The passages alone (0.18.0): a single word of the list is not the text found.
+    const spans = english.passages(text);
     counts[kind] += 1;
     if (spans.length) counts[kind === "en" ? "found" : "false"] += 1;
     if (kind === "en" && spans.length === 1 && spans[0][0] === 0 && spans[0][1] === text.length) counts.whole += 1;
   }
-  assert.deepEqual(counts, { en: 50, found: 41, whole: 38, uz: 30, false: 0 });
+  assert.deepEqual(counts, { en: 50, found: 42, whole: 39, uz: 30, false: 0 }); // 41, 38 before 0.18.0
 });

@@ -31,7 +31,9 @@ The library is imported from ``src/`` of this repository, as
     them); and ``russian_spans(text)`` for ``one-word.tsv`` there (0.16.0).
 ``english-<version>.json``
     ``english_spans(text)`` and ``to_cyrillic(text, skip_english=True)`` for
-    every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0).
+    every row of ``evaluation/english-2026-12/sentences.tsv`` (0.11.0); and
+    for the texts of ``tests/english_samples.py``, with single English words,
+    what each call with ``skip_english=True`` gives (0.18.0).
 ``documents-<version>.json``
     The documents of ``tests/document_samples.py`` (0.11.0), and the workbooks
     of ``tests/workbook_samples.py`` and ``tests/program_workbooks.py`` and the
@@ -42,7 +44,9 @@ The library is imported from ``src/`` of this repository, as
     differently. ``texts`` has the files that are texts: HTML pages, and those
     of ``tests/text_samples.py`` (0.12.0). ``replaced`` of each has what
     ``document_texts`` reads, and what ``replace_in_document`` makes with some
-    of its words (0.14.0).
+    of its words (0.14.0). ``formula_words`` has what is a word in a formula
+    of Word, and the documents and texts of ``tests/mend_documents.py`` are
+    converted with ``mend=True`` (0.18.0).
 ``forms-<version>.json``
     ``stems`` and ``is_form`` (0.12.0): the grammar and its lists, the pairs
     of ``tests/form_samples.py``, and the stems of every 40th word of
@@ -54,6 +58,11 @@ The library is imported from ``src/`` of this repository, as
     ``syllables(text)`` and ``hyphenate(text, "|")`` (0.13.0) for the words and
     texts of ``tests/hyphenation_samples.py`` and every 60th word of
     ``evaluation/lexuz-2026-12``, in the three orthographies.
+``mend-<version>.json``
+    What ``mend_detailed`` changes in the texts of ``tests/mend_samples.py``
+    and of ``evaluation/mend-2026-12``, and in random ones, without options,
+    with ``lines``, with ``words`` and with both; and the closed classes of
+    ``akademtranslit.mend`` (0.18.0).
 ``unicode-<unidata version>.json``
     Python's view of every code point: the character classes of ``str`` and
     ``re`` the library relies on, case mappings and NFC, NFKC and NFKD of
@@ -71,6 +80,7 @@ import gzip
 import hashlib
 import importlib
 import io
+import itertools
 import json
 import re
 import sys
@@ -93,16 +103,21 @@ sys.path.insert(0, str(REPO / "tools"))
 sys.path.insert(0, str(REPO / "tests"))
 
 import akademtranslit as lib  # noqa: E402
+import code_samples  # noqa: E402  tests/code_samples.py
 import document_samples  # noqa: E402  tests/document_samples.py
+import english_samples  # noqa: E402  tests/english_samples.py
 import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
+import mend_documents  # noqa: E402  tests/mend_documents.py
+import mend_samples  # noqa: E402  tests/mend_samples.py
 import name_samples  # noqa: E402  tests/name_samples.py
 import page_samples  # noqa: E402  tests/page_samples.py
 import program_workbooks  # noqa: E402  tests/program_workbooks.py
 import text_samples  # noqa: E402  tests/text_samples.py
 import workbook_samples  # noqa: E402  tests/workbook_samples.py
 from akademtranslit import forms as lib_forms  # noqa: E402
+from akademtranslit import parts as lib_parts  # noqa: E402
 from akademtranslit import rules as lib_rules  # noqa: E402
 from akademtranslit.documents import DocumentError, convert_document, document_texts, replace_in_document  # noqa: E402
 
@@ -724,12 +739,21 @@ def tables() -> dict:
             for name in (
                 "STRONG_WORDS", "LINKING_WORDS", "HELPER_WORDS", "UZBEK_WORDS", "MIN_WORDS", "MIN_SIGNS",
                 "WORDS_PER_SIGN", "SIGNS_PER_DOUBT", "NAME_WORDS", "STREET_WORDS",
+                # 0.18.0: the words of the list
+                "LISTED_WORDS", "LISTED_NAMES", "LISTED_ABBREVIATIONS", "ENGLISH_ENDINGS", "NOT_ENGLISH_FORMS",
+                "ONLY_IN_PASSAGES", "MIN_LETTERS_BEFORE_SUFFIX",
             )
         },
         "detailed": {
             "REASONS": jsonable(detailed.REASONS),
             "AMBIGUOUS_REASONS": jsonable(detailed.AMBIGUOUS_REASONS),
             "_OTHER_LETTERS": jsonable(detailed._OTHER_LETTERS),
+            # 0.18.0: the texts of tests/code_samples.py
+            "texts": [
+                [text, target, jsonable(lib.segments(text)), [list(word) for word in jsonable(lib.convert_detailed(text, target=target))]]
+                for text in code_samples.texts()
+                for target in (lib.CYRILLIC, lib.LATIN_1995, lib.LATIN_2026)
+            ],
         },
         "normalize": {
             "_CYRILLIC_FOLD": jsonable(normalize._CYRILLIC_FOLD),
@@ -863,11 +887,12 @@ def changed_parts(result) -> dict:
 
 def document_cases() -> list:
     """Each sample of tests/document_samples.py, workbook_samples.py,
-    program_workbooks.py and page_samples.py, with what the library makes of
-    it. A part that is not UTF-8 is ``{"latin1": text}``, a character for
-    each byte."""
+    program_workbooks.py, page_samples.py and mend_documents.py (0.18.0), with
+    what the library makes of it. A part that is not UTF-8 is ``{"latin1":
+    text}``, a character for each byte."""
     out = []
-    for sample in document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES:
+    samples = document_samples.SAMPLES + workbook_samples.SAMPLES + program_workbooks.SAMPLES + page_samples.SAMPLES
+    for sample in [*samples, *mend_documents.SAMPLES]:
         case = {
             "id": sample.id,
             "about": sample.about,
@@ -896,15 +921,22 @@ def document_cases() -> list:
 
 
 def text_cases() -> list:
-    """The files that are texts, converted with ``format`` given."""
+    """The files that are texts, converted with ``format`` given; those of
+    tests/mend_documents.py (0.18.0) with ``mend=True``, and maybe the terms
+    of a ``Protect``."""
     out = []
     given = [(name, "html", target, text) for name, target, text, _ in page_samples.PAGES]
     given += [sample[:4] for sample in text_samples.TEXTS]
     given += [(name, format, "latin_2026", text) for name, format, text, _, _ in text_samples.REFUSED]
-    for name, format, target, text in given:
+    mended = [((name, format, target, text), {"mend": True, **options}) for name, format, target, text, _, _, options in mend_documents.TEXTS]
+    for (name, format, target, text), options in [(one, {}) for one in given] + mended:
         case = {"id": name, "format": format, "target": target, "text": text}
+        if options:
+            case["options"] = options
+            if "protect" in options:
+                options = dict(options, protect=lib.Protect(terms=options["protect"]))
         try:
-            result = convert_document(text.encode("utf-8"), target=target, format=format)
+            result = convert_document(text.encode("utf-8"), target=target, format=format, **options)
         except DocumentError as error:
             case["error"] = {"code": error.code, "message": str(error)}
         else:
@@ -912,6 +944,26 @@ def text_cases() -> list:
             case["replaced"] = read_and_replaced(text.encode("utf-8"), format)
         out.append(case)
     return out
+
+
+def formula_words() -> list:
+    """What a formula may have -> in which of its places it is a word to
+    convert (0.18.0): a bit for each place, to Cyrillic and then to Latin, and
+    once more for a word with a space on both sides."""
+    rows = [line.split("\t") for line in gzip.decompress(LEXUZ.read_bytes()).decode("utf-8").split("\n")]
+    words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::120]
+    words += [name for functions in lib_parts._FUNCTIONS.split() for name in (functions, functions + "x", functions + "dt", functions + "lar")]
+    words += ["".join(some) for some in itertools.product("aghmoU", "abstU", "aehmI")]
+    words += [lib.convert(word, "latin_1995", "cyrillic") for word in words] + ["Vтез", "тeзлик", "АВС", "АВСЕ", "МАССА", "и\u0306ўл", "αβγ", "Σмасса", "=", "12"]
+    # Two letters, those that look like Latin ones among them; and three of these alone.
+    words += ["".join(some) for some in itertools.product("авгмсшўх", "авгмсшўх")] + ["".join(some) for some in itertools.product("асух", repeat=3)]
+    words += ["va", "av", "б₁в", "б'в", "см²", "и\u0306у", "и\u0306", "аb", "ш", "сорт"]
+    given = dict.fromkeys(form for word in words for form in (word, word.capitalize(), word.upper()))
+    return [
+        [word, sum(lib_parts._is_formula_word(word, place, target, apart) << (place + 4 * (target != "cyrillic") + 8 * apart)
+                   for place in range(4) for target in ("cyrillic", "latin_2026") for apart in (False, True))]
+        for word in given
+    ]
 
 
 # --- files --------------------------------------------------------------------------------
@@ -1007,6 +1059,18 @@ def documents() -> dict:
         }
         for row in sentence_rows(sentences)
     }
+    # 0.18.0: single English words, those of the two files and of tests/english_samples.py.
+    english["words"] = [
+        {
+            "text": text,
+            "english_spans": lib.english_spans(text),
+            "latin_2026": lib.convert(text, target=lib.LATIN_2026, skip_english=True),
+            "cyrillic": lib.convert(text, target=lib.CYRILLIC, skip_english=True),
+            "detailed": [[w.start, w.end, w.result, list(w.reasons)] for w in lib.convert_detailed(text, skip_english=True)],
+            "report": jsonable(lib.migration_report(text, skip_english=True)),
+        }
+        for text in english_samples.texts()
+    ]
 
     # 0.12.0: the forms of a word.
     found = form_cases()
@@ -1026,6 +1090,11 @@ def documents() -> dict:
     divided = header("hyphenation", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     divided["results"] = [[text, lib.syllables(text), lib.hyphenate(text, "|")] for text in given]
 
+    # 0.18.0: text copied from a PDF.
+    given = mend_texts()
+    mended = header("mend", json.dumps(given, ensure_ascii=False).encode("utf-8"))
+    mended.update(mend_cases(given))
+
     # 0.11.0: the documents.
     cases = document_cases()
     given = [[case[key] for key in ("id", "parts", "source", "target", "options")] for case in cases]
@@ -1034,10 +1103,12 @@ def documents() -> dict:
     converted = header("documents", json.dumps(given, ensure_ascii=False).encode("utf-8"))
     converted["cases"] = cases
     converted["texts"] = texts
+    converted["formula_words"] = formula_words()
 
     return {
         f"documents-{version}.json": dump(converted),
         f"hyphenation-{version}.json": dump(divided, compact=True),
+        f"mend-{version}.json": dump(mended, compact=True),
         f"migration-{version}.json": dump(migration),
         f"names-{version}.json": dump(names, compact=True),
         f"options-{version}.json": dump(options, compact=True),
@@ -1076,6 +1147,43 @@ def hyphenation_cases() -> list:
     words = sorted({cells[1] for cells in rows if len(cells) > 3 and cells[2] == "word"})[::60]
     out += [lib.convert(word, "latin_1995", target) for target in ORTHOGRAPHIES for word in words]
     return list(dict.fromkeys(out))
+
+
+def mend_texts() -> list:
+    """The texts of tests/mend_samples.py and of evaluation/mend-2026-12, each
+    also in Cyrillic, and random ones (0.18.0)."""
+    samples = mend_samples
+    given = [text for text, _, _ in samples.damaged() + samples.pairs() + samples.with_known()] + samples.untouched() + samples.KEPT
+    given += [text for text, _ in samples.MARKS + samples.CHARACTERS + samples.at_lines() + samples.LINES + samples.WITH_WORDS]
+    given += [lib.convert(text, "latin_1995", "cyrillic") for text in given]
+    return list(dict.fromkeys(given + samples.random_texts(900, seed=1800)))
+
+
+#: The closed classes of akademtranslit.mend that the port has too, and those
+#: of its patterns that are made of words.
+MEND_LISTS = ("AFTER_HANGING", "AFTER_LETTERS", "ALSO_WORDS", "BEFORE_TUTUQ", "BEFORE_VA", "CLASSES", "CLOSINGS", "ENDS_IN_TUTUQ",
+              "FIRST_PARTS", "FIRST_WORDS", "GREETINGS", "IMPERATIVES", "NAMES_LETTERS", "NOT_FIRST", "NOT_TWICE", "NOT_VERBS",
+              "PAIRS", "PREFIXES", "SHORT_ADJECTIVES", "TWICE", "VERBS_BEFORE")
+MEND_PATTERNS = ("AFTER_WORDS", "ALIKE", "BEFORE_O", "ENDS_IN_G", "IK_IY", "INTENSIVE", "SECOND_PARTS", "SUFFIXES",
+                 "SUFFIXES_AFTER_VOWEL", "SURNAME", "VERBAL_NOUN")
+
+
+def mend_cases(given: list) -> dict:
+    """What mend_detailed changes in each of ``given``: ``[text, without
+    options, with lines, with words, with both]`` (0.18.0)."""
+    module = importlib.import_module("akademtranslit.mend")  # the package's mend() hides it
+    lists = {name.lower(): getattr(module, name, None) or getattr(module, f"_{name}") for name in MEND_LISTS}
+    words = sorted({*mend_samples.WORDS, *mend_samples.right_words()})
+    known = frozenset(words)
+    options = ({}, {"lines": True}, {"words": known}, {"lines": True, "words": known})
+    changes = lambda text, some: [[c.start, c.end, c.old, c.new, c.kind] for c in lib.mend_detailed(text, **some)]  # noqa: E731
+    return {
+        "kinds": list(module.KINDS),
+        "lists": jsonable(lists),
+        "patterns": {name.lower(): getattr(module, f"_{name}_RE").pattern for name in MEND_PATTERNS},
+        "words": words,
+        "results": [[text, *(changes(text, some) for some in options)] for text in given],
+    }
 
 
 def sentence_rows(data: bytes) -> list:

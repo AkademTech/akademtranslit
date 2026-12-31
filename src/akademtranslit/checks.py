@@ -75,9 +75,11 @@ CODES = (
     MARK_FORM,
 )
 
-# The two codes migration_report adds.
+# The codes migration_report adds: two, and that of what skip_english keeps
+# (0.18.0), the reason of convert_detailed.
 ROUND_TRIP = "round-trip"
 SEPARATOR = "separator"
+ENGLISH_SKIPPED = "english-skipped"
 
 # A run of the characters strip_invisible removes.
 _INVISIBLE_RUN_RE = re.compile(_INVISIBLE_RE.pattern + "+")
@@ -302,11 +304,12 @@ def _codes(codes):
     return frozenset(codes)
 
 
-def migration_report(text: str, *, protect=True) -> dict:
+def migration_report(text: str, *, protect=True, skip_english=False) -> dict:
     """What converting a ``latin_1995`` text to ``latin_2026`` does to it.
 
-    ``protect`` is as for :func:`~akademtranslit.convert`. Returns a dict
-    with these keys, in this order:
+    ``protect`` and ``skip_english`` (0.18.0) are as for
+    :func:`~akademtranslit.convert`. Returns a dict with these keys, in this
+    order:
 
     ``words``
         the words outside the protected spans (a lone mark is not one);
@@ -325,7 +328,10 @@ def migration_report(text: str, *, protect=True) -> dict:
         ``"round-trip"`` if the word does not come back from ``latin_2026``
         as it was (the suggestion is what comes back), or else
         ``"separator"`` if it has ``sʼh``, which ``latin_2026`` writes as
-        ``sh`` (the suggestion is the word in ``latin_2026``);
+        ``sh`` (the suggestion is the word in ``latin_2026``); with
+        ``skip_english=True``, each English passage or word that stays as it
+        is, as ``"english-skipped"`` with no suggestion, and no other finding
+        in it;
     ``result``
         the text in ``latin_2026``.
 
@@ -339,14 +345,25 @@ def migration_report(text: str, *, protect=True) -> dict:
     :func:`validate` on the result reports its ``sh`` as a ``"digraph"``.
     """
     settings = _settings(protect)
-    from . import convert
+    from . import ENGLISH, _without_passages, convert, english_spans
 
-    result = convert(text, LATIN_1995, LATIN_2026, protect=settings)
-    back = convert(result, LATIN_2026, LATIN_1995, protect=settings)
+    result = convert(text, LATIN_1995, LATIN_2026, protect=settings, skip_english=skip_english)
+    back = convert(result, LATIN_2026, LATIN_1995, protect=settings, skip_english=skip_english)
     check = validate(text, LATIN_1995, protect=settings)
+    spans = _spans(text, settings) if text else []
+    if skip_english:
+        spans = _without_passages(spans, english_spans(text), ENGLISH)
+        kept = bytearray(len(text))
+        for a, b, kind in spans:
+            if kind == ENGLISH:
+                kept[a:b] = b"\x01" * (b - a)
+        check = [finding for finding in check if 0 in kept[finding[0]:finding[1]]]
     found = {(start, end) for start, end, _, _ in check}
     words = changed = protected = 0
-    for a, b, kind in _spans(text, settings) if text else ():
+    for a, b, kind in spans:
+        if kind == ENGLISH:
+            check.append((a, b, ENGLISH_SKIPPED, None))
+            continue
         if kind is not None:
             protected += 1
             continue
@@ -373,7 +390,7 @@ def migration_report(text: str, *, protect=True) -> dict:
         "words": words,
         "changed": changed,
         "protected": protected,
-        "round_trip": back == convert(text, LATIN_1995, LATIN_1995, protect=settings),
+        "round_trip": back == convert(text, LATIN_1995, LATIN_1995, protect=settings, skip_english=skip_english),
         "rules_version": RULES_VERSION,
         "check": check,
         "result": result,

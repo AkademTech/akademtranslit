@@ -76,6 +76,16 @@ The kinds:
     or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0). A word
     with a letter from another alphabet is never a token.
 
+    A code is a token too (0.18.0): three parts or more, joined by hyphens,
+    each of one to four capitals ``A``-``Z`` or of digits, two at least with
+    letters and one with digits, and ``SH`` or ``CH`` in one of them:
+    ``ID-CH-0045``, ``UZ-SH-2026-17``. Its ``CH`` is not the letter of a
+    word. The words after a hyphen and the suffix are not in it
+    (``UZ-SH-2026-17-son``, ``SCH-15-Xga``). A code with no ``SH`` or ``CH``
+    is converted as it was (``ID-AB-0045`` -> ``ИД-АБ-0045``; in the 2026
+    alphabet it is the same), and so are fewer parts (``PF-60``, ``SH-200``)
+    and a code in Cyrillic letters.
+
 **A suffix after a token or a term** (0.5.0). A word may end in a suffix
 after a token or a term: a run of lowercase ``a``-``z`` that
 :data:`~akademtranslit.rules.STEM_SUFFIXES` matches whole. The suffix is
@@ -689,6 +699,20 @@ _LISTED_ABBREVIATION_RE = re.compile(
     "(?:" + "|".join(latin for latin, _ in UZBEK_ABBREVIATIONS if not latin.isupper()) + ")(?:" + _MARK + "*[a-z]+)?"
 )
 
+# A code (0.18.0): parts of capitals or of digits, joined by hyphens, and what
+# joins it to a word before it or after it. The letters S and C before an H are
+# what conversion would change in it; the rest of a code is found from there.
+_HYPHENS = "-\N{HYPHEN}\N{NON-BREAKING HYPHEN}"
+_SH_CH_RE = re.compile("[SC]H")
+_CODE_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" + _HYPHENS)
+_CODE_RE = re.compile(
+    "(?<!\\w)(?<![\\w" + re.escape("".join(APOSTROPHE_VARIANTS)) + "][" + _HYPHENS + "])"
+    "(?:[A-Z]+|[0-9]+)(?:[" + _HYPHENS + "](?:[A-Z]+|[0-9]+))+"
+)
+_CODE_PART_RE = re.compile("[A-Z]+|[0-9]+")
+_CODE_LETTERS = 4  # the most letters a part has: more are a word, TOSHKENT-2026
+_CYRILLIC_RUN_RE = re.compile("[\u0400-\u04ff]+")
+
 _BRACE_RE = re.compile("[{}]")
 _MESSAGE_SYNTAX_RE = re.compile("[{}#]")
 _SPACE_RE = re.compile(r"\s*")
@@ -856,6 +880,61 @@ def _find_token(scanner, pos, end):
             pos = m.end()
 
 
+def _find_code(scanner, pos, end):
+    """The first code in ``text[pos:end]`` (0.18.0): ``ID-CH-0045``.
+
+    Looked for from each ``SH`` and ``CH`` in capitals, which most texts have
+    not: the run of capitals, digits and hyphens around it is read once, and
+    the search goes on after it."""
+    text = scanner.text
+    at = pos
+    while True:
+        sign = _SH_CH_RE.search(text, at, end)
+        if sign is None:
+            return None
+        first = sign.start()
+        while first > at and text[first - 1] in _CODE_CHARS:
+            first -= 1
+        at = sign.end()
+        while at < end and text[at] in _CODE_CHARS:
+            at += 1
+        while first < at and text[first] in _HYPHENS:
+            first += 1  # a dash of a list: -ID-CH-0045
+        m = _CODE_RE.match(text, first, at)
+        if m is not None and _is_code(text, first, m.end(), end):
+            return (first, m.end(), TOKEN, None)
+
+
+def _is_code(text: str, start: int, stop: int, end: int) -> bool:
+    """True if ``text[start:stop]``, parts of capitals or digits, is a code:
+    three parts or more, two with letters, one with digits, none with more
+    than four letters; and what follows is no part of it, but the end, a mark
+    of punctuation, an Uzbek suffix in either alphabet (``SCH-15-Xga``) or a
+    word in lowercase after a hyphen (``UZ-SH-2026-17-son``)."""
+    parts = _CODE_PART_RE.findall(text, start, stop)
+    letters = [part for part in parts if not part.isdigit()]
+    if len(parts) < 3 or len(letters) < 2 or len(letters) == len(parts) or max(map(len, letters)) > _CODE_LETTERS:
+        return False
+    if stop >= end:
+        return True
+    after = text[stop]
+    if after in _HYPHENS:
+        return stop + 1 >= end or not (text[stop + 1].isalnum() or text[stop + 1] == "_") or text[stop + 1].islower()
+    if after in APOSTROPHE_VARIANTS:
+        return text[stop - 1] not in "OG"  # Oʻ and Gʻ are letters of Uzbek
+    if after == "_":
+        return False
+    if _L_RE.match(text, stop, end) is None:
+        return True
+    m = _CYRILLIC_RUN_RE.match(text, stop, end)
+    if m is not None:  # what conversion writes: SCH-15-Xга
+        return m.group().islower() and _L_RE.match(text, m.end(), end) is None
+    j = stop
+    while j < end and text[j] in _ASCII_LOWER:
+        j += 1
+    return (j >= end or _L_RE.match(text, j, end) is None) and _suffix_after(text, stop, j)
+
+
 # Where a term may start: not after a letter or digit, and not after a letter
 # or digit and a mark (0.5.1). Before, only the first: a mark is not a letter,
 # so in boʻsh, qoʻshing and taʼsh the term sh was found after the mark.
@@ -934,7 +1013,7 @@ _DOI_FINDERS = (_needs("10.", _trimmed(_DOI)),)
 _MARKUP_FINDERS = (_plain(_TAG), _find_comment)
 _PLACEHOLDER_FINDERS = (_find_icu, _find_double_braces, _needs("%", _plain(_PRINTF)))
 _PATH_FINDERS = (_trimmed(_PATH), _plain(_FILE_NAME))
-_TOKEN_FINDERS = (_find_token,)
+_TOKEN_FINDERS = (_find_token, _find_code)
 
 
 def _finders(settings: Protect) -> list:

@@ -40,7 +40,7 @@ SCRIPTS = (CYRILLIC, LATIN_1995, LATIN_2026)
 #: month to change it, its number in the month follows (``2026.11.2``). A
 #: release that changes none of their output keeps the value;
 #: ``tools/golden.py --check`` fails if one does and the value stays.
-RULES_VERSION = "uz-2026-alphabet+project-2026.12.12"
+RULES_VERSION = "uz-2026-alphabet+project-2026.12.13"
 
 # --- the two modifier marks --------------------------------------------------
 #
@@ -419,6 +419,29 @@ TS_SHORT_WORDS = (
     "blits", "frits", "gerts", "grats", "kats", "lits", "litse", "litso", "litsu", "lutsk", "marts", "mets", "metso",
     "natsi", "otets", "ovets", "plats", "setse", "spets", "vitse",
 )
+
+#: The abbreviations of Uzbek with ``SH`` or ``CH``, of four capitals or fewer
+#: (0.18.0): before a hyphen and a number they are what they are anywhere
+#: (``SHNQ-2``), where other letters may be an abbreviation or a model
+#: (``SH-200``), and :func:`akademtranslit.convert_detailed` says so. It says
+#: nothing else of them, and conversion does not read the list.
+SH_CH_ABBREVIATIONS = ("AQSH", "ICHB", "ICHK", "MCHJ", "SHES", "SHHT", "SHNQ", "TSH")
+
+#: How the common words begin that Uzbek writes with ``ц`` first (0.18.0), in
+#: lowercase Cyrillic, with some Russian ones that Uzbek texts have. Any other
+#: word with a capital ``Ц`` is most likely a name, ``Цой``, which a document
+#: in Latin may have with ``Ts``: :func:`akademtranslit.convert_detailed` says
+#: so. The names that begin as a common word does come second.
+TS_WORDS = (
+    "цапф", "цейтнот", "целев", "целей", "целестин", "целик", "целлоф", "целлул", "целлюл", "целом", "целоф", "цель",
+    "целю", "целях", "цемент", "цена", "цене", "ценз", "ценн", "ценов", "цент", "цену", "цены", "цеолит", "цербер",
+    "цервик", "цереб", "церемон", "церий", "церкв", "церков", "цесарк", "цесси", "цетан", "цетир", "цеф", "цех", "циан",
+    "цивилиз", "циветт", "цигар", "цигей", "цигун", "цезий", "цикад", "цикл", "цикор", "цикут", "цилиар",
+    "циласт", "цилинд", "цимбал", "цинг", "циник", "циничн", "цинизм", "цинк", "циннамон", "циновк", "ципро", "циркад",
+    "цирк", "цирро", "цирюл", "цист", "цитад", "цитат", "цитва", "цитиз", "цито", "цитр", "цифер", "цифл", "цифр",
+    "цихлид", "цоиз", "цокол", "цоколь", "цугцванг", "цукат", "цунами",
+)
+TS_NAMES = ("целиков", "центер", "цехан", "цинкев", "циркун", "цитов", "цитрин")
 
 #: How the Russian names begin that :func:`akademtranslit.convert_name` writes
 #: with ``Е`` in Cyrillic when their Latin spelling has ``E`` (0.12.0):

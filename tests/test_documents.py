@@ -228,7 +228,7 @@ def test_the_parts_of_a_docx():
     }.items():
         assert texts(after[name]) == expected
     assert texts(after["word/charts/chart1.xml"], "a:t") == ["Hosil", "dorlik"]
-    # The numbers of a chart, its formulas and the format of its numbers stay.
+    # The numbers of a chart, its formulas and the codes in the format of its numbers stay.
     assert texts(after["word/charts/chart1.xml"], "c:v") == ["Ğalla", "1-çorak", "12,5 минг"]
     assert texts(after["word/charts/chart1.xml"], "c:f") == texts(before["word/charts/chart1.xml"], "c:f")
     assert texts(after["word/charts/chartex1.xml"], "cx:pt") == ["Çöl", "5 минг"]
@@ -275,7 +275,7 @@ def test_pictures_text_boxes_formulas_and_captions():
     assert 'name="Расм 1" descr="Toğ &amp; daryo manzarasi" title="Manzara"' in xml
     assert "name=\"rasm.png\" descr='Qişloq «yöli»'" in xml and 'descr="Matn qutisi"' in xml
     assert texts(xml)[:8] == ["Rasm", "ostida", "Mat", "Quti", "dagi matn", "Quti", "dagi matn", "ndan söng"]
-    assert "<m:t>Ў=тезлик</m:t>" in xml
+    assert "<m:t>Ў=tezlik</m:t>" in xml
     assert '<w:tblCaption w:val="Aholi"/><w:tblDescription w:val="Şaharlar böyiça"/>' in xml
 
 

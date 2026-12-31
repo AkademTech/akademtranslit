@@ -5,7 +5,7 @@
 
 import { DocumentError } from "./archive.js";
 import { CDATA, TEXT, attributes, escape } from "./markup.js";
-import { AS_IS, AS_VALUE, DELETED, IN_TEXT, KEEPS, Part, makeBlock, textBlock } from "./parts.js";
+import { AS_IS, AS_TEXT, AS_VALUE, DELETED, IN_TEXT, KEEPS, Part, breakNode, isBreak, makeBlock, textBlock } from "./parts.js";
 
 // --- references --------------------------------------------------------------------------
 
@@ -202,6 +202,10 @@ const CLOSINGS = new Map([...RAW, "title", "textarea"].map((name) => [name, new 
 const CODE_RE = new RegExp(`(?:^|[${S}_\\-])${anyCase("(?:code|codemirror|language|lang)")}(?=[${S}_\\-]|$)`, "u");
 const CHARSET_RE = new RegExp(`${anyCase("charset")}[${S}]*=[${S}]*["']?([^${S};"']+)`, "u");
 
+// What makes a "<" before it more than a sign: to a browser a letter of ASCII, "/",
+// "!" and "?"; any other Latin letter to a reader that is less strict.
+const BEGINS_TAG_RE = /^[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f/!?]/u;
+
 // How the value of an attribute with no quotes is written.
 const AS_BARE_VALUE = 3;
 const BARE_ESCAPES = new Map([
@@ -258,6 +262,7 @@ export class Page extends Part {
     this.counts = new Map(); // how many of each are in it
     this.foreign = 0; // in svg or math
     this.charset = null; // as the page names it
+    this.afterLess = []; // where the changes right after a "<" of the text begin
   }
 
   read() {
@@ -292,6 +297,8 @@ export class Page extends Part {
 
   /** The text text[start:end] of the paragraph. */
   words(start, end, kind = TEXT) {
+    // The byte order mark of the file is not a character of its text.
+    if (start === 0 && this.conversion.mends && this.text.startsWith("\u{FEFF}")) start = 1;
     if (start >= end || this.hidden) return;
     this.mode = this.blocks.at(-1).removed ? DELETED : IN_TEXT;
     this.strips = KEEPS;
@@ -305,8 +312,59 @@ export class Page extends Part {
     this.convert(block.main);
   }
 
-  between(text) {
-    if (!this.hidden) this.gap(text);
+  between(text, node = null) {
+    if (!this.hidden) this.gap(text, node);
+  }
+
+  /** The line ends of the file around a <br> are spaces that nobody sees; the line ends there, once. */
+  shown(items) {
+    const out = items.map(([text]) => text);
+    const isText = (n) => n >= 0 && n < items.length && items[n][1] !== null && !isBreak(items[n][1]);
+    items.forEach(([text, node], n) => {
+      if (text !== "\n" || !(node === null || isBreak(node))) return;
+      if (isText(n - 1)) {
+        const before = out[n - 1];
+        let end = before.length;
+        while (end > 0 && SPACES.has(before[end - 1])) end--;
+        out[n - 1] = before.slice(0, end) + " ".repeat(before.length - end);
+      }
+      if (isText(n + 1)) {
+        const after = out[n + 1];
+        let start = 0;
+        while (start < after.length && SPACES.has(after[start])) start++;
+        out[n + 1] = " ".repeat(start) + after.slice(start);
+      }
+    });
+    return out.join("");
+  }
+
+  /** As in any part; and a change right after a "<" of the text is kept in ``afterLess``, for result(). */
+  change(node, start, end, written, old) {
+    if (node.form === AS_TEXT) {
+      const at = node.at + (node.places === null ? start : node.places[start]);
+      if (at > 0 && this.text[at - 1] === "<") this.afterLess.push(at);
+    }
+    super.change(node, start, end, written, old);
+  }
+
+  /**
+   * The page with its changes. A "<" of the text (а<б, with no Latin letter
+   * after it) would begin a tag before what is written now: it is "&lt;" then
+   * (0.18.0).
+   */
+  result() {
+    if (this.afterLess.length) {
+      const changes = new Map();
+      for (const [start, end, written] of this.changes) if (end > start) changes.set(start, [end, written]);
+      for (const start of this.afterLess) {
+        let at = start;
+        let written = "";
+        while (!written && changes.has(at)) [at, written] = changes.get(at); // what is taken away has nothing in its place
+        if (BEGINS_TAG_RE.test(written || this.text.slice(at, at + 1))) this.changes.push([start - 1, start, "&lt;"]);
+      }
+      this.afterLess = [];
+    }
+    return super.result();
   }
 
   /** Where a comment, a declaration or an instruction ends, or -1. */
@@ -360,7 +418,7 @@ export class Page extends Part {
       return close;
     }
     if (BLOCKS.has(name) || (this.foreign && SVG_BLOCKS.has(name))) this.flush();
-    else if (name === "br") this.between("\n");
+    else if (name === "br") this.between("\n", empty && this.conversion.mends ? breakNode(start, end) : null);
     else if (OBJECTS.has(name) || KEPT.has(name)) this.between(" ");
     else if (name !== "del") return end;
     if (!empty) {

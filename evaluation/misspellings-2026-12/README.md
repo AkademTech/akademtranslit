@@ -1,17 +1,19 @@
 # Misspelt loanwords, December 2026
 
-`stems.tsv` lists 139 stems in the 1995 Latin alphabet with their Cyrillic. Of
-them, 117 are loanwords as they are often misspelt, where the letters still say
+`stems.tsv` lists 190 stems in the 1995 Latin alphabet with their Cyrillic. Of
+them, 168 are loanwords as they are often misspelt, where the letters still say
 which word is meant: `klient` for `kliyent` (клиент), `obekt` for `obyekt`
 (объект), `resept` for `retsept` (рецепт), since 0.16.0 `reestr` for
-`reyestr` (реестр), and since 0.17.1 75 with `s` for `z`, `deposit` for `depozit`
-(депозит), and `motosikl` for `mototsikl` (мотоцикл). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
+`reyestr` (реестр), since 0.17.1 75 with `s` for `z`, `deposit` for `depozit`
+(депозит), and `motosikl` for `mototsikl` (мотоцикл), and since 0.18.0 51 terms in
+`-oz` and `-oza`, `stenos` for `stenoz` (стеноз) and `glukosa` for `glyukoza`
+(глюкоза). In 19 more, of 0.16.0, the word is right and its `ts` is `т` +
 `с`, not `ц`: `sportsmen` (спортсмен). It is the fifth source of the
 Latin → Cyrillic table: `tools/build_lexicon.py` reads it in its step 10, after
 `evaluation/loanwords-2026-12/`.
 
 `sz.tsv` is for the tests: 155 words, those with `s` for `z` and words that look
-like them.
+like them. `oz.tsv` (0.18.0) is the same for the terms in `-oz` and `-oza`, 97 words.
 
 The rules read such a word by its letters, and an `e` after a vowel is `э` for
 them: `klient` gave клиэнт, `dieta` диэта. That is right in other words
@@ -37,7 +39,7 @@ the order of the letters. The columns are those of
 
 `sz.tsv` has `latn`, `cyrl` and `kind`: `misspelt` (`s` for `z`), `cell` (the name of
 a cell, `leykosit` лейкоцит), `as-before` (a word with an `s` of its own, `vosita`
-восита, `opposit` оппосит) or `other`.
+восита, `opposit` оппосит) or `other`. `oz.tsv` has the same columns.
 
 ## How the table uses it
 
@@ -67,6 +69,13 @@ there is `suggest_spelling`.
   otherwise than before. `analis`, `diagnos`,
   `gipnos`, `narkos`, `nevros`, `plasma`, `prognos`, `protes`, `sintes` and `visa` take
   suffixes only: `protest`, `plasmassa` and `diagnostika` begin with three of them.
+- Nor is there a rule for `-os` and `-osa` (0.18.0): `asos`, `ixlos`, `kosmos`, `kosa` and
+  `ribosoma` have an `s` of their own. The diseases in `-os` take suffixes only, since
+  other terms begin with them: `trombosit` (тромбоцит), `psixosomatik`, `artroskopiya`,
+  `nefrostoma`; and so do `basa`, `dosa` and `fasa`, for `fasad`. The sugars in `-osa`
+  take anything: `glukosamin` is глюкозамин. `selluloza`, `tuberkuloz` and `tuberkulyos`
+  have rows too, so that these spellings are written as the others: целлюлоза, туберкулёз.
+  None of the 217,855 words of `evaluation/` is written otherwise than before.
 - `visit` is визит, but the Cyrillic word висит is a word too, and
   `cyrillic_spelling` says nothing of it.
 

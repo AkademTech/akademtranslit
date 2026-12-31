@@ -1,13 +1,14 @@
-"""English passages in Uzbek text (0.11.0).
+"""English passages and words in Uzbek text (0.11.0; single words, 0.18.0).
 
 Uzbek Latin and English share their letters, and an English sentence, title
 or address inside Uzbek text is converted as Uzbek by default: ``The study``
 becomes ``Тҳе студй`` in Cyrillic, and ``She`` becomes ``Şe`` in the 2026
-alphabet. :func:`english_spans` finds the passages that look English, so
-that :func:`~akademtranslit.convert` can keep them as they are
+alphabet. :func:`english_spans` finds the passages that look English, and the
+words of a short list (:mod:`akademtranslit.english_words`), so that
+:func:`~akademtranslit.convert` can keep them as they are
 (``skip_english=True``). It is a heuristic, not language identification: it
-has no dictionary, only the small words of English and the signs that a word
-is Uzbek, and it would rather miss an English passage than keep an Uzbek one.
+has the small words of English, the signs that a word is Uzbek and that list,
+and it would rather miss an English passage than keep an Uzbek one.
 
 >>> from akademtranslit import english_spans
 >>> text = "Annotatsiya. The article describes the role of the family in society."
@@ -19,8 +20,10 @@ from __future__ import annotations
 
 import re
 
-from .rules import CYRILLIC_WORD, _words, word_class
+from .english_words import ABBREVIATIONS, NAMES, WORDS
+from .rules import CYRILLIC_WORD, STEM_SUFFIXES, _words, word_class
 from .russian import _LINE_ENDS, _SENTENCE_ENDS, _quotes, _trimmed, _with_quotes
+from .tables import APOSTROPHE_VARIANTS
 
 #: The English function words that are no Uzbek word: none of them is a form
 #: of the Uzbek texts of ``evaluation/``. A passage has one of them, or
@@ -151,11 +154,166 @@ _ORDINALS = frozenset(("st", "nd", "rd", "th"))
 # What _read finds.
 ENGLISH, NAME, UZBEK, SHORT, OTHER = "english", "name", "uzbek", "short", "other"
 
+# --- the words of the list (0.18.0) ----------------------------------------------------------------
+
+#: The words of :mod:`~akademtranslit.english_words`, read in any case, its
+#: names and its abbreviations.
+LISTED_WORDS = frozenset(WORDS.split())
+LISTED_NAMES = frozenset(NAMES.split())
+LISTED_ABBREVIATIONS = frozenset(ABBREVIATIONS.split())
+
+#: The regular endings that a listed word may have: ``searches``,
+#: ``publisher``, ``unleashed``; ``-ings`` and ``-ments`` are the plurals.
+ENGLISH_ENDINGS = ("s", "es", "ed", "ing", "ings", "er", "ers", "able", "ly", "less", "ful", "ness", "ment", "ments")
+
+#: The regular forms that are Uzbek words too, and so are not read: *your
+#: ball* (``shar`` + ``ing``), *your doubt*, *your candle*; ``drencher`` is
+#: the дренчер of a fire main.
+NOT_ENGLISH_FORMS = frozenset(
+    "changing choking choring drencher shaking shaming sharing shining shoning shoring".split()
+)
+
+#: The listed word that Uzbek has taken (``shortlari``, ``short-trek``): a sign
+#: of English in a passage, but not kept on its own.
+ONLY_IN_PASSAGES = frozenset(("short",))
+
+#: An Uzbek suffix is read after a listed word without a mark between them only
+#: when the word has this many letters: ``Chromega``, not ``Bachga``.
+MIN_LETTERS_BEFORE_SUFFIX = 5
+
+# Each of them has sh or ch: a text with neither has none of them.
+_SH_CH_RE = re.compile("[Ss][Hh]|[Cc][Hh]")
+
+# An Uzbek suffix after an English word, in lowercase latin_1995: those of
+# STEM_SUFFIXES, and -cha before them (Englishcha). Without a mark, none that
+# begins with -i or -chi: torchi is a player of the tor, not torch + i.
+_AFTER_MARK_RE = re.compile("(?:cha)?" + STEM_SUFFIXES.pattern)
+_AFTER_WORD_RE = re.compile("(?!i|chi)" + _AFTER_MARK_RE.pattern)
+
+# The letters of latin_2026 in a suffix: Englishça.
+_IN_1995 = {ord("\u015f"): "sh", ord("\u00e7"): "ch"}
+
+# Marshall orollari, the islands and the country, has an Uzbek name.
+_ISLANDS_RE = re.compile("[ \\t\\r\\n\u00a0]+[Oo][Rr][Oo][Ll]")
+
+_ANY_MARK_RE = re.compile("[" + re.escape("".join(APOSTROPHE_VARIANTS)) + "]")
+
+# No listed word with an ending is longer.
+_LONGEST_LISTED = max(map(len, LISTED_WORDS | LISTED_NAMES)) + max(map(len, ENGLISH_ENDINGS))
+
+# A word of one syllable that doubles its last consonant before a vowel:
+# shred, shredding.
+_DOUBLES_RE = re.compile("[^aeiou]+[aeiou][bdgklmnprt]")
+
+
+def _beginnings():
+    """The first four letters of each listed word and of its regular forms, in
+    lowercase. Only the last letter of a word changes before an ending, so
+    those of a longer word are its own."""
+    for word in LISTED_WORDS | LISTED_NAMES | {word.lower() for word in LISTED_ABBREVIATIONS}:
+        yield word[:4]
+        if len(word) < 5:
+            for stem in (word, word[:-1], word[:-1] + "i", word + word[-1]):
+                for ending in ENGLISH_ENDINGS:
+                    yield (stem + ending)[:4]
+
+
+# A word that begins with none of them is not of the list: most words of an
+# Uzbek text are told by this alone.
+_BEGINNINGS = frozenset(_beginnings())
+
+
+def _listed(word: str) -> bool:
+    """True if ``word``, letters with no mark, is a word of the list or a
+    regular form of one, in any case; a name with a capital letter, or all in
+    capitals; an abbreviation in capitals."""
+    if len(word) > _LONGEST_LISTED:
+        return False
+    lower = word.lower()
+    if lower in LISTED_WORDS or _is_english_form(lower):
+        return True
+    if lower in LISTED_NAMES:
+        return word[0].isupper() and (word[1:].islower() or word.isupper())
+    return word in LISTED_ABBREVIATIONS
+
+
+def _is_english_form(word: str) -> bool:
+    """True if ``word``, in lowercase, is a word of the list with one of
+    :data:`ENGLISH_ENDINGS`, as English writes them: ``-es`` after a hiss
+    (``churches``); before a vowel without the last ``e`` of the word
+    (``chased``) or with its last consonant twice (``shredded``); ``y``
+    written ``i`` (``hierarchies``)."""
+    if word in NOT_ENGLISH_FORMS:
+        return False
+    for ending in ENGLISH_ENDINGS:
+        if not word.endswith(ending):
+            continue
+        stem = word[:-len(ending)]
+        if stem.endswith("i") and not ending.startswith("i") and ending != "s" and stem[:-1] + "y" in LISTED_WORDS:
+            return True
+        if ending == "es":
+            if stem in LISTED_WORDS and stem.endswith(("s", "x", "z", "sh", "ch", "o")):
+                return True
+        elif ending[0] in "eia":
+            if stem + "e" in LISTED_WORDS or (stem in LISTED_WORDS and _DOUBLES_RE.fullmatch(stem) is None):
+                return True
+            if stem[-2:-1] == stem[-1:] and stem[:-1] in LISTED_WORDS and _DOUBLES_RE.fullmatch(stem, 0, len(stem) - 1):
+                return True
+        elif stem in LISTED_WORDS:
+            return True
+    return False
+
+
+def _english_part(word: str) -> int:
+    """How many characters of ``word``, one word of a text, are an English
+    word of the list: all of it, the part before an Uzbek suffix, or 0."""
+    mark = _ANY_MARK_RE.search(word)
+    if mark is not None:
+        # Photoshopʼni; Michael's is English to its end.
+        head = _english_part(word[:mark.start()])
+        rest = word[mark.end():].translate(_IN_1995)
+        if head < mark.start():
+            return head
+        if rest.lower() == "s":
+            return len(word)
+        # SHAʼN is an Uzbek word in capitals, not SHA and a suffix.
+        return head if head >= MIN_LETTERS_BEFORE_SUFFIX or _AFTER_MARK_RE.fullmatch(rest) is not None else 0
+    if word[:4].lower() not in _BEGINNINGS or _SH_CH_RE.search(word) is None:
+        return 0
+    if _listed(word):
+        return len(word)
+    for n in range(min(len(word) - 1, _LONGEST_LISTED), MIN_LETTERS_BEFORE_SUFFIX - 1, -1):
+        if word[n:].islower() and _listed(word[:n]):
+            suffix = word[n:].translate(_IN_1995)
+            if len(suffix) > 1 and _AFTER_WORD_RE.fullmatch(suffix) is not None:
+                return n
+    return 0
+
+
+def _listed_words(text: str, start: int, end: int) -> list:
+    """``(start, end)`` of each English word of the list in
+    ``text[start:end]``, in order, without its Uzbek suffix."""
+    out = []
+    if _SH_CH_RE.search(text, start, end) is not None:
+        for match in _words(text, start, end):
+            word = match.group()
+            n = _english_part(word)
+            lower = word[:n].lower()
+            if not n or lower in ONLY_IN_PASSAGES or (lower in LISTED_NAMES and _ISLANDS_RE.match(text, match.end())):
+                continue
+            out.append((match.start(), match.start() + n))
+    return out
+
+
+# --- the passages ----------------------------------------------------------------------------------
+
 
 def english_spans(text: str) -> list:
-    """The passages of ``text`` that look English, as ``(start, end)``
-    pairs, in order: ``text[start:end]`` is the passage, without the spaces
-    around it. Empty text, or text with none, gives ``[]``.
+    """The passages of ``text`` that look English, and the English words of
+    a list outside them (0.18.0), as ``(start, end)`` pairs, in order:
+    ``text[start:end]`` is the passage, without the spaces around it, or the
+    word, without its Uzbek suffix. Empty text, or text with none, gives
+    ``[]``.
 
     A passage is a sentence, or a part of one between two Cyrillic words, or
     the text inside a quote or brackets in one -- ``«…»``, ``„…“``, ``“…”``,
@@ -173,9 +331,9 @@ def english_spans(text: str) -> list:
       ``ş``, ``ç``, ``ğ``, ``ö``, ``q`` without ``u``;
     * one of its words in :data:`WORDS_PER_SIGN` (4), at least, is a sign of
       English: a function word (:data:`STRONG_WORDS`, :data:`LINKING_WORDS`,
-      :data:`HELPER_WORDS`), or a word with an English spelling: ``w``, ``c``
-      but in ``ch``, ``th``, ``ph``, ``ght``, ``tion``, ``ou``, or ``y`` at
-      the end after a consonant. There are more than
+      :data:`HELPER_WORDS`), a word of the list (0.18.0), or a word with an
+      English spelling: ``w``, ``c`` but in ``ch``, ``th``, ``ph``, ``ght``,
+      ``tion``, ``ou``, or ``y`` at the end after a consonant. There are more than
       :data:`SIGNS_PER_DOUBT` (5) of them for each word in lowercase that
       ends as ``jurnali`` or ``maktabda``, and half of the passage, at least,
       is from the first one to the last;
@@ -183,7 +341,12 @@ def english_spans(text: str) -> list:
       :data:`STRONG_WORDS`; or one of those, in at least :data:`MIN_SIGNS`
       (3) signs that have another function word or are more than two thirds
       of the words; or ``of`` or ``and`` and an English spelling, in signs
-      that are more than half of the words (``University of Cambridge``).
+      that are more than half of the words (``University of Cambridge``); or
+      one of :data:`STRONG_WORDS` and a word of the list, in signs that are
+      half of the words (``Change the machine``, ``The guide speaks
+      English``); or two words of the list, when every word is a sign
+      (``Teaching English to children``). Two words, both signs and one of
+      them of the list, are enough where a name is (``Purchase history``).
 
     A capitalized word is a sign of Uzbek by its ending alone: names stay in
     English text. A passage all in capitals is read as in lowercase.
@@ -208,17 +371,51 @@ def english_spans(text: str) -> list:
     English, each English quote is a passage. A sentence of one or two words
     between two English ones is a passage too (``Results.``).
 
+    In an Uzbek sentence, words with no quotes around them are a passage when
+    both ends are clear (0.18.0): three or more, with only spaces between
+    them, from a sign of English -- a capitalized one, or one after an Uzbek
+    word -- to one that an Uzbek word follows, or the end; half of them signs,
+    with two of :data:`STRONG_WORDS`, or one and a word of the list.
+
+    >>> text = "U The guide speaks English deb yozibdi, keyin Chromega oʻtdi."
+    >>> [text[a:b] for a, b in english_spans(text)]
+    ['The guide speaks English', 'Chrome']
+
+    A word of the list outside the passages is a span of its own (0.18.0).
+    The list, :mod:`akademtranslit.english_words`, has words that conversion
+    would harm and that no Uzbek word is: they are read in any case, with the
+    regular endings of English (:data:`ENGLISH_ENDINGS`; but
+    :data:`NOT_ENGLISH_FORMS`); its names with a capital letter or all in
+    capitals; its abbreviations in capitals. An Uzbek suffix is not in the
+    span, and so is converted: after a mark (``Photoshopʼni``), or without one
+    after five letters or more (``Englishcha``), but not ``-i`` and ``-chi``.
+
     A heuristic, not language identification: a title with no function word
-    and none of the words of names (``Digital games for children``) is missed;
-    name it in ``Protect(terms=...)`` to keep it. Of the 80 English passages
-    of ``evaluation/english-2026-12``, it finds 68, and nothing in the
-    Uzbek texts there.
+    and none of the words of names or of the list (``Modern problems of
+    linguistics``) is missed; name it in ``Protect(terms=...)`` to keep it.
+    Of the 80 English passages of ``evaluation/english-2026-12``, it finds 70,
+    and nothing in the Uzbek texts there but words of English names.
 
     >>> [text[a:b] for text in ["Limited Liability Company", "12 Garden Street"] for a, b in english_spans(text)]
     ['Limited Liability Company', '12 Garden Street']
     >>> english_spans("Digital games")
     []
     """
+    passages = _passages(text)
+    if _SH_CH_RE.search(text) is None:
+        return passages
+    spans = []
+    last = 0
+    for a, b in passages:
+        spans += _listed_words(text, last, a)
+        spans.append((a, b))
+        last = b
+    return spans + _listed_words(text, last, len(text))
+
+
+def _passages(text: str) -> list:
+    """The passages of :func:`english_spans`, without the single words: what
+    :func:`~akademtranslit.mend` leaves as it is."""
     if _LATIN_RE.search(text) is None:
         return []
     spans = []
@@ -271,10 +468,70 @@ def _stretch(text: str, start: int, end: int, whole: bool) -> list:
                     last = c
             spans += _trimmed(text, last, b)
         else:
+            last = a
             for o, c in inner:
+                spans += _runs(text, last, o)
                 if _read(text, [(o + 1, c)], MIN_WORDS) in (ENGLISH, NAME):
                     spans += _trimmed(text, o + 1, c)
+                else:
+                    spans += _runs(text, o + 1, c)
+                last = c + 1
+            spans += _runs(text, last, b)
     return spans
+
+
+def _runs(text: str, start: int, end: int) -> list:
+    """The English passages of ``text[start:end]``, a part of a sentence that
+    is not English, with no quotes around them, where both ends are clear
+    (0.18.0; see :func:`english_spans`)."""
+    found = list(_words(text, start, end))
+    if len(found) < MIN_WORDS:
+        return []
+    capitals = all(match.group().isupper() for match in found)
+    signs = [_sign(match.group(), capitals) for match in found]
+    if signs.count(_STRONG) + signs.count(_LISTED) < 2:
+        return []  # a passage has two of them at least (_run)
+    spans = []
+    run: list = []  # (match, sign), one word after another with only a space between
+    for match, sign in zip(found, signs):
+        word = match.group()
+        if run and not text[run[-1][0].end():match.start()].isspace():
+            spans += _run(run)
+            run = []
+        if sign is None and (
+            _english_part(word) or any(looks.search(word.lower()) is not None for looks in _UZBEK_SIGNS)
+            or word.lower() in UZBEK_WORDS
+        ):
+            spans += _run(run)  # an Uzbek word, or an English one with an Uzbek suffix
+            run = []
+        else:
+            run.append((match, sign))
+    return spans + _run(run)
+
+
+def _run(run: list) -> list:
+    """``[(start, end)]`` of the English passage in ``run``, words with no
+    sign of Uzbek and the sign of English of each, or ``[]``."""
+    signs = [n for n, (match, sign) in enumerate(run)
+             if sign in _SURE_SIGNS or (sign is not None and match.group()[0].isupper())]
+    ends = [n for n, (_, sign) in enumerate(run) if sign in _SURE_SIGNS]
+    if not ends or ends[-1] != len(run) - 1:
+        return []
+    first = signs[0]
+    if len(run) - first < MIN_WORDS:
+        return []
+    if first:
+        # A word before it: U The guide, not Save the Children.
+        before = run[first - 1][0].group()
+        if len(before) > 1 and (before[0].isupper() or not run[first][0].group()[0].isupper()):
+            return []
+    kinds = [sign for _, sign in run[first:] if sign is not None]
+    strong = len({match.group().lower() for match, sign in run[first:] if sign == _STRONG})
+    listed = kinds.count(_LISTED)
+    enough = strong > 1 or (strong and listed) or (listed > 1 and len(kinds) == len(run) - first)
+    if not enough or len(kinds) * 2 < len(run) - first:
+        return []
+    return [(run[first][0].start(), run[-1][0].end())]
 
 
 def _joined(kinds: list) -> list:
@@ -332,6 +589,31 @@ def _goes_on(text: str, first: int, mark: int, after: int, end: int) -> bool:
     return after < end and (text[after] in _GOES_ON or text[after].islower())
 
 
+# The signs of English that a word is: a function word of one of the three
+# lists, a word of the list, an English spelling.
+_STRONG, _LINKING, _HELPER, _LISTED, _SPELLED = "strong", "linking", "helper", "listed", "spelled"
+
+# Those that begin and end a passage in an Uzbek sentence: not of, but, may.
+_SURE_SIGNS = frozenset((_STRONG, _LISTED, _SPELLED))
+
+
+def _sign(word: str, capitals: bool):
+    """The sign of English that ``word`` is, or ``None``. A word in capitals
+    among others that are not (``capitals`` is false) is an abbreviation, not
+    a function word."""
+    lower = word.lower()
+    if capitals or len(word) == 1 or not word.isupper():
+        if lower in STRONG_WORDS:
+            return _STRONG
+        if lower in LINKING_WORDS:
+            return _LINKING
+        if lower in HELPER_WORDS:
+            return _HELPER
+    if _english_part(word) == len(word):
+        return _LISTED
+    return _SPELLED if _ENGLISH_SPELLING_RE.search(lower) is not None else None
+
+
 def _uzbek(word: str, capitals: bool = False) -> bool:
     """True if ``word``, a Latin word, has a sign that it is Uzbek.
     ``capitals``: every word of the passage is in capitals, so that this one
@@ -372,18 +654,17 @@ def _name(words: list, capitals: bool, ordinals: set, number: bool, least: int) 
     name of ``least`` words or more, or an address (see
     :func:`english_spans`). ``ordinals`` has the places of the words that end
     an ordinal; ``number``: the passage has a number."""
-    count = signs = names = loose = 0
+    count = signs = names = listed = loose = 0
     street = last_is_loose = uzbek = False
     for n, word in enumerate(words):
         lower = word.lower()
-        plain = capitals or len(word) == 1 or not word.isupper()
+        sign = _sign(word, capitals)
+        listed += sign == _LISTED
         last_is_loose = False
         if lower in NAME_WORDS:
             names += 1
             street = street or lower in STREET_WORDS
-        elif n in ordinals or _ENGLISH_SPELLING_RE.search(lower) is not None:
-            pass
-        elif plain and (lower in STRONG_WORDS or lower in LINKING_WORDS or lower in HELPER_WORDS):
+        elif n in ordinals or sign is not None:
             pass
         elif len(word) == 1:
             continue  # an initial, or a letter of P.O.
@@ -396,6 +677,10 @@ def _name(words: list, capitals: bool, ordinals: set, number: bool, least: int) 
             continue
         count += 1
         signs += 1
+    if listed and signs == count == len(words) == 2 and not any(
+        word.lower() in LINKING_WORDS or word.lower() in HELPER_WORDS for word in words
+    ):
+        return True  # Purchase history, in quotes too
     if not names or last_is_loose or loose * 4 > count:
         return False
     if street and number and count > 1:
@@ -409,26 +694,21 @@ def _sentence(words: list, capitals: bool) -> str:
     if len(words) < MIN_WORDS:
         return SHORT
     strong = set()
-    signs = linking = spelled = doubts = 0
+    counts = dict.fromkeys((_STRONG, _LINKING, _HELPER, _LISTED, _SPELLED), 0)
+    doubts = 0
     first = last = None
     for n, word in enumerate(words):
-        lower = word.lower()
-        plain = capitals or len(word) == 1 or not word.isupper()
-        if plain and lower in STRONG_WORDS:
-            strong.add(lower)
-        elif plain and lower in LINKING_WORDS:
-            linking += 1
-        elif plain and lower in HELPER_WORDS:
-            pass
-        elif _ENGLISH_SPELLING_RE.search(lower) is not None:
-            spelled += 1
-        else:
-            if (capitals or word[0].islower()) and _DOUBT_RE.search(lower) is not None:
-                doubts += 1
+        sign = _sign(word, capitals)
+        if sign is None:
+            doubts += (capitals or word[0].islower()) and _DOUBT_RE.search(word.lower()) is not None
             continue
-        signs += 1
+        counts[sign] += 1
+        if sign == _STRONG:
+            strong.add(word.lower())
         first = n if first is None else first
         last = n
+    signs = sum(counts.values())
+    listed = counts[_LISTED]
     if signs * WORDS_PER_SIGN < len(words) or signs <= doubts * SIGNS_PER_DOUBT:
         return OTHER
     # The signs are all in one part of it: a name in a sentence that is not.
@@ -436,8 +716,10 @@ def _sentence(words: list, capitals: bool) -> str:
         return OTHER
     if strong:
         # One function word may be of a name: Word for Mac.
-        functions = signs - spelled
-        enough = len(strong) > 1 or (signs >= MIN_SIGNS and (functions > 1 or signs * 3 > len(words) * 2))
+        functions = signs - listed - counts[_SPELLED]
+        enough = (len(strong) > 1 or (signs >= MIN_SIGNS and (functions > 1 or signs * 3 > len(words) * 2))
+                  or (listed and signs * 2 >= len(words)))
     else:
-        enough = linking and spelled and signs * 2 > len(words)
+        enough = ((counts[_LINKING] and listed + counts[_SPELLED] and signs * 2 > len(words))
+                  or (listed > 1 and signs == len(words)))
     return ENGLISH if enough else OTHER

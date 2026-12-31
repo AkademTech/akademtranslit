@@ -1,5 +1,86 @@
 # Changelog
 
+## 0.18.0 — 2026-12-31
+
+`mend` puts a text copied from a PDF together again, before it is converted: `bo ‘yicha` →
+`boʻyicha`, and a word cut at the end of a line. `convert_document(..., mend=True)` does so in
+a document. `skip_english=True` keeps single English words too, `search` and `Chrome`. The words
+in the formulas of Word and PowerPoint are converted, and so are the texts that the formulas of a
+workbook give and those in its formats. Codes such as `ID-CH-0045` stay. Terms typed with `s` for
+the `z` of `-oz` and `-oza` are written right in Cyrillic: `glukosa` → `глюкоза`.
+
+**The rules of `convert` change:** `RULES_VERSION` is
+`uz-2026-alphabet+project-2026.12.13`. By default only this changes: the terms below, from
+Latin to Cyrillic; the codes with `SH` or `CH`, from Latin; and the unit `°F`, which was `°Ф`
+in Cyrillic. Cyrillic to Latin and the key of `normalize` do not change.
+
+### Added
+
+- **`mend(text, *, lines=False, words=None)` and `mend_detailed`**, which gives a `Mended` record
+  (`start`, `end`, `old`, `new`, `kind`) for each change. They mend a mark apart from its letter
+  (`O ‘zbekiston`, `o‘ rganish`, `ma ’lumot`, `ма ълумот`), a word divided at the end of a line
+  (`masa-` / `lani`; the hyphen of `kecha-kunduz`, `2020-yil` and `keldi-ku` stays), the glyphs
+  for two letters (`ﬁ`) and characters that do not show. Pairs of words are told by their form
+  (`moddiy-texnika`, `yanvar-fevral`, `olish-sotish`) or by a list of 406. `lines=True` joins the
+  lines of a paragraph; with `words`, your list of words, a word divided within a line is joined
+  too, and more pairs are found.
+  When in doubt the text stays, a whole text comes back byte for byte, and no letter is lost.
+  See [docs/mend.md](docs/mend.md), also for what is left as it is.
+- **`convert_document(..., mend=True)`** mends each paragraph and then converts it, over runs of
+  any format and over the line breaks inside a paragraph. The report has `mended`, the number of
+  places. It is off unless you ask for it.
+- On the command line, `akademtranslit mend [--lines] [--words LIST]` and `document --mend`.
+- In JavaScript, `mend` and `mendDetailed` in a module of their own, `akademtranslit/mend`
+  (50 KB, 17 KB compressed), and `options.mend` of `convertDocument`, which loads that module
+  with `import()`. The main module does not load it.
+- **`skip_english=True` keeps single English words,** not passages only: 581 words with `sh` or
+  `ch` with their regular endings (`search`, `searching`), 104 names (`Chrome`) and 6
+  abbreviations (`english_words.py`). An Uzbek suffix is converted: `Chromega` → `Chromeга`.
+  `english_spans` finds them too, and with them more passages: `The guide speaks English`,
+  `«Teaching English to children»`. **It is off by default, as before, but in documents.**
+- `migration_report(text, skip_english=True)` and `akademtranslit report --skip-english`: what is
+  kept is listed with the code `english-skipped`. In JavaScript `skipEnglish`.
+- **Two reasons of `convert_detailed`,** both ambiguous: `code-or-abbreviation` for `SH-200`, which
+  is converted (`Ş-200`) and may be the code of a model; `name-with-ts` for a name or an initial
+  with `Ц` first, `Цой` → `Soy`, which a passport may have as `Tsoy`.
+- **51 stems of terms with `s` for `z`** (`evaluation/misspellings-2026-12/`): `stenos` →
+  `стеноз` (was `стенос`), `trombos` → `тромбоз`, `laktosa` → `лактоза`, `basa` → `база`.
+  There is no rule: `asos`, `ixlos`, `kosmos` and `trombosit` have an `s` of their own and stay.
+  `oz.tsv` there has 97 words to check it with. The table has 2,011 stems (1,960 before).
+- `stems` and `is_form` read `-ki` after an imperative: `aytingki`, `bilingizki`.
+- `evaluation/mend-2026-12/`: 66 damaged sentences, 37 that only look damaged, 348 words at the
+  end of a line and 17 with a list of words. `evaluation/english-2026-12/` has 48 sentences with
+  an English word (`words.tsv`) and 52 with none (`words-uzbek.txt`).
+
+### Changed
+
+- **Codes with `SH` or `CH` stay:** three parts or more, of Latin capitals or a number, joined by
+  hyphens. `ID-CH-0045` was `ID-Ç-0045` in the 2026 alphabet and `ИД-Ч-0045` in Cyrillic. Other
+  codes (`ID-AB-0045`, `PF-60`) are converted as before.
+- `°F` stays in Cyrillic; it was `°Ф`. The `C` of `°C`, `CO`, `Wh`, `kW` and `Wi-Fi` are no longer
+  ambiguous in `convert_detailed`; their text is as before.
+- **The words in the formulas of a DOCX and a PPTX are converted,** and those in the shapes of
+  an XLSX: `масса`, `агар x>0 ва y<0 бўлса`, the index `ўрт`. A formula stayed whole before. A
+  variable, a function, a product (`mgh`) and points (`АВС`) stay. To Cyrillic, `va` is a word
+  only between spaces: `F=va` stays. The words count in `words` and `changed` of the report. The
+  formulas of ODF and of HTML (MathML) are as before.
+- **In a workbook, what a formula gives is converted,** also when no cell has it:
+  `IF(A1>5;"Кўп";"Кам")`, `"Жами: "&A1&" сўм"`, `IFS`, `SWITCH`, `CHOOSE`, `IFERROR`, `HYPERLINK`,
+  `TEXTJOIN` and others. A formula or a filter that looks for such a text whole changes with it.
+  What is compared, looked for in part or in `TEXT` stays, and `formula-text` names it.
+- **The text in quotes in the format of a number is converted,** `#,##0" сўм"`, in a workbook and
+  in a chart. So `xl/styles.xml` is read now: when it is not well-formed, `DocumentError` says
+  `damaged`, as for any other part; before, such a workbook was converted.
+- **In a page, a `<` of the text no longer becomes a tag:** `а<б` was `a<b`, and is `a&lt;b`. Every
+  other `<` stays. In an EPUB too, and in `replace_in_document`.
+
+### Golden
+
+- **Golden diff 0.17.1 → 0.18.0, of 1441 inputs: 0 in the text of any result.** In
+  `convert_detailed` two inputs have `Wi-Fi` certain now (`c1405`, `c1408`). `tags` 0 / 57,
+  `scripts` 0 / 6. No inputs are added. The file has one field more, `mend`: it changes 2 of the
+  inputs, which have a character that does not show.
+
 ## 0.17.1 — 2026-12-27
 
 Loanwords typed with `s` for `z` are written right in Cyrillic: `deposit` → `депозит`,

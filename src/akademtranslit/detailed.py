@@ -13,7 +13,9 @@ import re
 import unicodedata
 
 from .rules import (
+    _AFTER_DEGREE_RE,
     _FOREIGN_LETTER_RE,
+    _HYPHENS,
     _case_mask,
     _lexicon_parts,
     _unit_starts,
@@ -23,7 +25,7 @@ from .rules import (
     map_word,
     month_soft_sign,
 )
-from .tables import LATIN_2026, TURNED_COMMA
+from .tables import APOSTROPHE_VARIANTS, LATIN_2026, SH_CH_ABBREVIATIONS, TS_NAMES, TS_WORDS, TURNED_COMMA
 
 # --- the reasons -------------------------------------------------------------------------
 
@@ -38,6 +40,8 @@ TS_SPLIT = "ts-split"
 SIYA_TSIYA = "siya-tsiya"
 YE_AFTER_CONSONANT = "ye-after-consonant"
 FOREIGN_LETTER_C_W = "foreign-letter-c-w"
+CODE_OR_ABBREVIATION = "code-or-abbreviation"
+NAME_WITH_TS = "name-with-ts"
 SOFT_SIGN_LOST = "soft-sign-lost"
 
 #: The reasons a :class:`Word` may give, in the order it gives them:
@@ -51,8 +55,8 @@ SOFT_SIGN_LOST = "soft-sign-lost"
 #: ``russian-skipped``
 #:     a word of a Russian passage that ``skip_russian=True`` keeps (certain);
 #: ``english-skipped``
-#:     a word of an English passage that ``skip_english=True`` keeps (0.11.0;
-#:     certain);
+#:     a word of an English passage, or an English word of the list (0.18.0),
+#:     that ``skip_english=True`` keeps (0.11.0; certain);
 #: ``homoglyph-folded``
 #:     ``fold=True`` wrote the word in one alphabet (certain);
 #: ``closing-quote``
@@ -71,7 +75,18 @@ SOFT_SIGN_LOST = "soft-sign-lost"
 #:     ``ъе`` and ``ье``);
 #: ``foreign-letter-c-w``
 #:     a word read as Latin has ``c`` (not of ``ch``) or ``w`` (ambiguous; no
-#:     other form);
+#:     other form). Not of the units ``°C``, ``CO``, ``Wh``, ``kW`` and their
+#:     like, nor of ``Wi-Fi``, which are the same in every text (0.18.0);
+#: ``code-or-abbreviation``
+#:     Latin: capitals with ``SH`` or ``CH``, a hyphen and a number, ``SH-200``:
+#:     an abbreviation of Uzbek words, whose letters the rules convert, or the
+#:     code of a model, which stays (0.18.0; ambiguous; the other form is the
+#:     text as it is). The number is in the piece;
+#: ``name-with-ts``
+#:     Cyrillic -> Latin: a name that begins with ``Ц``, ``Цой``, or an initial,
+#:     ``Ц.``, for which the rules write ``S``; the person's documents may have
+#:     ``Ts`` (0.18.0; ambiguous; the other form has it). The dot of an initial
+#:     is in the piece;
 #: ``soft-sign-lost``
 #:     Cyrillic -> Latin: a ``ь`` that Latin does not write (not the one
 #:     before ``о``, which is ``y``); the conversion is right, but the ``ь``
@@ -88,11 +103,15 @@ REASONS = (
     SIYA_TSIYA,
     YE_AFTER_CONSONANT,
     FOREIGN_LETTER_C_W,
+    CODE_OR_ABBREVIATION,
+    NAME_WITH_TS,
     SOFT_SIGN_LOST,
 )
 
 #: The reasons that make a word ``ambiguous``.
-AMBIGUOUS_REASONS = frozenset((CLOSING_QUOTE, TS_SPLIT, SIYA_TSIYA, YE_AFTER_CONSONANT, FOREIGN_LETTER_C_W))
+AMBIGUOUS_REASONS = frozenset((
+    CLOSING_QUOTE, TS_SPLIT, SIYA_TSIYA, YE_AFTER_CONSONANT, FOREIGN_LETTER_C_W, CODE_OR_ABBREVIATION, NAME_WITH_TS,
+))
 
 CERTAIN = "certain"
 AMBIGUOUS = "ambiguous"
@@ -267,9 +286,64 @@ def soft_sign_lost(word: str) -> bool:
     return _SOFT_SIGN_LOST_RE.search(word.lower()) is not None
 
 
-def foreign_letter(word: str) -> bool:
-    """True if ``word`` has ``c`` (not of ``ch``) or ``w``, in either case."""
-    return _FOREIGN_LETTER_RE.search(word) is not None
+def foreign_letter(word: str, text: str = "", start: int = 0) -> bool:
+    """True if ``word`` has ``c`` (not of ``ch``) or ``w``, in either case,
+    and is not a unit of measure or ``Wi-Fi`` (0.18.0), which are written so in
+    every text. ``word`` starts at ``text[start]``: the ``C`` of ``°C`` and the
+    ``Wi`` of ``Wi-Fi`` are read with what is beside them."""
+    if _FOREIGN_LETTER_RE.search(word) is None or word in _UNITS:
+        return False
+    if word == "C":
+        return _AFTER_DEGREE_RE.search(text[max(start - 2, 0):start]) is None
+    return _WI_FI_RE.match(text, start) is None
+
+
+# The units with a c or a w: the C of °C is read with the sign before it, and
+# that of ºC, whose sign is a letter to Unicode, is a word with it.
+_UNITS = frozenset(("ºC", "CO", "Wh", "kW", "kWh", "MW", "MWh", "GW", "GWh", "TWh"))
+_WI_FI_RE = re.compile("Wi[" + _HYPHENS + "]?Fi")
+
+# SH-200: one to four capitals, a hyphen and a number, or the hyphen and the
+# start of a protected span with it (CHM-7A); no third part.
+_LETTERS_AND_NUMBER_RE = re.compile(
+    "(?<!\\w)(?<![\\w" + re.escape("".join(APOSTROPHE_VARIANTS)) + "][" + _HYPHENS + "])"
+    "([A-Z]{1,4})[" + _HYPHENS + "](?:([0-9]+)(?![0-9]|[" + _HYPHENS + "][A-Z0-9])|\\Z)"
+)
+
+
+def code_or_abbreviation(piece: str, start: int, before: str, after: str):
+    """Where the number of ``SH-200`` ends, when the word that starts at
+    ``piece[start]`` is letters that may be an abbreviation or the code of a
+    model; the end of the word when the number is in a span of its own after
+    the piece; ``None`` otherwise. ``before`` and ``after`` are the characters
+    beside the piece."""
+    m = _LETTERS_AND_NUMBER_RE.match(piece, start)
+    if m is None or (start == 1 and piece[0] in _HYPHENS and before.isalnum()):  # B12-SH-2
+        return None
+    letters = m.group(1)
+    if not ("SH" in letters or "CH" in letters) or letters in SH_CH_ABBREVIATIONS:
+        return None
+    if m.group(2):
+        return m.end()
+    return m.end(1) if "0" <= after <= "9" else None
+
+
+_VOWELS = frozenset("аеёиоуўыэюя")
+
+
+def name_with_ts(word: str, after: str) -> bool:
+    """True if ``word``, read as Cyrillic, is a name with ``Ц`` first, or the
+    initial of one, with ``after``, the next character, a dot. Not a common
+    word (:data:`~akademtranslit.tables.TS_WORDS`) nor an abbreviation with no
+    vowel in it."""
+    if word[:1] != "Ц":
+        return False
+    if len(word) == 1:
+        return after == "."
+    lower = word.lower()
+    if _VOWELS.isdisjoint(lower):
+        return False
+    return not lower.startswith(TS_WORDS) or lower.startswith(TS_NAMES)
 
 
 # --- the records ---------------------------------------------------------------------------
