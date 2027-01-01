@@ -36,7 +36,7 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
 - **Six known limits are no more:**
   - the last numeral of a series may have a suffix: `I–IIIda` → `I–IIIда` (was `И–IIIда`);
   - `MIX` (a nail) and `DIV` (a giant) in capitals are words, `МИХ` and `ДИВ`, and numerals only
-    before `yil` and its like or in a series;
+    where `DXX` is one: before `yil` and its like, or in a series with another numeral;
   - an Uzbek abbreviation may have any number of small letters before `DU`: `TermizDU` →
     `ТермизДУ` (it stayed);
   - the names that stay in Latin do so in capitals too: `GOOGLE` (was `ГООГЛЕ`), `WI-FI`;
@@ -45,6 +45,8 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
   - a number of 1000 to 2099 is a count before `йиллик`, `йиллиги` and `йил аввал`, `олдин`,
     `илгари`, `муқаддам` or `бурун`, and keeps its space: `1000 йиллик` → `1000 yillik` (was
     `1000-yillik`).
+- `DXX` and `MXX` are numerals before `йил`, `аср`, `боб`, `жилд` and `том` in Cyrillic letters too,
+  in a text of both scripts: `DXX йил, DXX` → `DXX йил, ДХХ` (was `ДХХ йил, ДХХ`).
 - **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
   its end says where each one went. `docs/limits.md` has every known limit with an example, and the
   tests convert each. The wheel is as before, without `docs/`; the sdist has them.

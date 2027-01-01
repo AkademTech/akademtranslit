@@ -1208,8 +1208,6 @@ run and no install is needed.
   of `evaluation/misspellings-2026-12/oz.tsv`); `test_changes_0_19_0.py` (0.19.0: what
   stays in Latin and the units, on `kept_samples.py`; a word in `-ni` in `stems`; the
   known limits that are no more, on `limit_samples.py`).
-- The documentation: `test_readme.py` (the examples of the README and of every page of
-  `docs/`, their console blocks and their links; each row of the table of `limits.md`).
 - Mending: `test_mend.py` (`mend` and `mend_detailed` on `mend_samples.py` and on
   `evaluation/mend-2026-12/`: what is mended, what stays, that a mended text does not
   change again, and that no letter is lost in texts made at random).
@@ -1256,7 +1254,7 @@ run and no install is needed.
   `mend=True`, and `test_formulas.py` the formulas. The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (the examples of the README and of `docs/`, via doctest, the lines of the
-  console blocks, and the links), `test_privacy.py` (no I/O in the library;
+  console blocks, the links, and each row of the table of `limits.md`), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
