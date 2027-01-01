@@ -997,6 +997,7 @@ def form_cases() -> dict:
         "pairs": [[a, b, lib.is_form(a, b), lib.is_form(a, b, derived=True)] for a, b in samples],
         "words": sorted(words),
         "results": [[word, lib.stems(word, words), lib.stems(word, words, derived=True)] for word in asked],
+        "stems": form_samples.STEMS,
     }
 
 

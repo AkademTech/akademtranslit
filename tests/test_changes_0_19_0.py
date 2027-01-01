@@ -4,6 +4,8 @@ A. ``email``, ``e-mail`` and the abbreviations ``ID IP QR HR AI EU USA`` stay
    in Latin in Cyrillic text, and only the suffix is converted: ``IDsi`` IDси.
    A unit of measurement after a number is written by a table, both ways:
    ``50 Hz`` 50 Гц, ``5 kVt`` 5 кВт. ``altmetrika`` is альтметрика.
+B. ``stems`` and ``is_form`` read ``-ng`` and ``-ngiz`` after a word that ends in
+   ``-ni``: ``qoʻshningiz`` is a form of ``qoʻshni``.
 
 ``js/test/changes-0.19.0.test.js`` has the same for the JavaScript port;
 ``tests/kept_samples.py`` has the texts.
@@ -13,6 +15,7 @@ from __future__ import annotations
 
 import pytest
 
+import form_samples
 import kept_samples
 from akademtranslit import (
     CYRILLIC,
@@ -23,10 +26,12 @@ from akademtranslit import (
     convert_detailed,
     convert_name,
     fold_homoglyphs,
+    is_form,
     migration_report,
     normalize,
     rules,
     segments,
+    stems,
     to_ascii,
     to_cyrillic,
     to_latin,
@@ -126,3 +131,32 @@ def test_across_the_runs_of_a_document():
 @pytest.mark.parametrize("piece", ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5"])
 def test_linear_time(piece):
     linear(lambda n: (piece * n)[:n], to_cyrillic, 20_000)
+
+
+# --- B: the forms of a word whose end is that of a suffix -----------------------------------------
+
+
+@pytest.mark.parametrize("stem", form_samples.STEMS)
+def test_each_form_gives_its_stem_back(stem):
+    forms = form_samples.paradigm(stem)
+    assert len(forms) == 72 and forms[0] == stem
+    assert [form for form in forms if not is_form(form, stem)] == []
+    everything = set(form_samples.STEMS)
+    assert [form for form in forms if stem not in stems(form, everything)] == []
+
+
+def test_a_word_in_ni_before_ng():
+    words = {"qoʻshni", "qoʻsh", "kitob", "kitobni", "kun", "kuni"}
+    # -ngiz, and a case after -ng, do not follow an accusative: the word is the one in -ni.
+    for form in ("qoʻshningiz", "qoʻshningizdan", "qoʻshningni", "qoʻshningga", "Қўшнингизга", "qoʻshningiz-chi"):
+        assert stems(form, words) == ["qoʻshni"], form
+    # The same letters are -ning or -ing after a shorter word, if the list has it.
+    assert stems("qoʻshning", words) == ["qoʻsh"] and stems("qoʻshning", {"qoʻshni"}) == ["qoʻshni"]
+    assert stems("kitobning", words) == stems("kitobningdir", words) == ["kitob"]
+    assert stems("kuningiz", words) == stems("kuningda", words) == ["kun"]
+    # A word of the list: itself, and the word in -ni where the letters cannot be -ning.
+    assert stems("qoʻshning", {"qoʻshning", "qoʻshni"}) == ["qoʻshning"]
+    assert stems("qoʻshningiz", {"qoʻshningiz", "qoʻshni"}) == ["qoʻshningiz", "qoʻshni"]
+    assert stems("trening", {"trening", "treni"}) == ["trening"]
+    assert stems("NIngiz", {"ni"}) == ["ni"]  # an abbreviation of two letters
+    linear(lambda n: ("qoʻsh" + "ning" * n)[:n], lambda text: stems(text, words), 20_000)

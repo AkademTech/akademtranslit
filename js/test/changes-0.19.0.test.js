@@ -5,6 +5,7 @@
 //
 // A. email, e-mail, ID IP QR HR AI EU USA stay in Latin; units after a number:
 //    50 Hz 50 Гц; altmetrika альтметрика.
+// B. stems() and isForm(): qoʻshningiz is a form of qoʻshni.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -22,6 +23,7 @@ import {
   toCyrillic,
   validate,
 } from "../src/index.js";
+import { isForm, stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
 import { technicalAbbreviation, unitOfMeasurement } from "../src/rules.js";
 import { KEPT_ABBREVIATIONS, KEPT_WORDS, TECHNICAL_ABBREVIATIONS, UNITS } from "../src/tables.js";
@@ -112,6 +114,45 @@ test("A: what else reads the lists, and the search keys", () => {
   for (const [given, key] of [["50 Гц", "50 gs"], ["50 Hz", "50 hz"], ["email, ID", "email id"], ["5 кВт", "5 kvt"]]) {
     assert.equal(normalize(given), key);
   }
+});
+
+/** The forms of a stem: paradigm() of tests/form_samples.py. */
+function paradigm(stem) {
+  const kept = ["bank", "park", "blok", "huquq", "ittifoq", "axloq"];
+  const owned = (word) => {
+    const last = word.at(-1);
+    if ("aeiou".includes(last)) return ["", "m", "ng", "si", "miz", "ngiz"].map((end) => word + end);
+    const soft = "kq".includes(last) && !kept.includes(word) && word.match(/[aeiou]/gu).length > 1;
+    const head = soft ? word.slice(0, -1) + (last === "k" ? "g" : "gʻ") : word;
+    return [word, ...["im", "ing", "i", "imiz", "ingiz"].map((end) => head + end)];
+  };
+  const cases = (word) => ["", "ni", "ning", { k: "ka", q: "qa" }[word.at(-1)] ?? "ga", "da", "dan"].map((end) => word + end);
+  return [stem, `${stem}lar`].flatMap(owned).flatMap(cases);
+}
+
+test("B: each form of 200 stems that end as a suffix does gives its stem back", () => {
+  const all = readFixture(/^forms-.*\.json$/u).stems;
+  const words = new Set(all);
+  assert.ok(all.length >= 200);
+  for (const stem of all) {
+    const forms = paradigm(stem);
+    assert.equal(forms.length, 72);
+    assert.deepEqual(forms.filter((form) => !isForm(form, stem) || !stems(form, words).includes(stem)), [], stem);
+  }
+});
+
+test("B: a word in -ni before -ng", () => {
+  const words = new Set(["qoʻshni", "qoʻsh", "kitob", "kitobni", "kun", "kuni"]);
+  for (const form of ["qoʻshningiz", "qoʻshningizdan", "qoʻshningni", "qoʻshningga", "Қўшнингизга", "qoʻshningiz-chi"]) {
+    assert.deepEqual(stems(form, words), ["qoʻshni"], form);
+  }
+  for (const [form, found] of [["qoʻshning", "qoʻsh"], ["kitobning", "kitob"], ["kitobningdir", "kitob"], ["kuningiz", "kun"], ["kuningda", "kun"]]) {
+    assert.deepEqual(stems(form, words), [found], form);
+  }
+  assert.deepEqual(stems("qoʻshning", new Set(["qoʻshni"])), ["qoʻshni"]);
+  assert.deepEqual(stems("qoʻshning", new Set(["qoʻshning", "qoʻshni"])), ["qoʻshning"]);
+  assert.deepEqual(stems("qoʻshningiz", new Set(["qoʻshningiz", "qoʻshni"])), ["qoʻshningiz", "qoʻshni"]);
+  assert.deepEqual(stems("NIngiz", new Set(["ni"])), ["ni"]);
 });
 
 test("A: in linear time", async () => {

@@ -1662,6 +1662,10 @@ If your list has verbs in another shape, add `moq` to their stems first.
   `oʻqiyverdi`), `edi` and `ekan` (`topgandi`, `topsaydim`, `borarmidi`,
   `borarkan`), and `topuvdi`, `topmovdi`. Only in the literary spelling:
   `topvordi`, `boʻvotti`, `topalmadim` and `oʻqiolmadi` are forms of nothing.
+- `-ng` and `-ngiz` are read after a word in `-ni` since 0.19.0: `qoʻshningiz` is a form
+  of `qoʻshni`. The same letters may be `-ning` or `-ing` after a shorter word, and that
+  one comes first: with both `qoʻshni` and `qoʻsh` in the list, `qoʻshning` gives
+  `qoʻsh`, and `qoʻshningiz` and `qoʻshningni` give `qoʻshni`.
 - The plural of address, `-sizlar` and `-ngizlar`, is read since 0.14.0:
   `yozasizlar`, `yozdingizlar`, `yozgansizlar` are forms of `yozmoq`. After a
   noun it is not: `bolasizlar` are most often those without a child.

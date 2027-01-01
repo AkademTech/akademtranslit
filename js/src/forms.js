@@ -433,7 +433,6 @@ function isNoun(reader, head, at, words, derived) {
   const size = letters(head);
   if (size < 2 || (size === 2 && !VOWELS.has(head[0]) && at !== reader.two)) return false;
   const { word } = reader;
-  if (head.endsWith("ni") && word.startsWith("ng", at)) return false;
   if (head.endsWith("ll") && word.startsWith("ar", at) && reader.reads(at + 2, "P")) return true;
   if (head.endsWith("da") && word.startsWith("gi", at) && reader.reads(at, "D")) return true;
   for (const [names, state] of CLASSES) if (names.has(head) && reader.reads(at, state)) return true;
@@ -457,7 +456,10 @@ function isVerb(reader, head, at) {
 /** The words of ``words`` that end at ``at`` in the word of ``reader``. */
 function stemsAt(reader, head, at, words, derived) {
   const out = [];
-  if (words.has(head) && isNoun(reader, head, at, words, derived)) out.push(head);
+  // One in -ni before -ng: see neighbours().
+  if (words.has(head) && !(head.endsWith("ni") && reader.word.startsWith("ng", at)) && isNoun(reader, head, at, words, derived)) {
+    out.push(head);
+  }
   const last = head.at(-1);
   if (last === "g" || (last === TURNED && head.at(-2) === "g")) {
     const whole = last === "g" ? `${head.slice(0, -1)}k` : `${head.slice(0, -2)}q`;
@@ -479,6 +481,22 @@ function stemsAt(reader, head, at, words, derived) {
   return out;
 }
 
+/**
+ * The words of ``words`` in -ni that -ng or -ngiz follows in the word of ``reader``, ``qoʻshningiz`` of ``qoʻshni``
+ * (0.19.0): only where the list has no other, since the letters are -ning or -ing after a shorter word too.
+ */
+function neighbours(reader, words, derived, found) {
+  const { word } = reader;
+  const out = [];
+  if (found.some((stem) => stem !== word)) return out;
+  for (let start = word.lastIndexOf("ning"); start >= 0; start = start === 0 ? -1 : word.lastIndexOf("ning", start - 1)) {
+    const at = start + 2;
+    const head = word.slice(0, at);
+    if (words.has(head) && !(found.length && reader.reads(at + 2, "K")) && isNoun(reader, head, at, words, derived)) out.push(head);
+  }
+  return out;
+}
+
 /** The words of ``words`` that ``word``, a key, is a form of: the longest first. */
 function headsOf(word, words, derived, spelt, two) {
   const found = words.has(word) ? [word] : [];
@@ -490,6 +508,7 @@ function headsOf(word, words, derived, spelt, two) {
     if (at === 5 && bitta) found.push("bir");
   }
   if (bitta && word.length === 5) found.push("bir");
+  found.push(...neighbours(reader, words, derived, found));
   return [...new Set(found)];
 }
 

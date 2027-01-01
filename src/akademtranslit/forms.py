@@ -491,6 +491,7 @@ def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0, two:
             found.append((at, stem))
     if word.startswith(BITTA) and least < 4 and "bir" in words and reader.reads(5, "2"):
         found.append((5, "bir"))
+    found.extend(_neighbours(reader, words, derived, least, found))
     if len(found) < 2:
         return found
     # The same word may be found at two places: ending in -moq, it is a word
@@ -503,11 +504,36 @@ def _heads(word: str, words, derived: bool, least: int = 0, spelt: int = 0, two:
     return out
 
 
+def _neighbours(reader: _Reader, words, derived: bool, least: int, found: list) -> list:
+    """The words of ``words`` in ``-ni`` that ``-ng`` or ``-ngiz`` follows in the
+    word of ``reader``, ``qoʻshningiz`` of ``qoʻshni`` (0.19.0), with their ends.
+
+    The same letters are ``-ning`` or ``-ing`` after a shorter word: in a list
+    that has ``kitobni`` and ``kuni`` beside ``kitob`` and ``kun``,
+    ``kitobning`` and ``kuningiz`` are forms of the shorter ones. So such a word
+    is given only where the list has no other for it; and where the letters may
+    be ``-ning`` (``qoʻshning``, not ``qoʻshningiz`` or ``qoʻshningni``), not for
+    a word that the list has itself either."""
+    word, out = reader.word, []
+    if any(stem != word for _, stem in found):
+        return out
+    at = word.rfind("ning") + 2
+    while at > 1:
+        head = word[:at]
+        if (head in words and _letters(head) >= least and not (found and reader.reads(at + 2, "K"))
+                and _noun(reader, head, at, words, derived)):
+            out.append((at, head))
+        at = word.rfind("ning", 0, at + 1) + 2
+    return out
+
+
 def _stems_at(reader: _Reader, head: str, at: int, words, derived: bool):
     """The words of ``words`` that end at ``at`` in the word of ``reader``,
-    as ``head`` or in the spelling that a suffix gives them."""
-    if head in words and _noun(reader, head, at, words, derived):
-        yield head
+    as ``head`` or in the spelling that a suffix gives them; not one in ``-ni``
+    before ``-ng``, for which see :func:`_neighbours`."""
+    if head in words and not (head.endswith("ni") and reader.word.startswith("ng", at)):
+        if _noun(reader, head, at, words, derived):
+            yield head
     last = head[-1]
     if last == "g" or last == _TURNED and head[-2:-1] == "g":  # vazirligi, qishlogʻi
         whole = head[:-1] + "k" if last == "g" else head[:-2] + "q"
@@ -556,8 +582,6 @@ def _noun(reader: _Reader, head: str, at: int, words, derived: bool) -> bool:
     if letters < 2 or letters == 2 and head[0] not in _VOWELS and at != reader.two:
         return False  # ha + m, ta + yoq; not ot + lar, PQ + da
     word = reader.word
-    if head.endswith("ni") and word.startswith("ng", at):
-        return False  # -ning is one suffix: kitobning is not kitobni + ng
     if head.endswith("ll") and word.startswith("ar", at) and reader.reads(at + 2, "P"):  # metallar
         return True
     if head.endswith("da") and word.startswith("gi", at) and reader.reads(at, "D"):  # haqidagi
@@ -648,6 +672,14 @@ def stems(word: str, words, *, derived: bool = False) -> list:
 
     >>> stems("PQda", {"pq"}), stems("ПҚнинг", {"pq"}), stems("pqda", {"pq"})
     (['pq'], ['pq'], [])
+
+    ``-ng`` and ``-ngiz`` follow a word in ``-ni`` too (0.19.0). Where the
+    letters may be ``-ning`` after a shorter word of the list, that word is
+    given and not the one in ``-ni``.
+
+    >>> words = {"qoʻshni", "qoʻsh"}
+    >>> stems("qoʻshningiz", words), stems("qoʻshning", words), stems("qoʻshning", {"qoʻshni"})
+    (['qoʻshni'], ['qoʻsh'], ['qoʻshni'])
 
     A particle written with a hyphen is left out (``keldi-ku``); one that the
     rules write with a hyphen is not read without it. A word of more than
