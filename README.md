@@ -299,6 +299,7 @@ The guarantees in full, and what the library does where the letters do not tell:
 
 | Page | What is in it |
 | --- | --- |
+| [api.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/api.md) | every public name, in Python and JavaScript, with its signature |
 | [converting.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/converting.md) | sources and targets, mixed text, detection, language tags, migration, apostrophes |
 | [protecting.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/protecting.md) | what stays as it is: URLs, code, terms, abbreviations, codes; units of measurement |
 | [passages.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/passages.md) | Russian and English in an Uzbek text |

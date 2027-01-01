@@ -40,7 +40,7 @@ def test_the_pages_with_examples():
     examples = {page.name: len(re.findall(r"^ *>>> ", _text(page), re.M)) for page in PAGES}
     assert sum(examples.values()) >= 250
     assert [name for name, number in examples.items() if not number] == [
-        "architecture.md", "command-line.md", "development.md",
+        "api.md", "architecture.md", "command-line.md", "development.md",
     ]
 
 

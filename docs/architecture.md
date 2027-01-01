@@ -1267,7 +1267,9 @@ run and no install is needed.
   `mend=True`, and `test_formulas.py` the formulas. The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
   (the examples of the README and of `docs/`, via doctest, the lines of the
-  console blocks, the links, and each row of the table of `limits.md`), `test_privacy.py` (no I/O in the library;
+  console blocks, the links, and each row of the table of `limits.md`),
+  `test_api_page.py` (the names and signatures of `api.md` are those of the
+  library; `js/test/api.test.js` has the names of the port), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
