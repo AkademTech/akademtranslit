@@ -84,6 +84,7 @@ from .rules import (
     numeral_abbreviation,
     roman_numeral_suffix,
     technical_abbreviation,
+    unit_of_measurement,
     uzbek_abbreviation,
     without_suffix_mark,
     word_class,
@@ -120,7 +121,7 @@ from .tables import (
 )
 from .tags import _orthography, script_for_tag, tag_for_script
 
-__version__ = "0.18.0"
+__version__ = "0.19.0"
 
 __all__ = [
     "Budget",
@@ -661,6 +662,13 @@ def convert(
     >>> to_cyrillic("TCP/IP, Googleda, Wi-Fi"), to_latin("SSHга")
     ('TCP/IP, Googleда, Wi-Fi', 'SSHga')
 
+    So do ``email``, ``e-mail`` and ``ID IP QR HR AI EU USA`` (0.19.0), and
+    after a number a unit of measurement of a closed list
+    (:data:`akademtranslit.tables.UNITS`) is written by it, both ways:
+
+    >>> to_cyrillic("IDsi, emailga, 50 Hz, 5 kVt"), to_latin("50 Гц, 5 кВт")
+    ('IDси, emailга, 50 Гц, 5 кВт', '50 Hz, 5 kVt')
+
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
     all come out as ``oʻzbek``. That makes the function idempotent and makes its
@@ -924,6 +932,10 @@ def _convert_text(
             if suffix and not _foreign(suffix, script):
                 suffix = map_word(suffix, transforms[script])
             return kept + suffix, False
+        # 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0).
+        unit = unit_of_measurement(word, script, target, match.string, match.start(), before)
+        if unit is not None:
+            return unit[0] + (map_word(unit[1], transforms[script]) if unit[1] else ""), False
         # YTT, and YTTlar: the table has the abbreviation, the suffix is
         # converted (0.16.0). DXX may be a numeral: DXX yil.
         listed = None if numeral else uzbek_abbreviation(word, script, target)

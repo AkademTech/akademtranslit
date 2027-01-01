@@ -10,6 +10,8 @@ import {
   CYRILLIC_TO_LATIN_1995,
   CYRILLIC_VOWELS,
   DEGREES,
+  KEPT_ABBREVIATIONS,
+  KEPT_WORDS,
   LATIN_1995,
   LATIN_1995_ALPHABET,
   LATIN_1995_TO_2026_STEPS,
@@ -30,6 +32,7 @@ import {
   TS_SHORT_WORDS,
   TURNED_COMMA,
   TUTUQ,
+  UNITS,
   UZBEK_ABBREVIATIONS,
 } from "./tables.js";
 import {
@@ -1529,8 +1532,38 @@ const AFTER_TECHNICAL_RE = new RegExp(`${NOT_IN_A_WORD}${anyOf(TECHNICAL)}[/${HY
 const AFTER_NAME_RE = new Map(
   [...NAME_ENDS].map(([end, first]) => [end, new RegExp(`${NOT_IN_A_WORD}${first}[${HYPHENS}]$`, "u")]),
 );
-/** How much of the text before a word technicalAbbreviation() reads, in UTF-16 units. */
-export const REACH = Math.max(...TECHNICAL_ABBREVIATIONS.map((name) => name.length)) + 3;
+
+// KEPT_ABBREVIATIONS and the words of KEPT_WORDS (0.19.0), and mail after e and
+// a hyphen: see rules.py.
+const cased = (word) => [word, word[0].toUpperCase() + word.slice(1), word.toUpperCase()];
+const MAIL = `(${cased(KEPT_WORDS[1].split("-")[1]).join("|")})(${APOS_CLASS}*)`;
+const KEPT_RE = new RegExp(`^(${[...KEPT_ABBREVIATIONS, ...cased(KEPT_WORDS[0])].join("|")})(${APOS_CLASS}*)(.*)$`, "su");
+const MAIL_RE = new RegExp(`^${MAIL}(.*)$`, "su");
+const AFTER_E_RE = new RegExp(`${NOT_IN_A_WORD}[eE\u0435\u0415][${HYPHENS}]$`, "u");
+const BEFORE_MAIL_RE = new RegExp(`[${HYPHENS}]${MAIL}(${LETTER}*)`, "uy");
+const KEPT_BEFORE_CAPITALS = new Set(["ID", "QR", "HR", "USA"]);
+const VOWELS_IN_CAPITALS = new Set("AEIOUАЕИОУЭЮЯЁ");
+const GRADE_RE = new RegExp(`[${HYPHENS}][0-9]{2,3}(?![0-9])`, "uy"); // AI-95 is petrol
+
+// UNITS (0.19.0): orthography -> how it writes a unit -> the same in the other script.
+const UNITS_OF = {
+  [CYRILLIC]: new Map(UNITS.map(([latin, cyrillic]) => [cyrillic, latin])),
+  [LATIN_1995]: new Map(UNITS),
+  [LATIN_2026]: new Map(UNITS),
+};
+const UNIT_RE = Object.fromEntries(Object.entries(UNITS_OF).map(([script, units]) => [script, beginsWith(units.keys())]));
+const UNIT_BEGINNINGS = Object.fromEntries(
+  Object.entries(UNITS_OF).map(([script, units]) => [script, new Set([...units.keys()].map((unit) => unit.slice(0, 2)))]),
+);
+const UNIT_SPACE = "[ \u00a0\u2009\u202f]";
+const AFTER_NUMBER_RE = new RegExp(
+  `[0-9]${UNIT_SPACE}?(?:(?:ming|mln|mlrd|trln|million|milliard|trillion` +
+    `|минг|млн|млрд|трлн|миллион|миллиард|триллион)\\.?${UNIT_SPACE})?(?:${LETTER}{1,5}[²³]?[/·⋅*])?$`,
+  "u",
+);
+
+/** How much of the text before a word is read, in UTF-16 units: see rules.py, _REACH. */
+export const REACH = 24;
 
 /** ``kept`` and the marks after it, as the library writes them: ʼ, and ʻ after G. */
 const withMarks = (kept, marks) =>
@@ -1561,7 +1594,10 @@ function nameAndSuffix([, kept, marks, suffix], script) {
  * technical_abbreviation.
  */
 export function technicalAbbreviation(word, script, text = "", end = 0, before = "") {
-  if (!(word[0] >= "A" && word[0] <= "Z")) return null;
+  const small = word[0] === "e" || word[0] === "m";
+  if (!small && !(word[0] >= "A" && word[0] <= "Z")) return null;
+  const found = keptWord(word, script, text, end, before);
+  if (found !== null || small) return found;
   if (isUpperText(word.slice(0, 3))) {
     if (TECHNICAL_BEFORE_DIGITS.has(word)) {
       DIGITS_AT_RE.lastIndex = end;
@@ -1583,7 +1619,7 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   }
   // What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
   const start = Math.max(end - word.length, 0);
-  const left = start >= REACH ? text.slice(start - REACH, start) : (before + text.slice(0, start)).slice(-REACH);
+  const left = endOf(text, start, before);
   if (word === "F" && AFTER_DEGREE_RE.test(left)) return [word, ""]; // 68 °F: a unit, as °C (0.18.0)
   if (!JOINT_AT_END_RE.test(left)) return null;
   const named = NAME_END_RE.exec(word);
@@ -1592,6 +1628,71 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   const part = whole ? null : PART_WITH_SUFFIX_RE.exec(word);
   if ((!whole && part === null) || !AFTER_TECHNICAL_RE.test(left)) return null;
   return whole ? [word, ""] : nameAndSuffix(part, script);
+}
+
+/** The end of ``before`` and text.slice(0, start), as much of it as is read. */
+const endOf = (text, start, before) =>
+  start >= REACH ? text.slice(start - REACH, start) : (before + text.slice(0, start)).slice(-REACH);
+
+/**
+ * technicalAbbreviation() of the words of KEPT_ABBREVIATIONS and KEPT_WORDS
+ * (0.19.0), or null. The suffix is one that STEM_SUFFIXES matches whole, in
+ * lowercase or, in a heading, in capitals. See rules.py, _kept_word.
+ */
+function keptWord(word, script, text, end, before) {
+  let m = KEPT_RE.exec(word);
+  if (m === null) {
+    if (word === "e" || word === "E") {
+      BEFORE_MAIL_RE.lastIndex = end;
+      m = BEFORE_MAIL_RE.exec(text);
+      return m === null || keptAndRest(m, script) === null ? null : [word, ""];
+    }
+    m = MAIL_RE.exec(word);
+    if (m === null || !AFTER_E_RE.test(endOf(text, Math.max(end - word.length, 0), before))) return null;
+  } else if (word === "AI") {
+    GRADE_RE.lastIndex = end;
+    if (GRADE_RE.test(text)) return null;
+  }
+  return keptAndRest(m, script);
+}
+
+/** [kept, suffix] of a match of a word that stays, or null if the rest makes it another word. */
+function keptAndRest([, kept, marks, suffix], script) {
+  if (suffix === "s" && !marks) return [kept + suffix, ""];
+  if (suffix) {
+    if (isUpperText(suffix)) {
+      if (!isUpperText(kept)) return null;
+      if (KEPT_ABBREVIATIONS.includes(kept) && (!KEPT_BEFORE_CAPITALS.has(kept) || VOWELS_IN_CAPITALS.has(suffix[0]))) {
+        return null;
+      }
+    } else if (!isLowerText(suffix)) {
+      return null;
+    }
+    if (!isSuffix(suffix, script)) return null;
+  }
+  return [withMarks(kept, marks), suffix];
+}
+
+/**
+ * [converted, suffix] when ``word``, read in ``source``, is one of UNITS after
+ * a number, alone or before a suffix in lowercase; null otherwise, and when
+ * both orthographies are in one script (0.19.0). ``word`` begins at
+ * text[start]. See rules.py, unit_of_measurement.
+ */
+export function unitOfMeasurement(word, source, target, text, start, before = "") {
+  if (!UNIT_BEGINNINGS[source].has(word.slice(0, 2)) || (source === CYRILLIC) === (target === CYRILLIC)) return null;
+  const m = UNIT_RE[source].exec(word);
+  if (m === null) return null;
+  const [, unit, marks, suffix] = m;
+  if (suffix ? !(isLowerText(suffix) && isSuffix(suffix, source)) : marks) return null;
+  if (!afterNumber(text, start, before)) return null;
+  const converted = UNITS_OF[source].get(unit);
+  return [target === CYRILLIC ? converted : withMarks(converted, marks), suffix];
+}
+
+/** True if what ends at text.slice(0, start), after ``before``, is a number that a unit may follow (0.19.0). */
+export function afterNumber(text, start, before = "") {
+  return AFTER_NUMBER_RE.test(endOf(text, start, before));
 }
 
 // --- the abbreviations of Uzbek (0.16.0; see rules.py) ------------------------------

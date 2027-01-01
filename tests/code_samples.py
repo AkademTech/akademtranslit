@@ -14,13 +14,15 @@ CODES = [
     ("SCH-15-Xga, UZ-SH-2026-17-son", "SCH-15-Xga, UZ-SH-2026-17-son", "SCH-15-Xга, UZ-SH-2026-17-сон", ""),
     ("ID-CH-0045 va ID-CH-0045ʼni", "ID-CH-0045 va ID-CH-0045ʼni", "ID-CH-0045 ва ID-CH-0045ʼни", ""),
     # Any other code is converted as before.
-    ("ID-AB-0045, GOST-R-52", "ID-AB-0045, GOST-R-52", "ИД-АБ-0045, ГОСТ-Р-52", ""),
+    ("UZ-AB-0045, GOST-R-52", "UZ-AB-0045, GOST-R-52", "УЗ-АБ-0045, ГОСТ-Р-52", ""),
+    # ID stays, as anywhere (0.19.0); the letters after it are converted.
+    ("ID-AB-0045", "ID-AB-0045", "ID-АБ-0045", ""),
     ("PF-60 va PQ-4947", "PF-60 va PQ-4947", "ПФ-60 ва ПҚ-4947", ""),
     ("OʻRQ-442-son, SHNQ 2.07.01-23", "ÖRQ-442-son, ŞNQ 2.07.01-23", "ЎРҚ-442-сон, ШНҚ 2.07.01-23", ""),
     ("TOSH-KENT, UZ-TOSH-KENT", "TOŞ-KENT, UZ-TOŞ-KENT", "ТОШ-КЕНТ, УЗ-ТОШ-КЕНТ", ""),
     ("SH-2026-17, 5-SH-2", "Ş-2026-17, 5-Ş-2", "Ш-2026-17, 5-Ш-2", ""),
-    ("TOSHKENT-A-12, ID-Sh-12, Oʻ-SH-A-12", "TOŞKENT-A-12, ID-Ş-12, Ö-Ş-A-12", "ТОШКЕНТ-А-12, ИД-Ш-12, Ў-Ш-А-12", ""),
-    ("ID-CH-12-Oʻ, ID-CH-12-Xabar, B12-CH-12", "ID-Ç-12-Ö, ID-Ç-12-Xabar, B12-Ç-12", "ИД-Ч-12-Ў, ИД-Ч-12-Хабар, B12-Ч-12", ""),
+    ("TOSHKENT-A-12, ID-Sh-12, Oʻ-SH-A-12", "TOŞKENT-A-12, ID-Ş-12, Ö-Ş-A-12", "ТОШКЕНТ-А-12, ID-Ш-12, Ў-Ш-А-12", ""),
+    ("ID-CH-12-Oʻ, ID-CH-12-Xabar, B12-CH-12", "ID-Ç-12-Ö, ID-Ç-12-Xabar, B12-Ç-12", "ID-Ч-12-Ў, ID-Ч-12-Хабар, B12-Ч-12", ""),
     # Letters, one hyphen, a number: converted, and marked.
     ("Model SH-200", "Model Ş-200", "Модель Ш-200", "SH-200"),
     ("CHM-7 stanogi, CHM-7da", "ÇM-7 stanogi, ÇM-7da", "ЧМ-7 станоги, ЧМ-7да", "CHM-7 CHM-7"),
@@ -29,7 +31,7 @@ CODES = [
     # Not when the letters are known, or a class at school.
     ("5-SH sinf, 11-CH", "5-Ş sinf, 11-Ç", "5-Ш синф, 11-Ч", ""),
     ("MCHJ va QMJ, MCHJ-2, SHNQ-2, AQSH-1", "MÇJ va QMJ, MÇJ-2, ŞNQ-2, AQŞ-1", "МЧЖ ва ҚМЖ, МЧЖ-2, ШНҚ-2, АҚШ-1", ""),
-    ("SSH-2, Sh-2, ID-2", "SSH-2, Ş-2, ID-2", "SSH-2, Ш-2, ИД-2", ""),
+    ("SSH-2, Sh-2, ID-2", "SSH-2, Ş-2, ID-2", "SSH-2, Ш-2, ID-2", ""),
 ]
 
 # (Cyrillic text, in latin_1995, [(source, other form) of name-with-ts]).

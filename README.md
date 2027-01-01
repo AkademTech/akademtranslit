@@ -267,16 +267,31 @@ every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
 'PDFга, HTML ва XLSX, USB-кабель, DOCXда, PDFʼни'
 >>> to_latin("SSHda PDFга, TCP/IPнинг")
 'SSHda PDFga, TCP/IPning'
->>> to_cyrillic("SMS, SIM, ID, MCHJ, BMT")
-'СМС, СИМ, ИД, МЧЖ, БМТ'
+>>> to_cyrillic("SMS, SIM, PIN, MCHJ, BMT")
+'СМС, СИМ, ПИН, МЧЖ, БМТ'
 
 ```
 
 The list is `TECHNICAL_ABBREVIATIONS` in `tables.py`. It is read in capitals
 only (`pdf` gives `пдф`). An abbreviation whose Cyrillic form is in wide use
-too is not in it (`SMS SIM ATM POS ISO LED QR IP IT TV ID PIN`), nor are
+too is not in it (`SMS SIM ATM POS ISO LED VIP IT PR TV PIN`), nor are
 Uzbek ones; keep another with `Protect(terms=...)`. In a heading in capitals
 `ROM` is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
+
+`ID IP QR HR AI EU USA` stay as well (`KEPT_ABBREVIATIONS`), and so do `email` and
+`e-mail`, with a capital and in capitals too (0.19.0; until then they came out as `ИД`,
+`ҚР` and `эмаил`). The suffix is converted, and so is the word after a hyphen:
+
+```python
+>>> to_cyrillic("IDsi, QR-kodni, emailga, E-mail manzili, ID KARTA OLISH")
+'IDси, QR-кодни, emailга, E-mail манзили, ID КАРТА ОЛИШ'
+>>> to_cyrillic("QRIM, AIDA, IPLAR, AI-95 benzini")
+'ҚРИМ, АИДА, ИПЛАР, АИ-95 бензини'
+
+```
+
+They are read in capitals only, and a word that merely begins with them is another word.
+In a heading in capitals `IP` is the abbreviation, not *ip* (thread).
 
 After an abbreviation of the list and `/` or a hyphen, one more part of up to
 four Latin capitals stays too, also before a suffix if it has two or more. Any
@@ -310,10 +325,28 @@ may be abbreviations: `convert_detailed` marks these two.
 ```python
 >>> convert("ID-CH-0045, UZ-SH-2026-17-son, SH-200")
 'ID-CH-0045, UZ-SH-2026-17-son, Ş-200'
->>> to_cyrillic("ID-CH-0045, UZ-SH-2026-17-son, ID-AB-0045")
-'ID-CH-0045, UZ-SH-2026-17-сон, ИД-АБ-0045'
+>>> to_cyrillic("ID-CH-0045, UZ-SH-2026-17-son, UZ-AB-0045")
+'ID-CH-0045, UZ-SH-2026-17-сон, УЗ-АБ-0045'
 
 ```
+
+**Units of measurement** (0.19.0). After a number these units are written by a table
+(`UNITS`), in both directions, with a suffix too: `Hz kHz MHz GHz`, `Vt kVt MVt GVt`,
+`kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ` and `kN`. `Hz` is `Гц`;
+the others used to stay in Latin (`kVt`), as the names of products do:
+
+```python
+>>> to_cyrillic("50 Hz, 5 kVt, 10 kVt·soat, 200 g/kVt·soat, 2,5 mlrd kVt, 50Hzda")
+'50 Гц, 5 кВт, 10 кВт·соат, 200 г/кВт·соат, 2,5 млрд кВт, 50Гцда'
+>>> to_latin("50 Гц, 2,4 ГГц, 101 кПа, 60 км/соат")
+'50 Hz, 2,4 GHz, 101 kPa, 60 km/soat'
+
+```
+
+The number is right before the unit, or a space, a word such as `ming` or `mlrd`, or
+another unit and `/` or `·` are between them. Anywhere else `Hz` is read by its letters
+(`Ҳз`) and `kVt` stays. The other units are written by their letters, `kg`, `Gkal`, `V`, or
+stay (`5 mA`, `5 kB`): the table has those that lex.uz writes in Cyrillic.
 
 A word such as `PDFга`, with one of these or a Roman numeral (`IIIда`) and a
 Cyrillic suffix, is in two alphabets on purpose. `validate` and
@@ -2080,7 +2113,7 @@ words: 3
 changed: 1
 protected: 1
 round trip: yes
-rules: uz-2026-alphabet+project-2026.12.13
+rules: uz-2026-alphabet+project-2027.01
 to check: 1
 matn.txt:2:1: mark-form: ma'no -> maʼno
 $ echo $?
@@ -3151,8 +3184,8 @@ Each is a choice, not an accident; the tests hold the library to it.
   `Ş-200` in the 2026 alphabet, `Ш-200` in Cyrillic. If it is the code of a
   model, it should stay: `convert_detailed` marks it (`code-or-abbreviation`,
   0.18.0), and `Protect(terms=...)` keeps it. A code of three parts or more with
-  a number, `ID-CH-0045`, stays by itself when it has `SH` or `CH`; `ID-AB-0045` is
-  `ИД-АБ-0045` in Cyrillic.
+  a number, `ID-CH-0045`, stays by itself when it has `SH` or `CH`; `UZ-AB-0045` is
+  `УЗ-АБ-0045` in Cyrillic, and `ID-AB-0045` is `ID-АБ-0045`, since `ID` stays.
 - **`Ц` at the start of a name.** `Цой` is `Soy` in Latin and `Эргашев Ц.` has `S.`,
   by the rule for `ц`. A passport may have `Tsoy`: `convert_detailed` marks such a name
   and such an initial (`name-with-ts`, 0.18.0), but no common word, `Цирк` or `Цемент`.
@@ -3172,7 +3205,7 @@ follow:
 ```python
 >>> from akademtranslit import RULES_VERSION
 >>> RULES_VERSION
-'uz-2026-alphabet+project-2026.12.13'
+'uz-2026-alphabet+project-2027.01'
 
 ```
 

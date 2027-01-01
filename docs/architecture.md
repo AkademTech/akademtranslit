@@ -679,6 +679,21 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
 `parda` with the term `PAR` is a word. The port has the same in
 `termsPattern` (`TERM_START`, `reachOf`).
 
+In 0.19.0, what stays in Latin in Cyrillic text, and units. `rules._kept_word`, which
+`technical_abbreviation` asks first, keeps `tables.KEPT_ABBREVIATIONS` and
+`tables.KEPT_WORDS`, so `validate` and `fold_homoglyphs` read `IDси` in two parts as they
+do `PDFга`. They are not in `TECHNICAL_ABBREVIATIONS` for two reasons: a part in capitals
+beside one of those stays, and `QR-KOD` has a word there; and two capitals and a suffix
+in capitals are often another word (`IPLAR`, `AIDA`, `QRIM`), so only some of them take a
+suffix in capitals. `e-mail` is two words: `mail` looks at the text before it, and `e` at
+the text after it, before the rule of `e-ilova`.
+
+`rules.unit_of_measurement`, which `_word` asks next, writes `tables.UNITS` after a number
+(`rules.after_number`: at most `rules._REACH` characters of the text before it, also from
+the piece before a protected span), between the two scripts only. `protect._is_unit` asks
+the same of a token, so that `5 kVt` and `50Hz` are no spans, and `kVt` alone is one.
+`normalize` reads neither list: the search keys are as they were, `50 gs` for `50 Гц`.
+
 ## Normalization
 
 `normalize` runs these steps in order:

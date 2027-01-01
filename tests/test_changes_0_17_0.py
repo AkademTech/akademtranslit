@@ -70,7 +70,7 @@ def test_every_term_of_the_table(case):
 
 def test_the_families_are_the_file():
     rows = _rows("families.tsv")
-    assert builtin().families == tuple(tuple(row[1:5]) for row in rows) and len(rows) == 200
+    assert builtin().families == tuple(tuple(row[1:5]) for row in rows) and len(rows) == 201  # 200 before 0.19.0
     assert {row[0] for row in rows} == {"ц", "кц", "пц", "е", "э", "ь"}
     # Each row's example, alone, with suffixes and in capitals.
     for *_, latin, cyrillic in rows:

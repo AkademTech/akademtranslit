@@ -89,8 +89,8 @@ ABBREVIATIONS = [
     ("HTML5da", "HTML5да"),
     # In capitals only.
     ("pdf, Pdf, Html, usbga", "пдф, Пдф, Ҳтмл, усбга"),
-    # Abbreviations that are not in the list, and Uzbek ones.
-    ("SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО ЛЕД ҚР ИП ИТ ТВ ИД ПИН"),
+    # Abbreviations that are not in the list, and Uzbek ones. QR, IP and ID stay since 0.19.0.
+    ("SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО ЛЕД QR IP ИТ ТВ ID ПИН"),
     ("MCHJ, BMT, OTMda", "МЧЖ, БМТ, ОТМда"),
     ("XPDF, PDFX", "ХПДФ, ПДФХ"),
 ]
@@ -149,7 +149,7 @@ NAMES_AND_PARTS = [
     ("GPS/GLONASS, HTML/IT-PARK", "GPS/ГЛОНАСС, HTML/IT-ПАРК"),
     # The one part after a whole abbreviation, and nothing else beside it.
     ("TCP/IP/IT, HTML/PDF/IT", "TCP/IP/ИТ, HTML/PDF/IT"),
-    ("ISO/IP, XPDF/A, PDFga/IP, 5PDF/A", "ИСО/ИП, ХПДФ/А, PDFга/ИП, 5PDF/А"),
+    ("ISO/IT, XPDF/A, PDFga/IT, 5PDF/A", "ИСО/ИТ, ХПДФ/А, PDFга/ИТ, 5PDF/А"),
     ("PDF / A, PDF — A, PDF.A, PDF_A", "PDF / А, PDF — А, PDF.А, PDF_А"),
     ("MP3/AVA, MP4-AVAda", "MP3/AVA, MP4-AVAда"),
     # Known limits: an Uzbek word of four capitals, and a part with a digit.
@@ -318,9 +318,9 @@ def test_technical_abbreviation():
     for word, text in (("MP", "MP5"), ("MP", "MP34"), ("MP", "MP"), ("aMP", "aMP3"), ("PDFX", ""), ("pdf", ""), ("ROMI", "")):
         assert read(word, LATIN_1995, text, len(word)) is None, word
     # What comes before the word, in the text and before it.
-    assert read("IP", LATIN_1995, "TCP/IP", 6) == ("IP", "") == read("IP", LATIN_1995, "IP", 2, "TCP/")
-    assert read("IP", LATIN_1995, "/IP", 3, "TCP") == ("IP", "")
-    assert read("IP", LATIN_1995, "XTCP/IP", 7) is None and read("IP", LATIN_1995, "P/IP", 4, "XTC") is None
+    assert read("IT", LATIN_1995, "TCP/IT", 6) == ("IT", "") == read("IT", LATIN_1995, "IT", 2, "TCP/")
+    assert read("IT", LATIN_1995, "/IT", 3, "TCP") == ("IT", "")
+    assert read("IT", LATIN_1995, "XTCP/IT", 7) is None and read("IT", LATIN_1995, "P/IT", 4, "XTC") is None
     assert read("Fida", LATIN_1995, "Wi-Fida", 7) == ("Fi", "da") and read("Fida", LATIN_1995, "Fida", 4) is None
     kept = rules.kept_and_suffix
     assert kept("IIIда", LATIN_1995) == ("III", "да") and kept("PDFга", LATIN_1995) == ("PDF", "га")

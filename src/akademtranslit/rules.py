@@ -115,6 +115,8 @@ from .tables import (
     CYRILLIC_TO_LATIN_1995,
     CYRILLIC_VOWELS,
     DEGREES,
+    KEPT_ABBREVIATIONS,
+    KEPT_WORDS,
     LATIN_1995,
     LATIN_1995_ALPHABET,
     LATIN_1995_TO_2026_STEPS,
@@ -135,6 +137,7 @@ from .tables import (
     TS_SHORT_WORDS,
     TURNED_COMMA,
     TUTUQ,
+    UNITS,
     UZBEK_ABBREVIATIONS,
 )
 
@@ -1663,7 +1666,50 @@ _AFTER_TECHNICAL_RE = re.compile(_NOT_IN_A_WORD + _any_of(_TECHNICAL) + "[/" + _
 _AFTER_NAME_RE = {
     end: re.compile(_NOT_IN_A_WORD + first + "[" + _HYPHENS[1:] + "-]\\Z") for end, first in _NAME_ENDS.items()
 }
-_REACH = max(map(len, _TECHNICAL)) + 2
+
+# KEPT_ABBREVIATIONS and the words of KEPT_WORDS (0.19.0), the marks after one,
+# and the rest of the word. e-mail is two words: mail is one only after e and a
+# hyphen (a Cyrillic е too, which looks the same), and e only before them.
+_EMAIL, _MAIL = ((word, word.capitalize(), word.upper()) for word in (KEPT_WORDS[0], KEPT_WORDS[1].partition("-")[2]))
+_KEPT_RE = re.compile("(" + "|".join(KEPT_ABBREVIATIONS + _EMAIL) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
+_MAIL_RE = re.compile("(" + "|".join(_MAIL) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
+_AFTER_E_RE = re.compile(_NOT_IN_A_WORD + "[eE\u0435\u0415][" + _HYPHENS[1:] + "-]\\Z")
+_BEFORE_MAIL_RE = re.compile(
+    "[" + _HYPHENS[1:] + "-](" + "|".join(_MAIL) + ")(" + _APOS_CLASS + "*)([^\\W\\d_]*)"
+)
+# In a heading a suffix in capitals follows these only, and begins with a
+# consonant: IPLAR, AIDA and EULAR are other words, and so is QRIM.
+_KEPT_BEFORE_CAPITALS = frozenset(("ID", "QR", "HR", "USA"))
+_VOWELS_IN_CAPITALS = frozenset("AEIOUАЕИОУЭЮЯЁ")
+# AI-95 is petrol, which Cyrillic writes АИ-95.
+_GRADE_RE = re.compile("[" + _HYPHENS[1:] + "-][0-9]{2,3}(?![0-9])")
+
+# UNITS (0.19.0): orthography -> how it writes a unit -> the same in the other
+# script; a unit, the marks after it and the rest of the word; and the two
+# letters that a unit begins with, since most words begin otherwise.
+_UNITS = {
+    CYRILLIC: {cyrillic: latin for latin, cyrillic in UNITS},
+    LATIN_1995: dict(UNITS),
+    LATIN_2026: dict(UNITS),
+}
+_UNIT_RE = {
+    script: re.compile("(" + _any_of(units) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
+    for script, units in _UNITS.items()
+}
+_UNIT_BEGINNINGS = {script: frozenset(unit[:2] for unit in units) for script, units in _UNITS.items()}
+# A number and what may stand between it and the unit: a space, a word for a
+# large number (100 ming kVt), a unit that this one divides or multiplies
+# (200 g/kVt).
+_UNIT_SPACE = "[ \N{NO-BREAK SPACE}\N{THIN SPACE}\N{NARROW NO-BREAK SPACE}]"
+_AFTER_NUMBER_RE = re.compile(
+    "[0-9]" + _UNIT_SPACE + "?(?:(?:ming|mln|mlrd|trln|million|milliard|trillion"
+    "|минг|млн|млрд|трлн|миллион|миллиард|триллион)\\.?" + _UNIT_SPACE + ")?"
+    "(?:[^\\W\\d_]{1,5}[²³]?[/·⋅*])?\\Z"
+)
+
+# How much of the text before a word is read: for AFTER_NUMBER, a digit, the
+# longest word for a large number, a unit and what joins them.
+_REACH = 24
 
 
 def _with_marks(kept: str, marks: str) -> str:
@@ -1723,8 +1769,17 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
     Anything else after the abbreviation makes it another word, which the
     rules convert (``PDFGen``, ``RAMAZON``). ``ROM`` alone in a heading is
     the abbreviation, not ``rom``: a known limit.
+
+    :data:`~akademtranslit.tables.KEPT_ABBREVIATIONS` and
+    :data:`~akademtranslit.tables.KEPT_WORDS` stay as well (0.19.0):
+    :func:`_kept_word`.
     """
-    if not "A" <= word[:1] <= "Z":
+    if not "A" <= word[:1] <= "Z" and word[:1] not in ("e", "m"):
+        return None
+    found = _kept_word(word, script, text, end, before)
+    if found is not None:
+        return found
+    if word[:1] in ("e", "m"):
         return None
     if word[:3].isupper():
         if word in _TECHNICAL_BEFORE_DIGITS:
@@ -1759,6 +1814,91 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
     if not (whole or m is not None) or _AFTER_TECHNICAL_RE.search(left) is None:
         return None
     return (word, "") if whole else _name_and_suffix(m, script)
+
+
+def _kept_word(word: str, script: str, text: str, end: int, before: str):
+    """:func:`technical_abbreviation` of the words of
+    :data:`~akademtranslit.tables.KEPT_ABBREVIATIONS` and
+    :data:`~akademtranslit.tables.KEPT_WORDS` (0.19.0), or ``None``.
+
+    The suffix is one that :data:`STEM_SUFFIXES` matches whole, in lowercase
+    (``IDsi``, ``emailga``) or, in a heading, in capitals (``IDNI``,
+    ``EMAILGA``); a lone ``s`` stays (``IDs``). ``IP``, ``AI`` and ``EU`` take
+    none in capitals, and no abbreviation takes one that begins with a vowel:
+    ``IPLAR``, ``AIDA``, ``EULAR`` and ``QRIM`` are other words. ``IP`` alone
+    in a heading is the abbreviation, not ``ip``: a known limit. ``AI``
+    before a hyphen and a number of two or three digits is petrol, ``AI-95``,
+    which the rules convert.
+    """
+    m = _KEPT_RE.fullmatch(word)
+    if m is None:
+        if word in ("e", "E"):
+            m = _BEFORE_MAIL_RE.match(text, end)
+            return None if m is None or _kept_and_rest(m, script) is None else (word, "")
+        m = _MAIL_RE.fullmatch(word)
+        if m is None:
+            return None
+        start = max(end - len(word), 0)
+        if _AFTER_E_RE.search((before + text[max(start - _REACH, 0):start])[-_REACH:]) is None:
+            return None
+    elif word == "AI" and _GRADE_RE.match(text, end) is not None:
+        return None
+    return _kept_and_rest(m, script)
+
+
+def _kept_and_rest(m, script: str):
+    """``(kept, suffix)`` of a match of a word that stays, the marks after it
+    and the rest, or ``None`` if the rest makes it another word."""
+    kept, marks, suffix = m.groups()
+    if suffix == "s" and not marks:
+        return kept + suffix, ""
+    if suffix:
+        if suffix.isupper():
+            if not kept.isupper():
+                return None
+            if kept in KEPT_ABBREVIATIONS and (kept not in _KEPT_BEFORE_CAPITALS or suffix[0] in _VOWELS_IN_CAPITALS):
+                return None
+        elif not suffix.islower():
+            return None
+        if not _is_suffix(suffix, script):
+            return None
+    return _with_marks(kept, marks), suffix
+
+
+def unit_of_measurement(word: str, source: str, target: str, text: str, start: int, before: str = ""):
+    """``(converted, suffix)`` when ``word``, read in ``source``, is one of
+    :data:`~akademtranslit.tables.UNITS` after a number, alone or before a
+    suffix in lowercase that :data:`STEM_SUFFIXES` matches whole: the unit as
+    ``target`` writes it, and the suffix; ``None`` otherwise, and when both are
+    in one script (0.19.0). ``word`` begins at ``text[start]``; ``before`` is
+    the end of what comes before ``text``.
+
+    ``50 Hz`` <-> ``50 Гц``, ``5 kVt·soat`` -> ``5 кВт·соат``. The number is
+    right before the unit, or a space is between them, or a word for a large
+    number (``100 ming kVt``) or a unit before ``/`` or ``·`` (``200 g/kVt``).
+    A mark before the suffix is dropped in Cyrillic and stays in Latin.
+    """
+    if word[:2] not in _UNIT_BEGINNINGS[source] or (source == CYRILLIC) == (target == CYRILLIC):
+        return None
+    m = _UNIT_RE[source].fullmatch(word)
+    if m is None:
+        return None
+    unit, marks, suffix = m.groups()
+    if suffix:
+        if not (suffix.islower() and _is_suffix(suffix, source)):
+            return None
+    elif marks:
+        return None
+    if not after_number(text, start, before):
+        return None
+    converted = _UNITS[source][unit]
+    return (_with_marks(converted, marks) if target != CYRILLIC else converted), suffix
+
+
+def after_number(text: str, start: int, before: str = "") -> bool:
+    """True if what ends at ``text[:start]``, after ``before``, is a number
+    that a unit of measurement may follow (:func:`unit_of_measurement`; 0.19.0)."""
+    return _AFTER_NUMBER_RE.search((before + text[max(start - _REACH, 0):start])[-_REACH:]) is not None
 
 
 def _name_and_suffix(m, script: str):

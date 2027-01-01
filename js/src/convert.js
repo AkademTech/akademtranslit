@@ -71,6 +71,7 @@ import {
   romanSeriesMember,
   stemEndings,
   technicalAbbreviation,
+  unitOfMeasurement,
   uzbekAbbreviation,
   withoutSuffixMark,
   wordClass,
@@ -539,6 +540,9 @@ export function convertText(
       const plain = suffix === "" || isForeign(suffix, script);
       return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
     }
+    // 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0).
+    const unit = unitOfMeasurement(word, script, target, piece, match.index, left);
+    if (unit !== null) return [unit[0] + (unit[1] ? mapWord(unit[1], transforms[script]) : ""), false];
     // YTT, and YTTlar: the table has the abbreviation, the suffix is converted
     // (0.16.0). DXX may be a numeral: DXX yil.
     const listed = numeral ? null : uzbekAbbreviation(word, script, target);

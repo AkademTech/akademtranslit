@@ -73,8 +73,10 @@ The kinds:
     letters of a suffix (``ToshDU``, ``SamDU``, ``ToshPTI``, ``ToshDUga``; but
     ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens). Nor is an
     abbreviation of :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS`, alone
-    or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0). A word
-    with a letter from another alphabet is never a token.
+    or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0), nor a unit of
+    :data:`~akademtranslit.tables.UNITS` after a number, with a suffix too
+    (``5 kVt``, ``50Hz``; 0.19.0). A word with a letter from another alphabet
+    is never a token.
 
     A code is a token too (0.18.0): three parts or more, joined by hyphens,
     each of one to four capitals ``A``-``Z`` or of digits, two at least with
@@ -82,7 +84,7 @@ The kinds:
     ``ID-CH-0045``, ``UZ-SH-2026-17``. Its ``CH`` is not the letter of a
     word. The words after a hyphen and the suffix are not in it
     (``UZ-SH-2026-17-son``, ``SCH-15-Xga``). A code with no ``SH`` or ``CH``
-    is converted as it was (``ID-AB-0045`` -> ``ИД-АБ-0045``; in the 2026
+    is converted as it was (``UZ-AB-0045`` -> ``УЗ-АБ-0045``; in the 2026
     alphabet it is the same), and so are fewer parts (``PF-60``, ``SH-200``)
     and a code in Cyrillic letters.
 
@@ -122,8 +124,8 @@ from __future__ import annotations
 
 import re
 
-from .rules import STEM_SUFFIXES
-from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UZBEK_ABBREVIATIONS
+from .rules import STEM_SUFFIXES, after_number
+from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS
 
 URL = "url"
 EMAIL = "email"
@@ -698,6 +700,10 @@ _UZBEK_ABBREVIATION_RE = re.compile("[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*")
 _LISTED_ABBREVIATION_RE = re.compile(
     "(?:" + "|".join(latin for latin, _ in UZBEK_ABBREVIATIONS if not latin.isupper()) + ")(?:" + _MARK + "*[a-z]+)?"
 )
+# A unit of measurement, with the number joined to it and a suffix (0.19.0).
+_UNIT_CHUNK_RE = re.compile(
+    "([0-9]*)(?:" + "|".join(sorted((latin for latin, _ in UNITS), key=len, reverse=True)) + ")(?:" + _MARK + "*([a-z]+))?"
+)
 
 # A code (0.18.0): parts of capitals or of digits, joined by hyphens, and what
 # joins it to a word before it or after it. The letters S and C before an H are
@@ -846,6 +852,16 @@ def _is_token(chunk: str) -> bool:
     return _LOWER_THEN_UPPER_RE.search(chunk) is not None
 
 
+def _is_unit(text: str, start: int, chunk: str) -> bool:
+    """Whether ``chunk``, which begins at ``text[start]``, is a unit of
+    :data:`~akademtranslit.tables.UNITS` after a number, joined to it or not
+    (``50Hz``, ``5 kVt``), alone or before a suffix (0.19.0)."""
+    m = _UNIT_CHUNK_RE.fullmatch(chunk)
+    if m is None or (m.group(2) and STEM_SUFFIXES.fullmatch(m.group(2)) is None):
+        return False
+    return bool(m.group(1)) or after_number(text, start)
+
+
 def _find_token(scanner, pos, end):
     """The first token in ``text[pos:end]``.
 
@@ -874,7 +890,7 @@ def _find_token(scanner, pos, end):
             if m.start() > at:
                 pos = m.start()
                 break
-            if _is_token(m.group()):
+            if _is_token(m.group()) and not _is_unit(text, m.start(), m.group()):
                 # A suffix after the token is not protected (0.5.0): SpO2da.
                 return (m.start(), m.start() + _token_head(m.group()), TOKEN, None)
             pos = m.end()

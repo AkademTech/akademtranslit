@@ -367,7 +367,8 @@ function checkWord(word, orthography, lexicon = null, before = "") {
     const code = kind === LATIN_1995_WORD ? LATIN_1995_WORD_FOUND : LATIN_2026_WORD_FOUND;
     return [code, convertWord(convertWord(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, lexicon)];
   }
-  if (kind === CYRILLIC_WORD) return [CYRILLIC_WORD_FOUND, convertWord(word, CYRILLIC, orthography)];
+  // before: 50 Гц is 50 Hz, a unit after a number (0.19.0).
+  if (kind === CYRILLIC_WORD) return [CYRILLIC_WORD_FOUND, convertWord(word, CYRILLIC, orthography, null, false, before)];
 
   const fixes = LOOK_ALIKE_FIXES.get(orthography);
   const fixed = word.replace(LOOK_ALIKE_RE, (ch) => fixes.get(ch));

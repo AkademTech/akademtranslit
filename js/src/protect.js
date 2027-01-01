@@ -15,8 +15,8 @@
 // - fullmatch: ^...$.
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
-import { HYPHENS, stemSuffixes } from "./rules.js";
-import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UZBEK_ABBREVIATIONS } from "./tables.js";
+import { HYPHENS, afterNumber, stemSuffixes } from "./rules.js";
+import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
   NOT_S,
@@ -534,6 +534,9 @@ const LISTED_ABBREVIATION_RE = new RegExp(
   `^(?:${UZBEK_ABBREVIATIONS.map(([latin]) => latin).filter((latin) => /[a-z]/u.test(latin)).join("|")})(?:${MARK}*[a-z]+)?$`,
   "u",
 );
+// A unit of measurement, with the number joined to it and a suffix (0.19.0).
+const UNIT_NAMES = UNITS.map(([latin]) => latin).sort((a, b) => b.length - a.length);
+const UNIT_CHUNK_RE = new RegExp(`^([0-9]*)(?:${UNIT_NAMES.join("|")})(?:${MARK}*([a-z]+))?$`, "u");
 
 const MESSAGE_SYNTAX_RE = /[{}#]/gu;
 const SPACE_RE = new RegExp(`${S}*`, "uy");
@@ -656,6 +659,16 @@ export function isToken(chunk) {
 }
 
 /**
+ * Whether ``chunk``, which begins at text[start], is a unit of UNITS after a
+ * number, joined to it or not (50Hz, 5 kVt), alone or before a suffix (0.19.0).
+ */
+function isUnit(text, start, chunk) {
+  const m = UNIT_CHUNK_RE.exec(chunk);
+  if (m === null || (m[2] && !stemSuffixes(m[2], 0))) return false;
+  return m[1] !== "" || afterNumber(text, start);
+}
+
+/**
  * The first token in text[pos:end]. A chunk is tried only if its word has a
  * sign of a token at or after the chunk's start: protect.py's _find_token
  * says how, and why it finds the same token.
@@ -685,7 +698,7 @@ export function findToken(scanner, pos, end) {
         break;
       }
       // A suffix after the token is not protected (0.5.0): SpO2da.
-      if (isToken(m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
+      if (isToken(m[0]) && !isUnit(text, m.index, m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
       pos = m.index + m[0].length;
     }
   }

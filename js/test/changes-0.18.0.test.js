@@ -148,7 +148,7 @@ test("D: codes, units and names with Ц, as Python marks them", () => {
 
 test("D: codes stay, SH-200 and Цой are marked", () => {
   assert.equal(convert("Kod: ID-CH-0045, UZ-SH-2026-17-son", "auto", LATIN_2026), "Kod: ID-CH-0045, UZ-SH-2026-17-son");
-  assert.equal(cyrillic("Kod: ID-CH-0045, SCH-15-Xga, ID-AB-0045"), "Код: ID-CH-0045, SCH-15-Xга, ИД-АБ-0045");
+  assert.equal(cyrillic("Kod: ID-CH-0045, SCH-15-Xga, UZ-AB-0045"), "Код: ID-CH-0045, SCH-15-Xга, УЗ-АБ-0045");
   assert.equal(convert("ID-CH-0045", "auto", LATIN_2026, { protect: false }), "ID-Ç-0045");
   assert.equal(cyrillic("20 °C, 68 °F, 68 F"), "20 °C, 68 °F, 68 Ф");
   const marked = (text) => convertDetailed(text).filter((w) => w.confidence === "ambiguous").map((w) => [w.source, w.result, ...w.alternatives]);

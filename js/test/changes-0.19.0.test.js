@@ -1,0 +1,121 @@
+// Changes in 0.19.0. The same as tests/test_changes_0_19_0.py, whose head
+// describes the changes; the texts of tests/kept_samples.py are in the tables
+// fixture, which changes-0.18.0.test.js reads (segments and convertDetailed of
+// each, to the three orthographies).
+//
+// A. email, e-mail, ID IP QR HR AI EU USA stay in Latin; units after a number:
+//    50 Hz 50 Гц; altmetrika альтметрика.
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  CYRILLIC,
+  LATIN_1995,
+  LATIN_2026,
+  Protect,
+  convert,
+  foldHomoglyphs,
+  normalize,
+  segments,
+  toAscii,
+  toCyrillic,
+  validate,
+} from "../src/index.js";
+import { lexicon } from "../src/lexicon.js";
+import { technicalAbbreviation, unitOfMeasurement } from "../src/rules.js";
+import { KEPT_ABBREVIATIONS, KEPT_WORDS, TECHNICAL_ABBREVIATIONS, UNITS } from "../src/tables.js";
+import { linear, readFixture } from "./support.js";
+
+const PAIRS = [
+  ["email manzili", "email манзили"],
+  ["Email: info@example.uz", "Email: info@example.uz"],
+  ["e-mail orqali yuboring", "e-mail орқали юборинг"],
+  ["E-mail manzilingiz", "E-mail манзилингиз"],
+  ["emailga javob", "emailга жавоб"],
+  ["emaillar", "emailлар"],
+  ["ID raqami", "ID рақами"],
+  ["ID sini yozing", "ID сини ёзинг"],
+  ["IDsi topilmadi", "IDси топилмади"],
+  ["ID-karta", "ID-карта"],
+  ["(ID)", "(ID)"],
+  ["IP manzil", "IP манзил"],
+  ["IP-manzilga", "IP-манзилга"],
+  ["QR kod", "QR код"],
+  ["QR-kodni skanerlang", "QR-кодни сканерланг"],
+  ["HR boʻlimi", "HR бўлими"],
+  ["AI yordamchi", "AI ёрдамчи"],
+  ["AIga savol", "AIга савол"],
+  ["EU mamlakatlari", "EU мамлакатлари"],
+  ["USA", "USA"],
+  ["SMS kod, PIN-kod, SIM karta, VIP mijoz, IT soha", "СМС код, ПИН-код, СИМ карта, ВИП мижоз, ИТ соҳа"],
+  ["PR menejer, TV dasturi, NATO, FIFA, DNK, MRT", "ПР менежер, ТВ дастури, НАТО, ФИФА, ДНК, МРТ"],
+  ["5 kVt, 10 kVt·soat, 3 MVt, 220 V", "5 кВт, 10 кВт·соат, 3 МВт, 220 В"],
+  ["2 GHz, 50 Hz, 101 kPa, 5 kg, 60 km/soat, 20 °C", "2 ГГц, 50 Гц, 101 кПа, 5 кг, 60 км/соат, 20 °C"],
+  ["altmetrika, altmetrikaning, altmetrik koʻrsatkich", "альтметрика, альтметриканинг, альтметрик кўрсаткич"],
+  ["ID KARTA OLISH TARTIBI, IDNI, QR-KODNI", "ID КАРТА ОЛИШ ТАРТИБИ, IDНИ, QR-КОДНИ"],
+  ["QRIM, AIDA, IPLAR, IPAK, IDORA, id, ip, Aida", "ҚРИМ, АИДА, ИПЛАР, ИПАК, ИДОРА, ид, ип, Аида"],
+  ["AI-95 benzini, AI-2027", "АИ-95 бензини, AI-2027"],
+  ["100 ming kVt, 200 g/kVt·soat, 50Hz, 5 kVtli", "100 минг кВт, 200 г/кВт·соат, 50Гц, 5 кВтли"],
+];
+
+test("A: what stays in Latin, units and altmetrika, both ways", () => {
+  for (const [latin, cyrillic] of PAIRS) {
+    const in2026 = convert(latin, LATIN_1995, LATIN_2026);
+    for (const [source, text] of [[LATIN_1995, latin], ["auto", latin], [LATIN_2026, in2026], ["auto", in2026]]) {
+      assert.equal(convert(text, source, CYRILLIC, { lexicon }), cyrillic);
+    }
+    for (const source of [CYRILLIC, "auto"]) {
+      assert.equal(convert(cyrillic, source, LATIN_1995), latin);
+      assert.equal(convert(cyrillic, source, LATIN_2026), in2026);
+    }
+  }
+});
+
+test("A: the tables are Python's", () => {
+  const { tables } = readFixture(/^tables-.*\.json$/u);
+  assert.deepEqual([...KEPT_ABBREVIATIONS], tables.KEPT_ABBREVIATIONS);
+  assert.deepEqual([...KEPT_WORDS], tables.KEPT_WORDS);
+  assert.deepEqual(UNITS.map((pair) => [...pair]), tables.UNITS);
+  assert.ok(KEPT_ABBREVIATIONS.every((name) => !TECHNICAL_ABBREVIATIONS.includes(name)));
+  for (const [unit, other] of UNITS) {
+    for (const protect of [true, false]) {
+      assert.equal(convert(`5 ${unit}, 5${unit}`, "auto", CYRILLIC, { protect }), `5 ${other}, 5${other}`);
+      assert.equal(convert(`5 ${other}, 5${other}`, "auto", LATIN_2026, { protect }), `5 ${unit}, 5${unit}`);
+    }
+  }
+});
+
+test("A: the rules themselves", () => {
+  assert.deepEqual(technicalAbbreviation("IDsi", LATIN_1995), ["ID", "si"]);
+  assert.deepEqual(technicalAbbreviation("IDси", CYRILLIC), ["ID", "си"]);
+  assert.deepEqual(technicalAbbreviation("IDNI", LATIN_1995), ["ID", "NI"]);
+  assert.equal(technicalAbbreviation("IPNI", LATIN_1995), null);
+  assert.deepEqual(technicalAbbreviation("e", LATIN_1995, "e-mail", 1), ["e", ""]);
+  assert.equal(technicalAbbreviation("e", LATIN_1995, "e-mailov", 1), null);
+  assert.deepEqual(technicalAbbreviation("mail", LATIN_1995, "mail", 4, "e-"), ["mail", ""]);
+  assert.equal(technicalAbbreviation("mail", LATIN_1995, "the-mail", 8), null);
+  assert.deepEqual(unitOfMeasurement("Hz", LATIN_2026, CYRILLIC, "Hz", 0, "50 "), ["Гц", ""]);
+  assert.deepEqual(unitOfMeasurement("Гцда", CYRILLIC, LATIN_2026, "50Гцда", 2), ["Hz", "да"]);
+  assert.equal(unitOfMeasurement("Hz", LATIN_1995, CYRILLIC, "Hz", 0), null);
+  assert.equal(unitOfMeasurement("Hz", LATIN_1995, LATIN_2026, "50 Hz", 3), null);
+});
+
+test("A: what else reads the lists, and the search keys", () => {
+  assert.deepEqual(segments("5 kVt, kVt, 50Hz"), [["5 kVt, ", null], ["kVt", "token"], [", 50Hz", null]]);
+  assert.equal(toCyrillic("5 kVt", { protect: new Protect({ terms: ["kVt"] }) }), "5 kVt");
+  const text = "IDси, emailга, e-mail, 50 Гц";
+  assert.deepEqual(validate(text, CYRILLIC), []);
+  assert.equal(foldHomoglyphs(text), text);
+  assert.deepEqual(validate("50 Гц", LATIN_2026), [[3, 5, "cyrillic-word", "Hz"]]);
+  assert.equal(toAscii("50 Гц, IDси"), "50 Hz, IDsi");
+  for (const [given, key] of [["50 Гц", "50 gs"], ["50 Hz", "50 hz"], ["email, ID", "email id"], ["5 кВт", "5 kvt"]]) {
+    assert.equal(normalize(given), key);
+  }
+});
+
+test("A: in linear time", async () => {
+  for (const piece of ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5"]) {
+    await linear((n) => piece.repeat(Math.ceil(n / piece.length)).slice(0, n), (text) => toCyrillic(text), 40_000);
+  }
+});

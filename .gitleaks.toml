@@ -81,6 +81,13 @@ regexes = ['''^to_latin_skip_russian_latin_1995$''']
 description = "the trap fixture: golden field names"
 targetRules = ["generic-api-key"]
 condition = "AND"
+paths = ['''^js/test/fixtures/traps-0\.19\.0\.json$''']
+regexes = ['''^sort_key_latin_1995$''']
+
+[[allowlists]]
+description = "the trap fixture: golden field names"
+targetRules = ["generic-api-key"]
+condition = "AND"
 paths = ['''^js/test/fixtures/traps-0\.18\.0\.json$''']
 regexes = ['''^sort_key_latin_1995$''']
 
