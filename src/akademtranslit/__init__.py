@@ -68,6 +68,7 @@ from .rules import (
     foreign_in_latin_1995,
     foreign_word,
     is_roman_numeral,
+    kept_in_cyrillic,
     latin_1995_word_to_2026,
     latin_1995_word_to_cyrillic,
     latin_2026_canonical_word,
@@ -684,12 +685,19 @@ def convert(
     >>> to_cyrillic("TCP/IP, Googleda, Wi-Fi"), to_latin("SSHга")
     ('TCP/IP, Googleда, Wi-Fi', 'SSHga')
 
-    So do ``email``, ``e-mail`` and ``ID IP QR HR AI EU USA`` (0.19.0), and
-    after a number a unit of measurement of a closed list
-    (:data:`akademtranslit.tables.UNITS`) is written by it, both ways:
+    So do ``email``, ``e-mail``, ``online``, ``offline`` and ``ID IP QR HR AI
+    EU USA GPT SEO LED`` (0.19.0), and the suffix is converted after two
+    capitals or more with a letter that Uzbek does not have, and after the
+    names of :data:`akademtranslit.tables.MIXED_CASE_NAMES`. Letters that are
+    no suffix of the library leave the word whole (``CVss``). A unit of
+    measurement of a closed list (:data:`akademtranslit.tables.UNITS`) is
+    written by it, both ways; ``Hz``, ``Vt``, ``Om`` and ``Pa`` only after a
+    number, or alone after a comma or a bracket:
 
     >>> to_cyrillic("IDsi, emailga, 50 Hz, 5 kVt"), to_latin("50 Гц, 5 кВт")
     ('IDси, emailга, 50 Гц, 5 кВт', '50 Hz, 5 kVt')
+    >>> to_cyrillic("CRMga, iPhoneni, SEOsi"), to_cyrillic("Quvvati, kVt")
+    ('CRMга, iPhoneни, SEOси', 'Қуввати, кВт')
 
     Converting to the orthography the text is already in is not a no-op: it
     canonicalises the apostrophe marks, so ``o'zbek``, ``o’zbek`` and ``oʻzbek``
@@ -947,14 +955,17 @@ def _convert_text(
         if technical is not None:
             # PDF, and PDFga: the abbreviation stays, the suffix is converted
             # (0.12.0), unless it has a letter Uzbek does not have. The 2026
-            # alphabet has no ʻ: the mark of PNG'ga is ʼ there.
+            # alphabet has no ʻ: the mark of PNG'ga is ʼ there. Cyrillic has no
+            # mark after iPhone and CRM (0.19.0).
             kept, suffix = technical
             if target == LATIN_2026:
                 kept = kept.replace(TURNED_COMMA, TUTUQ)
+            elif suffix and to_cyrillic and script != CYRILLIC:
+                kept = kept_in_cyrillic(kept)
             if suffix and not _foreign(suffix, script):
                 suffix = map_word(suffix, transforms[script])
             return kept + suffix, False
-        # 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0). Most
+        # 50 Hz and 50 Гц, and kVt anywhere: a unit of the table (0.19.0). Most
         # words do not begin as a unit does.
         if word[:2] in UNIT_BEGINNINGS[script]:
             unit = unit_of_measurement(word, script, target, match.string, match.start(), before)

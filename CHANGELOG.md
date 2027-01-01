@@ -2,11 +2,12 @@
 
 ## 0.19.0 — 2027-01-02
 
-`email`, `ID`, `IP` and `QR` stay in Latin in Cyrillic text: `QR kod` → `QR код`. A unit of
-measurement after a number is written by a table, in both directions: `50 Hz` ↔ `50 Гц`, `5 kVt`
-↔ `5 кВт`. `stems` finds `qoʻshni` for `qoʻshningiz`. Six known limits are lifted, and the others
-are in one table with an example each. The README is a short page now; the rest of it is in
-`docs/`.
+`email`, `ID`, `QR` and `SEO` stay in Latin in Cyrillic text: `QR kod` → `QR код`. The suffix after
+a name or an abbreviation that stays in Latin is converted: `iPhoneni` → `iPhoneни`, `CRMga` →
+`CRMга`. Units of measurement are written by a table, in both directions: `50 Hz` ↔ `50 Гц`,
+`Quvvati, kVt` ↔ `Қуввати, кВт`. `stems` finds `qoʻshni` for `qoʻshningiz`. Eight known limits are
+lifted, and the others are in one table with an example each. The README is a short page now; the
+rest of it is in `docs/`.
 
 **The rules of `convert` change:** `RULES_VERSION` is `uz-2026-alphabet+project-2027.01`. By
 default only this changes: from Latin to Cyrillic, the words, units and limits below; from
@@ -15,16 +16,27 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
 
 ### Added
 
-- **`email`, `e-mail` and the abbreviations `ID IP QR HR AI EU USA` stay in Latin** in Cyrillic
-  text. They came out as `эмаил`, `ИД` and `ҚР`. The suffix and the word after a hyphen are
-  converted: `IDsi` → `IDси`, `QR-kodni` → `QR-кодни`, `emailga` → `emailга`. The abbreviations are
-  read in capitals only. `SMS`, `PIN`, `SIM`, `VIP`, `IT`, `PR` and `TV` are converted as before, and
-  so are words that only begin so: `QRIM`, `AIDA`, `IPLAR`, and `AI-95`, the petrol.
-- **23 units of measurement after a number,** in both directions, with a suffix too: `Hz kHz MHz
-  GHz`, `Vt kVt MVt GVt`, `kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ`, `kN`.
-  `50 Hz` was `50 Ҳз`, `50 Гц` was `50 Gs`, and `5 kVt` stayed in Latin. The number may have `ming`
-  or `mlrd` after it (`2,5 mlrd kVt`), or another unit and `/` or `·` (`200 g/kVt·soat`). Without a
-  number `kVt` stays.
+- **`email`, `e-mail`, `online`, `offline` and the abbreviations `ID IP QR HR AI EU USA GPT SEO LED`
+  stay in Latin** in Cyrillic text. They came out as `эмаил`, `онлине`, `ИД`, `ҚР` and `СЕО`. The
+  suffix and the word after a hyphen are converted: `IDsi` → `IDси`, `QR-kodni` → `QR-кодни`,
+  `emailga` → `emailга`. The abbreviations are read in capitals only. `SMS`, `PIN`, `SIM`, `VIP`,
+  `IT`, `PR` and `TV` are converted as before, and so are words that only begin so: `QRIM`, `AIDA`,
+  `IPLAR`, `SEOUL`, and `AI-95`, the petrol. `onlayn` and `oflayn` are `онлайн` and `офлайн`, as before.
+- **The suffix after an abbreviation with `c` or `w` is converted:** `CRMga` → `CRMга`, `CVsiz` →
+  `CVсиз`, `WHOning` → `WHOнинг`. Such words of two capitals or more stayed whole. Letters that are no
+  suffix of the library still leave the word whole: `CVss`, `CRMs`.
+- **The suffix after 19 names is converted:** `iPhone iPad iOS MacBook YouTube WhatsApp TikTok
+  LinkedIn ChatGPT GitHub PayPal PowerPoint JavaScript TypeScript WordPress OpenAI DeepSeek PhD
+  Windows` (`MIXED_CASE_NAMES`), in this spelling: `iPhoneni` → `iPhoneни`, `YouTubedagi` →
+  `YouTubeдаги`. A mark before the suffix is dropped, `iPhoneʼga` → `iPhoneга`, and so it is after
+  `CRM`. `OpenAI` stays in Latin too; it was `ОпенАИ`.
+- **23 units of measurement,** in both directions, with a suffix too: `Hz kHz MHz GHz`, `Vt kVt MVt
+  GVt`, `kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ`, `kN`. `50 Hz` was `50 Ҳз`,
+  `50 Гц` was `50 Gs`, and `5 kVt` stayed in Latin. They need no number, as in the heading of a table:
+  `Bosim, MPa` → `Босим, МПа`, `Частота (МГц)` → `Chastota (MHz)`. Only `Hz`, `Vt`, `Om` and `Pa` are units
+  in two places alone: after a number, also with `ming` or `mlrd` (`2,5 mlrd kVt`) or another unit
+  and `/` or `·` between them (`200 g/kVt·soat`); and by themselves after a comma or a bracket
+  (`Chastota, Hz`).
 - `altmetrika` and its family are written with `ь`: `альтметрика`.
 - **`stems` and `is_form` read `-ng` and `-ngiz` after a word in `-ni`:** `qoʻshningiz` and
   `qoʻshningga` are forms of `qoʻshni`. The letters `ning` were always read as the genitive. Of
@@ -33,7 +45,8 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
 
 ### Changed
 
-- **Six known limits are no more:**
+- **Eight known limits are no more:** the suffix of `iPhoneni` and the unit of `Quvvati, kVt`, as
+  above, and
   - the last numeral of a series may have a suffix: `I–IIIda` → `I–IIIда` (was `И–IIIда`);
   - `MIX` (a nail) and `DIV` (a giant) in capitals are words, `МИХ` and `ДИВ`, and numerals only
     where `DXX` is one: before `yil` and its like, or in a series with another numeral;
@@ -47,6 +60,8 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
     `1000-yillik`).
 - `DXX` and `MXX` are numerals before `йил`, `аср`, `боб`, `жилд` and `том` in Cyrillic letters too,
   in a text of both scripts: `DXX йил, DXX` → `DXX йил, ДХХ` (was `ДХХ йил, ДХХ`).
+- Letters after a technical abbreviation that are no suffix of the library are not converted:
+  `HTTPd` stays (was `HTTPд`). Any lowercase letters were, since 0.12.0.
 - **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
   its end says where each one went. `docs/limits.md` has every known limit with an example, and the
   tests convert each. The wheel is as before, without `docs/`; the sdist has them.
@@ -54,7 +69,7 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
 ### Golden
 
 - **Golden diff 0.18.0 → 0.19.0, of 1441 inputs: 3, in Cyrillic only.** `c1193` is `MIX`; `c1381` has
-  `QR`, `IP` and `ID`; `c1405` has `WI-FI`. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
+  `LED`, `QR`, `IP` and `ID`; `c1405` has `WI-FI`. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
 
 ## 0.18.0 — 2026-12-31
 

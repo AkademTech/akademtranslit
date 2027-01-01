@@ -346,9 +346,11 @@ HOMOGLYPHS = (
 # those with a c or a w (DOCX, CSV, WEBP) stayed as they were, as words with
 # a letter Uzbek does not have. The list is closed: an abbreviation whose
 # Cyrillic form is also in wide use is not in it and is converted by the
-# rules (SMS SIM ATM POS ISO LED VIP IT PR TV PIN), and so are the Uzbek
-# ones (MCHJ BMT OTM). Those of two letters, and USA, are in a list of their
-# own, KEPT_ABBREVIATIONS: what follows them is read more strictly.
+# rules (SMS SIM ATM POS ISO VIP IT PR TV PIN), and so are the Uzbek
+# ones (MCHJ BMT OTM). Those of two letters, and USA, GPT, SEO and LED, are in
+# a list of their own, KEPT_ABBREVIATIONS: what follows them is read more
+# strictly. One with a c or a w (CRM, CEO) needs no list: it stays by its
+# letters.
 #
 # BYD is no technical abbreviation. In Latin text it is mostly the make of
 # cars, which Cyrillic text writes in Latin too (BYD автомобили); that it is
@@ -356,8 +358,8 @@ HOMOGLYPHS = (
 # it is, and БЮД is BYUD by the rules, both ways (0.16.0).
 
 #: The abbreviations that conversion keeps as they are (0.12.0), in capitals
-#: only: ``PDF``, not ``pdf`` or ``Pdf``. What follows one in the same word is
-#: converted (``PDFga`` -> ``PDFга``):
+#: only: ``PDF``, not ``pdf`` or ``Pdf``. An Uzbek ending after one in the same
+#: word is converted (``PDFga`` -> ``PDFга``):
 #: :func:`akademtranslit.rules.technical_abbreviation`. Every direction reads
 #: the list: the ``SH`` of ``SSH`` is no ``Ş`` in the 2026 alphabet.
 TECHNICAL_ABBREVIATIONS = (
@@ -383,29 +385,43 @@ TECHNICAL_NAMES = (
     "Bing",
 )
 
+#: The names with a capital inside, or that Cyrillic text writes in Latin, whose
+#: Uzbek suffix is converted (0.19.0): ``iPhoneni`` -> ``iPhoneни``. In this
+#: spelling only: ``iphone`` and ``IPHONE`` are words, as before. Most of them
+#: stayed as tokens already, with their suffix. An apostrophe before the suffix
+#: is dropped in Cyrillic: ``iPhoneʼga`` -> ``iPhoneга``. The list is closed.
+#: ``GitHub`` and ``LinkedIn`` are in :data:`TECHNICAL_NAMES` too, which keeps
+#: them all in capitals as well.
+MIXED_CASE_NAMES = (
+    "iPhone", "iPad", "iOS", "MacBook", "YouTube", "WhatsApp", "TikTok", "LinkedIn", "ChatGPT", "GitHub", "PayPal",
+    "PowerPoint", "JavaScript", "TypeScript", "WordPress", "OpenAI", "DeepSeek", "PhD", "Windows",
+)
+
 #: Short abbreviations that conversion keeps as they are too (0.19.0), in
 #: capitals only, alone or before an Uzbek suffix, which is converted: ``IDsi``
 #: -> ``IDси``, ``QR-kodni`` -> ``QR-кодни``. Letter by letter they come out as
 #: ``ИД`` and ``ҚР``. They are not in :data:`TECHNICAL_ABBREVIATIONS`, since
 #: their letters begin Uzbek words in a heading in capitals (``IPLAR``,
-#: ``AIDA``, ``QRIM``), and a part after one is a word (``QR-KOD``), where
-#: ``IP`` stays in ``TCP/IP``: :func:`akademtranslit.rules.technical_abbreviation`.
-KEPT_ABBREVIATIONS = ("ID", "IP", "QR", "HR", "AI", "EU", "USA")
+#: ``AIDA``, ``QRIM``, ``LEDI``), and a part after one is a word (``QR-KOD``),
+#: where ``IP`` stays in ``TCP/IP``:
+#: :func:`akademtranslit.rules.technical_abbreviation`.
+KEPT_ABBREVIATIONS = ("ID", "IP", "QR", "HR", "AI", "EU", "USA", "GPT", "SEO", "LED")
 
 #: The words that conversion keeps as they are (0.19.0), in lowercase, with a
 #: capital first or all in capitals (``E-Mail`` too), alone or before an Uzbek
-#: suffix, which is converted: ``emailga`` -> ``emailга``.
-KEPT_WORDS = ("email", "e-mail")
+#: suffix, which is converted: ``emailga`` -> ``emailга``. ``onlayn`` and
+#: ``oflayn``, as Uzbek spells them, are words: ``онлайн``, ``офлайн``.
+KEPT_WORDS = ("email", "e-mail", "online", "offline")
 
 # --- units of measurement ---------------------------------------------------------
 
-#: The units that are written by this table and not by the letters, and only
-#: after a number (0.19.0): ``(latin, cyrillic)``, in both Latin alphabets, in
-#: this case only, alone or before an Uzbek suffix. ``Hz`` is ``Гц``, which the
-#: letters make ``Ҳз`` and ``Gs``; the others have the letters of their
-#: Cyrillic, but a small letter before a capital, or a number joined to it, is a
-#: token (``kVt``, ``50Hz``), which stays as it is anywhere else. Any other unit
-#: is converted by its letters (``kg``, ``Gkal``, ``V``) or stays as a token.
+#: The units that are written by this table and not by the letters (0.19.0):
+#: ``(latin, cyrillic)``, in both Latin alphabets, in this case only, alone or
+#: before an Uzbek suffix. ``Hz`` is ``Гц``, which the letters make ``Ҳз`` and
+#: ``Gs``; the others have the letters of their Cyrillic, but a small letter
+#: before a capital, or a number joined to it, is a token (``kWt``, ``50X``),
+#: which stays as it is. Any other unit is converted by its letters (``kg``,
+#: ``Gkal``, ``V``) or stays as a token (``mA``).
 #: A unit is here if lex.uz writes it in Cyrillic (``evaluation/lexuz-2026-12/``).
 UNITS = (
     ("Hz", "Гц"), ("kHz", "кГц"), ("MHz", "МГц"), ("GHz", "ГГц"),
@@ -415,6 +431,12 @@ UNITS = (
     ("Pa", "Па"), ("kPa", "кПа"), ("MPa", "МПа"), ("GPa", "ГПа"),
     ("dB", "дБ"), ("dBA", "дБА"), ("kJ", "кЖ"), ("kN", "кН"),
 )
+
+#: Those of :data:`UNITS` that may be something else than a unit, in Latin: they
+#: are read by the table only after a number, or alone after a comma or an
+#: opening bracket, as in the heading of a column (``Chastota, Hz``). The others
+#: are units anywhere (``Quvvati, kVt``, ``kVt-soat narxi``).
+UNITS_BESIDE_A_NUMBER = ("Hz", "Vt", "Om", "Pa")
 
 # --- the abbreviations of Uzbek --------------------------------------------------
 #

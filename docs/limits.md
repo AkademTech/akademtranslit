@@ -127,7 +127,7 @@ Each is a choice, not an accident; the tests hold the library to it.
 ### Each limit with an example
 
 What `convert` gives with its defaults, `source="auto"` and the table of stems. The tests
-convert every row. 0.19.0 took six limits out of this list and out of the code: see
+convert every row. 0.19.0 took eight limits out of this list and out of the code: see
 [CHANGELOG.md](../CHANGELOG.md).
 
 | Text | To | Comes out as | Why, and what to do |
@@ -149,11 +149,12 @@ convert every row. 0.19.0 took six limits out of this list and out of the code: 
 | `PDF-FAYL` | Cyrillic | `PDF-FAYL` | up to four capitals beside an abbreviation that stays in Latin stay too |
 | `PDF/A-2b` | Cyrillic | `PDF/A-2б` | one part beside the abbreviation stays, and no more: `Protect(terms=("PDF/A-2b",))` |
 | `IP YIGIRISH` | Cyrillic | `IP ЙИГИРИШ` | in capitals `IP` is the abbreviation, not *ip* (thread) |
-| `Quvvati, kVt` | Cyrillic | `Қуввати, kVt` | a unit of measurement is written in Cyrillic only after a number |
+| `Hz va kHz` | Cyrillic | `Ҳз ва кГц` | `Hz`, `Vt`, `Om` and `Pa` are units only after a number, or alone after a comma or a bracket: `Chastota, Hz` |
+| `IPHONE` | Cyrillic | `ИПҲОНЕ` | the names with a capital inside are read only as the list has them, `iPhone` |
 | `ToshKent` | Cyrillic | `ToshKent` | a word typed with broken case looks like a token, `ChatGPT` |
 | `AndijonDTU` | Cyrillic | `AndijonDTU` | so does an abbreviation with five lowercase letters or more, except before `DU` |
 | `ToshDU'ga` | Cyrillic | `ToshDU'ga` | and one with a mark before its suffix; `ToshDUga` is `ТошДУга` |
-| `iPhoneni` | Cyrillic | `iPhoneni` | the suffix of a token that ends in a lowercase letter stays: `Protect(terms=("iPhone",))` gives `iPhoneни` |
+| `mmHgga` | Cyrillic | `mmHgga` | the suffix of a token that ends in a lowercase letter and is not in the list stays: `Protect(terms=("mmHg",))` gives `mmHgга` |
 | `SH-200` | latin_2026 | `Ş-200` | a code or an abbreviation: marked `code-or-abbreviation`; `Protect(terms=...)` keeps it |
 | `ID-AB-0045` | Cyrillic | `ID-АБ-0045` | a code with no `SH` or `CH` is converted by its parts, and `ID` stays |
 | `Цой` | latin_1995 | `Soy` | a passport may have `Tsoy`: marked `name-with-ts` |
@@ -226,9 +227,11 @@ a word for another that the list has ([Suggest spellings](spelling.md#known-limi
 - **A name, then an apostrophe and a suffix.** Cyrillic drops the mark after an
   abbreviation since 0.16.0 (`BMT'ga` → `БМТга`) and after a name of the table
   since 0.19.0 (`Botsvanaʼga` → `Ботсванага`). After any other word it is the
-  tutuq belgisi, a letter of the word: `Toshkentʼga` → `Тошкентъга`. After a
-  technical abbreviation or name, which stays in Latin (0.12.0), the mark stays:
-  `PDF'ga` → `PDFʼга`.
+  tutuq belgisi, a letter of the word: `Toshkentʼga` → `Тошкентъга`. After an
+  abbreviation or a name of a list that stays in Latin (0.12.0) the mark stays:
+  `PDF'ga` → `PDFʼга`. Not so after the names with a capital inside and after
+  capitals that stay only for a `c` or a `w` (0.19.0): `iPhoneʼga` → `iPhoneга`,
+  `CRMʼga` → `CRMга`.
 - **Abbreviations that are not in the list.** `RMK`, `BMT` and most others need no
   list. One whose Cyrillic has a letter that the Latin does not show, `LEP`
   for `ЛЭП`, is read by the rules (`ЛЕП`) until it is in
@@ -243,9 +246,11 @@ a word for another that the list has ([Suggest spellings](spelling.md#known-limi
   (`TermizDU` → `ТермизДУ`). So is an Uzbek word typed with broken case,
   `ToshKent` or `tOSHKENT`. A token that ends in a lowercase letter, or in one
   capital after a lowercase letter, keeps an Uzbek suffix after it unconverted, as
-  before 0.5.0: `iPhoneni`, `PhDga` (but `WiFi`, `GitHub` and `LinkedIn` do not,
-  since 0.12.0). Name the token as a term, `Protect(terms=("iPhone",))`, to have
-  the suffix converted: `iPhoneни`.
+  before 0.5.0: `mmHgga`, `AkademTechda`. The names of two lists do not (`GitHubda`
+  since 0.12.0, `iPhoneni` and `PhDga` since 0.19.0; see
+  [Technical abbreviations and names](protecting.md#technical-abbreviations-and-names)).
+  Name any other token as a term, `Protect(terms=("mmHg",))`, to have the suffix
+  converted: `mmHgга`.
 - **`ts` before a suffix and in compounds.** A loanword off the list of the `ts`
   rule whose tail looks like a suffix gets `т` + `с`: stolovitsa → столовитса
   (столовица). oksitotsin, rifampitsin and the `-rubitsin` names had this problem
@@ -342,7 +347,7 @@ of 0.17.0, with the roots of scientific terms, is `2026.12.11`; that of 0.17.1, 
 names of cells and the loanwords with `s` for `z`, is `2026.12.12`, and that of 0.18.0,
 with the terms in `-oz` and `-oza` written with `s`, the codes with `SH` or `CH` that stay
 and the unit `°F`, is `2026.12.13`. That of 0.19.0, with more of what stays in Latin, the
-units of measurement and six known limits fewer, is `2027.01`. A release
+units of measurement and eight known limits fewer, is `2027.01`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

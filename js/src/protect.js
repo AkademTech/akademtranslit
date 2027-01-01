@@ -15,8 +15,8 @@
 // - fullmatch: ^...$.
 // - re.IGNORECASE: spelt out with ci() (see unicode.js).
 
-import { HYPHENS, afterNumber, stemSuffixes } from "./rules.js";
-import { APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS } from "./tables.js";
+import { HYPHENS, stemSuffixes, suffixOfName } from "./rules.js";
+import { APOSTROPHE_VARIANTS, MIXED_CASE_NAMES, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS } from "./tables.js";
 import {
   ASCII_ALNUM_CI_BODY,
   NOT_S,
@@ -537,7 +537,9 @@ const LISTED_ABBREVIATION_RE = new RegExp(
 );
 // A unit of measurement, with the number joined to it and a suffix (0.19.0).
 const UNIT_NAMES = UNITS.map(([latin]) => latin).sort((a, b) => b.length - a.length);
-const UNIT_CHUNK_RE = new RegExp(`^([0-9]*)(?:${UNIT_NAMES.join("|")})(?:${MARK}*([a-z]+))?$`, "u");
+const UNIT_CHUNK_RE = new RegExp(`^[0-9]*(?:${UNIT_NAMES.join("|")})(?:${MARK}*([a-z]+))?$`, "u");
+// A name whose suffix an apostrophe joins, iPhone'ga (0.19.0).
+const MARKED_NAME_RE = new RegExp(`^(${MIXED_CASE_NAMES.join("|")})${MARK}+([a-z]+)$`, "u");
 
 const MESSAGE_SYNTAX_RE = /[{}#]/gu;
 const SPACE_RE = new RegExp(`${S}*`, "uy");
@@ -587,7 +589,8 @@ const ASCII_LOWER = /^[a-z]$/u;
 const ASCII_UPPER = /^[A-Z]$/u;
 const ASCII_DIGIT = /^[0-9]$/u;
 const L_AT = new RegExp(L, "uy");
-const NAME_RE = new RegExp("^(?:" + TECHNICAL_NAMES.filter((name) => /^[A-Za-z]+$/u.test(name)).join("|") + ")", "u");
+const ONE_WORD_NAMES = TECHNICAL_NAMES.filter((name) => /^[A-Za-z]+$/u.test(name));
+const NAME_RE = new RegExp(`^(?:${[...ONE_WORD_NAMES, ...MIXED_CASE_NAMES].join("|")})`, "u");
 
 /** Whether text.slice(at) begins with a letter or a digit (protect.py's _L). */
 function letterAt(text, at) {
@@ -615,14 +618,14 @@ function suffixAfter(text, headEnd, end) {
  * before the lowercase letters at its end, when they are a suffix
  * (STEM_SUFFIXES, whole) and what is left ends in a digit or in a capital
  * after a capital or a digit, and is still a token: SpO2 + dagi, ChatGPT + da,
- * 3D + da; iPhoneni, eLearning and PhDga are whole. A name of TECHNICAL_NAMES
- * is protected without its suffix too (0.12.0): GitHub + da. As protect.py's
- * _token_head.
+ * 3D + da; eLearning and eGovda are whole. A name of TECHNICAL_NAMES (0.12.0)
+ * or MIXED_CASE_NAMES (0.19.0) is protected without its suffix too: GitHub +
+ * da, iPhone + ni. As protect.py's _token_head.
  */
 export function tokenHead(chunk) {
   const n = chunk.length;
   const name = NAME_RE.exec(chunk);
-  if (name !== null && stemSuffixes(chunk, name[0].length)) return name[0].length;
+  if (name !== null && suffixOfName(name[0], chunk.slice(name[0].length))) return name[0].length;
   let cut = n;
   while (cut > 0 && ASCII_LOWER.test(chunk[cut - 1])) cut -= 1;
   if (cut === 0 || cut === n) return n;
@@ -660,13 +663,16 @@ export function isToken(chunk) {
 }
 
 /**
- * Whether ``chunk``, which begins at text[start], is a unit of UNITS after a
- * number, joined to it or not (50Hz, 5 kVt), alone or before a suffix (0.19.0).
+ * Whether the rules convert ``chunk``, which is a token by its letters
+ * (0.19.0): a unit of UNITS, with the number joined to it or not (50Hz, kVt),
+ * alone or before a suffix; or a name of MIXED_CASE_NAMES, an apostrophe and a
+ * suffix (iPhone'ga). As protect.py's _is_converted.
  */
-function isUnit(text, start, chunk) {
-  const m = UNIT_CHUNK_RE.exec(chunk);
-  if (m === null || (m[2] && !stemSuffixes(m[2], 0))) return false;
-  return m[1] !== "" || afterNumber(text, start);
+function isConverted(chunk) {
+  const unit = UNIT_CHUNK_RE.exec(chunk);
+  if (unit !== null) return unit[1] === undefined || stemSuffixes(unit[1], 0);
+  const name = MARKED_NAME_RE.exec(chunk);
+  return name !== null && suffixOfName(name[1], name[2]);
 }
 
 /**
@@ -699,7 +705,7 @@ export function findToken(scanner, pos, end) {
         break;
       }
       // A suffix after the token is not protected (0.5.0): SpO2da.
-      if (isToken(m[0]) && !isUnit(text, m.index, m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
+      if (isToken(m[0]) && !isConverted(m[0])) return [m.index, m.index + tokenHead(m[0]), TOKEN, null];
       pos = m.index + m[0].length;
     }
   }

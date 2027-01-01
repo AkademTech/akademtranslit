@@ -616,7 +616,8 @@ In 0.5.0:
   token only before all the lowercase `a`-`z` at its end, when they are
   `STEM_SUFFIXES` whole and what is left ends in a digit or in a capital
   after a capital or a digit and is still a token (`SpO2` + `dagi`,
-  `ChatGPT` + `da`); any other token is whole (`iPhoneni`, `eLearning`).
+  `ChatGPT` + `da`), and after a name of a list (`rules.suffix_of_name`;
+  0.12.0 and 0.19.0); any other token is whole (`mmHgga`, `eLearning`).
   After a term the suffix is `_suffix_after` (lowercase `a`-`z`,
   `STEM_SUFFIXES` whole, one letter only after a digit or a capital that
   follows no lowercase letter) up to the end of the word; `_Terms.find`
@@ -689,14 +690,26 @@ in capitals are often another word (`IPLAR`, `AIDA`, `QRIM`), so only some of th
 suffix in capitals. `e-mail` is two words: `mail` looks at the text before it, and `e` at
 the text after it, before the rule of `e-ilova`.
 
-`rules.unit_of_measurement`, which `_word` asks next, writes `tables.UNITS` after a number
-(`rules.after_number`: at most `rules._REACH` characters of the text before it, also from
-the piece before a protected span), between the two scripts only. `_word` calls it only
-for a word that begins as a unit does (`rules.UNIT_BEGINNINGS`). `protect._is_unit` asks
-the same of a token, so that `5 kVt` and `50Hz` are no spans, and `kVt` alone is one.
-`normalize` reads neither list: the search keys are as they were, `50 gs` for `50 Гц`.
+`technical_abbreviation` also splits two capitals or more that `foreign_word` keeps
+(`CRMga`) and the names of `tables.MIXED_CASE_NAMES` (`iPhoneni`) from a suffix. What is a
+suffix there is `rules._is_ending`: `STEM_ENDINGS`, the endings that `stems` takes off, or
+one more after `-dagi`, read in the 1995 spelling. Lowercase letters that are none leave
+the word whole, after the abbreviations of the closed list too (`HTTPd`). After the names
+it is `rules.suffix_of_name`, the `STEM_SUFFIXES` of a token, so that a suffix `protect`
+leaves out of the span (`_token_head`) is the one the rules convert. `_word` passes what
+stays before a suffix through `kept_in_cyrillic`, which drops the mark after these two
+kinds and no other: `PDFʼга` has kept it since 0.12.0.
 
-Six known limits were lifted in 0.19.0, each where its rule is. `_roman_numerals` links a
+`rules.unit_of_measurement`, which `_word` asks next, writes `tables.UNITS` between the two
+scripts only. For the four of `tables.UNITS_BESIDE_A_NUMBER` it asks for a number before
+the word (`rules.after_number`: at most `rules._REACH` characters of the text before it,
+also from the piece before a protected span), or for a comma or a bracket before it and
+nothing but the end of a cell after it. `_word` calls it only for a word that begins as a
+unit does (`rules.UNIT_BEGINNINGS`). `protect._is_converted` tells `_find_token` that such a
+word, and a name with a mark and a suffix, is no token. `normalize` reads none of the lists:
+the search keys are as they were, `50 gs` for `50 Гц`.
+
+Six more known limits were lifted in 0.19.0, each where its rule is. `_roman_numerals` links a
 series to a last word that `roman_numeral_suffix` reads; the word itself is converted as
 before. `numeral_abbreviation` has `MIX` and `DIV` beside `DXX` and `MXX`, and the words that
 make them numerals in both scripts. `technical_abbreviation` has the names of

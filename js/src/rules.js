@@ -21,6 +21,7 @@ import {
   LATIN_2026_INPUT_ALIASES,
   LATIN_2026_TO_1995_STEPS,
   LATIN_VOWELS,
+  MIXED_CASE_NAMES,
   RUSSIAN_BEGINNINGS,
   RUSSIAN_E_NAMES,
   RUSSIAN_E_SPELLINGS,
@@ -33,6 +34,7 @@ import {
   TURNED_COMMA,
   TUTUQ,
   UNITS,
+  UNITS_BESIDE_A_NUMBER,
   UZBEK_ABBREVIATIONS,
 } from "./tables.js";
 import {
@@ -1509,11 +1511,17 @@ const TECHNICAL_BEFORE_DIGITS = new Set(
 const DIGITS_AT_RE = /[0-9]+/uy;
 // In capitals with a suffix in capitals, these are Uzbek words too: ROMLAR, RAMI.
 const TECHNICAL_OR_UZBEK = ["ROM", "RAM"];
+const SMALL_LETTERS_RE = /^[a-z]+$/u;
 
-// The same for TECHNICAL_NAMES of one word. Wi-Fi is two: Fi is one only after
-// Wi and a hyphen.
+// Any two capitals or more, the marks after them and the rest of the word: an
+// abbreviation with a c or a w, CRMga, is read by its letters (0.19.0).
+const CAPITALS_RE = new RegExp(`^([A-Z]{2,})(${APOS_CLASS}*)([^A-Z].*)$`, "su");
+
+// The same for TECHNICAL_NAMES of one word, and MIXED_CASE_NAMES. Wi-Fi is two:
+// Fi is one only after Wi and a hyphen.
 const ONE_WORD_NAMES = TECHNICAL_NAMES.filter((name) => LETTERS_ONLY.test(name));
-const NAME_RE = beginsWith(ONE_WORD_NAMES);
+const MIXED_CASE = new Set(MIXED_CASE_NAMES);
+const NAME_RE = beginsWith(new Set([...ONE_WORD_NAMES, ...MIXED_CASE_NAMES]));
 // The same names all in capitals, in a heading (0.19.0): GOOGLE, WI-FI.
 const CAPITALS_NAME_RE = beginsWith(ONE_WORD_NAMES.map((name) => name.toUpperCase()));
 const NAME_ENDS = new Map(
@@ -1542,14 +1550,22 @@ const AFTER_NAME_RE = new Map(
 // KEPT_ABBREVIATIONS and the words of KEPT_WORDS (0.19.0), and mail after e and
 // a hyphen: see rules.py.
 const cased = (word) => [word, word[0].toUpperCase() + word.slice(1), word.toUpperCase()];
-const MAIL = `(${cased(KEPT_WORDS[1].split("-")[1]).join("|")})(${APOS_CLASS}*)`;
-const KEPT_RE = new RegExp(`^(${[...KEPT_ABBREVIATIONS, ...cased(KEPT_WORDS[0])].join("|")})(${APOS_CLASS}*)(.*)$`, "su");
+const KEPT_FORMS = KEPT_WORDS.filter((word) => LETTERS_ONLY.test(word)).flatMap(cased);
+const MAIL_FORMS = cased("mail");
+const MAIL = `(${MAIL_FORMS.join("|")})(${APOS_CLASS}*)`;
+const KEPT_RE = new RegExp(`^(${[...KEPT_ABBREVIATIONS, ...KEPT_FORMS].join("|")})(${APOS_CLASS}*)(.*)$`, "su");
 const MAIL_RE = new RegExp(`^${MAIL}(.*)$`, "su");
 const AFTER_E_RE = new RegExp(`${NOT_IN_A_WORD}[eE\u0435\u0415][${HYPHENS}]$`, "u");
 const BEFORE_MAIL_RE = new RegExp(`[${HYPHENS}]${MAIL}(${LETTER}*)`, "uy");
-const KEPT_BEFORE_CAPITALS = new Set(["ID", "QR", "HR", "USA"]);
+const KEPT_BEFORE_CAPITALS = new Set(["ID", "QR", "HR", "USA", "GPT", "SEO", "LED"]);
 const VOWELS_IN_CAPITALS = new Set("AEIOUАЕИОУЭЮЯЁ");
 const GRADE_RE = new RegExp(`[${HYPHENS}][0-9]{2,3}(?![0-9])`, "uy"); // AI-95 is petrol
+
+// How the words begin that technicalAbbreviation() keeps and that have a small
+// letter first: e-mail, online, iPhone. Most words of a text begin otherwise.
+const SMALL_BEGINNINGS = new Set(
+  ["e", ...MAIL_FORMS, ...KEPT_FORMS, ...MIXED_CASE_NAMES].filter((form) => /^[a-z]/u.test(form)).map((form) => form.slice(0, 2)),
+);
 
 // UNITS (0.19.0): orthography -> how it writes a unit -> the same in the other script.
 const UNITS_OF = {
@@ -1567,6 +1583,11 @@ const AFTER_NUMBER_RE = new RegExp(
     `|минг|млн|млрд|трлн|миллион|миллиард|триллион)\\.?${UNIT_SPACE})?(?:${LETTER}{1,5}[²³]?[/·⋅*])?$`,
   "u",
 );
+// The units that need a number, in both scripts, and where one stands alone
+// without it: see rules.py.
+const BESIDE_A_NUMBER = new Set(UNITS.filter(([latin]) => UNITS_BESIDE_A_NUMBER.includes(latin)).flat());
+const BEFORE_ALONE_RE = new RegExp(`(?:,${UNIT_SPACE}?|[(\\[])$`, "u");
+const AFTER_ALONE_RE = new RegExp(`${UNIT_SPACE}?(?:$|[\\r\\n\\t)\\],;:|]|\\.(?:$|[\\r\\n]))`, "uy");
 
 /** How much of the text before a word is read, in UTF-16 units: see rules.py, _REACH. */
 export const REACH = 24;
@@ -1575,12 +1596,35 @@ export const REACH = 24;
 const withMarks = (kept, marks) =>
   marks ? kept + canonicalizeMarks(kept.toLowerCase() + marks).slice(kept.length) : kept;
 
+/** ``suffix``, in either alphabet and any case, in lowercase latin_1995. */
+function inLatin1995(suffix, script) {
+  const lower = canonicalizeMarks(suffix.toLowerCase());
+  if (CYRILLIC_RE.test(lower)) return convertCyrillicWord(lower);
+  return script === LATIN_2026 ? latin2026WordTo1995(lower) : lower;
+}
+
 /** True if STEM_SUFFIXES matches the whole of ``suffix``, in either alphabet and in any case. */
-function isSuffix(suffix, script) {
-  let lower = canonicalizeMarks(suffix.toLowerCase());
-  if (CYRILLIC_RE.test(lower)) lower = convertCyrillicWord(lower);
-  else if (script === LATIN_2026) lower = latin2026WordTo1995(lower);
-  return stemSuffixes(lower, 0);
+const isSuffix = (suffix, script) => stemSuffixes(inLatin1995(suffix, script), 0);
+
+/** ``suffix`` with ga for the ka that Uzbek writes after a k and the qa after a q: TikTokka. */
+function afterKOrQ(head, suffix) {
+  const two = suffix.slice(0, 2);
+  return (two === "ka" || two === "qa") && suffix[0] === head.slice(-1).toLowerCase() ? "g" + suffix.slice(1) : suffix;
+}
+
+/** True if ``suffix``, in lowercase latin_1995, is an Uzbek suffix after ``name`` (0.19.0). */
+export const suffixOfName = (name, suffix) => stemSuffixes(afterKOrQ(name, suffix), 0);
+
+/**
+ * True if ``suffix``, in lowercase in either alphabet, may close a word after
+ * the abbreviation ``head`` (0.19.0): PDFlashtirildi, CRMga, PDFdagilar. See
+ * rules.py, _is_ending.
+ */
+function isEnding(head, suffix, script) {
+  const lower = afterKOrQ(head, inLatin1995(suffix, script));
+  if (stemEndings(lower, 0)) return true;
+  const at = lower.indexOf("dagi");
+  return at >= 0 && stemSuffixes(lower.slice(0, at + 4), 0) && stemSuffixes(lower.slice(at + 4), 0);
 }
 
 /**
@@ -1588,25 +1632,29 @@ function isSuffix(suffix, script) {
  * rest is no suffix in lowercase or, with ``capitals``, in capitals.
  */
 function nameAndSuffix([, kept, marks, suffix], script, capitals = false) {
-  if (suffix && !((isLowerText(suffix) || (capitals && isUpperText(suffix))) && isSuffix(suffix, script))) return null;
-  return [withMarks(kept, marks), suffix];
+  if (suffix) {
+    if (!(isLowerText(suffix) || (capitals && isUpperText(suffix)))) return null;
+    if (!suffixOfName(kept, inLatin1995(suffix, script))) return null;
+  }
+  return [MIXED_CASE.has(kept) ? kept + (marks && TUTUQ) : withMarks(kept, marks), suffix];
 }
 
 /**
  * [kept, suffix] when conversion keeps ``word``, read in ``script``, or the
  * start of it, as it is, null otherwise (0.12.0): one of
- * TECHNICAL_ABBREVIATIONS or TECHNICAL_NAMES, alone or with a suffix after it
- * (PDFga -> PDFга, Googleda -> Googleда), or a part in capitals beside an
- * abbreviation (TCP/IP, PDF/A). ``word`` is the end of ``text.slice(0, end)``;
- * what follows it is read for MP3 and MP4, and what comes before it, in
- * ``text`` and before that in ``before``, for TCP/IP and Wi-Fi. See rules.py,
- * technical_abbreviation.
+ * TECHNICAL_ABBREVIATIONS, TECHNICAL_NAMES or MIXED_CASE_NAMES, alone or with a
+ * suffix after it (PDFga -> PDFга, iPhoneni -> iPhoneни), any other
+ * abbreviation with a c or a w before a suffix (CRMga -> CRMга; 0.19.0), or a
+ * part in capitals beside an abbreviation (TCP/IP, PDF/A). ``word`` is the end
+ * of ``text.slice(0, end)``; what follows it is read for MP3 and MP4, and what
+ * comes before it, in ``text`` and before that in ``before``, for TCP/IP and
+ * Wi-Fi. See rules.py, technical_abbreviation.
  */
 export function technicalAbbreviation(word, script, text = "", end = 0, before = "") {
-  const small = word[0] === "e" || word[0] === "m";
-  if (!small && !(word[0] >= "A" && word[0] <= "Z")) return null;
+  const small = !(word[0] >= "A" && word[0] <= "Z");
+  if (small && !SMALL_BEGINNINGS.has(word.slice(0, 2))) return null;
   const found = keptWord(word, script, text, end, before);
-  if (found !== null || small) return found;
+  if (found !== null) return found;
   if (isUpperText(word.slice(0, 3))) {
     if (TECHNICAL_BEFORE_DIGITS.has(word)) {
       DIGITS_AT_RE.lastIndex = end;
@@ -1617,7 +1665,14 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
     if (m !== null) {
       const [, name, marks, suffix] = m;
       if (suffix === "s") return [word, ""];
-      if (suffix === "" || isLowerText(suffix)) return [withMarks(name, marks), suffix];
+      if (suffix === "") return [withMarks(name, marks), ""];
+      if (isLowerText(suffix)) {
+        // HTTPd: letters that are no Uzbek ending keep the word whole (0.19.0).
+        // An ending in 1995 spelling is one in 2026 text too: PDFlashtirish.
+        const whole =
+          SMALL_LETTERS_RE.test(suffix) && !isEnding(name, suffix, script) && !isEnding(name, suffix, LATIN_1995);
+        return whole ? [withMarks(name, marks) + suffix, ""] : [withMarks(name, marks), suffix];
+      }
       if (isUpperText(suffix) && !TECHNICAL_OR_UZBEK.includes(name) && isSuffix(suffix, script)) {
         return [withMarks(name, marks), suffix];
       }
@@ -1627,6 +1682,12 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   } else {
     const m = NAME_RE.exec(word);
     if (m !== null) return nameAndSuffix(m, script);
+    if (small) return null;
+  }
+  const capitals = CAPITALS_RE.exec(word);
+  if (capitals !== null) {
+    const [, name, marks, suffix] = capitals;
+    if (isLowerText(suffix) && foreignWord(name) && isEnding(name, suffix, script)) return [name + (marks && TUTUQ), suffix];
   }
   // What needs the text before the word: Fi of Wi-Fi, IP of TCP/IP.
   const start = Math.max(end - word.length, 0);
@@ -1683,14 +1744,26 @@ function keptAndRest([, kept, marks, suffix], script) {
     }
     if (!isSuffix(suffix, script)) return null;
   }
-  return [withMarks(kept, marks), suffix];
+  return [kept + (marks && TUTUQ), suffix]; // SEOʼni: its O is not the letter oʻ
 }
 
 /**
- * [converted, suffix] when ``word``, read in ``source``, is one of UNITS after
- * a number, alone or before a suffix in lowercase; null otherwise, and when
- * both orthographies are in one script (0.19.0). ``word`` begins at
- * text[start]. See rules.py, unit_of_measurement.
+ * ``kept``, what technicalAbbreviation() keeps before a suffix, as Cyrillic
+ * text has it (0.19.0): iPhoneʼ and CRMʼ without the mark, PDFʼ with it. See
+ * rules.py, kept_in_cyrillic.
+ */
+export function keptInCyrillic(kept) {
+  if (!MARKS.has(kept.slice(-1))) return kept;
+  const head = kept.slice(0, -1);
+  return MIXED_CASE.has(head) || (!TECHNICAL.has(head) && foreignWord(head)) ? head : kept;
+}
+
+/**
+ * [converted, suffix] when ``word``, read in ``source``, is one of UNITS,
+ * alone or before a suffix in lowercase; null otherwise, and when both
+ * orthographies are in one script (0.19.0). Those of UNITS_BESIDE_A_NUMBER
+ * need a number before them, or stand alone after a comma or a bracket.
+ * ``word`` begins at text[start]. See rules.py, unit_of_measurement.
  */
 export function unitOfMeasurement(word, source, target, text, start, before = "") {
   if (!UNIT_BEGINNINGS[source].has(word.slice(0, 2)) || (source === CYRILLIC) === (target === CYRILLIC)) return null;
@@ -1698,13 +1771,17 @@ export function unitOfMeasurement(word, source, target, text, start, before = ""
   if (m === null) return null;
   const [, unit, marks, suffix] = m;
   if (suffix ? !(isLowerText(suffix) && isSuffix(suffix, source)) : marks) return null;
-  if (!afterNumber(text, start, before)) return null;
+  if (BESIDE_A_NUMBER.has(unit) && !afterNumber(text, start, before)) {
+    if (suffix || !BEFORE_ALONE_RE.test(endOf(text, start, before))) return null;
+    AFTER_ALONE_RE.lastIndex = start + word.length;
+    if (!AFTER_ALONE_RE.test(text)) return null;
+  }
   const converted = UNITS_OF[source].get(unit);
   return [target === CYRILLIC ? converted : withMarks(converted, marks), suffix];
 }
 
 /** True if what ends at text.slice(0, start), after ``before``, is a number that a unit may follow (0.19.0). */
-export function afterNumber(text, start, before = "") {
+function afterNumber(text, start, before) {
   return AFTER_NUMBER_RE.test(endOf(text, start, before));
 }
 

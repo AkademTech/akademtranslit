@@ -89,8 +89,8 @@ ABBREVIATIONS = [
     ("HTML5da", "HTML5да"),
     # In capitals only.
     ("pdf, Pdf, Html, usbga", "пдф, Пдф, Ҳтмл, усбга"),
-    # Abbreviations that are not in the list, and Uzbek ones. QR, IP and ID stay since 0.19.0.
-    ("SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО ЛЕД QR IP ИТ ТВ ID ПИН"),
+    # Abbreviations that are not in the list, and Uzbek ones. LED, QR, IP and ID stay since 0.19.0.
+    ("SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО LED QR IP ИТ ТВ ID ПИН"),
     ("MCHJ, BMT, OTMda", "МЧЖ, БМТ, ОТМда"),
     ("XPDF, PDFX", "ХПДФ, ПДФХ"),
 ]

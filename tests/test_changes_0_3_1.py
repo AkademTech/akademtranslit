@@ -64,9 +64,10 @@ def _find_token_030(scanner, pos, end):
         m = _CHUNK_030.search(text, pos, end)
         if m is None:
             return None
-        if protect._is_token(m.group()):
-            # 0.5.0: a suffix after the token is not protected. The same cut of
-            # the chunk on both sides; the search for it is what is compared.
+        if protect._is_token(m.group()) and not protect._is_converted(m.group()):
+            # 0.5.0: a suffix after the token is not protected; 0.19.0: nor is a
+            # unit (kVt). The same cut of the chunk on both sides; the search
+            # for it is what is compared.
             return (m.start(), m.start() + protect._token_head(m.group()), protect.TOKEN, None)
         pos = m.end()
 

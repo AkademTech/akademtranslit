@@ -92,13 +92,13 @@ alphabet.
 
 ### 2. Keep what is not Uzbek
 
-URLs, e-mail addresses, code, technical abbreviations and units stay as they are.
-Name what else should stay, such as a company; its suffix is converted:
+URLs, e-mail addresses, code and technical abbreviations stay as they are, units are
+written by a table, and a suffix is converted. Name what else should stay, such as a company:
 
 ```python
 >>> from akademtranslit import Protect
->>> to_cyrillic("Email: info@shahar.uz, QR kod, 50 Hz")
-'Email: info@shahar.uz, QR код, 50 Гц'
+>>> to_cyrillic("Email: info@shahar.uz, QR kod, iPhoneni, 50 Hz")
+'Email: info@shahar.uz, QR код, iPhoneни, 50 Гц'
 >>> to_cyrillic("AKADEMTECHning sayti", protect=Protect(terms=["AKADEMTECH"]))
 'AKADEMTECHнинг сайти'
 >>> to_cyrillic("Maqola nashr etildi. The article describes the history of the city.", skip_english=True)

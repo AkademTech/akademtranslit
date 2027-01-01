@@ -1,9 +1,12 @@
 """Changes in 0.19.0, in the conversion of words and in their forms.
 
-A. ``email``, ``e-mail`` and the abbreviations ``ID IP QR HR AI EU USA`` stay
-   in Latin in Cyrillic text, and only the suffix is converted: ``IDsi`` IDси.
-   A unit of measurement after a number is written by a table, both ways:
-   ``50 Hz`` 50 Гц, ``5 kVt`` 5 кВт. ``altmetrika`` is альтметрика.
+A. ``email``, ``e-mail``, ``online``, ``offline`` and the abbreviations ``ID IP
+   QR HR AI EU USA GPT SEO LED`` stay in Latin in Cyrillic text, and only the
+   suffix is converted: ``IDsi`` IDси. So it is after any two capitals or more
+   that stay for a letter Uzbek does not have (``CRMga`` CRMга) and after the
+   names of a list with a capital inside (``iPhoneni`` iPhoneни).
+   A unit of measurement is written by a table, both ways: ``50 Hz`` 50 Гц,
+   ``Quvvati, kVt`` Қуввати, кВт. ``altmetrika`` is альтметрика.
 B. ``stems`` and ``is_form`` read ``-ng`` and ``-ngiz`` after a word that ends in
    ``-ni``: ``qoʻshningiz`` is a form of ``qoʻshni``.
 D. Known limits that are no more: ``I–IIIda`` I–IIIда, ``MIX`` МИХ,
@@ -42,7 +45,14 @@ from akademtranslit import (
     validate,
 )
 from akademtranslit.documents import convert_document
-from akademtranslit.tables import KEPT_ABBREVIATIONS, KEPT_WORDS, TECHNICAL_ABBREVIATIONS, UNITS
+from akademtranslit.tables import (
+    KEPT_ABBREVIATIONS,
+    KEPT_WORDS,
+    MIXED_CASE_NAMES,
+    TECHNICAL_ABBREVIATIONS,
+    UNITS,
+    UNITS_BESIDE_A_NUMBER,
+)
 from timing import linear
 
 # --- A: what stays in Latin, and units ------------------------------------------------------------
@@ -70,9 +80,23 @@ def test_to_latin(cyrillic, latin):
     assert to_latin(cyrillic, LATIN_1995) == latin == convert(cyrillic, CYRILLIC, LATIN_1995)
 
 
+@pytest.mark.parametrize("latin, cyrillic", kept_samples.ROWS)
+def test_the_suffix_of_a_name(latin, cyrillic):
+    in_2026 = convert(latin, LATIN_1995, LATIN_2026)
+    for source, text in ((LATIN_1995, latin), ("auto", latin), (LATIN_2026, in_2026), ("auto", in_2026)):
+        assert convert(text, source, CYRILLIC) == cyrillic
+    assert "".join(word.result for word in convert_detailed(latin, target=CYRILLIC)) == cyrillic
+    assert convert(cyrillic, CYRILLIC, LATIN_2026) == in_2026.replace("ʼ", "")
+    assert to_cyrillic(cyrillic) == cyrillic and validate(cyrillic, CYRILLIC) == [] and fold_homoglyphs(cyrillic) == cyrillic
+
+
 def test_the_tables():
-    assert KEPT_ABBREVIATIONS == ("ID", "IP", "QR", "HR", "AI", "EU", "USA") and KEPT_WORDS == ("email", "e-mail")
+    assert KEPT_ABBREVIATIONS == ("ID", "IP", "QR", "HR", "AI", "EU", "USA", "GPT", "SEO", "LED")
+    assert KEPT_WORDS == ("email", "e-mail", "online", "offline")
     assert not set(KEPT_ABBREVIATIONS) & set(TECHNICAL_ABBREVIATIONS)
+    names = "iPhone iPad iOS MacBook YouTube WhatsApp TikTok LinkedIn ChatGPT GitHub PayPal PowerPoint JavaScript TypeScript WordPress OpenAI DeepSeek PhD Windows"
+    assert list(MIXED_CASE_NAMES) == names.split()
+    assert UNITS_BESIDE_A_NUMBER == ("Hz", "Vt", "Om", "Pa")
     latin, cyrillic = zip(*UNITS)
     assert len(set(latin)) == len(set(cyrillic)) == len(UNITS) == 23
     for unit, other in UNITS:
@@ -80,6 +104,12 @@ def test_the_tables():
                                        (f"5{unit}", CYRILLIC, f"5{other}"), (f"5{other}", LATIN_1995, f"5{unit}")):
             assert convert(text, target=target) == expected
             assert convert(text, target=target, protect=False) == expected
+        for before, after in (("", ""), ("narxi, ", ""), ("(", ")"), ("narxi ", " va"), ("", "-soat")):
+            written = unit not in UNITS_BESIDE_A_NUMBER or before in ("narxi, ", "(")
+            assert (convert(before + unit + after, target=CYRILLIC) == convert(before, target=CYRILLIC) + other + convert(after, target=CYRILLIC)) == (
+                written or unit != "Hz"  # Вт, Ом and Па are written so by their letters too
+            )
+            assert (convert(before + other + after, target=LATIN_1995) == before + unit + after) == (written or unit != "Hz")
         if unit != "Hz" and not unit.endswith("Hz"):
             # The letters of these are those of their Cyrillic: the table is for the token and for the case.
             assert convert(unit, LATIN_1995, CYRILLIC, protect=False, lexicon=False) == other
@@ -98,16 +128,37 @@ def test_the_rules_themselves():
     assert unit("Hz", LATIN_1995, CYRILLIC, "50 Hz", 3) == ("Гц", "") == unit("Hz", LATIN_2026, CYRILLIC, "Hz", 0, "50 ")
     assert unit("Гцда", CYRILLIC, LATIN_2026, "50Гцда", 2) == ("Hz", "да")
     assert unit("Hz", LATIN_1995, CYRILLIC, "Hz", 0) is None and unit("Hz", LATIN_1995, LATIN_2026, "50 Hz", 3) is None
+    assert unit("kVt", LATIN_1995, CYRILLIC, "kVt", 0) == ("кВт", "")
+    assert unit("Hz", LATIN_1995, CYRILLIC, "a, Hz", 3) == ("Гц", "") == unit("Hz", LATIN_1995, CYRILLIC, "(Hz)", 1)
+
+
+def test_an_ending_that_is_no_suffix_keeps_the_word():
+    kept = rules.technical_abbreviation
+    assert kept("CRMga", LATIN_1995) == ("CRM", "ga") and kept("CVss", LATIN_1995) is None
+    assert kept("HTTPda", LATIN_1995) == ("HTTP", "da") and kept("HTTPd", LATIN_1995) == ("HTTPd", "")
+    assert kept("iPhoneni", LATIN_1995) == ("iPhone", "ni") and kept("iPhonex", LATIN_1995) is None
+    # An ending in the spelling of 1995 is one in 2026 text too, where validate finds it.
+    assert convert("PDFlashtirish", LATIN_2026, CYRILLIC) == "PDFласҳтирисҳ"
+    assert validate("PDFlashtirish", LATIN_2026) == [(0, 13, "digraph", "PDFlaştiriş")]
+    for word in ("CVss", "HTTPd", "HTTPdd", "CRMx", "GPTs"):
+        for source in (LATIN_1995, LATIN_2026, "auto"):
+            assert convert(word, source, CYRILLIC) == word == convert(word, source, LATIN_2026)
 
 
 def test_segments_of_units():
-    assert segments("5 kVt, kVt, 50Hz, 5 kVtli") == [("5 kVt, ", None), ("kVt", "token"), (", 50Hz, 5 kVtli", None)]
+    assert segments("5 kVt, kVt, 50Hz, 5 kVtli, (Hz)") == [("5 kVt, kVt, 50Hz, 5 kVtli, (Hz)", None)]
+    assert segments("5 kVtmetr, mPa") == [("5 ", None), ("kVtmetr", "token"), (", ", None), ("mPa", "token")]
+    assert segments("iPhoneni, iPhone'ga, iPhonex") == [
+        ("iPhone", "token"), ("ni, iPhone'ga, ", None), ("iPhonex", "token"),
+    ]
     assert segments("5 kVt", Protect(terms=["kVt"])) == [("5 ", None), ("kVt", "term")]
     assert to_cyrillic("5 kVt", protect=Protect(terms=["kVt"])) == "5 kVt"
+    assert to_cyrillic("iPhoneni, CRMga", protect=Protect(terms=["iPhone", "CRMga"])) == "iPhoneни, CRMga"
 
 
 def test_search_keys_are_as_they_were():
-    for text, key in (("50 Гц", "50 gs"), ("50 Hz", "50 hz"), ("email, ID", "email id"), ("5 кВт", "5 kvt"), ("альтметрика", "altmetrika")):
+    for text, key in (("50 Гц", "50 gs"), ("50 Hz", "50 hz"), ("email, ID", "email id"), ("5 кВт", "5 kvt"), ("альтметрика", "altmetrika"),
+                      ("iPhoneni", "iphoneni"), ("CRMga", "crmga"), ("Quvvati, kVt", "quvvati kvt"), ("Частота, Гц", "chastota gs"), ("online", "online")):
         assert normalize(text) == key
 
 
@@ -122,6 +173,11 @@ def test_what_else_reads_the_lists():
     assert (report["words"], report["changed"], report["protected"], report["check"]) == (4, 0, 0, [])
     words = [(w.source, w.result, w.confidence) for w in convert_detailed("IDsi 50 Hz", target=CYRILLIC)]
     assert words == [("IDsi", "IDси", "certain"), (" 50 ", " 50 ", "certain"), ("Hz", "Гц", "certain")]
+    words = [(w.source, w.result, w.confidence, w.reasons) for w in convert_detailed("iPhoneni CRMga kVt", target=CYRILLIC) if w.source.strip()]
+    assert words == [
+        ("iPhone", "iPhone", "certain", ("protected",)), ("ni", "ни", "certain", ()),
+        ("CRMga", "CRMга", "ambiguous", ("foreign-letter-c-w",)), ("kVt", "кВт", "certain", ()),
+    ]
     # A name is not read with the lists: initials in capitals are letters.
     assert convert_name("AI Karimov", target=CYRILLIC) == "АИ Каримов"
 
@@ -130,9 +186,22 @@ def test_across_the_runs_of_a_document():
     page = "<p>Chastotasi <b>50</b> <i>Hz</i>, e-<b>mail</b>ga, I<b>D</b>si, 5 <b>kVt</b>·soat</p>"
     result = convert_document(page.encode(), target=CYRILLIC, format="html")
     assert result.data.decode() =="<p>Частотаси <b>50</b> <i>Гц</i>, e-<b>mail</b>га, I<b>D</b>си, 5 <b>кВт</b>·соат</p>"
+    # A name in two runs with its suffix, and the heading of a column.
+    page = "<table><tr><th>Quvvati, <i>k</i>Vt</th><th>Chastotasi (<b>Hz</b>)</th></tr><tr><td><b>iPh</b>one<i>ni</i></td><td>CR<b>M</b>ga, Win<b>dows</b>ʼda</td></tr></table>"
+    result = convert_document(page.encode(), target=CYRILLIC, format="html")
+    assert result.data.decode() == (
+        "<table><tr><th>Қуввати, <i>к</i>Вт</th><th>Частотаси (<b>Гц</b>)</th></tr><tr><td><b>iPh</b>one<i>ни</i></td><td>CR<b>M</b>га, Win<b>dows</b>да</td></tr></table>"
+    )
 
 
-@pytest.mark.parametrize("piece", ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5"])
+def test_the_rows_in_a_document():
+    page = "".join(f"<p>{latin}</p>\n" for latin, _ in kept_samples.ROWS)
+    result = convert_document(page.encode(), target=CYRILLIC, format="html")
+    assert result.data.decode() == "".join(f"<p>{cyrillic}</p>\n" for _, cyrillic in kept_samples.ROWS)
+
+
+@pytest.mark.parametrize("piece", ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5",
+                                   "iPhone", "iPhoneʼ", "iPhoneni ", "CRMga", "CRM'", "CRM", "(Hz) ", ", Hz", "onlineda ", "CVdagi"])
 def test_linear_time(piece):
     linear(lambda n: (piece * n)[:n], to_cyrillic, 20_000)
 

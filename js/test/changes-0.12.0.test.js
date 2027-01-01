@@ -67,7 +67,7 @@ const ABBREVIATIONS = [
   ["MP3ga, MP4-fayl", "MP3га, MP4-файл"],
   ["HTML5da", "HTML5да"],
   ["pdf, Pdf, Html, usbga", "пдф, Пдф, Ҳтмл, усбга"],
-  ["SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО ЛЕД QR IP ИТ ТВ ID ПИН"], // QR, IP, ID: 0.19.0
+  ["SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО LED QR IP ИТ ТВ ID ПИН"], // LED, QR, IP, ID: 0.19.0
   ["MCHJ, BMT, OTMda", "МЧЖ, БМТ, ОТМда"],
   ["XPDF, PDFX", "ХПДФ, ПДФХ"],
 ];

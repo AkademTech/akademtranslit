@@ -79,13 +79,36 @@ PAIRS = [
     ("1 Pa, 5 MPa, 5 GPa, 9 kHz, 9 MHz, 2 GVt", "1 Па, 5 МПа, 5 ГПа, 9 кГц, 9 МГц, 2 ГВт"),
     # The other words of the root of altmetrika.
     ("altmetriya, altmetrikalar, Altmetrik, ALTMETRIKA", "альтметрия, альтметрикалар, Альтметрик, АЛЬТМЕТРИКА"),
+    # Units without a number: most of them anywhere, Hz Vt Om Pa alone after a comma or in brackets.
+    ("Quvvati, kVt", "Қуввати, кВт"),
+    ("Bosim, MPa; Chastotasi (MHz); kVt-soat narxi", "Босим, МПа; Частотаси (МГц); кВт-соат нархи"),
+    ("soʻm/kVt·soat, kVtda, MVt", "сўм/кВт·соат, кВтда, МВт"),
+    ("Chastotasi, Hz", "Частотаси, Гц"),
+    ("Chastotasi (Hz)\nQuvvati, Vt\nBosim [Pa]\nQarshiligi, Om.", "Частотаси (Гц)\nҚуввати, Вт\nБосим [Па]\nҚаршилиги, Ом."),
+    # A suffix after capitals that stay in Latin for their letters, and letters that are no suffix.
+    ("CRMga, CRMlar, CRM-tizim, CVsi, CFOlarimiz, CMSda", "CRMга, CRMлар, CRM-тизим, CVси, CFOларимиз, CMSда"),
+    ("WHOning, UNICEFga, COVIDdan, CDda, WCda", "WHOнинг, UNICEFга, COVIDдан, CDда, WCда"),
+    ("CRMsiz, CEOlik, CRMlashtirish, SDKka", "CRMсиз, CEOлик, CRMлаштириш, SDKка"),
+    ("CVss, HTTPd, CRMs, PDFx, GPTs, LEDs", "CVss, HTTPd, CRMs, PDFx, GPTs, LEDs"),
+    # The names with a capital inside or at the end, and letters that are no suffix.
+    ("iPhonelar, iPadim, iOSda, MacBookda, TikTokka, GitHubni, PayPalga", "iPhoneлар, iPadим, iOSда, MacBookда, TikTokка, GitHubни, PayPalга"),
+    ("PowerPointda, JavaScriptni, TypeScriptda, WordPressning", "PowerPointда, JavaScriptни, TypeScriptда, WordPressнинг"),
+    ("OpenAIning, OpenAI, DeepSeekni, Windowslar, PhDsi", "OpenAIнинг, OpenAI, DeepSeekни, Windowsлар, PhDси"),
+    ("iPhones, iPhoner, YouTubex", "iPhones, iPhoner, YouTubex"),
+    ("YouTube-kanal, iPhone-15ni, GPT-4da, ChatGPT/OpenAI", "YouTube-канал, iPhone-15ни, GPT-4да, ChatGPT/OpenAI"),
+    # GPT, SEO, LED, online and offline.
+    ("SEO, GPTNI, LEDLAR, LED EKRAN, ONLINE DARSLAR", "SEO, GPTНИ, LEDЛАР, LED ЭКРАН, ONLINE ДАРСЛАР"),
+    ("SEOUL, LEDI, led, seo, gpt", "СЕОУЛ, ЛЕДИ, лед, сео, гпт"),
+    ("onlineda, Offlinega, onlinelar, onlayn, oflayn", "onlineда, Offlineга, onlineлар, онлайн, офлайн"),
+    ("SEOʼni, PDFʼda", "SEOʼни, PDFʼда"),
 ]
 
 # (latin_1995, Cyrillic): what is not the other way round.
 TO_CYRILLIC = [
-    # Without a number a unit is a token, or is written by its letters.
-    ("Quvvati, kVt", "Қуввати, kVt"),
-    ("kVt, kPa va Hz", "kVt, kPa ва Ҳз"),
+    # Hz is a unit after a number, or alone after a comma or in brackets; else it is written by its letters.
+    ("kVt, kPa va Hz", "кВт, кПа ва Ҳз"),
+    ("Hz, kHz; Om, Ali", "Ҳз, кГц; Ом, Али"),
+    ("Chastota, Hz da", "Частота, Ҳз да"),
     ("iPhone 5 kVtmetr", "iPhone 5 kVtmetr"),
     ("5 kvt, 5 KHZ", "5 квт, 5 КҲЗ"),
     # Units that no official Cyrillic was found for stay tokens.
@@ -94,11 +117,63 @@ TO_CYRILLIC = [
     ("IPv4, IP65, ID12", "IPv4, IP65, ID12"),
     ("ID-AB-0045, ID-CH-0045", "ID-АБ-0045, ID-CH-0045"),
     ("emailov, 5 Hzov", "эмаилов, 5 Ҳзов"),
+    # The mark between a name, or capitals that stay for their letters, and a suffix is dropped.
+    ("iPhoneʼga, Windows'da, GitHub’ni, CRMʼga, CEO'ning", "iPhoneга, Windowsда, GitHubни, CRMга, CEOнинг"),
+    # The names are read in the spelling of the list only.
+    ("iphone, Youtube, IPHONE, YOUTUBEDA", "ипҳоне, Ёутубе, ИПҲОНЕ, ЁУТУБЕДА"),
+    ("onliner, on-line", "онлинер, он-лине"),
+]
+
+# (latin_1995, Cyrillic): what a letter or a report has, a row for each.
+ROWS = [
+    ("iPhoneni oldim", "iPhoneни олдим"),
+    ("iPhoneʼga", "iPhoneга"),
+    ("iPhone 15ni", "iPhone 15ни"),
+    ("iPadda chizdi", "iPadда чизди"),
+    ("YouTubeda koʻrdim", "YouTubeда кўрдим"),
+    ("YouTubedagi video", "YouTubeдаги видео"),
+    ("WhatsAppga yozing", "WhatsAppга ёзинг"),
+    ("WhatsAppdan", "WhatsAppдан"),
+    ("TikTokda", "TikTokда"),
+    ("LinkedIndagi sahifa", "LinkedInдаги саҳифа"),
+    ("ChatGPTning javobi", "ChatGPTнинг жавоби"),
+    ("PhDga topshirdi", "PhDга топширди"),
+    ("PhD darajasi", "PhD даражаси"),
+    ("Windowsda ishlaydi", "Windowsда ишлайди"),
+    ("MacBookning", "MacBookнинг"),
+    ("CRMga ulang", "CRMга уланг"),
+    ("CRMdagi", "CRMдаги"),
+    ("CVni yuboring", "CVни юборинг"),
+    ("CVsiz", "CVсиз"),
+    ("CEOga", "CEOга"),
+    ("HTTPda", "HTTPда"),
+    ("Wi-Fini yoqing", "Wi-Fiни ёқинг"),
+    ("GPT modeli", "GPT модели"),
+    ("GPTga", "GPTга"),
+    ("SEO mutaxassisi", "SEO мутахассиси"),
+    ("SEOni", "SEOни"),
+    ("LED chiroq", "LED чироқ"),
+    ("LEDli lampa", "LEDли лампа"),
+    ("online dars", "online дарс"),
+    ("Online darslar", "Online дарслар"),
+    ("offline rejimda", "offline режимда"),
+    ("onlayn dars", "онлайн дарс"),
+    ("oflayn", "офлайн"),
+    ("Telegramda", "Телеграмда"),
+    ("Telegram", "Телеграм"),
+    ("ChatGPT va iPhone", "ChatGPT ва iPhone"),
+    ("ToshDUga", "ТошДУга"),
+    ("MChJning", "МЧЖнинг"),
+    ("AQShda", "АҚШда"),
+    ("IT-park", "ИТ-парк"),
+    ("SMSni", "СМСни"),
+    ("OTMda", "ОТМда"),
 ]
 
 # (Cyrillic, latin_1995): what is not the other way round.
 TO_LATIN = [
-    ("Частотаси, Гц", "Chastotasi, Gs"),
+    ("Гц, кГц; Частотаси, Гц да", "Gs, kHz; Chastotasi, Gs da"),
+    ("CRMʼга, iPhoneʼни", "CRMʼga, iPhoneʼni"),
     ("50 гц, 50 ГЦ", "50 gs, 50 GS"),
     ("50 Гцли, 1 минг кГц, 300 МГц/с", "50 Hzli, 1 ming kHz, 300 MHz/s"),
     ("email, ID, QR, IDси, e-mailга, е-mail", "email, ID, QR, IDsi, e-mailga, e-mail"),
@@ -107,4 +182,4 @@ TO_LATIN = [
 
 def texts() -> list:
     """Every text of this file."""
-    return [text for rows in (PAIRS, TO_CYRILLIC, TO_LATIN) for row in rows for text in row]
+    return [text for rows in (PAIRS, TO_CYRILLIC, ROWS, TO_LATIN) for row in rows for text in row]

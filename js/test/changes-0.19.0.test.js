@@ -4,8 +4,10 @@
 // changes-0.18.0.test.js reads (segments and convertDetailed of each, to the
 // three orthographies).
 //
-// A. email, e-mail, ID IP QR HR AI EU USA stay in Latin; units after a number:
-//    50 Hz 50 Гц; altmetrika альтметрика.
+// A. email, e-mail, online, offline, ID IP QR HR AI EU USA GPT SEO LED stay in
+//    Latin; the suffix after capitals with c or w and after the names of a list
+//    is converted: CRMga CRMга, iPhoneni iPhoneни; units: 50 Hz 50 Гц,
+//    Quvvati, kVt Қуввати, кВт; altmetrika альтметрика.
 // B. stems() and isForm(): qoʻshningiz is a form of qoʻshni.
 // D. Known limits that are no more: I–IIIda, MIX, TermizDU, GOOGLE,
 //    Botsvanaʼga, 1000 йиллик.
@@ -29,7 +31,14 @@ import {
 import { isForm, stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
 import { numeralAbbreviation, technicalAbbreviation, unitOfMeasurement } from "../src/rules.js";
-import { KEPT_ABBREVIATIONS, KEPT_WORDS, TECHNICAL_ABBREVIATIONS, UNITS } from "../src/tables.js";
+import {
+  KEPT_ABBREVIATIONS,
+  KEPT_WORDS,
+  MIXED_CASE_NAMES,
+  TECHNICAL_ABBREVIATIONS,
+  UNITS,
+  UNITS_BESIDE_A_NUMBER,
+} from "../src/tables.js";
 import { linear, readFixture } from "./support.js";
 
 const PAIRS = [
@@ -62,6 +71,14 @@ const PAIRS = [
   ["QRIM, AIDA, IPLAR, IPAK, IDORA, id, ip, Aida", "ҚРИМ, АИДА, ИПЛАР, ИПАК, ИДОРА, ид, ип, Аида"],
   ["AI-95 benzini, AI-2027", "АИ-95 бензини, AI-2027"],
   ["100 ming kVt, 200 g/kVt·soat, 50Hz, 5 kVtli", "100 минг кВт, 200 г/кВт·соат, 50Гц, 5 кВтли"],
+  ["Quvvati, kVt; Bosim, MPa; Chastotasi (MHz); kVt-soat narxi", "Қуввати, кВт; Босим, МПа; Частотаси (МГц); кВт-соат нархи"],
+  ["Chastotasi, Hz", "Частотаси, Гц"],
+  ["iPhoneni, iPadda, YouTubedagi, WhatsAppga, TikTokka", "iPhoneни, iPadда, YouTubeдаги, WhatsAppга, TikTokка"],
+  ["PhDga, Windowsda, MacBookning, OpenAIning", "PhDга, Windowsда, MacBookнинг, OpenAIнинг"],
+  ["CRMga, CVni, CVsiz, CEOga, CRM-tizim, WHOning", "CRMга, CVни, CVсиз, CEOга, CRM-тизим, WHOнинг"],
+  ["CVss, HTTPd, CRMs, iPhonex, SEOUL", "CVss, HTTPd, CRMs, iPhonex, СЕОУЛ"],
+  ["GPTga, SEOni, LEDli, LED EKRAN", "GPTга, SEOни, LEDли, LED ЭКРАН"],
+  ["online dars, Offlinega, onlayn, oflayn", "online дарс, Offlineга, онлайн, офлайн"],
 ];
 
 test("A: what stays in Latin, units and altmetrika, both ways", () => {
@@ -81,6 +98,8 @@ test("A: the tables are Python's", () => {
   const { tables } = readFixture(/^tables-.*\.json$/u);
   assert.deepEqual([...KEPT_ABBREVIATIONS], tables.KEPT_ABBREVIATIONS);
   assert.deepEqual([...KEPT_WORDS], tables.KEPT_WORDS);
+  assert.deepEqual([...MIXED_CASE_NAMES], tables.MIXED_CASE_NAMES);
+  assert.deepEqual([...UNITS_BESIDE_A_NUMBER], tables.UNITS_BESIDE_A_NUMBER);
   assert.deepEqual(UNITS.map((pair) => [...pair]), tables.UNITS);
   assert.ok(KEPT_ABBREVIATIONS.every((name) => !TECHNICAL_ABBREVIATIONS.includes(name)));
   for (const [unit, other] of UNITS) {
@@ -104,17 +123,46 @@ test("A: the rules themselves", () => {
   assert.deepEqual(unitOfMeasurement("Гцда", CYRILLIC, LATIN_2026, "50Гцда", 2), ["Hz", "да"]);
   assert.equal(unitOfMeasurement("Hz", LATIN_1995, CYRILLIC, "Hz", 0), null);
   assert.equal(unitOfMeasurement("Hz", LATIN_1995, LATIN_2026, "50 Hz", 3), null);
+  assert.deepEqual(unitOfMeasurement("kVt", LATIN_1995, CYRILLIC, "kVt", 0), ["кВт", ""]);
+  assert.deepEqual(unitOfMeasurement("Hz", LATIN_1995, CYRILLIC, "a, Hz", 3), ["Гц", ""]);
+  assert.deepEqual(unitOfMeasurement("Hz", LATIN_1995, CYRILLIC, "(Hz)", 1), ["Гц", ""]);
+  // Letters after the capitals that are no suffix keep the word whole.
+  assert.deepEqual(technicalAbbreviation("CRMga", LATIN_1995), ["CRM", "ga"]);
+  assert.equal(technicalAbbreviation("CVss", LATIN_1995), null);
+  assert.deepEqual(technicalAbbreviation("HTTPda", LATIN_1995), ["HTTP", "da"]);
+  assert.deepEqual(technicalAbbreviation("HTTPd", LATIN_1995), ["HTTPd", ""]);
+  assert.deepEqual(technicalAbbreviation("iPhoneni", LATIN_1995), ["iPhone", "ni"]);
+  assert.equal(technicalAbbreviation("iPhonex", LATIN_1995), null);
+  assert.equal(convert("PDFlashtirish", LATIN_2026, CYRILLIC), "PDFласҳтирисҳ");
+});
+
+test("A: the mark between a name and its suffix", () => {
+  for (const [latin, cyrillic] of [
+    ["iPhoneʼga, Windows'da, GitHub’ni, CRMʼga, CEO'ning", "iPhoneга, Windowsда, GitHubни, CRMга, CEOнинг"],
+    ["PDFʼda, SEOʼni, IDʼni", "PDFʼда, SEOʼни, IDʼни"],
+    ["iphone, Youtube, IPHONE", "ипҳоне, Ёутубе, ИПҲОНЕ"],
+  ]) {
+    for (const source of [LATIN_1995, LATIN_2026, "auto"]) {
+      assert.equal(convert(latin, source, CYRILLIC, { lexicon }), cyrillic);
+    }
+  }
 });
 
 test("A: what else reads the lists, and the search keys", () => {
-  assert.deepEqual(segments("5 kVt, kVt, 50Hz"), [["5 kVt, ", null], ["kVt", "token"], [", 50Hz", null]]);
+  assert.deepEqual(segments("5 kVt, kVt, 50Hz, (Hz)"), [["5 kVt, kVt, 50Hz, (Hz)", null]]);
+  assert.deepEqual(segments("5 kVtmetr"), [["5 ", null], ["kVtmetr", "token"]]);
+  assert.deepEqual(segments("iPhoneni, iPhone'ga, iPhonex"), [
+    ["iPhone", "token"],
+    ["ni, iPhone'ga, ", null],
+    ["iPhonex", "token"],
+  ]);
   assert.equal(toCyrillic("5 kVt", { protect: new Protect({ terms: ["kVt"] }) }), "5 kVt");
   const text = "IDси, emailга, e-mail, 50 Гц";
   assert.deepEqual(validate(text, CYRILLIC), []);
   assert.equal(foldHomoglyphs(text), text);
   assert.deepEqual(validate("50 Гц", LATIN_2026), [[3, 5, "cyrillic-word", "Hz"]]);
   assert.equal(toAscii("50 Гц, IDси"), "50 Hz, IDsi");
-  for (const [given, key] of [["50 Гц", "50 gs"], ["50 Hz", "50 hz"], ["email, ID", "email id"], ["5 кВт", "5 kvt"]]) {
+  for (const [given, key] of [["50 Гц", "50 gs"], ["50 Hz", "50 hz"], ["email, ID", "email id"], ["5 кВт", "5 kvt"], ["CRMga", "crmga"], ["Частота, Гц", "chastota gs"]]) {
     assert.equal(normalize(given), key);
   }
 });
@@ -196,7 +244,9 @@ test("D: known limits that are no more", async () => {
 });
 
 test("A: in linear time", async () => {
-  for (const piece of ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5"]) {
+  const pieces = ["5 kVt ", "kVt", "e-mail", "e-", "IDni", "5 mlrd. ", "kVt/", "ID'", "Hz5"];
+  pieces.push("iPhone", "iPhoneʼ", "iPhoneni ", "CRMga", "CRM'", "CRM", "(Hz) ", ", Hz", "onlineda ", "CVdagi");
+  for (const piece of pieces) {
     await linear((n) => piece.repeat(Math.ceil(n / piece.length)).slice(0, n), (text) => toCyrillic(text), 40_000);
   }
 });

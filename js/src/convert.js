@@ -52,6 +52,7 @@ import {
   foreignInLatin1995,
   foreignWord,
   isRomanNumeral,
+  keptInCyrillic,
   latin1995WordTo2026,
   latin1995WordToCyrillic,
   latin2026CanonicalWord,
@@ -547,13 +548,16 @@ export function convertText(
     if (technical !== null) {
       // PDF, and PDFga: the abbreviation stays, the suffix is converted
       // (0.12.0), unless it has a letter Uzbek does not have. The 2026 alphabet
-      // has no ʻ: the mark of PNG'ga is ʼ there.
+      // has no ʻ: the mark of PNG'ga is ʼ there. Cyrillic has no mark after
+      // iPhone and CRM (0.19.0).
       const [name, suffix] = technical;
-      const stays = target === LATIN_2026 ? name.replaceAll(TURNED_COMMA, TUTUQ) : name;
+      let stays = name;
+      if (target === LATIN_2026) stays = name.replaceAll(TURNED_COMMA, TUTUQ);
+      else if (suffix && toCyrillic && script !== CYRILLIC) stays = keptInCyrillic(name);
       const plain = suffix === "" || isForeign(suffix, script);
       return [stays + (plain ? suffix : mapWord(suffix, transforms[script])), false];
     }
-    // 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0).
+    // 50 Hz and 50 Гц, and kVt anywhere: a unit of the table (0.19.0).
     const unit = unitOfMeasurement(word, script, target, piece, match.index, left);
     if (unit !== null) return [unit[0] + (unit[1] ? mapWord(unit[1], transforms[script]) : ""), false];
     // YTT, and YTTlar: the table has the abbreviation, the suffix is converted

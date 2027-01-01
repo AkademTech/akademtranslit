@@ -75,9 +75,9 @@ The kinds:
     lowercase letters before ``DU`` (``TermizDU``; 0.19.0). Nor is an
     abbreviation of :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS`, alone
     or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0), nor a unit of
-    :data:`~akademtranslit.tables.UNITS` after a number, with a suffix too
-    (``5 kVt``, ``50Hz``; 0.19.0). A word with a letter from another alphabet
-    is never a token.
+    :data:`~akademtranslit.tables.UNITS`, alone, with a suffix or with the
+    number joined to it (``kVt``, ``50Hz``; 0.19.0). A word with a letter from
+    another alphabet is never a token.
 
     A code is a token too (0.18.0): three parts or more, joined by hyphens,
     each of one to four capitals ``A``-``Z`` or of digits, two at least with
@@ -101,10 +101,12 @@ letters at its end, when what is left ends in a digit (``SpO2`` + ``dagi``,
 (``ChatGPT`` + ``da``, ``iOS`` + ``da``, ``3D`` + ``da``), and is still a
 token; and after a name of
 :data:`~akademtranslit.tables.TECHNICAL_NAMES` (``GitHub`` + ``da``,
-``WiFi`` + ``da``; 0.12.0). Any other token is whole, its suffix too, as
-before 0.5.0: ``iPhoneni``, ``YouTubeda``, ``eLearning``, ``eKundalik``,
-``PhDga``, ``mmHgga``. A term is followed by its suffix up to the end of
-the word, and the word is not the term's otherwise; a suffix of one letter
+``WiFi`` + ``da``; 0.12.0) or of
+:data:`~akademtranslit.tables.MIXED_CASE_NAMES` (``iPhone`` + ``ni``,
+``PhD`` + ``ga``; 0.19.0). Any other token is whole, its suffix too, as
+before 0.5.0: ``eLearning``, ``eKundalik``, ``eGovda``, ``mmHgga``. A term is
+followed by its suffix up to the end of the word, and the word is not the
+term's otherwise; a suffix of one letter
 (``i``) follows a term only after a digit or a capital ``A``-``Z`` that
 does not follow a lowercase ``a``-``z`` (``NIHSSi``; not ``WiFi``). With
 ``case_insensitive=True`` a suffix follows a term only where the term is
@@ -112,8 +114,10 @@ written as it is given (0.5.1). Naming a token as a term is how to have its
 suffix converted: ``mmHgga`` with ``terms=("mmHg",)`` is ``mmHg`` and
 ``ga``, the term and its suffix winning over the token ``mmHgga`` that
 starts with it. A suffix after an apostrophe
-(``SpO2'da``) is not one: the word is a token as before. :func:`segments`
-shows the suffix as a piece of its own, with the kind ``None``.
+(``SpO2'da``) is not one: the word is a token as before, but after a name of
+:data:`~akademtranslit.tables.MIXED_CASE_NAMES` the word is no token, and
+conversion keeps the name and converts the suffix (``iPhone'da``; 0.19.0).
+:func:`segments` shows the suffix as a piece of its own, with the kind ``None``.
 
 The text is scanned as it is, without Unicode normalization. Where spans
 overlap, the one that starts first wins; of two that start together, the
@@ -125,8 +129,8 @@ from __future__ import annotations
 
 import re
 
-from .rules import STEM_SUFFIXES, after_number
-from .tables import APOSTROPHE_VARIANTS, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS
+from .rules import STEM_SUFFIXES, suffix_of_name
+from .tables import APOSTROPHE_VARIANTS, MIXED_CASE_NAMES, TECHNICAL_NAMES, UNITS, UZBEK_ABBREVIATIONS
 
 URL = "url"
 EMAIL = "email"
@@ -705,8 +709,10 @@ _LISTED_ABBREVIATION_RE = re.compile(
 )
 # A unit of measurement, with the number joined to it and a suffix (0.19.0).
 _UNIT_CHUNK_RE = re.compile(
-    "([0-9]*)(?:" + "|".join(sorted((latin for latin, _ in UNITS), key=len, reverse=True)) + ")(?:" + _MARK + "*([a-z]+))?"
+    "[0-9]*(?:" + "|".join(sorted((latin for latin, _ in UNITS), key=len, reverse=True)) + ")(?:" + _MARK + "*([a-z]+))?"
 )
+# A name whose suffix an apostrophe joins, iPhone'ga (0.19.0).
+_MARKED_NAME_RE = re.compile("(" + "|".join(MIXED_CASE_NAMES) + ")" + _MARK + "+([a-z]+)")
 
 # A code (0.18.0): parts of capitals or of digits, joined by hyphens, and what
 # joins it to a word before it or after it. The letters S and C before an H are
@@ -775,7 +781,7 @@ _ASCII_LOWER = frozenset("abcdefghijklmnopqrstuvwxyz")
 _ASCII_UPPER = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 _ASCII_DIGITS = frozenset("0123456789")
 _L_RE = re.compile(_L)
-_NAME_RE = re.compile("|".join(name for name in TECHNICAL_NAMES if name.isalpha()))
+_NAME_RE = re.compile("|".join([name for name in TECHNICAL_NAMES if name.isalpha()] + list(MIXED_CASE_NAMES)))
 
 
 def _suffix_after(text: str, head_end: int, end: int) -> bool:
@@ -802,12 +808,14 @@ def _token_head(chunk: str) -> int:
     what is left ends in a digit or in a capital after a capital or a digit,
     and is still a token: ``SpO2dagi`` is ``SpO2`` and ``dagi``,
     ``ChatGPTda`` ``ChatGPT`` and ``da``, ``3Dda`` ``3D`` and ``da``.
-    ``iPhoneni``, ``eLearning`` and ``PhDga`` are whole. A name of
-    :data:`~akademtranslit.tables.TECHNICAL_NAMES` is protected without its
-    suffix too (0.12.0): ``GitHubda`` is ``GitHub`` and ``da``."""
+    ``eLearning`` and ``eGovda`` are whole. A name of
+    :data:`~akademtranslit.tables.TECHNICAL_NAMES` (0.12.0) or
+    :data:`~akademtranslit.tables.MIXED_CASE_NAMES` (0.19.0) is protected
+    without its suffix too: ``GitHubda`` is ``GitHub`` and ``da``, ``iPhoneni``
+    ``iPhone`` and ``ni``."""
     n = len(chunk)
     name = _NAME_RE.match(chunk)
-    if name is not None and STEM_SUFFIXES.fullmatch(chunk, name.end()) is not None:
+    if name is not None and suffix_of_name(name.group(), chunk[name.end():]):
         return name.end()
     cut = n
     while cut > 0 and chunk[cut - 1] in _ASCII_LOWER:
@@ -855,14 +863,17 @@ def _is_token(chunk: str) -> bool:
     return _LOWER_THEN_UPPER_RE.search(chunk) is not None
 
 
-def _is_unit(text: str, start: int, chunk: str) -> bool:
-    """Whether ``chunk``, which begins at ``text[start]``, is a unit of
-    :data:`~akademtranslit.tables.UNITS` after a number, joined to it or not
-    (``50Hz``, ``5 kVt``), alone or before a suffix (0.19.0)."""
+def _is_converted(chunk: str) -> bool:
+    """Whether the rules convert ``chunk``, which is a token by its letters
+    (0.19.0): a unit of :data:`~akademtranslit.tables.UNITS`, with the number
+    joined to it or not (``50Hz``, ``kVt``), alone or before a suffix; or a name
+    of :data:`~akademtranslit.tables.MIXED_CASE_NAMES`, an apostrophe and a
+    suffix (``iPhone'ga``), whose mark Cyrillic does not write."""
     m = _UNIT_CHUNK_RE.fullmatch(chunk)
-    if m is None or (m.group(2) and STEM_SUFFIXES.fullmatch(m.group(2)) is None):
-        return False
-    return bool(m.group(1)) or after_number(text, start)
+    if m is not None:
+        return not m.group(1) or STEM_SUFFIXES.fullmatch(m.group(1)) is not None
+    m = _MARKED_NAME_RE.fullmatch(chunk)
+    return m is not None and suffix_of_name(*m.groups())
 
 
 def _find_token(scanner, pos, end):
@@ -893,7 +904,7 @@ def _find_token(scanner, pos, end):
             if m.start() > at:
                 pos = m.start()
                 break
-            if _is_token(m.group()) and not _is_unit(text, m.start(), m.group()):
+            if _is_token(m.group()) and not _is_converted(m.group()):
                 # A suffix after the token is not protected (0.5.0): SpO2da.
                 return (m.start(), m.start() + _token_head(m.group()), TOKEN, None)
             pos = m.end()

@@ -289,15 +289,23 @@ export const TECHNICAL_NAMES = freeze([
  * capitals only, alone or before an Uzbek suffix, which is converted: see
  * tables.py for why they are not in TECHNICAL_ABBREVIATIONS.
  */
-export const KEPT_ABBREVIATIONS = freeze(["ID", "IP", "QR", "HR", "AI", "EU", "USA"]);
+export const KEPT_ABBREVIATIONS = freeze(["ID", "IP", "QR", "HR", "AI", "EU", "USA", "GPT", "SEO", "LED"]);
 
 /** The words that conversion keeps as they are (0.19.0), in lowercase, with a capital first or all in capitals. */
-export const KEPT_WORDS = freeze(["email", "e-mail"]);
+export const KEPT_WORDS = freeze(["email", "e-mail", "online", "offline"]);
 
 /**
- * The units that are written by this table and not by the letters, and only
- * after a number (0.19.0): [latin, cyrillic], in both Latin alphabets, in this
- * case only: see tables.py.
+ * The names with a capital inside, or that Cyrillic text writes in Latin, whose
+ * Uzbek suffix is converted (0.19.0), in this spelling only: see tables.py.
+ */
+export const MIXED_CASE_NAMES = freeze([
+  "iPhone", "iPad", "iOS", "MacBook", "YouTube", "WhatsApp", "TikTok", "LinkedIn", "ChatGPT", "GitHub", "PayPal",
+  "PowerPoint", "JavaScript", "TypeScript", "WordPress", "OpenAI", "DeepSeek", "PhD", "Windows",
+]);
+
+/**
+ * The units that are written by this table and not by the letters (0.19.0):
+ * [latin, cyrillic], in both Latin alphabets, in this case only: see tables.py.
  */
 export const UNITS = pairs([
   ["Hz", "Гц"], ["kHz", "кГц"], ["MHz", "МГц"], ["GHz", "ГГц"],
@@ -307,6 +315,9 @@ export const UNITS = pairs([
   ["Pa", "Па"], ["kPa", "кПа"], ["MPa", "МПа"], ["GPa", "ГПа"],
   ["dB", "дБ"], ["dBA", "дБА"], ["kJ", "кЖ"], ["kN", "кН"],
 ]);
+
+/** Those of UNITS that need a number before them, or stand alone after a comma or a bracket (0.19.0): see tables.py. */
+export const UNITS_BESIDE_A_NUMBER = freeze(["Hz", "Vt", "Om", "Pa"]);
 
 /**
  * The abbreviations of Uzbek whose letters the rules do not give (0.16.0):

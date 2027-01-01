@@ -114,7 +114,7 @@ def test_the_table_of_known_limitations():
     text = _text(DOCS / "limits.md")
     section = text[text.index("### Each limit with an example"):text.index("### More about some of them")]
     rows = re.findall(r"^\| `([^`]+)` \| (\w+) \| `([^`]+)` \| (.+) \|$", section, re.M)
-    assert len(rows) == section.count("\n| `") == 34
+    assert len(rows) == section.count("\n| `") == 35
     for source, target, result, _ in rows:
         assert convert(source, target=target.lower()) == result
 

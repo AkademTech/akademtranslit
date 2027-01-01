@@ -9,7 +9,8 @@
 * B1: an Uzbek suffix after a token that ends in a digit or in two capitals,
   or after a term, is not protected, and is converted: SpO2da -> SpO2да,
   ChatGPTda -> ChatGPTда, AslMatnning -> AslMatnнинг with the term; any
-  other token is whole, as 0.4.1 has it (eLearning, iPhoneni, PhDga).
+  other token is whole, as 0.4.1 has it (eLearning, mmHgga), but for the
+  names of a list since 0.19.0 (iPhoneni).
 
 ``js/test/changes-0.5.0.test.js`` has the same tables for the JavaScript port.
 """
@@ -306,6 +307,10 @@ TOKEN_SUFFIXES = [
     # The names of tables.TECHNICAL_NAMES (0.12.0; whole before).
     ("GitHubda", "GitHubда"),
     ("WiFida", "WiFiда"),
+    # Those of tables.MIXED_CASE_NAMES (0.19.0; whole before).
+    ("iPhoneni", "iPhoneни"),
+    ("YouTubeda", "YouTubeда"),
+    ("PhDga", "PhDга"),
 ]
 
 # Any other token is whole, its suffix too, as 0.4.1 has it: one that ends in a
@@ -317,11 +322,8 @@ WHOLE_TOKENS = [
     "eKundalik",
     "eTalim",
     "eSim",
-    "iPhoneni",
-    "YouTubeda",
     "eGovda",
     "AkademTechda",
-    "PhDga",
     "pHda",
     "mmHgga",
     "WiFi",
@@ -353,7 +355,7 @@ def test_a_token_that_does_not_plainly_end_is_whole(word):
 def test_a_suffix_after_a_token_is_a_piece_of_its_own():
     assert segments("SpO2dagi va pH") == [("SpO2", "token"), ("dagi va ", None), ("pH", "token")]
     assert segments("3Dda") == [("3D", "token"), ("da", None)]
-    assert segments("iPhoneni") == [("iPhoneni", "token")]
+    assert segments("iPhoneni") == [("iPhone", "token"), ("ni", None)]  # whole until 0.19.0
     assert segments("SpO2'da") == [("SpO2'da", "token")]
     # Converted with the text: in latin_2026, ch is ç.
     assert to_latin("SpO2chi") == "SpO2çi"
@@ -438,9 +440,10 @@ ROMAN_SUFFIXES = [
     ("XLga", "ХЛга"),
     ("XLIda", "ХЛИда"),
     ("MMXXVIdagi", "ММХХВИдаги"),
-    # With c: a word with c is left as it is (B3).
-    ("CDda", "CDda"),
-    ("XCIXda", "XCIXda"),
+    # With c: capitals with c stay as they are (B3), and since 0.19.0 the
+    # suffix after them is converted.
+    ("CDda", "CDда"),
+    ("XCIXda", "XCIXда"),
 ]
 
 
@@ -464,7 +467,7 @@ def test_a_roman_numeral_with_a_suffix_in_latin():
 FOREIGN = [
     ("Facebookda", "Facebookda", "Facebookda"),
     ("COVID-19ga", "COVID-19га", "COVID-19ga"),
-    ("WHOning", "WHOning", "WHOning"),
+    ("WHOning", "WHOнинг", "WHOning"),  # an abbreviation in capitals: whole until 0.19.0
     ("Microsoft", "Microsoft", "Microsoft"),
     ("Chicago", "Chicago", "Chicago"),  # was Чиcаго, Çicago
     ("show", "show", "show"),  # was шоw, şow

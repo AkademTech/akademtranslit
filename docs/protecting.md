@@ -38,7 +38,7 @@ the text around them:
 | `placeholder` | ICU MessageFormat arguments (in `plural` and `select`, only the messages are converted), printf directives, `{{ … }}` | `{name}`, `{n, number}`, `%s`, `%(soni)d` |
 | `path` | `/`, `./`, `../`, `~/`, `C:\` or (0.12.0) `\\server\` up to the next space; a file name with a known extension | `/home/user/shahar.txt`, `\\SERVER\Papka\fayl`, `hisobot.docx` |
 | `term` | a string you name, exactly, as a whole word or before an Uzbek suffix (with `case_insensitive=True` also in any other case, but then as a whole word only); not after a letter and `ʻ` or `ʼ` | `Protect(terms=("AslMatn",))` |
-| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation; an Uzbek suffix after a digit or two capitals is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
+| `token` | an ASCII word with both a letter and a digit, or with a lowercase letter before a capital, and no `oʻ` or `gʻ`; not a number with a suffix, not an Uzbek abbreviation, not a unit of measurement (`kVt`); an Uzbek suffix after a digit, two capitals or a name of a list is not part of it | `SpO2`, `B12`, `pH`, `iPhone`, `McDonald`, `ChatGPT` |
 
 Trailing punctuation is not part of a URL, DOI or path (`https://shahar.uz.`
 ends before the dot), except a `)` that closes a `(` inside it. `kirill/lotin`
@@ -83,20 +83,20 @@ Uzbek part:
 Any other token is whole, as before 0.5.0: where a token ends in a
 lowercase letter, or in one capital after a lowercase letter, its end
 cannot be told from a suffix. `eLearning` and `eKundalik` are names, not
-`eLearn` + `ing` and `eKunda` + `lik`. Only `WiFi`, `GitHub` and `LinkedIn`,
-which the library knows (0.12.0; see
-[Technical abbreviations and names](#technical-abbreviations-and-names)),
-take a suffix:
+`eLearn` + `ing` and `eKunda` + `lik`. Only the names that the library knows,
+such as `WiFi` (0.12.0) and `iPhone` (0.19.0), take a suffix; see
+[Technical abbreviations and names](#technical-abbreviations-and-names):
 
 ```python
->>> to_cyrillic("eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFida")
-'eLearning, eKundalik, iPhoneni, YouTubeda, PhDga, mmHgga, WiFiда'
+>>> to_cyrillic("eLearning, eKundalik, mmHgga, WiFida, iPhoneni, YouTubeda, PhDga")
+'eLearning, eKundalik, mmHgga, WiFiда, iPhoneни, YouTubeда, PhDга'
 >>> to_cyrillic("WiFi, HbA1c, SpO2'da")
 "WiFi, HbA1c, SpO2'da"
 
 ```
 
-A suffix after an apostrophe (`SpO2'da`) is not one. A term takes a suffix
+A suffix after an apostrophe (`SpO2'da`) is not one, except after a name of the
+list of 0.19.0 (`iPhone'da`). A term takes a suffix
 whatever it ends in (one letter, `i`, only after a digit or a capital that
 does not follow a lowercase letter), and the term with its suffix comes
 before a token that is the whole word. So naming a token as a term is how
@@ -106,9 +106,9 @@ suffix only through a term:
 ```python
 >>> to_cyrillic("NIHSSga")
 'НИҲССга'
->>> to_cyrillic("NIHSSga, mmHgga, iPhoneda, AslMatnning",
-...             protect=Protect(terms=("NIHSS", "mmHg", "iPhone", "AslMatn")))
-'NIHSSга, mmHgга, iPhoneда, AslMatnнинг'
+>>> to_cyrillic("NIHSSga, mmHgga, AkademTechda, AslMatnning",
+...             protect=Protect(terms=("NIHSS", "mmHg", "AkademTech", "AslMatn")))
+'NIHSSга, mmHgга, AkademTechда, AslMatnнинг'
 
 ```
 
@@ -126,7 +126,7 @@ and `ch` is Uzbek:
 
 ```python
 >>> to_cyrillic("Facebookda, Microsoft, WHOning, COVID-19ga, web-sayt, Chilonzor")
-'Facebookda, Microsoft, WHOning, COVID-19га, web-сайт, Чилонзор'
+'Facebookda, Microsoft, WHOнинг, COVID-19га, web-сайт, Чилонзор'
 >>> to_cyrillic("Nókis, qońır, Straße va Nókis-shahar")
 'Nókis, qońır, Straße ва Nókis-шаҳар'
 >>> to_latin("Chicago va show")
@@ -134,7 +134,18 @@ and `ch` is Uzbek:
 
 ```
 
-Its suffix is converted only with a term: `to_cyrillic("Facebookda",
+Two capitals or more with such a letter are an abbreviation, and the suffix in
+lowercase after them is converted (0.19.0; they stayed whole, `CRMga`). Letters that
+are no suffix of the library keep the word whole, and a mark between the two is
+dropped in Cyrillic:
+
+```python
+>>> to_cyrillic("CRMga, CVni, CVsiz, CEOʼning, WHOda, CRM-tizim; CVss, CRMs")
+'CRMга, CVни, CVсиз, CEOнинг, WHOда, CRM-тизим; CVss, CRMs'
+
+```
+
+The suffix of any other such word is converted only with a term: `to_cyrillic("Facebookda",
 protect=Protect(terms=("Facebook",)))` is `'Facebookда'`. `validate` is
 unchanged: it still suggests `Çicago` for `Chicago` in 2026 text.
 
@@ -176,19 +187,24 @@ every direction, and the suffix after one is converted (0.11.0: `ПДФга`,
 
 The list is `TECHNICAL_ABBREVIATIONS` in `tables.py`. It is read in capitals
 only (`pdf` gives `пдф`). An abbreviation whose Cyrillic form is in wide use
-too is not in it (`SMS SIM ATM POS ISO LED VIP IT PR TV PIN`), nor are
+too is not in it (`SMS SIM ATM POS ISO VIP IT PR TV PIN`), nor are
 Uzbek ones; keep another with `Protect(terms=...)`. In a heading in capitals
-`ROM` is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word.
+`ROM` is the abbreviation, not *rom*, while `ROMLAR` is the Uzbek word. Lowercase
+letters after an abbreviation that are no suffix keep the word as it is: `HTTPd`
+(0.19.0; it was `HTTPд`).
 
-`ID IP QR HR AI EU USA` stay as well (`KEPT_ABBREVIATIONS`), and so do `email` and
-`e-mail`, with a capital and in capitals too (0.19.0; until then they came out as `ИД`,
-`ҚР` and `эмаил`). The suffix is converted, and so is the word after a hyphen:
+`ID IP QR HR AI EU USA GPT SEO LED` stay as well (`KEPT_ABBREVIATIONS`), and so do
+`email`, `e-mail`, `online` and `offline` (`KEPT_WORDS`), with a capital and in capitals
+too (0.19.0; until then they came out as `ИД`, `ҚР`, `СЕО` and `эмаил`). The suffix is
+converted, and so is the word after a hyphen. `onlayn` and `oflayn` are Uzbek words:
 
 ```python
->>> to_cyrillic("IDsi, QR-kodni, emailga, E-mail manzili, ID KARTA OLISH")
-'IDси, QR-кодни, emailга, E-mail манзили, ID КАРТА ОЛИШ'
->>> to_cyrillic("QRIM, AIDA, IPLAR, AI-95 benzini")
-'ҚРИМ, АИДА, ИПЛАР, АИ-95 бензини'
+>>> to_cyrillic("IDsi, QR-kodni, SEOga, emailga, E-mail manzili, ID KARTA OLISH")
+'IDси, QR-кодни, SEOга, emailга, E-mail манзили, ID КАРТА ОЛИШ'
+>>> to_cyrillic("online dars, offlineda, onlayn dars, oflayn")
+'online дарс, offlineда, онлайн дарс, офлайн'
+>>> to_cyrillic("QRIM, AIDA, IPLAR, SEOUL, AI-95 benzini")
+'ҚРИМ, АИДА, ИПЛАР, СЕОУЛ, АИ-95 бензини'
 
 ```
 
@@ -220,6 +236,22 @@ Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing`
 
 ```
 
+And since 0.19.0 a suffix is converted after the names of one more list,
+`MIXED_CASE_NAMES`: `iPhone iPad iOS MacBook YouTube WhatsApp TikTok LinkedIn ChatGPT
+GitHub PayPal PowerPoint JavaScript TypeScript WordPress OpenAI DeepSeek PhD Windows`.
+They always stayed in Latin (but `OpenAI`, which came out as `ОпенАИ`), and so did the
+suffix after most of them. They are read in this spelling only; `iphone` and `Youtube`
+are converted by their letters, as before. The mark between the name and the suffix is
+dropped in Cyrillic:
+
+```python
+>>> to_cyrillic("iPhoneni, YouTubedagi, WhatsAppga, Windowsda, PhDsi, iPhoneʼga")
+'iPhoneни, YouTubeдаги, WhatsAppга, Windowsда, PhDси, iPhoneга'
+>>> segments("iPhoneni")
+[('iPhone', 'token'), ('ni', None)]
+
+```
+
 A word such as `PDFга`, with one of these or a Roman numeral (`IIIда`) and a
 Cyrillic suffix, is in two alphabets on purpose. `validate` and
 `migration_report` check the suffix only, so what the library writes passes its
@@ -244,10 +276,10 @@ may be abbreviations: `convert_detailed` marks these two.
 
 ## Units of measurement
 
-Since 0.19.0. After a number these units are written by a table
+Since 0.19.0. These units are written by a table
 (`UNITS`), in both directions, with a suffix too: `Hz kHz MHz GHz`, `Vt kVt MVt GVt`,
 `kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ` and `kN`. `Hz` is `Гц`;
-the others used to stay in Latin (`kVt`), as the names of products do:
+most of the others used to stay in Latin (`kVt`), as the names of products do:
 
 ```python
 >>> to_cyrillic("50 Hz, 5 kVt, 10 kVt·soat, 200 g/kVt·soat, 2,5 mlrd kVt, 50Hzda")
@@ -257,9 +289,21 @@ the others used to stay in Latin (`kVt`), as the names of products do:
 
 ```
 
-The number is right before the unit, or a space, a word such as `ming` or `mlrd`, or
-another unit and `/` or `·` are between them. Anywhere else `Hz` is read by its letters
-(`Ҳз`) and `kVt` stays. The other units are written by their letters, `kg`, `Gkal`, `V`, or
+They need no number, so the heading of a table is converted too. Only `Hz`, `Vt`, `Om` and
+`Pa` (`UNITS_BESIDE_A_NUMBER`), whose letters may be something else, are units in two
+places alone: after a number, or by themselves after a comma or a bracket. The
+number is right before the unit, or a space, a word such as `ming` or `mlrd`, or another
+unit and `/` or `·` are between them:
+
+```python
+>>> to_cyrillic("Quvvati, kVt; Bosim (MPa); kVt-soat narxi; Chastotasi, Hz")
+'Қуввати, кВт; Босим (МПа); кВт-соат нархи; Частотаси, Гц'
+>>> to_latin("Частотаси (МГц)", variant="latin_1995"), to_cyrillic("Hz va kHz")
+('Chastotasi (MHz)', 'Ҳз ва кГц')
+
+```
+
+Other units are written by their letters, `kg`, `Gkal`, `V`, or
 stay (`5 mA`, `5 kB`): the table has those that lex.uz writes in Cyrillic.
 
 ## Abbreviations of Uzbek
@@ -370,6 +414,6 @@ text alike.
 ## Known limitations
 
 Whether a word is a token is decided by its shape, not
-by a dictionary, so `ToshKent`, `AndijonDTU` and the suffix of `iPhoneni` are not
+by a dictionary, so `ToshKent`, `AndijonDTU` and the suffix of `mmHgga` are not
 converted. These, and those of codes, abbreviations and units, are in the list of
 [known limitations](limits.md#known-limitations).

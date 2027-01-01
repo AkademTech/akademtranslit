@@ -33156,12 +33156,12 @@
    },
    "no_protect": {
     "words": 3,
-    "changed": 1,
+    "changed": 0,
     "protected": 0,
     "round_trip": true,
     "rules_version": "uz-2026-alphabet+project-2027.01",
     "check": [],
-    "result": "ÇatGPT, PhD, AkademID"
+    "result": "ChatGPT, PhD, AkademID"
    }
   },
   "c1173": {
