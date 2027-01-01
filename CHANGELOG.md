@@ -11,8 +11,9 @@ rest of it is in `docs/`.
 
 **The rules of `convert` change:** `RULES_VERSION` is `uz-2026-alphabet+project-2027.01`. By
 default only this changes: from Latin to Cyrillic, the words, units and limits below; from
-Cyrillic to Latin, the units and a number of years before `йиллик` or `йил аввал`. The key of
-`normalize` does not change.
+Cyrillic to Latin, the units and a number of years before `йиллик` or `йил аввал`; from Latin to
+Latin, the mark between a name or an abbreviation that stays and its suffix, `iPhone'da` →
+`iPhoneʼda`. The key of `normalize` does not change.
 
 ### Added
 
@@ -64,6 +65,16 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
   in a text of both scripts: `DXX йил, DXX` → `DXX йил, ДХХ` (was `ДХХ йил, ДХХ`).
 - Letters after a technical abbreviation that are no suffix of the library are not converted:
   `HTTPd` stays (was `HTTPд`). Any lowercase letters were, since 0.12.0.
+- **In Latin the mark after these names is written as after any word:** `iPhone'da`, `CRM’da` and
+  `WhatsAppʻda` have `ʼ` in either alphabet, as `PDF'da` had. They stayed as they were typed.
+- **What the other functions say of these words:**
+  - `segments` has no `token` for a unit (`kVt`, `dB`), and a name of the list and its suffix are two
+    pieces, `iPhone` and `ni`. So `migration_report` counts such words in `words`, and a unit no more
+    in `protected`; `convert_detailed` has the reason `protected` for the name alone.
+  - `validate` takes `CRMга` and `iPhoneга` for Cyrillic words: they were `mixed-script`.
+  - `fold_homoglyphs`, `homoglyph_spans` and `fold=True` leave `CEOнинг` and `SEOнинг` as they are.
+    The Latin letters became Cyrillic ones, and `to_latin` with `fold=True` gave `SEOning` for `CEOнинг`.
+  - With `protect=False` the names stay too: `iPhone` was `иПҳоне`.
 - **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
   its end says where each one went. `docs/limits.md` has every known limit with an example, and the
   tests convert each. The wheel is as before, without `docs/`; the sdist has them.

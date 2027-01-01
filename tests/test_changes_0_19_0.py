@@ -178,6 +178,14 @@ def test_what_else_reads_the_lists():
         ("iPhone", "iPhone", "certain", ("protected",)), ("ni", "ни", "certain", ()),
         ("CRMga", "CRMга", "ambiguous", ("foreign-letter-c-w",)), ("kVt", "кВт", "certain", ()),
     ]
+    # A name and its suffix in two alphabets are no mistake of typing, and keep their letters.
+    for text, latin in (("CRMга", "CRMga"), ("iPhoneга", "iPhonega"), ("CEOнинг", "CEOning"), ("SEOнинг", "SEOning")):
+        assert validate(text, CYRILLIC) == [] and validate(text, LATIN_1995) == [(0, len(text), "cyrillic-word", latin)]
+        assert fold_homoglyphs(text) == text and to_latin(text, fold=True) == latin
+    # From Latin to Latin the mark is written as after any word.
+    for target in (LATIN_1995, LATIN_2026):
+        assert convert("iPhone'da, CRM’da, WhatsAppʻda, PDF'da", LATIN_1995, target) == "iPhoneʼda, CRMʼda, WhatsAppʼda, PDFʼda"
+    assert to_cyrillic("iPhone, iPhoneni, CRMga", protect=False) == "iPhone, iPhoneни, CRMга"
     # A name is not read with the lists: initials in capitals are letters.
     assert convert_name("AI Karimov", target=CYRILLIC) == "АИ Каримов"
 

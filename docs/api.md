@@ -192,8 +192,9 @@ The parameters after `*`. One has the same meaning in every function that takes 
 
 ## Errors
 
-An unknown orthography, tag, code or style is a `ValueError`; an option that is not `True` or `False`
-where it has to be is a `TypeError`. A document that cannot be converted is a `DocumentError`. A text
+An unknown orthography, tag, code or style is a `ValueError`, and so is a `protect` that is neither
+`True`, `False` nor a `Protect`. Any other option that is not `True` or `False` where it has to be is
+a `TypeError`. A document that cannot be converted is a `DocumentError`. A text
 has to be a string: the functions of Python do not all check it, so do it yourself where it may be
 `None`. The port throws `RangeError` where Python raises `ValueError`, and `TypeError` for a text that
 is not a string and for an option that it does not know.

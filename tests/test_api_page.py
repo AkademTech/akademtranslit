@@ -98,6 +98,22 @@ def test_every_option_is_explained():
     assert sorted(row[0].strip("`") for row in OPTIONS) == sorted(options)
 
 
+def test_the_errors_are_those_the_page_names():
+    convert = akademtranslit.convert
+    for call in (
+        lambda: convert("a", target="x"), lambda: akademtranslit.script_for_tag("ru"),
+        lambda: akademtranslit.validate("a", "cyrillic", codes=["x"]), lambda: akademtranslit.normalize_apostrophes("a", "x"),
+        lambda: convert("a", protect=5),
+    ):
+        with pytest.raises(ValueError):
+            call()
+    for option in ("lexicon", "fold", "skip_russian", "skip_english", "dates"):
+        with pytest.raises(TypeError):
+            convert("a", **{option: 5})
+    with pytest.raises(documents.DocumentError):
+        documents.convert_document(b"a")
+
+
 def test_the_releases_are_in_the_changelog():
     releases = set(re.findall(r"^## (\d+\.\d+\.\d+) ", (REPO / "CHANGELOG.md").read_text(encoding="utf-8"), re.M))
     for text in (row[header.index("Since")] for _, header, rows in TABLES for row in rows):

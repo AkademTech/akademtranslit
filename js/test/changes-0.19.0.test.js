@@ -162,6 +162,18 @@ test("A: what else reads the lists, and the search keys", () => {
   assert.equal(foldHomoglyphs(text), text);
   assert.deepEqual(validate("50 Гц", LATIN_2026), [[3, 5, "cyrillic-word", "Hz"]]);
   assert.equal(toAscii("50 Гц, IDси"), "50 Hz, IDsi");
+  // A name and its suffix in two alphabets are no mistake of typing, and keep their letters.
+  for (const [given, latin] of [["CRMга", "CRMga"], ["iPhoneга", "iPhonega"], ["CEOнинг", "CEOning"], ["SEOнинг", "SEOning"]]) {
+    assert.deepEqual(validate(given, CYRILLIC), []);
+    assert.deepEqual(validate(given, LATIN_1995), [[0, given.length, "cyrillic-word", latin]]);
+    assert.equal(foldHomoglyphs(given), given);
+    assert.equal(convert(given, "auto", LATIN_2026, { fold: true }), latin);
+  }
+  // From Latin to Latin the mark is written as after any word.
+  for (const target of [LATIN_1995, LATIN_2026]) {
+    assert.equal(convert("iPhone'da, CRM’da, WhatsAppʻda, PDF'da", LATIN_1995, target), "iPhoneʼda, CRMʼda, WhatsAppʼda, PDFʼda");
+  }
+  assert.equal(toCyrillic("iPhone, iPhoneni, CRMga", { protect: false }), "iPhone, iPhoneни, CRMга");
   for (const [given, key] of [["50 Гц", "50 gs"], ["50 Hz", "50 hz"], ["email, ID", "email id"], ["5 кВт", "5 kvt"], ["CRMga", "crmga"], ["Частота, Гц", "chastota gs"]]) {
     assert.equal(normalize(given), key);
   }
