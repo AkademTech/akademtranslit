@@ -341,8 +341,8 @@ and people, the misspelt loanwords and the double `ц`, is `2026.12.9`. That of
 of 0.17.0, with the roots of scientific terms, is `2026.12.11`; that of 0.17.1, with the
 names of cells and the loanwords with `s` for `z`, is `2026.12.12`, and that of 0.18.0,
 with the terms in `-oz` and `-oza` written with `s`, the codes with `SH` or `CH` that stay
-and the unit `°F`, is `2026.12.13`. That of 0.19.0, with more of what stays in Latin and the
-units of measurement, is `2027.01`. A release
+and the unit `°F`, is `2026.12.13`. That of 0.19.0, with more of what stays in Latin, the
+units of measurement and six known limits fewer, is `2027.01`. A release
 that changes none of their output keeps the value, as 0.7.0 does, and 0.11.0, whose
 `skip_english` is off by default, and 0.13.0; so does one that changes only what
 `Protect(terms=...)` keeps, as 0.5.1 does, or only the order of `sort_key`,

@@ -5,7 +5,7 @@ Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.18.0, the same as the Python library, without its spelling
+Version 0.19.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0.
 
@@ -16,7 +16,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.18.0.json`, every input and every field, `russian_spans`, `convert_detailed_to_*` and `mend` too, with the table of stems (`test/golden.test.js`) | 64,845 / 64,845 values (45 fields x 1,441 inputs) |
+| `golden/golden-0.19.0.json`, every input and every field, `russian_spans`, `convert_detailed_to_*` and `mend` too, with the table of stems (`test/golden.test.js`) | 64,845 / 64,845 values (45 fields x 1,441 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,882 / 2,882 |
 | calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 53,317 / 53,317 |
@@ -46,6 +46,7 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.17.0 for text (the roots of scientific terms, with the 462 terms of `evaluation/terms-2026-12/terms.tsv`; the wish of a verb and more of what closes a form in `stems`; `ketsaydinglar`, `tijoratsaroy` and other words in which a `t` and an `s` meet; five more abbreviations), with the tables of `tests/test_changes_0_17_0.py` (`test/changes-0.17.0.test.js`) | all equal |
 | the changes of 0.17.1 in the table (the names of cells in `-sit`; the loanwords with `s` for `z`, with the 155 words of `evaluation/misspellings-2026-12/sz.tsv`; a root, a stem and a name before a particle or a verb made with `-la-`), with the tables of `tests/test_changes_0_17_1.py` (`test/changes-0.17.1.test.js`) | all equal |
 | the changes of 0.18.0 for text (the terms in `-oz` and `-oza` with `s`, with the 97 words of `evaluation/misspellings-2026-12/oz.tsv`; `aytingki` in `stems`; the single English words that `skipEnglish` keeps, with the 100 sentences of `evaluation/english-2026-12/`; codes, units and names with `Ц`), with the tables of `tests/test_changes_0_18_0.py`, `tests/english_samples.py` and `tests/code_samples.py` (`test/changes-0.18.0.test.js`) | all equal |
+| the changes of 0.19.0 for text (what stays in Latin; the units after a number; a word in `-ni` in `stems`, on the 14,688 forms of 204 words; the six known limits that are no more), with the tables of `tests/test_changes_0_19_0.py`, `tests/kept_samples.py` and `tests/limit_samples.py` (`test/changes-0.19.0.test.js`) | all equal |
 | `mend` and `mendDetailed` (0.18.0) on 2,318 texts, damaged, whole and made at random (`tests/mend_samples.py`, `evaluation/mend-2026-12/`), each with and without `lines` and `words`; and the closed lists of the rules (`test/mend.test.js`) | all equal |
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |

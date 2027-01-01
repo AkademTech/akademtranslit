@@ -1704,7 +1704,7 @@ _UNIT_RE = {
     script: re.compile("(" + _any_of(units) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
     for script, units in _UNITS.items()
 }
-_UNIT_BEGINNINGS = {script: frozenset(unit[:2] for unit in units) for script, units in _UNITS.items()}
+UNIT_BEGINNINGS = {script: frozenset(unit[:2] for unit in units) for script, units in _UNITS.items()}
 # A number and what may stand between it and the unit: a space, a word for a
 # large number (100 ming kVt), a unit that this one divides or multiplies
 # (200 g/kVt).
@@ -1890,7 +1890,7 @@ def unit_of_measurement(word: str, source: str, target: str, text: str, start: i
     number (``100 ming kVt``) or a unit before ``/`` or ``·`` (``200 g/kVt``).
     A mark before the suffix is dropped in Cyrillic and stays in Latin.
     """
-    if word[:2] not in _UNIT_BEGINNINGS[source] or (source == CYRILLIC) == (target == CYRILLIC):
+    if word[:2] not in UNIT_BEGINNINGS[source] or (source == CYRILLIC) == (target == CYRILLIC):
         return None
     m = _UNIT_RE[source].fullmatch(word)
     if m is None:

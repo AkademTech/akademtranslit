@@ -49,6 +49,7 @@ from .rules import (
     PLAIN_WORD,
     SH_CH_WORD,
     STEM_ENDINGS,
+    UNIT_BEGINNINGS,
     E_PREFIX_TO_CYRILLIC,
     E_PREFIX_TO_LATIN,
     _REACH,
@@ -953,10 +954,12 @@ def _convert_text(
             if suffix and not _foreign(suffix, script):
                 suffix = map_word(suffix, transforms[script])
             return kept + suffix, False
-        # 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0).
-        unit = unit_of_measurement(word, script, target, match.string, match.start(), before)
-        if unit is not None:
-            return unit[0] + (map_word(unit[1], transforms[script]) if unit[1] else ""), False
+        # 50 Hz and 50 Гц: a unit of the table, after a number (0.19.0). Most
+        # words do not begin as a unit does.
+        if word[:2] in UNIT_BEGINNINGS[script]:
+            unit = unit_of_measurement(word, script, target, match.string, match.start(), before)
+            if unit is not None:
+                return unit[0] + (map_word(unit[1], transforms[script]) if unit[1] else ""), False
         # YTT, and YTTlar: the table has the abbreviation, the suffix is
         # converted (0.16.0). DXX may be a numeral: DXX yil.
         listed = None if numeral else uzbek_abbreviation(word, script, target)

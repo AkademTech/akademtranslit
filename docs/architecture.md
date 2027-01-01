@@ -691,9 +691,18 @@ the text after it, before the rule of `e-ilova`.
 
 `rules.unit_of_measurement`, which `_word` asks next, writes `tables.UNITS` after a number
 (`rules.after_number`: at most `rules._REACH` characters of the text before it, also from
-the piece before a protected span), between the two scripts only. `protect._is_unit` asks
+the piece before a protected span), between the two scripts only. `_word` calls it only
+for a word that begins as a unit does (`rules.UNIT_BEGINNINGS`). `protect._is_unit` asks
 the same of a token, so that `5 kVt` and `50Hz` are no spans, and `kVt` alone is one.
 `normalize` reads neither list: the search keys are as they were, `50 gs` for `50 Гц`.
+
+Six known limits were lifted in 0.19.0, each where its rule is. `_roman_numerals` links a
+series to a last word that `roman_numeral_suffix` reads; the word itself is converted as
+before. `numeral_abbreviation` has `MIX` and `DIV` beside `DXX` and `MXX`, and the words that
+make them numerals in both scripts. `technical_abbreviation` has the names of
+`TECHNICAL_NAMES` in capitals. `_proper_names` drops the marks between a name and its suffix.
+`protect._UZBEK_ABBREVIATION_RE` takes more small letters before `DU`. `_latin_date` asks
+`_YEARS_COUNTED_RE` about the text after the number.
 
 ## Normalization
 
@@ -1196,7 +1205,11 @@ run and no install is needed.
   `evaluation/misspellings-2026-12/sz.tsv`; `linear` with a clock of its own; a long
   word of `ц`; `STEM_ENDINGS`, and the borders of words that were left in 0.17.0);
   `test_changes_0_18_0.py` (0.18.0: the terms in `-oz` and `-oza` with `s`, on the 97 words
-  of `evaluation/misspellings-2026-12/oz.tsv`).
+  of `evaluation/misspellings-2026-12/oz.tsv`); `test_changes_0_19_0.py` (0.19.0: what
+  stays in Latin and the units, on `kept_samples.py`; a word in `-ni` in `stems`; the
+  known limits that are no more, on `limit_samples.py`).
+- The documentation: `test_readme.py` (the examples of the README and of every page of
+  `docs/`, their console blocks and their links; each row of the table of `limits.md`).
 - Mending: `test_mend.py` (`mend` and `mend_detailed` on `mend_samples.py` and on
   `evaluation/mend-2026-12/`: what is mended, what stays, that a mended text does not
   change again, and that no letter is lost in texts made at random).

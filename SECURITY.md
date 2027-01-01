@@ -5,6 +5,11 @@
 Fixes are released for the latest release only (the newest version on PyPI);
 older versions are not patched — upgrade to the latest release.
 
+| Version | Supported |
+| --- | --- |
+| 0.19.x | yes |
+| 0.18.x and older | no |
+
 ## Reporting a vulnerability
 
 Please report privately, not in a public issue:

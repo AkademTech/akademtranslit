@@ -288,6 +288,8 @@ the whole data, from which the table was made:
 | 0.17.1 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,696 / 105,832 (98.93 %) | 99.921 % |
 | 0.18.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
 | 0.18.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,696 / 105,832 (98.93 %) | 99.921 % |
+| 0.19.0, `lexicon=False` | 105,462 / 105,832 (99.65 %) | 99.744 % | 101,368 / 105,832 (95.78 %) | 98.668 % |
+| 0.19.0 | 105,462 / 105,832 (99.65 %) | 99.744 % | 104,696 / 105,832 (98.93 %) | 99.921 % |
 
 Every release is in this table or here: the numbers of 0.6.0 to 0.9.0 are
 those of 0.5.0, in this table and in the next one (0.9.0 was measured), and
@@ -363,6 +365,8 @@ the table does to words it has not seen:
 | 0.17.1, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 | 0.18.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
 | 0.18.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
+| 0.19.0, `lexicon=False` | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,609 / 21,518 (95.78 %) | 99.033 % |
+| 0.19.0, a table without them | 21,452 / 21,518 (99.69 %) | 99.956 % | 20,981 / 21,518 (97.50 %) | 99.301 % |
 
 The loanwords of 0.14.0 are in that table too, and they were chosen by looking at
 the errors on all of this data, so the rows from 0.14.0 on say less about words that

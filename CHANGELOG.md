@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.19.0 — 2027-01-02
+
+`email`, `ID`, `IP` and `QR` stay in Latin in Cyrillic text: `QR kod` → `QR код`. A unit of
+measurement after a number is written by a table, in both directions: `50 Hz` ↔ `50 Гц`, `5 kVt`
+↔ `5 кВт`. `stems` finds `qoʻshni` for `qoʻshningiz`. Six known limits are lifted, and the others
+are in one table with an example each. The README is a short page now; the rest of it is in
+`docs/`.
+
+**The rules of `convert` change:** `RULES_VERSION` is `uz-2026-alphabet+project-2027.01`. By
+default only this changes: from Latin to Cyrillic, the words, units and limits below; from
+Cyrillic to Latin, the units and a number of years before `йиллик` or `йил аввал`. The key of
+`normalize` does not change.
+
+### Added
+
+- **`email`, `e-mail` and the abbreviations `ID IP QR HR AI EU USA` stay in Latin** in Cyrillic
+  text. They came out as `эмаил`, `ИД` and `ҚР`. The suffix and the word after a hyphen are
+  converted: `IDsi` → `IDси`, `QR-kodni` → `QR-кодни`, `emailga` → `emailга`. The abbreviations are
+  read in capitals only. `SMS`, `PIN`, `SIM`, `VIP`, `IT`, `PR` and `TV` are converted as before, and
+  so are words that only begin so: `QRIM`, `AIDA`, `IPLAR`, and `AI-95`, the petrol.
+- **23 units of measurement after a number,** in both directions, with a suffix too: `Hz kHz MHz
+  GHz`, `Vt kVt MVt GVt`, `kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ`, `kN`.
+  `50 Hz` was `50 Ҳз`, `50 Гц` was `50 Gs`, and `5 kVt` stayed in Latin. The number may have `ming`
+  or `mlrd` after it (`2,5 mlrd kVt`), or another unit and `/` or `·` (`200 g/kVt·soat`). Without a
+  number `kVt` stays.
+- `altmetrika` and its family are written with `ь`: `альтметрика`.
+- **`stems` and `is_form` read `-ng` and `-ngiz` after a word in `-ni`:** `qoʻshningiz` and
+  `qoʻshningga` are forms of `qoʻshni`. The letters `ning` were always read as the genitive. Of
+  14,688 forms of 204 words all give their word back, 99.59 % in 0.18.0. Where the letters may be
+  the genitive of another word of your list, that word is given, as before.
+
+### Changed
+
+- **Six known limits are no more:**
+  - the last numeral of a series may have a suffix: `I–IIIda` → `I–IIIда` (was `И–IIIда`);
+  - `MIX` (a nail) and `DIV` (a giant) in capitals are words, `МИХ` and `ДИВ`, and numerals only
+    before `yil` and its like or in a series;
+  - an Uzbek abbreviation may have any number of small letters before `DU`: `TermizDU` →
+    `ТермизДУ` (it stayed);
+  - the names that stay in Latin do so in capitals too: `GOOGLE` (was `ГООГЛЕ`), `WI-FI`;
+  - a mark between a name of the table and its suffix is dropped: `Botsvanaʼga` → `Ботсванага`
+    (was `Боцванаъга`);
+  - a number of 1000 to 2099 is a count before `йиллик`, `йиллиги` and `йил аввал`, `олдин`,
+    `илгари`, `муқаддам` or `бурун`, and keeps its space: `1000 йиллик` → `1000 yillik` (was
+    `1000-yillik`).
+- **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
+  its end says where each one went. `docs/limits.md` has every known limit with an example, and the
+  tests convert each. The wheel is as before, without `docs/`; the sdist has them.
+
+### Golden
+
+- **Golden diff 0.18.0 → 0.19.0, of 1441 inputs: 3, in Cyrillic only.** `c1193` is `MIX`; `c1381` has
+  `QR`, `IP` and `ID`; `c1405` has `WI-FI`. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
+
 ## 0.18.0 — 2026-12-31
 
 `mend` puts a text copied from a PDF together again, before it is converted: `bo ‘yicha` →
