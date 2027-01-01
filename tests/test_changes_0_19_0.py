@@ -6,9 +6,12 @@ A. ``email``, ``e-mail`` and the abbreviations ``ID IP QR HR AI EU USA`` stay
    ``50 Hz`` 50 Гц, ``5 kVt`` 5 кВт. ``altmetrika`` is альтметрика.
 B. ``stems`` and ``is_form`` read ``-ng`` and ``-ngiz`` after a word that ends in
    ``-ni``: ``qoʻshningiz`` is a form of ``qoʻshni``.
+D. Known limits that are no more: ``I–IIIda`` I–IIIда, ``MIX`` МИХ,
+   ``TermizDU`` ТермизДУ, ``GOOGLE``, ``Botsvanaʼga`` Ботсванага, and
+   ``1000 йиллик`` 1000 yillik, a number of years.
 
 ``js/test/changes-0.19.0.test.js`` has the same for the JavaScript port;
-``tests/kept_samples.py`` has the texts.
+``tests/kept_samples.py`` and ``tests/limit_samples.py`` have the texts.
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ import pytest
 
 import form_samples
 import kept_samples
+import limit_samples
 from akademtranslit import (
     CYRILLIC,
     LATIN_1995,
@@ -160,3 +164,45 @@ def test_a_word_in_ni_before_ng():
     assert stems("trening", {"trening", "treni"}) == ["trening"]
     assert stems("NIngiz", {"ni"}) == ["ni"]  # an abbreviation of two letters
     linear(lambda n: ("qoʻsh" + "ning" * n)[:n], lambda text: stems(text, words), 20_000)
+
+
+# --- D: known limits that are no more --------------------------------------------------------------
+
+
+@pytest.mark.parametrize("latin, cyrillic", limit_samples.TO_CYRILLIC)
+def test_limits_to_cyrillic(latin, cyrillic):
+    assert to_cyrillic(latin) == convert(latin, LATIN_1995, CYRILLIC) == cyrillic
+    assert "".join(word.result for word in convert_detailed(latin, target=CYRILLIC)) == cyrillic
+    assert to_cyrillic(cyrillic) == cyrillic
+
+
+@pytest.mark.parametrize("cyrillic, latin_1995, latin_2026", limit_samples.TO_LATIN)
+def test_limits_to_latin(cyrillic, latin_1995, latin_2026):
+    assert to_latin(cyrillic, LATIN_1995) == latin_1995
+    assert to_latin(cyrillic) == latin_2026
+    # Back to Cyrillic, both a date and a number of years have a space.
+    assert to_cyrillic(latin_1995) == to_cyrillic(latin_2026) == cyrillic
+    # Without dates the separator is the author's.
+    assert to_latin(cyrillic, dates=False) == latin_2026.replace("-", " ")
+
+
+def test_the_rules_of_the_limits():
+    assert rules.technical_abbreviation("GOOGLEDA", LATIN_1995) == ("GOOGLE", "DA")
+    assert rules.technical_abbreviation("GOOGLEX", LATIN_1995) is None
+    assert rules.technical_abbreviation("FI", LATIN_1995, "WI-FI", 5) == ("FI", "")
+    assert rules.technical_abbreviation("FI", LATIN_1995, "Wi-FI", 5) is None
+    assert rules.numeral_abbreviation("MIX") and not rules.numeral_abbreviation("MIX", "Yillar")
+    assert rules.is_roman_numeral("MIX") and not rules.numeral_abbreviation("MXI")
+    assert to_cyrillic("DXX йил, DXX") == "DXX йил, ДХХ"  # ДХХ йил until 0.19.0
+    assert segments("TermizDUda, 5 kVt") == [("TermizDUda, 5 kVt", None)]
+    # Only a name of the table loses the mark: Toshkentʼga keeps it.
+    assert to_cyrillic("Botsvanaʼga", lexicon=False) == "Боцванаъга"
+
+
+@pytest.mark.parametrize("piece", ["I–", "I va ", "V, ", "IIda–", "TermizDU", "Botsvana'", "GOOGLE", "WI-"])
+def test_limits_in_linear_time(piece):
+    linear(lambda n: (piece * n)[:n], to_cyrillic, 20_000)
+
+
+def test_a_number_of_years_in_linear_time():
+    linear(lambda n: ("2000 йил аввал " * n)[:n], to_latin, 20_000)

@@ -76,7 +76,7 @@ Only the text outside [protected spans](protecting.md) is counted.
 `detect_script` still names one orthography for the whole text (see the next
 section).
 
-**Known limitations.** A short text has little to go on. In `Toshkent Gödel`
+**[Known limitation](limits.md#known-limitations).** A short text has little to go on. In `Toshkent Gödel`
 the one 2026 word outweighs the one word with `sh`, so `Toshkent` is read as
 2026 and `to_cyrillic` gives `Тосҳкент Гўдел`. And a word that shows nothing
 is read as the text around it: `Ishoq` alone is 1995 and gives `Ишоқ`, while

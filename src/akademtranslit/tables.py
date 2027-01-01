@@ -372,11 +372,12 @@ TECHNICAL_ABBREVIATIONS = (
     "BYD",
 )
 
-#: The names that conversion keeps as they are (0.12.0), in this spelling only
-#: (not ``google`` or ``GOOGLE``), alone or before an Uzbek suffix, which is
-#: converted: ``Googleda`` -> ``Googleда``. Letter by letter they come out as
-#: ``Гоогле`` and ``Wi-Фи``. The list is closed: a name whose Cyrillic form is
-#: in wide use is not in it (``Telegram`` -> ``Телеграм``, ``Instagram``).
+#: The names that conversion keeps as they are (0.12.0), in this spelling or,
+#: since 0.19.0, all in capitals (``GOOGLE``, not ``google``), alone or before
+#: an Uzbek suffix, which is converted: ``Googleda`` -> ``Googleда``. Letter by
+#: letter they come out as ``Гоогле`` and ``Wi-Фи``. The list is closed: a name
+#: whose Cyrillic form is in wide use is not in it (``Telegram`` ->
+#: ``Телеграм``, ``Instagram``).
 TECHNICAL_NAMES = (
     "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
     "Bing",

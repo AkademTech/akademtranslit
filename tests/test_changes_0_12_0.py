@@ -137,8 +137,9 @@ NAMES_AND_PARTS = [
     ("WiFining, GitHubga, LinkedInda", "WiFiнинг, GitHubга, LinkedInда"),
     ("Googleda, Google’ning, Google-disk", "Googleда, Googleʼнинг, Google-диск"),
     ("Zoomlardagi, Skypeni", "Zoomлардаги, Skypeни"),
-    # Another spelling, and another word that begins with the name.
-    ("google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, ГООГЛЕ, wi-фи, WI-ФИ, Фи, Фи-фи"),
+    # Another spelling (all in capitals it is the name since 0.19.0), and
+    # another word that begins with the name.
+    ("google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, GOOGLE, wi-фи, WI-FI, Фи, Фи-фи"),
     ("Bingo, Zoomer, Applet, Adobes", "Бинго, Зоомер, Апплет, Адобес"),
     ("Telegram, Instagram, Telegramda", "Телеграм, Инстаграм, Телеграмда"),
     # After / or a hyphen: up to four capitals, and two to four before a suffix.

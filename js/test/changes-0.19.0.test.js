@@ -1,11 +1,14 @@
 // Changes in 0.19.0. The same as tests/test_changes_0_19_0.py, whose head
-// describes the changes; the texts of tests/kept_samples.py are in the tables
-// fixture, which changes-0.18.0.test.js reads (segments and convertDetailed of
-// each, to the three orthographies).
+// describes the changes; the texts of tests/kept_samples.py and of
+// tests/limit_samples.py are in the tables fixture, which
+// changes-0.18.0.test.js reads (segments and convertDetailed of each, to the
+// three orthographies).
 //
 // A. email, e-mail, ID IP QR HR AI EU USA stay in Latin; units after a number:
 //    50 Hz 50 Гц; altmetrika альтметрика.
 // B. stems() and isForm(): qoʻshningiz is a form of qoʻshni.
+// D. Known limits that are no more: I–IIIda, MIX, TermizDU, GOOGLE,
+//    Botsvanaʼga, 1000 йиллик.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -25,7 +28,7 @@ import {
 } from "../src/index.js";
 import { isForm, stems } from "../src/forms.js";
 import { lexicon } from "../src/lexicon.js";
-import { technicalAbbreviation, unitOfMeasurement } from "../src/rules.js";
+import { numeralAbbreviation, technicalAbbreviation, unitOfMeasurement } from "../src/rules.js";
 import { KEPT_ABBREVIATIONS, KEPT_WORDS, TECHNICAL_ABBREVIATIONS, UNITS } from "../src/tables.js";
 import { linear, readFixture } from "./support.js";
 
@@ -153,6 +156,43 @@ test("B: a word in -ni before -ng", () => {
   assert.deepEqual(stems("qoʻshning", new Set(["qoʻshning", "qoʻshni"])), ["qoʻshning"]);
   assert.deepEqual(stems("qoʻshningiz", new Set(["qoʻshningiz", "qoʻshni"])), ["qoʻshningiz", "qoʻshni"]);
   assert.deepEqual(stems("NIngiz", new Set(["ni"])), ["ni"]);
+});
+
+test("D: known limits that are no more", async () => {
+  const toLatin1995 = (text) => convert(text, "auto", LATIN_1995);
+  for (const [latin, cyrillic] of [
+    ["I–IIIda, I va IIda, I, IIda", "I–IIIда, I ва IIда, I, IIда"],
+    ["I–Vda, V harfi, V va X harflari", "И–Вда, В ҳарфи, В ва Х ҳарфлари"],
+    ["TEMIR MIX, MIX va DIV", "ТЕМИР МИХ, МИХ ва ДИВ"],
+    ["MIX yil, DIV bob, MVIII–MIX", "MIX йил, DIV боб, MVIII–MIX"],
+    ["TermizDU, QarshiDUda, AndijonDU", "ТермизДУ, ҚаршиДУда, АндижонДУ"],
+    ["AndijonDTU, ToshKent, StackedUp, ToshDU'ga", "AndijonDTU, ToshKent, StackedUp, ToshDU'ga"],
+    ["GOOGLE, GOOGLEDA, GOOGLEda", "GOOGLE, GOOGLEДА, GOOGLEда"],
+    ["WI-FI VA WI-FIDA, GITHUBDAN", "WI-FI ВА WI-FIДА, GITHUBДАН"],
+    ["google, BINGO, ZOOMER, TELEGRAM", "гоогле, БИНГО, ЗООМЕР, ТЕЛЕГРАМ"],
+    ["Botsvanaʼga, Botsvana'da, BOTSVANAʼGA", "Ботсванага, Ботсванада, БОТСВАНАГА"],
+    ["Marselʼga, San-Tome va Prinsipiʼda", "Марселга, Сан-Томе ва Принсипида"],
+    ["Toshkentʼga, Botsvanaʼxx", "Тошкентъга, Боцванаъхх"],
+  ]) {
+    assert.equal(toCyrillic(latin, { lexicon }), cyrillic);
+    assert.equal(toCyrillic(cyrillic, { lexicon }), cyrillic);
+  }
+  for (const [cyrillic, latin] of [
+    ["1000 йиллик тарих, 2000 йиллиги", "1000 yillik tarix, 2000 yilligi"],
+    ["2000 йил аввал, 1500\u00a0йил олдин", "2000 yil avval, 1500\u00a0yil oldin"],
+    ["2000 ЙИЛ МУҚАДДАМ, 1000 йил илгари.", "2000 YIL MUQADDAM, 1000 yil ilgari."],
+    ["2024 йил аввалида, 2000 йил давомида", "2024-yil avvalida, 2000-yil davomida"],
+  ]) {
+    assert.equal(toLatin1995(cyrillic), latin);
+    assert.equal(toCyrillic(latin), cyrillic);
+  }
+  assert.deepEqual(technicalAbbreviation("GOOGLEDA", LATIN_1995), ["GOOGLE", "DA"]);
+  assert.equal(technicalAbbreviation("FI", LATIN_1995, "Wi-FI", 5), null);
+  assert.equal(numeralAbbreviation("MIX"), true);
+  assert.equal(numeralAbbreviation("MIX", "йил"), false);
+  for (const piece of ["I–", "I va ", "IIda–", "Botsvana'", "GOOGLE"]) {
+    await linear((n) => piece.repeat(Math.ceil(n / piece.length)).slice(0, n), (text) => toCyrillic(text, { lexicon }), 20_000);
+  }
 });
 
 test("A: in linear time", async () => {

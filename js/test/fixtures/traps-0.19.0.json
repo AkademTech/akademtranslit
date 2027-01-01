@@ -117035,7 +117035,7 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "bu pdfga pdfga pdfga rdfga tsp ipning githubga githubda linkedinlar google googleda iiida xxining xxining iiida sshning ssh",
-    "to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "sort_key_cyrillic": [
@@ -117413,10 +117413,10 @@
     "convert_from_cyrillic_to_cyrillic": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_cyrillic_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_from_cyrillic_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
-    "convert_from_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_from_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_from_latin_1995_to_latin_1995": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_latin_1995_to_latin_2026": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSH",
-    "convert_from_latin_2026_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_from_latin_2026_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_from_latin_2026_to_latin_1995": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_latin_2026_to_latin_2026": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "fold_cyrillic": "Bu PDF’ga PDF́ga PDFga DFga TP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
@@ -117751,7 +117751,7 @@
       "SSH"
      ]
     ],
-    "convert_fold_to_cyrillic": "Бу PDFʼга PDF́га PDFга РDFга TCP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_fold_to_cyrillic": "Бу PDFʼга PDF́га PDFга РDFга TCP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_fold_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TCP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_fold_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TCP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "russian_spans": [],
@@ -117796,7 +117796,7 @@
       "LinkedIn",
       "лар",
       " ",
-      "ГООГЛЕ",
+      "GOOGLE",
       " ",
       "Googledá",
       " ",
@@ -117929,7 +117929,7 @@
       "SSH"
      ]
     },
-    "convert_nodates_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_nodates_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_nodates_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_nodates_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "convert_name_to_cyrillic": "Бу ПДФЪга ПДФ́га PDFgа РDFга TСP/IPнинг GitHubга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда СШнинг ССҲ",
@@ -117937,13 +117937,13 @@
     "convert_name_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SŞning SSH",
     "hyphenate": "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "mend": "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
-    "convert_auto_to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_auto_to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_auto_to_latin_1995_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_auto_to_latin_2026_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
-    "convert_terms_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_tags_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_terms_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_tags_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "to_latin_tag_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
-    "to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "segments_protect_false": [
      [
       "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
@@ -117972,7 +117972,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_terms_ci_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "segments_terms_ci": [
      [
       "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга ",
@@ -118351,9 +118351,9 @@
       "TCP"
      ]
     ],
-    "to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_auto_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_auto_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "validate_cyrillic_lexicon_false": [
      [
       17,
@@ -118721,7 +118721,7 @@
      [
       71,
       77,
-      "ГООГЛЕ",
+      "GOOGLE",
       "certain",
       [],
       []
@@ -119016,7 +119016,7 @@
      [
       71,
       77,
-      "ГООГЛЕ",
+      "GOOGLE",
       "certain",
       [],
       []
@@ -119134,8 +119134,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_skip_english_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_skip_russian_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_skip_english_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_detailed_full_to_latin_1995": [
      [
       0,

@@ -110,6 +110,7 @@ import form_samples  # noqa: E402  tests/form_samples.py
 import golden  # noqa: E402  tools/golden.py: the golden fields, as the golden file has them
 import hyphenation_samples  # noqa: E402  tests/hyphenation_samples.py
 import kept_samples  # noqa: E402  tests/kept_samples.py
+import limit_samples  # noqa: E402  tests/limit_samples.py
 import mend_documents  # noqa: E402  tests/mend_documents.py
 import mend_samples  # noqa: E402  tests/mend_samples.py
 import name_samples  # noqa: E402  tests/name_samples.py
@@ -749,10 +750,10 @@ def tables() -> dict:
             "REASONS": jsonable(detailed.REASONS),
             "AMBIGUOUS_REASONS": jsonable(detailed.AMBIGUOUS_REASONS),
             "_OTHER_LETTERS": jsonable(detailed._OTHER_LETTERS),
-            # 0.18.0: the texts of tests/code_samples.py; 0.19.0: those of tests/kept_samples.py
+            # 0.18.0: the texts of tests/code_samples.py; 0.19.0: those of tests/kept_samples.py and limit_samples.py
             "texts": [
                 [text, target, jsonable(lib.segments(text)), [list(word) for word in jsonable(lib.convert_detailed(text, target=target))]]
-                for text in code_samples.texts() + kept_samples.texts()
+                for text in code_samples.texts() + kept_samples.texts() + limit_samples.texts()
                 for target in (lib.CYRILLIC, lib.LATIN_1995, lib.LATIN_2026)
             ],
         },

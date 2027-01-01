@@ -71,7 +71,8 @@ The kinds:
     ``2026yil``, ``100mg``), and an Uzbek abbreviation -- a capital, one to
     four lowercase letters and two or more capitals, then any lowercase
     letters of a suffix (``ToshDU``, ``SamDU``, ``ToshPTI``, ``ToshDUga``; but
-    ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens). Nor is an
+    ``ChatGPT``, ``PhD``, ``AkademID`` and ``ChatGPTda`` are tokens), or more
+    lowercase letters before ``DU`` (``TermizDU``; 0.19.0). Nor is an
     abbreviation of :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS`, alone
     or before lowercase letters (``QYoSV``, ``SNiPga``; 0.16.0), nor a unit of
     :data:`~akademtranslit.tables.UNITS` after a number, with a suffix too
@@ -695,7 +696,9 @@ _LETTER_RE = re.compile("[A-Za-z]")
 _LOWER_THEN_UPPER_RE = re.compile("[a-z][A-Z]")
 _H_OF_SH_CH_RE = re.compile("(?<=[SC])h")
 _NUMBER_WITH_SUFFIX_RE = re.compile("[0-9]+[a-z]+")
-_UZBEK_ABBREVIATION_RE = re.compile("[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*")
+# ToshDU, SamDU, ToshPTI; a longer name before DU, davlat universiteti (0.19.0):
+# TermizDU, QarshiDU.
+_UZBEK_ABBREVIATION_RE = re.compile("[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*|[A-Z][a-z]{5,}DU[a-z]*")
 # Those of the list with a small letter in them, QYoSV and SNiP (0.16.0).
 _LISTED_ABBREVIATION_RE = re.compile(
     "(?:" + "|".join(latin for latin, _ in UZBEK_ABBREVIATIONS if not latin.isupper()) + ")(?:" + _MARK + "*[a-z]+)?"

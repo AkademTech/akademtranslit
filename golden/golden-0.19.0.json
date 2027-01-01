@@ -131996,7 +131996,7 @@
    "convert_detailed_to_cyrillic": {
     "reasons": [],
     "results": [
-     "MIX"
+     "МИХ"
     ]
    },
    "convert_detailed_to_latin_1995": {
@@ -132011,22 +132011,22 @@
      "MIX"
     ]
    },
-   "convert_fold_to_cyrillic": "MIX",
+   "convert_fold_to_cyrillic": "МИХ",
    "convert_fold_to_latin_1995": "MIX",
    "convert_fold_to_latin_2026": "MIX",
    "convert_from_cyrillic_to_cyrillic": "MIX",
    "convert_from_cyrillic_to_latin_1995": "MIX",
    "convert_from_cyrillic_to_latin_2026": "MIX",
-   "convert_from_latin_1995_to_cyrillic": "MIX",
+   "convert_from_latin_1995_to_cyrillic": "МИХ",
    "convert_from_latin_1995_to_latin_1995": "MIX",
    "convert_from_latin_1995_to_latin_2026": "MIX",
-   "convert_from_latin_2026_to_cyrillic": "MIX",
+   "convert_from_latin_2026_to_cyrillic": "МИХ",
    "convert_from_latin_2026_to_latin_1995": "MIX",
    "convert_from_latin_2026_to_latin_2026": "MIX",
    "convert_name_to_cyrillic": "МИХ",
    "convert_name_to_latin_1995": "MIX",
    "convert_name_to_latin_2026": "MIX",
-   "convert_nodates_to_cyrillic": "MIX",
+   "convert_nodates_to_cyrillic": "МИХ",
    "convert_nodates_to_latin_1995": "MIX",
    "convert_nodates_to_latin_2026": "MIX",
    "cyrillic_language": "unknown",
@@ -132069,7 +132069,7 @@
     36
    ],
    "to_ascii": "MIX",
-   "to_cyrillic": "MIX",
+   "to_cyrillic": "МИХ",
    "to_latin_1995": "MIX",
    "to_latin_2026": "MIX",
    "validate_cyrillic": [],
@@ -173047,7 +173047,7 @@
      ", ",
      "WI",
      "-",
-     "ФИ"
+     "FI"
     ]
    },
    "convert_detailed_to_latin_1995": {
@@ -173118,22 +173118,22 @@
      "FI"
     ]
    },
-   "convert_fold_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-ФИ",
+   "convert_fold_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-FI",
    "convert_fold_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_fold_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_from_cyrillic_to_cyrillic": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_from_cyrillic_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_from_cyrillic_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
-   "convert_from_latin_1995_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-ФИ",
+   "convert_from_latin_1995_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-FI",
    "convert_from_latin_1995_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_from_latin_1995_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
-   "convert_from_latin_2026_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-ФИ",
+   "convert_from_latin_2026_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-FI",
    "convert_from_latin_2026_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_from_latin_2026_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_name_to_cyrillic": "Wi-Фи, Wi-Фида, WiFida, WI-ФИ",
    "convert_name_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_name_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
-   "convert_nodates_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-ФИ",
+   "convert_nodates_to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-FI",
    "convert_nodates_to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "convert_nodates_to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "cyrillic_language": "unknown",
@@ -173292,7 +173292,7 @@
     19
    ],
    "to_ascii": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
-   "to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-ФИ",
+   "to_cyrillic": "Wi-Fi, Wi-Fiда, WiFiда, WI-FI",
    "to_latin_1995": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "to_latin_2026": "Wi-Fi, Wi-Fida, WiFida, WI-FI",
    "validate_cyrillic": [],

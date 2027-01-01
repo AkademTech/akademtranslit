@@ -24,7 +24,7 @@ checks one text and lists the words that do not come back (see
 [Migrate an existing corpus to the 2026 alphabet](converting.md#migrate-an-existing-corpus-to-the-2026-alphabet)).
 Cyrillic → Latin → Cyrillic round-trips exactly over the native Uzbek letter
 inventory, with two gaps: `т` followed by `с` comes back as `ц` unless the `s`
-starts a suffix the `ts` rule knows (`ўтсўндиргич`, `тижоратсарой`; see
+starts a suffix the `ts` rule knows (`ўтсўндиргич` comes back as `ўцўндиргич`; see
 [Context-dependent rules](orthographies.md#context-dependent-rules)), and `ъ` after `ў` does not come back (`мўъжиза` →
 `moʻjiza` → `мўжиза`). Both are enforced by the test suite. That is with
 `lexicon=False`. With the [table of stems](table-of-stems.md), the default, a word whose stem is
@@ -124,6 +124,55 @@ likewise out of scope.
 What the letters of a text do not tell, and what the library does then.
 Each is a choice, not an accident; the tests hold the library to it.
 
+### Each limit with an example
+
+What `convert` gives with its defaults, `source="auto"` and the table of stems. The tests
+convert every row. 0.19.0 took six limits out of this list and out of the code: see
+[CHANGELOG.md](../CHANGELOG.md).
+
+| Text | To | Comes out as | Why, and what to do |
+| --- | --- | --- | --- |
+| `Toshkent Gödel` | Cyrillic | `Тосҳкент Гўдел` | one 2026 word in a short text makes all of it 2026, where `sh` is s and h: pass `source` |
+| `IgЕ` | latin_1995 | `IgYe` | the `Е` is a Cyrillic letter: pass `fold=True` |
+| `'bog'` | Cyrillic | `'бог'` | the last mark is read as the closing quote, though it may be `bogʻ`: type `ʻ` and the quote |
+| `stolovitsa` | Cyrillic | `столовитса` | a loanword that is not in the table, whose end looks like a suffix (столовица) |
+| `granitsiz` | Cyrillic | `границиз` | `-siz` after a word in `-it` (гранитсиз): `convert_detailed` marks it `ts-split` |
+| `oʻtsoʻndirgich` | Cyrillic | `ўцўндиргич` | a compound whose parts meet in `t` and `s` (ўтсўндиргич): marked `ts-split` |
+| `Olga, Igor` | Cyrillic | `Олга, Игор` | the Latin does not show the `ь` (Ольга, Игорь) |
+| `Belarusda` | Cyrillic | `Беларусьда` | an official name keeps its `ь` before a suffix; what the official spelling has there is an open question |
+| `Men orolida` | Cyrillic | `Мэн оролида` | the name of the island, also where `Men` is the pronoun |
+| `Toshkentʼga` | Cyrillic | `Тошкентъга` | a mark before the suffix of a name that is not in the table: take it out |
+| `yodli tuz` | Cyrillic | `ёдли туз` | `yod` is memory and iodine, one Latin word for two: read such a text by eye |
+| `LEP` | Cyrillic | `ЛЕП` | an abbreviation with a letter that the Latin does not show (ЛЭП) and that is not in the list |
+| `RTSLAR` | Cyrillic | `РЦЛАР` | an abbreviation and its suffix, both in capitals, are one word of six letters |
+| `АҚШда` | latin_1995 | `AQSHda` | one Cyrillic letter for `Sh`; the official spelling is `AQShda` |
+| `PDF-FAYL` | Cyrillic | `PDF-FAYL` | up to four capitals beside an abbreviation that stays in Latin stay too |
+| `PDF/A-2b` | Cyrillic | `PDF/A-2б` | one part beside the abbreviation stays, and no more: `Protect(terms=("PDF/A-2b",))` |
+| `IP YIGIRISH` | Cyrillic | `IP ЙИГИРИШ` | in capitals `IP` is the abbreviation, not *ip* (thread) |
+| `Quvvati, kVt` | Cyrillic | `Қуввати, kVt` | a unit of measurement is written in Cyrillic only after a number |
+| `ToshKent` | Cyrillic | `ToshKent` | a word typed with broken case looks like a token, `ChatGPT` |
+| `AndijonDTU` | Cyrillic | `AndijonDTU` | so does an abbreviation with five lowercase letters or more, except before `DU` |
+| `ToshDU'ga` | Cyrillic | `ToshDU'ga` | and one with a mark before its suffix; `ToshDUga` is `ТошДУга` |
+| `iPhoneni` | Cyrillic | `iPhoneni` | the suffix of a token that ends in a lowercase letter stays: `Protect(terms=("iPhone",))` gives `iPhoneни` |
+| `SH-200` | latin_2026 | `Ş-200` | a code or an abbreviation: marked `code-or-abbreviation`; `Protect(terms=...)` keeps it |
+| `ID-AB-0045` | Cyrillic | `ID-АБ-0045` | a code with no `SH` or `CH` is converted by its parts, and `ID` stays |
+| `Цой` | latin_1995 | `Soy` | a passport may have `Tsoy`: marked `name-with-ts` |
+| `2000 йил давомида` | latin_1995 | `2000-yil davomida` | for 2000 years, or in the year 2000; it is read as the year |
+| `5 майда` | latin_1995 | `5-mayda` | 5 May; `майда` is also *small* |
+| `Pyotr I.` | Cyrillic | `Пётр И.` | one letter before a full stop is an initial, at the end of a sentence too |
+| `Variant V` | Cyrillic | `Вариант V` | one letter after a word with a capital is a numeral, as in `Pyotr I` |
+| `Nikolay I, V harfi` | Cyrillic | `Николай И, В ҳарфи` | a ruler's numeral, a comma and a letter before `harf` are read as a series of letters |
+| `I – kirish, II – asosiy qism` | Cyrillic | `И – кириш, II – асосий қисм` | with no numeral after the dash one letter is a letter, as in `X – nomaʼlum` |
+| `I–Vda` | Cyrillic | `И–Вда` | one letter before a suffix is a letter, as in `Ida`, a name; `I–IVda` is right |
+| `Решение принято.` | latin_1995 | `Resheniye prinyato.` | Russian is converted as Uzbek: `skip_russian=True` |
+| `The` | Cyrillic | `Тҳе` | and so is English: `skip_english=True` |
+
+Two functions beside `convert` have a limit of their own: `hyphenate("mushaf")` reads `sh`
+as one letter ([Divide words into syllables](hyphenation.md)), and `apply_spelling` can take
+a word for another that the list has ([Suggest spellings](spelling.md#known-limitations)).
+
+### More about some of them
+
 - **A word in two scripts.** A word typed with letters of both alphabets --
   a Cyrillic `Е` (U+0415) in `IgE`, a Latin `e` in `Тошкeнт` -- has a
   Cyrillic letter, so it is read as Cyrillic: `IgЕ` gives `IgYe` in
@@ -174,21 +223,40 @@ Each is a choice, not an accident; the tests hold the library to it.
   is an open question. `Men oroli` with its suffixes is the name (`Men
   orolida` → `Мэн оролида`), even in a sentence that begins with the
   pronoun `Men` and goes on with `oroli...`.
-- **A name, then an apostrophe and a suffix.** After an abbreviation Cyrillic
-  drops the mark since 0.16.0 (`BMT'ga` → `БМТга`), but `Botsvanaʼga` is read by
-  the rules for now, as one word with the tutuq belgisi in it: `Боцванаъга` (a
-  name of the table is not found with a mark after it). Keep such a word as it
-  is written with `Protect(terms=...)`. After a technical abbreviation or name,
-  which stays in Latin (0.12.0), the mark stays: `PDF'ga` → `PDFʼга`.
+- **A name, then an apostrophe and a suffix.** Cyrillic drops the mark after an
+  abbreviation since 0.16.0 (`BMT'ga` → `БМТга`) and after a name of the table
+  since 0.19.0 (`Botsvanaʼga` → `Ботсванага`). After any other word it is the
+  tutuq belgisi, a letter of the word: `Toshkentʼga` → `Тошкентъга`. After a
+  technical abbreviation or name, which stays in Latin (0.12.0), the mark stays:
+  `PDF'ga` → `PDFʼга`.
 - **Abbreviations that are not in the list.** `RMK`, `BMT` and most others need no
-  list. One whose Cyrillic has a letter that the Latin does not show, `REV`
-  for `РЭВ`, is read by the rules (`РЕВ`) until it is in
+  list. One whose Cyrillic has a letter that the Latin does not show, `LEP`
+  for `ЛЭП`, is read by the rules (`ЛЕП`) until it is in
   `UZBEK_ABBREVIATIONS`. In a word of six capitals or more `TS` is `Ц`, also when
   it is an abbreviation with its suffix in capitals (`RTSLAR` → `РЦЛАР`).
 - **A part beside a technical abbreviation.** The rule sees capitals, not
   words: `PDF-FAYL` stays, though `FAYL` is Uzbek, and `PDF/A-2b` gives
-  `PDF/A-2б`, since it keeps one part and no more. `Google` and the other names
-  are read in their own spelling only: `GOOGLE` gives `ГООГЛЕ`.
+  `PDF/A-2б`, since it keeps one part and no more.
+- **Tokens.** Whether a word is a token is decided by its shape, not by a
+  dictionary. An Uzbek abbreviation with five or more lowercase letters is one,
+  `AndijonDTU`; before `DU`, *davlat universiteti*, it is not since 0.19.0
+  (`TermizDU` → `ТермизДУ`). So is an Uzbek word typed with broken case,
+  `ToshKent` or `tOSHKENT`. A token that ends in a lowercase letter, or in one
+  capital after a lowercase letter, keeps an Uzbek suffix after it unconverted, as
+  before 0.5.0: `iPhoneni`, `PhDga` (but `WiFi`, `GitHub` and `LinkedIn` do not,
+  since 0.12.0). Name the token as a term, `Protect(terms=("iPhone",))`, to have
+  the suffix converted: `iPhoneни`.
+- **`ts` before a suffix and in compounds.** A loanword off the list of the `ts`
+  rule whose tail looks like a suffix gets `т` + `с`: stolovitsa → столовитса
+  (столовица). oksitotsin, rifampitsin and the `-rubitsin` names had this problem
+  in 0.1.1 and are on the list since 0.2.0. A stem on the list also takes a native
+  ending: granitsiz (granite + `-siz`) → границиз, not гранитсиз. An Uzbek word
+  whose `t` + `s` boundary is not in the list keeps `ц`: compounds such as
+  oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич). `-simon` was one until 0.4.1 (otsimon
+  was оцимон), `-soz` and ketsaydi until 0.16.0, and `-saroy` and `-sanoat` until
+  0.17.0. The [table of stems](table-of-stems.md) has some compounds, such as
+  otsoqol (отсоқол), and with it pitsa and nitsa, which are wrong by the rules
+  either way, are right: пицца since 0.14.0 and Ницца since 0.15.0.
 - **`e-` and a hyphen.** `e-pochta` and `e-hukumat` give `е-почта` and
   `е-ҳукумат`: the prefix is the Cyrillic `е` with its hyphen, as official
   texts write it. This is on purpose.
@@ -229,11 +297,9 @@ Each is a choice, not an accident; the tests hold the library to it.
 - **Documents.** What `convert_document` does not convert, and the two places
   where a paragraph differs from `convert`, are listed in [documents.md](documents.md).
 
-Limits of one part of the library are where that part is described:
-[dates](orthographies.md#dates-and-month-names),
-[Roman numerals](orthographies.md#roman-numerals),
-[abbreviations, codes and units](protecting.md#known-limitations),
-[spelling suggestions](spelling.md#known-limitations).
+The rules behind the rows on dates, Roman numerals, codes and units are in
+[Dates and month names](orthographies.md#dates-and-month-names),
+[Roman numerals](orthographies.md#roman-numerals) and [Protecting](protecting.md).
 
 ## The 2026 spelling rules
 

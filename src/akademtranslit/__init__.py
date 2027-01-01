@@ -358,10 +358,13 @@ def _roman_numerals(piece: str, matches: list) -> set:
     В – тезлик). Each word is looked at a fixed number of times, so this is
     linear in the length of the piece.
 
-    ``DXX`` and ``MXX`` are abbreviations (0.16.0), and are numerals only
-    before a word such as yil (:func:`~akademtranslit.rules.numeral_abbreviation`)
-    or in a series with a numeral that is none (DXX yil, DXIX–DXX; DXX va MXX
-    xodimlari -> ДХХ ва МХХ ходимлари).
+    The last of a series may have a suffix (I–IIIda, I va IIda; 0.19.0).
+
+    ``DXX`` and ``MXX`` are abbreviations (0.16.0), ``MIX`` and ``DIV`` are
+    words (0.19.0). They are numerals only before a word such as yil
+    (:func:`~akademtranslit.rules.numeral_abbreviation`) or in a series with a
+    numeral that is none (DXX yil, DXIX–DXX; DXX va MXX xodimlari -> ДХХ ва
+    МХХ ходимлари).
     """
     count = len(matches)
 
@@ -385,29 +388,39 @@ def _roman_numerals(piece: str, matches: list) -> set:
     def member(i: int) -> bool:
         return _roman_series_member(matches[i].group(), after(i))
 
-    def linked(i: int):
-        """The index of the member that the member at ``i`` links to, or None."""
-        if i + 1 < count and between(i, i + 1) in _SERIES_LINKS and member(i + 1):
+    def linked(i: int, allowed):
+        """The index of the word that the member at ``i`` links to and that
+        ``allowed`` takes, or None."""
+        if i + 1 < count and between(i, i + 1) in _SERIES_LINKS and allowed(i + 1):
             return i + 1
         if (
             i + 2 < count
             and matches[i + 1].group().lower() in _SERIES_WORDS
             and between(i, i + 1) in _ONE_SPACE
             and between(i + 1, i + 2) in _ONE_SPACE
-            and member(i + 2)
+            and allowed(i + 2)
         ):
             return i + 2
         return None
+
+    def suffixed(i: int) -> bool:
+        return roman_numeral_suffix(matches[i].group()) is not None
 
     kept = set()
     i = 0
     while i < count:
         series = [i]
         if member(i):
-            link = linked(i)
+            link = linked(i, member)
             while link is not None:
                 series.append(link)
-                link = linked(link)
+                link = linked(link, member)
+            # I–IIIda: the word with the suffix is a numeral, and is read on
+            # its own; it makes the members before it numerals (0.19.0).
+            if linked(series[-1], suffixed) is not None:
+                kept.update(series)
+                i = series[-1] + 1
+                continue
         if len(series) == 1:
             if alone(i):
                 kept.add(i)
@@ -436,6 +449,9 @@ def _name_suffix(name: str, rest: str, capitals: bool, script: str) -> bool:
     return STEM_ENDINGS.fullmatch(lower, 1) is not None
 
 
+_ANY_MARK = "".join(APOSTROPHE_VARIANTS)
+
+
 def _proper_names(piece: str, matches: list, table, source_of) -> dict:
     """The words of ``piece`` (``matches``, in order) that are a name of
     ``table`` (:meth:`~akademtranslit.lexicon.Lexicon.name_forms`, 0.8.0):
@@ -452,7 +468,10 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
 
     A name that the table has in lowercase is found in any case, and one may
     lose its final ``ь`` before a suffix (``Marselga`` -> ``Марселга``;
-    :meth:`~akademtranslit.lexicon.Lexicon.name_before_suffix`; 0.15.0)."""
+    :meth:`~akademtranslit.lexicon.Lexicon.name_before_suffix`; 0.15.0).
+
+    Cyrillic writes no mark between a name and its suffix, as after an
+    abbreviation (``Botsvanaʼga`` -> ``Ботсванага``; 0.19.0)."""
     found: dict = {}
     count = len(matches)
     i = 0
@@ -474,8 +493,10 @@ def _proper_names(piece: str, matches: list, table, source_of) -> dict:
             if any(source_of(one) == CYRILLIC for one in group):
                 continue
             rest = group[-1][len(words[-1]):]
-            if rest and not _name_suffix(words[-1], rest, capitals, source_of(group[-1])):
+            suffix = rest.lstrip(_ANY_MARK)
+            if rest and not _name_suffix(words[-1], suffix, capitals, source_of(group[-1])):
                 continue
+            rest = suffix
             for k in range(size - 1):
                 found[i + k] = (apply_case(group[k], cyrillic[k]), "")
             last = table.name_before_suffix(cyrillic) if rest else cyrillic[-1]

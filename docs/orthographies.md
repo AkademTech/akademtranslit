@@ -157,21 +157,8 @@ run in order and the first that applies wins:
   keep `ц`;
 - otherwise `ц`: leykotsit → лейкоцит, protsent → процент.
 
-The known misses:
-
-- A loanword off that list whose tail looks like a suffix gets `т` + `с`:
-  stolovitsa → столовитса (столовица). oksitotsin, rifampitsin and the
-  `-rubitsin` names had this problem in 0.1.1 and are on the list since 0.2.0.
-- A stem on the list also takes a native ending: granitsiz (granite + `-siz`)
-  → границиз, not гранитсиз.
-- An Uzbek word whose `t` + `s` boundary is not in the list keeps `ц`:
-  compounds such as oʻtsoʻndirgich → ўцўндиргич (ўтсўндиргич) and
-  tijoratsaroy → тижорацарой (тижоратсарой). `-simon` was one until 0.4.1
-  (otsimon was оцимон), and `-soz` and ketsaydi until 0.16.0. The
-  [table of stems](table-of-stems.md) has some compounds, such as otsoqol (отсоқол).
-- pitsa and nitsa are wrong by the rules either way: питса and нитса now, пица
-  and ница before 0.1.1. The table of stems has them, пицца since 0.14.0
-  and Ницца since 0.15.0.
+What the rule gets wrong, such as stolovitsa → столовитса and granitsiz →
+границиз, is among the [known limitations](limits.md#known-limitations).
 
 ## Two spellings from the official dictionary
 
@@ -301,12 +288,14 @@ toCyrillic("V harfi"); // "В ҳарфи"
 toLatin("марганец, ненецлар"); // "marganes, neneslar"
 ```
 
-The known limits:
+What else the rule does:
 
-- A count of 1000 to 2099 years is read as a year: `2000 йил давомида` (for
-  2000 years) gives `2000-yil davomida`, and `2000 йиллик тарих` gives
-  `2000-yillik tarix`.
-- `5 майда` is read as 5 May, `5-mayda`; `майда` also means "small".
+- Some words say that a number of 1000 to 2099 is a count of years, and the space
+  stays (0.19.0): `-yillik` and `-yilligi` (`2000 йиллик тарих` → `2000 yillik
+  tarix`), and `avval`, `oldin`, `ilgari`, `muqaddam` or `burun` after `yil`
+  (`2000 йил аввал` → `2000 yil avval`). With any other word it is a year:
+  `2000 йил давомида`, for 2000 years, gives `2000-yil davomida`, a
+  [known limitation](limits.md#known-limitations), as is `5 майда`.
 - A word that only begins like a month name is not one: `3 марта` (three
   times), `5-мартаба`, `2-майдон` keep their separator.
 - From Cyrillic to Latin a year below 1000 keeps its space (`476 йил` →
@@ -402,26 +391,19 @@ and the members of two letters or more stay numerals:
 One letter followed by a full stop is an initial: `I. Boʻriyev` →
 `И. Бўриев`. From Cyrillic to Latin a numeral is already Latin and stays.
 
-The known limits:
+Since 0.19.0 two words in capitals that are numerals by their letters, `MIX` (a
+nail) and `DIV` (a giant), are words, and numerals only where `DXX` is one
+(`MIX yil`); and the last member of a series may have a suffix:
 
-- an Uzbek word in capitals that is also a
-  numeral stays Latin (`MIX`, `DIV`);
-- a numeral before a suffix is not a
-  member of a series, so one letter before it is read on its own,
-  `I–IIIda` → `И–IIIда` (`I–III boblarda` → `I–III бобларда` is right);
-- `Pyotr I.` and `Karl V.` at the end of
-  a sentence are read as initials, `Пётр И.`, `Карл В.`;
-- any capitalised
-  word before one letter makes it a numeral, the first word of a sentence
-  too, `Variant V` → `Вариант V`;
-- a ruler's numeral linked by a comma to a
-  letter before `harf` is read as a letter, `Nikolay I, V harfi` →
-  `Николай И, В ҳарфи`;
-- in a list numbered with a spaced dash one
-  letter is a letter, `I – kirish, II – asosiy qism` →
-  `И – кириш, II – асосий қисм`: with no numeral after the dash, one letter
-  cannot be told from a numeral, as in `X – nomaʼlum, V – tezlik` →
-  `Х – номаълум, В – тезлик`.
+```python
+>>> to_cyrillic("TEMIR MIX"), to_cyrillic("MIX yil"), to_cyrillic("I–IIIda, I va IIda")
+('ТЕМИР МИХ', 'MIX йил', 'I–IIIда, I ва IIда')
+
+```
+
+Where one letter is read wrong, `Pyotr I.` at the end of a sentence, `Variant V`,
+`Nikolay I, V harfi` and `I – kirish`, is among the
+[known limitations](limits.md#known-limitations).
 
 ## The two modifier marks
 

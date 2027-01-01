@@ -1366,10 +1366,11 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
     ``Lotin V harfi`` -> ``Лотин В ҳарфи``.
 
     One letter followed by a full stop is an initial: ``I. Boʻriyev`` ->
-    ``И. Бўриев``. Known limits: an Uzbek word in capitals that is also a
-    numeral stays Latin (``MIX``), ``Pyotr I.`` at the end of a sentence is
+    ``И. Бўриев``. Known limits: ``Pyotr I.`` at the end of a sentence is
     read as an initial, and any capitalised word before one letter counts,
-    the first of a sentence too (``Variant V`` -> ``Вариант V``).
+    the first of a sentence too (``Variant V`` -> ``Вариант V``). ``MIX`` and
+    ``DIV`` are numerals here, and words in a text (0.19.0;
+    :func:`numeral_abbreviation`).
 
     :func:`~akademtranslit.convert` also reads numerals in a series
     together: ``V–VI asrlar`` -> ``V–VI асрлар``, ``I, II va III boblar``
@@ -1381,7 +1382,9 @@ def is_roman_numeral(word: str, after: str = "", previous: str = "", following: 
     U+00A0 on each side (``I VA II JAHON`` -> ``I ВА II ЖАҲОН``); a member is
     a numeral of two letters or more, or one ``I``, ``V`` or ``X`` with no
     full stop after it, so a dash before another word links nothing
-    (``X – nomaʼlum`` -> ``Х – номаълум``). When one member of a series of
+    (``X – nomaʼlum`` -> ``Х – номаълум``). A numeral before a suffix
+    (:func:`roman_numeral_suffix`) may be the last member (``I–IIIda`` ->
+    ``I–IIIда``; 0.19.0). When one member of a series of
     two or more is a numeral on its own, every member is; when the word
     after the series begins with ``harf`` or ``tovush``, every member of one
     letter is a letter, even one that is a numeral on its own, and those of
@@ -1646,7 +1649,12 @@ _TECHNICAL_OR_UZBEK = ("ROM", "RAM")
 _NAME_RE = re.compile(
     "(" + _any_of(name for name in TECHNICAL_NAMES if name.isalpha()) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL
 )
+# The same names all in capitals, in a heading (0.19.0): GOOGLE, WI-FI.
+_CAPITALS_NAME_RE = re.compile(
+    "(" + _any_of(name.upper() for name in TECHNICAL_NAMES if name.isalpha()) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL
+)
 _NAME_ENDS = {name.partition("-")[2]: name.partition("-")[0] for name in TECHNICAL_NAMES if "-" in name}
+_NAME_ENDS.update({end.upper(): first.upper() for end, first in _NAME_ENDS.items()})
 _NAME_END_RE = re.compile("(" + _any_of(_NAME_ENDS) + ")(" + _APOS_CLASS + "*)(.*)", re.DOTALL)
 
 # A part in capitals beside an abbreviation (TCP/IP, PDF/A), of at most four
@@ -1752,7 +1760,8 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
 
     A name is in the spelling of the list, and its suffix is one that
     :data:`STEM_SUFFIXES` matches whole, in lowercase: ``Googleda`` ->
-    ``Googleда``, but ``Bingo`` -> ``Бинго``.
+    ``Googleда``, but ``Bingo`` -> ``Бинго``. Since 0.19.0 it may be all in
+    capitals, and its suffix too: ``GOOGLEDA`` -> ``GOOGLEДА``, ``WI-FI``.
 
     After an abbreviation of the list and ``/`` or a hyphen, a part of one to
     four Latin capitals (``A``-``Z``) stays too: ``TCP/IP``, ``PDF/A``,
@@ -1795,6 +1804,9 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
                 return _with_marks(kept, marks), suffix
             if suffix.isupper() and not kept.startswith(_TECHNICAL_OR_UZBEK) and _is_suffix(suffix, script):
                 return _with_marks(kept, marks), suffix
+        m = _CAPITALS_NAME_RE.fullmatch(word)
+        if m is not None:
+            return _name_and_suffix(m, script, capitals=True)
     else:
         m = _NAME_RE.fullmatch(word)
         if m is not None:
@@ -1808,7 +1820,7 @@ def technical_abbreviation(word: str, script: str, text: str = "", end: int = 0,
     left = (before + text[max(start - _REACH, 0):start])[-_REACH:]
     m = _NAME_END_RE.fullmatch(word)
     if m is not None and _AFTER_NAME_RE[m.group(1)].search(left) is not None:
-        return _name_and_suffix(m, script)
+        return _name_and_suffix(m, script, capitals=m.group(1).isupper())
     whole = _PART_RE.fullmatch(word) is not None
     m = None if whole else _PART_WITH_SUFFIX_RE.fullmatch(word)
     if not (whole or m is not None) or _AFTER_TECHNICAL_RE.search(left) is None:
@@ -1901,11 +1913,12 @@ def after_number(text: str, start: int, before: str = "") -> bool:
     return _AFTER_NUMBER_RE.search((before + text[max(start - _REACH, 0):start])[-_REACH:]) is not None
 
 
-def _name_and_suffix(m, script: str):
+def _name_and_suffix(m, script: str, capitals: bool = False):
     """``(kept, suffix)`` of a match of a name, the marks after it and the
-    rest of the word, or ``None`` if the rest is no suffix in lowercase."""
+    rest of the word, or ``None`` if the rest is no suffix in lowercase or,
+    with ``capitals``, in capitals."""
     kept, marks, suffix = m.groups()
-    if suffix and not (suffix.islower() and _is_suffix(suffix, script)):
+    if suffix and not ((suffix.islower() or (capitals and suffix.isupper())) and _is_suffix(suffix, script)):
         return None
     return _with_marks(kept, marks), suffix
 
@@ -1944,15 +1957,19 @@ _UZBEK_RE = {
 _NUMERAL_ABBREVIATIONS = frozenset(
     form for script in (LATIN_1995, LATIN_2026) for form in _UZBEK[script] if _ROMAN_NUMERAL_RE.fullmatch(form)
 )
-_ROMAN_YEARS = ("yil", "asr", "bob", "jild", "tom")
+# Two words in capitals that are 1009 and 504 by their letters (0.19.0): mix, a
+# nail, and div, a giant.
+_NUMERAL_ABBREVIATIONS |= {"MIX", "DIV"}
+_ROMAN_YEARS = ("yil", "asr", "bob", "jild", "tom", "йил", "аср", "боб", "жилд", "том")
 
 
 def numeral_abbreviation(word: str, following: str = "") -> bool:
     """True if ``word``, a Roman numeral by its letters, is an abbreviation of
-    :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS` (``DXX``, ``MXX``) and
-    ``following``, the word after it, does not say that it is a number: that
-    word does not begin, in any case, with ``yil``, ``asr``, ``bob``, ``jild``
-    or ``tom`` (``DXX yil``; 0.16.0)."""
+    :data:`~akademtranslit.tables.UZBEK_ABBREVIATIONS` (``DXX``, ``MXX``) or
+    the word ``MIX`` or ``DIV`` (0.19.0), and ``following``, the word after
+    it, does not say that it is a number: that word does not begin, in any
+    case, with ``yil``, ``asr``, ``bob``, ``jild`` or ``tom`` (``DXX yil``;
+    0.16.0), in Cyrillic too (``DXX йил``; 0.19.0)."""
     return word in _NUMERAL_ABBREVIATIONS and not following.lower().startswith(_ROMAN_YEARS)
 
 
@@ -2170,6 +2187,13 @@ _LATIN_MONTH_RE = re.compile(
     "i?(?:ning|ni|ga|da|dan|dagi|gacha|gaça)?"
 )
 
+# What makes a number before yil a count of years (0.19.0), in lowercase: 1000
+# yillik, 2000 yil avval. The same in both Latin alphabets; yil avvalida is a date.
+_YEARS_COUNTED_RE = re.compile(
+    "yilli[kg]|yil[ \N{NO-BREAK SPACE}](?:avval|oldin|ilgari|muqaddam|burun)(?![^\\W_]|" + _APOS_CLASS + ")"
+)
+_YEARS_COUNTED_REACH = 16  # more than the longest of them and the character after it
+
 
 def dates(text: str, target: str, crossed=None) -> str:
     """``text``, converted to ``target``, with the separator after the number
@@ -2204,8 +2228,14 @@ def dates(text: str, target: str, crossed=None) -> str:
 
     A month name is one of the twelve, with ``ь``, the possessive ``-i`` and
     a case ending (``нинг ни га да дан даги гача``), each if it is there; the
-    word is compared in lowercase. Known limit: ``2000 йил давомида`` (for 2000
-    years) is read as a year and becomes ``2000-yil davomida``.
+    word is compared in lowercase.
+
+    Some words say that a number of 1000 to 2099 is a count of years, and the
+    space stays (0.19.0): ``-yillik`` and ``-yilligi`` (``1000 йиллик тарих``
+    -> ``1000 yillik tarix``), and ``avval``, ``oldin``, ``ilgari``,
+    ``muqaddam`` and ``burun`` after ``yil`` (``2000 йил аввал`` -> ``2000 yil
+    avval``, 2000 years ago). Known limit: ``2000 йил давомида``, for 2000 years
+    or in the year 2000, is read as the year: ``2000-yil davomida``.
     """
     if target == CYRILLIC:
         number, date = _NUMBER_HYPHEN_RE, _cyrillic_date
@@ -2236,6 +2266,9 @@ def _cyrillic_date(match) -> str:
 def _latin_date(match) -> str:
     number, word = match.group(1), _word_after(match)
     year = len(number) == 4 and 1000 <= int(number) <= 2099 and word.startswith("yil")
+    if year:
+        start = match.end()
+        year = _YEARS_COUNTED_RE.match(match.string[start:start + _YEARS_COUNTED_REACH].lower()) is None
     day = number in _DAYS and _LATIN_MONTH_RE.fullmatch(word) is not None
     if not (year or day):
         return match.group()

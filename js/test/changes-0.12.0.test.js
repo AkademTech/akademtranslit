@@ -149,7 +149,8 @@ const NAMES_AND_PARTS = [
   ["WiFining, GitHubga, LinkedInda", "WiFiнинг, GitHubга, LinkedInда"],
   ["Googleda, Google’ning, Google-disk", "Googleда, Googleʼнинг, Google-диск"],
   ["Zoomlardagi, Skypeni", "Zoomлардаги, Skypeни"],
-  ["google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, ГООГЛЕ, wi-фи, WI-ФИ, Фи, Фи-фи"],
+  // All in capitals it is the name since 0.19.0.
+  ["google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, GOOGLE, wi-фи, WI-FI, Фи, Фи-фи"],
   ["Bingo, Zoomer, Applet, Adobes", "Бинго, Зоомер, Апплет, Адобес"],
   ["Telegram, Instagram, Telegramda", "Телеграм, Инстаграм, Телеграмда"],
   ["TCP/IP, PDF/A, PDF/X, USB-A", "TCP/IP, PDF/A, PDF/X, USB-A"],

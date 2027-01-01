@@ -107,6 +107,18 @@ def test_the_report_example_names_the_rules_version():
     assert lines == [f"rules: {RULES_VERSION}"]
 
 
+def test_the_table_of_known_limitations():
+    """Each row of the table of docs/limits.md is what convert gives (0.19.0)."""
+    from akademtranslit import convert
+
+    text = _text(DOCS / "limits.md")
+    section = text[text.index("### Each limit with an example"):text.index("### More about some of them")]
+    rows = re.findall(r"^\| `([^`]+)` \| (\w+) \| `([^`]+)` \| (.+) \|$", section, re.M)
+    assert len(rows) == section.count("\n| `") == 34
+    for source, target, result, _ in rows:
+        assert convert(source, target=target.lower()) == result
+
+
 def _without_code(text: str) -> str:
     return re.sub(r"^ *```.*?^ *```$", "", text, flags=re.M | re.S)
 

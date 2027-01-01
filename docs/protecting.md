@@ -50,7 +50,8 @@ abbreviation with `Sh` or `Ch` (`MChJ`, `AQSh`: `Sh` and `Ch` after a capital
 count as one capital); a number with a suffix or a unit, digits followed by
 lowercase letters only (`10ta`, `2026yil`, `100mg`); and an Uzbek abbreviation
 of a capital, one to four lowercase letters and two or more capitals
-(`ToshDU`, `SamDU`, `ToshPTI`), also with a suffix (`ToshDUga`, `SamDUda`), or
+(`ToshDU`, `SamDU`, `ToshPTI`), also with a suffix (`ToshDUga`, `SamDUda`), since
+0.19.0 with any number of lowercase letters before `DU` (`TermizDU`), or
 one of the list [below](#abbreviations-of-uzbek) with a small letter in it (`QYoSV`, `SNiP`; 0.16.0).
 `ChatGPT`, `PhD` and `AkademID` do not have that shape and stay tokens:
 
@@ -205,15 +206,17 @@ of it: `PDF-FAYL` stays.
 
 ```
 
-Thirteen names stay as well, in exactly this spelling, and a suffix after one
-is converted: `Wi-Fi WiFi Bluetooth Google Gmail Yahoo Skype Zoom GitHub
-LinkedIn Apple Adobe Bing` (`TECHNICAL_NAMES`). The rules give no word for
-them (`Гоогле`). `Telegram` and `Instagram`, which Cyrillic writes in its own
-letters, are not in the list:
+Thirteen names stay as well, in exactly this spelling or, since 0.19.0, all in
+capitals (`GOOGLE`, `WI-FI`), and a suffix after one is converted: `Wi-Fi WiFi
+Bluetooth Google Gmail Yahoo Skype Zoom GitHub LinkedIn Apple Adobe Bing`
+(`TECHNICAL_NAMES`). The rules give no word for them (`Гоогле`). `Telegram` and
+`Instagram`, which Cyrillic writes in its own letters, are not in the list:
 
 ```python
 >>> to_cyrillic("Google, Googleda, Wi-Fida, GitHubning, Telegram, google")
 'Google, Googleда, Wi-Fiда, GitHubнинг, Телеграм, гоогле'
+>>> to_cyrillic("GOOGLE VA WI-FIDA")
+'GOOGLE ВА WI-FIДА'
 
 ```
 
@@ -367,14 +370,6 @@ text alike.
 ## Known limitations
 
 Whether a word is a token is decided by its shape, not
-by a dictionary:
-
-- An Uzbek abbreviation with five or more lowercase letters, such as
-  `TermizDU`, is a token and is not converted.
-- An Uzbek word typed with broken case, such as `ToshKent` or `tOSHKENT`, looks
-  like a token and is left unconverted.
-- A token that ends in a lowercase letter, or in one capital after a
-  lowercase letter, keeps an Uzbek suffix after it unconverted, as before
-  0.5.0: `iPhoneni`, `PhDga` (but `WiFi`, `GitHub` and `LinkedIn` do not, since
-  0.12.0). Name the token as a term,
-  `Protect(terms=("iPhone",))`, to have the suffix converted: `iPhoneни`.
+by a dictionary, so `ToshKent`, `AndijonDTU` and the suffix of `iPhoneni` are not
+converted. These, and those of codes, abbreviations and units, are in the list of
+[known limitations](limits.md#known-limitations).

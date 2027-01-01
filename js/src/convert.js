@@ -213,8 +213,9 @@ const SERIES_WORDS = new Set(["va", "yoki"]);
  * one letter is a letter (see __init__.py, _roman_numerals). Linear in the
  * length of the piece. The characters beside a word here are one UTF-16 unit each: only
  * ".", the spaces, the hyphens and dashes and "," count. DXX and MXX are
- * abbreviations (0.16.0), and numerals only before a word such as yil or in a
- * series with a numeral that is none.
+ * abbreviations (0.16.0), MIX and DIV words (0.19.0), and numerals only before
+ * a word such as yil or in a series with a numeral that is none. The last of a
+ * series may have a suffix (I–IIIda; 0.19.0).
  */
 function romanNumerals(piece, matches) {
   const count = matches.length;
@@ -229,14 +230,15 @@ function romanNumerals(piece, matches) {
     return isRomanNumeral(word, after(i), before, following(i));
   };
   const member = (i) => romanSeriesMember(matches[i][0], after(i));
-  const linked = (i) => {
-    if (i + 1 < count && SERIES_LINKS.has(between(i, i + 1)) && member(i + 1)) return i + 1;
+  const suffixed = (i) => romanNumeralSuffix(matches[i][0]) !== null;
+  const linked = (i, allowed) => {
+    if (i + 1 < count && SERIES_LINKS.has(between(i, i + 1)) && allowed(i + 1)) return i + 1;
     if (
       i + 2 < count &&
       SERIES_WORDS.has(matches[i + 1][0].toLowerCase()) &&
       ONE_SPACE.has(between(i, i + 1)) &&
       ONE_SPACE.has(between(i + 1, i + 2)) &&
-      member(i + 2)
+      allowed(i + 2)
     ) {
       return i + 2;
     }
@@ -248,7 +250,14 @@ function romanNumerals(piece, matches) {
   while (i < count) {
     const series = [i];
     if (member(i)) {
-      for (let link = linked(i); link !== null; link = linked(link)) series.push(link);
+      for (let link = linked(i, member); link !== null; link = linked(link, member)) series.push(link);
+      // I–IIIda: the word with the suffix is a numeral, and is read on its own;
+      // it makes the members before it numerals (0.19.0).
+      if (linked(series.at(-1), suffixed) !== null) {
+        for (const k of series) kept.add(k);
+        i = series.at(-1) + 1;
+        continue;
+      }
     }
     if (series.length === 1) {
       if (alone(i)) kept.add(i);
@@ -275,6 +284,8 @@ function nameSuffix(name, rest, capitals, script) {
   return stemEndings((name.at(-1).toLowerCase() + lower).replaceAll("kka", "kga"), 1);
 }
 
+const MARKS_AT_START_RE = new RegExp(`^[${escapeRegExp(APOSTROPHE_VARIANTS.join(""))}]+`, "u");
+
 /**
  * The words of ``piece`` (``matches``, in order) that are a name of ``table``
  * (Lexicon.nameForms, 0.8.0): a Map index -> [cyrillic, rest], the Cyrillic of
@@ -283,7 +294,8 @@ function nameSuffix(name, rest, capitals, script) {
  * as the table writes it or in capitals, with its separators; as latin_2026
  * writes it when its first word is read as latin_2026 (0.9.0); the names of
  * more words are tried first. One may lose its final ь before a suffix
- * (Lexicon.nameBeforeSuffix, 0.15.0).
+ * (Lexicon.nameBeforeSuffix, 0.15.0), and a mark between the two is dropped
+ * (Botsvanaʼga -> Ботсванага, 0.19.0).
  */
 function properNames(piece, matches, table, sourceOf) {
   const found = new Map();
@@ -303,8 +315,9 @@ function properNames(piece, matches, table, sourceOf) {
         if (piece.slice(end(k), matches[k + 1].index) !== separators[k - i]) apart = true;
       }
       if (apart || group.some((word) => sourceOf(word) === CYRILLIC)) continue;
-      const rest = group[n - 1].slice(words[n - 1].length);
-      if (rest && !nameSuffix(words[n - 1], rest, capitals, sourceOf(group[n - 1]))) continue;
+      const after = group[n - 1].slice(words[n - 1].length);
+      const rest = after.replace(MARKS_AT_START_RE, "");
+      if (after && !nameSuffix(words[n - 1], rest, capitals, sourceOf(group[n - 1]))) continue;
       for (let k = 0; k < n - 1; k++) found.set(i + k, [applyCase(group[k], cyrillic[k]), ""]);
       const last = rest ? table.nameBeforeSuffix(cyrillic) : cyrillic[n - 1];
       found.set(i + n - 1, [applyCase(words[n - 1], last), rest]);

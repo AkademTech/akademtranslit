@@ -1512,9 +1512,15 @@ const TECHNICAL_OR_UZBEK = ["ROM", "RAM"];
 
 // The same for TECHNICAL_NAMES of one word. Wi-Fi is two: Fi is one only after
 // Wi and a hyphen.
-const NAME_RE = beginsWith(TECHNICAL_NAMES.filter((name) => LETTERS_ONLY.test(name)));
+const ONE_WORD_NAMES = TECHNICAL_NAMES.filter((name) => LETTERS_ONLY.test(name));
+const NAME_RE = beginsWith(ONE_WORD_NAMES);
+// The same names all in capitals, in a heading (0.19.0): GOOGLE, WI-FI.
+const CAPITALS_NAME_RE = beginsWith(ONE_WORD_NAMES.map((name) => name.toUpperCase()));
 const NAME_ENDS = new Map(
-  TECHNICAL_NAMES.filter((name) => name.includes("-")).map((name) => name.split("-")).map(([first, end]) => [end, first]),
+  TECHNICAL_NAMES.filter((name) => name.includes("-"))
+    .flatMap((name) => [name, name.toUpperCase()])
+    .map((name) => name.split("-"))
+    .map(([first, end]) => [end, first]),
 );
 const NAME_END_RE = beginsWith(NAME_ENDS.keys());
 
@@ -1577,9 +1583,12 @@ function isSuffix(suffix, script) {
   return stemSuffixes(lower, 0);
 }
 
-/** [kept, suffix] of a match of a name, the marks and the rest, or null if the rest is no suffix in lowercase. */
-function nameAndSuffix([, kept, marks, suffix], script) {
-  if (suffix && !(isLowerText(suffix) && isSuffix(suffix, script))) return null;
+/**
+ * [kept, suffix] of a match of a name, the marks and the rest, or null if the
+ * rest is no suffix in lowercase or, with ``capitals``, in capitals.
+ */
+function nameAndSuffix([, kept, marks, suffix], script, capitals = false) {
+  if (suffix && !((isLowerText(suffix) || (capitals && isUpperText(suffix))) && isSuffix(suffix, script))) return null;
   return [withMarks(kept, marks), suffix];
 }
 
@@ -1613,6 +1622,8 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
         return [withMarks(name, marks), suffix];
       }
     }
+    const inCapitals = CAPITALS_NAME_RE.exec(word);
+    if (inCapitals !== null) return nameAndSuffix(inCapitals, script, true);
   } else {
     const m = NAME_RE.exec(word);
     if (m !== null) return nameAndSuffix(m, script);
@@ -1623,7 +1634,9 @@ export function technicalAbbreviation(word, script, text = "", end = 0, before =
   if (word === "F" && AFTER_DEGREE_RE.test(left)) return [word, ""]; // 68 °F: a unit, as °C (0.18.0)
   if (!JOINT_AT_END_RE.test(left)) return null;
   const named = NAME_END_RE.exec(word);
-  if (named !== null && AFTER_NAME_RE.get(named[1]).test(left)) return nameAndSuffix(named, script);
+  if (named !== null && AFTER_NAME_RE.get(named[1]).test(left)) {
+    return nameAndSuffix(named, script, isUpperText(named[1]));
+  }
   const whole = PART_RE.test(word);
   const part = whole ? null : PART_WITH_SUFFIX_RE.exec(word);
   if ((!whole && part === null) || !AFTER_TECHNICAL_RE.test(left)) return null;
@@ -1719,9 +1732,12 @@ const UZBEK_FORM_RE = Object.fromEntries(
 const NUMERAL_ABBREVIATIONS = new Set(
   [LATIN_1995, LATIN_2026].flatMap((script) => [...UZBEK[script].keys()]).filter((form) => ROMAN_NUMERAL_RE.test(form)),
 );
-const ROMAN_YEARS = ["yil", "asr", "bob", "jild", "tom"];
+// Two words in capitals that are 1009 and 504 by their letters (0.19.0): mix, a
+// nail, and div, a giant.
+for (const word of ["MIX", "DIV"]) NUMERAL_ABBREVIATIONS.add(word);
+const ROMAN_YEARS = ["yil", "asr", "bob", "jild", "tom", "йил", "аср", "боб", "жилд", "том"];
 
-/** True if ``word`` is DXX or MXX and ``following`` does not say that it is a number (DXX yil). */
+/** True if ``word`` is DXX, MXX, MIX or DIV and ``following`` does not say that it is a number (DXX yil). */
 export function numeralAbbreviation(word, following = "") {
   if (!NUMERAL_ABBREVIATIONS.has(word)) return false;
   const lower = following.toLowerCase();
@@ -1888,6 +1904,14 @@ export const LATIN_MONTH_RE = new RegExp(
   "u",
 );
 
+// What makes a number before yil a count of years (0.19.0), in lowercase: 1000
+// yillik, 2000 yil avval. yil avvalida is a date.
+const YEARS_COUNTED_RE = new RegExp(
+  `^(?:yilli[kg]|yil[ \\u00a0](?:avval|oldin|ilgari|muqaddam|burun)(?![\\p{L}\\p{N}]|${APOS_CLASS}))`,
+  "u",
+);
+const YEARS_COUNTED_REACH = 16;
+
 /** The word of ``text`` that starts at ``at``, lowercase, or "". */
 function wordAt(text, at) {
   WORD_AT_RE.lastIndex = at;
@@ -1916,8 +1940,11 @@ export function dates(text, target, crossed = null) {
   }
   return text.replace(NUMBER_SPACE_RE, (all, number, space, offset) => {
     if (skip(all, offset)) return all;
-    const word = wordAt(text, offset + all.length);
-    const year = number.length === 4 && Number(number) >= 1000 && Number(number) <= 2099 && word.startsWith("yil");
+    const start = offset + all.length;
+    const word = wordAt(text, start);
+    const year =
+      number.length === 4 && Number(number) >= 1000 && Number(number) <= 2099 && word.startsWith("yil") &&
+      !YEARS_COUNTED_RE.test(text.slice(start, start + YEARS_COUNTED_REACH).toLowerCase());
     const day = DAYS.has(number) && LATIN_MONTH_RE.test(word);
     if (!(year || day)) return all;
     return number + (space === " " ? "-" : "\u{2011}");

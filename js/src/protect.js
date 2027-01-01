@@ -528,7 +528,8 @@ const LETTER_RE = /[A-Za-z]/u;
 const LOWER_THEN_UPPER_RE = /[a-z][A-Z]/u;
 const H_OF_SH_CH_RE = /(?<=[SC])h/gu;
 const NUMBER_WITH_SUFFIX_RE = /^[0-9]+[a-z]+$/u;
-const UZBEK_ABBREVIATION_RE = /^[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*$/u;
+// ToshDU, SamDU, ToshPTI; a longer name before DU (0.19.0): TermizDU, QarshiDU.
+const UZBEK_ABBREVIATION_RE = /^(?:[A-Z][a-z]{1,4}[A-Z]{2,}[a-z]*|[A-Z][a-z]{5,}DU[a-z]*)$/u;
 // Those of the list with a small letter in them, QYoSV and SNiP (0.16.0).
 const LISTED_ABBREVIATION_RE = new RegExp(
   `^(?:${UZBEK_ABBREVIATIONS.map(([latin]) => latin).filter((latin) => /[a-z]/u.test(latin)).join("|")})(?:${MARK}*[a-z]+)?$`,
