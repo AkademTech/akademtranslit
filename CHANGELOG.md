@@ -42,6 +42,8 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
   `qoʻshningga` are forms of `qoʻshni`. The letters `ning` were always read as the genitive. Of
   14,688 forms of 204 words all give their word back, 99.59 % in 0.18.0. Where the letters may be
   the genitive of another word of your list, that word is given, as before.
+- **`docs/api.md`:** every public name in one place, with its signature, what it gives, the release
+  that brought it and its name in JavaScript. The tests compare the page with the library.
 
 ### Changed
 
@@ -65,8 +67,6 @@ Cyrillic to Latin, the units and a number of years before `йиллик` or `й�
 - **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
   its end says where each one went. `docs/limits.md` has every known limit with an example, and the
   tests convert each. The wheel is as before, without `docs/`; the sdist has them.
-- **`docs/api.md` is new:** every public name in one place, with its signature, what it gives, the
-  release that brought it and its name in JavaScript. The tests compare the page with the library.
 
 ### Golden
 
