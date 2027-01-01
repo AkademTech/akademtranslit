@@ -13,7 +13,7 @@ The library does two jobs, and keeps them apart:
   URLs, e-mail addresses, DOIs, markup, placeholders, file paths, terms the
   caller names and tokens such as `pH`. `latin_1995` ↔ `latin_2026`
   round-trips exactly for canonical text; the Cyrillic round trip has the
-  gaps listed in the README under "Guarantees, and their limits".
+  gaps listed in [limits.md](limits.md#guarantees-and-their-limits).
 - **Normalization** (`normalize`) is deliberately lossy. It gives one key for
   the same word in all three orthographies, for search and deduplication, and
   the key is never meant to be shown.
@@ -554,7 +554,8 @@ stems:
   (`deposit`); there is no rule, because `resurs` and `hosil` have the same letters, and
   `sz.tsv` there has the words that the tests ask, both kinds. The 51 rows of 0.18.0 are
   terms in `-oz` and `-oza` (`stenos`, `glukosa`), and `oz.tsv` has their words. `--report` lists the
-  lex.uz pairs that the step makes wrong; the README has their number. The library
+  lex.uz pairs that the step makes wrong; [table-of-stems.md](table-of-stems.md#measurements)
+  has their number. The library
   reads the table as before.
 - The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
   `tools/build_lexicon.py` writes as `FAMILIES`, the fifth argument of `Lexicon`,
@@ -753,7 +754,7 @@ and the key of each letter of eight blocks is compared with Python's
 (`normalize.keys` in `tables-<version>.json`).
 
 Romanization variants (`kh`/`x`, `zh`/`j`) are not folded; the module
-docstring says why. The README ("Versioning") promises that `normalize`
+docstring says why. [Versioning](development.md#versioning) promises that `normalize`
 output does not change in a patch release: search indexes are built on it.
 
 ## Sorting and detection
@@ -819,8 +820,8 @@ the pieces of text between the protected spans:
 2. each character followed by one or more characters of Unicode category `M`
    is a `decomposed` finding if NFC changes the run;
 3. each word of `_WORD_RE`, unless it is made of marks only, goes to
-   `_check_word`, which returns the first row of the table in the README
-   ("Check a text") that applies, or nothing. Of a word that
+   `_check_word`, which returns the first row of the table in
+   [Check a text](validating.md#check-a-text) that applies, or nothing. Of a word that
    `rules.kept_and_suffix` splits (`PDFга`, `IIIда`; 0.12.0) it checks the
    suffix only, and puts the kept part before the suggestion. The row is chosen by
    `word_class` and by the characters of the word (the look-alikes of `ö`
@@ -1111,8 +1112,8 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 ## Stability and compatibility
 
 - The public API is the 58 names in `__all__` in `__init__.py`, the 11 in
-  `__all__` in `documents.py`, and the command line as the README describes
-  it.
+  `__all__` in `documents.py`, and the command line as
+  [command-line.md](command-line.md) describes it.
 - `golden/` holds the output of the public functions on 1441 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
@@ -1241,7 +1242,8 @@ run and no install is needed.
   `test_document_mend.py` (0.18.0) has the documents of `mend_documents.py`, with
   `mend=True`, and `test_formulas.py` the formulas. The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
-  (README examples, via doctest), `test_privacy.py` (no I/O in the library;
+  (the examples of the README and of `docs/`, via doctest, the lines of the
+  console blocks, and the links), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
@@ -1249,7 +1251,7 @@ run and no install is needed.
   test `normalize`, a word list or `convert_name`; the check itself needs PyICU
   and is not run by the tests).
 
-The measurements of the README are made by `tools/evaluate.py` (conversion, on
+The measurements of these pages are made by `tools/evaluate.py` (conversion, on
 the word pairs of `evaluation/lexuz-2026-12/`), `evaluate_russian.py`,
 `evaluate_english.py` and `evaluate_forms.py`; `tools/bench.py` measures the
 speed. The tests do not run them. `tools/check_classifiers.py` checks the
@@ -1289,8 +1291,8 @@ classifiers of `pyproject.toml`, in CI.
   checks the packages against `SHA256SUMS-dist` and creates the GitHub
   release with notes from `CHANGELOG.md`, the packages, `SHA256SUMS-dist`,
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists
-  every golden file, not only those two (the README checks it with
-  `--ignore-missing`). Run by hand, the workflow only builds.
+  every golden file, not only those two ([Release files](development.md#release-files)
+  checks it with `--ignore-missing`). Run by hand, the workflow only builds.
 - Actions are pinned to commit hashes, and the workflows default to
   read-only repository permissions.
 
@@ -1302,7 +1304,7 @@ tests check it byte for byte against the same golden vectors, and against
 fixtures that `js/tools/make-fixtures.py` makes from the library; see
 [js/README.md](../js/README.md). `js/test/changes-0.3.2.test.js` has the
 tables of `tests/test_changes_0_3_2.py`, and `js/test/readme.test.js` runs
-the JavaScript examples of the README and of `docs/mend.md`, as `test_readme.py` runs the
+the JavaScript examples of the README and of `docs/`, as `test_readme.py` runs the
 Python ones. The table of stems is `js/src/lexicon.js`, written by
 `tools/build_lexicon.py` with `lexicon_data.py`; `index.js` does not import
 it, and `convert`, `toCyrillic`, `validate` and `validateCounts` take it as

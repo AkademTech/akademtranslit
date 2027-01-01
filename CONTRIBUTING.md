@@ -28,7 +28,7 @@ uv run --no-project --with pytest -- python -m pytest
 ## Run the tests
 
 ```bash
-.venv/bin/python -m pytest              # tests, docstring examples, README examples
+.venv/bin/python -m pytest              # tests, examples of docstrings, README and docs/
 .venv/bin/python tools/golden.py --check
 ```
 

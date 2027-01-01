@@ -144,7 +144,7 @@ CYRILLIC_TO_LATIN_1995 = {
     "ғ": "g" + TURNED_COMMA,
     "ҳ": "h",
     # Letters that occur only in Russian loanwords. These folds are LOSSY --
-    # see "Known lossy mappings" in the README.
+    # see "Known lossy mappings" in docs/limits.md.
     "щ": "sh",  # merges with ш
     "ы": "i",   # merges with и
     "ь": "",    # not represented in the Latin orthographies, except y before о

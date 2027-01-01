@@ -21,7 +21,7 @@ Seven positional rules are implemented:
     Read ``ts`` after a vowel (милиция -> militsiya) and ``s`` otherwise --
     word-initially or after a consonant (цирк -> sirk, функция -> funksiya).
     A heuristic, not a bijection: ц occurs only in loanwords and their spelling
-    is genuinely inconsistent. See the lossy-mapping table in the README.
+    is genuinely inconsistent. See "Known lossy mappings" in docs/limits.md.
 
 ``ts``
     The Latin -> Cyrillic side of the same letter. ``ts`` is ц in loanwords

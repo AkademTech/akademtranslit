@@ -24,7 +24,7 @@ not a service.
   `replace_in_document` has the words that were `replaced`. Where the document is
   confidential, so is its report.
 - The only message it emits is a `FutureWarning` when a language tag names no
-  orthography (see the README). Python's `warnings` module handles it; it
+  orthography (see [the tags](docs/converting.md#name-the-orthography-with-a-language-tag)). Python's `warnings` module handles it; it
   contains the tag, never the text being converted.
 - It has no telemetry, analytics or update checks.
 
