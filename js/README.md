@@ -1,11 +1,11 @@
 # akademtranslit for JavaScript
 
-The JavaScript port of [akademtranslit](../README.md), the Python library for
+The JavaScript port of [akademtranslit](https://github.com/AkademTech/akademtranslit), the Python library for
 Uzbek in its three orthographies: Cyrillic, the 1995 Latin alphabet and the
 2026 Latin alphabet (Law No. O'RQ-1184). ES modules, no dependencies, the same
 files in Node and in a browser.
 
-Version 0.18.0, the same as the Python library, without its spelling
+Version 0.19.0, the same as the Python library, without its spelling
 suggestions (Python only); its `russian_spans` and `convert_detailed`,
 Python only in 0.8.0, are ported since 0.9.0.
 
@@ -16,7 +16,7 @@ Every number below is the output of a test in this directory, run on Node
 
 | Check | Result |
 | --- | --- |
-| `golden/golden-0.18.0.json`, every input and every field, `russian_spans`, `convert_detailed_to_*` and `mend` too, with the table of stems (`test/golden.test.js`) | 64,845 / 64,845 values (45 fields x 1,441 inputs) |
+| `golden/golden-0.19.0.json`, every input and every field, `russian_spans`, `convert_detailed_to_*` and `mend` too, with the table of stems (`test/golden.test.js`) | 64,845 / 64,845 values (45 fields x 1,441 inputs) |
 | the same file, `tags` and `scripts` sections | 57 / 57 and 6 / 6 |
 | `migrationReport`, with and without `protect`, on every golden input (`test/migration.test.js`) | 2,882 / 2,882 |
 | calls the golden file does not make (`protect: false`, terms, terms in any case, the strip options, `homoglyphSpans`, Python's `lexicon=False`, the port's default, `validateCounts` and `validate` with `codes`, and `convertDetailed` in full -- `start`, `end`, `alternatives` -- with the defaults and with every option changed, `skipRussian`, `englishSpans` and `skipEnglish`) on every golden input | 53,317 / 53,317 |
@@ -46,13 +46,14 @@ Every number below is the output of a test in this directory, run on Node
 | the changes of 0.17.0 for text (the roots of scientific terms, with the 462 terms of `evaluation/terms-2026-12/terms.tsv`; the wish of a verb and more of what closes a form in `stems`; `ketsaydinglar`, `tijoratsaroy` and other words in which a `t` and an `s` meet; five more abbreviations), with the tables of `tests/test_changes_0_17_0.py` (`test/changes-0.17.0.test.js`) | all equal |
 | the changes of 0.17.1 in the table (the names of cells in `-sit`; the loanwords with `s` for `z`, with the 155 words of `evaluation/misspellings-2026-12/sz.tsv`; a root, a stem and a name before a particle or a verb made with `-la-`), with the tables of `tests/test_changes_0_17_1.py` (`test/changes-0.17.1.test.js`) | all equal |
 | the changes of 0.18.0 for text (the terms in `-oz` and `-oza` with `s`, with the 97 words of `evaluation/misspellings-2026-12/oz.tsv`; `aytingki` in `stems`; the single English words that `skipEnglish` keeps, with the 100 sentences of `evaluation/english-2026-12/`; codes, units and names with `Ц`), with the tables of `tests/test_changes_0_18_0.py`, `tests/english_samples.py` and `tests/code_samples.py` (`test/changes-0.18.0.test.js`) | all equal |
+| the changes of 0.19.0 for text (what stays in Latin, and the suffix after it; the units of measurement; a word in `-ni` in `stems`, on the 14,688 forms of 204 words; the eight known limits that are no more), with the tables of `tests/test_changes_0_19_0.py`, `tests/kept_samples.py` and `tests/limit_samples.py` (`test/changes-0.19.0.test.js`) | all equal |
 | `mend` and `mendDetailed` (0.18.0) on 2,318 texts, damaged, whole and made at random (`tests/mend_samples.py`, `evaluation/mend-2026-12/`), each with and without `lines` and `words`; and the closed lists of the rules (`test/mend.test.js`) | all equal |
 | `convertName` (0.12.0; the `ь` of Russian names, 0.13.0) on the names of `tests/name_samples.py`, in three cases, with endings, in both Latin alphabets and in Cyrillic (`test/names.test.js`) | all equal |
 | `syllables` and `hyphenate` (0.13.0) on the words and texts of `tests/hyphenation_samples.py` and every 60th word of `evaluation/lexuz-2026-12/`, in the three orthographies (`test/hyphenation.test.js`) | all equal |
 | `convertDocument` on 119 documents, workbooks and books (`tests/document_samples.py`, `mend_documents.py`, `workbook_samples.py`, `program_workbooks.py`, `page_samples.py`), 99 converted and 20 refused, and on 103 text files (`page_samples.py`, `text_samples.py`, `mend_documents.py`), 78 and 25, 20 of them all with `mend: true`: every part, unpacked, the report and the errors as Python's; and the golden inputs in a DOCX, a workbook and a page, cut at random places, against `convert` (`test/documents.test.js`) | all equal |
 | `documentTexts` and `replaceInDocument` (0.14.0) on the same documents and files, with two of every three words of each replaced (`test/documents.test.js`) | all equal |
 | what is a word in a formula (0.18.0): 7,686 words, in a formula and in an index, with and without spaces around them, to Cyrillic and to Latin (`test/documents.test.js`) | all equal |
-| the JavaScript examples in the library's README and in `docs/mend.md` (`test/readme.test.js`) | all give what the page says |
+| the JavaScript examples in the library's README and in `docs/` (`test/readme.test.js`) | all give what the page says |
 
 The golden test compares values as JSON: a Python tuple is an array, `None`
 is `null`, and order counts. The golden files are checked against
@@ -99,9 +100,8 @@ element.textContent = hyphenate(convert("Мактабимизда янги да�
 ```
 
 A reader who copies such a text copies the soft hyphens too, so keep the text
-itself elsewhere if it is to be searched or converted. See "Divide words at the
-end of a line" in the
-[library's README](../README.md#divide-words-at-the-end-of-a-line).
+itself elsewhere if it is to be searched or converted. See
+[docs/hyphenation.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/hyphenation.md).
 
 In a browser, serve `js/src/` with the page and import the same file from a
 module script or a module Worker (see "Browsers" below).
@@ -116,8 +116,8 @@ since 0.8.0, with official foreign names, 25 since 0.14.0 (`Botsvana` →
 Ботсвана, `Polsha` → Польша), and since 0.15.0 with names of places and
 people, now 101 (`Irkutsk` → Иркутск), which `convertName` has without the
 table, and since 0.17.0 with the roots of scientific terms (`intraserebral` →
-интрацеребрал, `reinfeksiya` → реинфекция); see "Words the letters cannot
-tell" in its [README](../README.md).
+интрацеребрал, `reinfeksiya` → реинфекция); see
+[docs/table-of-stems.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/table-of-stems.md).
 Here the table is a module of its own, `src/lexicon.js`
 (`akademtranslit/lexicon` in `package.json`), which `index.js` does not
 import: 79 KB, 25 KB gzipped, loaded only by the pages that write Cyrillic.
@@ -156,8 +156,8 @@ const { data, report } = await convertDocument(bytes, "auto", "cyrillic", { lexi
 ```
 
 What it converts and what it does not, the warnings and the errors are those
-of Python's `convert_document`: see "Documents" in the
-[library's README](../README.md#documents). The document
+of Python's `convert_document`: see
+[docs/documents.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/documents.md). The document
 is converted where the code runs; it is not sent anywhere.
 
 `documentTexts` gives the paragraphs of a document, and `replaceInDocument`
@@ -229,9 +229,8 @@ stems("aqlli", new Set(["aql"]), { derived: true }); // ["aql"]
 isForm("shahrimizda", "shahar"); // true
 ```
 
-The results are those of Python's `stems` and `is_form`: see "Find the word a
-form belongs to" in the
-[library's README](../README.md#find-the-word-a-form-belongs-to).
+The results are those of Python's `stems` and `is_form`: see
+[docs/word-forms.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/word-forms.md).
 
 ### Text copied from a PDF
 
@@ -254,10 +253,10 @@ mendDetailed("bo ‘yicha"); // [Mended { start: 1, end: 4, old: "o ‘", new: "
 
 `words` is a function, or anything with `has()`. `start` and `end` count code points, as
 Python's do. The results are those of Python's `mend` and `mend_detailed`: see
-[docs/mend.md](../docs/mend.md) for what is mended and what is left.
+[docs/mend.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/mend.md) for what is mended and what is left.
 
 What each function does is documented once, in the Python library's
-docstrings and its [README](../README.md); the port does the same.
+docstrings and its [pages](https://github.com/AkademTech/akademtranslit#documentation); the port does the same.
 
 ## The API, from Python
 
@@ -345,8 +344,8 @@ keyword argument), and for a missing required argument. The same table is in
 
 ### Known limitations
 
-The port has the library's: see "Known limitations" in the
-[library's README](../README.md#known-limitations).
+The port has the library's: see
+[docs/limits.md](https://github.com/AkademTech/akademtranslit/blob/main/docs/limits.md#known-limitations).
 
 ## Unicode versions
 
@@ -410,4 +409,4 @@ CI runs the check before the tests, with Python 3.12 (any 3.12.x).
 
 ## License
 
-MIT, as the Python library; see [LICENSE](LICENSE).
+MIT, as the Python library; see [LICENSE](https://github.com/AkademTech/akademtranslit/blob/main/js/LICENSE).

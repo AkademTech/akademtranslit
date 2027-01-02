@@ -126,6 +126,10 @@ FORMS = [
     ("ertagayoq", "erta"), ("ertagayoq", "ertaga"), ("bugundanoq", "bugun"), ("kimdirga", "kim"), ("kimdirning", "kim"),
     ("nimadirni", "nima"), ("qaysidir", "qaysi"), ("kimdirlarga", "kim"), ("bizningcha", "biz"), ("sizningcha", "siz"),
     ("meningcha", "men"), ("uningcha", "u"), ("menikidan", "men"), ("senikilarga", "sen"),
+    # 0.19.0: -ng and -ngiz after a word in -ni
+    ("qoʻshning", "qoʻshni"), ("qoʻshningiz", "qoʻshni"), ("qoʻshningizga", "qoʻshni"), ("qoʻshningni", "qoʻshni"),
+    ("qoʻshningning", "qoʻshni"), ("qoʻshnilaringiz", "qoʻshni"), ("qoʻshnining", "qoʻshni"), ("qoʻshningizdagi-chi", "qoʻshni"),
+    ("bikiningdan", "bikini"), ("treningingiz", "trening"), ("treningning", "trening"),
     # 0.18.0: -ki after an imperative
     ("aytingki", "aytmoq"), ("bilingki", "bilmoq"), ("koʻringki", "koʻrmoq"), ("koʻriningki", "koʻrinmoq"), ("aytingizki", "aytmoq"),
     ("bilingizki", "bilmoq"), ("oʻylangki", "oʻylamoq"), ("oʻylangizki", "oʻylamoq"), ("eslangki", "eslamoq"), ("bilinglarki", "bilmoq"),
@@ -157,7 +161,7 @@ OTHERS = [
     ("tuzilmasi", "tuzmoq"), ("hamda", "ha"), ("ham", "ha"), ("yozma", "yozmoq"), ("vazirliki", "vazirlik"), ("qishloqi", "qishloq"),
     ("huqugʻi", "huquq"), ("bogʻi", "boq"), ("shahari", "shahar"), ("dohiyi", "dohiy"), ("obroʻsi", "obroʻ"),
     ("bargka", "barg"), ("qishloqga", "qishloq"), ("ishta", "ish"), ("kitobgi", "kitob"), ("kitobki", "kitob"),
-    ("birov", "bir"), ("tosh", "tomoq"), ("bardi", "barmoq"), ("kitobning", "kitobni"), ("koʻrkaz", "koʻrmoq"), ("uga", "u"), ("yozmoq", "yoz"),
+    ("birov", "bir"), ("tosh", "tomoq"), ("bardi", "barmoq"), ("koʻrkaz", "koʻrmoq"), ("uga", "u"), ("yozmoq", "yoz"),
     # 0.13.0: contracted as they are said, and misspelt
     ("topvordi", "topmoq"), ("topivordi", "topmoq"), ("topvoldi", "topmoq"), ("ketvordi", "ketmoq"),
     ("boʻvotti", "boʻlmoq"), ("qivordi", "qilmoq"), ("topolimadi", "topmoq"), ("topuldi", "topmoq"),
@@ -195,3 +199,38 @@ OTHERS = [
     ("kitobingki", "kitob"), ("kitobingizki", "kitob"), ("aytingkim", "aytmoq"), ("aytingkilar", "aytmoq"), ("aytinki", "aytmoq"),
     ("aytingda", "aytmoq"), ("ayting", "aytingmoq"),
 ]
+
+# Stems whose last letters are those of a suffix (0.19.0), by what they end in: -ni, -ning, -ga, -da, -dan, -i, -si, -m,
+# -ng, -lar, -man, -k, -q; and words that are short beside them.
+STEMS = """
+qoʻshni sunni bikini martini mini | trening skrining tyuning klining kerning | liga yoga tayga kollega omega saga duga
+jirga volga riga ladoga onega | foyda parda qoida jarida soda moda kunda banda lavanda brigada propaganda blokada olimpiada
+veranda komanda murda oʻrda spartakiada | badan sudan sedan iordan gardan maʼdan | kishi ari boʻri teri oʻgʻri tulki eski
+kirpi qaychi yigʻi chumoli oʻquvchi ishchi tinglovchi yangi | kursi taksi pepsi forsi | qalam bayram odam ilm qism muallim
+kirim chiqim boʻlim taʼlim bilim olim hakim yigʻim tizim yordam rasm rejim oʻlim kiyim toʻplam dam gʻam | tong rang jang
+gang yeng zang chang shtang marketing lizing reyting miting kemping kliring ring oʻng tang | dollar skalar | roman shaman
+talisman dushman chaman atman | koʻylak bilak terak yurak tilak emak ertak kurak koʻrik oʻrik kamchilik vazirlik doʻstlik
+tuzuk tok chek bank park blok disk tank kerak ekinchilik tinchlik oʻrdak kapalak | oʻrtoq qishloq buloq barmoq tomoq soliq
+boyliq tuproq yaproq quloq oyoq bayroq qoʻshiq ayiq baliq taroq qaymoq haq xalq oq yoq huquq ittifoq axloq boshliq chaqiriq
+oʻtloq | xonim bekam begim dala lola xola bobo aka uka opa qala daryo toʻda ega oʻlka tepa buva choʻpon ona ota tana bino
+dengiz ildiz yulduz qiz iz tuz kundalik dastur minora doira baho dunyo soha nusxa maqola majlis
+""".replace("|", " ").split()
+_KEPT = ("bank", "park", "blok", "huquq", "ittifoq", "axloq")
+
+
+def paradigm(stem: str) -> list:
+    """The forms of ``stem``, by the grammar of the schools and not by that of the library: in the singular and the
+    plural, without a possessive and with each of the five, without a case and with each of the five; the stem first."""
+    def owned(word):
+        if word[-1] in "aeiou":
+            return [word] + [word + end for end in ("m", "ng", "si", "miz", "ngiz")]
+        if word[-1] in "kq" and word not in _KEPT and sum(ch in "aeiou" for ch in word) > 1:
+            head = word[:-1] + ("g" if word[-1] == "k" else "gʻ")
+        else:
+            head = word
+        return [word] + [head + end for end in ("im", "ing", "i", "imiz", "ingiz")]
+
+    def cases(word):
+        return [word] + [word + end for end in ("ni", "ning", {"k": "ka", "q": "qa"}.get(word[-1], "ga"), "da", "dan")]
+
+    return [form for base in (stem, stem + "lar") for word in owned(base) for form in cases(word)]

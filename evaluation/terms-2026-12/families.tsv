@@ -151,6 +151,7 @@ letter	before	root	after	cyrillic	example	example_cyrl
 ь	^	silfon		сильфон	silfon	сильфон
 ь	^	silvestr		сильвестр	silvestr	сильвестр
 ь	^	altern	(?=[aio])	альтерн	alternator	альтернатор
+ь	^	altmetr		альтметр	altmetrika	альтметрика
 ь		simultan		симультан	simultant	симультант
 ь		sulf	(?!uru|iqh)	сульф	sulfadiazin	сульфадиазин
 ь		valv	(?=u|o|e|a(?!la(?!r(?!o[qg]))))	вальв	valvulit	вальвулит

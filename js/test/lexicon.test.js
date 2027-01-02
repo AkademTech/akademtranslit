@@ -42,7 +42,7 @@ test("the table has the entries of lexicon_data.py, in its order", () => {
   const from = python.indexOf("FAMILIES = (\n");
   const families = python.slice(from, python.indexOf("\n)\n", from));
   assert.deepEqual(lexicon.families, [...families.matchAll(/^ {4}\("(.*)", "(.+)", "(.*)", "(.+)"\),$/gmu)].map((m) => m.slice(1)));
-  assert.equal(lexicon.families.length, 200);
+  assert.equal(lexicon.families.length, 201); // 200 before 0.19.0
 });
 
 test("Lexicon", () => {

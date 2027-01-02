@@ -1,4 +1,4 @@
-// The JavaScript examples in README.md and docs/mend.md (0.18.0) run, and give
+// The JavaScript examples in README.md and in the pages of docs/ run, and give
 // what the page says they give, as tests/test_readme.py runs the Python ones
 // with doctest.
 //
@@ -8,7 +8,7 @@
 // cannot be skipped by mistake.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import * as main from "../src/index.js";
@@ -17,9 +17,12 @@ import { mend } from "../src/mend.js";
 const lib = { ...main, mend };
 const EXAMPLE = /^(\w+)\((.*)\); \/\/ (.+)$/u;
 
-const examples = (path, least) => {
+const blocksOf = (path) => {
   const page = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  const blocks = [...page.matchAll(/^```js\n([\s\S]*?)^```$/gmu)].map((match) => match[1]);
+  return [...page.matchAll(/^```js\n([\s\S]*?)^```$/gmu)].map((match) => match[1]);
+};
+
+const check = (blocks) => {
   let checked = 0;
   for (const block of blocks) {
     for (const line of block.split("\n")) {
@@ -32,9 +35,24 @@ const examples = (path, least) => {
       checked += 1;
     }
   }
-  assert.ok(blocks.length >= 1 && checked >= least, `${blocks.length} blocks, ${checked} examples`);
+  return checked;
 };
 
-test("README.md: the JavaScript examples", () => examples("README.md", 7));
+// How many examples each page has; a page that is not here has none.
+const PAGES = {
+  "README.md": 3,
+  "docs/mend.md": 2,
+  "docs/orthographies.md": 8,
+  "docs/passages.md": 4,
+  "docs/validating.md": 2,
+};
 
-test("docs/mend.md: the JavaScript examples", () => examples("docs/mend.md", 2));
+for (const [path, number] of Object.entries(PAGES)) {
+  test(`${path}: the JavaScript examples`, () => assert.equal(check(blocksOf(path)), number));
+}
+
+test("no other page has JavaScript examples", () => {
+  const pages = readdirSync(new URL("../../docs/", import.meta.url)).filter((name) => name.endsWith(".md"));
+  const others = pages.map((name) => `docs/${name}`).filter((path) => !(path in PAGES));
+  assert.deepEqual(others.filter((path) => blocksOf(path).length > 0), []);
+});

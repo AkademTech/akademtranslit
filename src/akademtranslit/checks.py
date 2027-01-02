@@ -450,7 +450,8 @@ def _check_word(word: str, orthography: str, lexicon=False, before: str = ""):
         code = LATIN_1995_WORD_FOUND if kind == LATIN_1995_WORD else LATIN_2026_WORD_FOUND
         return code, _convert(_convert(word, LATIN_1995, LATIN_2026), LATIN_2026, CYRILLIC, lexicon)
     if kind == CYRILLIC_WORD:
-        return CYRILLIC_WORD_FOUND, _convert(word, CYRILLIC, orthography)
+        # before: 50 Гц is 50 Hz, a unit after a number (0.19.0).
+        return CYRILLIC_WORD_FOUND, _convert(word, CYRILLIC, orthography, before=before)
 
     fixed = word.translate(_LOOK_ALIKE_FIXES[orthography])
     if orthography == LATIN_2026:

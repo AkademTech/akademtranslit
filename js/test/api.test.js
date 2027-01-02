@@ -108,6 +108,48 @@ test("index.d.ts declares every export", () => {
   for (const name of Object.keys(lib)) assert.ok(declared.has(name), name);
 });
 
+/** The JavaScript names of docs/api.md: [module, name] of each row of its tables, but for those of the options. */
+function namesOfThePage(page) {
+  const found = [];
+  let column = -1;
+  let options = false;
+  for (const line of page.split("\n")) {
+    if (line.startsWith("## ")) options = line === "## Options";
+    if (!line.startsWith("| ")) {
+      column = -1;
+      continue;
+    }
+    const cells = line.slice(2, -2).split(" | ");
+    if (column < 0) column = cells.indexOf("JavaScript");
+    const match = /^`(\w+)`(?: \(`(akademtranslit\/\w+)`\))?$/u.exec(cells[column]);
+    if (match !== null && !options) found.push(`${match[2] ?? "akademtranslit"} ${match[1]}`);
+    else if (!options) assert.match(cells[column], /^(JavaScript|---|—|an object, `\{ data, report \}`)$/u, line);
+  }
+  return found;
+}
+
+test("docs/api.md has every export of every module of the package, and its .d.ts declares it (0.19.0)", async () => {
+  const root = new URL("../", import.meta.url);
+  const { exports } = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  const expected = [];
+  for (const [path, file] of Object.entries(exports)) {
+    if (path === "./package.json") continue;
+    const dts = readFileSync(new URL(file.types, root), "utf8");
+    for (const name of Object.keys(await import(new URL(file.default, root)))) {
+      expected.push(`${path.replace(".", "akademtranslit")} ${name}`);
+      assert.match(dts, new RegExp(`^export declare (?:function|const|class) ${name}\\b`, "mu"), `${path} ${name}`);
+    }
+  }
+  const page = readFileSync(new URL("../docs/api.md", root), "utf8");
+  assert.deepEqual(namesOfThePage(page).sort(), expected.sort());
+  // An option of the page is one of an interface of the types.
+  const types = Object.values(exports).filter((file) => file.types).map((file) => readFileSync(new URL(file.types, root), "utf8")).join("\n");
+  const options = page.slice(page.indexOf("## Options"), page.indexOf("## Classes"));
+  const named = [...options.matchAll(/^\| `\w+` \| `(\w+)` \|/gmu)].map((match) => match[1]);
+  assert.ok(named.length >= 15);
+  for (const name of named) assert.match(types, new RegExp(`^  ${name}\\?: |[{;] ${name}\\?: `, "mu"), name);
+});
+
 // --- constants and tables ---------------------------------------------------------------
 
 const asJson = (value) => {

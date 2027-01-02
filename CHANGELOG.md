@@ -1,5 +1,89 @@
 # Changelog
 
+## 0.19.0 — 2027-01-02
+
+`email`, `ID`, `QR` and `SEO` stay in Latin in Cyrillic text: `QR kod` → `QR код`. The suffix after
+a name or an abbreviation that stays in Latin is converted: `iPhoneni` → `iPhoneни`, `CRMga` →
+`CRMга`. Units of measurement are written by a table, in both directions: `50 Hz` ↔ `50 Гц`,
+`Quvvati, kVt` ↔ `Қуввати, кВт`. `stems` finds `qoʻshni` for `qoʻshningiz`. Eight known limits are
+lifted, and the others are in one table with an example each. The README is a short page now; the
+rest of it is in `docs/`.
+
+**The rules of `convert` change:** `RULES_VERSION` is `uz-2026-alphabet+project-2027.01`. By
+default only this changes: from Latin to Cyrillic, the words, units and limits below; from
+Cyrillic to Latin, the units and a number of years before `йиллик` or `йил аввал`; from Latin to
+Latin, the mark between a name or an abbreviation that stays and its suffix, `iPhone'da` →
+`iPhoneʼda`. The key of `normalize` does not change.
+
+### Added
+
+- **`email`, `e-mail`, `online`, `offline` and the abbreviations `ID IP QR HR AI EU USA GPT SEO LED`
+  stay in Latin** in Cyrillic text. They came out as `эмаил`, `онлине`, `ИД`, `ҚР` and `СЕО`. The
+  suffix and the word after a hyphen are converted: `IDsi` → `IDси`, `QR-kodni` → `QR-кодни`,
+  `emailga` → `emailга`. The abbreviations are read in capitals only. `SMS`, `PIN`, `SIM`, `VIP`,
+  `IT`, `PR` and `TV` are converted as before, and so are words that only begin so: `QRIM`, `AIDA`,
+  `IPLAR`, `SEOUL`, and `AI-95`, the petrol. `onlayn` and `oflayn` are `онлайн` and `офлайн`, as before.
+- **The suffix after an abbreviation with `c` or `w` is converted:** `CRMga` → `CRMга`, `CVsiz` →
+  `CVсиз`, `WHOning` → `WHOнинг`. Such words of two capitals or more stayed whole. Letters that are no
+  suffix of the library still leave the word whole: `CVss`, `CRMs`.
+- **The suffix after 19 names is converted:** `iPhone iPad iOS MacBook YouTube WhatsApp TikTok
+  LinkedIn ChatGPT GitHub PayPal PowerPoint JavaScript TypeScript WordPress OpenAI DeepSeek PhD
+  Windows` (`MIXED_CASE_NAMES`), in this spelling: `iPhoneni` → `iPhoneни`, `YouTubedagi` →
+  `YouTubeдаги`. A mark before the suffix is dropped, `iPhoneʼga` → `iPhoneга`, and so it is after
+  `CRM`. `OpenAI` stays in Latin too; it was `ОпенАИ`.
+- **23 units of measurement,** in both directions, with a suffix too: `Hz kHz MHz GHz`, `Vt kVt MVt
+  GVt`, `kV kVA MVA kVAr`, `Om kOm MOm`, `Pa kPa MPa GPa`, `dB dBA`, `kJ`, `kN`. `50 Hz` was `50 Ҳз`,
+  `50 Гц` was `50 Gs`, and `5 kVt` stayed in Latin. They need no number, as in the heading of a table:
+  `Bosim, MPa` → `Босим, МПа`, `Частота (МГц)` → `Chastota (MHz)`. Only `Hz`, `Vt`, `Om` and `Pa` are units
+  in two places alone: after a number, also with `ming` or `mlrd` (`2,5 mlrd kVt`) or another unit
+  and `/` or `·` between them (`200 g/kVt·soat`); and by themselves after a comma or a bracket
+  (`Chastota, Hz`).
+- `altmetrika` and its family are written with `ь`: `альтметрика`.
+- **`stems` and `is_form` read `-ng` and `-ngiz` after a word in `-ni`:** `qoʻshningiz` and
+  `qoʻshningga` are forms of `qoʻshni`. The letters `ning` were always read as the genitive. Of
+  14,688 forms of 204 words all give their word back, 99.59 % in 0.18.0. Where the letters may be
+  the genitive of another word of your list, that word is given, as before.
+- **`docs/api.md`:** every public name in one place, with its signature, what it gives, the release
+  that brought it and its name in JavaScript. The tests compare the page with the library.
+
+### Changed
+
+- **Eight known limits are no more:** the suffix of `iPhoneni` and the unit of `Quvvati, kVt`, as
+  above, and
+  - the last numeral of a series may have a suffix: `I–IIIda` → `I–IIIда` (was `И–IIIда`);
+  - `MIX` (a nail) and `DIV` (a giant) in capitals are words, `МИХ` and `ДИВ`, and numerals only
+    where `DXX` is one: before `yil` and its like, or in a series with another numeral;
+  - an Uzbek abbreviation may have any number of small letters before `DU`: `TermizDU` →
+    `ТермизДУ` (it stayed);
+  - the names that stay in Latin do so in capitals too: `GOOGLE` (was `ГООГЛЕ`), `WI-FI`;
+  - a mark between a name of the table and its suffix is dropped: `Botsvanaʼga` → `Ботсванага`
+    (was `Боцванаъга`);
+  - a number of 1000 to 2099 is a count before `йиллик`, `йиллиги` and `йил аввал`, `олдин`,
+    `илгари`, `муқаддам` or `бурун`, and keeps its space: `1000 йиллик` → `1000 yillik` (was
+    `1000-yillik`).
+- `DXX` and `MXX` are numerals before `йил`, `аср`, `боб`, `жилд` and `том` in Cyrillic letters too,
+  in a text of both scripts: `DXX йил, DXX` → `DXX йил, ДХХ` (was `ДХХ йил, ДХХ`).
+- Letters after a technical abbreviation that are no suffix of the library are not converted:
+  `HTTPd` stays (was `HTTPд`). Any lowercase letters were, since 0.12.0.
+- **In Latin the mark after these names is written as after any word:** `iPhone'da`, `CRM’da` and
+  `WhatsAppʻda` have `ʼ` in either alphabet, as `PDF'da` had. They stayed as they were typed.
+- **What the other functions say of these words:**
+  - `segments` has no `token` for a unit (`kVt`, `dB`), and a name of the list and its suffix are two
+    pieces, `iPhone` and `ni`. So `migration_report` counts such words in `words`, and a unit no more
+    in `protected`; `convert_detailed` has the reason `protected` for the name alone.
+  - `validate` takes `CRMга` and `iPhoneга` for Cyrillic words: they were `mixed-script`.
+  - `fold_homoglyphs`, `homoglyph_spans` and `fold=True` leave `CEOнинг` and `SEOнинг` as they are.
+    The Latin letters became Cyrillic ones, and `to_latin` with `fold=True` gave `SEOning` for `CEOнинг`.
+  - With `protect=False` the names stay too: `iPhone` was `иПҳоне`.
+- **The README is a page of under 400 lines,** and its sections are in `docs/` by topic. A table at
+  its end says where each one went. `docs/limits.md` has every known limit with an example, and the
+  tests convert each. The wheel is as before, without `docs/`; the sdist has them.
+
+### Golden
+
+- **Golden diff 0.18.0 → 0.19.0, of 1441 inputs: 3, in Cyrillic only.** `c1193` is `MIX`; `c1381` has
+  `LED`, `QR`, `IP` and `ID`; `c1405` has `WI-FI`. `tags` 0 / 57, `scripts` 0 / 6. No inputs are added.
+
 ## 0.18.0 — 2026-12-31
 
 `mend` puts a text copied from a PDF together again, before it is converted: `bo ‘yicha` →

@@ -114,7 +114,7 @@ const ROMAN_AS_AT_BA40A26 = [
   ["X", "Х"],
   ["D I L M V X", "Д И Л М В Х"],
   ["XIX asr, IV bob", "XIX аср, IV боб"],
-  ["MIX", "MIX"],
+  ["MIX", "МИХ"], // MIX until 0.19.0
   ["CD va DVD", "CD ва ДВД"],
   ["Karl V", "Карл V"],
   ["Lyudovik XIV va Lyudovik XV", "Людовик XIV ва Людовик XV"],
@@ -224,8 +224,9 @@ test("Roman numerals: one letter in both Latin orthographies", () => {
   }
 });
 
-test("Roman numerals: a word in capitals that is a numeral stays Latin (known limit)", () => {
-  assert.equal(toCyrillic("MIX"), "MIX");
+test("Roman numerals: MIX is a word since 0.19.0, and a numeral before yil", () => {
+  assert.equal(toCyrillic("MIX"), "МИХ");
+  assert.equal(toCyrillic("MIX yil"), "MIX йил");
 });
 
 test("Roman numerals: Cyrillic to Latin, already Latin", () => {
@@ -707,7 +708,7 @@ test("dates: boundaries", () => {
     ["2100 йил", LATIN_1995, "2100 yil"],
     ["476-yil", CYRILLIC, "476 йил"],
     ["2000 йил давомида", LATIN_1995, "2000-yil davomida"], // known limit
-    ["2000 йиллик тарих", LATIN_1995, "2000-yillik tarix"], // the same limit
+    ["2000 йиллик тарих", LATIN_1995, "2000 yillik tarix"], // the same limit until 0.19.0
     ["32 sentabr", CYRILLIC, "32 сентябрь"],
     ["32 сентябрь", LATIN_1995, "32 sentabr"],
     ["32-sentabr", CYRILLIC, "32-сентябрь"],

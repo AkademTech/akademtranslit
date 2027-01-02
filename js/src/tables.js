@@ -23,7 +23,7 @@ export const SCRIPTS = freeze([CYRILLIC, LATIN_1995, LATIN_2026]);
 // then this project's rule set, by the year and month of the release that last
 // changed their output, and its number in the month from the second one on
 // (2026.11.2). test/golden.test.js checks it against the golden file.
-export const RULES_VERSION = "uz-2026-alphabet+project-2026.12.13";
+export const RULES_VERSION = "uz-2026-alphabet+project-2027.01";
 
 // --- the two modifier marks --------------------------------------------------
 
@@ -283,6 +283,41 @@ export const TECHNICAL_NAMES = freeze([
   "Wi-Fi", "WiFi", "Bluetooth", "Google", "Gmail", "Yahoo", "Skype", "Zoom", "GitHub", "LinkedIn", "Apple", "Adobe",
   "Bing",
 ]);
+
+/**
+ * Short abbreviations that conversion keeps as they are too (0.19.0), in
+ * capitals only, alone or before an Uzbek suffix, which is converted: see
+ * tables.py for why they are not in TECHNICAL_ABBREVIATIONS.
+ */
+export const KEPT_ABBREVIATIONS = freeze(["ID", "IP", "QR", "HR", "AI", "EU", "USA", "GPT", "SEO", "LED"]);
+
+/** The words that conversion keeps as they are (0.19.0), in lowercase, with a capital first or all in capitals. */
+export const KEPT_WORDS = freeze(["email", "e-mail", "online", "offline"]);
+
+/**
+ * The names with a capital inside, or that Cyrillic text writes in Latin, whose
+ * Uzbek suffix is converted (0.19.0), in this spelling only: see tables.py.
+ */
+export const MIXED_CASE_NAMES = freeze([
+  "iPhone", "iPad", "iOS", "MacBook", "YouTube", "WhatsApp", "TikTok", "LinkedIn", "ChatGPT", "GitHub", "PayPal",
+  "PowerPoint", "JavaScript", "TypeScript", "WordPress", "OpenAI", "DeepSeek", "PhD", "Windows",
+]);
+
+/**
+ * The units that are written by this table and not by the letters (0.19.0):
+ * [latin, cyrillic], in both Latin alphabets, in this case only: see tables.py.
+ */
+export const UNITS = pairs([
+  ["Hz", "Гц"], ["kHz", "кГц"], ["MHz", "МГц"], ["GHz", "ГГц"],
+  ["Vt", "Вт"], ["kVt", "кВт"], ["MVt", "МВт"], ["GVt", "ГВт"],
+  ["kV", "кВ"], ["kVA", "кВА"], ["MVA", "МВА"], ["kVAr", "кВАр"],
+  ["Om", "Ом"], ["kOm", "кОм"], ["MOm", "МОм"],
+  ["Pa", "Па"], ["kPa", "кПа"], ["MPa", "МПа"], ["GPa", "ГПа"],
+  ["dB", "дБ"], ["dBA", "дБА"], ["kJ", "кЖ"], ["kN", "кН"],
+]);
+
+/** Those of UNITS that need a number before them, or stand alone after a comma or a bracket (0.19.0): see tables.py. */
+export const UNITS_BESIDE_A_NUMBER = freeze(["Hz", "Vt", "Om", "Pa"]);
 
 /**
  * The abbreviations of Uzbek whose letters the rules do not give (0.16.0):

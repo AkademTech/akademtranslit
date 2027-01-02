@@ -6,7 +6,8 @@
 // parts of compound words (prefixes.tsv) let a stem of the table be found
 // after them: fotoobyektiv -> фотообъектив. B1: an Uzbek suffix after a
 // token that ends in a digit or two capitals, or after a term, is converted:
-// SpO2da -> SpO2да; other tokens are whole (eLearning, iPhoneni).
+// SpO2da -> SpO2да; other tokens are whole (eLearning, mmHgga), but for the
+// names of a list since 0.19.0 (iPhoneni).
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -187,6 +188,10 @@ const TOKEN_SUFFIXES = [
   // The names of TECHNICAL_NAMES (0.12.0; whole before).
   ["GitHubda", "GitHubда"],
   ["WiFida", "WiFiда"],
+  // Those of MIXED_CASE_NAMES (0.19.0; whole before).
+  ["iPhoneni", "iPhoneни"],
+  ["YouTubeda", "YouTubeда"],
+  ["PhDga", "PhDга"],
 ];
 
 // Any other token is whole, as 0.4.1 has it.
@@ -197,11 +202,8 @@ const WHOLE_TOKENS = [
   "eKundalik",
   "eTalim",
   "eSim",
-  "iPhoneni",
-  "YouTubeda",
   "eGovda",
   "AkademTechda",
-  "PhDga",
   "pHda",
   "mmHgga",
   "WiFi",
@@ -305,8 +307,8 @@ const ROMAN_SUFFIXES = [
   ["XLga", "ХЛга"],
   ["XLIda", "ХЛИда"],
   ["MMXXVIdagi", "ММХХВИдаги"],
-  ["CDda", "CDda"],
-  ["XCIXda", "XCIXda"],
+  ["CDda", "CDда"], // whole until 0.19.0
+  ["XCIXda", "XCIXда"],
 ];
 
 test("B2: a Roman numeral with a suffix", () => {
@@ -326,7 +328,7 @@ test("B2: a Roman numeral with a suffix", () => {
 const FOREIGN = [
   ["Facebookda", "Facebookda", "Facebookda"],
   ["COVID-19ga", "COVID-19га", "COVID-19ga"],
-  ["WHOning", "WHOning", "WHOning"],
+  ["WHOning", "WHOнинг", "WHOning"], // whole until 0.19.0
   ["Microsoft", "Microsoft", "Microsoft"],
   ["Chicago", "Chicago", "Chicago"],
   ["show", "show", "show"],

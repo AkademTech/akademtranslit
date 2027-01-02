@@ -38,7 +38,7 @@ jobs:
       - name: Validate classifiers
         run: uv run --no-project --python 3.12 --with trove-classifiers -- python tools/check_classifiers.py
       # The time of the commit goes into the wheel as the time of every file,
-      # so that the wheel can be built again from the tag (see the README).
+      # so that the wheel can be built again from the tag (docs/development.md).
       - name: Build sdist and wheel
         run: |
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"

@@ -538,10 +538,12 @@ def test_sh_and_ch_after_a_capital_are_one_capital():
 
 def test_known_limitation_mixed_case_uzbek_words_are_tokens():
     """A misspelled Uzbek word with mixed case, and an Uzbek abbreviation with
-    five or more lowercase letters, are protected (see the README)."""
+    five or more lowercase letters before other letters than DU, are protected
+    (see docs/limits.md)."""
     assert segments("ToshKent") == [("ToshKent", "token")]
     assert segments("tOSHKENT") == [("tOSHKENT", "token")]
-    assert segments("TermizDU") == [("TermizDU", "token")]
+    assert segments("AndijonDTU") == [("AndijonDTU", "token")]
+    assert segments("TermizDU") == [("TermizDU", None)]  # a token until 0.19.0
 
 
 # --- numbers with a suffix and Uzbek abbreviations are not tokens -----------------

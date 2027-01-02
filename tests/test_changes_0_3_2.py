@@ -113,7 +113,7 @@ ROMAN_AS_AT_BA40A26 = [
     ("X", "Х"),
     ("D I L M V X", "Д И Л М В Х"),
     ("XIX asr, IV bob", "XIX аср, IV боб"),
-    ("MIX", "MIX"),
+    ("MIX", "МИХ"),  # MIX until 0.19.0
     ("CD va DVD", "CD ва ДВД"),
     ("Karl V", "Карл V"),
     ("Lyudovik XIV va Lyudovik XV", "Людовик XIV ва Людовик XV"),
@@ -217,9 +217,10 @@ def test_roman_numerals_one_letter_in_both_latin_orthographies(latin_1995, latin
     assert to_cyrillic(latin_2026) == cyrillic
 
 
-def test_a_word_in_capitals_that_is_a_numeral_stays_latin():
-    """Known limit (README): MIX is 1009, so it stays."""
-    assert to_cyrillic("MIX") == "MIX"
+def test_a_word_in_capitals_that_is_a_numeral():
+    """MIX is 1009 by its letters, and stayed until 0.19.0; before yil it still does."""
+    assert to_cyrillic("MIX") == "МИХ"
+    assert to_cyrillic("MIX yil") == "MIX йил"
 
 
 @pytest.mark.parametrize("target", LATIN)
@@ -732,9 +733,10 @@ DATE_BOUNDARIES = [
     ("2100 йил", LATIN_1995, "2100 yil"),
     # Three digits are a year to Cyrillic, below 1000 they are not to Latin.
     ("476-yil", CYRILLIC, "476 йил"),
-    # Known limit: a count of 1000 to 2099 years is read as a year.
+    # Known limit: a count of 1000 to 2099 years is read as a year, except
+    # before -yillik and a few words since 0.19.0.
     ("2000 йил давомида", LATIN_1995, "2000-yil davomida"),
-    ("2000 йиллик тарих", LATIN_1995, "2000-yillik tarix"),
+    ("2000 йиллик тарих", LATIN_1995, "2000 yillik tarix"),
     # Not a day of a month, not a number as written, not one separator.
     ("32 sentabr", CYRILLIC, "32 сентябрь"),
     ("32 сентябрь", LATIN_1995, "32 sentabr"),
@@ -917,7 +919,7 @@ NEW_INPUTS = {
     "c1191": ("I. Boʻriyev va M. Asadullayev", "roman", "latin_1995",
               ("И. Бўриев ва М. Асадуллаев", None, "I. Böriyev va M. Asadullayev")),
     "c1192": ("Pyotr I.", "roman", "latin_1995", ("Пётр И.", None, None)),
-    "c1193": ("MIX", "roman", "latin_1995", (None, None, None)),
+    "c1193": ("MIX", "roman", "latin_1995", ("МИХ", None, None)),  # MIX until 0.19.0
     "c1194": ("XIX аср ва Пётр I", "roman", "cyrillic", (None, "XIX asr va Pyotr I", "XIX asr va Pyotr I")),
     # XIXda: ХИХда until 0.5.0, which keeps a numeral before a suffix.
     "c1195": ("CD va DVD, IIII, Xix, XIXda", "roman", "latin_1995", ("CD ва ДВД, ИИИИ, Хих, XIXда", None, None)),

@@ -13,7 +13,7 @@ The library does two jobs, and keeps them apart:
   URLs, e-mail addresses, DOIs, markup, placeholders, file paths, terms the
   caller names and tokens such as `pH`. `latin_1995` ↔ `latin_2026`
   round-trips exactly for canonical text; the Cyrillic round trip has the
-  gaps listed in the README under "Guarantees, and their limits".
+  gaps listed in [limits.md](limits.md#guarantees-and-their-limits).
 - **Normalization** (`normalize`) is deliberately lossy. It gives one key for
   the same word in all three orthographies, for search and deduplication, and
   the key is never meant to be shown.
@@ -554,7 +554,8 @@ stems:
   (`deposit`); there is no rule, because `resurs` and `hosil` have the same letters, and
   `sz.tsv` there has the words that the tests ask, both kinds. The 51 rows of 0.18.0 are
   terms in `-oz` and `-oza` (`stenos`, `glukosa`), and `oz.tsv` has their words. `--report` lists the
-  lex.uz pairs that the step makes wrong; the README has their number. The library
+  lex.uz pairs that the step makes wrong; [table-of-stems.md](table-of-stems.md#measurements)
+  has their number. The library
   reads the table as before.
 - The families of terms (0.17.0): `evaluation/terms-2026-12/families.tsv`, which
   `tools/build_lexicon.py` writes as `FAMILIES`, the fifth argument of `Lexicon`,
@@ -615,7 +616,8 @@ In 0.5.0:
   token only before all the lowercase `a`-`z` at its end, when they are
   `STEM_SUFFIXES` whole and what is left ends in a digit or in a capital
   after a capital or a digit and is still a token (`SpO2` + `dagi`,
-  `ChatGPT` + `da`); any other token is whole (`iPhoneni`, `eLearning`).
+  `ChatGPT` + `da`), and after a name of a list (`rules.suffix_of_name`;
+  0.12.0 and 0.19.0); any other token is whole (`mmHgga`, `eLearning`).
   After a term the suffix is `_suffix_after` (lowercase `a`-`z`,
   `STEM_SUFFIXES` whole, one letter only after a digit or a capital that
   follows no lowercase letter) up to the end of the word; `_Terms.find`
@@ -679,6 +681,42 @@ found in a case other than its own (`_Terms.exact`, the terms as given), so
 `parda` with the term `PAR` is a word. The port has the same in
 `termsPattern` (`TERM_START`, `reachOf`).
 
+In 0.19.0, what stays in Latin in Cyrillic text, and units. `rules._kept_word`, which
+`technical_abbreviation` asks first, keeps `tables.KEPT_ABBREVIATIONS` and
+`tables.KEPT_WORDS`, so `validate` and `fold_homoglyphs` read `IDси` in two parts as they
+do `PDFга`. They are not in `TECHNICAL_ABBREVIATIONS` for two reasons: a part in capitals
+beside one of those stays, and `QR-KOD` has a word there; and two capitals and a suffix
+in capitals are often another word (`IPLAR`, `AIDA`, `QRIM`), so only some of them take a
+suffix in capitals. `e-mail` is two words: `mail` looks at the text before it, and `e` at
+the text after it, before the rule of `e-ilova`.
+
+`technical_abbreviation` also splits two capitals or more that `foreign_word` keeps
+(`CRMga`) and the names of `tables.MIXED_CASE_NAMES` (`iPhoneni`) from a suffix. What is a
+suffix there is `rules._is_ending`: `STEM_ENDINGS`, the endings that `stems` takes off, or
+one more after `-dagi`, read in the 1995 spelling. Lowercase letters that are none leave
+the word whole, after the abbreviations of the closed list too (`HTTPd`). After the names
+it is `rules.suffix_of_name`, the `STEM_SUFFIXES` of a token, so that a suffix `protect`
+leaves out of the span (`_token_head`) is the one the rules convert. `_word` passes what
+stays before a suffix through `kept_in_cyrillic`, which drops the mark after these two
+kinds and no other: `PDFʼга` has kept it since 0.12.0.
+
+`rules.unit_of_measurement`, which `_word` asks next, writes `tables.UNITS` between the two
+scripts only. For the four of `tables.UNITS_BESIDE_A_NUMBER` it asks for a number before
+the word (`rules.after_number`: at most `rules._REACH` characters of the text before it,
+also from the piece before a protected span), or for a comma or a bracket before it and
+nothing but the end of a cell after it. `_word` calls it only for a word that begins as a
+unit does (`rules.UNIT_BEGINNINGS`). `protect._is_converted` tells `_find_token` that such a
+word, and a name with a mark and a suffix, is no token. `normalize` reads none of the lists:
+the search keys are as they were, `50 gs` for `50 Гц`.
+
+Six more known limits were lifted in 0.19.0, each where its rule is. `_roman_numerals` links a
+series to a last word that `roman_numeral_suffix` reads; the word itself is converted as
+before. `numeral_abbreviation` has `MIX` and `DIV` beside `DXX` and `MXX`, and the words that
+make them numerals in both scripts. `technical_abbreviation` has the names of
+`TECHNICAL_NAMES` in capitals. `_proper_names` drops the marks between a name and its suffix.
+`protect._UZBEK_ABBREVIATION_RE` takes more small letters before `DU`. `_latin_date` asks
+`_YEARS_COUNTED_RE` about the text after the number.
+
 ## Normalization
 
 `normalize` runs these steps in order:
@@ -738,7 +776,7 @@ and the key of each letter of eight blocks is compared with Python's
 (`normalize.keys` in `tables-<version>.json`).
 
 Romanization variants (`kh`/`x`, `zh`/`j`) are not folded; the module
-docstring says why. The README ("Versioning") promises that `normalize`
+docstring says why. [Versioning](development.md#versioning) promises that `normalize`
 output does not change in a patch release: search indexes are built on it.
 
 ## Sorting and detection
@@ -804,8 +842,8 @@ the pieces of text between the protected spans:
 2. each character followed by one or more characters of Unicode category `M`
    is a `decomposed` finding if NFC changes the run;
 3. each word of `_WORD_RE`, unless it is made of marks only, goes to
-   `_check_word`, which returns the first row of the table in the README
-   ("Check a text") that applies, or nothing. Of a word that
+   `_check_word`, which returns the first row of the table in
+   [Check a text](validating.md#check-a-text) that applies, or nothing. Of a word that
    `rules.kept_and_suffix` splits (`PDFга`, `IIIда`; 0.12.0) it checks the
    suffix only, and puts the kept part before the suggestion. The row is chosen by
    `word_class` and by the characters of the word (the look-alikes of `ö`
@@ -1096,8 +1134,8 @@ in `&hearts; 1991-yil` and the reference before it are one piece of text to
 ## Stability and compatibility
 
 - The public API is the 58 names in `__all__` in `__init__.py`, the 11 in
-  `__all__` in `documents.py`, and the command line as the README describes
-  it.
+  `__all__` in `documents.py`, and the command line as
+  [command-line.md](command-line.md) describes it.
 - `golden/` holds the output of the public functions on 1441 fixed inputs,
   `inputs.json`, and of the tag functions on 57 tags and 6 names,
   `tag-inputs.json` (both append-only), one file per release from
@@ -1180,7 +1218,9 @@ run and no install is needed.
   `evaluation/misspellings-2026-12/sz.tsv`; `linear` with a clock of its own; a long
   word of `ц`; `STEM_ENDINGS`, and the borders of words that were left in 0.17.0);
   `test_changes_0_18_0.py` (0.18.0: the terms in `-oz` and `-oza` with `s`, on the 97 words
-  of `evaluation/misspellings-2026-12/oz.tsv`).
+  of `evaluation/misspellings-2026-12/oz.tsv`); `test_changes_0_19_0.py` (0.19.0: what
+  stays in Latin and the units, on `kept_samples.py`; a word in `-ni` in `stems`; the
+  known limits that are no more, on `limit_samples.py`).
 - Mending: `test_mend.py` (`mend` and `mend_detailed` on `mend_samples.py` and on
   `evaluation/mend-2026-12/`: what is mended, what stays, that a mended text does not
   change again, and that no letter is lost in texts made at random).
@@ -1226,7 +1266,10 @@ run and no install is needed.
   `test_document_mend.py` (0.18.0) has the documents of `mend_documents.py`, with
   `mend=True`, and `test_formulas.py` the formulas. The port does the same (`js/test/documents.test.js`).
 - Contracts: `test_golden.py`, `test_public_api_compat.py`, `test_readme.py`
-  (README examples, via doctest), `test_privacy.py` (no I/O in the library;
+  (the examples of the README and of `docs/`, via doctest, the lines of the
+  console blocks, the links, and each row of the table of `limits.md`),
+  `test_api_page.py` (the names and signatures of `api.md` are those of the
+  library; `js/test/api.test.js` has the names of the port), `test_privacy.py` (no I/O in the library;
   the command-line tool imports only what it may and opens files only to
   read them, but for the `OUT` of `document`).
 - The CLDR check: `test_check_cldr.py` (which golden file
@@ -1234,7 +1277,7 @@ run and no install is needed.
   test `normalize`, a word list or `convert_name`; the check itself needs PyICU
   and is not run by the tests).
 
-The measurements of the README are made by `tools/evaluate.py` (conversion, on
+The measurements of these pages are made by `tools/evaluate.py` (conversion, on
 the word pairs of `evaluation/lexuz-2026-12/`), `evaluate_russian.py`,
 `evaluate_english.py` and `evaluate_forms.py`; `tools/bench.py` measures the
 speed. The tests do not run them. `tools/check_classifiers.py` checks the
@@ -1274,8 +1317,8 @@ classifiers of `pyproject.toml`, in CI.
   checks the packages against `SHA256SUMS-dist` and creates the GitHub
   release with notes from `CHANGELOG.md`, the packages, `SHA256SUMS-dist`,
   `inputs.json`, `golden-<version>.json` and `golden/SHA256SUMS`, which lists
-  every golden file, not only those two (the README checks it with
-  `--ignore-missing`). Run by hand, the workflow only builds.
+  every golden file, not only those two ([Release files](development.md#release-files)
+  checks it with `--ignore-missing`). Run by hand, the workflow only builds.
 - Actions are pinned to commit hashes, and the workflows default to
   read-only repository permissions.
 
@@ -1287,7 +1330,7 @@ tests check it byte for byte against the same golden vectors, and against
 fixtures that `js/tools/make-fixtures.py` makes from the library; see
 [js/README.md](../js/README.md). `js/test/changes-0.3.2.test.js` has the
 tables of `tests/test_changes_0_3_2.py`, and `js/test/readme.test.js` runs
-the JavaScript examples of the README and of `docs/mend.md`, as `test_readme.py` runs the
+the JavaScript examples of the README and of `docs/`, as `test_readme.py` runs the
 Python ones. The table of stems is `js/src/lexicon.js`, written by
 `tools/build_lexicon.py` with `lexicon_data.py`; `index.js` does not import
 it, and `convert`, `toCyrillic`, `validate` and `validateCounts` take it as

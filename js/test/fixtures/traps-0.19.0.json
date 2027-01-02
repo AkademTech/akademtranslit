@@ -1,7 +1,7 @@
 {
  "schema": "akademtranslit-js-fixture-traps/1",
- "library_version": "0.18.0",
- "rules_version": "uz-2026-alphabet+project-2026.12.13",
+ "library_version": "0.19.0",
+ "rules_version": "uz-2026-alphabet+project-2027.01",
  "inputs_sha256": "6182a8015b98b7d4d0e91f4ae1c9aca24b70500183d204f85603aa88910f8a5a",
  "made_by": "js/tools/make-fixtures.py",
  "terms": [
@@ -659,7 +659,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -668,7 +668,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀𝐁 Toşkent şahri"
     },
@@ -1205,7 +1205,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -1214,7 +1214,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𐐀𐐨 özbek 𐐨𐐀"
     },
@@ -1935,7 +1935,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        29,
@@ -1951,7 +1951,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        29,
@@ -2610,7 +2610,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -2632,7 +2632,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -3590,7 +3590,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -3630,7 +3630,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -4072,7 +4072,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -4081,7 +4081,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "Ta𝐀ş𝐁kent 𝐚𝐛"
     },
@@ -4572,7 +4572,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -4594,7 +4594,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -5363,7 +5363,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -5385,7 +5385,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -6276,7 +6276,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -6304,7 +6304,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -6928,7 +6928,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -6944,7 +6944,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -8959,7 +8959,7 @@
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "Sayt: Kun.uz, KUN.İNFO, ſhahar.uz, HTTPſ://x.uz/a, www.Kun.uz, İnfo.uz"
     },
@@ -8968,7 +8968,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        55,
@@ -10994,7 +10994,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        27,
@@ -11010,7 +11010,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        27,
@@ -11903,7 +11903,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        16,
@@ -11919,7 +11919,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        16,
@@ -12317,7 +12317,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -12326,7 +12326,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": " Toşkent \u001f"
     },
@@ -13359,7 +13359,7 @@
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -13368,7 +13368,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n,plural, one {# kitob} other {# kitob}}"
     },
@@ -14317,7 +14317,7 @@
      "changed": 0,
      "protected": 2,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "https://x.uzmatn https://y.uz﻿matn"
     },
@@ -14326,7 +14326,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        30,
@@ -15676,7 +15676,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -15685,7 +15685,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "Ⅻ asr, x² va ½ qism, Ⅳ-bob, ²şahar ⅧⅧ"
     },
@@ -16624,7 +16624,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
@@ -16633,7 +16633,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "STRASSE Straße ǅemal İstanbul ŉ İSH"
     },
@@ -17364,7 +17364,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -17373,7 +17373,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ΣΑΣ σας ΟΔΟΣ ΑΣ.Β"
     },
@@ -17888,7 +17888,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
@@ -17897,7 +17897,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ǅamol ǄAMOL ǆamol"
     },
@@ -18486,7 +18486,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -18514,7 +18514,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -20102,7 +20102,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://shahar.uz/b}}"
     },
@@ -20111,7 +20111,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n, plural, one {https://x.uz/a} other {sayt https://şahar.uz/b}}"
     },
@@ -22255,7 +22255,7 @@
      "changed": 2,
      "protected": 7,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -22264,7 +22264,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{n, select, a {fayl.docx} other {x}} {g, selectordinal, offset:1 one {#çi} other {#-çi}}"
     },
@@ -24344,7 +24344,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -24353,7 +24353,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "{a, plural, one {{b, select, x {{c, plural, one {# ta} other {# ta}}} other {y}}} other {z}}"
     },
@@ -26683,7 +26683,7 @@
      "changed": 0,
      "protected": 8,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -26692,7 +26692,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "%1$s va %(name)s, 50%dan {{ ism }} <!-- izoh --> <b class=\"x>y\">matn</b> &amp; &#x1F;"
     },
@@ -28290,7 +28290,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -28299,7 +28299,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "C:\\Users\\Ali\\hujjat.docx ~/papka/fayl ../a/b «/c/d» kirill/lotin"
     },
@@ -29247,13 +29247,13 @@
     "convert_name_to_latin_2026": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
     "hyphenate": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
     "mend": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
-    "convert_auto_to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "convert_auto_to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD АкадемИД 10та 2026йил 100мг ТошДУга ChatGPTда",
     "convert_auto_to_latin_1995_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
-    "convert_auto_to_latin_2026_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda",
+    "convert_auto_to_latin_2026_protect_false": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ChatGPTda",
     "convert_terms_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ToshDU ChatGPT PhD AkademID 10та 2026йил 100мг ToshDUга ChatGPTда",
     "convert_tags_latin_1995_to_cyrillic": "pH 7,4 SpO2 B12 3D iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD AkademID 10та 2026йил 100мг ТошДУга ChatGPTда",
     "to_latin_tag_latin_1995": "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
-    "to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д иПҳоне McDonald МЧЖ АҚШ ТошДУ ЧатГПТ ПҳД АкадемИД 10та 2026йил 100мг ТошДУга ЧатГПТда",
+    "to_cyrillic_protect_false": "пҲ 7,4 СпО2 Б12 3Д iPhone McDonald МЧЖ АҚШ ТошДУ ChatGPT PhD АкадемИД 10та 2026йил 100мг ТошДУга ChatGPTда",
     "segments_protect_false": [
      [
       "pH 7,4 SpO2 B12 3D iPhone McDonald MChJ AQSh ToshDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToshDUga ChatGPTda",
@@ -29573,22 +29573,10 @@
       "ToşDU"
      ],
      [
-      52,
-      59,
-      "digraph",
-      "ÇatGPT"
-     ],
-     [
       92,
       100,
       "digraph",
       "ToşDUga"
-     ],
-     [
-      101,
-      110,
-      "digraph",
-      "ÇatGPTda"
      ]
     ],
     "validate_tag_cyrillic": [],
@@ -30107,7 +30095,7 @@
      [
       19,
       25,
-      "иПҳоне",
+      "iPhone",
       "certain",
       [],
       []
@@ -30189,7 +30177,7 @@
      [
       52,
       59,
-      "ЧатГПТ",
+      "ChatGPT",
       "certain",
       [],
       []
@@ -30205,7 +30193,7 @@
      [
       60,
       63,
-      "ПҳД",
+      "PhD",
       "certain",
       [],
       []
@@ -30301,7 +30289,7 @@
      [
       101,
       110,
-      "ЧатГПТда",
+      "ChatGPTда",
       "certain",
       [],
       []
@@ -31317,7 +31305,7 @@
      [
       52,
       59,
-      "ÇatGPT",
+      "ChatGPT",
       "certain",
       [],
       []
@@ -31429,7 +31417,7 @@
      [
       101,
       110,
-      "ÇatGPTda",
+      "ChatGPTda",
       "certain",
       [],
       []
@@ -31447,7 +31435,7 @@
      "changed": 4,
      "protected": 10,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        40,
@@ -31460,10 +31448,10 @@
     },
     "migration_report_protect_false": {
      "words": 17,
-     "changed": 6,
+     "changed": 4,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        40,
@@ -31472,7 +31460,7 @@
        "AQSH"
       ]
      ],
-     "result": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ÇatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ÇatGPTda"
+     "result": "pH 7,4 SpO2 B12 3D iPhone McDonald MÇJ AQŞ ToşDU ChatGPT PhD AkademID 10ta 2026yil 100mg ToşDUga ChatGPTda"
     },
     "str_lower": "ph 7,4 spo2 b12 3d iphone mcdonald mchj aqsh toshdu chatgpt phd akademid 10ta 2026yil 100mg toshduga chatgptda",
     "str_upper": "PH 7,4 SPO2 B12 3D IPHONE MCDONALD MCHJ AQSH TOSHDU CHATGPT PHD AKADEMID 10TA 2026YIL 100MG TOSHDUGA CHATGPTDA"
@@ -32566,7 +32554,7 @@
      "changed": 1,
      "protected": 1,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        11,
@@ -32582,7 +32570,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        11,
@@ -34016,7 +34004,7 @@
      "changed": 7,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -34038,7 +34026,7 @@
      "changed": 7,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -34726,7 +34714,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -34748,7 +34736,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -35464,7 +35452,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -35473,7 +35461,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "ﬁle ﬀ Ⅳ ª º"
     },
@@ -36044,7 +36032,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        13,
@@ -36060,7 +36048,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        13,
@@ -36785,7 +36773,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -36801,7 +36789,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -37199,7 +37187,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -37208,7 +37196,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "   Toşkent 　"
     },
@@ -37893,7 +37881,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -37915,7 +37903,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -38898,7 +38886,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -38926,7 +38914,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -39985,7 +39973,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -40019,7 +40007,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -40483,7 +40471,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -40499,7 +40487,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -40973,7 +40961,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -40982,7 +40970,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀 𝐚 𝟎 𐐀"
     },
@@ -41105,7 +41093,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": ""
     },
@@ -41114,7 +41102,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": ""
     },
@@ -42219,7 +42207,7 @@
      "changed": 0,
      "protected": 3,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "https://Ş𝐀.uz https://𝐀Çx.uz https://Şx.uz"
     },
@@ -42228,7 +42216,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        8,
@@ -43772,7 +43760,7 @@
      "changed": 0,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -43781,7 +43769,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "hisobot2.docx v2.pdf www.kun.uz/a <!-- a > b --> 2026yil.pdf"
     },
@@ -44279,7 +44267,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -44301,7 +44289,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -45135,7 +45123,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -45169,7 +45157,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -45834,7 +45822,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -45856,7 +45844,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -46660,7 +46648,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -46682,7 +46670,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -47911,7 +47899,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -47920,7 +47908,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "😀1991-yil 𝐀1991-yil ١1991-yil ²1991 yil Ⅻ1991-yil"
     },
@@ -48824,7 +48812,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -48840,7 +48828,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -49877,7 +49865,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -49886,7 +49874,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "XIX́ asr, I𝐀. I. ＸＩＸ XIX😀. I😀."
     },
@@ -50902,7 +50890,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -50942,7 +50930,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -51759,7 +51747,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        36,
@@ -51775,7 +51763,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        36,
@@ -53824,7 +53812,7 @@
      "changed": 0,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -53833,7 +53821,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "<b>1991</b>-yil {n}-yil %1$s yil 1991-{yil} https://x.uz/1-sentabr 1-sentabr"
     },
@@ -53848,7 +53836,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2da phi 3di b12da covid19ga chatgptda phdga phda iphonena spo2da",
-    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "sort_key_cyrillic": [
@@ -54276,10 +54264,10 @@
     "convert_from_cyrillic_to_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_cyrillic_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_from_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "convert_from_latin_1995_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_1995_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_from_latin_2026_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "convert_from_latin_2026_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_from_latin_2026_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "fold_cyrillic": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -54334,11 +54322,11 @@
       null
      ],
      [
-      "iPhoneni",
+      "iPhone",
       "token"
      ],
      [
-      " ",
+      "ni ",
       null
      ],
      [
@@ -54414,11 +54402,11 @@
       null
      ],
      [
-      "PhDga",
+      "PhD",
       "token"
      ],
      [
-      " ",
+      "ga ",
       null
      ],
      [
@@ -54690,7 +54678,7 @@
       "á"
      ]
     ],
-    "convert_fold_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_fold_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "convert_fold_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_fold_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "russian_spans": [],
@@ -54746,84 +54734,84 @@
        ]
       ],
       [
-       18,
+       19,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       20,
+       21,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       25,
+       26,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       27,
+       28,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       42,
+       44,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       46,
+       48,
        "certain",
        [
         "protected"
@@ -54847,7 +54835,8 @@
       "WiFi",
       "да",
       " ",
-      "iPhoneni",
+      "iPhone",
+      "ни",
       " ",
       "mmHgga",
       " ",
@@ -54871,7 +54860,8 @@
       " ",
       "ChatGPTDA",
       " ",
-      "PhDga",
+      "PhD",
+      "га",
       " ",
       "pHda",
       " ",
@@ -54933,84 +54923,84 @@
        ]
       ],
       [
-       18,
+       19,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       20,
+       21,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       25,
+       26,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       27,
+       28,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       42,
+       44,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       46,
+       48,
        "certain",
        [
         "protected"
@@ -55034,7 +55024,8 @@
       "WiFi",
       "da",
       " ",
-      "iPhoneni",
+      "iPhone",
+      "ni",
       " ",
       "mmHgga",
       " ",
@@ -55058,7 +55049,8 @@
       " ",
       "ChatGPTDA",
       " ",
-      "PhDga",
+      "PhD",
+      "ga",
       " ",
       "pHda",
       " ",
@@ -55120,84 +55112,84 @@
        ]
       ],
       [
-       18,
+       19,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       20,
+       21,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       25,
+       26,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       27,
+       28,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       42,
+       44,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       46,
+       48,
        "certain",
        [
         "protected"
@@ -55221,7 +55213,8 @@
       "WiFi",
       "da",
       " ",
-      "iPhoneni",
+      "iPhone",
+      "ni",
       " ",
       "mmHgga",
       " ",
@@ -55245,7 +55238,8 @@
       " ",
       "ChatGPTDA",
       " ",
-      "PhDga",
+      "PhD",
+      "ga",
       " ",
       "pHda",
       " ",
@@ -55255,7 +55249,7 @@
       "dá"
      ]
     },
-    "convert_nodates_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_nodates_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "convert_nodates_to_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_nodates_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "convert_name_to_cyrillic": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА PhDга пҲда иПҳонен𝐀 СпО2dá",
@@ -55263,13 +55257,13 @@
     "convert_name_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "hyphenate": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "mend": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFiда иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
+    "convert_auto_to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFiда iPhoneни ммҲгга ChatGPTда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА PhDга пҲда иПҳонен𝐀 СпО2dá",
     "convert_auto_to_latin_1995_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
-    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_auto_to_latin_2026_protect_false": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
+    "convert_terms_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
+    "convert_tags_latin_1995_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "to_latin_tag_latin_1995": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
-    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFiда иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА ПҳДга пҲда иПҳонен𝐀 СпО2dá",
+    "to_cyrillic_protect_false": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFiда iPhoneни ммҲгга ChatGPTда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА PhDга пҲда иПҳонен𝐀 СпО2dá",
     "segments_protect_false": [
      [
       "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
@@ -55326,11 +55320,11 @@
       null
      ],
      [
-      "iPhoneni",
+      "iPhone",
       "token"
      ],
      [
-      " ",
+      "ni ",
       null
      ],
      [
@@ -55406,11 +55400,11 @@
       null
      ],
      [
-      "PhDga",
+      "PhD",
       "token"
      ],
      [
-      " ",
+      "ga ",
       null
      ],
      [
@@ -55430,7 +55424,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_terms_ci_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "segments_terms_ci": [
      [
       "SpO2",
@@ -55481,11 +55475,11 @@
       null
      ],
      [
-      "iPhoneni",
+      "iPhone",
       "token"
      ],
      [
-      " ",
+      "ni ",
       null
      ],
      [
@@ -55561,11 +55555,11 @@
       null
      ],
      [
-      "PhDga",
+      "PhD",
       "token"
      ],
      [
-      " ",
+      "ga ",
       null
      ],
      [
@@ -55635,11 +55629,11 @@
       null
      ],
      [
-      "iPhoneni",
+      "iPhone",
       "token"
      ],
      [
-      " ",
+      "ni ",
       null
      ],
      [
@@ -55715,11 +55709,11 @@
       null
      ],
      [
-      "PhDga",
+      "PhD",
       "token"
      ],
      [
-      " ",
+      "ga ",
       null
      ],
      [
@@ -55768,12 +55762,6 @@
      ]
     ],
     "validate_latin_2026_protect_false": [
-     [
-      55,
-      64,
-      "digraph",
-      "ÇatGPTda"
-     ],
      [
       103,
       112,
@@ -55940,9 +55928,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "normalize_apostrophes_unicode_strip_stress": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ChatGPTDA PhDga pHda iPhonen𝐀 SpO2da",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
-    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
+    "convert_auto_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "validate_cyrillic_lexicon_false": [
      [
       138,
@@ -56106,12 +56094,20 @@
      ],
      [
       39,
-      47,
-      "iPhoneni",
+      45,
+      "iPhone",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      45,
+      47,
+      "ни",
+      "certain",
+      [],
       []
      ],
      [
@@ -56318,12 +56314,20 @@
      ],
      [
       113,
-      118,
-      "PhDga",
+      116,
+      "PhD",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      116,
+      118,
+      "га",
+      "certain",
+      [],
       []
      ],
      [
@@ -56535,7 +56539,7 @@
      [
       39,
       47,
-      "иПҳонени",
+      "iPhoneни",
       "certain",
       [],
       []
@@ -56567,7 +56571,7 @@
      [
       55,
       64,
-      "ЧатГПТда",
+      "ChatGPTда",
       "certain",
       [],
       []
@@ -56763,7 +56767,7 @@
      [
       113,
       118,
-      "ПҳДга",
+      "PhDга",
       "certain",
       [],
       []
@@ -56833,8 +56837,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
-    "convert_skip_english_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneni mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDga pHda иПҳонен𝐀 SpO2dá",
+    "convert_skip_russian_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
+    "convert_skip_english_to_cyrillic": "SpO2да SpO2даги SpO2и WiFi HiFi WiFiда iPhoneни mmHgga ChatGPTда HbA1c SpO2'da pHi 3Dи B12да COVID19га ChatGPTDA PhDга pHda иПҳонен𝐀 SpO2dá",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -56978,12 +56982,20 @@
      ],
      [
       39,
-      47,
-      "iPhoneni",
+      45,
+      "iPhone",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      45,
+      47,
+      "ni",
+      "certain",
+      [],
       []
      ],
      [
@@ -57190,12 +57202,20 @@
      ],
      [
       113,
-      118,
-      "PhDga",
+      116,
+      "PhD",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      116,
+      118,
+      "ga",
+      "certain",
+      [],
       []
      ],
      [
@@ -57850,12 +57870,20 @@
      ],
      [
       39,
-      47,
-      "iPhoneni",
+      45,
+      "iPhone",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      45,
+      47,
+      "ni",
+      "certain",
+      [],
       []
      ],
      [
@@ -58062,12 +58090,20 @@
      ],
      [
       113,
-      118,
-      "PhDga",
+      116,
+      "PhD",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      116,
+      118,
+      "ga",
+      "certain",
+      [],
       []
      ],
      [
@@ -58311,7 +58347,7 @@
      [
       55,
       64,
-      "ÇatGPTda",
+      "ChatGPTda",
       "certain",
       [],
       []
@@ -58585,11 +58621,11 @@
     "convert_name_latin_2026_to_cyrillic": "СпО2да СпО2даги СпО2и WiFi ҲиФи WiFida иПҳонени ммҲгга ЧатГПТда ҲбА1c СпО2'да пҲи 3Ди Б12да COVID19га ЧатГПТДА PhDга пҲда иПҳонен𝐀 СпО2dá",
     "convert_name_cyrillic_to_latin_2026": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá",
     "migration_report": {
-     "words": 10,
+     "words": 12,
      "changed": 0,
      "protected": 19,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        138,
@@ -58602,10 +58638,10 @@
     },
     "migration_report_protect_false": {
      "words": 28,
-     "changed": 2,
+     "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        138,
@@ -58614,7 +58650,7 @@
        "á"
       ]
      ],
-     "result": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ÇatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá"
+     "result": "SpO2da SpO2dagi SpO2i WiFi HiFi WiFida iPhoneni mmHgga ChatGPTda HbA1c SpO2'da pHi 3Di B12da COVID19ga ÇatGPTDA PhDga pHda iPhonen𝐀 SpO2dá"
     },
     "str_lower": "spo2da spo2dagi spo2i wifi hifi wifida iphoneni mmhgga chatgptda hba1c spo2'da phi 3di b12da covid19ga chatgptda phdga phda iphonen𝐀 spo2dá",
     "str_upper": "SPO2DA SPO2DAGI SPO2I WIFI HIFI WIFIDA IPHONENI MMHGGA CHATGPTDA HBA1C SPO2'DA PHI 3DI B12DA COVID19GA CHATGPTDA PHDGA PHDA IPHONEN𝐀 SPO2DÁ"
@@ -61328,7 +61364,7 @@
      "changed": 3,
      "protected": 5,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -61356,7 +61392,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -61390,7 +61426,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "iiida ivga xxida xixasrda ida i da iia iii xxida cdda xcixda mmxxvidagi",
-    "to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "sort_key_cyrillic": [
@@ -61616,10 +61652,10 @@
     "convert_from_cyrillic_to_cyrillic": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_from_cyrillic_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_from_cyrillic_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
-    "convert_from_latin_1995_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_from_latin_1995_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_from_latin_1995_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_from_latin_1995_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
-    "convert_from_latin_2026_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_from_latin_2026_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_from_latin_2026_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_from_latin_2026_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "fold_cyrillic": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
@@ -61737,7 +61773,7 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_fold_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_fold_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_fold_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_fold_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "russian_spans": [],
@@ -61779,9 +61815,9 @@
       " ",
       "ХХИДА",
       " ",
-      "CDda",
+      "CDда",
       " ",
-      "XCIXda",
+      "XCIXда",
       " ",
       "ММХХВИдаги"
      ]
@@ -61876,7 +61912,7 @@
       "MMXXVIdagi"
      ]
     },
-    "convert_nodates_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_nodates_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_nodates_to_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_nodates_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_name_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида И-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
@@ -61884,13 +61920,13 @@
     "convert_name_to_latin_2026": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "hyphenate": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "mend": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
-    "convert_auto_to_cyrillic_protect_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_auto_to_cyrillic_protect_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_auto_to_latin_1995_protect_false": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "convert_auto_to_latin_2026_protect_false": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
-    "convert_terms_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
-    "convert_tags_latin_1995_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_terms_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
+    "convert_tags_latin_1995_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "to_latin_tag_latin_1995": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
-    "to_cyrillic_protect_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "to_cyrillic_protect_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "segments_protect_false": [
      [
       "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
@@ -61903,7 +61939,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_terms_ci_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "segments_terms_ci": [
      [
       "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
@@ -62009,9 +62045,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "normalize_apostrophes_unicode_strip_stress": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
-    "convert_auto_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
+    "convert_auto_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "validate_cyrillic_lexicon_false": [],
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
@@ -62183,7 +62219,7 @@
      [
       49,
       53,
-      "CDda",
+      "CDда",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -62201,7 +62237,7 @@
      [
       54,
       60,
-      "XCIXda",
+      "XCIXда",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -62389,7 +62425,7 @@
      [
       49,
       53,
-      "CDda",
+      "CDда",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -62407,7 +62443,7 @@
      [
       54,
       60,
-      "XCIXda",
+      "XCIXда",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -62431,8 +62467,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
-    "convert_skip_english_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDda XCIXda ММХХВИдаги",
+    "convert_skip_russian_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
+    "convert_skip_english_to_cyrillic": "IIIда IVга XXIда ХИХасрда Ида I-да ИИа IIи ХХИДА CDда XCIXда ММХХВИдаги",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -63271,7 +63307,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi"
     },
@@ -63280,7 +63316,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "IIIda IVga XXIda XIXasrda Ida I-da IIa IIi XXIDA CDda XCIXda MMXXVIdagi"
     },
@@ -63295,7 +63331,7 @@
    "results": {
     "detect_script": "latin_2026",
     "normalize": "facebookda covid 19ga whoning microsoft chicago show web sayt chilonzor choy school word ozbek web chicago",
-    "to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "sort_key_cyrillic": [
@@ -63612,10 +63648,10 @@
     "convert_from_cyrillic_to_cyrillic": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "convert_from_cyrillic_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "convert_from_cyrillic_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Çicago şow web-sayt Çilonzor çoy SÇOOL Wörd özbek-web Çicago",
-    "convert_from_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_from_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_from_latin_1995_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_from_latin_1995_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
-    "convert_from_latin_2026_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_from_latin_2026_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_from_latin_2026_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_from_latin_2026_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "fold_cyrillic": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
@@ -63838,7 +63874,7 @@
       "özbek"
      ]
     ],
-    "convert_fold_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_fold_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_fold_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_fold_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "russian_spans": [],
@@ -63922,7 +63958,7 @@
       "-19",
       "га",
       " ",
-      "WHOning",
+      "WHOнинг",
       " ",
       "Microsoft",
       " ",
@@ -64163,7 +64199,7 @@
       "Çicago"
      ]
     },
-    "convert_nodates_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_nodates_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_nodates_to_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_nodates_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "convert_name_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
@@ -64171,13 +64207,13 @@
     "convert_name_to_latin_2026": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
     "hyphenate": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'z|bek-web Çicago",
     "mend": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
-    "convert_auto_to_cyrillic_protect_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_auto_to_cyrillic_protect_false": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "convert_auto_to_latin_1995_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
     "convert_auto_to_latin_2026_protect_false": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Çilonzor çoy SÇOOL Wo'rd özbek-web Çicago",
-    "convert_terms_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
-    "convert_tags_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_terms_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_tags_latin_1995_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "to_latin_tag_latin_1995": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd oʻzbek-web Çicago",
-    "to_cyrillic_protect_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "to_cyrillic_protect_false": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "segments_protect_false": [
      [
       "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
@@ -64190,7 +64226,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_terms_ci_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "segments_terms_ci": [
      [
       "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
@@ -64428,9 +64464,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Wo'rd o'zbek-web Çicago",
     "normalize_apostrophes_unicode_strip_stress": "Facebookda COVID-19ga WHOning Microsoft Chicago show web-sayt Chilonzor choy SCHOOL Woʻrd oʻzbek-web Çicago",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
-    "convert_auto_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_auto_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
     "validate_cyrillic_lexicon_false": [
      [
       84,
@@ -64566,7 +64602,7 @@
      [
       22,
       29,
-      "WHOning",
+      "WHOнинг",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -64836,7 +64872,7 @@
      [
       22,
       29,
-      "WHOning",
+      "WHOнинг",
       "ambiguous",
       [
        "foreign-letter-c-w"
@@ -65052,8 +65088,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
-    "convert_skip_english_to_cyrillic": "Facebookda COVID-19га WHOning Microsoft Chicago show web-сайт Чилонзор чой SCHOOL Wo'rd ўзбек-web Çicago",
+    "convert_skip_russian_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой СЧООЛ Wo'rd ўзбек-web Çicago",
+    "convert_skip_english_to_cyrillic": "Facebookda COVID-19га WHOнинг Microsoft Chicago show web-сайт Чилонзор чой SCHOOL Wo'rd ўзбек-web Çicago",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -66157,7 +66193,7 @@
      "changed": 4,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        84,
@@ -66185,7 +66221,7 @@
      "changed": 4,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        84,
@@ -69045,7 +69081,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -69091,7 +69127,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        31,
@@ -69143,7 +69179,7 @@
    "results": {
     "detect_script": "latin_1995",
     "normalize": "elearning ibanking mbanking ekundalik etalim esim youtubeda githubda egovda akademtechda iggga iosda 3dda akademidning chatgpti spo2dan mmhgni aslmatnning",
-    "to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "sort_key_cyrillic": [
@@ -69621,10 +69657,10 @@
     "convert_from_cyrillic_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_from_cyrillic_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_from_cyrillic_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
-    "convert_from_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_from_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_from_latin_1995_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_from_latin_1995_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
-    "convert_from_latin_2026_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_from_latin_2026_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_from_latin_2026_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_from_latin_2026_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "fold_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
@@ -69679,11 +69715,11 @@
       null
      ],
      [
-      "YouTubeda",
+      "YouTube",
       "token"
      ],
      [
-      " ",
+      "da ",
       null
      ],
      [
@@ -69926,7 +69962,7 @@
     "validate_cyrillic": [],
     "validate_latin_1995": [],
     "validate_latin_2026": [],
-    "convert_fold_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_fold_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_fold_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_fold_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "russian_spans": [],
@@ -69982,77 +70018,77 @@
        ]
       ],
       [
-       14,
+       15,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       17,
+       18,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       19,
+       20,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       21,
+       22,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       26,
+       27,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
@@ -70072,7 +70108,8 @@
       " ",
       "eSim",
       " ",
-      "YouTubeda",
+      "YouTube",
+      "да",
       " ",
       "GitHub",
       "да",
@@ -70155,77 +70192,77 @@
        ]
       ],
       [
-       14,
+       15,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       17,
+       18,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       19,
+       20,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       21,
+       22,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       26,
+       27,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
@@ -70245,7 +70282,8 @@
       " ",
       "eSim",
       " ",
-      "YouTubeda",
+      "YouTube",
+      "da",
       " ",
       "GitHub",
       "da",
@@ -70328,77 +70366,77 @@
        ]
       ],
       [
-       14,
+       15,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       17,
+       18,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       19,
+       20,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       21,
+       22,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       23,
+       24,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       26,
+       27,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       29,
+       30,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       32,
+       33,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       35,
+       36,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       38,
+       39,
        "certain",
        [
         "protected"
        ]
       ],
       [
-       40,
+       41,
        "certain",
        [
         "protected"
@@ -70418,7 +70456,8 @@
       " ",
       "eSim",
       " ",
-      "YouTubeda",
+      "YouTube",
+      "da",
       " ",
       "GitHub",
       "da",
@@ -70449,7 +70488,7 @@
       "AslMatn'ning"
      ]
     },
-    "convert_nodates_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_nodates_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_nodates_to_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_nodates_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "convert_name_to_cyrillic": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
@@ -70457,13 +70496,13 @@
     "convert_name_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
     "hyphenate": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "mend": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
-    "convert_auto_to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда GitHubда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "convert_auto_to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим YouTubeда GitHubда эГовда АкадемТечда ИгГга iOSда 3Дда АкадемИДнинг ChatGPTи СпО2дан ммҲгни АслМатнънинг",
     "convert_auto_to_latin_1995_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
-    "convert_auto_to_latin_2026_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
-    "convert_terms_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
-    "convert_tags_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_auto_to_latin_2026_protect_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
+    "convert_terms_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_tags_latin_1995_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "to_latin_tag_latin_1995": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
-    "to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда GitHubда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
+    "to_cyrillic_protect_false": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим YouTubeда GitHubда эГовда АкадемТечда ИгГга iOSда 3Дда АкадемИДнинг ChatGPTи СпО2дан ммҲгни АслМатнънинг",
     "segments_protect_false": [
      [
       "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
@@ -70520,11 +70559,11 @@
       null
      ],
      [
-      "YouTubeda",
+      "YouTube",
       "token"
      ],
      [
-      " ",
+      "da ",
       null
      ],
      [
@@ -70612,7 +70651,7 @@
       "token"
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_terms_ci_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "segments_terms_ci": [
      [
       "eLearning",
@@ -70663,11 +70702,11 @@
       null
      ],
      [
-      "YouTubeda",
+      "YouTube",
       "token"
      ],
      [
-      " ",
+      "da ",
       null
      ],
      [
@@ -70805,11 +70844,11 @@
       null
      ],
      [
-      "YouTubeda",
+      "YouTube",
       "token"
      ],
      [
-      " ",
+      "da ",
       null
      ],
      [
@@ -70924,12 +70963,6 @@
       88,
       "digraph",
       "AkademTeçda"
-     ],
-     [
-      119,
-      127,
-      "digraph",
-      "ÇatGPTi"
      ],
      [
       143,
@@ -71101,9 +71134,9 @@
     "normalize_apostrophes_ascii_strip_invisible": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning",
     "normalize_apostrophes_unicode_strip_stress": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
-    "convert_auto_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_auto_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "validate_cyrillic_lexicon_false": [],
     "validate_counts_cyrillic": {},
     "validate_cyrillic_codes_shown": [],
@@ -71222,12 +71255,20 @@
      ],
      [
       50,
-      59,
-      "YouTubeda",
+      57,
+      "YouTube",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      57,
+      59,
+      "да",
+      "certain",
+      [],
       []
      ],
      [
@@ -71577,7 +71618,7 @@
      [
       50,
       59,
-      "ЁуТубеда",
+      "YouTubeда",
       "certain",
       [],
       []
@@ -71657,7 +71698,7 @@
      [
       95,
       100,
-      "иОСда",
+      "iOSда",
       "certain",
       [],
       []
@@ -71705,7 +71746,7 @@
      [
       119,
       127,
-      "ЧатГПТи",
+      "ChatGPTи",
       "certain",
       [],
       []
@@ -71775,8 +71816,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
-    "convert_skip_english_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_skip_russian_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
+    "convert_skip_english_to_cyrillic": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeда GitHubда eGovda AkademTechda IgGga iOSда 3Dда AkademIDнинг ChatGPTи SpO2дан mmHgni AslMatn'ning",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -71888,12 +71929,20 @@
      ],
      [
       50,
-      59,
-      "YouTubeda",
+      57,
+      "YouTube",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      57,
+      59,
+      "da",
+      "certain",
+      [],
       []
      ],
      [
@@ -72554,12 +72603,20 @@
      ],
      [
       50,
-      59,
-      "YouTubeda",
+      57,
+      "YouTube",
       "certain",
       [
        "protected"
       ],
+      []
+     ],
+     [
+      57,
+      59,
+      "da",
+      "certain",
+      [],
       []
      ],
      [
@@ -73037,7 +73094,7 @@
      [
       119,
       127,
-      "ÇatGPTi",
+      "ChatGPTi",
       "certain",
       [],
       []
@@ -73115,20 +73172,20 @@
     "convert_name_latin_2026_to_cyrillic": "эЛеарнинг иБанкинг мБанкинг эКундалик эТалим эСим ЁуТубеда ГитҲубда эГовда АкадемТечда ИгГга иОСда 3Дда АкадемИДнинг ЧатГПТи СпО2дан ммҲгни АслМатнънинг",
     "convert_name_cyrillic_to_latin_2026": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning",
     "migration_report": {
-     "words": 6,
+     "words": 7,
      "changed": 0,
      "protected": 18,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTechda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatn'ning"
     },
     "migration_report_protect_false": {
      "words": 19,
-     "changed": 2,
+     "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        143,
@@ -73137,7 +73194,7 @@
        "AslMatnʼning"
       ]
      ],
-     "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ÇatGPTi SpO2dan mmHgni AslMatnʼning"
+     "result": "eLearning iBanking mBanking eKundalik eTalim eSim YouTubeda GitHubda eGovda AkademTeçda IgGga iOSda 3Dda AkademIDning ChatGPTi SpO2dan mmHgni AslMatnʼning"
     },
     "str_lower": "elearning ibanking mbanking ekundalik etalim esim youtubeda githubda egovda akademtechda iggga iosda 3dda akademidning chatgpti spo2dan mmhgni aslmatn'ning",
     "str_upper": "ELEARNING IBANKING MBANKING EKUNDALIK ETALIM ESIM YOUTUBEDA GITHUBDA EGOVDA AKADEMTECHDA IGGGA IOSDA 3DDA AKADEMIDNING CHATGPTI SPO2DAN MMHGNI ASLMATN'NING"
@@ -75010,7 +75067,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda"
     },
@@ -75019,7 +75076,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "XXXIXda DXXga MXXning MIXda DIVga LIda MDga MMlar LXda XLga XLIda MMXXVIdagi IIIda"
     },
@@ -77636,7 +77693,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -77700,7 +77757,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -80123,7 +80180,7 @@
      "changed": 2,
      "protected": 6,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        66,
@@ -80151,7 +80208,7 @@
      "changed": 3,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        35,
@@ -83478,7 +83535,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -83590,7 +83647,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        2,
@@ -86564,7 +86621,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -86670,7 +86727,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -87904,7 +87961,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ"
     },
@@ -87913,7 +87970,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "𝐀 'bogʻ dedi, ‘maʼnoʻ 😀`toğ 'Tsiklogʻ"
     },
@@ -89791,7 +89848,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -89879,7 +89936,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -91295,7 +91352,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        7,
@@ -91323,7 +91380,7 @@
      "changed": 5,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        7,
@@ -93000,7 +93057,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
     },
@@ -93009,7 +93066,7 @@
      "changed": 6,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "'Soğ böling'\r\n'Boğ' dedi 'Yaxşi böling dedi' 'toğ bor'"
     },
@@ -94902,7 +94959,7 @@
      "changed": 8,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
     },
@@ -94911,7 +94968,7 @@
      "changed": 8,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "«'Soğ böling' dedi» “'Toşkent boğ” (‘Yaxşi böling’) ʻYaxşi bölingʻ dedi"
     },
@@ -98265,7 +98322,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -98353,7 +98410,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -101979,7 +102036,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind."
     },
@@ -101988,7 +102045,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "😀 Annotatsiya. The role of 𝐀. Smith in the city…𝐀 «How to write (in the city)» deb yozdi. 𐐀. The house of the wind."
     },
@@ -105614,7 +105671,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip."
     },
@@ -105623,7 +105680,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "The city wasunder the water. This is the way\u001cof the world. 𝟎 It was in the city. Results.  They have the şip."
     },
@@ -110183,7 +110240,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -110247,7 +110304,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -113542,7 +113599,7 @@
      "changed": 2,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -113570,7 +113627,7 @@
      "changed": 2,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        10,
@@ -113604,7 +113661,7 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "tcp ipda atcp ip tcp a tcp ip mp3 a mp3 ab html5 ipga mp4 avi it wi fida wi fi",
-    "to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "sort_key_cyrillic": [
@@ -113824,10 +113881,10 @@
     "convert_from_cyrillic_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_from_cyrillic_to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_from_cyrillic_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
-    "convert_from_latin_1995_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/ИПга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_from_latin_1995_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_from_latin_1995_to_latin_1995": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_from_latin_1995_to_latin_2026": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_from_latin_2026_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/ИПга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_from_latin_2026_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_from_latin_2026_to_latin_1995": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_from_latin_2026_to_latin_2026": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "fold_cyrillic": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
@@ -114054,12 +114111,6 @@
       "Ṕ"
      ],
      [
-      54,
-      58,
-      "mixed-script",
-      null
-     ],
-     [
       82,
       84,
       "decomposed",
@@ -114082,8 +114133,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114114,8 +114165,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114130,7 +114181,7 @@
       "í"
      ]
     ],
-    "convert_fold_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_fold_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_fold_to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_fold_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "russian_spans": [],
@@ -114208,7 +114259,7 @@
       ", ",
       "𝐀TCP",
       "/",
-      "ИП",
+      "IP",
       " ",
       "TCP",
       "/",
@@ -114467,7 +114518,7 @@
       "Fí"
      ]
     },
-    "convert_nodates_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_nodates_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_nodates_to_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_nodates_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_name_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ МП3/А МП3/АБ́ ҲТМЛ5/IPга МП4‐АВИ‑ИТ Wi‑Fiда Wi-Fí",
@@ -114475,13 +114526,13 @@
     "convert_name_to_latin_2026": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "hyphenate": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "mend": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_auto_to_cyrillic_protect_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_auto_to_cyrillic_protect_false": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_auto_to_latin_1995_protect_false": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
     "convert_auto_to_latin_2026_protect_false": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
-    "convert_terms_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_tags_latin_1995_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/ИПга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_terms_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_tags_latin_1995_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "to_latin_tag_latin_1995": "😀 TCP/IPda, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPga MP4‐AVI‑IT Wi‑Fida Wi-Fí",
-    "to_cyrillic_protect_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "to_cyrillic_protect_false": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "segments_protect_false": [
      [
       "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
@@ -114526,7 +114577,7 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_terms_ci_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "segments_terms_ci": [
      [
       "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ ",
@@ -114623,12 +114674,6 @@
       "Ṕ"
      ],
      [
-      54,
-      58,
-      "mixed-script",
-      null
-     ],
-     [
       82,
       84,
       "decomposed",
@@ -114651,8 +114696,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114683,8 +114728,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114705,12 +114750,6 @@
       33,
       "decomposed",
       "Ṕ"
-     ],
-     [
-      54,
-      58,
-      "mixed-script",
-      null
      ],
      [
       82,
@@ -114794,21 +114833,15 @@
     "normalize_apostrophes_ascii_strip_invisible": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "normalize_apostrophes_unicode_strip_stress": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IP MP3/A MP3/AB HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fi",
     "homoglyph_spans": [],
-    "to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_auto_to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/ИПга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_auto_to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "validate_cyrillic_lexicon_false": [
      [
       31,
       33,
       "decomposed",
       "Ṕ"
-     ],
-     [
-      54,
-      58,
-      "mixed-script",
-      null
      ],
      [
       82,
@@ -114818,21 +114851,12 @@
      ]
     ],
     "validate_counts_cyrillic": {
-     "decomposed": 2,
-     "mixed-script": 1
+     "decomposed": 2
     },
-    "validate_cyrillic_codes_shown": [
-     [
-      54,
-      58,
-      "mixed-script",
-      null
-     ]
-    ],
+    "validate_cyrillic_codes_shown": [],
     "validate_counts_latin_1995": {
      "decomposed": 2,
-     "mixed-script": 1,
-     "cyrillic-word": 2
+     "cyrillic-word": 3
     },
     "validate_latin_1995_codes_shown": [
      [
@@ -114844,8 +114868,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114856,8 +114880,7 @@
     ],
     "validate_counts_latin_2026": {
      "decomposed": 2,
-     "mixed-script": 1,
-     "cyrillic-word": 2
+     "cyrillic-word": 3
     },
     "validate_latin_2026_codes_shown": [
      [
@@ -114869,8 +114892,8 @@
      [
       54,
       58,
-      "mixed-script",
-      null
+      "cyrillic-word",
+      "IPga"
      ],
      [
       73,
@@ -114943,7 +114966,7 @@
      [
       17,
       19,
-      "ИП",
+      "IP",
       "certain",
       [],
       []
@@ -115299,7 +115322,7 @@
      [
       17,
       19,
-      "ИП",
+      "IP",
       "certain",
       [],
       []
@@ -115575,8 +115598,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
-    "convert_skip_english_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/ИП TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_skip_russian_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
+    "convert_skip_english_to_cyrillic": "😀 TCP/IPда, 𝐀TCP/IP TCP/𝐀 TCP/IṔ MP3/A MP3/AB́ HTML5/IPга MP4‐AVI‑IT Wi‑Fiда Wi-Fí",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -116983,7 +117006,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -117000,8 +117023,8 @@
       [
        54,
        58,
-       "mixed-script",
-       null
+       "cyrillic-word",
+       "IPga"
       ],
       [
        73,
@@ -117023,7 +117046,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        6,
@@ -117040,8 +117063,8 @@
       [
        54,
        58,
-       "mixed-script",
-       null
+       "cyrillic-word",
+       "IPga"
       ],
       [
        73,
@@ -117069,7 +117092,7 @@
    "results": {
     "detect_script": "cyrillic",
     "normalize": "bu pdfga pdfga pdfga rdfga tsp ipning githubga githubda linkedinlar google googleda iiida xxining xxining iiida sshning ssh",
-    "to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "sort_key_cyrillic": [
@@ -117447,25 +117470,17 @@
     "convert_from_cyrillic_to_cyrillic": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_cyrillic_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_from_cyrillic_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
-    "convert_from_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/ИПнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_from_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_from_latin_1995_to_latin_1995": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_latin_1995_to_latin_2026": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSH",
-    "convert_from_latin_2026_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/ИПнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_from_latin_2026_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_from_latin_2026_to_latin_1995": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "convert_from_latin_2026_to_latin_2026": "Bu PDFʼga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "fold_cyrillic": "Bu PDF’ga PDF́ga PDFga DFga TP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "is_cyrillic": true,
     "segments": [
      [
-      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга ",
-      null
-     ],
-     [
-      "GitHubʼda",
-      "token"
-     ],
-     [
-      " ",
+      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda ",
       null
      ],
      [
@@ -117649,12 +117664,6 @@
       "TCP"
      ],
      [
-      33,
-      39,
-      "mixed-script",
-      "ІРнинг"
-     ],
-     [
       85,
       87,
       "decomposed",
@@ -117689,8 +117698,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -117751,8 +117760,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -117791,19 +117800,12 @@
       "SSH"
      ]
     ],
-    "convert_fold_to_cyrillic": "Бу PDFʼга PDF́га PDFга РDFга TCP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_fold_to_cyrillic": "Бу PDFʼга PDF́га PDFга РDFга TCP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_fold_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TCP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_fold_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TCP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "russian_spans": [],
     "convert_detailed_to_cyrillic": {
      "reasons": [
-      [
-       18,
-       "certain",
-       [
-        "protected"
-       ]
-      ],
       [
        20,
        "certain",
@@ -117831,12 +117833,12 @@
       " ",
       "GitHubга",
       " ",
-      "GitHubʼda",
+      "GitHubда",
       " ",
       "LinkedIn",
       "лар",
       " ",
-      "ГООГЛЕ",
+      "GOOGLE",
       " ",
       "Googledá",
       " ",
@@ -117855,13 +117857,6 @@
     },
     "convert_detailed_to_latin_1995": {
      "reasons": [
-      [
-       18,
-       "certain",
-       [
-        "protected"
-       ]
-      ],
       [
        20,
        "certain",
@@ -117914,13 +117909,6 @@
     "convert_detailed_to_latin_2026": {
      "reasons": [
       [
-       18,
-       "certain",
-       [
-        "protected"
-       ]
-      ],
-      [
        20,
        "certain",
        [
@@ -117969,7 +117957,7 @@
       "SSH"
      ]
     },
-    "convert_nodates_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_nodates_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_nodates_to_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_nodates_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
     "convert_name_to_cyrillic": "Бу ПДФЪга ПДФ́га PDFgа РDFга TСP/IPнинг GitHubга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда СШнинг ССҲ",
@@ -117977,13 +117965,13 @@
     "convert_name_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SŞning SSH",
     "hyphenate": "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
     "mend": "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
-    "convert_auto_to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_auto_to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_auto_to_latin_1995_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
     "convert_auto_to_latin_2026_protect_false": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSH",
-    "convert_terms_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_tags_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/ИПнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_terms_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_tags_latin_1995_to_cyrillic": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "to_latin_tag_latin_1995": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SSHning SSʼH",
-    "to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼда LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic_protect_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "segments_protect_false": [
      [
       "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInlar GOOGLE Googledá IIIда XXIнинг XXIning Ⅲда SSHning SSʼH",
@@ -117992,15 +117980,7 @@
     ],
     "segments_terms": [
      [
-      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга ",
-      null
-     ],
-     [
-      "GitHubʼda",
-      "token"
-     ],
-     [
-      " ",
+      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda ",
       null
      ],
      [
@@ -118012,18 +117992,10 @@
       null
      ]
     ],
-    "convert_terms_ci_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_terms_ci_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "segments_terms_ci": [
      [
-      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга ",
-      null
-     ],
-     [
-      "GitHubʼda",
-      "token"
-     ],
-     [
-      " ",
+      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda ",
       null
      ],
      [
@@ -118037,15 +118009,7 @@
     ],
     "segments_dotted_terms_ci": [
      [
-      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга ",
-      null
-     ],
-     [
-      "GitHubʼda",
-      "token"
-     ],
-     [
-      " ",
+      "Bu PDF’ga PDF́ga PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda ",
       null
      ],
      [
@@ -118089,12 +118053,6 @@
       "TCP"
      ],
      [
-      33,
-      39,
-      "mixed-script",
-      "ІРнинг"
-     ],
-     [
       85,
       87,
       "decomposed",
@@ -118129,8 +118087,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -118191,8 +118149,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -118249,12 +118207,6 @@
       32,
       "mixed-script",
       "TCP"
-     ],
-     [
-      33,
-      39,
-      "mixed-script",
-      "ІРнинг"
      ],
      [
       85,
@@ -118403,9 +118355,9 @@
       "TCP"
      ]
     ],
-    "to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_auto_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_latin_2026_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFга РДФга ТСП/ИПнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_auto_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_latin_2026_to_cyrillic_lexicon_false": "Бу PDFʼга PDF́га PDFга РДФга ТСП/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá ИИИда ХХИнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "validate_cyrillic_lexicon_false": [
      [
       17,
@@ -118426,12 +118378,6 @@
       "TCP"
      ],
      [
-      33,
-      39,
-      "mixed-script",
-      "ІРнинг"
-     ],
-     [
       85,
       87,
       "decomposed",
@@ -118440,7 +118386,7 @@
     ],
     "validate_counts_cyrillic": {
      "decomposed": 1,
-     "mixed-script": 4
+     "mixed-script": 3
     },
     "validate_cyrillic_codes_shown": [
      [
@@ -118460,18 +118406,12 @@
       32,
       "mixed-script",
       "TCP"
-     ],
-     [
-      33,
-      39,
-      "mixed-script",
-      "ІРнинг"
      ]
     ],
     "validate_counts_latin_1995": {
      "decomposed": 1,
-     "mixed-script": 4,
-     "cyrillic-word": 4,
+     "mixed-script": 3,
+     "cyrillic-word": 5,
      "mark-form": 1
     },
     "validate_latin_1995_codes_shown": [
@@ -118502,8 +118442,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -118532,8 +118472,8 @@
     ],
     "validate_counts_latin_2026": {
      "decomposed": 1,
-     "mixed-script": 4,
-     "cyrillic-word": 4,
+     "mixed-script": 3,
+     "cyrillic-word": 5,
      "latin-1995-word": 1,
      "mark-form": 1
     },
@@ -118565,8 +118505,8 @@
      [
       33,
       39,
-      "mixed-script",
-      "ІРнинг"
+      "cyrillic-word",
+      "IPning"
      ],
      [
       40,
@@ -118741,11 +118681,9 @@
      [
       49,
       58,
-      "GitHubʼda",
+      "GitHubда",
       "certain",
-      [
-       "protected"
-      ],
+      [],
       []
      ],
      [
@@ -118785,7 +118723,7 @@
      [
       71,
       77,
-      "ГООГЛЕ",
+      "GOOGLE",
       "certain",
       [],
       []
@@ -119048,7 +118986,7 @@
      [
       49,
       58,
-      "GitHubʼда",
+      "GitHubда",
       "certain",
       [],
       []
@@ -119080,7 +119018,7 @@
      [
       71,
       77,
-      "ГООГЛЕ",
+      "GOOGLE",
       "certain",
       [],
       []
@@ -119198,8 +119136,8 @@
       []
      ]
     ],
-    "convert_skip_russian_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
-    "convert_skip_english_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubʼda LinkedInлар ГООГЛЕ Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_skip_russian_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
+    "convert_skip_english_to_cyrillic": "Бу PDFʼга PDF́га PDFgа РDFга TСP/IPнинг GitHubга GitHubда LinkedInлар GOOGLE Googledá IIIда XXIнинг XXIнинг Ⅲда SSHнинг ССҲ",
     "convert_detailed_full_to_latin_1995": [
      [
       0,
@@ -119350,9 +119288,7 @@
       58,
       "GitHubʼda",
       "certain",
-      [
-       "protected"
-      ],
+      [],
       []
      ],
      [
@@ -119957,9 +119893,7 @@
       58,
       "GitHubʼda",
       "certain",
-      [
-       "protected"
-      ],
+      [],
       []
      ],
      [
@@ -120420,11 +120354,11 @@
     "convert_name_latin_2026_to_cyrillic": "Бу ПДФЪга ПДФ́га ПДФга РДФга ТСП/ИПнинг ГитҲубга ГитҲубъда ЛинкедИнлар ГООГЛЕ Googledá ИИИда ХХИнинг XXIнинг Ⅲда ССҲнинг ССҲ",
     "convert_name_cyrillic_to_latin_2026": "Bu PDFʼga PDF́ga PDFga RDFga TSP/IPning GitHubga GitHubʼda LinkedInlar GOOGLE Googledá IIIda XXIning XXIning Ⅲda SŞning SSH",
     "migration_report": {
-     "words": 18,
+     "words": 19,
      "changed": 1,
-     "protected": 2,
+     "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        3,
@@ -120453,8 +120387,8 @@
       [
        33,
        39,
-       "mixed-script",
-       "ІРнинг"
+       "cyrillic-word",
+       "IPning"
       ],
       [
        40,
@@ -120500,7 +120434,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        3,
@@ -120529,8 +120463,8 @@
       [
        33,
        39,
-       "mixed-script",
-       "ІРнинг"
+       "cyrillic-word",
+       "IPning"
       ],
       [
        40,
@@ -122618,7 +122552,7 @@
      "changed": 0,
      "protected": 4,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b"
     },
@@ -122627,7 +122561,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [],
      "result": "\\\\SERVER\\Papka\\fayl «\\\\a.b-c$\\d» \\\\ıs\\x \\\\𝐀\\x \\\\\\a \\\\a b\\c \\\\a\\b"
     },
@@ -125173,7 +125107,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -125243,7 +125177,7 @@
      "changed": 0,
      "protected": 0,
      "round_trip": true,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        0,
@@ -127775,7 +127709,7 @@
      "changed": 1,
      "protected": 1,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        19,
@@ -127809,7 +127743,7 @@
      "changed": 1,
      "protected": 0,
      "round_trip": false,
-     "rules_version": "uz-2026-alphabet+project-2026.12.13",
+     "rules_version": "uz-2026-alphabet+project-2027.01",
      "check": [
       [
        19,
@@ -128712,7 +128646,7 @@
     "changed": 0,
     "protected": 0,
     "round_trip": true,
-    "rules_version": "uz-2026-alphabet+project-2026.12.13",
+    "rules_version": "uz-2026-alphabet+project-2027.01",
     "check": [],
     "result": ""
    }

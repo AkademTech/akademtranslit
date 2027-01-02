@@ -3,8 +3,8 @@
 What the Latin → Cyrillic table knows about scientific and medical terms since
 0.17.0. Four files:
 
-- `families.tsv`, 200 roots (`sito-` цито-, `-feksiya` -фекция, `miel-` миел-),
-  which the library finds **inside a word too**;
+- `families.tsv`, 201 roots (`sito-` цито-, `-feksiya` -фекция, `miel-` миел-;
+  `altmetr-` альтметр- since 0.19.0), which the library finds **inside a word too**;
 - `stems.tsv`, 16 terms that no root writes (`niatsin` ниацин; `meyoz` мейоз and
   `sokol` цоколь since 0.17.1);
 - `terms.tsv`, 462 terms with their Cyrillic, to measure the two with;

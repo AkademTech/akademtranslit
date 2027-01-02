@@ -67,7 +67,7 @@ const ABBREVIATIONS = [
   ["MP3ga, MP4-fayl", "MP3га, MP4-файл"],
   ["HTML5da", "HTML5да"],
   ["pdf, Pdf, Html, usbga", "пдф, Пдф, Ҳтмл, усбга"],
-  ["SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО ЛЕД ҚР ИП ИТ ТВ ИД ПИН"],
+  ["SMS SIM ATM POS ISO LED QR IP IT TV ID PIN", "СМС СИМ АТМ ПОС ИСО LED QR IP ИТ ТВ ID ПИН"], // LED, QR, IP, ID: 0.19.0
   ["MCHJ, BMT, OTMda", "МЧЖ, БМТ, ОТМда"],
   ["XPDF, PDFX", "ХПДФ, ПДФХ"],
 ];
@@ -149,7 +149,8 @@ const NAMES_AND_PARTS = [
   ["WiFining, GitHubga, LinkedInda", "WiFiнинг, GitHubга, LinkedInда"],
   ["Googleda, Google’ning, Google-disk", "Googleда, Googleʼнинг, Google-диск"],
   ["Zoomlardagi, Skypeni", "Zoomлардаги, Skypeни"],
-  ["google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, ГООГЛЕ, wi-фи, WI-ФИ, Фи, Фи-фи"],
+  // All in capitals it is the name since 0.19.0.
+  ["google, GOOGLE, wi-fi, WI-FI, Fi, Fi-fi", "гоогле, GOOGLE, wi-фи, WI-FI, Фи, Фи-фи"],
   ["Bingo, Zoomer, Applet, Adobes", "Бинго, Зоомер, Апплет, Адобес"],
   ["Telegram, Instagram, Telegramda", "Телеграм, Инстаграм, Телеграмда"],
   ["TCP/IP, PDF/A, PDF/X, USB-A", "TCP/IP, PDF/A, PDF/X, USB-A"],
@@ -158,7 +159,7 @@ const NAMES_AND_PARTS = [
   ["PDF-fayl, PDF-Ali, PDF/a, PDF/Ada", "PDF-файл, PDF-Али, PDF/а, PDF/Ада"],
   ["GPS/GLONASS, HTML/IT-PARK", "GPS/ГЛОНАСС, HTML/IT-ПАРК"],
   ["TCP/IP/IT, HTML/PDF/IT", "TCP/IP/ИТ, HTML/PDF/IT"],
-  ["ISO/IP, XPDF/A, PDFga/IP, 5PDF/A", "ИСО/ИП, ХПДФ/А, PDFга/ИП, 5PDF/А"],
+  ["ISO/IT, XPDF/A, PDFga/IT, 5PDF/A", "ИСО/ИТ, ХПДФ/А, PDFга/ИТ, 5PDF/А"],
   ["PDF / A, PDF — A, PDF.A, PDF_A", "PDF / А, PDF — А, PDF.А, PDF_А"],
   ["MP3/AVA, MP4-AVAda", "MP3/AVA, MP4-AVAда"],
   ["PDF-FAYL, PDF-FAYLLAR", "PDF-FAYL, PDF-ФАЙЛЛАР"],
@@ -333,11 +334,11 @@ test("B: technicalAbbreviation", () => {
     assert.equal(technicalAbbreviation(word, LATIN_1995, text, word.length), null, word);
   }
   // What comes before the word, in the text and before it.
-  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "TCP/IP", 6), ["IP", ""]);
-  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "IP", 2, "TCP/"), ["IP", ""]);
-  assert.deepEqual(technicalAbbreviation("IP", LATIN_1995, "/IP", 3, "TCP"), ["IP", ""]);
-  assert.equal(technicalAbbreviation("IP", LATIN_1995, "XTCP/IP", 7), null);
-  assert.equal(technicalAbbreviation("IP", LATIN_1995, "P/IP", 4, "XTC"), null);
+  assert.deepEqual(technicalAbbreviation("IT", LATIN_1995, "TCP/IT", 6), ["IT", ""]);
+  assert.deepEqual(technicalAbbreviation("IT", LATIN_1995, "IT", 2, "TCP/"), ["IT", ""]);
+  assert.deepEqual(technicalAbbreviation("IT", LATIN_1995, "/IT", 3, "TCP"), ["IT", ""]);
+  assert.equal(technicalAbbreviation("IT", LATIN_1995, "XTCP/IT", 7), null);
+  assert.equal(technicalAbbreviation("IT", LATIN_1995, "P/IT", 4, "XTC"), null);
   assert.deepEqual(technicalAbbreviation("Fida", LATIN_1995, "Wi-Fida", 7), ["Fi", "da"]);
   assert.equal(technicalAbbreviation("Fida", LATIN_1995, "Fida", 4), null);
   assert.deepEqual(keptAndSuffix("IIIда", LATIN_1995), ["III", "да"]);
